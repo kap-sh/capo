@@ -42,22 +42,3 @@ def serialize_aws_json_1_1(value: DescribePullThroughCacheRulesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribePullThroughCacheRulesRequest:
-    out: DescribePullThroughCacheRulesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("ecrRepositoryPrefixes") is not None:
-        import capo_ecr.types.pull_through_cache_rule_repository_prefix_list
-
-        out["ecr_repository_prefixes"] = (
-            capo_ecr.types.pull_through_cache_rule_repository_prefix_list.deserialize_aws_json_1_1(
-                data["ecrRepositoryPrefixes"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

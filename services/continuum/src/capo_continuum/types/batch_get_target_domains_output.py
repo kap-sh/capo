@@ -21,23 +21,6 @@ class BatchGetTargetDomainsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTargetDomainsOutput) -> dict:
-    out: dict = {}
-    if "target_domains" in value:
-        import capo_continuum.types.target_domain_list
-
-        out["targetDomains"] = capo_continuum.types.target_domain_list.serialize_json(
-            value["target_domains"]
-        )
-    if "not_found" in value:
-        import capo_continuum.types.target_domain_id_list
-
-        out["notFound"] = capo_continuum.types.target_domain_id_list.serialize_json(
-            value["not_found"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetTargetDomainsOutput:
     out: BatchGetTargetDomainsOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetDomains") is not None:

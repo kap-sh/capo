@@ -17,15 +17,6 @@ class GenerativeReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerativeReference) -> dict:
-    out: dict = {}
-    if "model_id" in value:
-        out["modelId"] = value["model_id"]
-    if "generation_id" in value:
-        out["generationId"] = value["generation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenerativeReference:
     out: GenerativeReference = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:

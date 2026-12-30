@@ -21,21 +21,6 @@ class UtteranceInputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceInputSpecification) -> dict:
-    out: dict = {}
-    if "text_input" in value:
-        out["textInput"] = value["text_input"]
-    if "audio_input" in value:
-        import capo_lex_models_v2.types.utterance_audio_input_specification
-
-        out["audioInput"] = (
-            capo_lex_models_v2.types.utterance_audio_input_specification.serialize_json(
-                value["audio_input"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UtteranceInputSpecification:
     out: UtteranceInputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("textInput") is not None:

@@ -22,23 +22,6 @@ class ModelPackageStatusItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelPackageStatusItem) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_sagemaker.types.detailed_model_package_status
-
-        out["Status"] = (
-            capo_sagemaker.types.detailed_model_package_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelPackageStatusItem:
     out: ModelPackageStatusItem = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

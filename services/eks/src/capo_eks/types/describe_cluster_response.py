@@ -14,15 +14,6 @@ class DescribeClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeClusterResponse) -> dict:
-    out: dict = {}
-    if "cluster" in value:
-        import capo_eks.types.cluster
-
-        out["cluster"] = capo_eks.types.cluster.serialize_json(value["cluster"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeClusterResponse:
     out: DescribeClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:

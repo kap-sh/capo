@@ -19,21 +19,6 @@ class ListCisScanResultsAggregatedByChecksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCisScanResultsAggregatedByChecksResponse) -> dict:
-    out: dict = {}
-    if "check_aggregations" in value:
-        import capo_inspector2.types.cis_check_aggregation_list
-
-        out["checkAggregations"] = (
-            capo_inspector2.types.cis_check_aggregation_list.serialize_json(
-                value["check_aggregations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCisScanResultsAggregatedByChecksResponse:
     out: ListCisScanResultsAggregatedByChecksResponse = {}  # type: ignore[typeddict-item]
     if data.get("checkAggregations") is not None:

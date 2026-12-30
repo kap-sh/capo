@@ -14,13 +14,6 @@ class MediaAnalysisModelVersions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MediaAnalysisModelVersions) -> dict:
-    out: dict = {}
-    if "moderation" in value:
-        out["Moderation"] = value["moderation"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisModelVersions:
     out: MediaAnalysisModelVersions = {}  # type: ignore[typeddict-item]
     if data.get("Moderation") is not None:

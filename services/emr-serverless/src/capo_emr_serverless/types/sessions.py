@@ -9,15 +9,6 @@ Sessions: TypeAlias = list["capo_emr_serverless.types.session_summary.SessionSum
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sessions) -> list:
-    import capo_emr_serverless.types.session_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_emr_serverless.types.session_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Sessions:
     import capo_emr_serverless.types.session_summary
 

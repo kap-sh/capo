@@ -54,34 +54,3 @@ def serialize_json(value: UpdateCisScanConfigurationRequest) -> dict:
             value["targets"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCisScanConfigurationRequest:
-    out: UpdateCisScanConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanConfigurationArn") is not None:
-        out["scan_configuration_arn"] = data["scanConfigurationArn"]
-    else:
-        out["scan_configuration_arn"] = ""
-    if data.get("scanName") is not None:
-        out["scan_name"] = data["scanName"]
-    if data.get("securityLevel") is not None:
-        import capo_inspector2.types.cis_security_level
-
-        out["security_level"] = (
-            capo_inspector2.types.cis_security_level.deserialize_json(
-                data["securityLevel"]
-            )
-        )
-    if data.get("schedule") is not None:
-        import capo_inspector2.types.schedule
-
-        out["schedule"] = capo_inspector2.types.schedule.deserialize_json(
-            data["schedule"]
-        )
-    if data.get("targets") is not None:
-        import capo_inspector2.types.update_cis_targets
-
-        out["targets"] = capo_inspector2.types.update_cis_targets.deserialize_json(
-            data["targets"]
-        )
-    return out

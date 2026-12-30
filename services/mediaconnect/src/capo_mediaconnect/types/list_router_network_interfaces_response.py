@@ -16,20 +16,6 @@ class ListRouterNetworkInterfacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRouterNetworkInterfacesResponse) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.listed_router_network_interface_list
-
-    out["routerNetworkInterfaces"] = (
-        capo_mediaconnect.types.listed_router_network_interface_list.serialize_json(
-            value["router_network_interfaces"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRouterNetworkInterfacesResponse:
     out: ListRouterNetworkInterfacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("routerNetworkInterfaces") is not None:

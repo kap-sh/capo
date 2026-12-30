@@ -44,25 +44,6 @@ def serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListConnectionsInput:
-    out: ListConnectionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("HostArnFilter") is not None:
-        out["host_arn_filter"] = data["HostArnFilter"]
-    if data.get("ProviderTypeFilter") is not None:
-        import capo_codeconnections.types.provider_type
-
-        out["provider_type_filter"] = (
-            capo_codeconnections.types.provider_type.deserialize_aws_json_1_0(
-                data["ProviderTypeFilter"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListConnectionsInput) -> dict:
     out: dict = {}
@@ -80,23 +61,4 @@ def serialize_cbor(value: ListConnectionsInput) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListConnectionsInput:
-    out: ListConnectionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("HostArnFilter") is not None:
-        out["host_arn_filter"] = data["HostArnFilter"]
-    if data.get("ProviderTypeFilter") is not None:
-        import capo_codeconnections.types.provider_type
-
-        out["provider_type_filter"] = (
-            capo_codeconnections.types.provider_type.deserialize_cbor(
-                data["ProviderTypeFilter"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

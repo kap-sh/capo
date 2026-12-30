@@ -28,37 +28,6 @@ class DeploymentEventDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentEventDataSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_launch_wizard.types.event_status
-
-        out["status"] = capo_launch_wizard.types.event_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "timestamp" in value:
-        import capo_launch_wizard.types._prelude.timestamp
-
-        out["timestamp"] = capo_launch_wizard.types._prelude.timestamp.serialize_json(
-            value["timestamp"]
-        )
-    if "metadata" in value:
-        import capo_launch_wizard.types.deployment_event_metadata
-
-        out["metadata"] = (
-            capo_launch_wizard.types.deployment_event_metadata.serialize_json(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentEventDataSummary:
     out: DeploymentEventDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

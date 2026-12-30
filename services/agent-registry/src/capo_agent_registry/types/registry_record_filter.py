@@ -34,33 +34,3 @@ def serialize_json(value: RegistryRecordFilter) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> RegistryRecordFilter:
-    out: RegistryRecordFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_agent_registry.types.registry_record_filter_name
-
-        out["name"] = (
-            capo_agent_registry.types.registry_record_filter_name.deserialize_json(
-                data["name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_agent_registry.types.registry_record_filter_name.RegistryRecordFilterName",
-            "",
-        )
-    if data.get("values") is not None:
-        import capo_agent_registry.types.discoverable_filter_values
-
-        out["values"] = (
-            capo_agent_registry.types.discoverable_filter_values.deserialize_json(
-                data["values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

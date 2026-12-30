@@ -19,21 +19,6 @@ class ListFindingAggregatorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFindingAggregatorsResponse) -> dict:
-    out: dict = {}
-    if "finding_aggregators" in value:
-        import capo_securityhub.types.finding_aggregator_list
-
-        out["FindingAggregators"] = (
-            capo_securityhub.types.finding_aggregator_list.serialize_json(
-                value["finding_aggregators"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFindingAggregatorsResponse:
     out: ListFindingAggregatorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FindingAggregators") is not None:

@@ -21,27 +21,6 @@ class UpdateSafetyRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSafetyRuleResponse) -> dict:
-    out: dict = {}
-    if "assertion_rule" in value:
-        import capo_route53_recovery_control_config.types.assertion_rule
-
-        out["AssertionRule"] = (
-            capo_route53_recovery_control_config.types.assertion_rule.serialize_json(
-                value["assertion_rule"]
-            )
-        )
-    if "gating_rule" in value:
-        import capo_route53_recovery_control_config.types.gating_rule
-
-        out["GatingRule"] = (
-            capo_route53_recovery_control_config.types.gating_rule.serialize_json(
-                value["gating_rule"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSafetyRuleResponse:
     out: UpdateSafetyRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssertionRule") is not None:

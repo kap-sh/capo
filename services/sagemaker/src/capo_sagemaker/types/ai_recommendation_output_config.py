@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: AIRecommendationOutputConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationOutputConfig:
-    out: AIRecommendationOutputConfig = {}  # type: ignore[typeddict-item]
-    if data.get("S3OutputLocation") is not None:
-        out["s3_output_location"] = data["S3OutputLocation"]
-    if data.get("ModelPackageGroupIdentifier") is not None:
-        out["model_package_group_identifier"] = data["ModelPackageGroupIdentifier"]
-    if data.get("MlflowConfig") is not None:
-        import capo_sagemaker.types.ai_mlflow_config
-
-        out["mlflow_config"] = (
-            capo_sagemaker.types.ai_mlflow_config.deserialize_aws_json_1_1(
-                data["MlflowConfig"]
-            )
-        )
-    return out

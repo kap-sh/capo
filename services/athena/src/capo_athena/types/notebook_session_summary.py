@@ -17,19 +17,6 @@ class NotebookSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotebookSessionSummary) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "creation_time" in value:
-        import capo_athena.types.date
-
-        out["CreationTime"] = capo_athena.types.date.serialize_json(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NotebookSessionSummary:
     out: NotebookSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

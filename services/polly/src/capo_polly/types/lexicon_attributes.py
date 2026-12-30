@@ -29,29 +29,6 @@ class LexiconAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexiconAttributes) -> dict:
-    out: dict = {}
-    if "alphabet" in value:
-        out["Alphabet"] = value["alphabet"]
-    if "language_code" in value:
-        import capo_polly.types.language_code
-
-        out["LanguageCode"] = capo_polly.types.language_code.serialize_json(
-            value["language_code"]
-        )
-    if "last_modified" in value:
-        import capo_polly.types.last_modified
-
-        out["LastModified"] = capo_polly.types.last_modified.serialize_json(
-            value["last_modified"]
-        )
-    if "lexicon_arn" in value:
-        out["LexiconArn"] = value["lexicon_arn"]
-    out["LexemesCount"] = value.get("lexemes_count", 0)
-    out["Size"] = value.get("size", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> LexiconAttributes:
     out: LexiconAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Alphabet") is not None:

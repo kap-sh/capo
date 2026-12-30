@@ -29,30 +29,6 @@ class SecurityGroupRemediationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityGroupRemediationAction) -> dict:
-    out: dict = {}
-    if "remediation_action_type" in value:
-        import capo_fms.types.remediation_action_type
-
-        out["RemediationActionType"] = (
-            capo_fms.types.remediation_action_type.serialize_aws_json_1_1(
-                value["remediation_action_type"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "remediation_result" in value:
-        import capo_fms.types.security_group_rule_description
-
-        out["RemediationResult"] = (
-            capo_fms.types.security_group_rule_description.serialize_aws_json_1_1(
-                value["remediation_result"]
-            )
-        )
-    out["IsDefaultAction"] = value.get("is_default_action", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SecurityGroupRemediationAction:
     out: SecurityGroupRemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("RemediationActionType") is not None:
@@ -81,30 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> SecurityGroupRemediationAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SecurityGroupRemediationAction) -> dict:
-    out: dict = {}
-    if "remediation_action_type" in value:
-        import capo_fms.types.remediation_action_type
-
-        out["RemediationActionType"] = (
-            capo_fms.types.remediation_action_type.serialize_cbor(
-                value["remediation_action_type"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "remediation_result" in value:
-        import capo_fms.types.security_group_rule_description
-
-        out["RemediationResult"] = (
-            capo_fms.types.security_group_rule_description.serialize_cbor(
-                value["remediation_result"]
-            )
-        )
-    out["IsDefaultAction"] = value.get("is_default_action", False)
-    return out
-
-
 def deserialize_cbor(data: dict) -> SecurityGroupRemediationAction:
     out: SecurityGroupRemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("RemediationActionType") is not None:

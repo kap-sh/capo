@@ -17,21 +17,6 @@ class GetEventTypesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEventTypesResult) -> dict:
-    out: dict = {}
-    if "event_types" in value:
-        import capo_frauddetector.types.event_type_list
-
-        out["eventTypes"] = (
-            capo_frauddetector.types.event_type_list.serialize_aws_json_1_1(
-                value["event_types"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetEventTypesResult:
     out: GetEventTypesResult = {}  # type: ignore[typeddict-item]
     if data.get("eventTypes") is not None:

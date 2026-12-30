@@ -10,9 +10,5 @@ AccessGrantType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessGrantType) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> AccessGrantType:
     return cast(AccessGrantType, data)

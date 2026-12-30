@@ -22,23 +22,6 @@ class CreateRetrainingSchedulerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRetrainingSchedulerResponse) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    if "status" in value:
-        import capo_lookoutequipment.types.retraining_scheduler_status
-
-        out["Status"] = (
-            capo_lookoutequipment.types.retraining_scheduler_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateRetrainingSchedulerResponse:
     out: CreateRetrainingSchedulerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

@@ -40,30 +40,3 @@ def serialize_aws_json_1_0(value: PublishDataTransformationProfileRequest) -> di
     if "change_description" in value:
         out["ChangeDescription"] = value["change_description"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PublishDataTransformationProfileRequest:
-    out: PublishDataTransformationProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("SourceFormat") is not None:
-        import capo_healthlake.types.source_format
-
-        out["source_format"] = (
-            capo_healthlake.types.source_format.deserialize_aws_json_1_0(
-                data["SourceFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["source_format"] = typing.cast(
-            "capo_healthlake.types.source_format.SourceFormat", ""
-        )
-    if data.get("FromExistingVersion") is not None:
-        out["from_existing_version"] = data["FromExistingVersion"]
-    if data.get("ChangeDescription") is not None:
-        out["change_description"] = data["ChangeDescription"]
-    return out

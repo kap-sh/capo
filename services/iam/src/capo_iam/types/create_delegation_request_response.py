@@ -23,18 +23,6 @@ class CreateDelegationRequestResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateDelegationRequestResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "console_deep_link" in value:
-        pairs.append((f"{key_prefix}ConsoleDeepLink", str(value["console_deep_link"])))
-    if "delegation_request_id" in value:
-        pairs.append(
-            (f"{key_prefix}DelegationRequestId", str(value["delegation_request_id"]))
-        )
-
-
 def deserialize_query(el: Element) -> CreateDelegationRequestResponse:
     out: CreateDelegationRequestResponse = {}  # type: ignore[typeddict-item]
     child_console_deep_link = el.find("ConsoleDeepLink")

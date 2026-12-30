@@ -20,35 +20,6 @@ class CanaryTimeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryTimeline) -> dict:
-    out: dict = {}
-    if "created" in value:
-        import capo_synthetics.types.timestamp
-
-        out["Created"] = capo_synthetics.types.timestamp.serialize_json(
-            value["created"]
-        )
-    if "last_modified" in value:
-        import capo_synthetics.types.timestamp
-
-        out["LastModified"] = capo_synthetics.types.timestamp.serialize_json(
-            value["last_modified"]
-        )
-    if "last_started" in value:
-        import capo_synthetics.types.timestamp
-
-        out["LastStarted"] = capo_synthetics.types.timestamp.serialize_json(
-            value["last_started"]
-        )
-    if "last_stopped" in value:
-        import capo_synthetics.types.timestamp
-
-        out["LastStopped"] = capo_synthetics.types.timestamp.serialize_json(
-            value["last_stopped"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CanaryTimeline:
     out: CanaryTimeline = {}  # type: ignore[typeddict-item]
     if data.get("Created") is not None:

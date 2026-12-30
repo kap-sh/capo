@@ -17,12 +17,3 @@ class GetActionInput(TypedDict, closed=True):
 def serialize_json(value: GetActionInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetActionInput:
-    out: GetActionInput = {}  # type: ignore[typeddict-item]
-    if data.get("action") is not None:
-        out["action"] = data["action"]
-    else:
-        out["action"] = ""
-    return out

@@ -17,15 +17,6 @@ class CancelChangeSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelChangeSetResponse) -> dict:
-    out: dict = {}
-    if "change_set_id" in value:
-        out["ChangeSetId"] = value["change_set_id"]
-    if "change_set_arn" in value:
-        out["ChangeSetArn"] = value["change_set_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CancelChangeSetResponse:
     out: CancelChangeSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeSetId") is not None:

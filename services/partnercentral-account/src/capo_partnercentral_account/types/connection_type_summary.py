@@ -19,25 +19,6 @@ class ConnectionTypeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectionTypeSummary) -> dict:
-    out: dict = {}
-    import capo_partnercentral_account.types.connection_type_status
-
-    out["Status"] = (
-        capo_partnercentral_account.types.connection_type_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_partnercentral_account.types.participant
-
-    out["OtherParticipant"] = (
-        capo_partnercentral_account.types.participant.serialize_aws_json_1_0(
-            value["other_participant"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConnectionTypeSummary:
     out: ConnectionTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

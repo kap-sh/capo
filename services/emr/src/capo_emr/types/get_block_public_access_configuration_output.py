@@ -21,27 +21,6 @@ class GetBlockPublicAccessConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlockPublicAccessConfigurationOutput) -> dict:
-    out: dict = {}
-    if "block_public_access_configuration" in value:
-        import capo_emr.types.block_public_access_configuration
-
-        out["BlockPublicAccessConfiguration"] = (
-            capo_emr.types.block_public_access_configuration.serialize_aws_json_1_1(
-                value["block_public_access_configuration"]
-            )
-        )
-    if "block_public_access_configuration_metadata" in value:
-        import capo_emr.types.block_public_access_configuration_metadata
-
-        out["BlockPublicAccessConfigurationMetadata"] = (
-            capo_emr.types.block_public_access_configuration_metadata.serialize_aws_json_1_1(
-                value["block_public_access_configuration_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBlockPublicAccessConfigurationOutput:
     out: GetBlockPublicAccessConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("BlockPublicAccessConfiguration") is not None:

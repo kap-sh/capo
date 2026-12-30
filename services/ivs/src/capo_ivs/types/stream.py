@@ -32,28 +32,6 @@ class Stream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Stream) -> dict:
-    out: dict = {}
-    if "channel_arn" in value:
-        out["channelArn"] = value["channel_arn"]
-    if "stream_id" in value:
-        out["streamId"] = value["stream_id"]
-    if "playback_url" in value:
-        out["playbackUrl"] = value["playback_url"]
-    if "start_time" in value:
-        import capo_ivs.types.stream_start_time
-
-        out["startTime"] = capo_ivs.types.stream_start_time.serialize_json(
-            value["start_time"]
-        )
-    if "state" in value:
-        out["state"] = value["state"]
-    if "health" in value:
-        out["health"] = value["health"]
-    out["viewerCount"] = value.get("viewer_count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> Stream:
     out: Stream = {}  # type: ignore[typeddict-item]
     if data.get("channelArn") is not None:

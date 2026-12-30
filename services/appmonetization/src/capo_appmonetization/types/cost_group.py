@@ -17,13 +17,6 @@ class CostGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CostGroup) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    out["cost"] = value["cost"]
-    return out
-
-
 def deserialize_json(data: dict) -> CostGroup:
     out: CostGroup = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

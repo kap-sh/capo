@@ -11,20 +11,6 @@ ClusterList: TypeAlias = list["capo_redshift.types.cluster.Cluster"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.cluster
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.cluster.serialize_query(
-            item, pairs, f"{prefix}.Cluster.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ClusterList:
     import capo_redshift.types.cluster
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> ClusterList:
     for child in el.findall("Cluster"):
         out.append(capo_redshift.types.cluster.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: ClusterList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.cluster
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.cluster.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ClusterList:

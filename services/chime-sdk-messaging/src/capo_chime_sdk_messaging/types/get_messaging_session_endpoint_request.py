@@ -17,16 +17,3 @@ class GetMessagingSessionEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: GetMessagingSessionEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMessagingSessionEndpointRequest:
-    out: GetMessagingSessionEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NetworkType") is not None:
-        import capo_chime_sdk_messaging.types.network_type
-
-        out["network_type"] = (
-            capo_chime_sdk_messaging.types.network_type.deserialize_json(
-                data["NetworkType"]
-            )
-        )
-    return out

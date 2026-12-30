@@ -11,15 +11,6 @@ ResiliencyPolicies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResiliencyPolicies) -> list:
-    import capo_resiliencehub.types.resiliency_policy
-
-    out: list = []
-    for item in value:
-        out.append(capo_resiliencehub.types.resiliency_policy.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ResiliencyPolicies:
     import capo_resiliencehub.types.resiliency_policy
 

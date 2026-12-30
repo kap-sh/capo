@@ -27,29 +27,6 @@ class KeyLastUsageData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KeyLastUsageData) -> dict:
-    out: dict = {}
-    if "operation" in value:
-        import capo_kms.types.key_last_usage_tracking_operation
-
-        out["Operation"] = (
-            capo_kms.types.key_last_usage_tracking_operation.serialize_aws_json_1_1(
-                value["operation"]
-            )
-        )
-    if "timestamp" in value:
-        import capo_kms.types.date_type
-
-        out["Timestamp"] = capo_kms.types.date_type.serialize_aws_json_1_1(
-            value["timestamp"]
-        )
-    if "cloud_trail_event_id" in value:
-        out["CloudTrailEventId"] = value["cloud_trail_event_id"]
-    if "kms_request_id" in value:
-        out["KmsRequestId"] = value["kms_request_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> KeyLastUsageData:
     out: KeyLastUsageData = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:

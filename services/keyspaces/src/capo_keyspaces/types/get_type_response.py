@@ -40,49 +40,6 @@ class GetTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetTypeResponse) -> dict:
-    out: dict = {}
-    out["keyspaceName"] = value["keyspace_name"]
-    out["typeName"] = value["type_name"]
-    if "field_definitions" in value:
-        import capo_keyspaces.types.field_list
-
-        out["fieldDefinitions"] = (
-            capo_keyspaces.types.field_list.serialize_aws_json_1_0(
-                value["field_definitions"]
-            )
-        )
-    if "last_modified_timestamp" in value:
-        import capo_keyspaces.types.timestamp
-
-        out["lastModifiedTimestamp"] = (
-            capo_keyspaces.types.timestamp.serialize_aws_json_1_0(
-                value["last_modified_timestamp"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "direct_referring_tables" in value:
-        import capo_keyspaces.types.table_name_list
-
-        out["directReferringTables"] = (
-            capo_keyspaces.types.table_name_list.serialize_aws_json_1_0(
-                value["direct_referring_tables"]
-            )
-        )
-    if "direct_parent_types" in value:
-        import capo_keyspaces.types.type_name_list
-
-        out["directParentTypes"] = (
-            capo_keyspaces.types.type_name_list.serialize_aws_json_1_0(
-                value["direct_parent_types"]
-            )
-        )
-    out["maxNestingDepth"] = value.get("max_nesting_depth", 0)
-    out["keyspaceArn"] = value["keyspace_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetTypeResponse:
     out: GetTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
@@ -139,43 +96,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetTypeResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTypeResponse) -> dict:
-    out: dict = {}
-    out["keyspaceName"] = value["keyspace_name"]
-    out["typeName"] = value["type_name"]
-    if "field_definitions" in value:
-        import capo_keyspaces.types.field_list
-
-        out["fieldDefinitions"] = capo_keyspaces.types.field_list.serialize_cbor(
-            value["field_definitions"]
-        )
-    if "last_modified_timestamp" in value:
-        import capo_keyspaces.types.timestamp
-
-        out["lastModifiedTimestamp"] = capo_keyspaces.types.timestamp.serialize_cbor(
-            value["last_modified_timestamp"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "direct_referring_tables" in value:
-        import capo_keyspaces.types.table_name_list
-
-        out["directReferringTables"] = (
-            capo_keyspaces.types.table_name_list.serialize_cbor(
-                value["direct_referring_tables"]
-            )
-        )
-    if "direct_parent_types" in value:
-        import capo_keyspaces.types.type_name_list
-
-        out["directParentTypes"] = capo_keyspaces.types.type_name_list.serialize_cbor(
-            value["direct_parent_types"]
-        )
-    out["maxNestingDepth"] = value.get("max_nesting_depth", 0)
-    out["keyspaceArn"] = value["keyspace_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetTypeResponse:
     out: GetTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:

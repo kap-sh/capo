@@ -13,19 +13,6 @@ class AZSyncState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AZSyncState) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_network_firewall.types.attachment
-
-        out["Attachment"] = (
-            capo_network_firewall.types.attachment.serialize_aws_json_1_0(
-                value["attachment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AZSyncState:
     out: AZSyncState = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_0(data: dict) -> AZSyncState:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AZSyncState) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_network_firewall.types.attachment
-
-        out["Attachment"] = capo_network_firewall.types.attachment.serialize_cbor(
-            value["attachment"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AZSyncState:
     out: AZSyncState = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:

@@ -25,27 +25,6 @@ class IdentityCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCertificate) -> dict:
-    out: dict = {}
-    if "from_address" in value:
-        out["FromAddress"] = value["from_address"]
-    if "status" in value:
-        import capo_sesv2.types.identity_certificate_status
-
-        out["Status"] = capo_sesv2.types.identity_certificate_status.serialize_json(
-            value["status"]
-        )
-    if "certificate_arn" in value:
-        out["CertificateArn"] = value["certificate_arn"]
-    if "certificate_expiry_time" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CertificateExpiryTime"] = capo_sesv2.types.timestamp.serialize_json(
-            value["certificate_expiry_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityCertificate:
     out: IdentityCertificate = {}  # type: ignore[typeddict-item]
     if data.get("FromAddress") is not None:

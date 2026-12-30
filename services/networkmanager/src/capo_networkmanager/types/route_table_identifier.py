@@ -47,26 +47,3 @@ def serialize_json(value: RouteTableIdentifier) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RouteTableIdentifier:
-    out: RouteTableIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("TransitGatewayRouteTableArn") is not None:
-        out["transit_gateway_route_table_arn"] = data["TransitGatewayRouteTableArn"]
-    if data.get("CoreNetworkSegmentEdge") is not None:
-        import capo_networkmanager.types.core_network_segment_edge_identifier
-
-        out["core_network_segment_edge"] = (
-            capo_networkmanager.types.core_network_segment_edge_identifier.deserialize_json(
-                data["CoreNetworkSegmentEdge"]
-            )
-        )
-    if data.get("CoreNetworkNetworkFunctionGroup") is not None:
-        import capo_networkmanager.types.core_network_network_function_group_identifier
-
-        out["core_network_network_function_group"] = (
-            capo_networkmanager.types.core_network_network_function_group_identifier.deserialize_json(
-                data["CoreNetworkNetworkFunctionGroup"]
-            )
-        )
-    return out

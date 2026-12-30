@@ -32,16 +32,3 @@ def serialize_json(value: GetPaymentIntentRequest) -> dict:
     out["paymentManagerArn"] = value["payment_manager_arn"]
     out["paymentIntentId"] = value["payment_intent_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetPaymentIntentRequest:
-    out: GetPaymentIntentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerArn") is not None:
-        out["payment_manager_arn"] = data["paymentManagerArn"]
-    else:
-        out["payment_manager_arn"] = ""
-    if data.get("paymentIntentId") is not None:
-        out["payment_intent_id"] = data["paymentIntentId"]
-    else:
-        out["payment_intent_id"] = ""
-    return out

@@ -19,21 +19,6 @@ class ListEndpointsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEndpointsOutput) -> dict:
-    out: dict = {}
-    if "endpoints" in value:
-        import capo_sagemaker.types.endpoint_summary_list
-
-        out["Endpoints"] = (
-            capo_sagemaker.types.endpoint_summary_list.serialize_aws_json_1_1(
-                value["endpoints"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEndpointsOutput:
     out: ListEndpointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Endpoints") is not None:

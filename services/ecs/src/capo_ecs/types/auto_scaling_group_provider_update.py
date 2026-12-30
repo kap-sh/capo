@@ -45,32 +45,3 @@ def serialize_aws_json_1_1(value: AutoScalingGroupProviderUpdate) -> dict:
             value["managed_draining"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AutoScalingGroupProviderUpdate:
-    out: AutoScalingGroupProviderUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("managedScaling") is not None:
-        import capo_ecs.types.managed_scaling
-
-        out["managed_scaling"] = (
-            capo_ecs.types.managed_scaling.deserialize_aws_json_1_1(
-                data["managedScaling"]
-            )
-        )
-    if data.get("managedTerminationProtection") is not None:
-        import capo_ecs.types.managed_termination_protection
-
-        out["managed_termination_protection"] = (
-            capo_ecs.types.managed_termination_protection.deserialize_aws_json_1_1(
-                data["managedTerminationProtection"]
-            )
-        )
-    if data.get("managedDraining") is not None:
-        import capo_ecs.types.managed_draining
-
-        out["managed_draining"] = (
-            capo_ecs.types.managed_draining.deserialize_aws_json_1_1(
-                data["managedDraining"]
-            )
-        )
-    return out

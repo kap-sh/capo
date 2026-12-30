@@ -10,14 +10,6 @@ class CreateConfigurationSetEventDestinationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateConfigurationSetEventDestinationResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> CreateConfigurationSetEventDestinationResponse:
     out: CreateConfigurationSetEventDestinationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -23,29 +23,6 @@ class DiffItems(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiffItems) -> dict:
-    out: dict = {}
-    if "source_only" in value:
-        import capo_opensearch.types.diff_item_name_list
-
-        out["SourceOnly"] = capo_opensearch.types.diff_item_name_list.serialize_json(
-            value["source_only"]
-        )
-    if "target_only" in value:
-        import capo_opensearch.types.diff_item_name_list
-
-        out["TargetOnly"] = capo_opensearch.types.diff_item_name_list.serialize_json(
-            value["target_only"]
-        )
-    if "diverged" in value:
-        import capo_opensearch.types.divergent_item_list
-
-        out["Diverged"] = capo_opensearch.types.divergent_item_list.serialize_json(
-            value["diverged"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DiffItems:
     out: DiffItems = {}  # type: ignore[typeddict-item]
     if data.get("SourceOnly") is not None:

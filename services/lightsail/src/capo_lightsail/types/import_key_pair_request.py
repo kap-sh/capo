@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: ImportKeyPairRequest) -> dict:
     out["keyPairName"] = value["key_pair_name"]
     out["publicKeyBase64"] = value["public_key_base64"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ImportKeyPairRequest:
-    out: ImportKeyPairRequest = {}  # type: ignore[typeddict-item]
-    if data.get("keyPairName") is not None:
-        out["key_pair_name"] = data["keyPairName"]
-    else:
-        out["key_pair_name"] = ""
-    if data.get("publicKeyBase64") is not None:
-        out["public_key_base64"] = data["publicKeyBase64"]
-    else:
-        out["public_key_base64"] = ""
-    return out

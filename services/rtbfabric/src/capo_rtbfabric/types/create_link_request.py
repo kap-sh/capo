@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rtbfabric.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rtbfabric.types.gateway_id
     import capo_rtbfabric.types.link_attributes
@@ -56,39 +54,4 @@ def serialize_json(value: CreateLinkRequest) -> dict:
     )
     if "timeout_in_millis" in value:
         out["timeoutInMillis"] = value["timeout_in_millis"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateLinkRequest:
-    out: CreateLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("peerGatewayId") is not None:
-        out["peer_gateway_id"] = data["peerGatewayId"]
-    else:
-        out["peer_gateway_id"] = ""
-    if data.get("attributes") is not None:
-        import capo_rtbfabric.types.link_attributes
-
-        out["attributes"] = capo_rtbfabric.types.link_attributes.deserialize_json(
-            data["attributes"]
-        )
-    if data.get("httpResponderAllowed") is not None:
-        out["http_responder_allowed"] = data["httpResponderAllowed"]
-    if data.get("tags") is not None:
-        import capo_rtbfabric.types.tags_map
-
-        out["tags"] = capo_rtbfabric.types.tags_map.deserialize_json(data["tags"])
-    if data.get("logSettings") is not None:
-        import capo_rtbfabric.types.link_log_settings
-
-        out["log_settings"] = capo_rtbfabric.types.link_log_settings.deserialize_json(
-            data["logSettings"]
-        )
-    else:
-        raise DeserializationError("CreateLinkRequest.log_settings required")
-    if data.get("timeoutInMillis") is not None:
-        out["timeout_in_millis"] = data["timeoutInMillis"]
     return out

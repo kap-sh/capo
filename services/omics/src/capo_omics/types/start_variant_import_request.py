@@ -48,34 +48,3 @@ def serialize_json(value: StartVariantImportRequest) -> dict:
             value["annotation_fields"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartVariantImportRequest:
-    out: StartVariantImportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("destinationName") is not None:
-        out["destination_name"] = data["destinationName"]
-    else:
-        out["destination_name"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("items") is not None:
-        import capo_omics.types.variant_import_item_sources
-
-        out["items"] = capo_omics.types.variant_import_item_sources.deserialize_json(
-            data["items"]
-        )
-    else:
-        out["items"] = []
-    if data.get("runLeftNormalization") is not None:
-        out["run_left_normalization"] = data["runLeftNormalization"]
-    if data.get("annotationFields") is not None:
-        import capo_omics.types.annotation_field_map
-
-        out["annotation_fields"] = (
-            capo_omics.types.annotation_field_map.deserialize_json(
-                data["annotationFields"]
-            )
-        )
-    return out

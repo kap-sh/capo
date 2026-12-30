@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteConfigurationAggregatorRequest) -> dict:
     out: dict = {}
     out["ConfigurationAggregatorName"] = value["configuration_aggregator_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteConfigurationAggregatorRequest:
-    out: DeleteConfigurationAggregatorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationAggregatorName") is not None:
-        out["configuration_aggregator_name"] = data["ConfigurationAggregatorName"]
-    else:
-        out["configuration_aggregator_name"] = ""
-    return out

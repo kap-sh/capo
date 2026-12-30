@@ -29,26 +29,6 @@ def serialize_json(value: MedicalScribeSessionControlEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MedicalScribeSessionControlEvent:
-    out: MedicalScribeSessionControlEvent = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_transcribe_streaming.types.medical_scribe_session_control_event_type
-
-        out["type"] = (
-            capo_transcribe_streaming.types.medical_scribe_session_control_event_type.deserialize_json(
-                data["Type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_transcribe_streaming.types.medical_scribe_session_control_event_type.MedicalScribeSessionControlEventType",
-            "",
-        )
-    return out
-
-
 def serialize_event_json(value: MedicalScribeSessionControlEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -58,12 +38,3 @@ def serialize_event_json(value: MedicalScribeSessionControlEvent) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> MedicalScribeSessionControlEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: MedicalScribeSessionControlEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out

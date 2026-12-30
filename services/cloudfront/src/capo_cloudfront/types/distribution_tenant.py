@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.boolean
@@ -45,58 +45,6 @@ class DistributionTenant(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DistributionTenant, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "id" in value:
-        SubElement(el, "Id").text = str(value["id"])
-    if "distribution_id" in value:
-        SubElement(el, "DistributionId").text = str(value["distribution_id"])
-    if "name" in value:
-        SubElement(el, "Name").text = str(value["name"])
-    if "arn" in value:
-        SubElement(el, "Arn").text = str(value["arn"])
-    if "domains" in value:
-        import capo_cloudfront.types.domain_result_list
-
-        capo_cloudfront.types.domain_result_list.serialize_xml(
-            value["domains"], el, "Domains"
-        )
-    if "tags" in value:
-        import capo_cloudfront.types.tags
-
-        capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
-    if "customizations" in value:
-        import capo_cloudfront.types.customizations
-
-        capo_cloudfront.types.customizations.serialize_xml(
-            value["customizations"], el, "Customizations"
-        )
-    if "parameters" in value:
-        import capo_cloudfront.types.parameters
-
-        capo_cloudfront.types.parameters.serialize_xml(
-            value["parameters"], el, "Parameters"
-        )
-    if "connection_group_id" in value:
-        SubElement(el, "ConnectionGroupId").text = str(value["connection_group_id"])
-    if "created_time" in value:
-        import capo_cloudfront.types.timestamp
-
-        capo_cloudfront.types.timestamp.serialize_xml(
-            value["created_time"], el, "CreatedTime"
-        )
-    if "last_modified_time" in value:
-        import capo_cloudfront.types.timestamp
-
-        capo_cloudfront.types.timestamp.serialize_xml(
-            value["last_modified_time"], el, "LastModifiedTime"
-        )
-    if "enabled" in value:
-        SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
-    if "status" in value:
-        SubElement(el, "Status").text = str(value["status"])
-
-
 def deserialize_xml(el: Element) -> DistributionTenant:
     out: DistributionTenant = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

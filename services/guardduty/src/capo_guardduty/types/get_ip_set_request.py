@@ -20,14 +20,3 @@ class GetIPSetRequest(TypedDict, closed=True):
 def serialize_json(value: GetIPSetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIPSetRequest:
-    out: GetIPSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("IpSetId") is not None:
-        out["ip_set_id"] = data["IpSetId"]
-    return out

@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: UpdateApplicationPortalOptions) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateApplicationPortalOptions:
-    out: UpdateApplicationPortalOptions = {}  # type: ignore[typeddict-item]
-    if data.get("SignInOptions") is not None:
-        import capo_sso_admin.types.sign_in_options
-
-        out["sign_in_options"] = (
-            capo_sso_admin.types.sign_in_options.deserialize_aws_json_1_1(
-                data["SignInOptions"]
-            )
-        )
-    return out

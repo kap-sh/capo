@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteAccessControlRuleRequest) -> dict:
     out["OrganizationId"] = value["organization_id"]
     out["Name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAccessControlRuleRequest:
-    out: DeleteAccessControlRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

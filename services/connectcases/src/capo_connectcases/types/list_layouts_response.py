@@ -17,18 +17,6 @@ class ListLayoutsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLayoutsResponse) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.layout_summary_list
-
-    out["layouts"] = capo_connectcases.types.layout_summary_list.serialize_json(
-        value["layouts"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLayoutsResponse:
     out: ListLayoutsResponse = {}  # type: ignore[typeddict-item]
     if data.get("layouts") is not None:

@@ -41,66 +41,6 @@ class Insight(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Insight) -> dict:
-    out: dict = {}
-    out["InsightId"] = value["insight_id"]
-    if "insight_type" in value:
-        out["InsightType"] = value["insight_type"]
-    if "context" in value:
-        import capo_pi.types.context_type
-
-        out["Context"] = capo_pi.types.context_type.serialize_aws_json_1_1(
-            value["context"]
-        )
-    if "start_time" in value:
-        import capo_pi.types.iso_timestamp
-
-        out["StartTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_pi.types.iso_timestamp
-
-        out["EndTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "severity" in value:
-        import capo_pi.types.severity
-
-        out["Severity"] = capo_pi.types.severity.serialize_aws_json_1_1(
-            value["severity"]
-        )
-    if "supporting_insights" in value:
-        import capo_pi.types.insight_list
-
-        out["SupportingInsights"] = capo_pi.types.insight_list.serialize_aws_json_1_1(
-            value["supporting_insights"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "recommendations" in value:
-        import capo_pi.types.recommendation_list
-
-        out["Recommendations"] = (
-            capo_pi.types.recommendation_list.serialize_aws_json_1_1(
-                value["recommendations"]
-            )
-        )
-    if "insight_data" in value:
-        import capo_pi.types.data_list
-
-        out["InsightData"] = capo_pi.types.data_list.serialize_aws_json_1_1(
-            value["insight_data"]
-        )
-    if "baseline_data" in value:
-        import capo_pi.types.data_list
-
-        out["BaselineData"] = capo_pi.types.data_list.serialize_aws_json_1_1(
-            value["baseline_data"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:
@@ -167,58 +107,6 @@ def deserialize_aws_json_1_1(data: dict) -> Insight:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Insight) -> dict:
-    out: dict = {}
-    out["InsightId"] = value["insight_id"]
-    if "insight_type" in value:
-        out["InsightType"] = value["insight_type"]
-    if "context" in value:
-        import capo_pi.types.context_type
-
-        out["Context"] = capo_pi.types.context_type.serialize_cbor(value["context"])
-    if "start_time" in value:
-        import capo_pi.types.iso_timestamp
-
-        out["StartTime"] = capo_pi.types.iso_timestamp.serialize_cbor(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_pi.types.iso_timestamp
-
-        out["EndTime"] = capo_pi.types.iso_timestamp.serialize_cbor(value["end_time"])
-    if "severity" in value:
-        import capo_pi.types.severity
-
-        out["Severity"] = capo_pi.types.severity.serialize_cbor(value["severity"])
-    if "supporting_insights" in value:
-        import capo_pi.types.insight_list
-
-        out["SupportingInsights"] = capo_pi.types.insight_list.serialize_cbor(
-            value["supporting_insights"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "recommendations" in value:
-        import capo_pi.types.recommendation_list
-
-        out["Recommendations"] = capo_pi.types.recommendation_list.serialize_cbor(
-            value["recommendations"]
-        )
-    if "insight_data" in value:
-        import capo_pi.types.data_list
-
-        out["InsightData"] = capo_pi.types.data_list.serialize_cbor(
-            value["insight_data"]
-        )
-    if "baseline_data" in value:
-        import capo_pi.types.data_list
-
-        out["BaselineData"] = capo_pi.types.data_list.serialize_cbor(
-            value["baseline_data"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:

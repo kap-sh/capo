@@ -21,27 +21,6 @@ class GetContainerServiceMetricDataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContainerServiceMetricDataResult) -> dict:
-    out: dict = {}
-    if "metric_name" in value:
-        import capo_lightsail.types.container_service_metric_name
-
-        out["metricName"] = (
-            capo_lightsail.types.container_service_metric_name.serialize_aws_json_1_1(
-                value["metric_name"]
-            )
-        )
-    if "metric_data" in value:
-        import capo_lightsail.types.metric_datapoint_list
-
-        out["metricData"] = (
-            capo_lightsail.types.metric_datapoint_list.serialize_aws_json_1_1(
-                value["metric_data"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContainerServiceMetricDataResult:
     out: GetContainerServiceMetricDataResult = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:

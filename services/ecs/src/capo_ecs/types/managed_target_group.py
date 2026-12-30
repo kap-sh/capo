@@ -29,28 +29,6 @@ class ManagedTargetGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedTargetGroup) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    import capo_ecs.types.managed_resource_status
-
-    out["status"] = capo_ecs.types.managed_resource_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_ecs.types.timestamp
-
-    out["updatedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-        value["updated_at"]
-    )
-    out["healthCheckPath"] = value["health_check_path"]
-    out["healthCheckPort"] = value.get("health_check_port", 0)
-    out["port"] = value.get("port", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedTargetGroup:
     out: ManagedTargetGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -20,29 +20,6 @@ class AnomalyObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnomalyObject) -> dict:
-    out: dict = {}
-    if "profile_type" in value:
-        import capo_guardduty.types.profile_type
-
-        out["profileType"] = capo_guardduty.types.profile_type.serialize_json(
-            value["profile_type"]
-        )
-    if "profile_subtype" in value:
-        import capo_guardduty.types.profile_subtype
-
-        out["profileSubtype"] = capo_guardduty.types.profile_subtype.serialize_json(
-            value["profile_subtype"]
-        )
-    if "observations" in value:
-        import capo_guardduty.types.observations
-
-        out["observations"] = capo_guardduty.types.observations.serialize_json(
-            value["observations"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnomalyObject:
     out: AnomalyObject = {}  # type: ignore[typeddict-item]
     if data.get("profileType") is not None:

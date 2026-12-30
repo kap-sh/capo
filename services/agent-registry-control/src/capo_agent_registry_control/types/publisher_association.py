@@ -32,21 +32,6 @@ class PublisherAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublisherAssociation) -> dict:
-    out: dict = {}
-    out["recordArn"] = value["record_arn"]
-    out["publicIdentifier"] = value["public_identifier"]
-    out["publisher"] = value["publisher"]
-    import capo_agent_registry_control.types.association_status
-
-    out["status"] = capo_agent_registry_control.types.association_status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> PublisherAssociation:
     out: PublisherAssociation = {}  # type: ignore[typeddict-item]
     if data.get("recordArn") is not None:

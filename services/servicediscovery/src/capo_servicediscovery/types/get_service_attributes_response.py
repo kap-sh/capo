@@ -16,19 +16,6 @@ class GetServiceAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetServiceAttributesResponse) -> dict:
-    out: dict = {}
-    if "service_attributes" in value:
-        import capo_servicediscovery.types.service_attributes
-
-        out["ServiceAttributes"] = (
-            capo_servicediscovery.types.service_attributes.serialize_aws_json_1_1(
-                value["service_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetServiceAttributesResponse:
     out: GetServiceAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceAttributes") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetServiceAttributesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetServiceAttributesResponse) -> dict:
-    out: dict = {}
-    if "service_attributes" in value:
-        import capo_servicediscovery.types.service_attributes
-
-        out["ServiceAttributes"] = (
-            capo_servicediscovery.types.service_attributes.serialize_cbor(
-                value["service_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetServiceAttributesResponse:
     out: GetServiceAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceAttributes") is not None:

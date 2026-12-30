@@ -30,18 +30,3 @@ def serialize_aws_json_1_1(value: DescribeJobSchemaVersionRequest) -> dict:
     if "job_config_schema_version" in value:
         out["JobConfigSchemaVersion"] = value["job_config_schema_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeJobSchemaVersionRequest:
-    out: DescribeJobSchemaVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobCategory") is not None:
-        import capo_sagemaker.types.job_category
-
-        out["job_category"] = (
-            capo_sagemaker.types.job_category.deserialize_aws_json_1_1(
-                data["JobCategory"]
-            )
-        )
-    if data.get("JobConfigSchemaVersion") is not None:
-        out["job_config_schema_version"] = data["JobConfigSchemaVersion"]
-    return out

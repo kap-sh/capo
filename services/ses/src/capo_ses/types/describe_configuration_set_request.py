@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.configuration_set_attribute_list
     import capo_ses.types.configuration_set_name
@@ -36,22 +34,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}ConfigurationSetAttributeNames",
         )
-
-
-def deserialize_query(el: Element) -> DescribeConfigurationSetRequest:
-    out: DescribeConfigurationSetRequest = {}  # type: ignore[typeddict-item]
-    child_configuration_set_name = el.find("ConfigurationSetName")
-    if child_configuration_set_name is not None:
-        out["configuration_set_name"] = str(child_configuration_set_name.text or "")
-    else:
-        out["configuration_set_name"] = ""
-    child_configuration_set_attribute_names = el.find("ConfigurationSetAttributeNames")
-    if child_configuration_set_attribute_names is not None:
-        import capo_ses.types.configuration_set_attribute_list
-
-        out["configuration_set_attribute_names"] = (
-            capo_ses.types.configuration_set_attribute_list.deserialize_query(
-                child_configuration_set_attribute_names
-            )
-        )
-    return out

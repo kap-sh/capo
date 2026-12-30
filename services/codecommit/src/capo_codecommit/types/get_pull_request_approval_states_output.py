@@ -14,17 +14,6 @@ class GetPullRequestApprovalStatesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPullRequestApprovalStatesOutput) -> dict:
-    out: dict = {}
-    if "approvals" in value:
-        import capo_codecommit.types.approval_list
-
-        out["approvals"] = capo_codecommit.types.approval_list.serialize_aws_json_1_1(
-            value["approvals"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPullRequestApprovalStatesOutput:
     out: GetPullRequestApprovalStatesOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvals") is not None:

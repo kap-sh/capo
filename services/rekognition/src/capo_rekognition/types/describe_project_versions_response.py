@@ -21,21 +21,6 @@ class DescribeProjectVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeProjectVersionsResponse) -> dict:
-    out: dict = {}
-    if "project_version_descriptions" in value:
-        import capo_rekognition.types.project_version_descriptions
-
-        out["ProjectVersionDescriptions"] = (
-            capo_rekognition.types.project_version_descriptions.serialize_aws_json_1_1(
-                value["project_version_descriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeProjectVersionsResponse:
     out: DescribeProjectVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProjectVersionDescriptions") is not None:

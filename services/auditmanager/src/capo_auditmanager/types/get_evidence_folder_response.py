@@ -16,19 +16,6 @@ class GetEvidenceFolderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEvidenceFolderResponse) -> dict:
-    out: dict = {}
-    if "evidence_folder" in value:
-        import capo_auditmanager.types.assessment_evidence_folder
-
-        out["evidenceFolder"] = (
-            capo_auditmanager.types.assessment_evidence_folder.serialize_json(
-                value["evidence_folder"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEvidenceFolderResponse:
     out: GetEvidenceFolderResponse = {}  # type: ignore[typeddict-item]
     if data.get("evidenceFolder") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StatementProperties) -> dict:
     out: dict = {}
     out["Definition"] = value["definition"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StatementProperties:
-    out: StatementProperties = {}  # type: ignore[typeddict-item]
-    if data.get("Definition") is not None:
-        out["definition"] = data["Definition"]
-    else:
-        out["definition"] = ""
-    return out

@@ -14,13 +14,6 @@ class GenerateMobileSdkReleaseUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateMobileSdkReleaseUrlResponse) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GenerateMobileSdkReleaseUrlResponse:
     out: GenerateMobileSdkReleaseUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

@@ -48,52 +48,6 @@ class ScalingPlan(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingPlan) -> dict:
-    out: dict = {}
-    out["ScalingPlanName"] = value["scaling_plan_name"]
-    out["ScalingPlanVersion"] = value["scaling_plan_version"]
-    import capo_auto_scaling_plans.types.application_source
-
-    out["ApplicationSource"] = (
-        capo_auto_scaling_plans.types.application_source.serialize_aws_json_1_1(
-            value["application_source"]
-        )
-    )
-    import capo_auto_scaling_plans.types.scaling_instructions
-
-    out["ScalingInstructions"] = (
-        capo_auto_scaling_plans.types.scaling_instructions.serialize_aws_json_1_1(
-            value["scaling_instructions"]
-        )
-    )
-    import capo_auto_scaling_plans.types.scaling_plan_status_code
-
-    out["StatusCode"] = (
-        capo_auto_scaling_plans.types.scaling_plan_status_code.serialize_aws_json_1_1(
-            value["status_code"]
-        )
-    )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "status_start_time" in value:
-        import capo_auto_scaling_plans.types.timestamp_type
-
-        out["StatusStartTime"] = (
-            capo_auto_scaling_plans.types.timestamp_type.serialize_aws_json_1_1(
-                value["status_start_time"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_auto_scaling_plans.types.timestamp_type
-
-        out["CreationTime"] = (
-            capo_auto_scaling_plans.types.timestamp_type.serialize_aws_json_1_1(
-                value["creation_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScalingPlan:
     out: ScalingPlan = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPlanName") is not None:

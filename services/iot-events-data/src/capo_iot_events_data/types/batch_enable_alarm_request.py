@@ -24,18 +24,3 @@ def serialize_json(value: BatchEnableAlarmRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchEnableAlarmRequest:
-    out: BatchEnableAlarmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("enableActionRequests") is not None:
-        import capo_iot_events_data.types.enable_alarm_action_requests
-
-        out["enable_action_requests"] = (
-            capo_iot_events_data.types.enable_alarm_action_requests.deserialize_json(
-                data["enableActionRequests"]
-            )
-        )
-    else:
-        out["enable_action_requests"] = []
-    return out

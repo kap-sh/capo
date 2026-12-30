@@ -27,27 +27,6 @@ class KxNode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxNode) -> dict:
-    out: dict = {}
-    if "node_id" in value:
-        out["nodeId"] = value["node_id"]
-    if "availability_zone_id" in value:
-        out["availabilityZoneId"] = value["availability_zone_id"]
-    if "launch_time" in value:
-        import capo_finspace.types.timestamp
-
-        out["launchTime"] = capo_finspace.types.timestamp.serialize_json(
-            value["launch_time"]
-        )
-    if "status" in value:
-        import capo_finspace.types.kx_node_status
-
-        out["status"] = capo_finspace.types.kx_node_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KxNode:
     out: KxNode = {}  # type: ignore[typeddict-item]
     if data.get("nodeId") is not None:

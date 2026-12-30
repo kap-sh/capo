@@ -38,47 +38,6 @@ class RegionalEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionalEndpoint) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    import capo_lambda_web.types.auth_type
-
-    out["authType"] = capo_lambda_web.types.auth_type.serialize_json(value["auth_type"])
-    import capo_lambda_web.types.revision_weight_list
-
-    out["revisionWeights"] = capo_lambda_web.types.revision_weight_list.serialize_json(
-        value["revision_weights"]
-    )
-    if "scaling_config" in value:
-        import capo_lambda_web.types.scaling_config
-
-        out["scalingConfig"] = capo_lambda_web.types.scaling_config.serialize_json(
-            value["scaling_config"]
-        )
-    if "throttle_config" in value:
-        import capo_lambda_web.types.throttle_config
-
-        out["throttleConfig"] = capo_lambda_web.types.throttle_config.serialize_json(
-            value["throttle_config"]
-        )
-    import capo_lambda_web.types.endpoint_state
-
-    out["state"] = capo_lambda_web.types.endpoint_state.serialize_json(value["state"])
-    out["stateReason"] = value["state_reason"]
-    if "update_status" in value:
-        import capo_lambda_web.types.endpoint_update_status
-
-        out["updateStatus"] = (
-            capo_lambda_web.types.endpoint_update_status.serialize_json(
-                value["update_status"]
-            )
-        )
-    if "update_status_reason" in value:
-        out["updateStatusReason"] = value["update_status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegionalEndpoint:
     out: RegionalEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:

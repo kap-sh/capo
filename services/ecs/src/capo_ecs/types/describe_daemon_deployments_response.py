@@ -19,25 +19,6 @@ class DescribeDaemonDeploymentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDaemonDeploymentsResponse) -> dict:
-    out: dict = {}
-    if "failures" in value:
-        import capo_ecs.types.failures
-
-        out["failures"] = capo_ecs.types.failures.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    if "daemon_deployments" in value:
-        import capo_ecs.types.daemon_deployment_list
-
-        out["daemonDeployments"] = (
-            capo_ecs.types.daemon_deployment_list.serialize_aws_json_1_1(
-                value["daemon_deployments"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDaemonDeploymentsResponse:
     out: DescribeDaemonDeploymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("failures") is not None:

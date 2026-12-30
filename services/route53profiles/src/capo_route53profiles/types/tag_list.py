@@ -16,14 +16,3 @@ def serialize_json(value: TagList) -> list:
     for item in value:
         out.append(capo_route53profiles.types.tag.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TagList:
-    import capo_route53profiles.types.tag
-
-    out: TagList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_route53profiles.types.tag.deserialize_json(item))
-    return out

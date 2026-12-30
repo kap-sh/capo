@@ -40,20 +40,3 @@ def serialize_aws_json_1_1(value: LookupDeveloperIdentityInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> LookupDeveloperIdentityInput:
-    out: LookupDeveloperIdentityInput = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    if data.get("IdentityId") is not None:
-        out["identity_id"] = data["IdentityId"]
-    if data.get("DeveloperUserIdentifier") is not None:
-        out["developer_user_identifier"] = data["DeveloperUserIdentifier"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

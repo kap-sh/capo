@@ -14,16 +14,6 @@ class DescribeInsightDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInsightDetailsResponse) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.insight_field_list
-
-    out["Fields"] = capo_opensearch.types.insight_field_list.serialize_json(
-        value["fields"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeInsightDetailsResponse:
     out: DescribeInsightDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Fields") is not None:

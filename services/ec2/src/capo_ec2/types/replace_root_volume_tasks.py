@@ -13,19 +13,6 @@ ReplaceRootVolumeTasks: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ReplaceRootVolumeTasks, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.replace_root_volume_task
-
-        capo_ec2.types.replace_root_volume_task.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ReplaceRootVolumeTasks:
     import capo_ec2.types.replace_root_volume_task
 

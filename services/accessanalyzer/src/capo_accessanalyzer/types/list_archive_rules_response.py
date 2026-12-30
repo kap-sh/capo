@@ -17,18 +17,6 @@ class ListArchiveRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListArchiveRulesResponse) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.archive_rules_list
-
-    out["archiveRules"] = capo_accessanalyzer.types.archive_rules_list.serialize_json(
-        value["archive_rules"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListArchiveRulesResponse:
     out: ListArchiveRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("archiveRules") is not None:

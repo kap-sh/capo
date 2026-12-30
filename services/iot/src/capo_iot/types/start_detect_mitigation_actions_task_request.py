@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot.types.client_request_token
     import capo_iot.types.detect_mitigation_actions_task_target
@@ -66,51 +64,4 @@ def serialize_json(value: StartDetectMitigationActionsTaskRequest) -> dict:
     if "include_suppressed_alerts" in value:
         out["includeSuppressedAlerts"] = value["include_suppressed_alerts"]
     out["clientRequestToken"] = value["client_request_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartDetectMitigationActionsTaskRequest:
-    out: StartDetectMitigationActionsTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    else:
-        out["task_id"] = ""
-    if data.get("target") is not None:
-        import capo_iot.types.detect_mitigation_actions_task_target
-
-        out["target"] = (
-            capo_iot.types.detect_mitigation_actions_task_target.deserialize_json(
-                data["target"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartDetectMitigationActionsTaskRequest.target required"
-        )
-    if data.get("actions") is not None:
-        import capo_iot.types.detect_mitigation_actions_to_execute_list
-
-        out["actions"] = (
-            capo_iot.types.detect_mitigation_actions_to_execute_list.deserialize_json(
-                data["actions"]
-            )
-        )
-    else:
-        out["actions"] = []
-    if data.get("violationEventOccurrenceRange") is not None:
-        import capo_iot.types.violation_event_occurrence_range
-
-        out["violation_event_occurrence_range"] = (
-            capo_iot.types.violation_event_occurrence_range.deserialize_json(
-                data["violationEventOccurrenceRange"]
-            )
-        )
-    if data.get("includeOnlyActiveViolations") is not None:
-        out["include_only_active_violations"] = data["includeOnlyActiveViolations"]
-    if data.get("includeSuppressedAlerts") is not None:
-        out["include_suppressed_alerts"] = data["includeSuppressedAlerts"]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    else:
-        out["client_request_token"] = ""
     return out

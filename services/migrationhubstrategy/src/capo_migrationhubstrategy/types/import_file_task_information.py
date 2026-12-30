@@ -53,43 +53,6 @@ class ImportFileTaskInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportFileTaskInformation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "start_time" in value:
-        import capo_migrationhubstrategy.types.time_stamp
-
-        out["startTime"] = capo_migrationhubstrategy.types.time_stamp.serialize_json(
-            value["start_time"]
-        )
-    if "input_s3_bucket" in value:
-        out["inputS3Bucket"] = value["input_s3_bucket"]
-    if "input_s3_key" in value:
-        out["inputS3Key"] = value["input_s3_key"]
-    if "status_report_s3_bucket" in value:
-        out["statusReportS3Bucket"] = value["status_report_s3_bucket"]
-    if "status_report_s3_key" in value:
-        out["statusReportS3Key"] = value["status_report_s3_key"]
-    if "completion_time" in value:
-        import capo_migrationhubstrategy.types.time_stamp
-
-        out["completionTime"] = (
-            capo_migrationhubstrategy.types.time_stamp.serialize_json(
-                value["completion_time"]
-            )
-        )
-    if "number_of_records_success" in value:
-        out["numberOfRecordsSuccess"] = value["number_of_records_success"]
-    if "number_of_records_failed" in value:
-        out["numberOfRecordsFailed"] = value["number_of_records_failed"]
-    if "import_name" in value:
-        out["importName"] = value["import_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportFileTaskInformation:
     out: ImportFileTaskInformation = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

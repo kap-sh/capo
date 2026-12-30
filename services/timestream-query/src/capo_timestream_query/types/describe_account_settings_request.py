@@ -11,8 +11,3 @@ class DescribeAccountSettingsRequest(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: DescribeAccountSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeAccountSettingsRequest:
-    out: DescribeAccountSettingsRequest = {}  # type: ignore[typeddict-item]
-    return out

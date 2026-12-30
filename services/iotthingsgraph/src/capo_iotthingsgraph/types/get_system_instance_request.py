@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetSystemInstanceRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSystemInstanceRequest:
-    out: GetSystemInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

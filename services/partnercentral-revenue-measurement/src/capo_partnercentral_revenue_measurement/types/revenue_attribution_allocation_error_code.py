@@ -14,9 +14,5 @@ RevenueAttributionAllocationErrorCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueAttributionAllocationErrorCode) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> RevenueAttributionAllocationErrorCode:
     return cast(RevenueAttributionAllocationErrorCode, data)

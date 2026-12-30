@@ -38,27 +38,6 @@ def serialize_json(value: CreateMembersRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMembersRequest:
-    out: CreateMembersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("Message") is not None:
-        out["message"] = data["Message"]
-    if data.get("DisableEmailNotification") is not None:
-        out["disable_email_notification"] = data["DisableEmailNotification"]
-    if data.get("Accounts") is not None:
-        import capo_detective.types.account_list
-
-        out["accounts"] = capo_detective.types.account_list.deserialize_json(
-            data["Accounts"]
-        )
-    else:
-        out["accounts"] = []
-    return out
-
-
 def redact_sensitive(value: CreateMembersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:

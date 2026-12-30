@@ -11,9 +11,5 @@ RecommendationActionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationActionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RecommendationActionStatus:
     return cast(RecommendationActionStatus, data)

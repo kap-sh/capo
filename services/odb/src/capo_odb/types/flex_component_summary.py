@@ -35,41 +35,6 @@ class FlexComponentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FlexComponentSummary) -> dict:
-    out: dict = {}
-    if "available_core_count" in value:
-        out["availableCoreCount"] = value["available_core_count"]
-    if "available_db_storage_in_g_bs" in value:
-        out["availableDbStorageInGBs"] = value["available_db_storage_in_g_bs"]
-    if "available_local_storage_in_g_bs" in value:
-        out["availableLocalStorageInGBs"] = value["available_local_storage_in_g_bs"]
-    if "available_memory_in_g_bs" in value:
-        out["availableMemoryInGBs"] = value["available_memory_in_g_bs"]
-    if "compute_model" in value:
-        import capo_odb.types.compute_model
-
-        out["computeModel"] = capo_odb.types.compute_model.serialize_aws_json_1_0(
-            value["compute_model"]
-        )
-    if "description_summary" in value:
-        out["descriptionSummary"] = value["description_summary"]
-    if "hardware_type" in value:
-        import capo_odb.types.hardware_type
-
-        out["hardwareType"] = capo_odb.types.hardware_type.serialize_aws_json_1_0(
-            value["hardware_type"]
-        )
-    if "minimum_core_count" in value:
-        out["minimumCoreCount"] = value["minimum_core_count"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "runtime_minimum_core_count" in value:
-        out["runtimeMinimumCoreCount"] = value["runtime_minimum_core_count"]
-    if "shape" in value:
-        out["shape"] = value["shape"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FlexComponentSummary:
     out: FlexComponentSummary = {}  # type: ignore[typeddict-item]
     if data.get("availableCoreCount") is not None:

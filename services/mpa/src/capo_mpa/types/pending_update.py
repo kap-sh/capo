@@ -42,53 +42,6 @@ class PendingUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingUpdate) -> dict:
-    out: dict = {}
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "approval_strategy" in value:
-        import capo_mpa.types.approval_strategy_response
-
-        out["ApprovalStrategy"] = (
-            capo_mpa.types.approval_strategy_response.serialize_json(
-                value["approval_strategy"]
-            )
-        )
-    if "number_of_approvers" in value:
-        out["NumberOfApprovers"] = value["number_of_approvers"]
-    if "status" in value:
-        import capo_mpa.types.approval_team_status
-
-        out["Status"] = capo_mpa.types.approval_team_status.serialize_json(
-            value["status"]
-        )
-    if "status_code" in value:
-        import capo_mpa.types.approval_team_status_code
-
-        out["StatusCode"] = capo_mpa.types.approval_team_status_code.serialize_json(
-            value["status_code"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "approvers" in value:
-        import capo_mpa.types.get_approval_team_response_approvers
-
-        out["Approvers"] = (
-            capo_mpa.types.get_approval_team_response_approvers.serialize_json(
-                value["approvers"]
-            )
-        )
-    if "update_initiation_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["UpdateInitiationTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["update_initiation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PendingUpdate:
     out: PendingUpdate = {}  # type: ignore[typeddict-item]
     if data.get("VersionId") is not None:

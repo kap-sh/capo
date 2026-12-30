@@ -22,23 +22,6 @@ class UpdateProjectVisibilityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProjectVisibilityOutput) -> dict:
-    out: dict = {}
-    if "project_arn" in value:
-        out["projectArn"] = value["project_arn"]
-    if "public_project_alias" in value:
-        out["publicProjectAlias"] = value["public_project_alias"]
-    if "project_visibility" in value:
-        import capo_codebuild.types.project_visibility_type
-
-        out["projectVisibility"] = (
-            capo_codebuild.types.project_visibility_type.serialize_aws_json_1_1(
-                value["project_visibility"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateProjectVisibilityOutput:
     out: UpdateProjectVisibilityOutput = {}  # type: ignore[typeddict-item]
     if data.get("projectArn") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateProjectVisibilityOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProjectVisibilityOutput) -> dict:
-    out: dict = {}
-    if "project_arn" in value:
-        out["projectArn"] = value["project_arn"]
-    if "public_project_alias" in value:
-        out["publicProjectAlias"] = value["public_project_alias"]
-    if "project_visibility" in value:
-        import capo_codebuild.types.project_visibility_type
-
-        out["projectVisibility"] = (
-            capo_codebuild.types.project_visibility_type.serialize_cbor(
-                value["project_visibility"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateProjectVisibilityOutput:
     out: UpdateProjectVisibilityOutput = {}  # type: ignore[typeddict-item]
     if data.get("projectArn") is not None:

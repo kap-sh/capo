@@ -68,36 +68,3 @@ def serialize_json(value: UpdateFuotaTaskRequest) -> dict:
     if "descriptor" in value:
         out["Descriptor"] = value["descriptor"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFuotaTaskRequest:
-    out: UpdateFuotaTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("LoRaWAN") is not None:
-        import capo_iot_wireless.types.lo_ra_wan_fuota_task
-
-        out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_fuota_task.deserialize_json(
-                data["LoRaWAN"]
-            )
-        )
-    if data.get("FirmwareUpdateImage") is not None:
-        out["firmware_update_image"] = data["FirmwareUpdateImage"]
-    if data.get("FirmwareUpdateRole") is not None:
-        out["firmware_update_role"] = data["FirmwareUpdateRole"]
-    if data.get("RedundancyPercent") is not None:
-        out["redundancy_percent"] = data["RedundancyPercent"]
-    if data.get("FragmentSizeBytes") is not None:
-        out["fragment_size_bytes"] = data["FragmentSizeBytes"]
-    if data.get("FragmentIntervalMS") is not None:
-        out["fragment_interval_ms"] = data["FragmentIntervalMS"]
-    if data.get("Descriptor") is not None:
-        out["descriptor"] = data["Descriptor"]
-    return out

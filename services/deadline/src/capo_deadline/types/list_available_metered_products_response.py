@@ -19,20 +19,6 @@ class ListAvailableMeteredProductsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAvailableMeteredProductsResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.metered_product_summary_list
-
-    out["meteredProducts"] = (
-        capo_deadline.types.metered_product_summary_list.serialize_json(
-            value["metered_products"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAvailableMeteredProductsResponse:
     out: ListAvailableMeteredProductsResponse = {}  # type: ignore[typeddict-item]
     if data.get("meteredProducts") is not None:

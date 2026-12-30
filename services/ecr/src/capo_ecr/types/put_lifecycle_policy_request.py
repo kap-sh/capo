@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: PutLifecyclePolicyRequest) -> dict:
     out["repositoryName"] = value["repository_name"]
     out["lifecyclePolicyText"] = value["lifecycle_policy_text"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutLifecyclePolicyRequest:
-    out: PutLifecyclePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("lifecyclePolicyText") is not None:
-        out["lifecycle_policy_text"] = data["lifecyclePolicyText"]
-    else:
-        out["lifecycle_policy_text"] = ""
-    return out

@@ -18,14 +18,3 @@ def serialize_json(value: __listOfVpcInterfaceRequest) -> list:
     for item in value:
         out.append(capo_mediaconnect.types.vpc_interface_request.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfVpcInterfaceRequest:
-    import capo_mediaconnect.types.vpc_interface_request
-
-    out: __listOfVpcInterfaceRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mediaconnect.types.vpc_interface_request.deserialize_json(item))
-    return out

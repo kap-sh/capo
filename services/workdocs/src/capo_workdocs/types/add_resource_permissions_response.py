@@ -16,17 +16,6 @@ class AddResourcePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddResourcePermissionsResponse) -> dict:
-    out: dict = {}
-    if "share_results" in value:
-        import capo_workdocs.types.share_results_list
-
-        out["ShareResults"] = capo_workdocs.types.share_results_list.serialize_json(
-            value["share_results"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AddResourcePermissionsResponse:
     out: AddResourcePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ShareResults") is not None:

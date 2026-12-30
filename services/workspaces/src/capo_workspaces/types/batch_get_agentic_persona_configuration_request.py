@@ -26,21 +26,6 @@ def serialize_aws_json_1_1(value: BatchGetAgenticPersonaConfigurationRequest) ->
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticPersonaConfigurationRequest:
-    out: BatchGetAgenticPersonaConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticPersonaConfigurationIds") is not None:
-        import capo_workspaces.types.agentic_persona_configuration_lookup_id_list
-
-        out["agentic_persona_configuration_ids"] = (
-            capo_workspaces.types.agentic_persona_configuration_lookup_id_list.deserialize_aws_json_1_1(
-                data["AgenticPersonaConfigurationIds"]
-            )
-        )
-    else:
-        out["agentic_persona_configuration_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchGetAgenticPersonaConfigurationRequest) -> dict:
     out: dict = {}
@@ -51,19 +36,4 @@ def serialize_cbor(value: BatchGetAgenticPersonaConfigurationRequest) -> dict:
             value["agentic_persona_configuration_ids"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchGetAgenticPersonaConfigurationRequest:
-    out: BatchGetAgenticPersonaConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticPersonaConfigurationIds") is not None:
-        import capo_workspaces.types.agentic_persona_configuration_lookup_id_list
-
-        out["agentic_persona_configuration_ids"] = (
-            capo_workspaces.types.agentic_persona_configuration_lookup_id_list.deserialize_cbor(
-                data["AgenticPersonaConfigurationIds"]
-            )
-        )
-    else:
-        out["agentic_persona_configuration_ids"] = []
     return out

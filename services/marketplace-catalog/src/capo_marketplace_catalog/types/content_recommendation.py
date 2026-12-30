@@ -27,37 +27,6 @@ class ContentRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentRecommendation) -> dict:
-    out: dict = {}
-    import capo_marketplace_catalog.types.content_recommendation_status
-
-    out["Status"] = (
-        capo_marketplace_catalog.types.content_recommendation_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_marketplace_catalog.types.content_alternatives
-
-    out["Alternatives"] = (
-        capo_marketplace_catalog.types.content_alternatives.serialize_json(
-            value["alternatives"]
-        )
-    )
-    import capo_marketplace_catalog.types.follow_up_question_list
-
-    out["FollowUpQuestions"] = (
-        capo_marketplace_catalog.types.follow_up_question_list.serialize_json(
-            value["follow_up_questions"]
-        )
-    )
-    import capo_marketplace_catalog.types.finding_list
-
-    out["Findings"] = capo_marketplace_catalog.types.finding_list.serialize_json(
-        value["findings"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ContentRecommendation:
     out: ContentRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

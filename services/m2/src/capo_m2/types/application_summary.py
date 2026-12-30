@@ -51,36 +51,6 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["applicationId"] = value["application_id"]
-    out["applicationArn"] = value["application_arn"]
-    out["applicationVersion"] = value["application_version"]
-    out["status"] = value["status"]
-    out["engineType"] = value["engine_type"]
-    import capo_m2.types.timestamp
-
-    out["creationTime"] = capo_m2.types.timestamp.serialize_json(value["creation_time"])
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "last_start_time" in value:
-        import capo_m2.types.timestamp
-
-        out["lastStartTime"] = capo_m2.types.timestamp.serialize_json(
-            value["last_start_time"]
-        )
-    if "version_status" in value:
-        out["versionStatus"] = value["version_status"]
-    if "deployment_status" in value:
-        out["deploymentStatus"] = value["deployment_status"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

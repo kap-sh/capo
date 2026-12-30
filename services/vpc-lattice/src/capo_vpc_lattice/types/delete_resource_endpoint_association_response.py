@@ -34,21 +34,6 @@ class DeleteResourceEndpointAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResourceEndpointAssociationResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "resource_configuration_id" in value:
-        out["resourceConfigurationId"] = value["resource_configuration_id"]
-    if "resource_configuration_arn" in value:
-        out["resourceConfigurationArn"] = value["resource_configuration_arn"]
-    if "vpc_endpoint_id" in value:
-        out["vpcEndpointId"] = value["vpc_endpoint_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteResourceEndpointAssociationResponse:
     out: DeleteResourceEndpointAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

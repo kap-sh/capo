@@ -11,19 +11,6 @@ BatchDisassociateFindingIssueErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateFindingIssueErrors) -> list:
-    import capo_securityagent.types.batch_disassociate_finding_issue_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_securityagent.types.batch_disassociate_finding_issue_error.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchDisassociateFindingIssueErrors:
     import capo_securityagent.types.batch_disassociate_finding_issue_error
 

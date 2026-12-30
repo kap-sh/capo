@@ -26,26 +26,3 @@ def serialize_json(value: UpdateIntegrationInput) -> dict:
         value["webhook_action"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIntegrationInput:
-    out: UpdateIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("integrationId") is not None:
-        out["integration_id"] = data["integrationId"]
-    else:
-        out["integration_id"] = ""
-    if data.get("webhookAction") is not None:
-        import capo_securityagent.types.webhook_action
-
-        out["webhook_action"] = (
-            capo_securityagent.types.webhook_action.deserialize_json(
-                data["webhookAction"]
-            )
-        )
-    else:
-        import typing
-
-        out["webhook_action"] = typing.cast(
-            "capo_securityagent.types.webhook_action.WebhookAction", ""
-        )
-    return out

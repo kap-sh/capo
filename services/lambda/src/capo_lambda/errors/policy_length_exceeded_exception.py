@@ -17,15 +17,6 @@ class PolicyLengthExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyLengthExceededException_) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyLengthExceededException_:
     out: PolicyLengthExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

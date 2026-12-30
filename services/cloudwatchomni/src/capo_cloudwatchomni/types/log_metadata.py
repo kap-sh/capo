@@ -15,19 +15,6 @@ class LogMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogMetadata) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_cloudwatchomni.types.log_metadata_attribute_map
-
-        out["attributes"] = (
-            capo_cloudwatchomni.types.log_metadata_attribute_map.serialize_cbor(
-                value["attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LogMetadata:
     out: LogMetadata = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:

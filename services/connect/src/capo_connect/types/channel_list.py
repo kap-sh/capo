@@ -16,14 +16,3 @@ def serialize_json(value: ChannelList) -> list:
     for item in value:
         out.append(capo_connect.types.channel.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ChannelList:
-    import capo_connect.types.channel
-
-    out: ChannelList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.channel.deserialize_json(item))
-    return out

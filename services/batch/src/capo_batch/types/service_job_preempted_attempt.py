@@ -24,23 +24,6 @@ class ServiceJobPreemptedAttempt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobPreemptedAttempt) -> dict:
-    out: dict = {}
-    if "service_resource_id" in value:
-        import capo_batch.types.service_resource_id
-
-        out["serviceResourceId"] = capo_batch.types.service_resource_id.serialize_json(
-            value["service_resource_id"]
-        )
-    if "started_at" in value:
-        out["startedAt"] = value["started_at"]
-    if "stopped_at" in value:
-        out["stoppedAt"] = value["stopped_at"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceJobPreemptedAttempt:
     out: ServiceJobPreemptedAttempt = {}  # type: ignore[typeddict-item]
     if data.get("serviceResourceId") is not None:

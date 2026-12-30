@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.integer_optional
@@ -59,29 +57,3 @@ def serialize_query(
                 "true" if value["set_for_delete"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyAdditionalStorageVolume:
-    out: ModifyAdditionalStorageVolume = {}  # type: ignore[typeddict-item]
-    child_volume_name = el.find("VolumeName")
-    if child_volume_name is not None:
-        out["volume_name"] = str(child_volume_name.text or "")
-    child_allocated_storage = el.find("AllocatedStorage")
-    if child_allocated_storage is not None:
-        out["allocated_storage"] = int(child_allocated_storage.text or "")
-    child_iops = el.find("IOPS")
-    if child_iops is not None:
-        out["iops"] = int(child_iops.text or "")
-    child_max_allocated_storage = el.find("MaxAllocatedStorage")
-    if child_max_allocated_storage is not None:
-        out["max_allocated_storage"] = int(child_max_allocated_storage.text or "")
-    child_storage_throughput = el.find("StorageThroughput")
-    if child_storage_throughput is not None:
-        out["storage_throughput"] = int(child_storage_throughput.text or "")
-    child_storage_type = el.find("StorageType")
-    if child_storage_type is not None:
-        out["storage_type"] = str(child_storage_type.text or "")
-    child_set_for_delete = el.find("SetForDelete")
-    if child_set_for_delete is not None:
-        out["set_for_delete"] = (child_set_for_delete.text or "").lower() == "true"
-    return out

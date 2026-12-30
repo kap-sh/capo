@@ -60,39 +60,6 @@ def serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListConnectionsRequest:
-    out: ListConnectionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("state") is not None:
-        import capo_interconnect.types.connection_state
-
-        out["state"] = (
-            capo_interconnect.types.connection_state.deserialize_aws_json_1_0(
-                data["state"]
-            )
-        )
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    if data.get("provider") is not None:
-        import capo_interconnect.types.provider
-
-        out["provider"] = capo_interconnect.types.provider.deserialize_aws_json_1_0(
-            data["provider"]
-        )
-    if data.get("attachPoint") is not None:
-        import capo_interconnect.types.attach_point
-
-        out["attach_point"] = (
-            capo_interconnect.types.attach_point.deserialize_aws_json_1_0(
-                data["attachPoint"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListConnectionsRequest) -> dict:
     out: dict = {}
@@ -119,34 +86,5 @@ def serialize_cbor(value: ListConnectionsRequest) -> dict:
 
         out["attachPoint"] = capo_interconnect.types.attach_point.serialize_cbor(
             value["attach_point"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListConnectionsRequest:
-    out: ListConnectionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("state") is not None:
-        import capo_interconnect.types.connection_state
-
-        out["state"] = capo_interconnect.types.connection_state.deserialize_cbor(
-            data["state"]
-        )
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    if data.get("provider") is not None:
-        import capo_interconnect.types.provider
-
-        out["provider"] = capo_interconnect.types.provider.deserialize_cbor(
-            data["provider"]
-        )
-    if data.get("attachPoint") is not None:
-        import capo_interconnect.types.attach_point
-
-        out["attach_point"] = capo_interconnect.types.attach_point.deserialize_cbor(
-            data["attachPoint"]
         )
     return out

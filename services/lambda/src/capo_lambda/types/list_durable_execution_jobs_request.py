@@ -41,34 +41,3 @@ class ListDurableExecutionJobsRequest(TypedDict, closed=True):
 def serialize_json(value: ListDurableExecutionJobsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDurableExecutionJobsRequest:
-    out: ListDurableExecutionJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Qualifier") is not None:
-        out["qualifier"] = data["Qualifier"]
-    if data.get("JobStatuses") is not None:
-        import capo_lambda.types.durable_execution_job_status_list
-
-        out["job_statuses"] = (
-            capo_lambda.types.durable_execution_job_status_list.deserialize_json(
-                data["JobStatuses"]
-            )
-        )
-    if data.get("JobType") is not None:
-        import capo_lambda.types.durable_execution_job_type
-
-        out["job_type"] = capo_lambda.types.durable_execution_job_type.deserialize_json(
-            data["JobType"]
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    return out

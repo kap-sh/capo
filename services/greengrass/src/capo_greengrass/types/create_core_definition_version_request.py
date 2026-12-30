@@ -28,18 +28,3 @@ def serialize_json(value: CreateCoreDefinitionVersionRequest) -> dict:
             value["cores"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateCoreDefinitionVersionRequest:
-    out: CreateCoreDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CoreDefinitionId") is not None:
-        out["core_definition_id"] = data["CoreDefinitionId"]
-    else:
-        out["core_definition_id"] = ""
-    if data.get("Cores") is not None:
-        import capo_greengrass.types.__list_of_core
-
-        out["cores"] = capo_greengrass.types.__list_of_core.deserialize_json(
-            data["Cores"]
-        )
-    return out

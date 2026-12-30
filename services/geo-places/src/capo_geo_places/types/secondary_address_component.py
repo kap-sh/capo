@@ -16,14 +16,6 @@ class SecondaryAddressComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecondaryAddressComponent) -> dict:
-    out: dict = {}
-    out["Number"] = value["number"]
-    if "designator" in value:
-        out["Designator"] = value["designator"]
-    return out
-
-
 def deserialize_json(data: dict) -> SecondaryAddressComponent:
     out: SecondaryAddressComponent = {}  # type: ignore[typeddict-item]
     if data.get("Number") is not None:

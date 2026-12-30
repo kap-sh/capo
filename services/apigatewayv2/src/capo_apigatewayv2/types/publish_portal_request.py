@@ -24,14 +24,3 @@ def serialize_json(value: PublishPortalRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> PublishPortalRequest:
-    out: PublishPortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("PortalId") is not None:
-        out["portal_id"] = data["PortalId"]
-    else:
-        out["portal_id"] = ""
-    return out

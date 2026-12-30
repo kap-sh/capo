@@ -74,53 +74,6 @@ def serialize_json(value: UpdateDataSourceRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDataSourceRequest:
-    out: UpdateDataSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    else:
-        out["data_source_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("DataSourceParameters") is not None:
-        import capo_quicksight.types.data_source_parameters
-
-        out["data_source_parameters"] = (
-            capo_quicksight.types.data_source_parameters.deserialize_json(
-                data["DataSourceParameters"]
-            )
-        )
-    if data.get("Credentials") is not None:
-        import capo_quicksight.types.data_source_credentials
-
-        out["credentials"] = (
-            capo_quicksight.types.data_source_credentials.deserialize_json(
-                data["Credentials"]
-            )
-        )
-    if data.get("VpcConnectionProperties") is not None:
-        import capo_quicksight.types.vpc_connection_properties
-
-        out["vpc_connection_properties"] = (
-            capo_quicksight.types.vpc_connection_properties.deserialize_json(
-                data["VpcConnectionProperties"]
-            )
-        )
-    if data.get("SslProperties") is not None:
-        import capo_quicksight.types.ssl_properties
-
-        out["ssl_properties"] = capo_quicksight.types.ssl_properties.deserialize_json(
-            data["SslProperties"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateDataSourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:

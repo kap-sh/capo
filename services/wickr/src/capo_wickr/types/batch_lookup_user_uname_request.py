@@ -28,21 +28,6 @@ def serialize_json(value: BatchLookupUserUnameRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchLookupUserUnameRequest:
-    out: BatchLookupUserUnameRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("unames") is not None:
-        import capo_wickr.types.unames
-
-        out["unames"] = capo_wickr.types.unames.deserialize_json(data["unames"])
-    else:
-        out["unames"] = []
-    return out
-
-
 def redact_sensitive(value: BatchLookupUserUnameRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

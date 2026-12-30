@@ -53,29 +53,6 @@ def serialize_json(value: LayerVersionContentInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LayerVersionContentInput:
-    out: LayerVersionContentInput = {}  # type: ignore[typeddict-item]
-    if data.get("S3Bucket") is not None:
-        out["s3_bucket"] = data["S3Bucket"]
-    if data.get("S3Key") is not None:
-        out["s3_key"] = data["S3Key"]
-    if data.get("S3ObjectVersion") is not None:
-        out["s3_object_version"] = data["S3ObjectVersion"]
-    if data.get("S3ObjectStorageMode") is not None:
-        import capo_lambda.types.s3_object_storage_mode
-
-        out["s3_object_storage_mode"] = (
-            capo_lambda.types.s3_object_storage_mode.deserialize_json(
-                data["S3ObjectStorageMode"]
-            )
-        )
-    if data.get("ZipFile") is not None:
-        import capo_lambda.types.blob
-
-        out["zip_file"] = capo_lambda.types.blob.deserialize_json(data["ZipFile"])
-    return out
-
-
 def redact_sensitive(value: LayerVersionContentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "zip_file" in value:

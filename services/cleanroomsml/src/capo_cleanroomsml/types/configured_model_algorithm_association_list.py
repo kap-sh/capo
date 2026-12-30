@@ -11,19 +11,6 @@ ConfiguredModelAlgorithmAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredModelAlgorithmAssociationList) -> list:
-    import capo_cleanroomsml.types.configured_model_algorithm_association_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanroomsml.types.configured_model_algorithm_association_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ConfiguredModelAlgorithmAssociationList:
     import capo_cleanroomsml.types.configured_model_algorithm_association_summary
 

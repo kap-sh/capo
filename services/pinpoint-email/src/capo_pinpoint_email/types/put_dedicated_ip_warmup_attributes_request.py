@@ -23,16 +23,3 @@ def serialize_json(value: PutDedicatedIpWarmupAttributesRequest) -> dict:
     out: dict = {}
     out["WarmupPercentage"] = value["warmup_percentage"]
     return out
-
-
-def deserialize_json(data: dict) -> PutDedicatedIpWarmupAttributesRequest:
-    out: PutDedicatedIpWarmupAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Ip") is not None:
-        out["ip"] = data["Ip"]
-    else:
-        out["ip"] = ""
-    if data.get("WarmupPercentage") is not None:
-        out["warmup_percentage"] = data["WarmupPercentage"]
-    else:
-        out["warmup_percentage"] = 0
-    return out

@@ -11,9 +11,5 @@ InsightStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InsightStatus:
     return cast(InsightStatus, data)

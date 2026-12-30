@@ -46,53 +46,6 @@ class SharedDirectory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SharedDirectory) -> dict:
-    out: dict = {}
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "owner_directory_id" in value:
-        out["OwnerDirectoryId"] = value["owner_directory_id"]
-    if "share_method" in value:
-        import capo_directory_service.types.share_method
-
-        out["ShareMethod"] = (
-            capo_directory_service.types.share_method.serialize_aws_json_1_1(
-                value["share_method"]
-            )
-        )
-    if "shared_account_id" in value:
-        out["SharedAccountId"] = value["shared_account_id"]
-    if "shared_directory_id" in value:
-        out["SharedDirectoryId"] = value["shared_directory_id"]
-    if "share_status" in value:
-        import capo_directory_service.types.share_status
-
-        out["ShareStatus"] = (
-            capo_directory_service.types.share_status.serialize_aws_json_1_1(
-                value["share_status"]
-            )
-        )
-    if "share_notes" in value:
-        out["ShareNotes"] = value["share_notes"]
-    if "created_date_time" in value:
-        import capo_directory_service.types.created_date_time
-
-        out["CreatedDateTime"] = (
-            capo_directory_service.types.created_date_time.serialize_aws_json_1_1(
-                value["created_date_time"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_aws_json_1_1(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SharedDirectory:
     out: SharedDirectory = {}  # type: ignore[typeddict-item]
     if data.get("OwnerAccountId") is not None:
@@ -141,49 +94,6 @@ def deserialize_aws_json_1_1(data: dict) -> SharedDirectory:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SharedDirectory) -> dict:
-    out: dict = {}
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "owner_directory_id" in value:
-        out["OwnerDirectoryId"] = value["owner_directory_id"]
-    if "share_method" in value:
-        import capo_directory_service.types.share_method
-
-        out["ShareMethod"] = capo_directory_service.types.share_method.serialize_cbor(
-            value["share_method"]
-        )
-    if "shared_account_id" in value:
-        out["SharedAccountId"] = value["shared_account_id"]
-    if "shared_directory_id" in value:
-        out["SharedDirectoryId"] = value["shared_directory_id"]
-    if "share_status" in value:
-        import capo_directory_service.types.share_status
-
-        out["ShareStatus"] = capo_directory_service.types.share_status.serialize_cbor(
-            value["share_status"]
-        )
-    if "share_notes" in value:
-        out["ShareNotes"] = value["share_notes"]
-    if "created_date_time" in value:
-        import capo_directory_service.types.created_date_time
-
-        out["CreatedDateTime"] = (
-            capo_directory_service.types.created_date_time.serialize_cbor(
-                value["created_date_time"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_cbor(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SharedDirectory:
     out: SharedDirectory = {}  # type: ignore[typeddict-item]
     if data.get("OwnerAccountId") is not None:

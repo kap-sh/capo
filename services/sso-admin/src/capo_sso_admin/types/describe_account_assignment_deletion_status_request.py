@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(
         "account_assignment_deletion_request_id"
     ]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeAccountAssignmentDeletionStatusRequest:
-    out: DescribeAccountAssignmentDeletionStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("AccountAssignmentDeletionRequestId") is not None:
-        out["account_assignment_deletion_request_id"] = data[
-            "AccountAssignmentDeletionRequestId"
-        ]
-    else:
-        out["account_assignment_deletion_request_id"] = ""
-    return out

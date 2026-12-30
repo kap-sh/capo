@@ -11,14 +11,6 @@ class MergeRouterInputIndexedStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MergeRouterInputIndexedStreamDetails) -> dict:
-    out: dict = {}
-    out["sourceIndex"] = value["source_index"]
-    if "source_ip_address" in value:
-        out["sourceIpAddress"] = value["source_ip_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> MergeRouterInputIndexedStreamDetails:
     out: MergeRouterInputIndexedStreamDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceIndex") is not None:

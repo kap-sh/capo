@@ -14,13 +14,6 @@ class CreateIdentityCenterApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIdentityCenterApplicationResponse) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateIdentityCenterApplicationResponse:
     out: CreateIdentityCenterApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:

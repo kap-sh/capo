@@ -19,16 +19,6 @@ class CapacityReservationConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_count" in value:
-        pairs.append((f"{key_prefix}InstanceCount", str(value["instance_count"])))
-    if "reservation_state" in value:
-        pairs.append((f"{key_prefix}ReservationState", str(value["reservation_state"])))
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationConfiguration:
     out: CapacityReservationConfiguration = {}  # type: ignore[typeddict-item]
     child_instance_count = el.find("instanceCount")

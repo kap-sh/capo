@@ -26,20 +26,3 @@ def serialize_json(value: PrincipalRoleEntitlement) -> dict:
     )
     out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> PrincipalRoleEntitlement:
-    out: PrincipalRoleEntitlement = {}  # type: ignore[typeddict-item]
-    if data.get("principal") is not None:
-        import capo_account_access.types.principal
-
-        out["principal"] = capo_account_access.types.principal.deserialize_json(
-            data["principal"]
-        )
-    else:
-        out["principal"] = {"$unknown": {"name": ""}}
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    return out

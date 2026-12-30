@@ -22,18 +22,6 @@ class RuleRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleRevision) -> dict:
-    out: dict = {}
-    out["revisionId"] = value["revision_id"]
-    out["revisionChangeId"] = value["revision_change_id"]
-    import capo_codepipeline.types.timestamp
-
-    out["created"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-        value["created"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleRevision:
     out: RuleRevision = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:
@@ -58,16 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> RuleRevision:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleRevision) -> dict:
-    out: dict = {}
-    out["revisionId"] = value["revision_id"]
-    out["revisionChangeId"] = value["revision_change_id"]
-    import capo_codepipeline.types.timestamp
-
-    out["created"] = capo_codepipeline.types.timestamp.serialize_cbor(value["created"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> RuleRevision:
     out: RuleRevision = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:

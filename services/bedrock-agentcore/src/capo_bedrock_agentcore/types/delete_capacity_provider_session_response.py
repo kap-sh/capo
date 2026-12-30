@@ -22,20 +22,6 @@ class DeleteCapacityProviderSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCapacityProviderSessionResponse) -> dict:
-    out: dict = {}
-    out["capacityProviderArn"] = value["capacity_provider_arn"]
-    out["sessionId"] = value["session_id"]
-    import capo_bedrock_agentcore.types.capacity_provider_session_status
-
-    out["status"] = (
-        capo_bedrock_agentcore.types.capacity_provider_session_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCapacityProviderSessionResponse:
     out: DeleteCapacityProviderSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviderArn") is not None:

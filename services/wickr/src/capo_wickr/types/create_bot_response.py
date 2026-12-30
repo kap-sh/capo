@@ -26,22 +26,6 @@ class CreateBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBotResponse) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    out["botId"] = value["bot_id"]
-    if "network_id" in value:
-        out["networkId"] = value["network_id"]
-    if "username" in value:
-        out["username"] = value["username"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBotResponse:
     out: CreateBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -11,15 +11,6 @@ CisScanResultDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisScanResultDetailsList) -> list:
-    import capo_inspector2.types.cis_scan_result_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector2.types.cis_scan_result_details.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CisScanResultDetailsList:
     import capo_inspector2.types.cis_scan_result_details
 

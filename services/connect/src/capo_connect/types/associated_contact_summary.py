@@ -36,45 +36,6 @@ class AssociatedContactSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedContactSummary) -> dict:
-    out: dict = {}
-    if "contact_id" in value:
-        out["ContactId"] = value["contact_id"]
-    if "contact_arn" in value:
-        out["ContactArn"] = value["contact_arn"]
-    if "initiation_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["InitiationTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["initiation_timestamp"]
-        )
-    if "disconnect_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["DisconnectTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["disconnect_timestamp"]
-        )
-    if "initial_contact_id" in value:
-        out["InitialContactId"] = value["initial_contact_id"]
-    if "previous_contact_id" in value:
-        out["PreviousContactId"] = value["previous_contact_id"]
-    if "related_contact_id" in value:
-        out["RelatedContactId"] = value["related_contact_id"]
-    if "initiation_method" in value:
-        import capo_connect.types.contact_initiation_method
-
-        out["InitiationMethod"] = (
-            capo_connect.types.contact_initiation_method.serialize_json(
-                value["initiation_method"]
-            )
-        )
-    if "channel" in value:
-        import capo_connect.types.channel
-
-        out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedContactSummary:
     out: AssociatedContactSummary = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:

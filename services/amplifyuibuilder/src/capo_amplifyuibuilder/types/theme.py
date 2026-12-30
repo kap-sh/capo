@@ -37,41 +37,6 @@ class Theme(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Theme) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["environmentName"] = value["environment_name"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_amplifyuibuilder._protocol.serialize
-
-    out["createdAt"] = capo_amplifyuibuilder._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "modified_at" in value:
-        import capo_amplifyuibuilder._protocol.serialize
-
-        out["modifiedAt"] = capo_amplifyuibuilder._protocol.serialize.fmt_date_time(
-            value["modified_at"]
-        )
-    import capo_amplifyuibuilder.types.theme_values_list
-
-    out["values"] = capo_amplifyuibuilder.types.theme_values_list.serialize_json(
-        value["values"]
-    )
-    if "overrides" in value:
-        import capo_amplifyuibuilder.types.theme_values_list
-
-        out["overrides"] = capo_amplifyuibuilder.types.theme_values_list.serialize_json(
-            value["overrides"]
-        )
-    if "tags" in value:
-        import capo_amplifyuibuilder.types.tags
-
-        out["tags"] = capo_amplifyuibuilder.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Theme:
     out: Theme = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

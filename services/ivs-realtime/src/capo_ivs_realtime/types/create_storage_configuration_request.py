@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ivs_realtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ivs_realtime.types.s3_storage_configuration
     import capo_ivs_realtime.types.storage_configuration_name
@@ -37,23 +35,4 @@ def serialize_json(value: CreateStorageConfigurationRequest) -> dict:
         import capo_ivs_realtime.types.tags
 
         out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateStorageConfigurationRequest:
-    out: CreateStorageConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("s3") is not None:
-        import capo_ivs_realtime.types.s3_storage_configuration
-
-        out["s3"] = capo_ivs_realtime.types.s3_storage_configuration.deserialize_json(
-            data["s3"]
-        )
-    else:
-        raise DeserializationError("CreateStorageConfigurationRequest.s3 required")
-    if data.get("tags") is not None:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
     return out

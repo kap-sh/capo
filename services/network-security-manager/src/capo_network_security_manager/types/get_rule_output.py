@@ -62,50 +62,6 @@ class GetRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRuleOutput) -> dict:
-    out: dict = {}
-    out["ruleId"] = value["rule_id"]
-    out["ruleArn"] = value["rule_arn"]
-    out["ruleName"] = value["rule_name"]
-    import capo_network_security_manager.types.rule_firewall_type
-
-    out["firewallType"] = (
-        capo_network_security_manager.types.rule_firewall_type.serialize_json(
-            value["firewall_type"]
-        )
-    )
-    if "rule_type" in value:
-        import capo_network_security_manager.types.rule_type
-
-        out["ruleType"] = capo_network_security_manager.types.rule_type.serialize_json(
-            value["rule_type"]
-        )
-    if "rule_description" in value:
-        out["ruleDescription"] = value["rule_description"]
-    out["configuration"] = value["configuration"]
-    import capo_network_security_manager.types.entity_status
-
-    out["status"] = capo_network_security_manager.types.entity_status.serialize_json(
-        value["status"]
-    )
-    out["version"] = value["version"]
-    if "update_token" in value:
-        out["updateToken"] = value["update_token"]
-    if "is_snapshot" in value:
-        out["isSnapshot"] = value["is_snapshot"]
-    if "has_published_version" in value:
-        out["hasPublishedVersion"] = value["has_published_version"]
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRuleOutput:
     out: GetRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:

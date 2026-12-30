@@ -29,39 +29,6 @@ class ChatResponseConfigurationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatResponseConfigurationDetail) -> dict:
-    out: dict = {}
-    if "response_configurations" in value:
-        import capo_qbusiness.types.response_configurations
-
-        out["responseConfigurations"] = (
-            capo_qbusiness.types.response_configurations.serialize_json(
-                value["response_configurations"]
-            )
-        )
-    if "response_configuration_summary" in value:
-        out["responseConfigurationSummary"] = value["response_configuration_summary"]
-    if "status" in value:
-        import capo_qbusiness.types.chat_response_configuration_status
-
-        out["status"] = (
-            capo_qbusiness.types.chat_response_configuration_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "error" in value:
-        import capo_qbusiness.types.error_detail
-
-        out["error"] = capo_qbusiness.types.error_detail.serialize_json(value["error"])
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChatResponseConfigurationDetail:
     out: ChatResponseConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("responseConfigurations") is not None:

@@ -16,19 +16,6 @@ class DescribeAccountSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccountSettingsOutput) -> dict:
-    out: dict = {}
-    if "minimum_throughput_billing_commitment" in value:
-        import capo_kinesis.types.minimum_throughput_billing_commitment_output
-
-        out["MinimumThroughputBillingCommitment"] = (
-            capo_kinesis.types.minimum_throughput_billing_commitment_output.serialize_aws_json_1_1(
-                value["minimum_throughput_billing_commitment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAccountSettingsOutput:
     out: DescribeAccountSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("MinimumThroughputBillingCommitment") is not None:

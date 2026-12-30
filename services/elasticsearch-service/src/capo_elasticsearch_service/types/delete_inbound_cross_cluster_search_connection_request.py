@@ -17,14 +17,3 @@ class DeleteInboundCrossClusterSearchConnectionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteInboundCrossClusterSearchConnectionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteInboundCrossClusterSearchConnectionRequest:
-    out: DeleteInboundCrossClusterSearchConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CrossClusterSearchConnectionId") is not None:
-        out["cross_cluster_search_connection_id"] = data[
-            "CrossClusterSearchConnectionId"
-        ]
-    else:
-        out["cross_cluster_search_connection_id"] = ""
-    return out

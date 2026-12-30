@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.application_name
     import capo_elastic_beanstalk.types.configuration_template_name
@@ -65,32 +63,3 @@ def serialize_query(
         capo_elastic_beanstalk.types.options_specifier_list.serialize_query(
             value["options"], pairs, f"{key_prefix}Options"
         )
-
-
-def deserialize_query(el: Element) -> DescribeConfigurationOptionsMessage:
-    out: DescribeConfigurationOptionsMessage = {}  # type: ignore[typeddict-item]
-    child_application_name = el.find("ApplicationName")
-    if child_application_name is not None:
-        out["application_name"] = str(child_application_name.text or "")
-    child_template_name = el.find("TemplateName")
-    if child_template_name is not None:
-        out["template_name"] = str(child_template_name.text or "")
-    child_environment_name = el.find("EnvironmentName")
-    if child_environment_name is not None:
-        out["environment_name"] = str(child_environment_name.text or "")
-    child_solution_stack_name = el.find("SolutionStackName")
-    if child_solution_stack_name is not None:
-        out["solution_stack_name"] = str(child_solution_stack_name.text or "")
-    child_platform_arn = el.find("PlatformArn")
-    if child_platform_arn is not None:
-        out["platform_arn"] = str(child_platform_arn.text or "")
-    child_options = el.find("Options")
-    if child_options is not None:
-        import capo_elastic_beanstalk.types.options_specifier_list
-
-        out["options"] = (
-            capo_elastic_beanstalk.types.options_specifier_list.deserialize_query(
-                child_options
-            )
-        )
-    return out

@@ -40,31 +40,6 @@ def serialize_json(value: MCPServerSigV4AuthorizationConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MCPServerSigV4AuthorizationConfig:
-    out: MCPServerSigV4AuthorizationConfig = {}  # type: ignore[typeddict-item]
-    if data.get("region") is not None:
-        out["region"] = data["region"]
-    else:
-        out["region"] = ""
-    if data.get("service") is not None:
-        out["service"] = data["service"]
-    else:
-        out["service"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("mcpRoleArn") is not None:
-        out["mcp_role_arn"] = data["mcpRoleArn"]
-    if data.get("customHeaders") is not None:
-        import capo_devops_agent.types.custom_headers
-
-        out["custom_headers"] = capo_devops_agent.types.custom_headers.deserialize_json(
-            data["customHeaders"]
-        )
-    return out
-
-
 def redact_sensitive(value: MCPServerSigV4AuthorizationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_headers" in value:

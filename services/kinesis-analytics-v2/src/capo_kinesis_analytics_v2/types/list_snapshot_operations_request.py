@@ -55,32 +55,3 @@ def serialize_aws_json_1_1(value: ListSnapshotOperationsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSnapshotOperationsRequest:
-    out: ListSnapshotOperationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SnapshotName") is not None:
-        out["snapshot_name"] = data["SnapshotName"]
-    else:
-        out["snapshot_name"] = ""
-    if data.get("SnapshotOperation") is not None:
-        import capo_kinesis_analytics_v2.types.snapshot_operation
-
-        out["snapshot_operation"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation.deserialize_aws_json_1_1(
-                data["SnapshotOperation"]
-            )
-        )
-    if data.get("SnapshotOperationStatus") is not None:
-        import capo_kinesis_analytics_v2.types.snapshot_operation_status
-
-        out["snapshot_operation_status"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation_status.deserialize_aws_json_1_1(
-                data["SnapshotOperationStatus"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

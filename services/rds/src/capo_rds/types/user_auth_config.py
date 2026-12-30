@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.arn
     import capo_rds.types.auth_scheme
@@ -63,38 +61,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}ClientPasswordAuthType",
         )
-
-
-def deserialize_query(el: Element) -> UserAuthConfig:
-    out: UserAuthConfig = {}  # type: ignore[typeddict-item]
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    child_auth_scheme = el.find("AuthScheme")
-    if child_auth_scheme is not None:
-        import capo_rds.types.auth_scheme
-
-        out["auth_scheme"] = capo_rds.types.auth_scheme.deserialize_query(
-            child_auth_scheme
-        )
-    child_secret_arn = el.find("SecretArn")
-    if child_secret_arn is not None:
-        out["secret_arn"] = str(child_secret_arn.text or "")
-    child_iam_auth = el.find("IAMAuth")
-    if child_iam_auth is not None:
-        import capo_rds.types.iam_auth_mode
-
-        out["iam_auth"] = capo_rds.types.iam_auth_mode.deserialize_query(child_iam_auth)
-    child_client_password_auth_type = el.find("ClientPasswordAuthType")
-    if child_client_password_auth_type is not None:
-        import capo_rds.types.client_password_auth_type
-
-        out["client_password_auth_type"] = (
-            capo_rds.types.client_password_auth_type.deserialize_query(
-                child_client_password_auth_type
-            )
-        )
-    return out

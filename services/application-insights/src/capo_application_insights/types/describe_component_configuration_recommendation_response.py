@@ -16,15 +16,6 @@ class DescribeComponentConfigurationRecommendationResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeComponentConfigurationRecommendationResponse,
-) -> dict:
-    out: dict = {}
-    if "component_configuration" in value:
-        out["ComponentConfiguration"] = value["component_configuration"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeComponentConfigurationRecommendationResponse:
@@ -35,13 +26,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeComponentConfigurationRecommendationResponse) -> dict:
-    out: dict = {}
-    if "component_configuration" in value:
-        out["ComponentConfiguration"] = value["component_configuration"]
-    return out
-
-
 def deserialize_cbor(
     data: dict,
 ) -> DescribeComponentConfigurationRecommendationResponse:

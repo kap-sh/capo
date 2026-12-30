@@ -46,69 +46,6 @@ class DescribeModelCardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeModelCardResponse) -> dict:
-    out: dict = {}
-    if "model_card_arn" in value:
-        out["ModelCardArn"] = value["model_card_arn"]
-    if "model_card_name" in value:
-        out["ModelCardName"] = value["model_card_name"]
-    if "model_card_version" in value:
-        out["ModelCardVersion"] = value["model_card_version"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "model_card_status" in value:
-        import capo_sagemaker.types.model_card_status
-
-        out["ModelCardStatus"] = (
-            capo_sagemaker.types.model_card_status.serialize_aws_json_1_1(
-                value["model_card_status"]
-            )
-        )
-    if "security_config" in value:
-        import capo_sagemaker.types.model_card_security_config
-
-        out["SecurityConfig"] = (
-            capo_sagemaker.types.model_card_security_config.serialize_aws_json_1_1(
-                value["security_config"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "created_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["CreatedBy"] = capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-            value["created_by"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "last_modified_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["LastModifiedBy"] = (
-            capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-                value["last_modified_by"]
-            )
-        )
-    if "model_card_processing_status" in value:
-        import capo_sagemaker.types.model_card_processing_status
-
-        out["ModelCardProcessingStatus"] = (
-            capo_sagemaker.types.model_card_processing_status.serialize_aws_json_1_1(
-                value["model_card_processing_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeModelCardResponse:
     out: DescribeModelCardResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardArn") is not None:

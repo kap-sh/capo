@@ -29,19 +29,6 @@ def serialize_json(value: SnapshotAnonymousUser) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SnapshotAnonymousUser:
-    out: SnapshotAnonymousUser = {}  # type: ignore[typeddict-item]
-    if data.get("RowLevelPermissionTags") is not None:
-        import capo_quicksight.types.session_tag_list
-
-        out["row_level_permission_tags"] = (
-            capo_quicksight.types.session_tag_list.deserialize_json(
-                data["RowLevelPermissionTags"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SnapshotAnonymousUser) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "row_level_permission_tags" in value:

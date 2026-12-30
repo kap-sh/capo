@@ -28,16 +28,3 @@ def serialize_json(value: DescribeFlowExecutionRecordsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeFlowExecutionRecordsRequest:
-    out: DescribeFlowExecutionRecordsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowName") is not None:
-        out["flow_name"] = data["flowName"]
-    else:
-        out["flow_name"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

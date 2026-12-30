@@ -35,43 +35,6 @@ class ExplainabilitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExplainabilitySummary) -> dict:
-    out: dict = {}
-    if "explainability_arn" in value:
-        out["ExplainabilityArn"] = value["explainability_arn"]
-    if "explainability_name" in value:
-        out["ExplainabilityName"] = value["explainability_name"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "explainability_config" in value:
-        import capo_forecast.types.explainability_config
-
-        out["ExplainabilityConfig"] = (
-            capo_forecast.types.explainability_config.serialize_aws_json_1_1(
-                value["explainability_config"]
-            )
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExplainabilitySummary:
     out: ExplainabilitySummary = {}  # type: ignore[typeddict-item]
     if data.get("ExplainabilityArn") is not None:

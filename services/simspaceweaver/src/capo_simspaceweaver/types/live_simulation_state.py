@@ -19,23 +19,6 @@ class LiveSimulationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LiveSimulationState) -> dict:
-    out: dict = {}
-    if "domains" in value:
-        import capo_simspaceweaver.types.domain_list
-
-        out["Domains"] = capo_simspaceweaver.types.domain_list.serialize_json(
-            value["domains"]
-        )
-    if "clocks" in value:
-        import capo_simspaceweaver.types.simulation_clock_list
-
-        out["Clocks"] = capo_simspaceweaver.types.simulation_clock_list.serialize_json(
-            value["clocks"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LiveSimulationState:
     out: LiveSimulationState = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:

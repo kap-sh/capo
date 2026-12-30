@@ -16,19 +16,6 @@ class GetStorageConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStorageConfigurationResponse) -> dict:
-    out: dict = {}
-    if "storage_configuration" in value:
-        import capo_ivs_realtime.types.storage_configuration
-
-        out["storageConfiguration"] = (
-            capo_ivs_realtime.types.storage_configuration.serialize_json(
-                value["storage_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetStorageConfigurationResponse:
     out: GetStorageConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageConfiguration") is not None:

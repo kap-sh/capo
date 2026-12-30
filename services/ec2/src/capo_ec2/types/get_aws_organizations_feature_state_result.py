@@ -23,26 +23,6 @@ class GetAwsOrganizationsFeatureStateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetAwsOrganizationsFeatureStateResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "feature" in value:
-        import capo_ec2.types.aws_organizations_feature
-
-        capo_ec2.types.aws_organizations_feature.serialize_ec2_query(
-            value["feature"], pairs, f"{key_prefix}Feature"
-        )
-    if "state" in value:
-        import capo_ec2.types.aws_organizations_feature_state_value
-
-        capo_ec2.types.aws_organizations_feature_state_value.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GetAwsOrganizationsFeatureStateResult:
     out: GetAwsOrganizationsFeatureStateResult = {}  # type: ignore[typeddict-item]
     child_feature = el.find("feature")

@@ -25,27 +25,6 @@ class ScheduleKeyDeletionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduleKeyDeletionResponse) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "deletion_date" in value:
-        import capo_kms.types.date_type
-
-        out["DeletionDate"] = capo_kms.types.date_type.serialize_aws_json_1_1(
-            value["deletion_date"]
-        )
-    if "key_state" in value:
-        import capo_kms.types.key_state
-
-        out["KeyState"] = capo_kms.types.key_state.serialize_aws_json_1_1(
-            value["key_state"]
-        )
-    if "pending_window_in_days" in value:
-        out["PendingWindowInDays"] = value["pending_window_in_days"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScheduleKeyDeletionResponse:
     out: ScheduleKeyDeletionResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

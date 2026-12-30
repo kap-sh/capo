@@ -17,21 +17,6 @@ class GetAssignmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAssignmentResponse) -> dict:
-    out: dict = {}
-    if "assignment" in value:
-        import capo_mturk.types.assignment
-
-        out["Assignment"] = capo_mturk.types.assignment.serialize_aws_json_1_1(
-            value["assignment"]
-        )
-    if "hit" in value:
-        import capo_mturk.types.hit
-
-        out["HIT"] = capo_mturk.types.hit.serialize_aws_json_1_1(value["hit"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAssignmentResponse:
     out: GetAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Assignment") is not None:

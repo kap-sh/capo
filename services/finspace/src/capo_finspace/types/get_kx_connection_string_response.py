@@ -16,13 +16,6 @@ class GetKxConnectionStringResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetKxConnectionStringResponse) -> dict:
-    out: dict = {}
-    if "signed_connection_string" in value:
-        out["signedConnectionString"] = value["signed_connection_string"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetKxConnectionStringResponse:
     out: GetKxConnectionStringResponse = {}  # type: ignore[typeddict-item]
     if data.get("signedConnectionString") is not None:

@@ -24,25 +24,6 @@ class BlockReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlockReference) -> dict:
-    out: dict = {}
-    if "block_id" in value:
-        out["BlockId"] = value["block_id"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "child_blocks" in value:
-        import capo_comprehend.types.list_of_child_blocks
-
-        out["ChildBlocks"] = (
-            capo_comprehend.types.list_of_child_blocks.serialize_aws_json_1_1(
-                value["child_blocks"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BlockReference:
     out: BlockReference = {}  # type: ignore[typeddict-item]
     if data.get("BlockId") is not None:
@@ -63,23 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> BlockReference:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BlockReference) -> dict:
-    out: dict = {}
-    if "block_id" in value:
-        out["BlockId"] = value["block_id"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "child_blocks" in value:
-        import capo_comprehend.types.list_of_child_blocks
-
-        out["ChildBlocks"] = capo_comprehend.types.list_of_child_blocks.serialize_cbor(
-            value["child_blocks"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BlockReference:
     out: BlockReference = {}  # type: ignore[typeddict-item]
     if data.get("BlockId") is not None:

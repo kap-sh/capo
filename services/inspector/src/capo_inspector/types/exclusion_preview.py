@@ -24,25 +24,6 @@ class ExclusionPreview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExclusionPreview) -> dict:
-    out: dict = {}
-    out["title"] = value["title"]
-    out["description"] = value["description"]
-    out["recommendation"] = value["recommendation"]
-    import capo_inspector.types.scope_list
-
-    out["scopes"] = capo_inspector.types.scope_list.serialize_aws_json_1_1(
-        value["scopes"]
-    )
-    if "attributes" in value:
-        import capo_inspector.types.attribute_list
-
-        out["attributes"] = capo_inspector.types.attribute_list.serialize_aws_json_1_1(
-            value["attributes"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExclusionPreview:
     out: ExclusionPreview = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

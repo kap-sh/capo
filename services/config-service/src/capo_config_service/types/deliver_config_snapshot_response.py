@@ -14,13 +14,6 @@ class DeliverConfigSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliverConfigSnapshotResponse) -> dict:
-    out: dict = {}
-    if "config_snapshot_id" in value:
-        out["configSnapshotId"] = value["config_snapshot_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeliverConfigSnapshotResponse:
     out: DeliverConfigSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("configSnapshotId") is not None:

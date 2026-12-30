@@ -21,27 +21,6 @@ class ConversationalAnalytics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationalAnalytics) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_connect.types.conversational_analytics_configuration
-
-        out["Configuration"] = (
-            capo_connect.types.conversational_analytics_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "contact_analysis_reference_state" in value:
-        import capo_connect.types.contact_analysis_reference_state
-
-        out["ContactAnalysisReferenceState"] = (
-            capo_connect.types.contact_analysis_reference_state.serialize_json(
-                value["contact_analysis_reference_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConversationalAnalytics:
     out: ConversationalAnalytics = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:

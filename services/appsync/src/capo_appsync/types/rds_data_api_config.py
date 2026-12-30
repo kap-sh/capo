@@ -28,20 +28,3 @@ def serialize_json(value: RdsDataApiConfig) -> dict:
     out["secretArn"] = value["secret_arn"]
     out["databaseName"] = value["database_name"]
     return out
-
-
-def deserialize_json(data: dict) -> RdsDataApiConfig:
-    out: RdsDataApiConfig = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("secretArn") is not None:
-        out["secret_arn"] = data["secretArn"]
-    else:
-        out["secret_arn"] = ""
-    if data.get("databaseName") is not None:
-        out["database_name"] = data["databaseName"]
-    else:
-        out["database_name"] = ""
-    return out

@@ -16,9 +16,5 @@ TestCaseScenarioStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseScenarioStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TestCaseScenarioStatus:
     return cast(TestCaseScenarioStatus, data)

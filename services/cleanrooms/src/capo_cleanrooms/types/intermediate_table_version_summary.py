@@ -35,41 +35,6 @@ class IntermediateTableVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableVersionSummary) -> dict:
-    out: dict = {}
-    out["versionId"] = value["version_id"]
-    out["tableId"] = value["table_id"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    out["analysisId"] = value["analysis_id"]
-    import capo_cleanrooms.types.intermediate_table_version_status
-
-    out["status"] = (
-        capo_cleanrooms.types.intermediate_table_version_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_cleanrooms.types.populate_intermediate_table_analysis_type
-
-    out["analysisType"] = (
-        capo_cleanrooms.types.populate_intermediate_table_analysis_type.serialize_json(
-            value["analysis_type"]
-        )
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "expiration_time" in value:
-        import capo_cleanrooms.types._prelude.timestamp
-
-        out["expirationTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-            value["expiration_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IntermediateTableVersionSummary:
     out: IntermediateTableVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("versionId") is not None:

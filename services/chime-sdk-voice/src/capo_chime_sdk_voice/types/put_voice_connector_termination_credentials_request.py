@@ -30,23 +30,6 @@ def serialize_json(value: PutVoiceConnectorTerminationCredentialsRequest) -> dic
     return out
 
 
-def deserialize_json(data: dict) -> PutVoiceConnectorTerminationCredentialsRequest:
-    out: PutVoiceConnectorTerminationCredentialsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorId") is not None:
-        out["voice_connector_id"] = data["VoiceConnectorId"]
-    else:
-        out["voice_connector_id"] = ""
-    if data.get("Credentials") is not None:
-        import capo_chime_sdk_voice.types.credential_list
-
-        out["credentials"] = (
-            capo_chime_sdk_voice.types.credential_list.deserialize_json(
-                data["Credentials"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: PutVoiceConnectorTerminationCredentialsRequest,
 ) -> dict[str, Any]:

@@ -13,22 +13,6 @@ PendingLogDeliveryConfigurationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PendingLogDeliveryConfigurationList,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_elasticache.types.pending_log_delivery_configuration
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.pending_log_delivery_configuration.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> PendingLogDeliveryConfigurationList:
     import capo_elasticache.types.pending_log_delivery_configuration
 
@@ -40,22 +24,6 @@ def deserialize_query(el: Element) -> PendingLogDeliveryConfigurationList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: PendingLogDeliveryConfigurationList,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_elasticache.types.pending_log_delivery_configuration
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.pending_log_delivery_configuration.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

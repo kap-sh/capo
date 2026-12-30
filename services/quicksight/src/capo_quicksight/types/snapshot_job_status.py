@@ -11,9 +11,5 @@ SnapshotJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotJobStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SnapshotJobStatus:
     return cast(SnapshotJobStatus, data)

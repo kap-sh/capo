@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.retrieve_and_generate_configuration
     import capo_bedrock_agent_runtime.types.retrieve_and_generate_input
@@ -67,47 +65,6 @@ def serialize_json(value: RetrieveAndGenerateRequest) -> dict:
         out["userContext"] = (
             capo_bedrock_agent_runtime.types.user_context.serialize_json(
                 value["user_context"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> RetrieveAndGenerateRequest:
-    out: RetrieveAndGenerateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("input") is not None:
-        import capo_bedrock_agent_runtime.types.retrieve_and_generate_input
-
-        out["input"] = (
-            capo_bedrock_agent_runtime.types.retrieve_and_generate_input.deserialize_json(
-                data["input"]
-            )
-        )
-    else:
-        raise DeserializationError("RetrieveAndGenerateRequest.input required")
-    if data.get("retrieveAndGenerateConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.retrieve_and_generate_configuration
-
-        out["retrieve_and_generate_configuration"] = (
-            capo_bedrock_agent_runtime.types.retrieve_and_generate_configuration.deserialize_json(
-                data["retrieveAndGenerateConfiguration"]
-            )
-        )
-    if data.get("sessionConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.retrieve_and_generate_session_configuration
-
-        out["session_configuration"] = (
-            capo_bedrock_agent_runtime.types.retrieve_and_generate_session_configuration.deserialize_json(
-                data["sessionConfiguration"]
-            )
-        )
-    if data.get("userContext") is not None:
-        import capo_bedrock_agent_runtime.types.user_context
-
-        out["user_context"] = (
-            capo_bedrock_agent_runtime.types.user_context.deserialize_json(
-                data["userContext"]
             )
         )
     return out

@@ -16,16 +16,3 @@ def serialize_aws_json_1_0(value: ExistingVersionedProfileSource) -> dict:
     out["ProfileId"] = value["profile_id"]
     out["Version"] = value["version"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ExistingVersionedProfileSource:
-    out: ExistingVersionedProfileSource = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    else:
-        out["version"] = 0
-    return out

@@ -48,34 +48,3 @@ def serialize_aws_json_1_1(value: PutLogEventsRequest) -> dict:
             value["entity"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutLogEventsRequest:
-    out: PutLogEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    else:
-        out["log_group_name"] = ""
-    if data.get("logStreamName") is not None:
-        out["log_stream_name"] = data["logStreamName"]
-    else:
-        out["log_stream_name"] = ""
-    if data.get("logEvents") is not None:
-        import capo_cloudwatch_logs.types.input_log_events
-
-        out["log_events"] = (
-            capo_cloudwatch_logs.types.input_log_events.deserialize_aws_json_1_1(
-                data["logEvents"]
-            )
-        )
-    else:
-        out["log_events"] = []
-    if data.get("sequenceToken") is not None:
-        out["sequence_token"] = data["sequenceToken"]
-    if data.get("entity") is not None:
-        import capo_cloudwatch_logs.types.entity
-
-        out["entity"] = capo_cloudwatch_logs.types.entity.deserialize_aws_json_1_1(
-            data["entity"]
-        )
-    return out

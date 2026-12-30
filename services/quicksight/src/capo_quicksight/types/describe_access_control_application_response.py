@@ -23,19 +23,6 @@ class DescribeAccessControlApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAccessControlApplicationResponse) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    import capo_quicksight.types.access_control_application
-
-    out["AccessControlApplication"] = (
-        capo_quicksight.types.access_control_application.serialize_json(
-            value["access_control_application"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAccessControlApplicationResponse:
     out: DescribeAccessControlApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

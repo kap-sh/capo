@@ -28,18 +28,3 @@ def serialize_aws_json_1_1(value: Target) -> dict:
     if "destination_reference" in value:
         out["destinationReference"] = value["destination_reference"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Target:
-    out: Target = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("sourceReference") is not None:
-        out["source_reference"] = data["sourceReference"]
-    else:
-        out["source_reference"] = ""
-    if data.get("destinationReference") is not None:
-        out["destination_reference"] = data["destinationReference"]
-    return out

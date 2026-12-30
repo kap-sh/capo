@@ -35,26 +35,3 @@ def serialize_aws_json_1_1(value: CreateResolverQueryLogConfigRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateResolverQueryLogConfigRequest:
-    out: CreateResolverQueryLogConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("DestinationArn") is not None:
-        out["destination_arn"] = data["DestinationArn"]
-    else:
-        out["destination_arn"] = ""
-    if data.get("CreatorRequestId") is not None:
-        out["creator_request_id"] = data["CreatorRequestId"]
-    else:
-        out["creator_request_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_route53resolver.types.tag_list
-
-        out["tags"] = capo_route53resolver.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

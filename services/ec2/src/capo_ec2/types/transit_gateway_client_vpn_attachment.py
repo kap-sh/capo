@@ -38,39 +38,6 @@ class TransitGatewayClientVpnAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayClientVpnAttachment, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_attachment_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayAttachmentId",
-                str(value["transit_gateway_attachment_id"]),
-            )
-        )
-    if "transit_gateway_id" in value:
-        pairs.append(
-            (f"{key_prefix}TransitGatewayId", str(value["transit_gateway_id"]))
-        )
-    if "client_vpn_endpoint_id" in value:
-        pairs.append(
-            (f"{key_prefix}ClientVpnEndpointId", str(value["client_vpn_endpoint_id"]))
-        )
-    if "client_vpn_owner_id" in value:
-        pairs.append(
-            (f"{key_prefix}ClientVpnOwnerId", str(value["client_vpn_owner_id"]))
-        )
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_attachment_status_type
-
-        capo_ec2.types.transit_gateway_attachment_status_type.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "creation_time" in value:
-        pairs.append((f"{key_prefix}CreationTime", str(value["creation_time"])))
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayClientVpnAttachment:
     out: TransitGatewayClientVpnAttachment = {}  # type: ignore[typeddict-item]
     child_transit_gateway_attachment_id = el.find("transitGatewayAttachmentId")

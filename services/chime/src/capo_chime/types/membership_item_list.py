@@ -16,14 +16,3 @@ def serialize_json(value: MembershipItemList) -> list:
     for item in value:
         out.append(capo_chime.types.membership_item.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> MembershipItemList:
-    import capo_chime.types.membership_item
-
-    out: MembershipItemList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_chime.types.membership_item.deserialize_json(item))
-    return out

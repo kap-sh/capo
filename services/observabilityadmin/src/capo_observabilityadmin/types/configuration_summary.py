@@ -25,37 +25,6 @@ class ConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationSummary) -> dict:
-    out: dict = {}
-    if "sources" in value:
-        import capo_observabilityadmin.types.sources
-
-        out["Sources"] = capo_observabilityadmin.types.sources.serialize_json(
-            value["sources"]
-        )
-    if "data_sources" in value:
-        import capo_observabilityadmin.types.data_sources
-
-        out["DataSources"] = capo_observabilityadmin.types.data_sources.serialize_json(
-            value["data_sources"]
-        )
-    if "processors" in value:
-        import capo_observabilityadmin.types.processors
-
-        out["Processors"] = capo_observabilityadmin.types.processors.serialize_json(
-            value["processors"]
-        )
-    if "processor_count" in value:
-        out["ProcessorCount"] = value["processor_count"]
-    if "sinks" in value:
-        import capo_observabilityadmin.types.sinks
-
-        out["Sinks"] = capo_observabilityadmin.types.sinks.serialize_json(
-            value["sinks"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationSummary:
     out: ConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Sources") is not None:

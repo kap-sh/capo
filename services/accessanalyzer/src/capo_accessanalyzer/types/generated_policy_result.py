@@ -21,26 +21,6 @@ class GeneratedPolicyResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeneratedPolicyResult) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.generated_policy_properties
-
-    out["properties"] = (
-        capo_accessanalyzer.types.generated_policy_properties.serialize_json(
-            value["properties"]
-        )
-    )
-    if "generated_policies" in value:
-        import capo_accessanalyzer.types.generated_policy_list
-
-        out["generatedPolicies"] = (
-            capo_accessanalyzer.types.generated_policy_list.serialize_json(
-                value["generated_policies"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GeneratedPolicyResult:
     out: GeneratedPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("properties") is not None:

@@ -25,16 +25,3 @@ def serialize_json(value: MediaStreamAttributesRequest) -> dict:
     if "lang" in value:
         out["lang"] = value["lang"]
     return out
-
-
-def deserialize_json(data: dict) -> MediaStreamAttributesRequest:
-    out: MediaStreamAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fmtp") is not None:
-        import capo_mediaconnect.types.fmtp_request
-
-        out["fmtp"] = capo_mediaconnect.types.fmtp_request.deserialize_json(
-            data["fmtp"]
-        )
-    if data.get("lang") is not None:
-        out["lang"] = data["lang"]
-    return out

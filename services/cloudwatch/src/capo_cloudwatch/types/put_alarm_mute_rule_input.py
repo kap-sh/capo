@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.alarm_description
     import capo_cloudwatch.types.mute_targets
@@ -70,45 +68,6 @@ def serialize_aws_json_1_0(value: PutAlarmMuteRuleInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutAlarmMuteRuleInput:
-    out: PutAlarmMuteRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Rule") is not None:
-        import capo_cloudwatch.types.rule
-
-        out["rule"] = capo_cloudwatch.types.rule.deserialize_aws_json_1_0(data["Rule"])
-    if data.get("MuteTargets") is not None:
-        import capo_cloudwatch.types.mute_targets
-
-        out["mute_targets"] = (
-            capo_cloudwatch.types.mute_targets.deserialize_aws_json_1_0(
-                data["MuteTargets"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("StartDate") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_date"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["StartDate"]
-        )
-    if data.get("ExpireDate") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["expire_date"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["ExpireDate"]
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: PutAlarmMuteRuleInput, pairs: list[tuple[str, str]], prefix: str
@@ -150,48 +109,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PutAlarmMuteRuleInput:
-    out: PutAlarmMuteRuleInput = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_rule = el.find("Rule")
-    if child_rule is not None:
-        import capo_cloudwatch.types.rule
-
-        out["rule"] = capo_cloudwatch.types.rule.deserialize_query(child_rule)
-    child_mute_targets = el.find("MuteTargets")
-    if child_mute_targets is not None:
-        import capo_cloudwatch.types.mute_targets
-
-        out["mute_targets"] = capo_cloudwatch.types.mute_targets.deserialize_query(
-            child_mute_targets
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_query(child_tags)
-    child_start_date = el.find("StartDate")
-    if child_start_date is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_date"] = capo_cloudwatch.types.timestamp.deserialize_query(
-            child_start_date
-        )
-    child_expire_date = el.find("ExpireDate")
-    if child_expire_date is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["expire_date"] = capo_cloudwatch.types.timestamp.deserialize_query(
-            child_expire_date
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutAlarmMuteRuleInput) -> dict:
     out: dict = {}
@@ -224,40 +141,5 @@ def serialize_cbor(value: PutAlarmMuteRuleInput) -> dict:
 
         out["ExpireDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
             value["expire_date"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutAlarmMuteRuleInput:
-    out: PutAlarmMuteRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Rule") is not None:
-        import capo_cloudwatch.types.rule
-
-        out["rule"] = capo_cloudwatch.types.rule.deserialize_cbor(data["Rule"])
-    if data.get("MuteTargets") is not None:
-        import capo_cloudwatch.types.mute_targets
-
-        out["mute_targets"] = capo_cloudwatch.types.mute_targets.deserialize_cbor(
-            data["MuteTargets"]
-        )
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("StartDate") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_date"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
-            data["StartDate"]
-        )
-    if data.get("ExpireDate") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["expire_date"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
-            data["ExpireDate"]
         )
     return out

@@ -33,33 +33,6 @@ class AccessDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AccessDetail, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}ServiceName", str(value["service_name"])))
-    pairs.append((f"{key_prefix}ServiceNamespace", str(value["service_namespace"])))
-    if "region" in value:
-        pairs.append((f"{key_prefix}Region", str(value["region"])))
-    if "entity_path" in value:
-        pairs.append((f"{key_prefix}EntityPath", str(value["entity_path"])))
-    if "last_authenticated_time" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["last_authenticated_time"],
-            pairs,
-            f"{key_prefix}LastAuthenticatedTime",
-        )
-    if "total_authenticated_entities" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TotalAuthenticatedEntities",
-                str(value["total_authenticated_entities"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> AccessDetail:
     out: AccessDetail = {}  # type: ignore[typeddict-item]
     child_service_name = el.find("ServiceName")

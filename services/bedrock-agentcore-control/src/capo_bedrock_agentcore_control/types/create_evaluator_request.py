@@ -72,51 +72,6 @@ def serialize_json(value: CreateEvaluatorRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateEvaluatorRequest:
-    out: CreateEvaluatorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("evaluatorName") is not None:
-        out["evaluator_name"] = data["evaluatorName"]
-    else:
-        out["evaluator_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("evaluatorConfig") is not None:
-        import capo_bedrock_agentcore_control.types.evaluator_config
-
-        out["evaluator_config"] = (
-            capo_bedrock_agentcore_control.types.evaluator_config.deserialize_json(
-                data["evaluatorConfig"]
-            )
-        )
-    else:
-        out["evaluator_config"] = {"$unknown": {"name": ""}}
-    if data.get("level") is not None:
-        import capo_bedrock_agentcore_control.types.evaluator_level
-
-        out["level"] = (
-            capo_bedrock_agentcore_control.types.evaluator_level.deserialize_json(
-                data["level"]
-            )
-        )
-    else:
-        import typing
-
-        out["level"] = typing.cast(
-            "capo_bedrock_agentcore_control.types.evaluator_level.EvaluatorLevel", ""
-        )
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateEvaluatorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

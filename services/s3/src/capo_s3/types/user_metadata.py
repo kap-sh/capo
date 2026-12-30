@@ -19,27 +19,9 @@ def serialize_xml(value: UserMetadata, parent: Element, tag: str) -> None:
         capo_s3.types.metadata_entry.serialize_xml(item, el, "MetadataEntry")
 
 
-def deserialize_xml(el: Element) -> UserMetadata:
-    import capo_s3.types.metadata_entry
-
-    out: UserMetadata = []
-    for child in el.findall("MetadataEntry"):
-        out.append(capo_s3.types.metadata_entry.deserialize_xml(child))
-    return out
-
-
 def serialize_xml_flat(value: UserMetadata, parent: Element, tag: str) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_s3.types.metadata_entry
 
         capo_s3.types.metadata_entry.serialize_xml(item, parent, tag)
-
-
-def deserialize_xml_flat(parent: Element, tag: str) -> UserMetadata:
-    import capo_s3.types.metadata_entry
-
-    out: UserMetadata = []
-    for child in parent.findall(tag):
-        out.append(capo_s3.types.metadata_entry.deserialize_xml(child))
-    return out

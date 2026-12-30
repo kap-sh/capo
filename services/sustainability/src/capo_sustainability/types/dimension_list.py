@@ -16,14 +16,3 @@ def serialize_json(value: DimensionList) -> list:
     for item in value:
         out.append(capo_sustainability.types.dimension.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DimensionList:
-    import capo_sustainability.types.dimension
-
-    out: DimensionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sustainability.types.dimension.deserialize_json(item))
-    return out

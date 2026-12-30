@@ -16,15 +16,6 @@ class Shipment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Shipment) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "tracking_number" in value:
-        out["TrackingNumber"] = value["tracking_number"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Shipment:
     out: Shipment = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> Shipment:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Shipment) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "tracking_number" in value:
-        out["TrackingNumber"] = value["tracking_number"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Shipment:
     out: Shipment = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

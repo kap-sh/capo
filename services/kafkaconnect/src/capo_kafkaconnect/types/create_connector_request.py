@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kafkaconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kafkaconnect.types.__list_of_plugin
     import capo_kafkaconnect.types.__string
@@ -121,103 +119,6 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
         import capo_kafkaconnect.types.tags
 
         out["tags"] = capo_kafkaconnect.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateConnectorRequest:
-    out: CreateConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("capacity") is not None:
-        import capo_kafkaconnect.types.capacity
-
-        out["capacity"] = capo_kafkaconnect.types.capacity.deserialize_json(
-            data["capacity"]
-        )
-    else:
-        raise DeserializationError("CreateConnectorRequest.capacity required")
-    if data.get("connectorConfiguration") is not None:
-        import capo_kafkaconnect.types.connector_configuration
-
-        out["connector_configuration"] = (
-            capo_kafkaconnect.types.connector_configuration.deserialize_json(
-                data["connectorConfiguration"]
-            )
-        )
-    else:
-        out["connector_configuration"] = {}
-    if data.get("connectorDescription") is not None:
-        out["connector_description"] = data["connectorDescription"]
-    if data.get("connectorName") is not None:
-        out["connector_name"] = data["connectorName"]
-    else:
-        out["connector_name"] = ""
-    if data.get("kafkaCluster") is not None:
-        import capo_kafkaconnect.types.kafka_cluster
-
-        out["kafka_cluster"] = capo_kafkaconnect.types.kafka_cluster.deserialize_json(
-            data["kafkaCluster"]
-        )
-    else:
-        raise DeserializationError("CreateConnectorRequest.kafka_cluster required")
-    if data.get("kafkaClusterClientAuthentication") is not None:
-        import capo_kafkaconnect.types.kafka_cluster_client_authentication
-
-        out["kafka_cluster_client_authentication"] = (
-            capo_kafkaconnect.types.kafka_cluster_client_authentication.deserialize_json(
-                data["kafkaClusterClientAuthentication"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateConnectorRequest.kafka_cluster_client_authentication required"
-        )
-    if data.get("kafkaClusterEncryptionInTransit") is not None:
-        import capo_kafkaconnect.types.kafka_cluster_encryption_in_transit
-
-        out["kafka_cluster_encryption_in_transit"] = (
-            capo_kafkaconnect.types.kafka_cluster_encryption_in_transit.deserialize_json(
-                data["kafkaClusterEncryptionInTransit"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateConnectorRequest.kafka_cluster_encryption_in_transit required"
-        )
-    if data.get("kafkaConnectVersion") is not None:
-        out["kafka_connect_version"] = data["kafkaConnectVersion"]
-    else:
-        out["kafka_connect_version"] = ""
-    if data.get("logDelivery") is not None:
-        import capo_kafkaconnect.types.log_delivery
-
-        out["log_delivery"] = capo_kafkaconnect.types.log_delivery.deserialize_json(
-            data["logDelivery"]
-        )
-    if data.get("networkType") is not None:
-        out["network_type"] = data["networkType"]
-    if data.get("plugins") is not None:
-        import capo_kafkaconnect.types.__list_of_plugin
-
-        out["plugins"] = capo_kafkaconnect.types.__list_of_plugin.deserialize_json(
-            data["plugins"]
-        )
-    else:
-        out["plugins"] = []
-    if data.get("serviceExecutionRoleArn") is not None:
-        out["service_execution_role_arn"] = data["serviceExecutionRoleArn"]
-    else:
-        out["service_execution_role_arn"] = ""
-    if data.get("workerConfiguration") is not None:
-        import capo_kafkaconnect.types.worker_configuration
-
-        out["worker_configuration"] = (
-            capo_kafkaconnect.types.worker_configuration.deserialize_json(
-                data["workerConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_kafkaconnect.types.tags
-
-        out["tags"] = capo_kafkaconnect.types.tags.deserialize_json(data["tags"])
     return out
 
 

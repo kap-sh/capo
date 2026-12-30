@@ -19,21 +19,6 @@ class ListDiscoverersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDiscoverersResponse) -> dict:
-    out: dict = {}
-    if "discoverers" in value:
-        import capo_schemas.types.__list_of_discoverer_summary
-
-        out["Discoverers"] = (
-            capo_schemas.types.__list_of_discoverer_summary.serialize_json(
-                value["discoverers"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDiscoverersResponse:
     out: ListDiscoverersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Discoverers") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ecr_public.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ecr_public.types.deprecation_period_days
     import capo_ecr_public.types.image_identifier
@@ -57,53 +55,4 @@ def serialize_aws_json_1_1(value: SetImageStatusRequest) -> dict:
     )
     if "deprecation_period_days" in value:
         out["deprecationPeriodDays"] = value["deprecation_period_days"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetImageStatusRequest:
-    out: SetImageStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("repositoryType") is not None:
-        import capo_ecr_public.types.repository_type
-
-        out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
-                data["repositoryType"]
-            )
-        )
-    else:
-        import typing
-
-        out["repository_type"] = typing.cast(
-            "capo_ecr_public.types.repository_type.RepositoryType", ""
-        )
-    if data.get("imageId") is not None:
-        import capo_ecr_public.types.image_identifier
-
-        out["image_id"] = (
-            capo_ecr_public.types.image_identifier.deserialize_aws_json_1_1(
-                data["imageId"]
-            )
-        )
-    else:
-        raise DeserializationError("SetImageStatusRequest.image_id required")
-    if data.get("status") is not None:
-        import capo_ecr_public.types.image_status
-
-        out["status"] = capo_ecr_public.types.image_status.deserialize_aws_json_1_1(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_ecr_public.types.image_status.ImageStatus", ""
-        )
-    if data.get("deprecationPeriodDays") is not None:
-        out["deprecation_period_days"] = data["deprecationPeriodDays"]
     return out

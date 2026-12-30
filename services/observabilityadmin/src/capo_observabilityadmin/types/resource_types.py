@@ -18,14 +18,3 @@ def serialize_json(value: ResourceTypes) -> list:
     for item in value:
         out.append(capo_observabilityadmin.types.resource_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ResourceTypes:
-    import capo_observabilityadmin.types.resource_type
-
-    out: ResourceTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_observabilityadmin.types.resource_type.deserialize_json(item))
-    return out

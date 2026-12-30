@@ -22,16 +22,3 @@ class GetGatewayResponsesRequest(TypedDict, closed=True):
 def serialize_json(value: GetGatewayResponsesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetGatewayResponsesRequest:
-    out: GetGatewayResponsesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("position") is not None:
-        out["position"] = data["position"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

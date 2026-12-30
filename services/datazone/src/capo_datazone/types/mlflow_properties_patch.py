@@ -14,10 +14,3 @@ def serialize_json(value: MlflowPropertiesPatch) -> dict:
     if "tracking_server_arn" in value:
         out["trackingServerArn"] = value["tracking_server_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> MlflowPropertiesPatch:
-    out: MlflowPropertiesPatch = {}  # type: ignore[typeddict-item]
-    if data.get("trackingServerArn") is not None:
-        out["tracking_server_arn"] = data["trackingServerArn"]
-    return out

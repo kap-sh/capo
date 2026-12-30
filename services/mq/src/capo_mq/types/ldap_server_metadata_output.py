@@ -34,33 +34,6 @@ class LdapServerMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LdapServerMetadataOutput) -> dict:
-    out: dict = {}
-    if "hosts" in value:
-        import capo_mq.types.__list_of__string
-
-        out["hosts"] = capo_mq.types.__list_of__string.serialize_json(value["hosts"])
-    if "role_base" in value:
-        out["roleBase"] = value["role_base"]
-    if "role_name" in value:
-        out["roleName"] = value["role_name"]
-    if "role_search_matching" in value:
-        out["roleSearchMatching"] = value["role_search_matching"]
-    if "role_search_subtree" in value:
-        out["roleSearchSubtree"] = value["role_search_subtree"]
-    if "service_account_username" in value:
-        out["serviceAccountUsername"] = value["service_account_username"]
-    if "user_base" in value:
-        out["userBase"] = value["user_base"]
-    if "user_role_name" in value:
-        out["userRoleName"] = value["user_role_name"]
-    if "user_search_matching" in value:
-        out["userSearchMatching"] = value["user_search_matching"]
-    if "user_search_subtree" in value:
-        out["userSearchSubtree"] = value["user_search_subtree"]
-    return out
-
-
 def deserialize_json(data: dict) -> LdapServerMetadataOutput:
     out: LdapServerMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("hosts") is not None:

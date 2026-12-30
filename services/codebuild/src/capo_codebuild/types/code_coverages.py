@@ -9,15 +9,6 @@ CodeCoverages: TypeAlias = list["capo_codebuild.types.code_coverage.CodeCoverage
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeCoverages) -> list:
-    import capo_codebuild.types.code_coverage
-
-    out: list = []
-    for item in value:
-        out.append(capo_codebuild.types.code_coverage.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CodeCoverages:
     import capo_codebuild.types.code_coverage
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> CodeCoverages:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CodeCoverages) -> list:
-    import capo_codebuild.types.code_coverage
-
-    out: list = []
-    for item in value:
-        out.append(capo_codebuild.types.code_coverage.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> CodeCoverages:
     import capo_codebuild.types.code_coverage
 

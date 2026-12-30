@@ -19,20 +19,6 @@ class ListAgentActionGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgentActionGroupsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent.types.action_group_summaries
-
-    out["actionGroupSummaries"] = (
-        capo_bedrock_agent.types.action_group_summaries.serialize_json(
-            value["action_group_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAgentActionGroupsResponse:
     out: ListAgentActionGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionGroupSummaries") is not None:

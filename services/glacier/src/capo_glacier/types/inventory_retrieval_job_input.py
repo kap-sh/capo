@@ -31,16 +31,3 @@ def serialize_json(value: InventoryRetrievalJobInput) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_json(data: dict) -> InventoryRetrievalJobInput:
-    out: InventoryRetrievalJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("StartDate") is not None:
-        out["start_date"] = data["StartDate"]
-    if data.get("EndDate") is not None:
-        out["end_date"] = data["EndDate"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

@@ -21,21 +21,6 @@ class SseConnectSseRegion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseConnectSseRegion) -> dict:
-    out: dict = {}
-    if "region_name" in value:
-        out["RegionName"] = value["region_name"]
-    if "peer_health_status" in value:
-        import capo_networkmanager.types.sse_connect_peer_health_status
-
-        out["PeerHealthStatus"] = (
-            capo_networkmanager.types.sse_connect_peer_health_status.serialize_json(
-                value["peer_health_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SseConnectSseRegion:
     out: SseConnectSseRegion = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:

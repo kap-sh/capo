@@ -35,22 +35,3 @@ class ListMemberAccountsRequest(TypedDict, closed=True):
 def serialize_json(value: ListMemberAccountsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMemberAccountsRequest:
-    out: ListMemberAccountsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("notificationConfigurationArn") is not None:
-        out["notification_configuration_arn"] = data["notificationConfigurationArn"]
-    else:
-        out["notification_configuration_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("memberAccount") is not None:
-        out["member_account"] = data["memberAccount"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("organizationalUnitId") is not None:
-        out["organizational_unit_id"] = data["organizationalUnitId"]
-    return out

@@ -22,16 +22,3 @@ def serialize_json(value: SageMakerRunConfigurationInput) -> dict:
         value["tracking_assets"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SageMakerRunConfigurationInput:
-    out: SageMakerRunConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("trackingAssets") is not None:
-        import capo_datazone.types.tracking_assets
-
-        out["tracking_assets"] = capo_datazone.types.tracking_assets.deserialize_json(
-            data["trackingAssets"]
-        )
-    else:
-        out["tracking_assets"] = {}
-    return out

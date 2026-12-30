@@ -16,14 +16,3 @@ def serialize_json(value: SplitConstructs) -> list:
     for item in value:
         out.append(capo_mgn.types.split_construct.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SplitConstructs:
-    import capo_mgn.types.split_construct
-
-    out: SplitConstructs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mgn.types.split_construct.deserialize_json(item))
-    return out

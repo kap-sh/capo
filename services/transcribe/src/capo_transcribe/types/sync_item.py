@@ -39,57 +39,6 @@ class SyncItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SyncItem) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "start_time" in value:
-        out["StartTime"] = (
-            "NaN"
-            if value["start_time"] != value["start_time"]
-            else "Infinity"
-            if value["start_time"] == float("inf")
-            else "-Infinity"
-            if value["start_time"] == float("-inf")
-            else value["start_time"]
-        )
-    if "end_time" in value:
-        out["EndTime"] = (
-            "NaN"
-            if value["end_time"] != value["end_time"]
-            else "Infinity"
-            if value["end_time"] == float("inf")
-            else "-Infinity"
-            if value["end_time"] == float("-inf")
-            else value["end_time"]
-        )
-    if "language_code" in value:
-        import capo_transcribe.types.sync_language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.sync_language_code.serialize_aws_json_1_1(
-                value["language_code"]
-            )
-        )
-    if "channel_label" in value:
-        out["ChannelLabel"] = value["channel_label"]
-    if "speaker_label" in value:
-        out["SpeakerLabel"] = value["speaker_label"]
-    if "vocabulary_filter_match" in value:
-        out["VocabularyFilterMatch"] = value["vocabulary_filter_match"]
-    if "redactions" in value:
-        import capo_transcribe.types.sync_redaction_list
-
-        out["Redactions"] = (
-            capo_transcribe.types.sync_redaction_list.serialize_aws_json_1_1(
-                value["redactions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SyncItem:
     out: SyncItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -126,37 +75,6 @@ def deserialize_aws_json_1_1(data: dict) -> SyncItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SyncItem) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "start_time" in value:
-        out["StartTime"] = value["start_time"]
-    if "end_time" in value:
-        out["EndTime"] = value["end_time"]
-    if "language_code" in value:
-        import capo_transcribe.types.sync_language_code
-
-        out["LanguageCode"] = capo_transcribe.types.sync_language_code.serialize_cbor(
-            value["language_code"]
-        )
-    if "channel_label" in value:
-        out["ChannelLabel"] = value["channel_label"]
-    if "speaker_label" in value:
-        out["SpeakerLabel"] = value["speaker_label"]
-    if "vocabulary_filter_match" in value:
-        out["VocabularyFilterMatch"] = value["vocabulary_filter_match"]
-    if "redactions" in value:
-        import capo_transcribe.types.sync_redaction_list
-
-        out["Redactions"] = capo_transcribe.types.sync_redaction_list.serialize_cbor(
-            value["redactions"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SyncItem:
     out: SyncItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

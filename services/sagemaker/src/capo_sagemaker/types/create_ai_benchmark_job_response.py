@@ -16,13 +16,6 @@ class CreateAIBenchmarkJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAIBenchmarkJobResponse) -> dict:
-    out: dict = {}
-    if "ai_benchmark_job_arn" in value:
-        out["AIBenchmarkJobArn"] = value["ai_benchmark_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAIBenchmarkJobResponse:
     out: CreateAIBenchmarkJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIBenchmarkJobArn") is not None:

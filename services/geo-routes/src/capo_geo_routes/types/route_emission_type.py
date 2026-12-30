@@ -26,17 +26,6 @@ def serialize_json(value: RouteEmissionType) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteEmissionType:
-    out: RouteEmissionType = {}  # type: ignore[typeddict-item]
-    if data.get("Co2EmissionClass") is not None:
-        out["co2_emission_class"] = data["Co2EmissionClass"]
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    else:
-        out["type"] = ""
-    return out
-
-
 def redact_sensitive(value: RouteEmissionType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "co2_emission_class" in value:

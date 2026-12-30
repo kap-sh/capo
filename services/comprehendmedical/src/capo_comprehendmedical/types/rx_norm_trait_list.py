@@ -11,17 +11,6 @@ RxNormTraitList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RxNormTraitList) -> list:
-    import capo_comprehendmedical.types.rx_norm_trait
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_comprehendmedical.types.rx_norm_trait.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> RxNormTraitList:
     import capo_comprehendmedical.types.rx_norm_trait
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> RxNormTraitList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RxNormTraitList) -> list:
-    import capo_comprehendmedical.types.rx_norm_trait
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehendmedical.types.rx_norm_trait.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> RxNormTraitList:
     import capo_comprehendmedical.types.rx_norm_trait
 

@@ -26,20 +26,6 @@ class NotificationConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: NotificationConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "auto_scaling_group_name" in value:
-        pairs.append(
-            (f"{key_prefix}AutoScalingGroupName", str(value["auto_scaling_group_name"]))
-        )
-    if "topic_arn" in value:
-        pairs.append((f"{key_prefix}TopicARN", str(value["topic_arn"])))
-    if "notification_type" in value:
-        pairs.append((f"{key_prefix}NotificationType", str(value["notification_type"])))
-
-
 def deserialize_query(el: Element) -> NotificationConfiguration:
     out: NotificationConfiguration = {}  # type: ignore[typeddict-item]
     child_auto_scaling_group_name = el.find("AutoScalingGroupName")

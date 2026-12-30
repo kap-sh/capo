@@ -11,7 +11,3 @@ EntityNameList: TypeAlias = list["capo_m2.types.entity_name.EntityName"]
 # --- restJson1 ser/de ---
 def serialize_json(value: EntityNameList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> EntityNameList:
-    return [item for item in data if item is not None]

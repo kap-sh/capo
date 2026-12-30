@@ -18,9 +18,5 @@ GraphStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GraphStatus:
     return cast(GraphStatus, data)

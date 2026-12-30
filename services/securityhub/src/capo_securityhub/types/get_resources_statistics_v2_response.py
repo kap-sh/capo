@@ -16,17 +16,6 @@ class GetResourcesStatisticsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcesStatisticsV2Response) -> dict:
-    out: dict = {}
-    if "group_by_results" in value:
-        import capo_securityhub.types.group_by_results
-
-        out["GroupByResults"] = capo_securityhub.types.group_by_results.serialize_json(
-            value["group_by_results"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourcesStatisticsV2Response:
     out: GetResourcesStatisticsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("GroupByResults") is not None:

@@ -17,19 +17,6 @@ class ListQuotaSharesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQuotaSharesResponse) -> dict:
-    out: dict = {}
-    if "quota_shares" in value:
-        import capo_batch.types.quota_share_list
-
-        out["quotaShares"] = capo_batch.types.quota_share_list.serialize_json(
-            value["quota_shares"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQuotaSharesResponse:
     out: ListQuotaSharesResponse = {}  # type: ignore[typeddict-item]
     if data.get("quotaShares") is not None:

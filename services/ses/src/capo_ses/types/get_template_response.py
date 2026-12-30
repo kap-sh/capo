@@ -15,18 +15,6 @@ class GetTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetTemplateResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "template" in value:
-        import capo_ses.types.template
-
-        capo_ses.types.template.serialize_query(
-            value["template"], pairs, f"{key_prefix}Template"
-        )
-
-
 def deserialize_query(el: Element) -> GetTemplateResponse:
     out: GetTemplateResponse = {}  # type: ignore[typeddict-item]
     child_template = el.find("Template")

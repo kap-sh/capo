@@ -14,13 +14,6 @@ class GetDataEndpointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataEndpointOutput) -> dict:
-    out: dict = {}
-    if "data_endpoint" in value:
-        out["DataEndpoint"] = value["data_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataEndpointOutput:
     out: GetDataEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("DataEndpoint") is not None:

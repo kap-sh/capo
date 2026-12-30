@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.inspector2#ConnectorTypeComparison``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ConnectorTypeComparison: TypeAlias = Literal["EQUALS",]
 
@@ -8,7 +8,3 @@ ConnectorTypeComparison: TypeAlias = Literal["EQUALS",]
 # --- restJson1 ser/de ---
 def serialize_json(value: ConnectorTypeComparison) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ConnectorTypeComparison:
-    return cast(ConnectorTypeComparison, data)

@@ -21,16 +21,3 @@ def serialize_json(value: BitbucketRepositoryResource) -> dict:
     out["name"] = value["name"]
     out["workspace"] = value["workspace"]
     return out
-
-
-def deserialize_json(data: dict) -> BitbucketRepositoryResource:
-    out: BitbucketRepositoryResource = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("workspace") is not None:
-        out["workspace"] = data["workspace"]
-    else:
-        out["workspace"] = ""
-    return out

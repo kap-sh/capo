@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: NumberPreferenceList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> NumberPreferenceList:
-    import capo_pinpoint_sms_voice_v2.types.number_preference_item
-
-    out: NumberPreferenceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_pinpoint_sms_voice_v2.types.number_preference_item.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

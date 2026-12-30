@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: TagFilter) -> dict:
     out: dict = {}
     out["tag"] = value["tag"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TagFilter:
-    out: TagFilter = {}  # type: ignore[typeddict-item]
-    if data.get("tag") is not None:
-        out["tag"] = data["tag"]
-    else:
-        out["tag"] = ""
-    return out

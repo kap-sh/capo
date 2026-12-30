@@ -40,24 +40,3 @@ def serialize_json(value: ControlFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ControlFilter:
-    out: ControlFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Implementations") is not None:
-        import capo_controlcatalog.types.implementation_filter
-
-        out["implementations"] = (
-            capo_controlcatalog.types.implementation_filter.deserialize_json(
-                data["Implementations"]
-            )
-        )
-    if data.get("GovernedProviders") is not None:
-        import capo_controlcatalog.types.governed_provider_filter_list
-
-        out["governed_providers"] = (
-            capo_controlcatalog.types.governed_provider_filter_list.deserialize_json(
-                data["GovernedProviders"]
-            )
-        )
-    return out

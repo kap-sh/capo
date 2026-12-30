@@ -30,30 +30,6 @@ def serialize_json(value: StoredPinBlockVerification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StoredPinBlockVerification:
-    out: StoredPinBlockVerification = {}  # type: ignore[typeddict-item]
-    if data.get("EncryptedPinBlock") is not None:
-        out["encrypted_pin_block"] = data["EncryptedPinBlock"]
-    else:
-        out["encrypted_pin_block"] = ""
-    if data.get("PinBlockFormat") is not None:
-        import capo_payment_cryptography_data.types.pin_block_format_for_pin_data
-
-        out["pin_block_format"] = (
-            capo_payment_cryptography_data.types.pin_block_format_for_pin_data.deserialize_json(
-                data["PinBlockFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["pin_block_format"] = typing.cast(
-            "capo_payment_cryptography_data.types.pin_block_format_for_pin_data.PinBlockFormatForPinData",
-            "",
-        )
-    return out
-
-
 def redact_sensitive(value: StoredPinBlockVerification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encrypted_pin_block" in value:

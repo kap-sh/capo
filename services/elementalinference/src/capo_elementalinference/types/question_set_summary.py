@@ -25,16 +25,6 @@ class QuestionSetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuestionSetSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "latest_version" in value:
-        out["latestVersion"] = value["latest_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> QuestionSetSummary:
     out: QuestionSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

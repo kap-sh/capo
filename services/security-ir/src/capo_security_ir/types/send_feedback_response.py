@@ -8,11 +8,6 @@ class SendFeedbackResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendFeedbackResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> SendFeedbackResponse:
     out: SendFeedbackResponse = {}  # type: ignore[typeddict-item]
     return out

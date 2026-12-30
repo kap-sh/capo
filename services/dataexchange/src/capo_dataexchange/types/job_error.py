@@ -35,34 +35,6 @@ class JobError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobError) -> dict:
-    out: dict = {}
-    out["Code"] = value["code"]
-    if "details" in value:
-        import capo_dataexchange.types.details
-
-        out["Details"] = capo_dataexchange.types.details.serialize_json(
-            value["details"]
-        )
-    if "limit_name" in value:
-        out["LimitName"] = value["limit_name"]
-    out["LimitValue"] = (
-        "NaN"
-        if value.get("limit_value", 0) != value.get("limit_value", 0)
-        else "Infinity"
-        if value.get("limit_value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("limit_value", 0) == float("-inf")
-        else value.get("limit_value", 0)
-    )
-    out["Message"] = value["message"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobError:
     out: JobError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

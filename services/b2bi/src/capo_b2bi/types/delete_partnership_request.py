@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeletePartnershipRequest) -> dict:
     out: dict = {}
     out["partnershipId"] = value["partnership_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeletePartnershipRequest:
-    out: DeletePartnershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("partnershipId") is not None:
-        out["partnership_id"] = data["partnershipId"]
-    else:
-        out["partnership_id"] = ""
-    return out

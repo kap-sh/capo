@@ -14,12 +14,6 @@ class Hits(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Hits) -> dict:
-    out: dict = {}
-    out["Count"] = value.get("count", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Hits:
     out: Hits = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
@@ -30,12 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> Hits:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Hits) -> dict:
-    out: dict = {}
-    out["Count"] = value.get("count", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> Hits:
     out: Hits = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:

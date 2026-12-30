@@ -24,30 +24,6 @@ class UnsuccessfulSuppressionResponseObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: UnsuccessfulSuppressionResponseObject,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "suppress_at" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["suppress_at"], pairs, f"{key_prefix}SuppressAt"
-        )
-    if "resume_at" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["resume_at"], pairs, f"{key_prefix}ResumeAt"
-        )
-    if "reason" in value:
-        pairs.append((f"{key_prefix}Reason", str(value["reason"])))
-
-
 def deserialize_ec2_query(el: Element) -> UnsuccessfulSuppressionResponseObject:
     out: UnsuccessfulSuppressionResponseObject = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

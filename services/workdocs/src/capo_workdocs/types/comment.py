@@ -38,44 +38,6 @@ class Comment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Comment) -> dict:
-    out: dict = {}
-    out["CommentId"] = value["comment_id"]
-    if "parent_id" in value:
-        out["ParentId"] = value["parent_id"]
-    if "thread_id" in value:
-        out["ThreadId"] = value["thread_id"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "contributor" in value:
-        import capo_workdocs.types.user
-
-        out["Contributor"] = capo_workdocs.types.user.serialize_json(
-            value["contributor"]
-        )
-    if "created_timestamp" in value:
-        import capo_workdocs.types.timestamp_type
-
-        out["CreatedTimestamp"] = capo_workdocs.types.timestamp_type.serialize_json(
-            value["created_timestamp"]
-        )
-    if "status" in value:
-        import capo_workdocs.types.comment_status_type
-
-        out["Status"] = capo_workdocs.types.comment_status_type.serialize_json(
-            value["status"]
-        )
-    if "visibility" in value:
-        import capo_workdocs.types.comment_visibility_type
-
-        out["Visibility"] = capo_workdocs.types.comment_visibility_type.serialize_json(
-            value["visibility"]
-        )
-    if "recipient_id" in value:
-        out["RecipientId"] = value["recipient_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Comment:
     out: Comment = {}  # type: ignore[typeddict-item]
     if data.get("CommentId") is not None:

@@ -28,16 +28,3 @@ def serialize_json(value: QueryFilter) -> dict:
             value["values"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> QueryFilter:
-    out: QueryFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Values") is not None:
-        import capo_rum.types.query_filter_value_list
-
-        out["values"] = capo_rum.types.query_filter_value_list.deserialize_json(
-            data["Values"]
-        )
-    return out

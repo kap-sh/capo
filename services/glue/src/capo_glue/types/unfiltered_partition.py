@@ -20,28 +20,6 @@ class UnfilteredPartition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnfilteredPartition) -> dict:
-    out: dict = {}
-    if "partition" in value:
-        import capo_glue.types.partition
-
-        out["Partition"] = capo_glue.types.partition.serialize_aws_json_1_1(
-            value["partition"]
-        )
-    if "authorized_columns" in value:
-        import capo_glue.types.name_string_list
-
-        out["AuthorizedColumns"] = (
-            capo_glue.types.name_string_list.serialize_aws_json_1_1(
-                value["authorized_columns"]
-            )
-        )
-    out["IsRegisteredWithLakeFormation"] = value.get(
-        "is_registered_with_lake_formation", False
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnfilteredPartition:
     out: UnfilteredPartition = {}  # type: ignore[typeddict-item]
     if data.get("Partition") is not None:

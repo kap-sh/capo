@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.grants
@@ -19,18 +19,6 @@ class GetBucketAclOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetBucketAclOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "owner" in value:
-        import capo_s3.types.owner
-
-        capo_s3.types.owner.serialize_xml(value["owner"], el, "Owner")
-    if "grants" in value:
-        import capo_s3.types.grants
-
-        capo_s3.types.grants.serialize_xml(value["grants"], el, "AccessControlList")
-
-
 def deserialize_xml(el: Element) -> GetBucketAclOutput:
     out: GetBucketAclOutput = {}  # type: ignore[typeddict-item]
     child_owner = el.find("Owner")

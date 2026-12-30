@@ -21,15 +21,6 @@ class DisallowedFeature(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisallowedFeature) -> dict:
-    out: dict = {}
-    if "feature" in value:
-        out["Feature"] = value["feature"]
-    if "required_pricing_plan" in value:
-        out["RequiredPricingPlan"] = value["required_pricing_plan"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DisallowedFeature:
     out: DisallowedFeature = {}  # type: ignore[typeddict-item]
     if data.get("Feature") is not None:

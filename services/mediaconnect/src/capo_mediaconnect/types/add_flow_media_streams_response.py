@@ -18,21 +18,6 @@ class AddFlowMediaStreamsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddFlowMediaStreamsResponse) -> dict:
-    out: dict = {}
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "media_streams" in value:
-        import capo_mediaconnect.types.__list_of_media_stream
-
-        out["mediaStreams"] = (
-            capo_mediaconnect.types.__list_of_media_stream.serialize_json(
-                value["media_streams"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AddFlowMediaStreamsResponse:
     out: AddFlowMediaStreamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:

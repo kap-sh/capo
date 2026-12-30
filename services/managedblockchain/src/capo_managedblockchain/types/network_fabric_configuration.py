@@ -22,18 +22,3 @@ def serialize_json(value: NetworkFabricConfiguration) -> dict:
         value["edition"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> NetworkFabricConfiguration:
-    out: NetworkFabricConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Edition") is not None:
-        import capo_managedblockchain.types.edition
-
-        out["edition"] = capo_managedblockchain.types.edition.deserialize_json(
-            data["Edition"]
-        )
-    else:
-        import typing
-
-        out["edition"] = typing.cast("capo_managedblockchain.types.edition.Edition", "")
-    return out

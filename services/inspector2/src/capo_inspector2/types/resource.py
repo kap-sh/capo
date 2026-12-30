@@ -38,33 +38,6 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    out["id"] = value["id"]
-    if "partition" in value:
-        out["partition"] = value["partition"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
-    if "details" in value:
-        import capo_inspector2.types.resource_details
-
-        out["details"] = capo_inspector2.types.resource_details.serialize_json(
-            value["details"]
-        )
-    if "provider" in value:
-        out["provider"] = value["provider"]
-    if "provider_account_id" in value:
-        out["providerAccountId"] = value["provider_account_id"]
-    if "provider_org_id" in value:
-        out["providerOrgId"] = value["provider_org_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

@@ -40,24 +40,3 @@ def serialize_json(value: UpdateThreatIntelSetRequest) -> dict:
     if "expected_bucket_owner" in value:
         out["expectedBucketOwner"] = value["expected_bucket_owner"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateThreatIntelSetRequest:
-    out: UpdateThreatIntelSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("ThreatIntelSetId") is not None:
-        out["threat_intel_set_id"] = data["ThreatIntelSetId"]
-    else:
-        out["threat_intel_set_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("location") is not None:
-        out["location"] = data["location"]
-    if data.get("activate") is not None:
-        out["activate"] = data["activate"]
-    if data.get("expectedBucketOwner") is not None:
-        out["expected_bucket_owner"] = data["expectedBucketOwner"]
-    return out

@@ -27,26 +27,6 @@ class GetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOutput) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_elementalinference.types.output_config
-
-    out["outputConfig"] = capo_elementalinference.types.output_config.serialize_json(
-        value["output_config"]
-    )
-    import capo_elementalinference.types.output_status
-
-    out["status"] = capo_elementalinference.types.output_status.serialize_json(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "from_association" in value:
-        out["fromAssociation"] = value["from_association"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetOutput:
     out: GetOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

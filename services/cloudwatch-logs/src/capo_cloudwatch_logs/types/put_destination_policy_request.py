@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: PutDestinationPolicyRequest) -> dict:
     if "force_update" in value:
         out["forceUpdate"] = value["force_update"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutDestinationPolicyRequest:
-    out: PutDestinationPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("destinationName") is not None:
-        out["destination_name"] = data["destinationName"]
-    else:
-        out["destination_name"] = ""
-    if data.get("accessPolicy") is not None:
-        out["access_policy"] = data["accessPolicy"]
-    else:
-        out["access_policy"] = ""
-    if data.get("forceUpdate") is not None:
-        out["force_update"] = data["forceUpdate"]
-    return out

@@ -11,7 +11,3 @@ HiddenColumnList: TypeAlias = list["capo_databrew.types.column_name.ColumnName"]
 # --- restJson1 ser/de ---
 def serialize_json(value: HiddenColumnList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> HiddenColumnList:
-    return [item for item in data if item is not None]

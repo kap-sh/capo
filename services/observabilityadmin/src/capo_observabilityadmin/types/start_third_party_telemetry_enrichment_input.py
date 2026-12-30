@@ -37,28 +37,3 @@ def serialize_json(value: StartThirdPartyTelemetryEnrichmentInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartThirdPartyTelemetryEnrichmentInput:
-    out: StartThirdPartyTelemetryEnrichmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("TelemetrySourceConfiguration") is not None:
-        import capo_observabilityadmin.types.telemetry_source_configuration_input
-
-        out["telemetry_source_configuration"] = (
-            capo_observabilityadmin.types.telemetry_source_configuration_input.deserialize_json(
-                data["TelemetrySourceConfiguration"]
-            )
-        )
-    else:
-        out["telemetry_source_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("Tags") is not None:
-        import capo_observabilityadmin.types.tag_map_input
-
-        out["tags"] = capo_observabilityadmin.types.tag_map_input.deserialize_json(
-            data["Tags"]
-        )
-    return out

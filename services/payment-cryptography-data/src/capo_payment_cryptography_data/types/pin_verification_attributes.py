@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -70,42 +69,6 @@ def serialize_json(value: PinVerificationAttributes) -> dict:
         }
     else:
         raise SerializationError("PinVerificationAttributes: no variant present")
-
-
-def deserialize_json(data: dict) -> PinVerificationAttributes:
-    if data.get("VisaPin") is not None:
-        import capo_payment_cryptography_data.types.visa_pin_verification
-
-        return {
-            "VisaPin": capo_payment_cryptography_data.types.visa_pin_verification.deserialize_json(
-                data["VisaPin"]
-            )
-        }
-    elif data.get("Ibm3624Pin") is not None:
-        import capo_payment_cryptography_data.types.ibm3624_pin_verification
-
-        return {
-            "Ibm3624Pin": capo_payment_cryptography_data.types.ibm3624_pin_verification.deserialize_json(
-                data["Ibm3624Pin"]
-            )
-        }
-    elif data.get("StoredPinBlock") is not None:
-        import capo_payment_cryptography_data.types.stored_pin_block_verification
-
-        return {
-            "StoredPinBlock": capo_payment_cryptography_data.types.stored_pin_block_verification.deserialize_json(
-                data["StoredPinBlock"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "PinVerificationAttributes: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: PinVerificationAttributes) -> dict[str, Any]:

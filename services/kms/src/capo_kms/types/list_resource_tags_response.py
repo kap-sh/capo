@@ -20,18 +20,6 @@ class ListResourceTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceTagsResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_kms.types.tag_list
-
-        out["Tags"] = capo_kms.types.tag_list.serialize_aws_json_1_1(value["tags"])
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    out["Truncated"] = value.get("truncated", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourceTagsResponse:
     out: ListResourceTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

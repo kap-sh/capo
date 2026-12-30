@@ -22,14 +22,3 @@ class ListSolNetworkOperationsInput(TypedDict, closed=True):
 def serialize_json(value: ListSolNetworkOperationsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListSolNetworkOperationsInput:
-    out: ListSolNetworkOperationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("nsInstanceId") is not None:
-        out["ns_instance_id"] = data["nsInstanceId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent.types.client_token
     import capo_bedrock_agent.types.description
@@ -89,63 +87,6 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_bedrock_agent.types.tags_map
 
         out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateKnowledgeBaseRequest:
-    out: CreateKnowledgeBaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("knowledgeBaseConfiguration") is not None:
-        import capo_bedrock_agent.types.knowledge_base_configuration
-
-        out["knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.knowledge_base_configuration.deserialize_json(
-                data["knowledgeBaseConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateKnowledgeBaseRequest.knowledge_base_configuration required"
-        )
-    if data.get("storageConfiguration") is not None:
-        import capo_bedrock_agent.types.storage_configuration
-
-        out["storage_configuration"] = (
-            capo_bedrock_agent.types.storage_configuration.deserialize_json(
-                data["storageConfiguration"]
-            )
-        )
-    if data.get("userContextModeForRetrieval") is not None:
-        import capo_bedrock_agent.types.user_context_mode_for_retrieval
-
-        out["user_context_mode_for_retrieval"] = (
-            capo_bedrock_agent.types.user_context_mode_for_retrieval.deserialize_json(
-                data["userContextModeForRetrieval"]
-            )
-        )
-    if data.get("trustedIdentitySources") is not None:
-        import capo_bedrock_agent.types.trusted_identity_sources
-
-        out["trusted_identity_sources"] = (
-            capo_bedrock_agent.types.trusted_identity_sources.deserialize_json(
-                data["trustedIdentitySources"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_bedrock_agent.types.tags_map
-
-        out["tags"] = capo_bedrock_agent.types.tags_map.deserialize_json(data["tags"])
     return out
 
 

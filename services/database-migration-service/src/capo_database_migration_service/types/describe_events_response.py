@@ -17,21 +17,6 @@ class DescribeEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventsResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "events" in value:
-        import capo_database_migration_service.types.event_list
-
-        out["Events"] = (
-            capo_database_migration_service.types.event_list.serialize_aws_json_1_1(
-                value["events"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEventsResponse:
     out: DescribeEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

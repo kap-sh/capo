@@ -10,14 +10,6 @@ class DeleteWorkloadIdentityTemplateAttestationPolicyResponse(TypedDict, closed=
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteWorkloadIdentityTemplateAttestationPolicyResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    pass
-
-
 def deserialize_query(
     el: Element,
 ) -> DeleteWorkloadIdentityTemplateAttestationPolicyResponse:

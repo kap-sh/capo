@@ -34,18 +34,3 @@ def serialize_aws_json_1_1(value: UpdateInferenceRouterInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateInferenceRouterInput:
-    out: UpdateInferenceRouterInput = {}  # type: ignore[typeddict-item]
-    if data.get("InferenceRouterName") is not None:
-        out["inference_router_name"] = data["InferenceRouterName"]
-    if data.get("RoutingTargets") is not None:
-        import capo_sagemaker.types.routing_target_list
-
-        out["routing_targets"] = (
-            capo_sagemaker.types.routing_target_list.deserialize_aws_json_1_1(
-                data["RoutingTargets"]
-            )
-        )
-    return out

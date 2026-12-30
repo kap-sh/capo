@@ -47,26 +47,3 @@ def serialize_json(value: GetVectorsInput) -> dict:
     if "return_metadata" in value:
         out["returnMetadata"] = value["return_metadata"]
     return out
-
-
-def deserialize_json(data: dict) -> GetVectorsInput:
-    out: GetVectorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("indexArn") is not None:
-        out["index_arn"] = data["indexArn"]
-    if data.get("keys") is not None:
-        import capo_s3vectors.types.get_vectors_input_list
-
-        out["keys"] = capo_s3vectors.types.get_vectors_input_list.deserialize_json(
-            data["keys"]
-        )
-    else:
-        out["keys"] = []
-    if data.get("returnData") is not None:
-        out["return_data"] = data["returnData"]
-    if data.get("returnMetadata") is not None:
-        out["return_metadata"] = data["returnMetadata"]
-    return out

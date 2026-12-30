@@ -11,21 +11,6 @@ ExperimentTemplateReportConfigurationCloudWatchDashboardList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: ExperimentTemplateReportConfigurationCloudWatchDashboardList,
-) -> list:
-    import capo_fis.types.experiment_template_report_configuration_cloud_watch_dashboard
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_fis.types.experiment_template_report_configuration_cloud_watch_dashboard.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: list,
 ) -> ExperimentTemplateReportConfigurationCloudWatchDashboardList:

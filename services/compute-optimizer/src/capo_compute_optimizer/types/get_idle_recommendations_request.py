@@ -74,47 +74,6 @@ def serialize_aws_json_1_0(value: GetIdleRecommendationsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetIdleRecommendationsRequest:
-    out: GetIdleRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArns") is not None:
-        import capo_compute_optimizer.types.resource_arns
-
-        out["resource_arns"] = (
-            capo_compute_optimizer.types.resource_arns.deserialize_aws_json_1_0(
-                data["resourceArns"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        import capo_compute_optimizer.types.idle_recommendation_filters
-
-        out["filters"] = (
-            capo_compute_optimizer.types.idle_recommendation_filters.deserialize_aws_json_1_0(
-                data["filters"]
-            )
-        )
-    if data.get("accountIds") is not None:
-        import capo_compute_optimizer.types.account_ids
-
-        out["account_ids"] = (
-            capo_compute_optimizer.types.account_ids.deserialize_aws_json_1_0(
-                data["accountIds"]
-            )
-        )
-    if data.get("orderBy") is not None:
-        import capo_compute_optimizer.types.order_by
-
-        out["order_by"] = (
-            capo_compute_optimizer.types.order_by.deserialize_aws_json_1_0(
-                data["orderBy"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetIdleRecommendationsRequest) -> dict:
     out: dict = {}
@@ -147,42 +106,5 @@ def serialize_cbor(value: GetIdleRecommendationsRequest) -> dict:
 
         out["orderBy"] = capo_compute_optimizer.types.order_by.serialize_cbor(
             value["order_by"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetIdleRecommendationsRequest:
-    out: GetIdleRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArns") is not None:
-        import capo_compute_optimizer.types.resource_arns
-
-        out["resource_arns"] = (
-            capo_compute_optimizer.types.resource_arns.deserialize_cbor(
-                data["resourceArns"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        import capo_compute_optimizer.types.idle_recommendation_filters
-
-        out["filters"] = (
-            capo_compute_optimizer.types.idle_recommendation_filters.deserialize_cbor(
-                data["filters"]
-            )
-        )
-    if data.get("accountIds") is not None:
-        import capo_compute_optimizer.types.account_ids
-
-        out["account_ids"] = capo_compute_optimizer.types.account_ids.deserialize_cbor(
-            data["accountIds"]
-        )
-    if data.get("orderBy") is not None:
-        import capo_compute_optimizer.types.order_by
-
-        out["order_by"] = capo_compute_optimizer.types.order_by.deserialize_cbor(
-            data["orderBy"]
         )
     return out

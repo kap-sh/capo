@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.deadline#LogicalOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 LogicalOperator: TypeAlias = Literal[
     "AND",
@@ -11,7 +11,3 @@ LogicalOperator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: LogicalOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> LogicalOperator:
-    return cast(LogicalOperator, data)

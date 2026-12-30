@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: BatchDeleteAgentsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteAgentsRequest:
-    out: BatchDeleteAgentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("deleteAgents") is not None:
-        import capo_application_discovery_service.types.delete_agents
-
-        out["delete_agents"] = (
-            capo_application_discovery_service.types.delete_agents.deserialize_aws_json_1_1(
-                data["deleteAgents"]
-            )
-        )
-    else:
-        out["delete_agents"] = []
-    return out

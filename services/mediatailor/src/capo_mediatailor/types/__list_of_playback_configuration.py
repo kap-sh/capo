@@ -11,15 +11,6 @@ __listOfPlaybackConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfPlaybackConfiguration) -> list:
-    import capo_mediatailor.types.playback_configuration
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediatailor.types.playback_configuration.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfPlaybackConfiguration:
     import capo_mediatailor.types.playback_configuration
 

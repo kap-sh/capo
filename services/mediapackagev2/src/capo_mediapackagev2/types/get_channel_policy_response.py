@@ -18,14 +18,6 @@ class GetChannelPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelPolicyResponse) -> dict:
-    out: dict = {}
-    out["ChannelGroupName"] = value["channel_group_name"]
-    out["ChannelName"] = value["channel_name"]
-    out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetChannelPolicyResponse:
     out: GetChannelPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelGroupName") is not None:

@@ -45,37 +45,6 @@ class CollaborationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["creatorAccountId"] = value["creator_account_id"]
-    out["creatorDisplayName"] = value["creator_display_name"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    out["memberStatus"] = value["member_status"]
-    if "membership_id" in value:
-        out["membershipId"] = value["membership_id"]
-    if "membership_arn" in value:
-        out["membershipArn"] = value["membership_arn"]
-    if "analytics_engine" in value:
-        import capo_cleanrooms.types.analytics_engine
-
-        out["analyticsEngine"] = capo_cleanrooms.types.analytics_engine.serialize_json(
-            value["analytics_engine"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CollaborationSummary:
     out: CollaborationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

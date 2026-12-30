@@ -18,12 +18,3 @@ def serialize_json(value: ParticipantDetails) -> dict:
     out: dict = {}
     out["DisplayName"] = value["display_name"]
     return out
-
-
-def deserialize_json(data: dict) -> ParticipantDetails:
-    out: ParticipantDetails = {}  # type: ignore[typeddict-item]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    else:
-        out["display_name"] = ""
-    return out

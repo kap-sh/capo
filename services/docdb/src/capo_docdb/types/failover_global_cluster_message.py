@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.boolean_optional
     import capo_docdb.types.db_cluster_identifier
@@ -57,24 +55,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}Switchover", "true" if value["switchover"] else "false")
         )
-
-
-def deserialize_query(el: Element) -> FailoverGlobalClusterMessage:
-    out: FailoverGlobalClusterMessage = {}  # type: ignore[typeddict-item]
-    child_global_cluster_identifier = el.find("GlobalClusterIdentifier")
-    if child_global_cluster_identifier is not None:
-        out["global_cluster_identifier"] = str(
-            child_global_cluster_identifier.text or ""
-        )
-    child_target_db_cluster_identifier = el.find("TargetDbClusterIdentifier")
-    if child_target_db_cluster_identifier is not None:
-        out["target_db_cluster_identifier"] = str(
-            child_target_db_cluster_identifier.text or ""
-        )
-    child_allow_data_loss = el.find("AllowDataLoss")
-    if child_allow_data_loss is not None:
-        out["allow_data_loss"] = (child_allow_data_loss.text or "").lower() == "true"
-    child_switchover = el.find("Switchover")
-    if child_switchover is not None:
-        out["switchover"] = (child_switchover.text or "").lower() == "true"
-    return out

@@ -42,24 +42,3 @@ def serialize_json(value: UpdateSecurityRequirementPackInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSecurityRequirementPackInput:
-    out: UpdateSecurityRequirementPackInput = {}  # type: ignore[typeddict-item]
-    if data.get("packId") is not None:
-        out["pack_id"] = data["packId"]
-    else:
-        out["pack_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("status") is not None:
-        import capo_securityagent.types.security_requirement_pack_status
-
-        out["status"] = (
-            capo_securityagent.types.security_requirement_pack_status.deserialize_json(
-                data["status"]
-            )
-        )
-    return out

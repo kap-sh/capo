@@ -11,8 +11,3 @@ class GetInvitationsCountRequest(TypedDict, closed=True):
 def serialize_json(value: GetInvitationsCountRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetInvitationsCountRequest:
-    out: GetInvitationsCountRequest = {}  # type: ignore[typeddict-item]
-    return out

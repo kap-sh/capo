@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_neptune._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_neptune.types.boolean
     import capo_neptune.types.string
@@ -43,21 +41,3 @@ def serialize_query(
                 str(value["final_db_snapshot_identifier"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> DeleteDBInstanceMessage:
-    out: DeleteDBInstanceMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_skip_final_snapshot = el.find("SkipFinalSnapshot")
-    if child_skip_final_snapshot is not None:
-        out["skip_final_snapshot"] = (
-            child_skip_final_snapshot.text or ""
-        ).lower() == "true"
-    child_final_db_snapshot_identifier = el.find("FinalDBSnapshotIdentifier")
-    if child_final_db_snapshot_identifier is not None:
-        out["final_db_snapshot_identifier"] = str(
-            child_final_db_snapshot_identifier.text or ""
-        )
-    return out

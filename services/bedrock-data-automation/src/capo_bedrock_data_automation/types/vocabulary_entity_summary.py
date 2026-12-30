@@ -25,31 +25,6 @@ class VocabularyEntitySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VocabularyEntitySummary) -> dict:
-    out: dict = {}
-    if "entity_id" in value:
-        out["entityId"] = value["entity_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "language" in value:
-        import capo_bedrock_data_automation.types.language
-
-        out["language"] = capo_bedrock_data_automation.types.language.serialize_json(
-            value["language"]
-        )
-    if "num_of_phrases" in value:
-        out["numOfPhrases"] = value["num_of_phrases"]
-    if "last_modified_time" in value:
-        import capo_bedrock_data_automation.types.date_timestamp
-
-        out["lastModifiedTime"] = (
-            capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VocabularyEntitySummary:
     out: VocabularyEntitySummary = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:

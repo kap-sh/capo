@@ -43,26 +43,3 @@ def serialize_aws_json_1_1(value: BatchDeleteClusterNodesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodesRequest:
-    out: BatchDeleteClusterNodesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    if data.get("NodeIds") is not None:
-        import capo_sagemaker.types.cluster_node_ids
-
-        out["node_ids"] = (
-            capo_sagemaker.types.cluster_node_ids.deserialize_aws_json_1_1(
-                data["NodeIds"]
-            )
-        )
-    if data.get("NodeLogicalIds") is not None:
-        import capo_sagemaker.types.cluster_node_logical_id_list
-
-        out["node_logical_ids"] = (
-            capo_sagemaker.types.cluster_node_logical_id_list.deserialize_aws_json_1_1(
-                data["NodeLogicalIds"]
-            )
-        )
-    return out

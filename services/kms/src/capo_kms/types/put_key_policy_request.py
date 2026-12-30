@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: PutKeyPolicyRequest) -> dict:
             "bypass_policy_lockout_safety_check"
         ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutKeyPolicyRequest:
-    out: PutKeyPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("PolicyName") is not None:
-        out["policy_name"] = data["PolicyName"]
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    else:
-        out["policy"] = ""
-    if data.get("BypassPolicyLockoutSafetyCheck") is not None:
-        out["bypass_policy_lockout_safety_check"] = data[
-            "BypassPolicyLockoutSafetyCheck"
-        ]
-    return out

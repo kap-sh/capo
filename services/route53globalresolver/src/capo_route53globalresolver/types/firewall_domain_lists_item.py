@@ -35,36 +35,6 @@ class FirewallDomainListsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirewallDomainListsItem) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["globalResolverId"] = value["global_resolver_id"]
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["createdAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["created_at"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_route53globalresolver.types.cr_resource_status
-
-    out["status"] = capo_route53globalresolver.types.cr_resource_status.serialize_json(
-        value["status"]
-    )
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["updatedAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FirewallDomainListsItem:
     out: FirewallDomainListsItem = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

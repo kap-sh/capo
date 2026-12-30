@@ -40,24 +40,3 @@ def serialize_json(value: RemoteNetworkConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RemoteNetworkConfigRequest:
-    out: RemoteNetworkConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("remoteNodeNetworks") is not None:
-        import capo_eks.types.remote_node_network_list
-
-        out["remote_node_networks"] = (
-            capo_eks.types.remote_node_network_list.deserialize_json(
-                data["remoteNodeNetworks"]
-            )
-        )
-    if data.get("remotePodNetworks") is not None:
-        import capo_eks.types.remote_pod_network_list
-
-        out["remote_pod_networks"] = (
-            capo_eks.types.remote_pod_network_list.deserialize_json(
-                data["remotePodNetworks"]
-            )
-        )
-    return out

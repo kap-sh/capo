@@ -25,24 +25,6 @@ class IpamPoolSourceResource(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamPoolSourceResource, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_id" in value:
-        pairs.append((f"{key_prefix}ResourceId", str(value["resource_id"])))
-    if "resource_type" in value:
-        import capo_ec2.types.ipam_pool_source_resource_type
-
-        capo_ec2.types.ipam_pool_source_resource_type.serialize_ec2_query(
-            value["resource_type"], pairs, f"{key_prefix}ResourceType"
-        )
-    if "resource_region" in value:
-        pairs.append((f"{key_prefix}ResourceRegion", str(value["resource_region"])))
-    if "resource_owner" in value:
-        pairs.append((f"{key_prefix}ResourceOwner", str(value["resource_owner"])))
-
-
 def deserialize_ec2_query(el: Element) -> IpamPoolSourceResource:
     out: IpamPoolSourceResource = {}  # type: ignore[typeddict-item]
     child_resource_id = el.find("resourceId")

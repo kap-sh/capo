@@ -20,19 +20,6 @@ class InternalServerException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalServerException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_inspector_scan.types.internal_server_exception_reason
-
-    out["reason"] = (
-        capo_inspector_scan.types.internal_server_exception_reason.serialize_json(
-            value["reason"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> InternalServerException_:
     out: InternalServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

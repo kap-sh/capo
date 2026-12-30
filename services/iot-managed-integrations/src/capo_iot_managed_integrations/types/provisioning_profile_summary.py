@@ -36,33 +36,6 @@ class ProvisioningProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisioningProfileSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "provisioning_type" in value:
-        import capo_iot_managed_integrations.types.provisioning_type
-
-        out["ProvisioningType"] = (
-            capo_iot_managed_integrations.types.provisioning_type.serialize_json(
-                value["provisioning_type"]
-            )
-        )
-    if "status" in value:
-        import capo_iot_managed_integrations.types.provisioning_profile_status
-
-        out["Status"] = (
-            capo_iot_managed_integrations.types.provisioning_profile_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProvisioningProfileSummary:
     out: ProvisioningProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

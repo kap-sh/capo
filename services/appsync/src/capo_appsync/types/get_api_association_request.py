@@ -17,12 +17,3 @@ class GetApiAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: GetApiAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetApiAssociationRequest:
-    out: GetApiAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    else:
-        out["domain_name"] = ""
-    return out

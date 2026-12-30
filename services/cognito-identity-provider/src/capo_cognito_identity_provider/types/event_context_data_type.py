@@ -26,21 +26,6 @@ class EventContextDataType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventContextDataType) -> dict:
-    out: dict = {}
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "device_name" in value:
-        out["DeviceName"] = value["device_name"]
-    if "timezone" in value:
-        out["Timezone"] = value["timezone"]
-    if "city" in value:
-        out["City"] = value["city"]
-    if "country" in value:
-        out["Country"] = value["country"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventContextDataType:
     out: EventContextDataType = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:

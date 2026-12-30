@@ -37,26 +37,3 @@ def serialize_json(value: CreateKxUserRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateKxUserRequest:
-    out: CreateKxUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("userName") is not None:
-        out["user_name"] = data["userName"]
-    else:
-        out["user_name"] = ""
-    if data.get("iamRole") is not None:
-        out["iam_role"] = data["iamRole"]
-    else:
-        out["iam_role"] = ""
-    if data.get("tags") is not None:
-        import capo_finspace.types.tag_map
-
-        out["tags"] = capo_finspace.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

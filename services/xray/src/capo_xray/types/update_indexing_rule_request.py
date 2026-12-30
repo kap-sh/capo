@@ -26,20 +26,3 @@ def serialize_json(value: UpdateIndexingRuleRequest) -> dict:
         value["rule"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIndexingRuleRequest:
-    out: UpdateIndexingRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Rule") is not None:
-        import capo_xray.types.indexing_rule_value_update
-
-        out["rule"] = capo_xray.types.indexing_rule_value_update.deserialize_json(
-            data["Rule"]
-        )
-    else:
-        out["rule"] = {"$unknown": {"name": ""}}
-    return out

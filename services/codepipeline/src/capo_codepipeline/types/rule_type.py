@@ -26,37 +26,6 @@ class RuleType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleType) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.rule_type_id
-
-    out["id"] = capo_codepipeline.types.rule_type_id.serialize_aws_json_1_1(value["id"])
-    if "settings" in value:
-        import capo_codepipeline.types.rule_type_settings
-
-        out["settings"] = (
-            capo_codepipeline.types.rule_type_settings.serialize_aws_json_1_1(
-                value["settings"]
-            )
-        )
-    if "rule_configuration_properties" in value:
-        import capo_codepipeline.types.rule_configuration_property_list
-
-        out["ruleConfigurationProperties"] = (
-            capo_codepipeline.types.rule_configuration_property_list.serialize_aws_json_1_1(
-                value["rule_configuration_properties"]
-            )
-        )
-    import capo_codepipeline.types.artifact_details
-
-    out["inputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_aws_json_1_1(
-            value["input_artifact_details"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleType:
     out: RuleType = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -97,35 +66,6 @@ def deserialize_aws_json_1_1(data: dict) -> RuleType:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleType) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.rule_type_id
-
-    out["id"] = capo_codepipeline.types.rule_type_id.serialize_cbor(value["id"])
-    if "settings" in value:
-        import capo_codepipeline.types.rule_type_settings
-
-        out["settings"] = capo_codepipeline.types.rule_type_settings.serialize_cbor(
-            value["settings"]
-        )
-    if "rule_configuration_properties" in value:
-        import capo_codepipeline.types.rule_configuration_property_list
-
-        out["ruleConfigurationProperties"] = (
-            capo_codepipeline.types.rule_configuration_property_list.serialize_cbor(
-                value["rule_configuration_properties"]
-            )
-        )
-    import capo_codepipeline.types.artifact_details
-
-    out["inputArtifactDetails"] = (
-        capo_codepipeline.types.artifact_details.serialize_cbor(
-            value["input_artifact_details"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RuleType:
     out: RuleType = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

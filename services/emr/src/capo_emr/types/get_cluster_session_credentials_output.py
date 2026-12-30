@@ -17,23 +17,6 @@ class GetClusterSessionCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetClusterSessionCredentialsOutput) -> dict:
-    out: dict = {}
-    if "credentials" in value:
-        import capo_emr.types.credentials
-
-        out["Credentials"] = capo_emr.types.credentials.serialize_aws_json_1_1(
-            value["credentials"]
-        )
-    if "expires_at" in value:
-        import capo_emr.types.date
-
-        out["ExpiresAt"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetClusterSessionCredentialsOutput:
     out: GetClusterSessionCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Credentials") is not None:

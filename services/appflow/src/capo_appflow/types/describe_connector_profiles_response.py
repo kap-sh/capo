@@ -19,21 +19,6 @@ class DescribeConnectorProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeConnectorProfilesResponse) -> dict:
-    out: dict = {}
-    if "connector_profile_details" in value:
-        import capo_appflow.types.connector_profile_detail_list
-
-        out["connectorProfileDetails"] = (
-            capo_appflow.types.connector_profile_detail_list.serialize_json(
-                value["connector_profile_details"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeConnectorProfilesResponse:
     out: DescribeConnectorProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorProfileDetails") is not None:

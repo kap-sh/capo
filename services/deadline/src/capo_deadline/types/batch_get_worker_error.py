@@ -26,20 +26,6 @@ class BatchGetWorkerError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetWorkerError) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    out["fleetId"] = value["fleet_id"]
-    out["workerId"] = value["worker_id"]
-    import capo_deadline.types.batch_get_worker_error_code
-
-    out["code"] = capo_deadline.types.batch_get_worker_error_code.serialize_json(
-        value["code"]
-    )
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetWorkerError:
     out: BatchGetWorkerError = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

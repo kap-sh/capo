@@ -16,19 +16,6 @@ class GetClientTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetClientTokenResponse) -> dict:
-    out: dict = {}
-    if "client_authentication_result" in value:
-        import capo_cognito_identity_provider.types.client_authentication_result_type
-
-        out["ClientAuthenticationResult"] = (
-            capo_cognito_identity_provider.types.client_authentication_result_type.serialize_aws_json_1_1(
-                value["client_authentication_result"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetClientTokenResponse:
     out: GetClientTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientAuthenticationResult") is not None:

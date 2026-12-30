@@ -29,19 +29,6 @@ def serialize_json(value: OutputConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OutputConfig:
-    out: OutputConfig = {}  # type: ignore[typeddict-item]
-    if data.get("textFormat") is not None:
-        import capo_bedrock_runtime.types.output_format
-
-        out["text_format"] = capo_bedrock_runtime.types.output_format.deserialize_json(
-            data["textFormat"]
-        )
-    if data.get("effort") is not None:
-        out["effort"] = data["effort"]
-    return out
-
-
 def redact_sensitive(value: OutputConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_format" in value:

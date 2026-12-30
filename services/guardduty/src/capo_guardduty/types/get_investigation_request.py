@@ -23,22 +23,3 @@ class GetInvestigationRequest(TypedDict, closed=True):
 def serialize_json(value: GetInvestigationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetInvestigationRequest:
-    out: GetInvestigationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("InvestigationId") is not None:
-        out["investigation_id"] = data["InvestigationId"]
-    else:
-        out["investigation_id"] = ""
-    if data.get("SummaryFormat") is not None:
-        import capo_guardduty.types.summary_format
-
-        out["summary_format"] = capo_guardduty.types.summary_format.deserialize_json(
-            data["SummaryFormat"]
-        )
-    return out

@@ -17,12 +17,3 @@ class GetImageRequest(TypedDict, closed=True):
 def serialize_json(value: GetImageRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetImageRequest:
-    out: GetImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("imageBuildVersionArn") is not None:
-        out["image_build_version_arn"] = data["imageBuildVersionArn"]
-    else:
-        out["image_build_version_arn"] = ""
-    return out

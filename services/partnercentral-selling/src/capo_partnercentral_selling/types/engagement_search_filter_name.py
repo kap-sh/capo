@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.partnercentralselling#EngagementSearchFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The engagement fields that you can filter on in <code>SearchEngagements</code>.</p>"""
 EngagementSearchFilterName: TypeAlias = Literal[
@@ -39,7 +39,3 @@ EngagementSearchFilterName: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: EngagementSearchFilterName) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> EngagementSearchFilterName:
-    return cast(EngagementSearchFilterName, data)

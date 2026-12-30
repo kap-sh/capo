@@ -32,24 +32,3 @@ def serialize_json(value: MppPaymentInput) -> dict:
     if "buyer_pays_gas_fees" in value:
         out["buyerPaysGasFees"] = value["buyer_pays_gas_fees"]
     return out
-
-
-def deserialize_json(data: dict) -> MppPaymentInput:
-    out: MppPaymentInput = {}  # type: ignore[typeddict-item]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    if data.get("wwwAuthenticateHeaders") is not None:
-        import capo_bedrock_agentcore.types.www_authenticate_header_list
-
-        out["www_authenticate_headers"] = (
-            capo_bedrock_agentcore.types.www_authenticate_header_list.deserialize_json(
-                data["wwwAuthenticateHeaders"]
-            )
-        )
-    else:
-        out["www_authenticate_headers"] = []
-    if data.get("buyerPaysGasFees") is not None:
-        out["buyer_pays_gas_fees"] = data["buyerPaysGasFees"]
-    return out

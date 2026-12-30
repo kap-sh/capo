@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: EnableFederationRequest) -> dict:
     out["EventDataStore"] = value["event_data_store"]
     out["FederationRoleArn"] = value["federation_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EnableFederationRequest:
-    out: EnableFederationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventDataStore") is not None:
-        out["event_data_store"] = data["EventDataStore"]
-    else:
-        out["event_data_store"] = ""
-    if data.get("FederationRoleArn") is not None:
-        out["federation_role_arn"] = data["FederationRoleArn"]
-    else:
-        out["federation_role_arn"] = ""
-    return out

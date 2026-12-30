@@ -17,23 +17,6 @@ class TableClassSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TableClassSummary) -> dict:
-    out: dict = {}
-    if "table_class" in value:
-        import capo_dynamodb.types.table_class
-
-        out["TableClass"] = capo_dynamodb.types.table_class.serialize_aws_json_1_0(
-            value["table_class"]
-        )
-    if "last_update_date_time" in value:
-        import capo_dynamodb.types.date
-
-        out["LastUpdateDateTime"] = capo_dynamodb.types.date.serialize_aws_json_1_0(
-            value["last_update_date_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TableClassSummary:
     out: TableClassSummary = {}  # type: ignore[typeddict-item]
     if data.get("TableClass") is not None:

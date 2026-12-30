@@ -22,23 +22,6 @@ class GetProductsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetProductsResponse) -> dict:
-    out: dict = {}
-    if "format_version" in value:
-        out["FormatVersion"] = value["format_version"]
-    if "price_list" in value:
-        import capo_pricing.types.price_list_json_items
-
-        out["PriceList"] = (
-            capo_pricing.types.price_list_json_items.serialize_aws_json_1_1(
-                value["price_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetProductsResponse:
     out: GetProductsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FormatVersion") is not None:

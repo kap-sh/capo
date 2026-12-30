@@ -24,24 +24,6 @@ class UpdateSpacePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSpacePermissionsResponse) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    if "space_arn" in value:
-        out["spaceArn"] = value["space_arn"]
-    if "permissions" in value:
-        import capo_quicksight.types.resource_permission_list
-
-        out["permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSpacePermissionsResponse:
     out: UpdateSpacePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

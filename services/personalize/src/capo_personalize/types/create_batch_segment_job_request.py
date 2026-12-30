@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_personalize.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_personalize.types.arn
     import capo_personalize.types.batch_segment_job_input
@@ -63,51 +61,6 @@ def serialize_aws_json_1_1(value: CreateBatchSegmentJobRequest) -> dict:
         import capo_personalize.types.tags
 
         out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateBatchSegmentJobRequest:
-    out: CreateBatchSegmentJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("solutionVersionArn") is not None:
-        out["solution_version_arn"] = data["solutionVersionArn"]
-    else:
-        out["solution_version_arn"] = ""
-    if data.get("filterArn") is not None:
-        out["filter_arn"] = data["filterArn"]
-    if data.get("numResults") is not None:
-        out["num_results"] = data["numResults"]
-    if data.get("jobInput") is not None:
-        import capo_personalize.types.batch_segment_job_input
-
-        out["job_input"] = (
-            capo_personalize.types.batch_segment_job_input.deserialize_aws_json_1_1(
-                data["jobInput"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateBatchSegmentJobRequest.job_input required")
-    if data.get("jobOutput") is not None:
-        import capo_personalize.types.batch_segment_job_output
-
-        out["job_output"] = (
-            capo_personalize.types.batch_segment_job_output.deserialize_aws_json_1_1(
-                data["jobOutput"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateBatchSegmentJobRequest.job_output required")
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
     return out
 
 

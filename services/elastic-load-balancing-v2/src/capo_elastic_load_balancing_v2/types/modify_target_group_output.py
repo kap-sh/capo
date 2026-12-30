@@ -18,18 +18,6 @@ class ModifyTargetGroupOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyTargetGroupOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "target_groups" in value:
-        import capo_elastic_load_balancing_v2.types.target_groups
-
-        capo_elastic_load_balancing_v2.types.target_groups.serialize_query(
-            value["target_groups"], pairs, f"{key_prefix}TargetGroups"
-        )
-
-
 def deserialize_query(el: Element) -> ModifyTargetGroupOutput:
     out: ModifyTargetGroupOutput = {}  # type: ignore[typeddict-item]
     child_target_groups = el.find("TargetGroups")

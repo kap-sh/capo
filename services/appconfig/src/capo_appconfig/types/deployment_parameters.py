@@ -36,23 +36,6 @@ def serialize_json(value: DeploymentParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentParameters:
-    out: DeploymentParameters = {}  # type: ignore[typeddict-item]
-    if data.get("DynamicExtensionParameters") is not None:
-        import capo_appconfig.types.dynamic_parameter_map
-
-        out["dynamic_extension_parameters"] = (
-            capo_appconfig.types.dynamic_parameter_map.deserialize_json(
-                data["DynamicExtensionParameters"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_appconfig.types.tag_map
-
-        out["tags"] = capo_appconfig.types.tag_map.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: DeploymentParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dynamic_extension_parameters" in value:

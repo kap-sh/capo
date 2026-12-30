@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: DescribeStepInput) -> dict:
     if "step_id" in value:
         out["StepId"] = value["step_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeStepInput:
-    out: DescribeStepInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("StepId") is not None:
-        out["step_id"] = data["StepId"]
-    return out

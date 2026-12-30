@@ -43,39 +43,6 @@ class GetSupportPermitOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSupportPermitOutput) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_supportauthz.types.permit
-
-    out["permit"] = capo_supportauthz.types.permit.serialize_json(value["permit"])
-    import capo_supportauthz.types.support_permit_status
-
-    out["status"] = capo_supportauthz.types.support_permit_status.serialize_json(
-        value["status"]
-    )
-    import capo_supportauthz.types.signing_key_info
-
-    out["signingKeyInfo"] = capo_supportauthz.types.signing_key_info.serialize_json(
-        value["signing_key_info"]
-    )
-    import capo_supportauthz.types._prelude.timestamp
-
-    out["createdAt"] = capo_supportauthz.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "support_case_display_id" in value:
-        out["supportCaseDisplayId"] = value["support_case_display_id"]
-    if "tags" in value:
-        import capo_supportauthz.types.tags
-
-        out["tags"] = capo_supportauthz.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSupportPermitOutput:
     out: GetSupportPermitOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

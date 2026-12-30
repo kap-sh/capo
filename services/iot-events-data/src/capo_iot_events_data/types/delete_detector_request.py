@@ -29,18 +29,3 @@ def serialize_json(value: DeleteDetectorRequest) -> dict:
     if "key_value" in value:
         out["keyValue"] = value["key_value"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDetectorRequest:
-    out: DeleteDetectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("messageId") is not None:
-        out["message_id"] = data["messageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("detectorModelName") is not None:
-        out["detector_model_name"] = data["detectorModelName"]
-    else:
-        out["detector_model_name"] = ""
-    if data.get("keyValue") is not None:
-        out["key_value"] = data["keyValue"]
-    return out

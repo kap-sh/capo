@@ -11,17 +11,6 @@ MemberDataSourceConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberDataSourceConfigurations) -> list:
-    import capo_guardduty.types.member_data_source_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_guardduty.types.member_data_source_configuration.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> MemberDataSourceConfigurations:
     import capo_guardduty.types.member_data_source_configuration
 

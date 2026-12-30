@@ -38,41 +38,6 @@ class RevenueAttributionAllocationErrorDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueAttributionAllocationErrorDetail) -> dict:
-    out: dict = {}
-    if "revenue_attribution_allocation_id" in value:
-        out["RevenueAttributionAllocationId"] = value[
-            "revenue_attribution_allocation_id"
-        ]
-    import capo_partnercentral_revenue_measurement.types.entity_type
-
-    out["EntityType"] = (
-        capo_partnercentral_revenue_measurement.types.entity_type.serialize_cbor(
-            value["entity_type"]
-        )
-    )
-    out["EntityId"] = value["entity_id"]
-    out["CustomerAwsAccountId"] = value["customer_aws_account_id"]
-    out["EffectiveFrom"] = value["effective_from"]
-    out["EffectiveUntil"] = value["effective_until"]
-    import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_action
-
-    out["Action"] = (
-        capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_action.serialize_cbor(
-            value["action"]
-        )
-    )
-    import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_code
-
-    out["ErrorCode"] = (
-        capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_code.serialize_cbor(
-            value["error_code"]
-        )
-    )
-    out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RevenueAttributionAllocationErrorDetail:
     out: RevenueAttributionAllocationErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("RevenueAttributionAllocationId") is not None:

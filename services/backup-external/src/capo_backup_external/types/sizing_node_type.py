@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.backupexternal#SizingNodeType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SizingNodeType: TypeAlias = Literal[
     "EC2",
@@ -11,7 +11,3 @@ SizingNodeType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SizingNodeType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SizingNodeType:
-    return cast(SizingNodeType, data)

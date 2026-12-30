@@ -26,19 +26,6 @@ def serialize_aws_json_1_1(value: Filter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("AttributePath") is not None:
-        out["attribute_path"] = data["AttributePath"]
-    else:
-        out["attribute_path"] = ""
-    if data.get("AttributeValue") is not None:
-        out["attribute_value"] = data["AttributeValue"]
-    else:
-        out["attribute_value"] = ""
-    return out
-
-
 def redact_sensitive(value: Filter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_value" in value:

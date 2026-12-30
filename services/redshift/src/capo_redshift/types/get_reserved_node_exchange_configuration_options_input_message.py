@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.integer_optional
     import capo_redshift.types.reserved_node_exchange_action_type
@@ -52,31 +50,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(
-    el: Element,
-) -> GetReservedNodeExchangeConfigurationOptionsInputMessage:
-    out: GetReservedNodeExchangeConfigurationOptionsInputMessage = {}  # type: ignore[typeddict-item]
-    child_action_type = el.find("ActionType")
-    if child_action_type is not None:
-        import capo_redshift.types.reserved_node_exchange_action_type
-
-        out["action_type"] = (
-            capo_redshift.types.reserved_node_exchange_action_type.deserialize_query(
-                child_action_type
-            )
-        )
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_snapshot_identifier = el.find("SnapshotIdentifier")
-    if child_snapshot_identifier is not None:
-        out["snapshot_identifier"] = str(child_snapshot_identifier.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

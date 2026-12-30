@@ -19,21 +19,6 @@ class ListConfigurationCheckDefinitionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationCheckDefinitionsOutput) -> dict:
-    out: dict = {}
-    if "configuration_checks" in value:
-        import capo_ssm_sap.types.configuration_check_definition_list
-
-        out["ConfigurationChecks"] = (
-            capo_ssm_sap.types.configuration_check_definition_list.serialize_json(
-                value["configuration_checks"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConfigurationCheckDefinitionsOutput:
     out: ListConfigurationCheckDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationChecks") is not None:

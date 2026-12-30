@@ -101,53 +101,6 @@ def serialize_aws_json_1_1(value: StartGameSessionPlacementInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartGameSessionPlacementInput:
-    out: StartGameSessionPlacementInput = {}  # type: ignore[typeddict-item]
-    if data.get("PlacementId") is not None:
-        out["placement_id"] = data["PlacementId"]
-    if data.get("GameSessionQueueName") is not None:
-        out["game_session_queue_name"] = data["GameSessionQueueName"]
-    if data.get("GameProperties") is not None:
-        import capo_gamelift.types.game_property_list
-
-        out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_aws_json_1_1(
-                data["GameProperties"]
-            )
-        )
-    if data.get("MaximumPlayerSessionCount") is not None:
-        out["maximum_player_session_count"] = data["MaximumPlayerSessionCount"]
-    if data.get("GameSessionName") is not None:
-        out["game_session_name"] = data["GameSessionName"]
-    if data.get("PlayerLatencies") is not None:
-        import capo_gamelift.types.player_latency_list
-
-        out["player_latencies"] = (
-            capo_gamelift.types.player_latency_list.deserialize_aws_json_1_1(
-                data["PlayerLatencies"]
-            )
-        )
-    if data.get("DesiredPlayerSessions") is not None:
-        import capo_gamelift.types.desired_player_session_list
-
-        out["desired_player_sessions"] = (
-            capo_gamelift.types.desired_player_session_list.deserialize_aws_json_1_1(
-                data["DesiredPlayerSessions"]
-            )
-        )
-    if data.get("GameSessionData") is not None:
-        out["game_session_data"] = data["GameSessionData"]
-    if data.get("PriorityConfigurationOverride") is not None:
-        import capo_gamelift.types.priority_configuration_override
-
-        out["priority_configuration_override"] = (
-            capo_gamelift.types.priority_configuration_override.deserialize_aws_json_1_1(
-                data["PriorityConfigurationOverride"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StartGameSessionPlacementInput) -> dict:
     out: dict = {}
@@ -187,53 +140,6 @@ def serialize_cbor(value: StartGameSessionPlacementInput) -> dict:
         out["PriorityConfigurationOverride"] = (
             capo_gamelift.types.priority_configuration_override.serialize_cbor(
                 value["priority_configuration_override"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartGameSessionPlacementInput:
-    out: StartGameSessionPlacementInput = {}  # type: ignore[typeddict-item]
-    if data.get("PlacementId") is not None:
-        out["placement_id"] = data["PlacementId"]
-    if data.get("GameSessionQueueName") is not None:
-        out["game_session_queue_name"] = data["GameSessionQueueName"]
-    if data.get("GameProperties") is not None:
-        import capo_gamelift.types.game_property_list
-
-        out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_cbor(
-                data["GameProperties"]
-            )
-        )
-    if data.get("MaximumPlayerSessionCount") is not None:
-        out["maximum_player_session_count"] = data["MaximumPlayerSessionCount"]
-    if data.get("GameSessionName") is not None:
-        out["game_session_name"] = data["GameSessionName"]
-    if data.get("PlayerLatencies") is not None:
-        import capo_gamelift.types.player_latency_list
-
-        out["player_latencies"] = (
-            capo_gamelift.types.player_latency_list.deserialize_cbor(
-                data["PlayerLatencies"]
-            )
-        )
-    if data.get("DesiredPlayerSessions") is not None:
-        import capo_gamelift.types.desired_player_session_list
-
-        out["desired_player_sessions"] = (
-            capo_gamelift.types.desired_player_session_list.deserialize_cbor(
-                data["DesiredPlayerSessions"]
-            )
-        )
-    if data.get("GameSessionData") is not None:
-        out["game_session_data"] = data["GameSessionData"]
-    if data.get("PriorityConfigurationOverride") is not None:
-        import capo_gamelift.types.priority_configuration_override
-
-        out["priority_configuration_override"] = (
-            capo_gamelift.types.priority_configuration_override.deserialize_cbor(
-                data["PriorityConfigurationOverride"]
             )
         )
     return out

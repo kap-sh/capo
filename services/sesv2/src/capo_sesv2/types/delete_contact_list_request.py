@@ -17,12 +17,3 @@ class DeleteContactListRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteContactListRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteContactListRequest:
-    out: DeleteContactListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactListName") is not None:
-        out["contact_list_name"] = data["ContactListName"]
-    else:
-        out["contact_list_name"] = ""
-    return out

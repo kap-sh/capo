@@ -29,39 +29,6 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Snapshot) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    if "type" in value:
-        import capo_directory_service.types.snapshot_type
-
-        out["Type"] = capo_directory_service.types.snapshot_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_directory_service.types.snapshot_status
-
-        out["Status"] = (
-            capo_directory_service.types.snapshot_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "start_time" in value:
-        import capo_directory_service.types.start_time
-
-        out["StartTime"] = (
-            capo_directory_service.types.start_time.serialize_aws_json_1_1(
-                value["start_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -98,35 +65,6 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Snapshot) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    if "type" in value:
-        import capo_directory_service.types.snapshot_type
-
-        out["Type"] = capo_directory_service.types.snapshot_type.serialize_cbor(
-            value["type"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_directory_service.types.snapshot_status
-
-        out["Status"] = capo_directory_service.types.snapshot_status.serialize_cbor(
-            value["status"]
-        )
-    if "start_time" in value:
-        import capo_directory_service.types.start_time
-
-        out["StartTime"] = capo_directory_service.types.start_time.serialize_cbor(
-            value["start_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

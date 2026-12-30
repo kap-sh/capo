@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
 
@@ -26,23 +25,6 @@ ExtractionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionConfiguration) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ExtractionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "customExtractionConfiguration" in value:
-        import capo_bedrock_agentcore_control.types.custom_extraction_configuration
-
-        return {
-            "customExtractionConfiguration": capo_bedrock_agentcore_control.types.custom_extraction_configuration.serialize_json(
-                value["customExtractionConfiguration"]
-            )
-        }
-    else:
-        raise SerializationError("ExtractionConfiguration: no variant present")
-
-
 def deserialize_json(data: dict) -> ExtractionConfiguration:
     if data.get("customExtractionConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.custom_extraction_configuration

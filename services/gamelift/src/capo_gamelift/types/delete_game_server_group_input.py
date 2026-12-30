@@ -36,21 +36,6 @@ def serialize_aws_json_1_1(value: DeleteGameServerGroupInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteGameServerGroupInput:
-    out: DeleteGameServerGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameServerGroupName") is not None:
-        out["game_server_group_name"] = data["GameServerGroupName"]
-    if data.get("DeleteOption") is not None:
-        import capo_gamelift.types.game_server_group_delete_option
-
-        out["delete_option"] = (
-            capo_gamelift.types.game_server_group_delete_option.deserialize_aws_json_1_1(
-                data["DeleteOption"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteGameServerGroupInput) -> dict:
     out: dict = {}
@@ -62,21 +47,6 @@ def serialize_cbor(value: DeleteGameServerGroupInput) -> dict:
         out["DeleteOption"] = (
             capo_gamelift.types.game_server_group_delete_option.serialize_cbor(
                 value["delete_option"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteGameServerGroupInput:
-    out: DeleteGameServerGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameServerGroupName") is not None:
-        out["game_server_group_name"] = data["GameServerGroupName"]
-    if data.get("DeleteOption") is not None:
-        import capo_gamelift.types.game_server_group_delete_option
-
-        out["delete_option"] = (
-            capo_gamelift.types.game_server_group_delete_option.deserialize_cbor(
-                data["DeleteOption"]
             )
         )
     return out

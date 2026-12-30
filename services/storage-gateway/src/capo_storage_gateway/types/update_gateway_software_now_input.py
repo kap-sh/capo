@@ -24,14 +24,3 @@ def serialize_aws_json_1_1(value: UpdateGatewaySoftwareNowInput) -> dict:
     if "target_software_version" in value:
         out["TargetSoftwareVersion"] = value["target_software_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateGatewaySoftwareNowInput:
-    out: UpdateGatewaySoftwareNowInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("TargetSoftwareVersion") is not None:
-        out["target_software_version"] = data["TargetSoftwareVersion"]
-    return out

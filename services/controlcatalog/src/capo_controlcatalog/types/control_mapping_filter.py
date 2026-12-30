@@ -53,32 +53,3 @@ def serialize_json(value: ControlMappingFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ControlMappingFilter:
-    out: ControlMappingFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ControlArns") is not None:
-        import capo_controlcatalog.types.control_arn_filter_list
-
-        out["control_arns"] = (
-            capo_controlcatalog.types.control_arn_filter_list.deserialize_json(
-                data["ControlArns"]
-            )
-        )
-    if data.get("CommonControlArns") is not None:
-        import capo_controlcatalog.types.common_control_arn_filter_list
-
-        out["common_control_arns"] = (
-            capo_controlcatalog.types.common_control_arn_filter_list.deserialize_json(
-                data["CommonControlArns"]
-            )
-        )
-    if data.get("MappingTypes") is not None:
-        import capo_controlcatalog.types.mapping_type_filter_list
-
-        out["mapping_types"] = (
-            capo_controlcatalog.types.mapping_type_filter_list.deserialize_json(
-                data["MappingTypes"]
-            )
-        )
-    return out

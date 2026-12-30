@@ -24,17 +24,6 @@ class AnomalySourceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnomalySourceMetadata) -> dict:
-    out: dict = {}
-    if "source" in value:
-        out["Source"] = value["source"]
-    if "source_resource_name" in value:
-        out["SourceResourceName"] = value["source_resource_name"]
-    if "source_resource_type" in value:
-        out["SourceResourceType"] = value["source_resource_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnomalySourceMetadata:
     out: AnomalySourceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:

@@ -18,14 +18,3 @@ def serialize_json(value: LambdaDeviceList) -> list:
     for item in value:
         out.append(capo_greengrassv2.types.lambda_device_mount.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> LambdaDeviceList:
-    import capo_greengrassv2.types.lambda_device_mount
-
-    out: LambdaDeviceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_greengrassv2.types.lambda_device_mount.deserialize_json(item))
-    return out

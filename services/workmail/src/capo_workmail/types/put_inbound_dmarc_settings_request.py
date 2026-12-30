@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: PutInboundDmarcSettingsRequest) -> dict:
     out["OrganizationId"] = value["organization_id"]
     out["Enforced"] = value["enforced"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutInboundDmarcSettingsRequest:
-    out: PutInboundDmarcSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("Enforced") is not None:
-        out["enforced"] = data["Enforced"]
-    else:
-        out["enforced"] = False
-    return out

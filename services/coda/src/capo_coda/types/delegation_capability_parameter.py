@@ -34,25 +34,6 @@ def serialize_aws_json_1_0(value: DelegationCapabilityParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DelegationCapabilityParameter:
-    out: DelegationCapabilityParameter = {}  # type: ignore[typeddict-item]
-    if data.get("CapabilityArn") is not None:
-        out["capability_arn"] = data["CapabilityArn"]
-    else:
-        out["capability_arn"] = ""
-    if data.get("Parameters") is not None:
-        import capo_coda.types.parameter_value_list
-
-        out["parameters"] = (
-            capo_coda.types.parameter_value_list.deserialize_aws_json_1_0(
-                data["Parameters"]
-            )
-        )
-    if data.get("RoleName") is not None:
-        out["role_name"] = data["RoleName"]
-    return out
-
-
 def redact_sensitive(value: DelegationCapabilityParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:

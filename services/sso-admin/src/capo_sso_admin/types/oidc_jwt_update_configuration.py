@@ -41,20 +41,3 @@ def serialize_aws_json_1_1(value: OidcJwtUpdateConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OidcJwtUpdateConfiguration:
-    out: OidcJwtUpdateConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ClaimAttributePath") is not None:
-        out["claim_attribute_path"] = data["ClaimAttributePath"]
-    if data.get("IdentityStoreAttributePath") is not None:
-        out["identity_store_attribute_path"] = data["IdentityStoreAttributePath"]
-    if data.get("JwksRetrievalOption") is not None:
-        import capo_sso_admin.types.jwks_retrieval_option
-
-        out["jwks_retrieval_option"] = (
-            capo_sso_admin.types.jwks_retrieval_option.deserialize_aws_json_1_1(
-                data["JwksRetrievalOption"]
-            )
-        )
-    return out

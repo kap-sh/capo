@@ -22,14 +22,3 @@ class GetReportMetadataRequest(TypedDict, closed=True):
 def serialize_json(value: GetReportMetadataRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetReportMetadataRequest:
-    out: GetReportMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("reportId") is not None:
-        out["report_id"] = data["reportId"]
-    else:
-        out["report_id"] = ""
-    if data.get("reportVersion") is not None:
-        out["report_version"] = data["reportVersion"]
-    return out

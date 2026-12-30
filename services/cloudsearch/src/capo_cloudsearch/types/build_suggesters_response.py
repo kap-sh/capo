@@ -15,18 +15,6 @@ class BuildSuggestersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BuildSuggestersResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "field_names" in value:
-        import capo_cloudsearch.types.field_name_list
-
-        capo_cloudsearch.types.field_name_list.serialize_query(
-            value["field_names"], pairs, f"{key_prefix}FieldNames"
-        )
-
-
 def deserialize_query(el: Element) -> BuildSuggestersResponse:
     out: BuildSuggestersResponse = {}  # type: ignore[typeddict-item]
     child_field_names = el.find("FieldNames")

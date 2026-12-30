@@ -18,19 +18,6 @@ class FindingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_ssm_incidents.types._prelude.timestamp
-
-    out["lastModifiedTime"] = (
-        capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingSummary:
     out: FindingSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

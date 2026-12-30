@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean_optional
     import capo_redshift.types.scheduled_action_type
@@ -74,46 +72,3 @@ def serialize_query(
         )
     if "enable" in value:
         pairs.append((f"{key_prefix}Enable", "true" if value["enable"] else "false"))
-
-
-def deserialize_query(el: Element) -> CreateScheduledActionMessage:
-    out: CreateScheduledActionMessage = {}  # type: ignore[typeddict-item]
-    child_scheduled_action_name = el.find("ScheduledActionName")
-    if child_scheduled_action_name is not None:
-        out["scheduled_action_name"] = str(child_scheduled_action_name.text or "")
-    child_target_action = el.find("TargetAction")
-    if child_target_action is not None:
-        import capo_redshift.types.scheduled_action_type
-
-        out["target_action"] = (
-            capo_redshift.types.scheduled_action_type.deserialize_query(
-                child_target_action
-            )
-        )
-    child_schedule = el.find("Schedule")
-    if child_schedule is not None:
-        out["schedule"] = str(child_schedule.text or "")
-    child_iam_role = el.find("IamRole")
-    if child_iam_role is not None:
-        out["iam_role"] = str(child_iam_role.text or "")
-    child_scheduled_action_description = el.find("ScheduledActionDescription")
-    if child_scheduled_action_description is not None:
-        out["scheduled_action_description"] = str(
-            child_scheduled_action_description.text or ""
-        )
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_redshift.types.t_stamp
-
-        out["start_time"] = capo_redshift.types.t_stamp.deserialize_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_redshift.types.t_stamp
-
-        out["end_time"] = capo_redshift.types.t_stamp.deserialize_query(child_end_time)
-    child_enable = el.find("Enable")
-    if child_enable is not None:
-        out["enable"] = (child_enable.text or "").lower() == "true"
-    return out

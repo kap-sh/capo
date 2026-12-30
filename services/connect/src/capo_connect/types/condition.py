@@ -32,20 +32,3 @@ def serialize_json(value: Condition) -> dict:
             value["number_condition"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> Condition:
-    out: Condition = {}  # type: ignore[typeddict-item]
-    if data.get("StringCondition") is not None:
-        import capo_connect.types.string_condition
-
-        out["string_condition"] = capo_connect.types.string_condition.deserialize_json(
-            data["StringCondition"]
-        )
-    if data.get("NumberCondition") is not None:
-        import capo_connect.types.number_condition
-
-        out["number_condition"] = capo_connect.types.number_condition.deserialize_json(
-            data["NumberCondition"]
-        )
-    return out

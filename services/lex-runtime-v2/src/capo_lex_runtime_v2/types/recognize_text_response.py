@@ -33,47 +33,6 @@ class RecognizeTextResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecognizeTextResponse) -> dict:
-    out: dict = {}
-    if "messages" in value:
-        import capo_lex_runtime_v2.types.messages
-
-        out["messages"] = capo_lex_runtime_v2.types.messages.serialize_json(
-            value["messages"]
-        )
-    if "session_state" in value:
-        import capo_lex_runtime_v2.types.session_state
-
-        out["sessionState"] = capo_lex_runtime_v2.types.session_state.serialize_json(
-            value["session_state"]
-        )
-    if "interpretations" in value:
-        import capo_lex_runtime_v2.types.interpretations
-
-        out["interpretations"] = (
-            capo_lex_runtime_v2.types.interpretations.serialize_json(
-                value["interpretations"]
-            )
-        )
-    if "request_attributes" in value:
-        import capo_lex_runtime_v2.types.string_map
-
-        out["requestAttributes"] = capo_lex_runtime_v2.types.string_map.serialize_json(
-            value["request_attributes"]
-        )
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "recognized_bot_member" in value:
-        import capo_lex_runtime_v2.types.recognized_bot_member
-
-        out["recognizedBotMember"] = (
-            capo_lex_runtime_v2.types.recognized_bot_member.serialize_json(
-                value["recognized_bot_member"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecognizeTextResponse:
     out: RecognizeTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:

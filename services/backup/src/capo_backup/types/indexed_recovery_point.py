@@ -34,41 +34,6 @@ class IndexedRecoveryPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexedRecoveryPoint) -> dict:
-    out: dict = {}
-    if "recovery_point_arn" in value:
-        out["RecoveryPointArn"] = value["recovery_point_arn"]
-    if "source_resource_arn" in value:
-        out["SourceResourceArn"] = value["source_resource_arn"]
-    if "iam_role_arn" in value:
-        out["IamRoleArn"] = value["iam_role_arn"]
-    if "backup_creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["BackupCreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["backup_creation_date"]
-        )
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "index_creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["IndexCreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["index_creation_date"]
-        )
-    if "index_status" in value:
-        import capo_backup.types.index_status
-
-        out["IndexStatus"] = capo_backup.types.index_status.serialize_json(
-            value["index_status"]
-        )
-    if "index_status_message" in value:
-        out["IndexStatusMessage"] = value["index_status_message"]
-    if "backup_vault_arn" in value:
-        out["BackupVaultArn"] = value["backup_vault_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> IndexedRecoveryPoint:
     out: IndexedRecoveryPoint = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPointArn") is not None:

@@ -27,32 +27,6 @@ class WorkspaceConfigurationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceConfigurationDescription) -> dict:
-    out: dict = {}
-    import capo_amp.types.workspace_configuration_status
-
-    out["status"] = capo_amp.types.workspace_configuration_status.serialize_json(
-        value["status"]
-    )
-    if "limits_per_label_set" in value:
-        import capo_amp.types.limits_per_label_set_list
-
-        out["limitsPerLabelSet"] = (
-            capo_amp.types.limits_per_label_set_list.serialize_json(
-                value["limits_per_label_set"]
-            )
-        )
-    if "retention_period_in_days" in value:
-        out["retentionPeriodInDays"] = value["retention_period_in_days"]
-    if "out_of_order_time_window_in_seconds" in value:
-        out["outOfOrderTimeWindowInSeconds"] = value[
-            "out_of_order_time_window_in_seconds"
-        ]
-    if "rule_query_offset_in_seconds" in value:
-        out["ruleQueryOffsetInSeconds"] = value["rule_query_offset_in_seconds"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkspaceConfigurationDescription:
     out: WorkspaceConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

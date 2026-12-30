@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.invalidation_list
@@ -18,16 +18,6 @@ class ListInvalidationsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListInvalidationsResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "invalidation_list" in value:
-        import capo_cloudfront.types.invalidation_list
-
-        capo_cloudfront.types.invalidation_list.serialize_xml(
-            value["invalidation_list"], el, "InvalidationList"
-        )
-
-
 def deserialize_xml(el: Element) -> ListInvalidationsResult:
     out: ListInvalidationsResult = {}  # type: ignore[typeddict-item]
     child_invalidation_list = el.find("InvalidationList")

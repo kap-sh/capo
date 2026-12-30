@@ -17,19 +17,6 @@ class GetInstancesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInstancesResult) -> dict:
-    out: dict = {}
-    if "instances" in value:
-        import capo_lightsail.types.instance_list
-
-        out["instances"] = capo_lightsail.types.instance_list.serialize_aws_json_1_1(
-            value["instances"]
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetInstancesResult:
     out: GetInstancesResult = {}  # type: ignore[typeddict-item]
     if data.get("instances") is not None:

@@ -8,11 +8,6 @@ class UpdateEventSourcesConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventSourcesConfigResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateEventSourcesConfigResponse:
     out: UpdateEventSourcesConfigResponse = {}  # type: ignore[typeddict-item]
     return out

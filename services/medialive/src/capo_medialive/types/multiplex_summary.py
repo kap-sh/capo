@@ -39,47 +39,6 @@ class MultiplexSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "availability_zones" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["availabilityZones"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
-                value["availability_zones"]
-            )
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "multiplex_settings" in value:
-        import capo_medialive.types.multiplex_settings_summary
-
-        out["multiplexSettings"] = (
-            capo_medialive.types.multiplex_settings_summary.serialize_json(
-                value["multiplex_settings"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "pipelines_running_count" in value:
-        out["pipelinesRunningCount"] = value["pipelines_running_count"]
-    if "program_count" in value:
-        out["programCount"] = value["program_count"]
-    if "state" in value:
-        import capo_medialive.types.multiplex_state
-
-        out["state"] = capo_medialive.types.multiplex_state.serialize_json(
-            value["state"]
-        )
-    if "tags" in value:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> MultiplexSummary:
     out: MultiplexSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

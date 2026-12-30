@@ -23,23 +23,6 @@ class DescribeLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeLoggingConfigurationResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "logging_configuration" in value:
-        import capo_network_firewall.types.logging_configuration
-
-        out["LoggingConfiguration"] = (
-            capo_network_firewall.types.logging_configuration.serialize_aws_json_1_0(
-                value["logging_configuration"]
-            )
-        )
-    if "enable_monitoring_dashboard" in value:
-        out["EnableMonitoringDashboard"] = value["enable_monitoring_dashboard"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeLoggingConfigurationResponse:
     out: DescribeLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
@@ -58,23 +41,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeLoggingConfigurationResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeLoggingConfigurationResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "logging_configuration" in value:
-        import capo_network_firewall.types.logging_configuration
-
-        out["LoggingConfiguration"] = (
-            capo_network_firewall.types.logging_configuration.serialize_cbor(
-                value["logging_configuration"]
-            )
-        )
-    if "enable_monitoring_dashboard" in value:
-        out["EnableMonitoringDashboard"] = value["enable_monitoring_dashboard"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeLoggingConfigurationResponse:
     out: DescribeLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -33,15 +33,6 @@ class CreateSessionOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateSessionOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_s3.types.session_credentials
-
-    capo_s3.types.session_credentials.serialize_xml(
-        value["credentials"], el, "Credentials"
-    )
-
-
 def deserialize_xml(el: Element) -> CreateSessionOutput:
     out: CreateSessionOutput = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")

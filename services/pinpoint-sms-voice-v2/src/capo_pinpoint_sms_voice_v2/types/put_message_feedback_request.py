@@ -24,16 +24,3 @@ def serialize_aws_json_1_0(value: PutMessageFeedbackRequest) -> dict:
     out["MessageId"] = value["message_id"]
     out["MessageFeedbackStatus"] = value["message_feedback_status"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutMessageFeedbackRequest:
-    out: PutMessageFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MessageId") is not None:
-        out["message_id"] = data["MessageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("MessageFeedbackStatus") is not None:
-        out["message_feedback_status"] = data["MessageFeedbackStatus"]
-    else:
-        out["message_feedback_status"] = ""
-    return out

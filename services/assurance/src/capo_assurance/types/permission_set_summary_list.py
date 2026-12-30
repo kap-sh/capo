@@ -11,15 +11,6 @@ PermissionSetSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PermissionSetSummaryList) -> list:
-    import capo_assurance.types.permission_set_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.permission_set_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> PermissionSetSummaryList:
     import capo_assurance.types.permission_set_summary
 

@@ -60,65 +60,6 @@ class Node(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Node) -> dict:
-    out: dict = {}
-    if "network_id" in value:
-        out["NetworkId"] = value["network_id"]
-    if "member_id" in value:
-        out["MemberId"] = value["member_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "framework_attributes" in value:
-        import capo_managedblockchain.types.node_framework_attributes
-
-        out["FrameworkAttributes"] = (
-            capo_managedblockchain.types.node_framework_attributes.serialize_json(
-                value["framework_attributes"]
-            )
-        )
-    if "log_publishing_configuration" in value:
-        import capo_managedblockchain.types.node_log_publishing_configuration
-
-        out["LogPublishingConfiguration"] = (
-            capo_managedblockchain.types.node_log_publishing_configuration.serialize_json(
-                value["log_publishing_configuration"]
-            )
-        )
-    if "state_db" in value:
-        import capo_managedblockchain.types.state_db_type
-
-        out["StateDB"] = capo_managedblockchain.types.state_db_type.serialize_json(
-            value["state_db"]
-        )
-    if "status" in value:
-        import capo_managedblockchain.types.node_status
-
-        out["Status"] = capo_managedblockchain.types.node_status.serialize_json(
-            value["status"]
-        )
-    if "creation_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["CreationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "tags" in value:
-        import capo_managedblockchain.types.output_tag_map
-
-        out["Tags"] = capo_managedblockchain.types.output_tag_map.serialize_json(
-            value["tags"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("NetworkId") is not None:

@@ -24,23 +24,6 @@ class UnsupportedAvailabilityZoneException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnsupportedAvailabilityZoneException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "nodegroup_name" in value:
-        out["nodegroupName"] = value["nodegroup_name"]
-    if "valid_zones" in value:
-        import capo_eks.types.string_list
-
-        out["validZones"] = capo_eks.types.string_list.serialize_json(
-            value["valid_zones"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UnsupportedAvailabilityZoneException_:
     out: UnsupportedAvailabilityZoneException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

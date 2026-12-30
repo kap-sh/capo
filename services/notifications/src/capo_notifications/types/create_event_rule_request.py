@@ -39,30 +39,3 @@ def serialize_json(value: CreateEventRuleRequest) -> dict:
 
     out["regions"] = capo_notifications.types.regions.serialize_json(value["regions"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateEventRuleRequest:
-    out: CreateEventRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("notificationConfigurationArn") is not None:
-        out["notification_configuration_arn"] = data["notificationConfigurationArn"]
-    else:
-        out["notification_configuration_arn"] = ""
-    if data.get("source") is not None:
-        out["source"] = data["source"]
-    else:
-        out["source"] = ""
-    if data.get("eventType") is not None:
-        out["event_type"] = data["eventType"]
-    else:
-        out["event_type"] = ""
-    if data.get("eventPattern") is not None:
-        out["event_pattern"] = data["eventPattern"]
-    if data.get("regions") is not None:
-        import capo_notifications.types.regions
-
-        out["regions"] = capo_notifications.types.regions.deserialize_json(
-            data["regions"]
-        )
-    else:
-        out["regions"] = []
-    return out

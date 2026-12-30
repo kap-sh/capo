@@ -17,19 +17,6 @@ class GetLinksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLinksResponse) -> dict:
-    out: dict = {}
-    if "links" in value:
-        import capo_networkmanager.types.link_list
-
-        out["Links"] = capo_networkmanager.types.link_list.serialize_json(
-            value["links"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetLinksResponse:
     out: GetLinksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Links") is not None:

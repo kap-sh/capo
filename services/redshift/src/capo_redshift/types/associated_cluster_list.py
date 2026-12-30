@@ -13,20 +13,6 @@ AssociatedClusterList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AssociatedClusterList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.cluster_associated_to_schedule
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.cluster_associated_to_schedule.serialize_query(
-            item, pairs, f"{prefix}.ClusterAssociatedToSchedule.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> AssociatedClusterList:
     import capo_redshift.types.cluster_associated_to_schedule
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> AssociatedClusterList:
             capo_redshift.types.cluster_associated_to_schedule.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: AssociatedClusterList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.cluster_associated_to_schedule
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.cluster_associated_to_schedule.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> AssociatedClusterList:

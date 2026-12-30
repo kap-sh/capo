@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_deadline.errors import DeserializationError, SerializationError
+from capo_deadline.errors import DeserializationError
 from capo_deadline.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -44,47 +44,6 @@ GetJobEntityError: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobEntityError) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"GetJobEntityError: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "jobDetails" in value:
-        import capo_deadline.types.job_details_error
-
-        return {
-            "jobDetails": capo_deadline.types.job_details_error.serialize_json(
-                value["jobDetails"]
-            )
-        }
-    elif "jobAttachmentDetails" in value:
-        import capo_deadline.types.job_attachment_details_error
-
-        return {
-            "jobAttachmentDetails": capo_deadline.types.job_attachment_details_error.serialize_json(
-                value["jobAttachmentDetails"]
-            )
-        }
-    elif "stepDetails" in value:
-        import capo_deadline.types.step_details_error
-
-        return {
-            "stepDetails": capo_deadline.types.step_details_error.serialize_json(
-                value["stepDetails"]
-            )
-        }
-    elif "environmentDetails" in value:
-        import capo_deadline.types.environment_details_error
-
-        return {
-            "environmentDetails": capo_deadline.types.environment_details_error.serialize_json(
-                value["environmentDetails"]
-            )
-        }
-    else:
-        raise SerializationError("GetJobEntityError: no variant present")
-
-
 def deserialize_json(data: dict) -> GetJobEntityError:
     if data.get("jobDetails") is not None:
         import capo_deadline.types.job_details_error

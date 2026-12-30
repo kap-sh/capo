@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sesv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sesv2.types.destination
     import capo_sesv2.types.message_header_list
@@ -55,40 +53,5 @@ def serialize_json(value: BulkEmailEntry) -> dict:
 
         out["ReplacementHeaders"] = capo_sesv2.types.message_header_list.serialize_json(
             value["replacement_headers"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> BulkEmailEntry:
-    out: BulkEmailEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Destination") is not None:
-        import capo_sesv2.types.destination
-
-        out["destination"] = capo_sesv2.types.destination.deserialize_json(
-            data["Destination"]
-        )
-    else:
-        raise DeserializationError("BulkEmailEntry.destination required")
-    if data.get("ReplacementTags") is not None:
-        import capo_sesv2.types.message_tag_list
-
-        out["replacement_tags"] = capo_sesv2.types.message_tag_list.deserialize_json(
-            data["ReplacementTags"]
-        )
-    if data.get("ReplacementEmailContent") is not None:
-        import capo_sesv2.types.replacement_email_content
-
-        out["replacement_email_content"] = (
-            capo_sesv2.types.replacement_email_content.deserialize_json(
-                data["ReplacementEmailContent"]
-            )
-        )
-    if data.get("ReplacementHeaders") is not None:
-        import capo_sesv2.types.message_header_list
-
-        out["replacement_headers"] = (
-            capo_sesv2.types.message_header_list.deserialize_json(
-                data["ReplacementHeaders"]
-            )
         )
     return out

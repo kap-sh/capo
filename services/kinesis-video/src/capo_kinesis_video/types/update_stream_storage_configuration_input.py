@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_video.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_video.types.resource_arn
     import capo_kinesis_video.types.stream_name
@@ -39,29 +37,4 @@ def serialize_json(value: UpdateStreamStorageConfigurationInput) -> dict:
             value["stream_storage_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateStreamStorageConfigurationInput:
-    out: UpdateStreamStorageConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("CurrentVersion") is not None:
-        out["current_version"] = data["CurrentVersion"]
-    else:
-        out["current_version"] = ""
-    if data.get("StreamStorageConfiguration") is not None:
-        import capo_kinesis_video.types.stream_storage_configuration
-
-        out["stream_storage_configuration"] = (
-            capo_kinesis_video.types.stream_storage_configuration.deserialize_json(
-                data["StreamStorageConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateStreamStorageConfigurationInput.stream_storage_configuration required"
-        )
     return out

@@ -16,17 +16,6 @@ class RouteTollSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTollSummary) -> dict:
-    out: dict = {}
-    if "total" in value:
-        import capo_geo_routes.types.route_toll_price_summary
-
-        out["Total"] = capo_geo_routes.types.route_toll_price_summary.serialize_json(
-            value["total"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTollSummary:
     out: RouteTollSummary = {}  # type: ignore[typeddict-item]
     if data.get("Total") is not None:

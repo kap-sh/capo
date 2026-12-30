@@ -11,19 +11,6 @@ AgenticRetrieveFailures: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveFailures) -> list:
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_failure
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_failure.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AgenticRetrieveFailures:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_failure
 

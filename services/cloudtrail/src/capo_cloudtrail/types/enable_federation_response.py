@@ -26,23 +26,6 @@ class EnableFederationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnableFederationResponse) -> dict:
-    out: dict = {}
-    if "event_data_store_arn" in value:
-        out["EventDataStoreArn"] = value["event_data_store_arn"]
-    if "federation_status" in value:
-        import capo_cloudtrail.types.federation_status
-
-        out["FederationStatus"] = (
-            capo_cloudtrail.types.federation_status.serialize_aws_json_1_1(
-                value["federation_status"]
-            )
-        )
-    if "federation_role_arn" in value:
-        out["FederationRoleArn"] = value["federation_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EnableFederationResponse:
     out: EnableFederationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventDataStoreArn") is not None:

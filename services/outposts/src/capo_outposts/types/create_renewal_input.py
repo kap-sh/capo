@@ -41,38 +41,3 @@ def serialize_json(value: CreateRenewalInput) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateRenewalInput:
-    out: CreateRenewalInput = {}  # type: ignore[typeddict-item]
-    if data.get("PaymentOption") is not None:
-        import capo_outposts.types.payment_option
-
-        out["payment_option"] = capo_outposts.types.payment_option.deserialize_json(
-            data["PaymentOption"]
-        )
-    else:
-        import typing
-
-        out["payment_option"] = typing.cast(
-            "capo_outposts.types.payment_option.PaymentOption", ""
-        )
-    if data.get("PaymentTerm") is not None:
-        import capo_outposts.types.payment_term
-
-        out["payment_term"] = capo_outposts.types.payment_term.deserialize_json(
-            data["PaymentTerm"]
-        )
-    else:
-        import typing
-
-        out["payment_term"] = typing.cast(
-            "capo_outposts.types.payment_term.PaymentTerm", ""
-        )
-    if data.get("OutpostIdentifier") is not None:
-        out["outpost_identifier"] = data["OutpostIdentifier"]
-    else:
-        out["outpost_identifier"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

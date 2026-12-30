@@ -16,16 +16,6 @@ class CreateConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateConnectionResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.connection
-
-    out["Connection"] = capo_apprunner.types.connection.serialize_aws_json_1_0(
-        value["connection"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateConnectionResponse:
     out: CreateConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:

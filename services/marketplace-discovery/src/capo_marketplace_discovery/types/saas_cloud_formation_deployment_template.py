@@ -22,17 +22,6 @@ class SaasCloudFormationDeploymentTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaasCloudFormationDeploymentTemplate) -> dict:
-    out: dict = {}
-    out["templateName"] = value["template_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["defaultStackName"] = value["default_stack_name"]
-    out["templateUrl"] = value["template_url"]
-    out["iamPolicy"] = value["iam_policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> SaasCloudFormationDeploymentTemplate:
     out: SaasCloudFormationDeploymentTemplate = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:

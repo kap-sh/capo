@@ -28,19 +28,6 @@ class DeleteTemplateAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTemplateAliasResponse) -> dict:
-    out: dict = {}
-    if "template_id" in value:
-        out["TemplateId"] = value["template_id"]
-    if "alias_name" in value:
-        out["AliasName"] = value["alias_name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteTemplateAliasResponse:
     out: DeleteTemplateAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateId") is not None:

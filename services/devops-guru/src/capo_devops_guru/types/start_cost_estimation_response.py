@@ -8,11 +8,6 @@ class StartCostEstimationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCostEstimationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StartCostEstimationResponse:
     out: StartCostEstimationResponse = {}  # type: ignore[typeddict-item]
     return out

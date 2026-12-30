@@ -38,22 +38,3 @@ def serialize_json(value: UpdateRunGroupRequest) -> dict:
     if "max_gpus" in value:
         out["maxGpus"] = value["max_gpus"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRunGroupRequest:
-    out: UpdateRunGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("maxCpus") is not None:
-        out["max_cpus"] = data["maxCpus"]
-    if data.get("maxRuns") is not None:
-        out["max_runs"] = data["maxRuns"]
-    if data.get("maxDuration") is not None:
-        out["max_duration"] = data["maxDuration"]
-    if data.get("maxGpus") is not None:
-        out["max_gpus"] = data["maxGpus"]
-    return out

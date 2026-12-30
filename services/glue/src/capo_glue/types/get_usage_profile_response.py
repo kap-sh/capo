@@ -27,35 +27,6 @@ class GetUsageProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUsageProfileResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "configuration" in value:
-        import capo_glue.types.profile_configuration
-
-        out["Configuration"] = (
-            capo_glue.types.profile_configuration.serialize_aws_json_1_1(
-                value["configuration"]
-            )
-        )
-    if "created_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["CreatedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["created_on"]
-        )
-    if "last_modified_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["LastModifiedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["last_modified_on"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetUsageProfileResponse:
     out: GetUsageProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

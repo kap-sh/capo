@@ -34,20 +34,3 @@ def serialize_json(value: UpdateStreamRequest) -> dict:
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateStreamRequest:
-    out: UpdateStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("streamId") is not None:
-        out["stream_id"] = data["streamId"]
-    else:
-        out["stream_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("files") is not None:
-        import capo_iot.types.stream_files
-
-        out["files"] = capo_iot.types.stream_files.deserialize_json(data["files"])
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    return out

@@ -17,20 +17,6 @@ class ListIntegrationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntegrationConfigurationsResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.integration_configuration_summary_list
-
-    out["IntegrationConfigurations"] = (
-        capo_amplifygen3.types.integration_configuration_summary_list.serialize_json(
-            value["integration_configurations"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIntegrationConfigurationsResponse:
     out: ListIntegrationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationConfigurations") is not None:

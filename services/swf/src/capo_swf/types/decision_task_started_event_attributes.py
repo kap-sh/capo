@@ -17,14 +17,6 @@ class DecisionTaskStartedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DecisionTaskStartedEventAttributes) -> dict:
-    out: dict = {}
-    if "identity" in value:
-        out["identity"] = value["identity"]
-    out["scheduledEventId"] = value.get("scheduled_event_id", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DecisionTaskStartedEventAttributes:
     out: DecisionTaskStartedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("identity") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.asset_id_list
     import capo_ec2.types.auto_placement
@@ -113,75 +111,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Quantity", str(value["quantity"])))
     if "availability_zone" in value:
         pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-
-
-def deserialize_ec2_query(el: Element) -> AllocateHostsRequest:
-    out: AllocateHostsRequest = {}  # type: ignore[typeddict-item]
-    child_instance_family = el.find("InstanceFamily")
-    if child_instance_family is not None:
-        out["instance_family"] = str(child_instance_family.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_host_recovery = el.find("HostRecovery")
-    if child_host_recovery is not None:
-        import capo_ec2.types.host_recovery
-
-        out["host_recovery"] = capo_ec2.types.host_recovery.deserialize_ec2_query(
-            child_host_recovery
-        )
-    child_outpost_arn = el.find("OutpostArn")
-    if child_outpost_arn is not None:
-        out["outpost_arn"] = str(child_outpost_arn.text or "")
-    child_host_maintenance = el.find("HostMaintenance")
-    if child_host_maintenance is not None:
-        import capo_ec2.types.host_maintenance
-
-        out["host_maintenance"] = capo_ec2.types.host_maintenance.deserialize_ec2_query(
-            child_host_maintenance
-        )
-    child_asset_ids = el.find("AssetId")
-    if child_asset_ids is not None:
-        import capo_ec2.types.asset_id_list
-
-        out["asset_ids"] = capo_ec2.types.asset_id_list.deserialize_ec2_query(
-            child_asset_ids
-        )
-    child_availability_zone_id = el.find("AvailabilityZoneId")
-    if child_availability_zone_id is not None:
-        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
-    child_cpu_options = el.find("CpuOptions")
-    if child_cpu_options is not None:
-        import capo_ec2.types.host_cpu_options_request
-
-        out["cpu_options"] = (
-            capo_ec2.types.host_cpu_options_request.deserialize_ec2_query(
-                child_cpu_options
-            )
-        )
-    child_auto_placement = el.find("autoPlacement")
-    if child_auto_placement is not None:
-        import capo_ec2.types.auto_placement
-
-        out["auto_placement"] = capo_ec2.types.auto_placement.deserialize_ec2_query(
-            child_auto_placement
-        )
-    child_client_token = el.find("clientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_instance_type = el.find("instanceType")
-    if child_instance_type is not None:
-        out["instance_type"] = str(child_instance_type.text or "")
-    child_quantity = el.find("quantity")
-    if child_quantity is not None:
-        out["quantity"] = int(child_quantity.text or "")
-    child_availability_zone = el.find("availabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    return out

@@ -110,61 +110,6 @@ def serialize_aws_json_1_1(value: CreateNamespaceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateNamespaceRequest:
-    out: CreateNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("adminUsername") is not None:
-        out["admin_username"] = data["adminUsername"]
-    if data.get("adminUserPassword") is not None:
-        out["admin_user_password"] = data["adminUserPassword"]
-    if data.get("dbName") is not None:
-        out["db_name"] = data["dbName"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("defaultIamRoleArn") is not None:
-        out["default_iam_role_arn"] = data["defaultIamRoleArn"]
-    if data.get("iamRoles") is not None:
-        import capo_redshift_serverless.types.iam_role_arn_list
-
-        out["iam_roles"] = (
-            capo_redshift_serverless.types.iam_role_arn_list.deserialize_aws_json_1_1(
-                data["iamRoles"]
-            )
-        )
-    if data.get("logExports") is not None:
-        import capo_redshift_serverless.types.log_export_list
-
-        out["log_exports"] = (
-            capo_redshift_serverless.types.log_export_list.deserialize_aws_json_1_1(
-                data["logExports"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_redshift_serverless.types.tag_list
-
-        out["tags"] = capo_redshift_serverless.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("manageAdminPassword") is not None:
-        out["manage_admin_password"] = data["manageAdminPassword"]
-    if data.get("adminPasswordSecretKmsKeyId") is not None:
-        out["admin_password_secret_kms_key_id"] = data["adminPasswordSecretKmsKeyId"]
-    if data.get("redshiftIdcApplicationArn") is not None:
-        out["redshift_idc_application_arn"] = data["redshiftIdcApplicationArn"]
-    if data.get("identityConfiguration") is not None:
-        import capo_redshift_serverless.types.identity_configuration
-
-        out["identity_configuration"] = (
-            capo_redshift_serverless.types.identity_configuration.deserialize_aws_json_1_1(
-                data["identityConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateNamespaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_username" in value:

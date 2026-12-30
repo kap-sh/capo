@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: DescribeParameterGroupsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeParameterGroupsRequest:
-    out: DescribeParameterGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ParameterGroupNames") is not None:
-        import capo_dax.types.parameter_group_name_list
-
-        out["parameter_group_names"] = (
-            capo_dax.types.parameter_group_name_list.deserialize_aws_json_1_1(
-                data["ParameterGroupNames"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

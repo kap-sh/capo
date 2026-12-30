@@ -22,27 +22,6 @@ class ListGroupsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupsOutput) -> dict:
-    out: dict = {}
-    if "group_identifiers" in value:
-        import capo_resource_groups.types.group_identifier_list
-
-        out["GroupIdentifiers"] = (
-            capo_resource_groups.types.group_identifier_list.serialize_json(
-                value["group_identifiers"]
-            )
-        )
-    if "groups" in value:
-        import capo_resource_groups.types.group_list
-
-        out["Groups"] = capo_resource_groups.types.group_list.serialize_json(
-            value["groups"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroupsOutput:
     out: ListGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GroupIdentifiers") is not None:

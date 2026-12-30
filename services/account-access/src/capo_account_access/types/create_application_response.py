@@ -14,12 +14,6 @@ class CreateApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationResponse) -> dict:
-    out: dict = {}
-    out["applicationArn"] = value["application_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateApplicationResponse:
     out: CreateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:

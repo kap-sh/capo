@@ -37,32 +37,3 @@ def serialize_aws_json_1_0(value: CreateEnvironmentConnectorRequest) -> dict:
     out["applianceFqdn"] = value["appliance_fqdn"]
     out["secretIdentifier"] = value["secret_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentConnectorRequest:
-    out: CreateEnvironmentConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("type") is not None:
-        import capo_evs.types.connector_type
-
-        out["type"] = capo_evs.types.connector_type.deserialize_aws_json_1_0(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_evs.types.connector_type.ConnectorType", "")
-    if data.get("applianceFqdn") is not None:
-        out["appliance_fqdn"] = data["applianceFqdn"]
-    else:
-        out["appliance_fqdn"] = ""
-    if data.get("secretIdentifier") is not None:
-        out["secret_identifier"] = data["secretIdentifier"]
-    else:
-        out["secret_identifier"] = ""
-    return out

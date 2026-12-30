@@ -83,53 +83,6 @@ def serialize_json(value: CreateConnectionInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateConnectionInput:
-    out: CreateConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("awsLocation") is not None:
-        import capo_datazone.types.aws_location
-
-        out["aws_location"] = capo_datazone.types.aws_location.deserialize_json(
-            data["awsLocation"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("configurations") is not None:
-        import capo_datazone.types.configurations
-
-        out["configurations"] = capo_datazone.types.configurations.deserialize_json(
-            data["configurations"]
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("environmentIdentifier") is not None:
-        out["environment_identifier"] = data["environmentIdentifier"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("props") is not None:
-        import capo_datazone.types.connection_properties_input
-
-        out["props"] = capo_datazone.types.connection_properties_input.deserialize_json(
-            data["props"]
-        )
-    if data.get("enableTrustedIdentityPropagation") is not None:
-        out["enable_trusted_identity_propagation"] = data[
-            "enableTrustedIdentityPropagation"
-        ]
-    if data.get("scope") is not None:
-        import capo_datazone.types.connection_scope
-
-        out["scope"] = capo_datazone.types.connection_scope.deserialize_json(
-            data["scope"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

@@ -14,12 +14,6 @@ class GetTablePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTablePolicyResponse) -> dict:
-    out: dict = {}
-    out["resourcePolicy"] = value["resource_policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTablePolicyResponse:
     out: GetTablePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourcePolicy") is not None:

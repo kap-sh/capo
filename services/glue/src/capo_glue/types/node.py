@@ -32,41 +32,6 @@ class Node(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Node) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_glue.types.node_type
-
-        out["Type"] = capo_glue.types.node_type.serialize_aws_json_1_1(value["type"])
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "unique_id" in value:
-        out["UniqueId"] = value["unique_id"]
-    if "trigger_details" in value:
-        import capo_glue.types.trigger_node_details
-
-        out["TriggerDetails"] = (
-            capo_glue.types.trigger_node_details.serialize_aws_json_1_1(
-                value["trigger_details"]
-            )
-        )
-    if "job_details" in value:
-        import capo_glue.types.job_node_details
-
-        out["JobDetails"] = capo_glue.types.job_node_details.serialize_aws_json_1_1(
-            value["job_details"]
-        )
-    if "crawler_details" in value:
-        import capo_glue.types.crawler_node_details
-
-        out["CrawlerDetails"] = (
-            capo_glue.types.crawler_node_details.serialize_aws_json_1_1(
-                value["crawler_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

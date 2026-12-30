@@ -31,26 +31,6 @@ class Framework(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Framework) -> dict:
-    out: dict = {}
-    if "framework_name" in value:
-        out["FrameworkName"] = value["framework_name"]
-    if "framework_arn" in value:
-        out["FrameworkArn"] = value["framework_arn"]
-    if "framework_description" in value:
-        out["FrameworkDescription"] = value["framework_description"]
-    out["NumberOfControls"] = value.get("number_of_controls", 0)
-    if "creation_time" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationTime"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "deployment_status" in value:
-        out["DeploymentStatus"] = value["deployment_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> Framework:
     out: Framework = {}  # type: ignore[typeddict-item]
     if data.get("FrameworkName") is not None:

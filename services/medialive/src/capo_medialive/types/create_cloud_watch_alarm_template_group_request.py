@@ -41,18 +41,3 @@ def serialize_json(value: CreateCloudWatchAlarmTemplateGroupRequest) -> dict:
     if "request_id" in value:
         out["requestId"] = value["request_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateCloudWatchAlarmTemplateGroupRequest:
-    out: CreateCloudWatchAlarmTemplateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("tags") is not None:
-        import capo_medialive.types.tag_map
-
-        out["tags"] = capo_medialive.types.tag_map.deserialize_json(data["tags"])
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    return out

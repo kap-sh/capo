@@ -29,41 +29,6 @@ class PaymentInstrumentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PaymentInstrumentSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_payments.types.payment_method
-
-    out["paymentMethod"] = capo_payments.types.payment_method.serialize_aws_json_1_0(
-        value["payment_method"]
-    )
-    import capo_payments.types.payment_instrument_status
-
-    out["status"] = (
-        capo_payments.types.payment_instrument_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "created_at" in value:
-        import capo_payments.types._prelude.timestamp
-
-        out["createdAt"] = (
-            capo_payments.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_payments.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_payments.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentSummary:
     out: PaymentInstrumentSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

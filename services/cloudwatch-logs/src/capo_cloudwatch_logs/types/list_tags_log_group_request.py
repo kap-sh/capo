@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ListTagsLogGroupRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTagsLogGroupRequest:
-    out: ListTagsLogGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    else:
-        out["log_group_name"] = ""
-    return out

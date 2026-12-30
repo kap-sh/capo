@@ -25,18 +25,3 @@ class DeleteFieldRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteFieldRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFieldRequest:
-    out: DeleteFieldRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("fieldId") is not None:
-        out["field_id"] = data["fieldId"]
-    else:
-        out["field_id"] = ""
-    if data.get("identifierType") is not None:
-        out["identifier_type"] = data["identifierType"]
-    return out

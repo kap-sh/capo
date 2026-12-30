@@ -11,15 +11,6 @@ __listOfSearchSchemaSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfSearchSchemaSummary) -> list:
-    import capo_schemas.types.search_schema_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_schemas.types.search_schema_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfSearchSchemaSummary:
     import capo_schemas.types.search_schema_summary
 

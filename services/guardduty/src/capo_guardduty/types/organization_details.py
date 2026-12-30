@@ -19,25 +19,6 @@ class OrganizationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationDetails) -> dict:
-    out: dict = {}
-    if "updated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["updatedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "organization_statistics" in value:
-        import capo_guardduty.types.organization_statistics
-
-        out["organizationStatistics"] = (
-            capo_guardduty.types.organization_statistics.serialize_json(
-                value["organization_statistics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationDetails:
     out: OrganizationDetails = {}  # type: ignore[typeddict-item]
     if data.get("updatedAt") is not None:

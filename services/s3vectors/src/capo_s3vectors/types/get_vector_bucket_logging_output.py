@@ -18,18 +18,6 @@ class GetVectorBucketLoggingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVectorBucketLoggingOutput) -> dict:
-    out: dict = {}
-    import capo_s3vectors.types.vector_bucket_logging_status
-
-    out["vectorBucketLoggingStatus"] = (
-        capo_s3vectors.types.vector_bucket_logging_status.serialize_json(
-            value["vector_bucket_logging_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetVectorBucketLoggingOutput:
     out: GetVectorBucketLoggingOutput = {}  # type: ignore[typeddict-item]
     if data.get("vectorBucketLoggingStatus") is not None:

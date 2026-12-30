@@ -61,67 +61,6 @@ class CreateDevEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDevEndpointResponse) -> dict:
-    out: dict = {}
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "security_group_ids" in value:
-        import capo_glue.types.string_list
-
-        out["SecurityGroupIds"] = capo_glue.types.string_list.serialize_aws_json_1_1(
-            value["security_group_ids"]
-        )
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "yarn_endpoint_address" in value:
-        out["YarnEndpointAddress"] = value["yarn_endpoint_address"]
-    out["ZeppelinRemoteSparkInterpreterPort"] = value.get(
-        "zeppelin_remote_spark_interpreter_port", 0
-    )
-    out["NumberOfNodes"] = value.get("number_of_nodes", 0)
-    if "worker_type" in value:
-        import capo_glue.types.worker_type
-
-        out["WorkerType"] = capo_glue.types.worker_type.serialize_aws_json_1_1(
-            value["worker_type"]
-        )
-    if "glue_version" in value:
-        out["GlueVersion"] = value["glue_version"]
-    if "number_of_workers" in value:
-        out["NumberOfWorkers"] = value["number_of_workers"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "extra_python_libs_s3_path" in value:
-        out["ExtraPythonLibsS3Path"] = value["extra_python_libs_s3_path"]
-    if "extra_jars_s3_path" in value:
-        out["ExtraJarsS3Path"] = value["extra_jars_s3_path"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "security_configuration" in value:
-        out["SecurityConfiguration"] = value["security_configuration"]
-    if "created_timestamp" in value:
-        import capo_glue.types.timestamp_value
-
-        out["CreatedTimestamp"] = (
-            capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-                value["created_timestamp"]
-            )
-        )
-    if "arguments" in value:
-        import capo_glue.types.map_value
-
-        out["Arguments"] = capo_glue.types.map_value.serialize_aws_json_1_1(
-            value["arguments"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDevEndpointResponse:
     out: CreateDevEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:

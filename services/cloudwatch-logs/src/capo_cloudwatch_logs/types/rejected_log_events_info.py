@@ -24,17 +24,6 @@ class RejectedLogEventsInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RejectedLogEventsInfo) -> dict:
-    out: dict = {}
-    if "too_new_log_event_start_index" in value:
-        out["tooNewLogEventStartIndex"] = value["too_new_log_event_start_index"]
-    if "too_old_log_event_end_index" in value:
-        out["tooOldLogEventEndIndex"] = value["too_old_log_event_end_index"]
-    if "expired_log_event_end_index" in value:
-        out["expiredLogEventEndIndex"] = value["expired_log_event_end_index"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RejectedLogEventsInfo:
     out: RejectedLogEventsInfo = {}  # type: ignore[typeddict-item]
     if data.get("tooNewLogEventStartIndex") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopContinuousExportRequest) -> dict:
     out: dict = {}
     out["exportId"] = value["export_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopContinuousExportRequest:
-    out: StopContinuousExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("exportId") is not None:
-        out["export_id"] = data["exportId"]
-    else:
-        out["export_id"] = ""
-    return out

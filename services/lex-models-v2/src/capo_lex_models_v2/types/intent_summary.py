@@ -43,43 +43,6 @@ class IntentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentSummary) -> dict:
-    out: dict = {}
-    if "intent_id" in value:
-        out["intentId"] = value["intent_id"]
-    if "intent_name" in value:
-        out["intentName"] = value["intent_name"]
-    if "intent_display_name" in value:
-        out["intentDisplayName"] = value["intent_display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "parent_intent_signature" in value:
-        out["parentIntentSignature"] = value["parent_intent_signature"]
-    if "input_contexts" in value:
-        import capo_lex_models_v2.types.input_contexts_list
-
-        out["inputContexts"] = (
-            capo_lex_models_v2.types.input_contexts_list.serialize_json(
-                value["input_contexts"]
-            )
-        )
-    if "output_contexts" in value:
-        import capo_lex_models_v2.types.output_contexts_list
-
-        out["outputContexts"] = (
-            capo_lex_models_v2.types.output_contexts_list.serialize_json(
-                value["output_contexts"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IntentSummary:
     out: IntentSummary = {}  # type: ignore[typeddict-item]
     if data.get("intentId") is not None:

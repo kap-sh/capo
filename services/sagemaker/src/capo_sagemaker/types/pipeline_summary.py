@@ -36,41 +36,6 @@ class PipelineSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineSummary) -> dict:
-    out: dict = {}
-    if "pipeline_arn" in value:
-        out["PipelineArn"] = value["pipeline_arn"]
-    if "pipeline_name" in value:
-        out["PipelineName"] = value["pipeline_name"]
-    if "pipeline_display_name" in value:
-        out["PipelineDisplayName"] = value["pipeline_display_name"]
-    if "pipeline_description" in value:
-        out["PipelineDescription"] = value["pipeline_description"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "last_execution_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastExecutionTime"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-                value["last_execution_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PipelineSummary:
     out: PipelineSummary = {}  # type: ignore[typeddict-item]
     if data.get("PipelineArn") is not None:

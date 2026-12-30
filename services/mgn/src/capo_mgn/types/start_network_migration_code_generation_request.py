@@ -39,24 +39,3 @@ def serialize_json(value: StartNetworkMigrationCodeGenerationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartNetworkMigrationCodeGenerationRequest:
-    out: StartNetworkMigrationCodeGenerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkMigrationExecutionID") is not None:
-        out["network_migration_execution_id"] = data["networkMigrationExecutionID"]
-    else:
-        out["network_migration_execution_id"] = ""
-    if data.get("networkMigrationDefinitionID") is not None:
-        out["network_migration_definition_id"] = data["networkMigrationDefinitionID"]
-    else:
-        out["network_migration_definition_id"] = ""
-    if data.get("codeGenerationOutputFormatTypes") is not None:
-        import capo_mgn.types.code_generation_output_format_types
-
-        out["code_generation_output_format_types"] = (
-            capo_mgn.types.code_generation_output_format_types.deserialize_json(
-                data["codeGenerationOutputFormatTypes"]
-            )
-        )
-    return out

@@ -19,16 +19,6 @@ class TargetConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TargetConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_count" in value:
-        pairs.append((f"{key_prefix}InstanceCount", str(value["instance_count"])))
-    if "offering_id" in value:
-        pairs.append((f"{key_prefix}OfferingId", str(value["offering_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> TargetConfiguration:
     out: TargetConfiguration = {}  # type: ignore[typeddict-item]
     child_instance_count = el.find("instanceCount")

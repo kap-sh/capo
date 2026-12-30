@@ -25,16 +25,3 @@ def serialize_json(value: UpdateGroupCertificateConfigurationRequest) -> dict:
             "certificate_expiry_in_milliseconds"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGroupCertificateConfigurationRequest:
-    out: UpdateGroupCertificateConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateExpiryInMilliseconds") is not None:
-        out["certificate_expiry_in_milliseconds"] = data[
-            "CertificateExpiryInMilliseconds"
-        ]
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    return out

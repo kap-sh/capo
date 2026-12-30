@@ -21,19 +21,6 @@ class Invitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Invitation) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "invitation_id" in value:
-        out["invitationId"] = value["invitation_id"]
-    if "relationship_status" in value:
-        out["relationshipStatus"] = value["relationship_status"]
-    if "invited_at" in value:
-        out["invitedAt"] = value["invited_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> Invitation:
     out: Invitation = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

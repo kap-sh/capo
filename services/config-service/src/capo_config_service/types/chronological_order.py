@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.configservice#ChronologicalOrder``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ChronologicalOrder: TypeAlias = Literal[
     "Reverse",
@@ -11,7 +11,3 @@ ChronologicalOrder: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ChronologicalOrder) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ChronologicalOrder:
-    return cast(ChronologicalOrder, data)

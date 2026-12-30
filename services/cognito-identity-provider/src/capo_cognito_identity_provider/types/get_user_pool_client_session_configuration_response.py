@@ -26,25 +26,6 @@ class GetUserPoolClientSessionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetUserPoolClientSessionConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "sso_session" in value:
-        import capo_cognito_identity_provider.types.client_sso_session_config_type
-
-        out["SSOSession"] = (
-            capo_cognito_identity_provider.types.client_sso_session_config_type.serialize_aws_json_1_1(
-                value["sso_session"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetUserPoolClientSessionConfigurationResponse:

@@ -21,27 +21,6 @@ class AuditorResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditorResult) -> dict:
-    out: dict = {}
-    if "auditor" in value:
-        out["Auditor"] = value["auditor"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "data" in value:
-        import capo_application_signals.types.data_map
-
-        out["Data"] = capo_application_signals.types.data_map.serialize_json(
-            value["data"]
-        )
-    if "severity" in value:
-        import capo_application_signals.types.severity
-
-        out["Severity"] = capo_application_signals.types.severity.serialize_json(
-            value["severity"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AuditorResult:
     out: AuditorResult = {}  # type: ignore[typeddict-item]
     if data.get("Auditor") is not None:

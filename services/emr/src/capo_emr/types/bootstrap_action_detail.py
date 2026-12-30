@@ -16,19 +16,6 @@ class BootstrapActionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BootstrapActionDetail) -> dict:
-    out: dict = {}
-    if "bootstrap_action_config" in value:
-        import capo_emr.types.bootstrap_action_config
-
-        out["BootstrapActionConfig"] = (
-            capo_emr.types.bootstrap_action_config.serialize_aws_json_1_1(
-                value["bootstrap_action_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BootstrapActionDetail:
     out: BootstrapActionDetail = {}  # type: ignore[typeddict-item]
     if data.get("BootstrapActionConfig") is not None:

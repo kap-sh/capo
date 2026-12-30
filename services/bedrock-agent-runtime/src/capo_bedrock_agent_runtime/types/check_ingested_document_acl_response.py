@@ -9,12 +9,6 @@ class CheckIngestedDocumentAclResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckIngestedDocumentAclResponse) -> dict:
-    out: dict = {}
-    out["hasAccess"] = value["has_access"]
-    return out
-
-
 def deserialize_json(data: dict) -> CheckIngestedDocumentAclResponse:
     out: CheckIngestedDocumentAclResponse = {}  # type: ignore[typeddict-item]
     if data.get("hasAccess") is not None:

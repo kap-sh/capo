@@ -27,29 +27,6 @@ class RootCause(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RootCause) -> dict:
-    out: dict = {}
-    if "service" in value:
-        out["Service"] = value["service"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "linked_account" in value:
-        out["LinkedAccount"] = value["linked_account"]
-    if "linked_account_name" in value:
-        out["LinkedAccountName"] = value["linked_account_name"]
-    if "usage_type" in value:
-        out["UsageType"] = value["usage_type"]
-    if "impact" in value:
-        import capo_cost_explorer.types.root_cause_impact
-
-        out["Impact"] = (
-            capo_cost_explorer.types.root_cause_impact.serialize_aws_json_1_1(
-                value["impact"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RootCause:
     out: RootCause = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:

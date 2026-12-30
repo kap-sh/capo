@@ -11,7 +11,3 @@ ResourcesList: TypeAlias = list["capo_accessanalyzer.types.resource.Resource"]
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourcesList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ResourcesList:
-    return [item for item in data if item is not None]

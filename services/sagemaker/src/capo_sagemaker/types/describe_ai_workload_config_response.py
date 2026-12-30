@@ -37,43 +37,6 @@ class DescribeAIWorkloadConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAIWorkloadConfigResponse) -> dict:
-    out: dict = {}
-    if "ai_workload_config_name" in value:
-        out["AIWorkloadConfigName"] = value["ai_workload_config_name"]
-    if "ai_workload_config_arn" in value:
-        out["AIWorkloadConfigArn"] = value["ai_workload_config_arn"]
-    if "dataset_config" in value:
-        import capo_sagemaker.types.ai_dataset_config
-
-        out["DatasetConfig"] = (
-            capo_sagemaker.types.ai_dataset_config.serialize_aws_json_1_1(
-                value["dataset_config"]
-            )
-        )
-    if "ai_workload_configs" in value:
-        import capo_sagemaker.types.ai_workload_configs
-
-        out["AIWorkloadConfigs"] = (
-            capo_sagemaker.types.ai_workload_configs.serialize_aws_json_1_1(
-                value["ai_workload_configs"]
-            )
-        )
-    if "tags" in value:
-        import capo_sagemaker.types.tag_list
-
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAIWorkloadConfigResponse:
     out: DescribeAIWorkloadConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIWorkloadConfigName") is not None:

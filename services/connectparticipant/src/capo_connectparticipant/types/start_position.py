@@ -28,16 +28,3 @@ def serialize_json(value: StartPosition) -> dict:
         out["AbsoluteTime"] = value["absolute_time"]
     out["MostRecent"] = value.get("most_recent", 0)
     return out
-
-
-def deserialize_json(data: dict) -> StartPosition:
-    out: StartPosition = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("AbsoluteTime") is not None:
-        out["absolute_time"] = data["AbsoluteTime"]
-    if data.get("MostRecent") is not None:
-        out["most_recent"] = data["MostRecent"]
-    else:
-        out["most_recent"] = 0
-    return out

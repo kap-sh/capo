@@ -56,36 +56,3 @@ def serialize_json(value: SendMessageRequest) -> dict:
     if "model_tier" in value:
         out["modelTier"] = value["model_tier"]
     return out
-
-
-def deserialize_json(data: dict) -> SendMessageRequest:
-    out: SendMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    if data.get("content") is not None:
-        out["content"] = data["content"]
-    else:
-        out["content"] = ""
-    if data.get("context") is not None:
-        import capo_devops_agent.types.send_message_context
-
-        out["context"] = capo_devops_agent.types.send_message_context.deserialize_json(
-            data["context"]
-        )
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    if data.get("assetIds") is not None:
-        import capo_devops_agent.types.asset_id_list
-
-        out["asset_ids"] = capo_devops_agent.types.asset_id_list.deserialize_json(
-            data["assetIds"]
-        )
-    if data.get("modelTier") is not None:
-        out["model_tier"] = data["modelTier"]
-    return out

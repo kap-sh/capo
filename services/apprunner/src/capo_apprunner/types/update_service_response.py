@@ -19,17 +19,6 @@ class UpdateServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateServiceResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.service
-
-    out["Service"] = capo_apprunner.types.service.serialize_aws_json_1_0(
-        value["service"]
-    )
-    out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateServiceResponse:
     out: UpdateServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:

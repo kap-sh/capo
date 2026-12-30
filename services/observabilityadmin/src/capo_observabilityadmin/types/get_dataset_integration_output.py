@@ -22,31 +22,6 @@ class GetDatasetIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDatasetIntegrationOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "created_at" in value:
-        import capo_observabilityadmin.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_observabilityadmin.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_observabilityadmin.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_observabilityadmin.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDatasetIntegrationOutput:
     out: GetDatasetIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -7,9 +7,5 @@ AutoTuneType: TypeAlias = Literal["SCHEDULED_ACTION",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AutoTuneType:
     return cast(AutoTuneType, data)

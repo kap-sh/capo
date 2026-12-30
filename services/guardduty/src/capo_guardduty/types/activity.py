@@ -17,19 +17,6 @@ class Activity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Activity) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_guardduty.types.activity_type
-
-        out["type"] = capo_guardduty.types.activity_type.serialize_json(value["type"])
-    if "api" in value:
-        import capo_guardduty.types.api_call
-
-        out["api"] = capo_guardduty.types.api_call.serialize_json(value["api"])
-    return out
-
-
 def deserialize_json(data: dict) -> Activity:
     out: Activity = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

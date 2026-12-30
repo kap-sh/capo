@@ -35,18 +35,3 @@ def serialize_aws_json_1_0(value: ListEnvironmentTemplateVersionsInput) -> dict:
     if "major_version" in value:
         out["majorVersion"] = value["major_version"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentTemplateVersionsInput:
-    out: ListEnvironmentTemplateVersionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("majorVersion") is not None:
-        out["major_version"] = data["majorVersion"]
-    return out

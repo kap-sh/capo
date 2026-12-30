@@ -46,34 +46,3 @@ def serialize_json(value: CreateSegmentSnapshotRequest) -> dict:
     if "destination_uri" in value:
         out["DestinationUri"] = value["destination_uri"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateSegmentSnapshotRequest:
-    out: CreateSegmentSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("SegmentDefinitionName") is not None:
-        out["segment_definition_name"] = data["SegmentDefinitionName"]
-    else:
-        out["segment_definition_name"] = ""
-    if data.get("DataFormat") is not None:
-        import capo_customer_profiles.types.data_format
-
-        out["data_format"] = capo_customer_profiles.types.data_format.deserialize_json(
-            data["DataFormat"]
-        )
-    else:
-        import typing
-
-        out["data_format"] = typing.cast(
-            "capo_customer_profiles.types.data_format.DataFormat", ""
-        )
-    if data.get("EncryptionKey") is not None:
-        out["encryption_key"] = data["EncryptionKey"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("DestinationUri") is not None:
-        out["destination_uri"] = data["DestinationUri"]
-    return out

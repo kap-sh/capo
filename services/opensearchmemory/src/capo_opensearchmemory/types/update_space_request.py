@@ -54,29 +54,6 @@ def serialize_aws_json_1_0(value: UpdateSpaceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateSpaceRequest:
-    out: UpdateSpaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("memoryStrategies") is not None:
-        import capo_opensearchmemory.types.memory_strategy_list
-
-        out["memory_strategies"] = (
-            capo_opensearchmemory.types.memory_strategy_list.deserialize_aws_json_1_0(
-                data["memoryStrategies"]
-            )
-        )
-    if data.get("eventExpiryDays") is not None:
-        out["event_expiry_days"] = data["eventExpiryDays"]
-    if data.get("memoryExpiryDays") is not None:
-        out["memory_expiry_days"] = data["memoryExpiryDays"]
-    if data.get("extractionModelId") is not None:
-        out["extraction_model_id"] = data["extractionModelId"]
-    return out
-
-
 def redact_sensitive(value: UpdateSpaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "memory_strategies" in value:

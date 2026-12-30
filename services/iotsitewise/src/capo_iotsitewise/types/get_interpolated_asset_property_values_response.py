@@ -17,20 +17,6 @@ class GetInterpolatedAssetPropertyValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInterpolatedAssetPropertyValuesResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.interpolated_asset_property_values
-
-    out["interpolatedAssetPropertyValues"] = (
-        capo_iotsitewise.types.interpolated_asset_property_values.serialize_json(
-            value["interpolated_asset_property_values"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetInterpolatedAssetPropertyValuesResponse:
     out: GetInterpolatedAssetPropertyValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("interpolatedAssetPropertyValues") is not None:

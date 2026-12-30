@@ -11,8 +11,3 @@ class DisableSecurityHubRequest(TypedDict, closed=True):
 def serialize_json(value: DisableSecurityHubRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisableSecurityHubRequest:
-    out: DisableSecurityHubRequest = {}  # type: ignore[typeddict-item]
-    return out

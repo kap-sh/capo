@@ -17,18 +17,6 @@ class ListBillingViewsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBillingViewsResponse) -> dict:
-    out: dict = {}
-    import capo_billing.types.billing_view_list
-
-    out["billingViews"] = capo_billing.types.billing_view_list.serialize_aws_json_1_0(
-        value["billing_views"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListBillingViewsResponse:
     out: ListBillingViewsResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingViews") is not None:

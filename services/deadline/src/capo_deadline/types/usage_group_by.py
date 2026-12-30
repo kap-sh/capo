@@ -18,14 +18,3 @@ def serialize_json(value: UsageGroupBy) -> list:
     for item in value:
         out.append(capo_deadline.types.usage_group_by_field.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> UsageGroupBy:
-    import capo_deadline.types.usage_group_by_field
-
-    out: UsageGroupBy = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_deadline.types.usage_group_by_field.deserialize_json(item))
-    return out

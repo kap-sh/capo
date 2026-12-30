@@ -31,20 +31,3 @@ def serialize_json(value: BatchRevokePermissionsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchRevokePermissionsRequest:
-    out: BatchRevokePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("Entries") is not None:
-        import capo_lakeformation.types.batch_permissions_request_entry_list
-
-        out["entries"] = (
-            capo_lakeformation.types.batch_permissions_request_entry_list.deserialize_json(
-                data["Entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

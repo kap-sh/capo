@@ -11,17 +11,6 @@ GameServerInstances: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameServerInstances) -> list:
-    import capo_gamelift.types.game_server_instance
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_gamelift.types.game_server_instance.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> GameServerInstances:
     import capo_gamelift.types.game_server_instance
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> GameServerInstances:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameServerInstances) -> list:
-    import capo_gamelift.types.game_server_instance
-
-    out: list = []
-    for item in value:
-        out.append(capo_gamelift.types.game_server_instance.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> GameServerInstances:
     import capo_gamelift.types.game_server_instance
 

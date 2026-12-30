@@ -31,16 +31,3 @@ def serialize_json(value: InputDeviceMediaConnectConfigurableSettings) -> dict:
     if "source_name" in value:
         out["sourceName"] = value["source_name"]
     return out
-
-
-def deserialize_json(data: dict) -> InputDeviceMediaConnectConfigurableSettings:
-    out: InputDeviceMediaConnectConfigurableSettings = {}  # type: ignore[typeddict-item]
-    if data.get("flowArn") is not None:
-        out["flow_arn"] = data["flowArn"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("secretArn") is not None:
-        out["secret_arn"] = data["secretArn"]
-    if data.get("sourceName") is not None:
-        out["source_name"] = data["sourceName"]
-    return out

@@ -38,35 +38,6 @@ def serialize_json(value: AuthConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthConfig:
-    out: AuthConfig = {}  # type: ignore[typeddict-item]
-    if data.get("AuthenticationType") is not None:
-        import capo_quicksight.types.connection_auth_type
-
-        out["authentication_type"] = (
-            capo_quicksight.types.connection_auth_type.deserialize_json(
-                data["AuthenticationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["authentication_type"] = typing.cast(
-            "capo_quicksight.types.connection_auth_type.ConnectionAuthType", ""
-        )
-    if data.get("AuthenticationMetadata") is not None:
-        import capo_quicksight.types.authentication_metadata
-
-        out["authentication_metadata"] = (
-            capo_quicksight.types.authentication_metadata.deserialize_json(
-                data["AuthenticationMetadata"]
-            )
-        )
-    else:
-        out["authentication_metadata"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: AuthConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_metadata" in value:

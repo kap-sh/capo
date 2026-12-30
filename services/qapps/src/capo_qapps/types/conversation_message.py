@@ -23,20 +23,3 @@ def serialize_json(value: ConversationMessage) -> dict:
 
     out["type"] = capo_qapps.types.sender.serialize_json(value["type"])
     return out
-
-
-def deserialize_json(data: dict) -> ConversationMessage:
-    out: ConversationMessage = {}  # type: ignore[typeddict-item]
-    if data.get("body") is not None:
-        out["body"] = data["body"]
-    else:
-        out["body"] = ""
-    if data.get("type") is not None:
-        import capo_qapps.types.sender
-
-        out["type"] = capo_qapps.types.sender.deserialize_json(data["type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_qapps.types.sender.Sender", "")
-    return out

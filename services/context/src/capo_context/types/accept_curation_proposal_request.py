@@ -35,22 +35,3 @@ def serialize_cbor(value: AcceptCurationProposalRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> AcceptCurationProposalRequest:
-    out: AcceptCurationProposalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("curationProposalId") is not None:
-        out["curation_proposal_id"] = data["curationProposalId"]
-    else:
-        out["curation_proposal_id"] = ""
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("revisionId") is not None:
-        out["revision_id"] = data["revisionId"]
-    else:
-        out["revision_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

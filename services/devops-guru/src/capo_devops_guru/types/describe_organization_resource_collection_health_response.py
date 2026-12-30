@@ -28,37 +28,6 @@ class DescribeOrganizationResourceCollectionHealthResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOrganizationResourceCollectionHealthResponse) -> dict:
-    out: dict = {}
-    if "cloud_formation" in value:
-        import capo_devops_guru.types.cloud_formation_healths
-
-        out["CloudFormation"] = (
-            capo_devops_guru.types.cloud_formation_healths.serialize_json(
-                value["cloud_formation"]
-            )
-        )
-    if "service" in value:
-        import capo_devops_guru.types.service_healths
-
-        out["Service"] = capo_devops_guru.types.service_healths.serialize_json(
-            value["service"]
-        )
-    if "account" in value:
-        import capo_devops_guru.types.account_healths
-
-        out["Account"] = capo_devops_guru.types.account_healths.serialize_json(
-            value["account"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "tags" in value:
-        import capo_devops_guru.types.tag_healths
-
-        out["Tags"] = capo_devops_guru.types.tag_healths.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> DescribeOrganizationResourceCollectionHealthResponse:

@@ -17,15 +17,6 @@ class CreateRetrieverResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRetrieverResponse) -> dict:
-    out: dict = {}
-    if "retriever_id" in value:
-        out["retrieverId"] = value["retriever_id"]
-    if "retriever_arn" in value:
-        out["retrieverArn"] = value["retriever_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRetrieverResponse:
     out: CreateRetrieverResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrieverId") is not None:

@@ -27,29 +27,6 @@ class SnowflakePropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnowflakePropertiesOutput) -> dict:
-    out: dict = {}
-    out["snowflakeRole"] = value["snowflake_role"]
-    import capo_datazone.types.identity_mapping
-
-    out["identityMapping"] = capo_datazone.types.identity_mapping.serialize_json(
-        value["identity_mapping"]
-    )
-    import capo_datazone.types.lineage_sync_output
-
-    out["lineageSync"] = capo_datazone.types.lineage_sync_output.serialize_json(
-        value["lineage_sync"]
-    )
-    import capo_datazone.types.connection_status
-
-    out["status"] = capo_datazone.types.connection_status.serialize_json(
-        value["status"]
-    )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> SnowflakePropertiesOutput:
     out: SnowflakePropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("snowflakeRole") is not None:

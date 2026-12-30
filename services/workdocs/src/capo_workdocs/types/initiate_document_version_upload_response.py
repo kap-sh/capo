@@ -17,23 +17,6 @@ class InitiateDocumentVersionUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitiateDocumentVersionUploadResponse) -> dict:
-    out: dict = {}
-    if "metadata" in value:
-        import capo_workdocs.types.document_metadata
-
-        out["Metadata"] = capo_workdocs.types.document_metadata.serialize_json(
-            value["metadata"]
-        )
-    if "upload_metadata" in value:
-        import capo_workdocs.types.upload_metadata
-
-        out["UploadMetadata"] = capo_workdocs.types.upload_metadata.serialize_json(
-            value["upload_metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InitiateDocumentVersionUploadResponse:
     out: InitiateDocumentVersionUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:

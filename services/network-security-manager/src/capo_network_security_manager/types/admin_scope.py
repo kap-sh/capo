@@ -21,27 +21,6 @@ class AdminScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminScope) -> dict:
-    out: dict = {}
-    if "scope_filter" in value:
-        import capo_network_security_manager.types.admin_scope_filter
-
-        out["scopeFilter"] = (
-            capo_network_security_manager.types.admin_scope_filter.serialize_json(
-                value["scope_filter"]
-            )
-        )
-    if "firewall_type_scope" in value:
-        import capo_network_security_manager.types.admin_firewall_type_scope
-
-        out["firewallTypeScope"] = (
-            capo_network_security_manager.types.admin_firewall_type_scope.serialize_json(
-                value["firewall_type_scope"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AdminScope:
     out: AdminScope = {}  # type: ignore[typeddict-item]
     if data.get("scopeFilter") is not None:

@@ -19,23 +19,6 @@ class ListServiceActionsForProvisioningArtifactOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListServiceActionsForProvisioningArtifactOutput,
-) -> dict:
-    out: dict = {}
-    if "service_action_summaries" in value:
-        import capo_service_catalog.types.service_action_summaries
-
-        out["ServiceActionSummaries"] = (
-            capo_service_catalog.types.service_action_summaries.serialize_aws_json_1_1(
-                value["service_action_summaries"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListServiceActionsForProvisioningArtifactOutput:
@@ -54,21 +37,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListServiceActionsForProvisioningArtifactOutput) -> dict:
-    out: dict = {}
-    if "service_action_summaries" in value:
-        import capo_service_catalog.types.service_action_summaries
-
-        out["ServiceActionSummaries"] = (
-            capo_service_catalog.types.service_action_summaries.serialize_cbor(
-                value["service_action_summaries"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListServiceActionsForProvisioningArtifactOutput:
     out: ListServiceActionsForProvisioningArtifactOutput = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionSummaries") is not None:

@@ -16,19 +16,6 @@ class DetailsMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetailsMap) -> dict:
-    out: dict = {}
-    if "resource_share" in value:
-        import capo_lakeformation.types.resource_share_list
-
-        out["ResourceShare"] = (
-            capo_lakeformation.types.resource_share_list.serialize_json(
-                value["resource_share"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DetailsMap:
     out: DetailsMap = {}  # type: ignore[typeddict-item]
     if data.get("ResourceShare") is not None:

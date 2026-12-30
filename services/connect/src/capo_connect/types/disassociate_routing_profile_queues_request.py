@@ -45,32 +45,3 @@ def serialize_json(value: DisassociateRoutingProfileQueuesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateRoutingProfileQueuesRequest:
-    out: DisassociateRoutingProfileQueuesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("RoutingProfileId") is not None:
-        out["routing_profile_id"] = data["RoutingProfileId"]
-    else:
-        out["routing_profile_id"] = ""
-    if data.get("QueueReferences") is not None:
-        import capo_connect.types.routing_profile_queue_reference_list
-
-        out["queue_references"] = (
-            capo_connect.types.routing_profile_queue_reference_list.deserialize_json(
-                data["QueueReferences"]
-            )
-        )
-    if data.get("ManualAssignmentQueueReferences") is not None:
-        import capo_connect.types.routing_profile_queue_reference_list
-
-        out["manual_assignment_queue_references"] = (
-            capo_connect.types.routing_profile_queue_reference_list.deserialize_json(
-                data["ManualAssignmentQueueReferences"]
-            )
-        )
-    return out

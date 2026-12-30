@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(value: DescribeAssessmentRunsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAssessmentRunsRequest:
-    out: DescribeAssessmentRunsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentRunArns") is not None:
-        import capo_inspector.types.batch_describe_arn_list
-
-        out["assessment_run_arns"] = (
-            capo_inspector.types.batch_describe_arn_list.deserialize_aws_json_1_1(
-                data["assessmentRunArns"]
-            )
-        )
-    else:
-        out["assessment_run_arns"] = []
-    return out

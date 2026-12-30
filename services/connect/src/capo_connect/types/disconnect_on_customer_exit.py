@@ -22,18 +22,3 @@ def serialize_json(value: DisconnectOnCustomerExit) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> DisconnectOnCustomerExit:
-    import capo_connect.types.disconnect_on_customer_exit_participant_type
-
-    out: DisconnectOnCustomerExit = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.disconnect_on_customer_exit_participant_type.deserialize_json(
-                item
-            )
-        )
-    return out

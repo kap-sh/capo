@@ -31,35 +31,6 @@ class Execution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Execution) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["executionId"] = value["execution_id"]
-    if "parent_execution_id" in value:
-        out["parentExecutionId"] = value["parent_execution_id"]
-    out["agentSubTask"] = value["agent_sub_task"]
-    import capo_devops_agent.types.journal_timestamp
-
-    out["createdAt"] = capo_devops_agent.types.journal_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_devops_agent.types.journal_timestamp
-
-    out["updatedAt"] = capo_devops_agent.types.journal_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    import capo_devops_agent.types.execution_status
-
-    out["executionStatus"] = capo_devops_agent.types.execution_status.serialize_json(
-        value["execution_status"]
-    )
-    if "agent_type" in value:
-        out["agentType"] = value["agent_type"]
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    return out
-
-
 def deserialize_json(data: dict) -> Execution:
     out: Execution = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

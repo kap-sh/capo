@@ -11,17 +11,6 @@ AnomalyMonitors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnomalyMonitors) -> list:
-    import capo_cost_explorer.types.anomaly_monitor
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cost_explorer.types.anomaly_monitor.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AnomalyMonitors:
     import capo_cost_explorer.types.anomaly_monitor
 

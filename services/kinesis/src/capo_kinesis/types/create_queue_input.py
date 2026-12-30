@@ -46,34 +46,3 @@ def serialize_aws_json_1_1(value: CreateQueueInput) -> dict:
 
         out["Tags"] = capo_kinesis.types.tag_map.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateQueueInput:
-    out: CreateQueueInput = {}  # type: ignore[typeddict-item]
-    if data.get("QueueName") is not None:
-        out["queue_name"] = data["QueueName"]
-    else:
-        out["queue_name"] = ""
-    if data.get("StreamConfigurationList") is not None:
-        import capo_kinesis.types.queue_stream_configuration_list
-
-        out["stream_configuration_list"] = (
-            capo_kinesis.types.queue_stream_configuration_list.deserialize_aws_json_1_1(
-                data["StreamConfigurationList"]
-            )
-        )
-    else:
-        out["stream_configuration_list"] = []
-    if data.get("QueueAttributes") is not None:
-        import capo_kinesis.types.queue_attributes
-
-        out["queue_attributes"] = (
-            capo_kinesis.types.queue_attributes.deserialize_aws_json_1_1(
-                data["QueueAttributes"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_kinesis.types.tag_map
-
-        out["tags"] = capo_kinesis.types.tag_map.deserialize_aws_json_1_1(data["Tags"])
-    return out

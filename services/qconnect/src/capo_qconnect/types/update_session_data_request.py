@@ -36,29 +36,6 @@ def serialize_json(value: UpdateSessionDataRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateSessionDataRequest:
-    out: UpdateSessionDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    if data.get("data") is not None:
-        import capo_qconnect.types.runtime_session_data_list
-
-        out["data"] = capo_qconnect.types.runtime_session_data_list.deserialize_json(
-            data["data"]
-        )
-    else:
-        out["data"] = []
-    return out
-
-
 def redact_sensitive(value: UpdateSessionDataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:

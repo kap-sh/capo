@@ -13,14 +13,6 @@ class Position(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Position) -> dict:
-    out: dict = {}
-    out["line"] = value["line"]
-    out["column"] = value["column"]
-    out["offset"] = value["offset"]
-    return out
-
-
 def deserialize_json(data: dict) -> Position:
     out: Position = {}  # type: ignore[typeddict-item]
     if data.get("line") is not None:

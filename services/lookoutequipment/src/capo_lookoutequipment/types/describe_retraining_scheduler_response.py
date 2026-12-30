@@ -46,55 +46,6 @@ class DescribeRetrainingSchedulerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRetrainingSchedulerResponse) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    if "retraining_start_date" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["RetrainingStartDate"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-                value["retraining_start_date"]
-            )
-        )
-    if "retraining_frequency" in value:
-        out["RetrainingFrequency"] = value["retraining_frequency"]
-    if "lookback_window" in value:
-        out["LookbackWindow"] = value["lookback_window"]
-    if "status" in value:
-        import capo_lookoutequipment.types.retraining_scheduler_status
-
-        out["Status"] = (
-            capo_lookoutequipment.types.retraining_scheduler_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "promote_mode" in value:
-        import capo_lookoutequipment.types.model_promote_mode
-
-        out["PromoteMode"] = (
-            capo_lookoutequipment.types.model_promote_mode.serialize_aws_json_1_0(
-                value["promote_mode"]
-            )
-        )
-    if "created_at" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["CreatedAt"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["UpdatedAt"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeRetrainingSchedulerResponse:
     out: DescribeRetrainingSchedulerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

@@ -28,20 +28,3 @@ def serialize_json(value: CreateDocumentationVersionRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDocumentationVersionRequest:
-    out: CreateDocumentationVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("documentationVersion") is not None:
-        out["documentation_version"] = data["documentationVersion"]
-    else:
-        out["documentation_version"] = ""
-    if data.get("stageName") is not None:
-        out["stage_name"] = data["stageName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

@@ -19,17 +19,6 @@ class RequestValidators(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestValidators) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_api_gateway.types.list_of_request_validator
-
-        out["item"] = capo_api_gateway.types.list_of_request_validator.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RequestValidators:
     out: RequestValidators = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:

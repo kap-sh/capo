@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, Any, TypeAlias
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.vpn_tunnel_options_specification
 
@@ -24,30 +22,6 @@ def serialize_ec2_query(
         capo_ec2.types.vpn_tunnel_options_specification.serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_ec2_query(el: Element) -> VpnTunnelOptionsSpecificationsList:
-    import capo_ec2.types.vpn_tunnel_options_specification
-
-    out: VpnTunnelOptionsSpecificationsList = []
-    for child in el.findall("member"):
-        out.append(
-            capo_ec2.types.vpn_tunnel_options_specification.deserialize_ec2_query(child)
-        )
-    return out
-
-
-def deserialize_ec2_query_flat(
-    parent: Element, tag: str
-) -> VpnTunnelOptionsSpecificationsList:
-    import capo_ec2.types.vpn_tunnel_options_specification
-
-    out: VpnTunnelOptionsSpecificationsList = []
-    for child in parent.findall(tag):
-        out.append(
-            capo_ec2.types.vpn_tunnel_options_specification.deserialize_ec2_query(child)
-        )
-    return out
 
 
 def redact_sensitive(value: VpnTunnelOptionsSpecificationsList) -> list[Any]:

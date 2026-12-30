@@ -19,21 +19,6 @@ class ListAcceptedPortfolioSharesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAcceptedPortfolioSharesOutput) -> dict:
-    out: dict = {}
-    if "portfolio_details" in value:
-        import capo_service_catalog.types.portfolio_details
-
-        out["PortfolioDetails"] = (
-            capo_service_catalog.types.portfolio_details.serialize_aws_json_1_1(
-                value["portfolio_details"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAcceptedPortfolioSharesOutput:
     out: ListAcceptedPortfolioSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetails") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAcceptedPortfolioSharesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAcceptedPortfolioSharesOutput) -> dict:
-    out: dict = {}
-    if "portfolio_details" in value:
-        import capo_service_catalog.types.portfolio_details
-
-        out["PortfolioDetails"] = (
-            capo_service_catalog.types.portfolio_details.serialize_cbor(
-                value["portfolio_details"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAcceptedPortfolioSharesOutput:
     out: ListAcceptedPortfolioSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetails") is not None:

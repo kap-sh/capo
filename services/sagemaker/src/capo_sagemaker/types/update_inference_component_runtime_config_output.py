@@ -16,13 +16,6 @@ class UpdateInferenceComponentRuntimeConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateInferenceComponentRuntimeConfigOutput) -> dict:
-    out: dict = {}
-    if "inference_component_arn" in value:
-        out["InferenceComponentArn"] = value["inference_component_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateInferenceComponentRuntimeConfigOutput:
     out: UpdateInferenceComponentRuntimeConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceComponentArn") is not None:

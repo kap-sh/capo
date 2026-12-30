@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.client_secret_type
     import capo_ec2.types.string
@@ -62,39 +60,6 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}ClientSecret", str(value["client_secret"])))
     if "scope" in value:
         pairs.append((f"{key_prefix}Scope", str(value["scope"])))
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> CreateVerifiedAccessNativeApplicationOidcOptions:
-    out: CreateVerifiedAccessNativeApplicationOidcOptions = {}  # type: ignore[typeddict-item]
-    child_public_signing_key_endpoint = el.find("PublicSigningKeyEndpoint")
-    if child_public_signing_key_endpoint is not None:
-        out["public_signing_key_endpoint"] = str(
-            child_public_signing_key_endpoint.text or ""
-        )
-    child_issuer = el.find("Issuer")
-    if child_issuer is not None:
-        out["issuer"] = str(child_issuer.text or "")
-    child_authorization_endpoint = el.find("AuthorizationEndpoint")
-    if child_authorization_endpoint is not None:
-        out["authorization_endpoint"] = str(child_authorization_endpoint.text or "")
-    child_token_endpoint = el.find("TokenEndpoint")
-    if child_token_endpoint is not None:
-        out["token_endpoint"] = str(child_token_endpoint.text or "")
-    child_user_info_endpoint = el.find("UserInfoEndpoint")
-    if child_user_info_endpoint is not None:
-        out["user_info_endpoint"] = str(child_user_info_endpoint.text or "")
-    child_client_id = el.find("ClientId")
-    if child_client_id is not None:
-        out["client_id"] = str(child_client_id.text or "")
-    child_client_secret = el.find("ClientSecret")
-    if child_client_secret is not None:
-        out["client_secret"] = str(child_client_secret.text or "")
-    child_scope = el.find("Scope")
-    if child_scope is not None:
-        out["scope"] = str(child_scope.text or "")
-    return out
 
 
 def redact_sensitive(

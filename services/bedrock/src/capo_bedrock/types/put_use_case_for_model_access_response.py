@@ -8,11 +8,6 @@ class PutUseCaseForModelAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutUseCaseForModelAccessResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutUseCaseForModelAccessResponse:
     out: PutUseCaseForModelAccessResponse = {}  # type: ignore[typeddict-item]
     return out

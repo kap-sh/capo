@@ -14,16 +14,6 @@ class RouteContinueStepDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteContinueStepDetails) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.localized_string_list
-
-    out["Intersection"] = capo_geo_routes.types.localized_string_list.serialize_json(
-        value["intersection"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteContinueStepDetails:
     out: RouteContinueStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("Intersection") is not None:

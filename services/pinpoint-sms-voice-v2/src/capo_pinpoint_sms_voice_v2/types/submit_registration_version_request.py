@@ -24,14 +24,3 @@ def serialize_aws_json_1_0(value: SubmitRegistrationVersionRequest) -> dict:
     if "aws_review" in value:
         out["AwsReview"] = value["aws_review"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SubmitRegistrationVersionRequest:
-    out: SubmitRegistrationVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegistrationId") is not None:
-        out["registration_id"] = data["RegistrationId"]
-    else:
-        out["registration_id"] = ""
-    if data.get("AwsReview") is not None:
-        out["aws_review"] = data["AwsReview"]
-    return out

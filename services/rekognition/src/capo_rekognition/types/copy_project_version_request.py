@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.kms_key_id
     import capo_rekognition.types.output_config
@@ -54,43 +52,4 @@ def serialize_aws_json_1_1(value: CopyProjectVersionRequest) -> dict:
         )
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CopyProjectVersionRequest:
-    out: CopyProjectVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceProjectArn") is not None:
-        out["source_project_arn"] = data["SourceProjectArn"]
-    else:
-        out["source_project_arn"] = ""
-    if data.get("SourceProjectVersionArn") is not None:
-        out["source_project_version_arn"] = data["SourceProjectVersionArn"]
-    else:
-        out["source_project_version_arn"] = ""
-    if data.get("DestinationProjectArn") is not None:
-        out["destination_project_arn"] = data["DestinationProjectArn"]
-    else:
-        out["destination_project_arn"] = ""
-    if data.get("VersionName") is not None:
-        out["version_name"] = data["VersionName"]
-    else:
-        out["version_name"] = ""
-    if data.get("OutputConfig") is not None:
-        import capo_rekognition.types.output_config
-
-        out["output_config"] = (
-            capo_rekognition.types.output_config.deserialize_aws_json_1_1(
-                data["OutputConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CopyProjectVersionRequest.output_config required")
-    if data.get("Tags") is not None:
-        import capo_rekognition.types.tag_map
-
-        out["tags"] = capo_rekognition.types.tag_map.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
     return out

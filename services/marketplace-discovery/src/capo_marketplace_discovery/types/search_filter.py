@@ -34,32 +34,3 @@ def serialize_json(value: SearchFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchFilter:
-    out: SearchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("filterType") is not None:
-        import capo_marketplace_discovery.types.search_filter_type
-
-        out["filter_type"] = (
-            capo_marketplace_discovery.types.search_filter_type.deserialize_json(
-                data["filterType"]
-            )
-        )
-    else:
-        import typing
-
-        out["filter_type"] = typing.cast(
-            "capo_marketplace_discovery.types.search_filter_type.SearchFilterType", ""
-        )
-    if data.get("filterValues") is not None:
-        import capo_marketplace_discovery.types.search_filter_value_list
-
-        out["filter_values"] = (
-            capo_marketplace_discovery.types.search_filter_value_list.deserialize_json(
-                data["filterValues"]
-            )
-        )
-    else:
-        out["filter_values"] = []
-    return out

@@ -14,15 +14,6 @@ class DescribeViewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeViewResponse) -> dict:
-    out: dict = {}
-    if "view" in value:
-        import capo_connect.types.view
-
-        out["View"] = capo_connect.types.view.serialize_json(value["view"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeViewResponse:
     out: DescribeViewResponse = {}  # type: ignore[typeddict-item]
     if data.get("View") is not None:

@@ -49,51 +49,6 @@ class RemoteSourceActionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteSourceActionJob) -> dict:
-    out: dict = {}
-    if "remote_source_action_job_id" in value:
-        out["remoteSourceActionJobID"] = value["remote_source_action_job_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "source_server_arns" in value:
-        import capo_mgn.types.source_server_arns
-
-        out["sourceServerArns"] = capo_mgn.types.source_server_arns.serialize_json(
-            value["source_server_arns"]
-        )
-    if "remote_source_action_arns" in value:
-        import capo_mgn.types.remote_source_action_arns
-
-        out["remoteSourceActionArns"] = (
-            capo_mgn.types.remote_source_action_arns.serialize_json(
-                value["remote_source_action_arns"]
-            )
-        )
-    if "connector_arn" in value:
-        out["connectorArn"] = value["connector_arn"]
-    if "started_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["startedAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["endedAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> RemoteSourceActionJob:
     out: RemoteSourceActionJob = {}  # type: ignore[typeddict-item]
     if data.get("remoteSourceActionJobID") is not None:

@@ -18,15 +18,6 @@ class TooManyTagsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TooManyTagsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TooManyTagsException_:
     out: TooManyTagsException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -37,15 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> TooManyTagsException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TooManyTagsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TooManyTagsException_:
     out: TooManyTagsException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

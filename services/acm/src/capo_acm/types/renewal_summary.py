@@ -25,36 +25,6 @@ class RenewalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenewalSummary) -> dict:
-    out: dict = {}
-    import capo_acm.types.renewal_status
-
-    out["RenewalStatus"] = capo_acm.types.renewal_status.serialize_aws_json_1_1(
-        value["renewal_status"]
-    )
-    import capo_acm.types.domain_validation_list
-
-    out["DomainValidationOptions"] = (
-        capo_acm.types.domain_validation_list.serialize_aws_json_1_1(
-            value["domain_validation_options"]
-        )
-    )
-    if "renewal_status_reason" in value:
-        import capo_acm.types.failure_reason
-
-        out["RenewalStatusReason"] = (
-            capo_acm.types.failure_reason.serialize_aws_json_1_1(
-                value["renewal_status_reason"]
-            )
-        )
-    import capo_acm.types.t_stamp
-
-    out["UpdatedAt"] = capo_acm.types.t_stamp.serialize_aws_json_1_1(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RenewalSummary:
     out: RenewalSummary = {}  # type: ignore[typeddict-item]
     if data.get("RenewalStatus") is not None:

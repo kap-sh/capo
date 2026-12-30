@@ -14,13 +14,6 @@ class StartExportJobV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartExportJobV2Response) -> dict:
-    out: dict = {}
-    if "export_job_id" in value:
-        out["ExportJobId"] = value["export_job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartExportJobV2Response:
     out: StartExportJobV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobId") is not None:

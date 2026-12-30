@@ -15,16 +15,6 @@ class AppBuildConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppBuildConfig) -> dict:
-    out: dict = {}
-    out["InstallCommand"] = value["install_command"]
-    out["BuildCommand"] = value["build_command"]
-    if "root_directory" in value:
-        out["RootDirectory"] = value["root_directory"]
-    out["OutputDirectory"] = value["output_directory"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppBuildConfig:
     out: AppBuildConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstallCommand") is not None:

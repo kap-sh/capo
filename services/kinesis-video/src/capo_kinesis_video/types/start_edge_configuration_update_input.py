@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_video.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_video.types.edge_config
     import capo_kinesis_video.types.resource_arn
@@ -33,25 +31,6 @@ def serialize_json(value: StartEdgeConfigurationUpdateInput) -> dict:
     out["EdgeConfig"] = capo_kinesis_video.types.edge_config.serialize_json(
         value["edge_config"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartEdgeConfigurationUpdateInput:
-    out: StartEdgeConfigurationUpdateInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("EdgeConfig") is not None:
-        import capo_kinesis_video.types.edge_config
-
-        out["edge_config"] = capo_kinesis_video.types.edge_config.deserialize_json(
-            data["EdgeConfig"]
-        )
-    else:
-        raise DeserializationError(
-            "StartEdgeConfigurationUpdateInput.edge_config required"
-        )
     return out
 
 

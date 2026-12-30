@@ -10,9 +10,5 @@ TestRunDependencySource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRunDependencySource) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TestRunDependencySource:
     return cast(TestRunDependencySource, data)

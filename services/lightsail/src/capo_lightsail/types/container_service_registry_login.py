@@ -22,23 +22,6 @@ class ContainerServiceRegistryLogin(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerServiceRegistryLogin) -> dict:
-    out: dict = {}
-    if "username" in value:
-        out["username"] = value["username"]
-    if "password" in value:
-        out["password"] = value["password"]
-    if "expires_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["expiresAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["expires_at"]
-        )
-    if "registry" in value:
-        out["registry"] = value["registry"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContainerServiceRegistryLogin:
     out: ContainerServiceRegistryLogin = {}  # type: ignore[typeddict-item]
     if data.get("username") is not None:

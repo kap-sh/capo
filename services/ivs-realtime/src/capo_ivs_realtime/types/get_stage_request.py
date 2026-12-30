@@ -18,12 +18,3 @@ def serialize_json(value: GetStageRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetStageRequest:
-    out: GetStageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    return out

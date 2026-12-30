@@ -19,19 +19,6 @@ class ListDurableExecutionsByFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDurableExecutionsByFunctionResponse) -> dict:
-    out: dict = {}
-    if "durable_executions" in value:
-        import capo_lambda.types.durable_executions
-
-        out["DurableExecutions"] = capo_lambda.types.durable_executions.serialize_json(
-            value["durable_executions"]
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDurableExecutionsByFunctionResponse:
     out: ListDurableExecutionsByFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DurableExecutions") is not None:

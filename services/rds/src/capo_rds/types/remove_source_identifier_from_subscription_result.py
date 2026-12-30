@@ -17,20 +17,6 @@ class RemoveSourceIdentifierFromSubscriptionResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RemoveSourceIdentifierFromSubscriptionResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "event_subscription" in value:
-        import capo_rds.types.event_subscription
-
-        capo_rds.types.event_subscription.serialize_query(
-            value["event_subscription"], pairs, f"{key_prefix}EventSubscription"
-        )
-
-
 def deserialize_query(el: Element) -> RemoveSourceIdentifierFromSubscriptionResult:
     out: RemoveSourceIdentifierFromSubscriptionResult = {}  # type: ignore[typeddict-item]
     child_event_subscription = el.find("EventSubscription")

@@ -17,15 +17,6 @@ class KeyPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyPair) -> dict:
-    out: dict = {}
-    if "public_key" in value:
-        out["PublicKey"] = value["public_key"]
-    if "private_key" in value:
-        out["PrivateKey"] = value["private_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> KeyPair:
     out: KeyPair = {}  # type: ignore[typeddict-item]
     if data.get("PublicKey") is not None:

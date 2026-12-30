@@ -44,30 +44,3 @@ def serialize_json(value: GetManagedEndpointSessionCredentialsRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> GetManagedEndpointSessionCredentialsRequest:
-    out: GetManagedEndpointSessionCredentialsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("endpointIdentifier") is not None:
-        out["endpoint_identifier"] = data["endpointIdentifier"]
-    else:
-        out["endpoint_identifier"] = ""
-    if data.get("virtualClusterIdentifier") is not None:
-        out["virtual_cluster_identifier"] = data["virtualClusterIdentifier"]
-    else:
-        out["virtual_cluster_identifier"] = ""
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("credentialType") is not None:
-        out["credential_type"] = data["credentialType"]
-    else:
-        out["credential_type"] = ""
-    if data.get("durationInSeconds") is not None:
-        out["duration_in_seconds"] = data["durationInSeconds"]
-    if data.get("logContext") is not None:
-        out["log_context"] = data["logContext"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

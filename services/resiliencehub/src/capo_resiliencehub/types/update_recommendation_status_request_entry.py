@@ -59,38 +59,3 @@ def serialize_json(value: UpdateRecommendationStatusRequestEntry) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRecommendationStatusRequestEntry:
-    out: UpdateRecommendationStatusRequestEntry = {}  # type: ignore[typeddict-item]
-    if data.get("entryId") is not None:
-        out["entry_id"] = data["entryId"]
-    else:
-        out["entry_id"] = ""
-    if data.get("referenceId") is not None:
-        out["reference_id"] = data["referenceId"]
-    else:
-        out["reference_id"] = ""
-    if data.get("item") is not None:
-        import capo_resiliencehub.types.update_recommendation_status_item
-
-        out["item"] = (
-            capo_resiliencehub.types.update_recommendation_status_item.deserialize_json(
-                data["item"]
-            )
-        )
-    if data.get("excluded") is not None:
-        out["excluded"] = data["excluded"]
-    else:
-        out["excluded"] = False
-    if data.get("appComponentId") is not None:
-        out["app_component_id"] = data["appComponentId"]
-    if data.get("excludeReason") is not None:
-        import capo_resiliencehub.types.exclude_recommendation_reason
-
-        out["exclude_reason"] = (
-            capo_resiliencehub.types.exclude_recommendation_reason.deserialize_json(
-                data["excludeReason"]
-            )
-        )
-    return out

@@ -18,22 +18,6 @@ class AcceptReservedNodeExchangeOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AcceptReservedNodeExchangeOutputMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "exchanged_reserved_node" in value:
-        import capo_redshift.types.reserved_node
-
-        capo_redshift.types.reserved_node.serialize_query(
-            value["exchanged_reserved_node"],
-            pairs,
-            f"{key_prefix}ExchangedReservedNode",
-        )
-
-
 def deserialize_query(el: Element) -> AcceptReservedNodeExchangeOutputMessage:
     out: AcceptReservedNodeExchangeOutputMessage = {}  # type: ignore[typeddict-item]
     child_exchanged_reserved_node = el.find("ExchangedReservedNode")

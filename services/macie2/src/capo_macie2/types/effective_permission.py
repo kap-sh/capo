@@ -10,9 +10,5 @@ EffectivePermission: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EffectivePermission) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EffectivePermission:
     return cast(EffectivePermission, data)

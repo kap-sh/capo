@@ -20,18 +20,3 @@ def serialize_aws_json_1_1(value: InstancePropertyStringFilterList) -> list:
             capo_ssm.types.instance_property_string_filter.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> InstancePropertyStringFilterList:
-    import capo_ssm.types.instance_property_string_filter
-
-    out: InstancePropertyStringFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ssm.types.instance_property_string_filter.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

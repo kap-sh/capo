@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cost_explorer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cost_explorer.types.date_interval
     import capo_cost_explorer.types.expression
@@ -81,62 +79,5 @@ def serialize_aws_json_1_1(value: GetSavingsPlansCoverageRequest) -> dict:
 
         out["SortBy"] = capo_cost_explorer.types.sort_definition.serialize_aws_json_1_1(
             value["sort_by"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansCoverageRequest:
-    out: GetSavingsPlansCoverageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TimePeriod") is not None:
-        import capo_cost_explorer.types.date_interval
-
-        out["time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
-                data["TimePeriod"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetSavingsPlansCoverageRequest.time_period required"
-        )
-    if data.get("GroupBy") is not None:
-        import capo_cost_explorer.types.group_definitions
-
-        out["group_by"] = (
-            capo_cost_explorer.types.group_definitions.deserialize_aws_json_1_1(
-                data["GroupBy"]
-            )
-        )
-    if data.get("Granularity") is not None:
-        import capo_cost_explorer.types.granularity
-
-        out["granularity"] = (
-            capo_cost_explorer.types.granularity.deserialize_aws_json_1_1(
-                data["Granularity"]
-            )
-        )
-    if data.get("Filter") is not None:
-        import capo_cost_explorer.types.expression
-
-        out["filter"] = capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
-            data["Filter"]
-        )
-    if data.get("Metrics") is not None:
-        import capo_cost_explorer.types.metric_names
-
-        out["metrics"] = capo_cost_explorer.types.metric_names.deserialize_aws_json_1_1(
-            data["Metrics"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SortBy") is not None:
-        import capo_cost_explorer.types.sort_definition
-
-        out["sort_by"] = (
-            capo_cost_explorer.types.sort_definition.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
         )
     return out

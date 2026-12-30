@@ -9,15 +9,6 @@ NodesList: TypeAlias = list["capo_panorama.types.node.Node"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodesList) -> list:
-    import capo_panorama.types.node
-
-    out: list = []
-    for item in value:
-        out.append(capo_panorama.types.node.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> NodesList:
     import capo_panorama.types.node
 

@@ -16,16 +16,6 @@ class CreateIntermediateTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntermediateTableOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.intermediate_table
-
-    out["intermediateTable"] = capo_cleanrooms.types.intermediate_table.serialize_json(
-        value["intermediate_table"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIntermediateTableOutput:
     out: CreateIntermediateTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("intermediateTable") is not None:

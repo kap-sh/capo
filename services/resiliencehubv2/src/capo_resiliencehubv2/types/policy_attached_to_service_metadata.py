@@ -16,15 +16,6 @@ class PolicyAttachedToServiceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyAttachedToServiceMetadata) -> dict:
-    out: dict = {}
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyAttachedToServiceMetadata:
     out: PolicyAttachedToServiceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:

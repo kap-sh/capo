@@ -28,19 +28,6 @@ class SavingsPlansUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansUtilization) -> dict:
-    out: dict = {}
-    if "total_commitment" in value:
-        out["TotalCommitment"] = value["total_commitment"]
-    if "used_commitment" in value:
-        out["UsedCommitment"] = value["used_commitment"]
-    if "unused_commitment" in value:
-        out["UnusedCommitment"] = value["unused_commitment"]
-    if "utilization_percentage" in value:
-        out["UtilizationPercentage"] = value["utilization_percentage"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilization:
     out: SavingsPlansUtilization = {}  # type: ignore[typeddict-item]
     if data.get("TotalCommitment") is not None:

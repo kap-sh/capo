@@ -18,17 +18,6 @@ class FindingLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingLocation) -> dict:
-    out: dict = {}
-    if "file_path" in value:
-        out["filePath"] = value["file_path"]
-    if "start_line" in value:
-        out["startLine"] = value["start_line"]
-    if "end_line" in value:
-        out["endLine"] = value["end_line"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingLocation:
     out: FindingLocation = {}  # type: ignore[typeddict-item]
     if data.get("filePath") is not None:

@@ -14,13 +14,6 @@ class UpgradePublishedSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradePublishedSchemaResponse) -> dict:
-    out: dict = {}
-    if "upgraded_schema_arn" in value:
-        out["UpgradedSchemaArn"] = value["upgraded_schema_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpgradePublishedSchemaResponse:
     out: UpgradePublishedSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpgradedSchemaArn") is not None:

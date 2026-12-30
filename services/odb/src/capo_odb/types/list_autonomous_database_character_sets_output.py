@@ -16,20 +16,6 @@ class ListAutonomousDatabaseCharacterSetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutonomousDatabaseCharacterSetsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.autonomous_database_character_set_list
-
-    out["autonomousDatabaseCharacterSets"] = (
-        capo_odb.types.autonomous_database_character_set_list.serialize_aws_json_1_0(
-            value["autonomous_database_character_sets"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseCharacterSetsOutput:
     out: ListAutonomousDatabaseCharacterSetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

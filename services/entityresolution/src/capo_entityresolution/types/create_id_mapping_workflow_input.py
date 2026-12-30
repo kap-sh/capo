@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_entityresolution.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_entityresolution.types.description
     import capo_entityresolution.types.entity_name
@@ -86,59 +84,4 @@ def serialize_json(value: CreateIdMappingWorkflowInput) -> dict:
         import capo_entityresolution.types.tag_map
 
         out["tags"] = capo_entityresolution.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateIdMappingWorkflowInput:
-    out: CreateIdMappingWorkflowInput = {}  # type: ignore[typeddict-item]
-    if data.get("workflowName") is not None:
-        out["workflow_name"] = data["workflowName"]
-    else:
-        out["workflow_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("inputSourceConfig") is not None:
-        import capo_entityresolution.types.id_mapping_workflow_input_source_config
-
-        out["input_source_config"] = (
-            capo_entityresolution.types.id_mapping_workflow_input_source_config.deserialize_json(
-                data["inputSourceConfig"]
-            )
-        )
-    else:
-        out["input_source_config"] = []
-    if data.get("outputSourceConfig") is not None:
-        import capo_entityresolution.types.id_mapping_workflow_output_source_config
-
-        out["output_source_config"] = (
-            capo_entityresolution.types.id_mapping_workflow_output_source_config.deserialize_json(
-                data["outputSourceConfig"]
-            )
-        )
-    if data.get("idMappingTechniques") is not None:
-        import capo_entityresolution.types.id_mapping_techniques
-
-        out["id_mapping_techniques"] = (
-            capo_entityresolution.types.id_mapping_techniques.deserialize_json(
-                data["idMappingTechniques"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateIdMappingWorkflowInput.id_mapping_techniques required"
-        )
-    if data.get("incrementalRunConfig") is not None:
-        import capo_entityresolution.types.id_mapping_incremental_run_config
-
-        out["incremental_run_config"] = (
-            capo_entityresolution.types.id_mapping_incremental_run_config.deserialize_json(
-                data["incrementalRunConfig"]
-            )
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("tags") is not None:
-        import capo_entityresolution.types.tag_map
-
-        out["tags"] = capo_entityresolution.types.tag_map.deserialize_json(data["tags"])
     return out

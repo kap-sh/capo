@@ -19,21 +19,6 @@ class ListNotebookInstanceLifecycleConfigsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListNotebookInstanceLifecycleConfigsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "notebook_instance_lifecycle_configs" in value:
-        import capo_sagemaker.types.notebook_instance_lifecycle_config_summary_list
-
-        out["NotebookInstanceLifecycleConfigs"] = (
-            capo_sagemaker.types.notebook_instance_lifecycle_config_summary_list.serialize_aws_json_1_1(
-                value["notebook_instance_lifecycle_configs"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListNotebookInstanceLifecycleConfigsOutput:
     out: ListNotebookInstanceLifecycleConfigsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

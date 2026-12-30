@@ -16,18 +16,6 @@ class DetachInstancesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DetachInstancesAnswer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "activities" in value:
-        import capo_auto_scaling.types.activities
-
-        capo_auto_scaling.types.activities.serialize_query(
-            value["activities"], pairs, f"{key_prefix}Activities"
-        )
-
-
 def deserialize_query(el: Element) -> DetachInstancesAnswer:
     out: DetachInstancesAnswer = {}  # type: ignore[typeddict-item]
     child_activities = el.find("Activities")

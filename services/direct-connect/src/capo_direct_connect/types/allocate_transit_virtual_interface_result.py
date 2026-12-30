@@ -16,19 +16,6 @@ class AllocateTransitVirtualInterfaceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllocateTransitVirtualInterfaceResult) -> dict:
-    out: dict = {}
-    if "virtual_interface" in value:
-        import capo_direct_connect.types.virtual_interface
-
-        out["virtualInterface"] = (
-            capo_direct_connect.types.virtual_interface.serialize_aws_json_1_1(
-                value["virtual_interface"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AllocateTransitVirtualInterfaceResult:
     out: AllocateTransitVirtualInterfaceResult = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterface") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> AllocateTransitVirtualInterfaceResul
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AllocateTransitVirtualInterfaceResult) -> dict:
-    out: dict = {}
-    if "virtual_interface" in value:
-        import capo_direct_connect.types.virtual_interface
-
-        out["virtualInterface"] = (
-            capo_direct_connect.types.virtual_interface.serialize_cbor(
-                value["virtual_interface"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AllocateTransitVirtualInterfaceResult:
     out: AllocateTransitVirtualInterfaceResult = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterface") is not None:

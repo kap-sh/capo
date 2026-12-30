@@ -13,19 +13,6 @@ NatGatewayAttachedApplianceList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NatGatewayAttachedApplianceList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.nat_gateway_attached_appliance
-
-        capo_ec2.types.nat_gateway_attached_appliance.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> NatGatewayAttachedApplianceList:
     import capo_ec2.types.nat_gateway_attached_appliance
 

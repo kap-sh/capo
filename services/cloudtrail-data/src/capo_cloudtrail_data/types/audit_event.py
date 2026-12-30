@@ -25,18 +25,3 @@ def serialize_json(value: AuditEvent) -> dict:
     if "event_data_checksum" in value:
         out["eventDataChecksum"] = value["event_data_checksum"]
     return out
-
-
-def deserialize_json(data: dict) -> AuditEvent:
-    out: AuditEvent = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("eventData") is not None:
-        out["event_data"] = data["eventData"]
-    else:
-        out["event_data"] = ""
-    if data.get("eventDataChecksum") is not None:
-        out["event_data_checksum"] = data["eventDataChecksum"]
-    return out

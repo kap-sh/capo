@@ -16,14 +16,6 @@ class CreateStorageLocationResultMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateStorageLocationResultMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "s3_bucket" in value:
-        pairs.append((f"{key_prefix}S3Bucket", str(value["s3_bucket"])))
-
-
 def deserialize_query(el: Element) -> CreateStorageLocationResultMessage:
     out: CreateStorageLocationResultMessage = {}  # type: ignore[typeddict-item]
     child_s3_bucket = el.find("S3Bucket")

@@ -68,57 +68,6 @@ class GetEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnvironmentResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "environment_id" in value:
-        out["EnvironmentId"] = value["environment_id"]
-    if "network_fabric_type" in value:
-        out["NetworkFabricType"] = value["network_fabric_type"]
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "transit_gateway_id" in value:
-        out["TransitGatewayId"] = value["transit_gateway_id"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "tags" in value:
-        import capo_migration_hub_refactor_spaces.types.tag_map
-
-        out["Tags"] = capo_migration_hub_refactor_spaces.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    if "error" in value:
-        import capo_migration_hub_refactor_spaces.types.error_response
-
-        out["Error"] = (
-            capo_migration_hub_refactor_spaces.types.error_response.serialize_json(
-                value["error"]
-            )
-        )
-    if "last_updated_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    if "created_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["CreatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["created_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEnvironmentResponse:
     out: GetEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

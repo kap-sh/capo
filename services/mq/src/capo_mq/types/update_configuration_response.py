@@ -31,35 +31,6 @@ class UpdateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created" in value:
-        import capo_mq.types.__timestamp_iso8601
-
-        out["created"] = capo_mq.types.__timestamp_iso8601.serialize_json(
-            value["created"]
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "latest_revision" in value:
-        import capo_mq.types.configuration_revision
-
-        out["latestRevision"] = capo_mq.types.configuration_revision.serialize_json(
-            value["latest_revision"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "warnings" in value:
-        import capo_mq.types.__list_of_sanitization_warning
-
-        out["warnings"] = capo_mq.types.__list_of_sanitization_warning.serialize_json(
-            value["warnings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConfigurationResponse:
     out: UpdateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

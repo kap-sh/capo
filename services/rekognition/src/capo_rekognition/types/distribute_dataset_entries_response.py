@@ -8,11 +8,6 @@ class DistributeDatasetEntriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DistributeDatasetEntriesResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DistributeDatasetEntriesResponse:
     out: DistributeDatasetEntriesResponse = {}  # type: ignore[typeddict-item]
     return out

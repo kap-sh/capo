@@ -40,20 +40,3 @@ def serialize_aws_json_1_1(value: ListDashboardsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDashboardsRequest:
-    out: ListDashboardsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NamePrefix") is not None:
-        out["name_prefix"] = data["NamePrefix"]
-    if data.get("Type") is not None:
-        import capo_cloudtrail.types.dashboard_type
-
-        out["type"] = capo_cloudtrail.types.dashboard_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -29,19 +29,6 @@ def serialize_json(value: UpdatedMcpToolsDescriptor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedMcpToolsDescriptor:
-    out: UpdatedMcpToolsDescriptor = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_agent_registry_control.types.updated_mcp_tools_descriptor_fields
-
-        out["optional_value"] = (
-            capo_agent_registry_control.types.updated_mcp_tools_descriptor_fields.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedMcpToolsDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:

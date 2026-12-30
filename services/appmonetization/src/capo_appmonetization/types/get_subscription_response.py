@@ -26,30 +26,6 @@ class GetSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSubscriptionResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.subscription
-
-    out["subscription"] = capo_appmonetization.types.subscription.serialize_json(
-        value["subscription"]
-    )
-    if "pending_change" in value:
-        import capo_appmonetization.types.pending_change
-
-        out["pendingChange"] = capo_appmonetization.types.pending_change.serialize_json(
-            value["pending_change"]
-        )
-    if "current_period_ends_at" in value:
-        import capo_appmonetization.types.timestamp
-
-        out["currentPeriodEndsAt"] = (
-            capo_appmonetization.types.timestamp.serialize_json(
-                value["current_period_ends_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSubscriptionResponse:
     out: GetSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscription") is not None:

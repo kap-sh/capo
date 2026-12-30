@@ -17,12 +17,3 @@ class GetBuiltinIntentRequest(TypedDict, closed=True):
 def serialize_json(value: GetBuiltinIntentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBuiltinIntentRequest:
-    out: GetBuiltinIntentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("signature") is not None:
-        out["signature"] = data["signature"]
-    else:
-        out["signature"] = ""
-    return out

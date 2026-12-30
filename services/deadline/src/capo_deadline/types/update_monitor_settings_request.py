@@ -23,20 +23,3 @@ def serialize_json(value: UpdateMonitorSettingsRequest) -> dict:
 
     out["settings"] = capo_deadline.types.settings_map.serialize_json(value["settings"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMonitorSettingsRequest:
-    out: UpdateMonitorSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("monitorId") is not None:
-        out["monitor_id"] = data["monitorId"]
-    else:
-        out["monitor_id"] = ""
-    if data.get("settings") is not None:
-        import capo_deadline.types.settings_map
-
-        out["settings"] = capo_deadline.types.settings_map.deserialize_json(
-            data["settings"]
-        )
-    else:
-        out["settings"] = {}
-    return out

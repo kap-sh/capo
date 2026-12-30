@@ -34,35 +34,6 @@ class StreamInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamInfo) -> dict:
-    out: dict = {}
-    if "stream_id" in value:
-        out["streamId"] = value["stream_id"]
-    if "stream_arn" in value:
-        out["streamArn"] = value["stream_arn"]
-    if "stream_version" in value:
-        out["streamVersion"] = value["stream_version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "files" in value:
-        import capo_iot.types.stream_files
-
-        out["files"] = capo_iot.types.stream_files.serialize_json(value["files"])
-    if "created_at" in value:
-        import capo_iot.types.date_type
-
-        out["createdAt"] = capo_iot.types.date_type.serialize_json(value["created_at"])
-    if "last_updated_at" in value:
-        import capo_iot.types.date_type
-
-        out["lastUpdatedAt"] = capo_iot.types.date_type.serialize_json(
-            value["last_updated_at"]
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StreamInfo:
     out: StreamInfo = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:

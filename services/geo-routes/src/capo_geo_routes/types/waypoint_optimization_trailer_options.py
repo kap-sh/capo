@@ -23,13 +23,6 @@ def serialize_json(value: WaypointOptimizationTrailerOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationTrailerOptions:
-    out: WaypointOptimizationTrailerOptions = {}  # type: ignore[typeddict-item]
-    if data.get("TrailerCount") is not None:
-        out["trailer_count"] = data["TrailerCount"]
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationTrailerOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trailer_count" in value:

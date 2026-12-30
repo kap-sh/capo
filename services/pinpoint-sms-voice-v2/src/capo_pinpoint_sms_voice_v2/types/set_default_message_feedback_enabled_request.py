@@ -21,16 +21,3 @@ def serialize_aws_json_1_0(value: SetDefaultMessageFeedbackEnabledRequest) -> di
     out["ConfigurationSetName"] = value["configuration_set_name"]
     out["MessageFeedbackEnabled"] = value["message_feedback_enabled"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SetDefaultMessageFeedbackEnabledRequest:
-    out: SetDefaultMessageFeedbackEnabledRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("MessageFeedbackEnabled") is not None:
-        out["message_feedback_enabled"] = data["MessageFeedbackEnabled"]
-    else:
-        out["message_feedback_enabled"] = False
-    return out

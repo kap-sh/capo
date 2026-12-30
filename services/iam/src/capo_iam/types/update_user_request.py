@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.existing_user_name_type
     import capo_iam.types.path_type
@@ -31,19 +29,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}NewPath", str(value["new_path"])))
     if "new_user_name" in value:
         pairs.append((f"{key_prefix}NewUserName", str(value["new_user_name"])))
-
-
-def deserialize_query(el: Element) -> UpdateUserRequest:
-    out: UpdateUserRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    else:
-        out["user_name"] = ""
-    child_new_path = el.find("NewPath")
-    if child_new_path is not None:
-        out["new_path"] = str(child_new_path.text or "")
-    child_new_user_name = el.find("NewUserName")
-    if child_new_user_name is not None:
-        out["new_user_name"] = str(child_new_user_name.text or "")
-    return out

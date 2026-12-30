@@ -42,60 +42,6 @@ class ScanResultCondition(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ScanResultCondition, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "max_days_since_last_finding_scan" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxDaysSinceLastFindingScan",
-                str(value["max_days_since_last_finding_scan"]),
-            )
-        )
-    if "maximum_severity_label" in value:
-        import capo_ec2.types.severity_label
-
-        capo_ec2.types.severity_label.serialize_ec2_query(
-            value["maximum_severity_label"], pairs, f"{key_prefix}MaximumSeverityLabel"
-        )
-    if "max_days_since_informational_fix_available" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxDaysSinceInformationalFixAvailable",
-                str(value["max_days_since_informational_fix_available"]),
-            )
-        )
-    if "max_days_since_low_fix_available" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxDaysSinceLowFixAvailable",
-                str(value["max_days_since_low_fix_available"]),
-            )
-        )
-    if "max_days_since_medium_fix_available" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxDaysSinceMediumFixAvailable",
-                str(value["max_days_since_medium_fix_available"]),
-            )
-        )
-    if "max_days_since_high_fix_available" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxDaysSinceHighFixAvailable",
-                str(value["max_days_since_high_fix_available"]),
-            )
-        )
-    if "max_days_since_critical_fix_available" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxDaysSinceCriticalFixAvailable",
-                str(value["max_days_since_critical_fix_available"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ScanResultCondition:
     out: ScanResultCondition = {}  # type: ignore[typeddict-item]
     child_max_days_since_last_finding_scan = el.find("maxDaysSinceLastFindingScan")

@@ -44,24 +44,3 @@ def serialize_json(value: UpdateProviderTenantRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProviderTenantRequest:
-    out: UpdateProviderTenantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TenantId") is not None:
-        out["tenant_id"] = data["TenantId"]
-    else:
-        out["tenant_id"] = ""
-    if data.get("KmsEncryptionKeyId") is not None:
-        out["kms_encryption_key_id"] = data["KmsEncryptionKeyId"]
-    if data.get("EncryptionKeyType") is not None:
-        import capo_securityhub.types.encryption_key_type
-
-        out["encryption_key_type"] = (
-            capo_securityhub.types.encryption_key_type.deserialize_json(
-                data["EncryptionKeyType"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

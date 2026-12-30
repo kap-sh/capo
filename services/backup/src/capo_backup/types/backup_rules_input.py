@@ -20,17 +20,6 @@ def serialize_json(value: BackupRulesInput) -> list:
     return out
 
 
-def deserialize_json(data: list) -> BackupRulesInput:
-    import capo_backup.types.backup_rule_input
-
-    out: BackupRulesInput = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_backup.types.backup_rule_input.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: BackupRulesInput) -> list[Any]:
     import capo_backup.types.backup_rule_input
 

@@ -22,26 +22,8 @@ def serialize_aws_json_1_1(value: DescribeDocumentClassifierRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeDocumentClassifierRequest:
-    out: DescribeDocumentClassifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentClassifierArn") is not None:
-        out["document_classifier_arn"] = data["DocumentClassifierArn"]
-    else:
-        out["document_classifier_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeDocumentClassifierRequest) -> dict:
     out: dict = {}
     out["DocumentClassifierArn"] = value["document_classifier_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeDocumentClassifierRequest:
-    out: DescribeDocumentClassifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentClassifierArn") is not None:
-        out["document_classifier_arn"] = data["DocumentClassifierArn"]
-    else:
-        out["document_classifier_arn"] = ""
     return out

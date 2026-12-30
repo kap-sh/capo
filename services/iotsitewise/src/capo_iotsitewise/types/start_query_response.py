@@ -17,15 +17,6 @@ class StartQueryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQueryResponse) -> dict:
-    out: dict = {}
-    out["queryId"] = value["query_id"]
-    import capo_iotsitewise.types.query_status
-
-    out["status"] = capo_iotsitewise.types.query_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> StartQueryResponse:
     out: StartQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:

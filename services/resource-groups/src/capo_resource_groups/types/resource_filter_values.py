@@ -13,7 +13,3 @@ ResourceFilterValues: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceFilterValues) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ResourceFilterValues:
-    return [item for item in data if item is not None]

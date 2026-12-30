@@ -25,29 +25,6 @@ class BackupPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupPlan) -> dict:
-    out: dict = {}
-    out["BackupPlanName"] = value["backup_plan_name"]
-    import capo_backup.types.backup_rules
-
-    out["Rules"] = capo_backup.types.backup_rules.serialize_json(value["rules"])
-    if "advanced_backup_settings" in value:
-        import capo_backup.types.advanced_backup_settings
-
-        out["AdvancedBackupSettings"] = (
-            capo_backup.types.advanced_backup_settings.serialize_json(
-                value["advanced_backup_settings"]
-            )
-        )
-    if "scan_settings" in value:
-        import capo_backup.types.scan_settings
-
-        out["ScanSettings"] = capo_backup.types.scan_settings.serialize_json(
-            value["scan_settings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BackupPlan:
     out: BackupPlan = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanName") is not None:

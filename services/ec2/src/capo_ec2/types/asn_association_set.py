@@ -11,17 +11,6 @@ AsnAssociationSet: TypeAlias = list["capo_ec2.types.asn_association.AsnAssociati
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AsnAssociationSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.asn_association
-
-        capo_ec2.types.asn_association.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> AsnAssociationSet:
     import capo_ec2.types.asn_association
 

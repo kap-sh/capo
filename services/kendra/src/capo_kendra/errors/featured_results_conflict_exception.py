@@ -22,21 +22,6 @@ class FeaturedResultsConflictException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeaturedResultsConflictException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "conflicting_items" in value:
-        import capo_kendra.types.conflicting_items
-
-        out["ConflictingItems"] = (
-            capo_kendra.types.conflicting_items.serialize_aws_json_1_1(
-                value["conflicting_items"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsConflictException_:
     out: FeaturedResultsConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

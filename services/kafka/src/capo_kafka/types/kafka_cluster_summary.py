@@ -24,27 +24,6 @@ class KafkaClusterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterSummary) -> dict:
-    out: dict = {}
-    if "amazon_msk_cluster" in value:
-        import capo_kafka.types.amazon_msk_cluster
-
-        out["amazonMskCluster"] = capo_kafka.types.amazon_msk_cluster.serialize_json(
-            value["amazon_msk_cluster"]
-        )
-    if "apache_kafka_cluster" in value:
-        import capo_kafka.types.apache_kafka_cluster
-
-        out["apacheKafkaCluster"] = (
-            capo_kafka.types.apache_kafka_cluster.serialize_json(
-                value["apache_kafka_cluster"]
-            )
-        )
-    if "kafka_cluster_alias" in value:
-        out["kafkaClusterAlias"] = value["kafka_cluster_alias"]
-    return out
-
-
 def deserialize_json(data: dict) -> KafkaClusterSummary:
     out: KafkaClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("amazonMskCluster") is not None:

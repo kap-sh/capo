@@ -34,43 +34,6 @@ class UsagePlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsagePlan) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "api_stages" in value:
-        import capo_api_gateway.types.list_of_api_stage
-
-        out["apiStages"] = capo_api_gateway.types.list_of_api_stage.serialize_json(
-            value["api_stages"]
-        )
-    if "throttle" in value:
-        import capo_api_gateway.types.throttle_settings
-
-        out["throttle"] = capo_api_gateway.types.throttle_settings.serialize_json(
-            value["throttle"]
-        )
-    if "quota" in value:
-        import capo_api_gateway.types.quota_settings
-
-        out["quota"] = capo_api_gateway.types.quota_settings.serialize_json(
-            value["quota"]
-        )
-    if "product_code" in value:
-        out["productCode"] = value["product_code"]
-    if "tags" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UsagePlan:
     out: UsagePlan = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

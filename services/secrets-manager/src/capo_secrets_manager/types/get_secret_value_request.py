@@ -32,16 +32,3 @@ def serialize_aws_json_1_1(value: GetSecretValueRequest) -> dict:
     if "version_stage" in value:
         out["VersionStage"] = value["version_stage"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSecretValueRequest:
-    out: GetSecretValueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("VersionId") is not None:
-        out["version_id"] = data["VersionId"]
-    if data.get("VersionStage") is not None:
-        out["version_stage"] = data["VersionStage"]
-    return out

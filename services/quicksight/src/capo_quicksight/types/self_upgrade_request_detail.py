@@ -36,41 +36,6 @@ class SelfUpgradeRequestDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfUpgradeRequestDetail) -> dict:
-    out: dict = {}
-    if "upgrade_request_id" in value:
-        out["UpgradeRequestId"] = value["upgrade_request_id"]
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    if "original_role" in value:
-        import capo_quicksight.types.user_role
-
-        out["OriginalRole"] = capo_quicksight.types.user_role.serialize_json(
-            value["original_role"]
-        )
-    if "requested_role" in value:
-        import capo_quicksight.types.user_role
-
-        out["RequestedRole"] = capo_quicksight.types.user_role.serialize_json(
-            value["requested_role"]
-        )
-    if "request_note" in value:
-        out["RequestNote"] = value["request_note"]
-    out["CreationTime"] = value.get("creation_time", 0)
-    if "request_status" in value:
-        import capo_quicksight.types.self_upgrade_request_status
-
-        out["RequestStatus"] = (
-            capo_quicksight.types.self_upgrade_request_status.serialize_json(
-                value["request_status"]
-            )
-        )
-    out["lastUpdateAttemptTime"] = value.get("last_update_attempt_time", 0)
-    if "last_update_failure_reason" in value:
-        out["lastUpdateFailureReason"] = value["last_update_failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> SelfUpgradeRequestDetail:
     out: SelfUpgradeRequestDetail = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeRequestId") is not None:

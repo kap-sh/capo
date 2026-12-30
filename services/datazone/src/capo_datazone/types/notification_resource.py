@@ -18,19 +18,6 @@ class NotificationResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationResource) -> dict:
-    out: dict = {}
-    import capo_datazone.types.notification_resource_type
-
-    out["type"] = capo_datazone.types.notification_resource_type.serialize_json(
-        value["type"]
-    )
-    out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationResource:
     out: NotificationResource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

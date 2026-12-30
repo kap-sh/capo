@@ -19,21 +19,6 @@ class ListMonitorEvaluationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMonitorEvaluationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "predictor_monitor_evaluations" in value:
-        import capo_forecast.types.predictor_monitor_evaluations
-
-        out["PredictorMonitorEvaluations"] = (
-            capo_forecast.types.predictor_monitor_evaluations.serialize_aws_json_1_1(
-                value["predictor_monitor_evaluations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMonitorEvaluationsResponse:
     out: ListMonitorEvaluationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -21,22 +21,6 @@ class PendingMaintenanceActionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PendingMaintenanceActionsMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "pending_maintenance_actions" in value:
-        import capo_rds.types.pending_maintenance_actions
-
-        capo_rds.types.pending_maintenance_actions.serialize_query(
-            value["pending_maintenance_actions"],
-            pairs,
-            f"{key_prefix}PendingMaintenanceActions",
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> PendingMaintenanceActionsMessage:
     out: PendingMaintenanceActionsMessage = {}  # type: ignore[typeddict-item]
     child_pending_maintenance_actions = el.find("PendingMaintenanceActions")

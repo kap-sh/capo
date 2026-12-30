@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bcmpricingcalculator#ListUsageFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ListUsageFilterName: TypeAlias = Literal[
     "USAGE_ACCOUNT_ID",
@@ -20,7 +20,3 @@ ListUsageFilterName: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: ListUsageFilterName) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> ListUsageFilterName:
-    return cast(ListUsageFilterName, data)

@@ -19,21 +19,6 @@ class ListDetectMitigationActionsTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDetectMitigationActionsTasksResponse) -> dict:
-    out: dict = {}
-    if "tasks" in value:
-        import capo_iot.types.detect_mitigation_actions_task_summary_list
-
-        out["tasks"] = (
-            capo_iot.types.detect_mitigation_actions_task_summary_list.serialize_json(
-                value["tasks"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDetectMitigationActionsTasksResponse:
     out: ListDetectMitigationActionsTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:

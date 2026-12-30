@@ -10,12 +10,6 @@ class ContinueUpdateRollbackOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ContinueUpdateRollbackOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> ContinueUpdateRollbackOutput:
     out: ContinueUpdateRollbackOutput = {}  # type: ignore[typeddict-item]
     return out

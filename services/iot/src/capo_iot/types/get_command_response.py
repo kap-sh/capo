@@ -58,61 +58,6 @@ class GetCommandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCommandResponse) -> dict:
-    out: dict = {}
-    if "command_id" in value:
-        out["commandId"] = value["command_id"]
-    if "command_arn" in value:
-        out["commandArn"] = value["command_arn"]
-    if "namespace" in value:
-        import capo_iot.types.command_namespace
-
-        out["namespace"] = capo_iot.types.command_namespace.serialize_json(
-            value["namespace"]
-        )
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "mandatory_parameters" in value:
-        import capo_iot.types.command_parameter_list
-
-        out["mandatoryParameters"] = (
-            capo_iot.types.command_parameter_list.serialize_json(
-                value["mandatory_parameters"]
-            )
-        )
-    if "payload" in value:
-        import capo_iot.types.command_payload
-
-        out["payload"] = capo_iot.types.command_payload.serialize_json(value["payload"])
-    if "payload_template" in value:
-        out["payloadTemplate"] = value["payload_template"]
-    if "preprocessor" in value:
-        import capo_iot.types.command_preprocessor
-
-        out["preprocessor"] = capo_iot.types.command_preprocessor.serialize_json(
-            value["preprocessor"]
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "created_at" in value:
-        import capo_iot.types.date_type
-
-        out["createdAt"] = capo_iot.types.date_type.serialize_json(value["created_at"])
-    if "last_updated_at" in value:
-        import capo_iot.types.date_type
-
-        out["lastUpdatedAt"] = capo_iot.types.date_type.serialize_json(
-            value["last_updated_at"]
-        )
-    if "deprecated" in value:
-        out["deprecated"] = value["deprecated"]
-    if "pending_deletion" in value:
-        out["pendingDeletion"] = value["pending_deletion"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetCommandResponse:
     out: GetCommandResponse = {}  # type: ignore[typeddict-item]
     if data.get("commandId") is not None:

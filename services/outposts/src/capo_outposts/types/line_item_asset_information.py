@@ -17,19 +17,6 @@ class LineItemAssetInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineItemAssetInformation) -> dict:
-    out: dict = {}
-    if "asset_id" in value:
-        out["AssetId"] = value["asset_id"]
-    if "mac_address_list" in value:
-        import capo_outposts.types.mac_address_list
-
-        out["MacAddressList"] = capo_outposts.types.mac_address_list.serialize_json(
-            value["mac_address_list"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LineItemAssetInformation:
     out: LineItemAssetInformation = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:

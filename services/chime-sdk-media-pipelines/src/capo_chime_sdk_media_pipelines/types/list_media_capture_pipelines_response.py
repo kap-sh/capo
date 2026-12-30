@@ -19,21 +19,6 @@ class ListMediaCapturePipelinesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMediaCapturePipelinesResponse) -> dict:
-    out: dict = {}
-    if "media_capture_pipelines" in value:
-        import capo_chime_sdk_media_pipelines.types.media_capture_pipeline_summary_list
-
-        out["MediaCapturePipelines"] = (
-            capo_chime_sdk_media_pipelines.types.media_capture_pipeline_summary_list.serialize_json(
-                value["media_capture_pipelines"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMediaCapturePipelinesResponse:
     out: ListMediaCapturePipelinesResponse = {}  # type: ignore[typeddict-item]
     if data.get("MediaCapturePipelines") is not None:

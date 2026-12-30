@@ -40,67 +40,6 @@ class SavingsPlansPurchaseRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansPurchaseRecommendation) -> dict:
-    out: dict = {}
-    if "account_scope" in value:
-        import capo_cost_explorer.types.account_scope
-
-        out["AccountScope"] = (
-            capo_cost_explorer.types.account_scope.serialize_aws_json_1_1(
-                value["account_scope"]
-            )
-        )
-    if "savings_plans_type" in value:
-        import capo_cost_explorer.types.supported_savings_plans_type
-
-        out["SavingsPlansType"] = (
-            capo_cost_explorer.types.supported_savings_plans_type.serialize_aws_json_1_1(
-                value["savings_plans_type"]
-            )
-        )
-    if "term_in_years" in value:
-        import capo_cost_explorer.types.term_in_years
-
-        out["TermInYears"] = (
-            capo_cost_explorer.types.term_in_years.serialize_aws_json_1_1(
-                value["term_in_years"]
-            )
-        )
-    if "payment_option" in value:
-        import capo_cost_explorer.types.payment_option
-
-        out["PaymentOption"] = (
-            capo_cost_explorer.types.payment_option.serialize_aws_json_1_1(
-                value["payment_option"]
-            )
-        )
-    if "lookback_period_in_days" in value:
-        import capo_cost_explorer.types.lookback_period_in_days
-
-        out["LookbackPeriodInDays"] = (
-            capo_cost_explorer.types.lookback_period_in_days.serialize_aws_json_1_1(
-                value["lookback_period_in_days"]
-            )
-        )
-    if "savings_plans_purchase_recommendation_details" in value:
-        import capo_cost_explorer.types.savings_plans_purchase_recommendation_detail_list
-
-        out["SavingsPlansPurchaseRecommendationDetails"] = (
-            capo_cost_explorer.types.savings_plans_purchase_recommendation_detail_list.serialize_aws_json_1_1(
-                value["savings_plans_purchase_recommendation_details"]
-            )
-        )
-    if "savings_plans_purchase_recommendation_summary" in value:
-        import capo_cost_explorer.types.savings_plans_purchase_recommendation_summary
-
-        out["SavingsPlansPurchaseRecommendationSummary"] = (
-            capo_cost_explorer.types.savings_plans_purchase_recommendation_summary.serialize_aws_json_1_1(
-                value["savings_plans_purchase_recommendation_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseRecommendation:
     out: SavingsPlansPurchaseRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("AccountScope") is not None:

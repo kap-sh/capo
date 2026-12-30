@@ -11,9 +11,5 @@ Verdict: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Verdict) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> Verdict:
     return cast(Verdict, data)

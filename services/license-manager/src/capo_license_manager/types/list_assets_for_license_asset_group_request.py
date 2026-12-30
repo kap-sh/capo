@@ -30,20 +30,3 @@ def serialize_aws_json_1_1(value: ListAssetsForLicenseAssetGroupRequest) -> dict
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAssetsForLicenseAssetGroupRequest:
-    out: ListAssetsForLicenseAssetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseAssetGroupArn") is not None:
-        out["license_asset_group_arn"] = data["LicenseAssetGroupArn"]
-    else:
-        out["license_asset_group_arn"] = ""
-    if data.get("AssetType") is not None:
-        out["asset_type"] = data["AssetType"]
-    else:
-        out["asset_type"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -16,19 +16,6 @@ class CreateSlackChannelConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSlackChannelConfigurationResult) -> dict:
-    out: dict = {}
-    if "channel_configuration" in value:
-        import capo_chatbot.types.slack_channel_configuration
-
-        out["ChannelConfiguration"] = (
-            capo_chatbot.types.slack_channel_configuration.serialize_json(
-                value["channel_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSlackChannelConfigurationResult:
     out: CreateSlackChannelConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("ChannelConfiguration") is not None:

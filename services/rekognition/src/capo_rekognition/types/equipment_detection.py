@@ -27,43 +27,6 @@ class EquipmentDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EquipmentDetection) -> dict:
-    out: dict = {}
-    if "bounding_box" in value:
-        import capo_rekognition.types.bounding_box
-
-        out["BoundingBox"] = capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
-        )
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "type" in value:
-        import capo_rekognition.types.protective_equipment_type
-
-        out["Type"] = (
-            capo_rekognition.types.protective_equipment_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "covers_body_part" in value:
-        import capo_rekognition.types.covers_body_part
-
-        out["CoversBodyPart"] = (
-            capo_rekognition.types.covers_body_part.serialize_aws_json_1_1(
-                value["covers_body_part"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EquipmentDetection:
     out: EquipmentDetection = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:

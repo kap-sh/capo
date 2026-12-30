@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_context.errors import DeserializationError, SerializationError
+from capo_context.errors import SerializationError
 from capo_context.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -59,27 +59,3 @@ def serialize_cbor(value: FilterValue) -> dict:
         }
     else:
         raise SerializationError("FilterValue: no variant present")
-
-
-def deserialize_cbor(data: dict) -> FilterValue:
-    if data.get("stringValue") is not None:
-        return {"stringValue": data["stringValue"]}
-    elif data.get("numberValue") is not None:
-        return {"numberValue": float(data["numberValue"])}
-    elif data.get("booleanValue") is not None:
-        return {"booleanValue": data["booleanValue"]}
-    elif data.get("stringListValue") is not None:
-        import capo_context.types.filter_string_list_value
-
-        return {
-            "stringListValue": capo_context.types.filter_string_list_value.deserialize_cbor(
-                data["stringListValue"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("FilterValue: no recognized variant key")

@@ -18,17 +18,6 @@ class DescribeEventBusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventBusResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEventBusResponse:
     out: DescribeEventBusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

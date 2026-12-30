@@ -27,37 +27,6 @@ class BatchIsAuthorizedWithTokenOutputItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchIsAuthorizedWithTokenOutputItem) -> dict:
-    out: dict = {}
-    import capo_verifiedpermissions.types.batch_is_authorized_with_token_input_item
-
-    out["request"] = (
-        capo_verifiedpermissions.types.batch_is_authorized_with_token_input_item.serialize_aws_json_1_0(
-            value["request"]
-        )
-    )
-    import capo_verifiedpermissions.types.decision
-
-    out["decision"] = capo_verifiedpermissions.types.decision.serialize_aws_json_1_0(
-        value["decision"]
-    )
-    import capo_verifiedpermissions.types.determining_policy_list
-
-    out["determiningPolicies"] = (
-        capo_verifiedpermissions.types.determining_policy_list.serialize_aws_json_1_0(
-            value["determining_policies"]
-        )
-    )
-    import capo_verifiedpermissions.types.evaluation_error_list
-
-    out["errors"] = (
-        capo_verifiedpermissions.types.evaluation_error_list.serialize_aws_json_1_0(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedWithTokenOutputItem:
     out: BatchIsAuthorizedWithTokenOutputItem = {}  # type: ignore[typeddict-item]
     if data.get("request") is not None:

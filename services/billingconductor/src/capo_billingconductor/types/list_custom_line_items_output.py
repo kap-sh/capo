@@ -19,21 +19,6 @@ class ListCustomLineItemsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomLineItemsOutput) -> dict:
-    out: dict = {}
-    if "custom_line_items" in value:
-        import capo_billingconductor.types.custom_line_item_list
-
-        out["CustomLineItems"] = (
-            capo_billingconductor.types.custom_line_item_list.serialize_json(
-                value["custom_line_items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCustomLineItemsOutput:
     out: ListCustomLineItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CustomLineItems") is not None:

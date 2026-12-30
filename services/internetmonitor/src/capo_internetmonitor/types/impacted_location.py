@@ -51,69 +51,6 @@ class ImpactedLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImpactedLocation) -> dict:
-    out: dict = {}
-    out["ASName"] = value["as_name"]
-    out["ASNumber"] = value["as_number"]
-    out["Country"] = value["country"]
-    if "subdivision" in value:
-        out["Subdivision"] = value["subdivision"]
-    if "metro" in value:
-        out["Metro"] = value["metro"]
-    if "city" in value:
-        out["City"] = value["city"]
-    if "latitude" in value:
-        out["Latitude"] = (
-            "NaN"
-            if value["latitude"] != value["latitude"]
-            else "Infinity"
-            if value["latitude"] == float("inf")
-            else "-Infinity"
-            if value["latitude"] == float("-inf")
-            else value["latitude"]
-        )
-    if "longitude" in value:
-        out["Longitude"] = (
-            "NaN"
-            if value["longitude"] != value["longitude"]
-            else "Infinity"
-            if value["longitude"] == float("inf")
-            else "-Infinity"
-            if value["longitude"] == float("-inf")
-            else value["longitude"]
-        )
-    if "country_code" in value:
-        out["CountryCode"] = value["country_code"]
-    if "subdivision_code" in value:
-        out["SubdivisionCode"] = value["subdivision_code"]
-    if "service_location" in value:
-        out["ServiceLocation"] = value["service_location"]
-    out["Status"] = value["status"]
-    if "caused_by" in value:
-        import capo_internetmonitor.types.network_impairment
-
-        out["CausedBy"] = capo_internetmonitor.types.network_impairment.serialize_json(
-            value["caused_by"]
-        )
-    if "internet_health" in value:
-        import capo_internetmonitor.types.internet_health
-
-        out["InternetHealth"] = (
-            capo_internetmonitor.types.internet_health.serialize_json(
-                value["internet_health"]
-            )
-        )
-    if "ipv4_prefixes" in value:
-        import capo_internetmonitor.types.ipv4_prefix_list
-
-        out["Ipv4Prefixes"] = (
-            capo_internetmonitor.types.ipv4_prefix_list.serialize_json(
-                value["ipv4_prefixes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImpactedLocation:
     out: ImpactedLocation = {}  # type: ignore[typeddict-item]
     if data.get("ASName") is not None:

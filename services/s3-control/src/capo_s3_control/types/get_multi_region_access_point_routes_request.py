@@ -23,13 +23,3 @@ def serialize_xml(
     value: GetMultiRegionAccessPointRoutesRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetMultiRegionAccessPointRoutesRequest:
-    out: GetMultiRegionAccessPointRoutesRequest = {}  # type: ignore[typeddict-item]
-    child_mrap = el.find("Mrap")
-    if child_mrap is not None:
-        out["mrap"] = str(child_mrap.text or "")
-    else:
-        out["mrap"] = ""
-    return out

@@ -17,13 +17,6 @@ class DeleteTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteTypeResponse) -> dict:
-    out: dict = {}
-    out["keyspaceArn"] = value["keyspace_arn"]
-    out["typeName"] = value["type_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteTypeResponse:
     out: DeleteTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceArn") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteTypeResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteTypeResponse) -> dict:
-    out: dict = {}
-    out["keyspaceArn"] = value["keyspace_arn"]
-    out["typeName"] = value["type_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteTypeResponse:
     out: DeleteTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceArn") is not None:

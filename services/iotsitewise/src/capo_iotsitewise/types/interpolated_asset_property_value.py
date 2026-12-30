@@ -17,19 +17,6 @@ class InterpolatedAssetPropertyValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterpolatedAssetPropertyValue) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.time_in_nanos
-
-    out["timestamp"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
-        value["timestamp"]
-    )
-    import capo_iotsitewise.types.variant
-
-    out["value"] = capo_iotsitewise.types.variant.serialize_json(value["value"])
-    return out
-
-
 def deserialize_json(data: dict) -> InterpolatedAssetPropertyValue:
     out: InterpolatedAssetPropertyValue = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:

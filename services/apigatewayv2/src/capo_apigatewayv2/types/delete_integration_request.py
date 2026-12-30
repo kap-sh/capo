@@ -19,16 +19,3 @@ class DeleteIntegrationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteIntegrationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteIntegrationRequest:
-    out: DeleteIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiId") is not None:
-        out["api_id"] = data["ApiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("IntegrationId") is not None:
-        out["integration_id"] = data["IntegrationId"]
-    else:
-        out["integration_id"] = ""
-    return out

@@ -11,15 +11,6 @@ CustomerAgreementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerAgreementList) -> list:
-    import capo_artifact.types.customer_agreement_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_artifact.types.customer_agreement_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CustomerAgreementList:
     import capo_artifact.types.customer_agreement_summary
 

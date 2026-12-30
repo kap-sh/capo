@@ -32,37 +32,6 @@ class LambdaFunctionMemoryRecommendationOption(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaFunctionMemoryRecommendationOption) -> dict:
-    out: dict = {}
-    out["rank"] = value.get("rank", 0)
-    out["memorySize"] = value.get("memory_size", 0)
-    if "projected_utilization_metrics" in value:
-        import capo_compute_optimizer.types.lambda_function_memory_projected_metrics
-
-        out["projectedUtilizationMetrics"] = (
-            capo_compute_optimizer.types.lambda_function_memory_projected_metrics.serialize_aws_json_1_0(
-                value["projected_utilization_metrics"]
-            )
-        )
-    if "savings_opportunity" in value:
-        import capo_compute_optimizer.types.savings_opportunity
-
-        out["savingsOpportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.serialize_aws_json_1_0(
-                value["savings_opportunity"]
-            )
-        )
-    if "savings_opportunity_after_discounts" in value:
-        import capo_compute_optimizer.types.lambda_savings_opportunity_after_discounts
-
-        out["savingsOpportunityAfterDiscounts"] = (
-            capo_compute_optimizer.types.lambda_savings_opportunity_after_discounts.serialize_aws_json_1_0(
-                value["savings_opportunity_after_discounts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionMemoryRecommendationOption:
     out: LambdaFunctionMemoryRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("rank") is not None:
@@ -101,37 +70,6 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionMemoryRecommendationOp
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaFunctionMemoryRecommendationOption) -> dict:
-    out: dict = {}
-    out["rank"] = value.get("rank", 0)
-    out["memorySize"] = value.get("memory_size", 0)
-    if "projected_utilization_metrics" in value:
-        import capo_compute_optimizer.types.lambda_function_memory_projected_metrics
-
-        out["projectedUtilizationMetrics"] = (
-            capo_compute_optimizer.types.lambda_function_memory_projected_metrics.serialize_cbor(
-                value["projected_utilization_metrics"]
-            )
-        )
-    if "savings_opportunity" in value:
-        import capo_compute_optimizer.types.savings_opportunity
-
-        out["savingsOpportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.serialize_cbor(
-                value["savings_opportunity"]
-            )
-        )
-    if "savings_opportunity_after_discounts" in value:
-        import capo_compute_optimizer.types.lambda_savings_opportunity_after_discounts
-
-        out["savingsOpportunityAfterDiscounts"] = (
-            capo_compute_optimizer.types.lambda_savings_opportunity_after_discounts.serialize_cbor(
-                value["savings_opportunity_after_discounts"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LambdaFunctionMemoryRecommendationOption:
     out: LambdaFunctionMemoryRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("rank") is not None:

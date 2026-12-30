@@ -23,22 +23,6 @@ class ArraySetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArraySetting) -> dict:
-    out: dict = {}
-    if "min_length" in value:
-        out["minLength"] = value["min_length"]
-    if "max_length" in value:
-        out["maxLength"] = value["max_length"]
-    import capo_cloudextensions.types.setting_definition
-
-    out["itemDefinition"] = (
-        capo_cloudextensions.types.setting_definition.serialize_json(
-            value["item_definition"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ArraySetting:
     out: ArraySetting = {}  # type: ignore[typeddict-item]
     if data.get("minLength") is not None:

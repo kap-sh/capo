@@ -33,18 +33,3 @@ def serialize_json(value: UpdateGeofenceCollectionRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGeofenceCollectionRequest:
-    out: UpdateGeofenceCollectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionName") is not None:
-        out["collection_name"] = data["CollectionName"]
-    else:
-        out["collection_name"] = ""
-    if data.get("PricingPlan") is not None:
-        out["pricing_plan"] = data["PricingPlan"]
-    if data.get("PricingPlanDataSource") is not None:
-        out["pricing_plan_data_source"] = data["PricingPlanDataSource"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

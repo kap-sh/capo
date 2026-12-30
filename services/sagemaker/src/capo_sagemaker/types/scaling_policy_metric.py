@@ -16,15 +16,6 @@ class ScalingPolicyMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingPolicyMetric) -> dict:
-    out: dict = {}
-    if "invocations_per_instance" in value:
-        out["InvocationsPerInstance"] = value["invocations_per_instance"]
-    if "model_latency" in value:
-        out["ModelLatency"] = value["model_latency"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScalingPolicyMetric:
     out: ScalingPolicyMetric = {}  # type: ignore[typeddict-item]
     if data.get("InvocationsPerInstance") is not None:

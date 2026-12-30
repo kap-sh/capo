@@ -36,31 +36,6 @@ def serialize_aws_json_1_1(value: UntagResourcesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UntagResourcesInput:
-    out: UntagResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARNList") is not None:
-        import capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag
-
-        out["resource_arn_list"] = (
-            capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag.deserialize_aws_json_1_1(
-                data["ResourceARNList"]
-            )
-        )
-    else:
-        out["resource_arn_list"] = []
-    if data.get("TagKeys") is not None:
-        import capo_resource_groups_tagging_api.types.tag_key_list_for_untag
-
-        out["tag_keys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list_for_untag.deserialize_aws_json_1_1(
-                data["TagKeys"]
-            )
-        )
-    else:
-        out["tag_keys"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UntagResourcesInput) -> dict:
     out: dict = {}
@@ -78,29 +53,4 @@ def serialize_cbor(value: UntagResourcesInput) -> dict:
             value["tag_keys"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UntagResourcesInput:
-    out: UntagResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARNList") is not None:
-        import capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag
-
-        out["resource_arn_list"] = (
-            capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag.deserialize_cbor(
-                data["ResourceARNList"]
-            )
-        )
-    else:
-        out["resource_arn_list"] = []
-    if data.get("TagKeys") is not None:
-        import capo_resource_groups_tagging_api.types.tag_key_list_for_untag
-
-        out["tag_keys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list_for_untag.deserialize_cbor(
-                data["TagKeys"]
-            )
-        )
-    else:
-        out["tag_keys"] = []
     return out

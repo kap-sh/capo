@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetRelationalDatabaseParametersRequest) -> dic
     if "page_token" in value:
         out["pageToken"] = value["page_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseParametersRequest:
-    out: GetRelationalDatabaseParametersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("relationalDatabaseName") is not None:
-        out["relational_database_name"] = data["relationalDatabaseName"]
-    else:
-        out["relational_database_name"] = ""
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    return out

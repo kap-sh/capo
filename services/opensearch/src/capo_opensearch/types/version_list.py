@@ -9,9 +9,5 @@ VersionList: TypeAlias = list["capo_opensearch.types.version_string.VersionStrin
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> VersionList:
     return [item for item in data if item is not None]

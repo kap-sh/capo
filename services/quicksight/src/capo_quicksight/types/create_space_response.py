@@ -19,16 +19,6 @@ class CreateSpaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSpaceResponse) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    if "space_arn" in value:
-        out["spaceArn"] = value["space_arn"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSpaceResponse:
     out: CreateSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

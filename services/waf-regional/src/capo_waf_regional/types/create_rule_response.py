@@ -17,17 +17,6 @@ class CreateRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRuleResponse) -> dict:
-    out: dict = {}
-    if "rule" in value:
-        import capo_waf_regional.types.rule
-
-        out["Rule"] = capo_waf_regional.types.rule.serialize_aws_json_1_1(value["rule"])
-    if "change_token" in value:
-        out["ChangeToken"] = value["change_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateRuleResponse:
     out: CreateRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rule") is not None:

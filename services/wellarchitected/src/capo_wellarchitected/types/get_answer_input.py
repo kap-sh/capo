@@ -24,22 +24,3 @@ class GetAnswerInput(TypedDict, closed=True):
 def serialize_json(value: GetAnswerInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAnswerInput:
-    out: GetAnswerInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkloadId") is not None:
-        out["workload_id"] = data["WorkloadId"]
-    else:
-        out["workload_id"] = ""
-    if data.get("LensAlias") is not None:
-        out["lens_alias"] = data["LensAlias"]
-    else:
-        out["lens_alias"] = ""
-    if data.get("QuestionId") is not None:
-        out["question_id"] = data["QuestionId"]
-    else:
-        out["question_id"] = ""
-    if data.get("MilestoneNumber") is not None:
-        out["milestone_number"] = data["MilestoneNumber"]
-    return out

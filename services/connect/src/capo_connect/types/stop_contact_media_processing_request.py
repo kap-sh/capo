@@ -24,12 +24,3 @@ def serialize_json(value: StopContactMediaProcessingRequest) -> dict:
     if "contact_id" in value:
         out["ContactId"] = value["contact_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StopContactMediaProcessingRequest:
-    out: StopContactMediaProcessingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    return out

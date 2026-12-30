@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: CancelPointInTimeRecoveryRequest) -> dict:
     out["UserPoolId"] = value["user_pool_id"]
     out["RestoreId"] = value["restore_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelPointInTimeRecoveryRequest:
-    out: CancelPointInTimeRecoveryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("RestoreId") is not None:
-        out["restore_id"] = data["RestoreId"]
-    else:
-        out["restore_id"] = ""
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.finspace#KxClusterCodeDeploymentStrategy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 KxClusterCodeDeploymentStrategy: TypeAlias = Literal[
     "NO_RESTART",
@@ -12,7 +12,3 @@ KxClusterCodeDeploymentStrategy: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: KxClusterCodeDeploymentStrategy) -> str:
     return value
-
-
-def deserialize_json(data: str) -> KxClusterCodeDeploymentStrategy:
-    return cast(KxClusterCodeDeploymentStrategy, data)

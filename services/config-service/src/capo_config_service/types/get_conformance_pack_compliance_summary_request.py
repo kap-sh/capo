@@ -34,22 +34,3 @@ def serialize_aws_json_1_1(value: GetConformancePackComplianceSummaryRequest) ->
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetConformancePackComplianceSummaryRequest:
-    out: GetConformancePackComplianceSummaryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConformancePackNames") is not None:
-        import capo_config_service.types.conformance_pack_names_to_summarize_list
-
-        out["conformance_pack_names"] = (
-            capo_config_service.types.conformance_pack_names_to_summarize_list.deserialize_aws_json_1_1(
-                data["ConformancePackNames"]
-            )
-        )
-    else:
-        out["conformance_pack_names"] = []
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

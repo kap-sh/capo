@@ -21,23 +21,6 @@ class InstanceSnapshotInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceSnapshotInfo) -> dict:
-    out: dict = {}
-    if "from_bundle_id" in value:
-        out["fromBundleId"] = value["from_bundle_id"]
-    if "from_blueprint_id" in value:
-        out["fromBlueprintId"] = value["from_blueprint_id"]
-    if "from_disk_info" in value:
-        import capo_lightsail.types.disk_info_list
-
-        out["fromDiskInfo"] = (
-            capo_lightsail.types.disk_info_list.serialize_aws_json_1_1(
-                value["from_disk_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceSnapshotInfo:
     out: InstanceSnapshotInfo = {}  # type: ignore[typeddict-item]
     if data.get("fromBundleId") is not None:

@@ -25,23 +25,6 @@ class S3SynchronizedSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3SynchronizedSource) -> dict:
-    out: dict = {}
-    out["url"] = value["url"]
-    import capo_agent_registry_control.types.date_timestamp
-
-    out["synchronizedAt"] = (
-        capo_agent_registry_control.types.date_timestamp.serialize_json(
-            value["synchronized_at"]
-        )
-    )
-    if "version_id" in value:
-        out["versionId"] = value["version_id"]
-    if "e_tag" in value:
-        out["eTag"] = value["e_tag"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3SynchronizedSource:
     out: S3SynchronizedSource = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:

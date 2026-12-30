@@ -42,26 +42,3 @@ def serialize_json(value: GetCisScanReportRequest) -> dict:
             value["report_format"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetCisScanReportRequest:
-    out: GetCisScanReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanArn") is not None:
-        out["scan_arn"] = data["scanArn"]
-    else:
-        out["scan_arn"] = ""
-    if data.get("targetAccounts") is not None:
-        import capo_inspector2.types.report_target_accounts
-
-        out["target_accounts"] = (
-            capo_inspector2.types.report_target_accounts.deserialize_json(
-                data["targetAccounts"]
-            )
-        )
-    if data.get("reportFormat") is not None:
-        import capo_inspector2.types.cis_report_format
-
-        out["report_format"] = capo_inspector2.types.cis_report_format.deserialize_json(
-            data["reportFormat"]
-        )
-    return out

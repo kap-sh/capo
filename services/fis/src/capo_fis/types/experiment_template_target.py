@@ -37,43 +37,6 @@ class ExperimentTemplateTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTemplateTarget) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "resource_arns" in value:
-        import capo_fis.types.resource_arn_list
-
-        out["resourceArns"] = capo_fis.types.resource_arn_list.serialize_json(
-            value["resource_arns"]
-        )
-    if "resource_tags" in value:
-        import capo_fis.types.tag_map
-
-        out["resourceTags"] = capo_fis.types.tag_map.serialize_json(
-            value["resource_tags"]
-        )
-    if "filters" in value:
-        import capo_fis.types.experiment_template_target_filter_list
-
-        out["filters"] = (
-            capo_fis.types.experiment_template_target_filter_list.serialize_json(
-                value["filters"]
-            )
-        )
-    if "selection_mode" in value:
-        out["selectionMode"] = value["selection_mode"]
-    if "parameters" in value:
-        import capo_fis.types.experiment_template_target_parameter_map
-
-        out["parameters"] = (
-            capo_fis.types.experiment_template_target_parameter_map.serialize_json(
-                value["parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentTemplateTarget:
     out: ExperimentTemplateTarget = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

@@ -30,25 +30,6 @@ class UpdateThemeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThemeResponse) -> dict:
-    out: dict = {}
-    if "theme_id" in value:
-        out["ThemeId"] = value["theme_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "version_arn" in value:
-        out["VersionArn"] = value["version_arn"]
-    if "creation_status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["CreationStatus"] = capo_quicksight.types.resource_status.serialize_json(
-            value["creation_status"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateThemeResponse:
     out: UpdateThemeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ThemeId") is not None:

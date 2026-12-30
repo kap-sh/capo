@@ -41,49 +41,6 @@ class GetSecurityRequirementPackOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSecurityRequirementPackOutput) -> dict:
-    out: dict = {}
-    out["packId"] = value["pack_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "vendor_name" in value:
-        out["vendorName"] = value["vendor_name"]
-    import capo_securityagent.types.management_type
-
-    out["managementType"] = capo_securityagent.types.management_type.serialize_json(
-        value["management_type"]
-    )
-    import capo_securityagent.types.security_requirement_pack_status
-
-    out["status"] = (
-        capo_securityagent.types.security_requirement_pack_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "import_status" in value:
-        import capo_securityagent.types.security_requirement_pack_import_status
-
-        out["importStatus"] = (
-            capo_securityagent.types.security_requirement_pack_import_status.serialize_json(
-                value["import_status"]
-            )
-        )
-    import capo_securityagent._protocol.serialize
-
-    out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_securityagent._protocol.serialize
-
-    out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSecurityRequirementPackOutput:
     out: GetSecurityRequirementPackOutput = {}  # type: ignore[typeddict-item]
     if data.get("packId") is not None:

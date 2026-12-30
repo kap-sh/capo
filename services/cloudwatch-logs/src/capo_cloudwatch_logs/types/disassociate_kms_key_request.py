@@ -28,12 +28,3 @@ def serialize_aws_json_1_1(value: DisassociateKmsKeyRequest) -> dict:
     if "resource_identifier" in value:
         out["resourceIdentifier"] = value["resource_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisassociateKmsKeyRequest:
-    out: DisassociateKmsKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    if data.get("resourceIdentifier") is not None:
-        out["resource_identifier"] = data["resourceIdentifier"]
-    return out

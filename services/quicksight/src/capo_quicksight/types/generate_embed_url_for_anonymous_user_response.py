@@ -23,14 +23,6 @@ class GenerateEmbedUrlForAnonymousUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateEmbedUrlForAnonymousUserResponse) -> dict:
-    out: dict = {}
-    out["EmbedUrl"] = value["embed_url"]
-    out["RequestId"] = value["request_id"]
-    out["AnonymousUserArn"] = value["anonymous_user_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenerateEmbedUrlForAnonymousUserResponse:
     out: GenerateEmbedUrlForAnonymousUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmbedUrl") is not None:

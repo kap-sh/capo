@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.duration_seconds_type
     import capo_sts.types.minimum_session_token_size_type
@@ -45,22 +43,3 @@ def serialize_query(
                 str(value["minimum_session_token_size"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> GetSessionTokenRequest:
-    out: GetSessionTokenRequest = {}  # type: ignore[typeddict-item]
-    child_duration_seconds = el.find("DurationSeconds")
-    if child_duration_seconds is not None:
-        out["duration_seconds"] = int(child_duration_seconds.text or "")
-    child_serial_number = el.find("SerialNumber")
-    if child_serial_number is not None:
-        out["serial_number"] = str(child_serial_number.text or "")
-    child_token_code = el.find("TokenCode")
-    if child_token_code is not None:
-        out["token_code"] = str(child_token_code.text or "")
-    child_minimum_session_token_size = el.find("MinimumSessionTokenSize")
-    if child_minimum_session_token_size is not None:
-        out["minimum_session_token_size"] = int(
-            child_minimum_session_token_size.text or ""
-        )
-    return out

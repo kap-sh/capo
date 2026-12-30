@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#ActionGroupSignature``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ActionGroupSignature: TypeAlias = Literal[
     "AMAZON.UserInput",
@@ -14,7 +14,3 @@ ActionGroupSignature: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ActionGroupSignature) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ActionGroupSignature:
-    return cast(ActionGroupSignature, data)

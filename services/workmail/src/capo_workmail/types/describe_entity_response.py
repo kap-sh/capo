@@ -22,21 +22,6 @@ class DescribeEntityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEntityResponse) -> dict:
-    out: dict = {}
-    if "entity_id" in value:
-        out["EntityId"] = value["entity_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_workmail.types.entity_type
-
-        out["Type"] = capo_workmail.types.entity_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEntityResponse:
     out: DescribeEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityId") is not None:

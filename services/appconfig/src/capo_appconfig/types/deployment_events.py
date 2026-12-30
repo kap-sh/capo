@@ -11,15 +11,6 @@ DeploymentEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentEvents) -> list:
-    import capo_appconfig.types.deployment_event
-
-    out: list = []
-    for item in value:
-        out.append(capo_appconfig.types.deployment_event.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DeploymentEvents:
     import capo_appconfig.types.deployment_event
 

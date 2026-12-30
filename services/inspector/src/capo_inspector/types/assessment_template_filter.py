@@ -43,26 +43,3 @@ def serialize_aws_json_1_1(value: AssessmentTemplateFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssessmentTemplateFilter:
-    out: AssessmentTemplateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("namePattern") is not None:
-        out["name_pattern"] = data["namePattern"]
-    if data.get("durationRange") is not None:
-        import capo_inspector.types.duration_range
-
-        out["duration_range"] = (
-            capo_inspector.types.duration_range.deserialize_aws_json_1_1(
-                data["durationRange"]
-            )
-        )
-    if data.get("rulesPackageArns") is not None:
-        import capo_inspector.types.filter_rules_package_arn_list
-
-        out["rules_package_arns"] = (
-            capo_inspector.types.filter_rules_package_arn_list.deserialize_aws_json_1_1(
-                data["rulesPackageArns"]
-            )
-        )
-    return out

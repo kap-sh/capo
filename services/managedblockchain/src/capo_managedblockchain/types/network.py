@@ -55,61 +55,6 @@ class Network(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Network) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "framework" in value:
-        import capo_managedblockchain.types.framework
-
-        out["Framework"] = capo_managedblockchain.types.framework.serialize_json(
-            value["framework"]
-        )
-    if "framework_version" in value:
-        out["FrameworkVersion"] = value["framework_version"]
-    if "framework_attributes" in value:
-        import capo_managedblockchain.types.network_framework_attributes
-
-        out["FrameworkAttributes"] = (
-            capo_managedblockchain.types.network_framework_attributes.serialize_json(
-                value["framework_attributes"]
-            )
-        )
-    if "vpc_endpoint_service_name" in value:
-        out["VpcEndpointServiceName"] = value["vpc_endpoint_service_name"]
-    if "voting_policy" in value:
-        import capo_managedblockchain.types.voting_policy
-
-        out["VotingPolicy"] = capo_managedblockchain.types.voting_policy.serialize_json(
-            value["voting_policy"]
-        )
-    if "status" in value:
-        import capo_managedblockchain.types.network_status
-
-        out["Status"] = capo_managedblockchain.types.network_status.serialize_json(
-            value["status"]
-        )
-    if "creation_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["CreationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "tags" in value:
-        import capo_managedblockchain.types.output_tag_map
-
-        out["Tags"] = capo_managedblockchain.types.output_tag_map.serialize_json(
-            value["tags"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Network:
     out: Network = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

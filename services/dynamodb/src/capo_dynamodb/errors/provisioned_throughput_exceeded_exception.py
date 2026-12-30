@@ -22,21 +22,6 @@ class ProvisionedThroughputExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProvisionedThroughputExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "throttling_reasons" in value:
-        import capo_dynamodb.types.throttling_reason_list
-
-        out["ThrottlingReasons"] = (
-            capo_dynamodb.types.throttling_reason_list.serialize_aws_json_1_0(
-                value["throttling_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProvisionedThroughputExceededException_:
     out: ProvisionedThroughputExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -16,21 +16,6 @@ class DescribeLogStreamsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLogStreamsResponse) -> dict:
-    out: dict = {}
-    if "log_streams" in value:
-        import capo_cloudwatch_logs.types.log_streams
-
-        out["logStreams"] = (
-            capo_cloudwatch_logs.types.log_streams.serialize_aws_json_1_1(
-                value["log_streams"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeLogStreamsResponse:
     out: DescribeLogStreamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("logStreams") is not None:

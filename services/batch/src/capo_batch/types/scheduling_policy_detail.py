@@ -27,31 +27,6 @@ class SchedulingPolicyDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchedulingPolicyDetail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "quota_share_policy" in value:
-        import capo_batch.types.quota_share_policy
-
-        out["quotaSharePolicy"] = capo_batch.types.quota_share_policy.serialize_json(
-            value["quota_share_policy"]
-        )
-    if "fairshare_policy" in value:
-        import capo_batch.types.fairshare_policy
-
-        out["fairsharePolicy"] = capo_batch.types.fairshare_policy.serialize_json(
-            value["fairshare_policy"]
-        )
-    if "tags" in value:
-        import capo_batch.types.tagris_tags_map
-
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> SchedulingPolicyDetail:
     out: SchedulingPolicyDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

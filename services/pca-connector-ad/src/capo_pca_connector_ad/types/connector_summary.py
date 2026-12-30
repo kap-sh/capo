@@ -43,59 +43,6 @@ class ConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "certificate_authority_arn" in value:
-        out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
-    if "certificate_enrollment_policy_server_endpoint" in value:
-        out["CertificateEnrollmentPolicyServerEndpoint"] = value[
-            "certificate_enrollment_policy_server_endpoint"
-        ]
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "vpc_information" in value:
-        import capo_pca_connector_ad.types.vpc_information
-
-        out["VpcInformation"] = (
-            capo_pca_connector_ad.types.vpc_information.serialize_json(
-                value["vpc_information"]
-            )
-        )
-    if "status" in value:
-        import capo_pca_connector_ad.types.connector_status
-
-        out["Status"] = capo_pca_connector_ad.types.connector_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        import capo_pca_connector_ad.types.connector_status_reason
-
-        out["StatusReason"] = (
-            capo_pca_connector_ad.types.connector_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    if "created_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorSummary:
     out: ConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

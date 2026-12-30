@@ -11,8 +11,3 @@ class DnsSetupMailFrom(TypedDict, closed=True):
 def serialize_json(value: DnsSetupMailFrom) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DnsSetupMailFrom:
-    out: DnsSetupMailFrom = {}  # type: ignore[typeddict-item]
-    return out

@@ -12,9 +12,5 @@ VariantStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VariantStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> VariantStatus:
     return cast(VariantStatus, data)

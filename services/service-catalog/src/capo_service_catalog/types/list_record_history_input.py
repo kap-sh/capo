@@ -59,33 +59,6 @@ def serialize_aws_json_1_1(value: ListRecordHistoryInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListRecordHistoryInput:
-    out: ListRecordHistoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("AccessLevelFilter") is not None:
-        import capo_service_catalog.types.access_level_filter
-
-        out["access_level_filter"] = (
-            capo_service_catalog.types.access_level_filter.deserialize_aws_json_1_1(
-                data["AccessLevelFilter"]
-            )
-        )
-    if data.get("SearchFilter") is not None:
-        import capo_service_catalog.types.list_record_history_search_filter
-
-        out["search_filter"] = (
-            capo_service_catalog.types.list_record_history_search_filter.deserialize_aws_json_1_1(
-                data["SearchFilter"]
-            )
-        )
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListRecordHistoryInput) -> dict:
     out: dict = {}
@@ -111,31 +84,4 @@ def serialize_cbor(value: ListRecordHistoryInput) -> dict:
         out["PageSize"] = value["page_size"]
     if "page_token" in value:
         out["PageToken"] = value["page_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListRecordHistoryInput:
-    out: ListRecordHistoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("AccessLevelFilter") is not None:
-        import capo_service_catalog.types.access_level_filter
-
-        out["access_level_filter"] = (
-            capo_service_catalog.types.access_level_filter.deserialize_cbor(
-                data["AccessLevelFilter"]
-            )
-        )
-    if data.get("SearchFilter") is not None:
-        import capo_service_catalog.types.list_record_history_search_filter
-
-        out["search_filter"] = (
-            capo_service_catalog.types.list_record_history_search_filter.deserialize_cbor(
-                data["SearchFilter"]
-            )
-        )
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
     return out

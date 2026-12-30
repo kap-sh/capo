@@ -28,26 +28,3 @@ def serialize_aws_json_1_1(value: ProvideAnomalyFeedbackRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ProvideAnomalyFeedbackRequest:
-    out: ProvideAnomalyFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AnomalyId") is not None:
-        out["anomaly_id"] = data["AnomalyId"]
-    else:
-        out["anomaly_id"] = ""
-    if data.get("Feedback") is not None:
-        import capo_cost_explorer.types.anomaly_feedback_type
-
-        out["feedback"] = (
-            capo_cost_explorer.types.anomaly_feedback_type.deserialize_aws_json_1_1(
-                data["Feedback"]
-            )
-        )
-    else:
-        import typing
-
-        out["feedback"] = typing.cast(
-            "capo_cost_explorer.types.anomaly_feedback_type.AnomalyFeedbackType", ""
-        )
-    return out

@@ -41,32 +41,6 @@ class RepositoryAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoryAggregationResponse) -> dict:
-    out: dict = {}
-    out["repository"] = value["repository"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "cloud_provider" in value:
-        out["cloudProvider"] = value["cloud_provider"]
-    if "cloud_partition" in value:
-        out["cloudPartition"] = value["cloud_partition"]
-    if "cloud_region" in value:
-        out["cloudRegion"] = value["cloud_region"]
-    if "cloud_org_id" in value:
-        out["cloudOrgId"] = value["cloud_org_id"]
-    if "cloud_account_id" in value:
-        out["cloudAccountId"] = value["cloud_account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    if "affected_images" in value:
-        out["affectedImages"] = value["affected_images"]
-    return out
-
-
 def deserialize_json(data: dict) -> RepositoryAggregationResponse:
     out: RepositoryAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("repository") is not None:

@@ -17,12 +17,3 @@ class DescribeReportPlanInput(TypedDict, closed=True):
 def serialize_json(value: DescribeReportPlanInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeReportPlanInput:
-    out: DescribeReportPlanInput = {}  # type: ignore[typeddict-item]
-    if data.get("ReportPlanName") is not None:
-        out["report_plan_name"] = data["ReportPlanName"]
-    else:
-        out["report_plan_name"] = ""
-    return out

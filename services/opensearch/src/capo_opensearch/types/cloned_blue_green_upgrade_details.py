@@ -22,27 +22,6 @@ class ClonedBlueGreenUpgradeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClonedBlueGreenUpgradeDetails) -> dict:
-    out: dict = {}
-    if "traffic_split" in value:
-        import capo_opensearch.types.traffic_percents
-
-        out["TrafficSplit"] = capo_opensearch.types.traffic_percents.serialize_json(
-            value["traffic_split"]
-        )
-    if "scheduled_action" in value:
-        import capo_opensearch.types.cloned_blue_green_scheduled_action
-
-        out["ScheduledAction"] = (
-            capo_opensearch.types.cloned_blue_green_scheduled_action.serialize_json(
-                value["scheduled_action"]
-            )
-        )
-    if "retention_in_hours" in value:
-        out["RetentionInHours"] = value["retention_in_hours"]
-    return out
-
-
 def deserialize_json(data: dict) -> ClonedBlueGreenUpgradeDetails:
     out: ClonedBlueGreenUpgradeDetails = {}  # type: ignore[typeddict-item]
     if data.get("TrafficSplit") is not None:

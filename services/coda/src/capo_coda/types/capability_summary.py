@@ -34,35 +34,6 @@ class CapabilitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilitySummary) -> dict:
-    out: dict = {}
-    out["CapabilityArn"] = value["capability_arn"]
-    import capo_coda.types.owner_type
-
-    out["OwnerType"] = capo_coda.types.owner_type.serialize_aws_json_1_0(
-        value["owner_type"]
-    )
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_coda.types.capability_type
-
-    out["Type"] = capo_coda.types.capability_type.serialize_aws_json_1_0(value["type"])
-    if "default_role_name" in value:
-        out["DefaultRoleName"] = value["default_role_name"]
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CapabilitySummary:
     out: CapabilitySummary = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityArn") is not None:

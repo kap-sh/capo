@@ -27,18 +27,3 @@ def serialize_json(value: RegisterCertificateWithoutCARequest) -> dict:
             value["status"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RegisterCertificateWithoutCARequest:
-    out: RegisterCertificateWithoutCARequest = {}  # type: ignore[typeddict-item]
-    if data.get("certificatePem") is not None:
-        out["certificate_pem"] = data["certificatePem"]
-    else:
-        out["certificate_pem"] = ""
-    if data.get("status") is not None:
-        import capo_iot.types.certificate_status
-
-        out["status"] = capo_iot.types.certificate_status.deserialize_json(
-            data["status"]
-        )
-    return out

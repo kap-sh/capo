@@ -40,41 +40,6 @@ class NotifyCodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotifyCodeConfiguration) -> dict:
-    out: dict = {}
-    out["notifyCodeConfigurationId"] = value["notify_code_configuration_id"]
-    out["notifyCodeConfigurationArn"] = value["notify_code_configuration_arn"]
-    out["notifyCodeConfigurationName"] = value["notify_code_configuration_name"]
-    if "code_configuration_parameters" in value:
-        import capo_endusermessaging.types.code_configuration_parameters
-
-        out["codeConfigurationParameters"] = (
-            capo_endusermessaging.types.code_configuration_parameters.serialize_json(
-                value["code_configuration_parameters"]
-            )
-        )
-    if "channel_parameters" in value:
-        import capo_endusermessaging.types.channel_parameters
-
-        out["channelParameters"] = (
-            capo_endusermessaging.types.channel_parameters.serialize_json(
-                value["channel_parameters"]
-            )
-        )
-    out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["createdAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["updatedAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> NotifyCodeConfiguration:
     out: NotifyCodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("notifyCodeConfigurationId") is not None:

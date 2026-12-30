@@ -35,18 +35,3 @@ def serialize_json(value: ListConfigurationPolicyAssociationsRequest) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListConfigurationPolicyAssociationsRequest:
-    out: ListConfigurationPolicyAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filters") is not None:
-        import capo_securityhub.types.association_filters
-
-        out["filters"] = capo_securityhub.types.association_filters.deserialize_json(
-            data["Filters"]
-        )
-    return out

@@ -28,27 +28,6 @@ class ControlPlaneScalingTierInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlPlaneScalingTierInfo) -> dict:
-    out: dict = {}
-    if "tier_name" in value:
-        out["tierName"] = value["tier_name"]
-    if "api_request_concurrency" in value:
-        out["apiRequestConcurrency"] = value["api_request_concurrency"]
-    if "pod_scheduling_rate_per_second" in value:
-        out["podSchedulingRatePerSecond"] = value["pod_scheduling_rate_per_second"]
-    if "cluster_database_size_gb" in value:
-        out["clusterDatabaseSizeGb"] = value["cluster_database_size_gb"]
-    if "control_plane_component_config_overrides" in value:
-        import capo_eks.types.control_plane_config_info
-
-        out["controlPlaneComponentConfigOverrides"] = (
-            capo_eks.types.control_plane_config_info.serialize_json(
-                value["control_plane_component_config_overrides"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlPlaneScalingTierInfo:
     out: ControlPlaneScalingTierInfo = {}  # type: ignore[typeddict-item]
     if data.get("tierName") is not None:

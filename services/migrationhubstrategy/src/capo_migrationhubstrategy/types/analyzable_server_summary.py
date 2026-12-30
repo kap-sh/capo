@@ -20,19 +20,6 @@ class AnalyzableServerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyzableServerSummary) -> dict:
-    out: dict = {}
-    if "hostname" in value:
-        out["hostname"] = value["hostname"]
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "source" in value:
-        out["source"] = value["source"]
-    if "vm_id" in value:
-        out["vmId"] = value["vm_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyzableServerSummary:
     out: AnalyzableServerSummary = {}  # type: ignore[typeddict-item]
     if data.get("hostname") is not None:

@@ -22,23 +22,6 @@ class BatchReplaceClusterNodesError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchReplaceClusterNodesError) -> dict:
-    out: dict = {}
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    if "error_code" in value:
-        import capo_sagemaker.types.batch_replace_cluster_nodes_error_code
-
-        out["ErrorCode"] = (
-            capo_sagemaker.types.batch_replace_cluster_nodes_error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchReplaceClusterNodesError:
     out: BatchReplaceClusterNodesError = {}  # type: ignore[typeddict-item]
     if data.get("NodeId") is not None:

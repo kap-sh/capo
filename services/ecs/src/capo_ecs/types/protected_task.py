@@ -20,20 +20,6 @@ class ProtectedTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtectedTask) -> dict:
-    out: dict = {}
-    if "task_arn" in value:
-        out["taskArn"] = value["task_arn"]
-    out["protectionEnabled"] = value.get("protection_enabled", False)
-    if "expiration_date" in value:
-        import capo_ecs.types.timestamp
-
-        out["expirationDate"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["expiration_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProtectedTask:
     out: ProtectedTask = {}  # type: ignore[typeddict-item]
     if data.get("taskArn") is not None:

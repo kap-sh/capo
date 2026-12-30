@@ -17,19 +17,6 @@ class ListQueuesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListQueuesResult) -> dict:
-    out: dict = {}
-    if "queue_urls" in value:
-        import capo_sqs.types.queue_url_list
-
-        out["QueueUrls"] = capo_sqs.types.queue_url_list.serialize_aws_json_1_0(
-            value["queue_urls"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListQueuesResult:
     out: ListQueuesResult = {}  # type: ignore[typeddict-item]
     if data.get("QueueUrls") is not None:

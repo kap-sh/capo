@@ -34,22 +34,3 @@ def serialize_aws_json_1_1(value: ListNetworkProfilesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListNetworkProfilesRequest:
-    out: ListNetworkProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("type") is not None:
-        import capo_device_farm.types.network_profile_type
-
-        out["type"] = (
-            capo_device_farm.types.network_profile_type.deserialize_aws_json_1_1(
-                data["type"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

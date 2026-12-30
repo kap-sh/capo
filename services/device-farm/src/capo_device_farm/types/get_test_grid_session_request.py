@@ -28,14 +28,3 @@ def serialize_aws_json_1_1(value: GetTestGridSessionRequest) -> dict:
     if "session_arn" in value:
         out["sessionArn"] = value["session_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetTestGridSessionRequest:
-    out: GetTestGridSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectArn") is not None:
-        out["project_arn"] = data["projectArn"]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("sessionArn") is not None:
-        out["session_arn"] = data["sessionArn"]
-    return out

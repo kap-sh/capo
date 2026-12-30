@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.address
     import capo_ses.types.amazon_resource_name
@@ -58,42 +56,3 @@ def serialize_query(
     )
     if "bounce_sender_arn" in value:
         pairs.append((f"{key_prefix}BounceSenderArn", str(value["bounce_sender_arn"])))
-
-
-def deserialize_query(el: Element) -> SendBounceRequest:
-    out: SendBounceRequest = {}  # type: ignore[typeddict-item]
-    child_original_message_id = el.find("OriginalMessageId")
-    if child_original_message_id is not None:
-        out["original_message_id"] = str(child_original_message_id.text or "")
-    else:
-        out["original_message_id"] = ""
-    child_bounce_sender = el.find("BounceSender")
-    if child_bounce_sender is not None:
-        out["bounce_sender"] = str(child_bounce_sender.text or "")
-    else:
-        out["bounce_sender"] = ""
-    child_explanation = el.find("Explanation")
-    if child_explanation is not None:
-        out["explanation"] = str(child_explanation.text or "")
-    child_message_dsn = el.find("MessageDsn")
-    if child_message_dsn is not None:
-        import capo_ses.types.message_dsn
-
-        out["message_dsn"] = capo_ses.types.message_dsn.deserialize_query(
-            child_message_dsn
-        )
-    child_bounced_recipient_info_list = el.find("BouncedRecipientInfoList")
-    if child_bounced_recipient_info_list is not None:
-        import capo_ses.types.bounced_recipient_info_list
-
-        out["bounced_recipient_info_list"] = (
-            capo_ses.types.bounced_recipient_info_list.deserialize_query(
-                child_bounced_recipient_info_list
-            )
-        )
-    else:
-        out["bounced_recipient_info_list"] = []
-    child_bounce_sender_arn = el.find("BounceSenderArn")
-    if child_bounce_sender_arn is not None:
-        out["bounce_sender_arn"] = str(child_bounce_sender_arn.text or "")
-    return out

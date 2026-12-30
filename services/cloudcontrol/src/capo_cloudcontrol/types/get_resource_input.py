@@ -34,20 +34,3 @@ def serialize_aws_json_1_0(value: GetResourceInput) -> dict:
         out["RoleArn"] = value["role_arn"]
     out["Identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetResourceInput:
-    out: GetResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("TypeName") is not None:
-        out["type_name"] = data["TypeName"]
-    else:
-        out["type_name"] = ""
-    if data.get("TypeVersionId") is not None:
-        out["type_version_id"] = data["TypeVersionId"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

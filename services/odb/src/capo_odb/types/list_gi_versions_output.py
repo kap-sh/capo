@@ -16,18 +16,6 @@ class ListGiVersionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListGiVersionsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.gi_version_list
-
-    out["giVersions"] = capo_odb.types.gi_version_list.serialize_aws_json_1_0(
-        value["gi_versions"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListGiVersionsOutput:
     out: ListGiVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

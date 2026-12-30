@@ -45,62 +45,6 @@ class InstrumentationConfigurationWithoutServiceEnv(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstrumentationConfigurationWithoutServiceEnv) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.instrumentation_type
-
-    out["InstrumentationType"] = (
-        capo_application_signals.types.instrumentation_type.serialize_json(
-            value["instrumentation_type"]
-        )
-    )
-    import capo_application_signals.types.dynamic_instrumentation_signal_type
-
-    out["SignalType"] = (
-        capo_application_signals.types.dynamic_instrumentation_signal_type.serialize_json(
-            value["signal_type"]
-        )
-    )
-    import capo_application_signals.types.location
-
-    out["Location"] = capo_application_signals.types.location.serialize_json(
-        value["location"]
-    )
-    out["LocationHash"] = value["location_hash"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "expires_at" in value:
-        import capo_application_signals.types._prelude.timestamp
-
-        out["ExpiresAt"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
-                value["expires_at"]
-            )
-        )
-    if "attribute_filters" in value:
-        import capo_application_signals.types.dynamic_instrumentation_attribute_filters
-
-        out["AttributeFilters"] = (
-            capo_application_signals.types.dynamic_instrumentation_attribute_filters.serialize_json(
-                value["attribute_filters"]
-            )
-        )
-    import capo_application_signals.types.capture_configuration
-
-    out["CaptureConfiguration"] = (
-        capo_application_signals.types.capture_configuration.serialize_json(
-            value["capture_configuration"]
-        )
-    )
-    import capo_application_signals.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> InstrumentationConfigurationWithoutServiceEnv:
     out: InstrumentationConfigurationWithoutServiceEnv = {}  # type: ignore[typeddict-item]
     if data.get("InstrumentationType") is not None:

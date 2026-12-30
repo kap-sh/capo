@@ -16,19 +16,6 @@ class GetDeliverySourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeliverySourceResponse) -> dict:
-    out: dict = {}
-    if "delivery_source" in value:
-        import capo_cloudwatch_logs.types.delivery_source
-
-        out["deliverySource"] = (
-            capo_cloudwatch_logs.types.delivery_source.serialize_aws_json_1_1(
-                value["delivery_source"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDeliverySourceResponse:
     out: GetDeliverySourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("deliverySource") is not None:

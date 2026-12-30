@@ -10,9 +10,5 @@ BaseTableDependencyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaseTableDependencyType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BaseTableDependencyType:
     return cast(BaseTableDependencyType, data)

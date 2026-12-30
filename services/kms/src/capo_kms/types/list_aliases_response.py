@@ -20,20 +20,6 @@ class ListAliasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAliasesResponse) -> dict:
-    out: dict = {}
-    if "aliases" in value:
-        import capo_kms.types.alias_list
-
-        out["Aliases"] = capo_kms.types.alias_list.serialize_aws_json_1_1(
-            value["aliases"]
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    out["Truncated"] = value.get("truncated", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAliasesResponse:
     out: ListAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -29,16 +27,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
     if "log_group" in value:
         pairs.append((f"{key_prefix}LogGroup", str(value["log_group"])))
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> VerifiedAccessLogCloudWatchLogsDestinationOptions:
-    out: VerifiedAccessLogCloudWatchLogsDestinationOptions = {}  # type: ignore[typeddict-item]
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    child_log_group = el.find("LogGroup")
-    if child_log_group is not None:
-        out["log_group"] = str(child_log_group.text or "")
-    return out

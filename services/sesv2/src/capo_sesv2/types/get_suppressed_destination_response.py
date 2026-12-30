@@ -18,18 +18,6 @@ class GetSuppressedDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSuppressedDestinationResponse) -> dict:
-    out: dict = {}
-    import capo_sesv2.types.suppressed_destination
-
-    out["SuppressedDestination"] = (
-        capo_sesv2.types.suppressed_destination.serialize_json(
-            value["suppressed_destination"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSuppressedDestinationResponse:
     out: GetSuppressedDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuppressedDestination") is not None:

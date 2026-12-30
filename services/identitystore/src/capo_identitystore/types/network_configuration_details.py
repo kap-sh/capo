@@ -28,36 +28,6 @@ class NetworkConfigurationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkConfigurationDetails) -> dict:
-    out: dict = {}
-    out["VpceAccessRequired"] = value["vpce_access_required"]
-    if "api_restrict_source_vpcs" in value:
-        import capo_identitystore.types.vpc_arn_list
-
-        out["ApiRestrictSourceVpcs"] = (
-            capo_identitystore.types.vpc_arn_list.serialize_aws_json_1_1(
-                value["api_restrict_source_vpcs"]
-            )
-        )
-    if "api_allow_source_ips" in value:
-        import capo_identitystore.types.ip_cidr_list
-
-        out["ApiAllowSourceIps"] = (
-            capo_identitystore.types.ip_cidr_list.serialize_aws_json_1_1(
-                value["api_allow_source_ips"]
-            )
-        )
-    if "scim_allow_source_ips" in value:
-        import capo_identitystore.types.ip_cidr_list
-
-        out["ScimAllowSourceIps"] = (
-            capo_identitystore.types.ip_cidr_list.serialize_aws_json_1_1(
-                value["scim_allow_source_ips"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationDetails:
     out: NetworkConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("VpceAccessRequired") is not None:

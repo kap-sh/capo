@@ -18,19 +18,6 @@ class DataLakeSourceStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeSourceStatus) -> dict:
-    out: dict = {}
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "status" in value:
-        import capo_securitylake.types.source_collection_status
-
-        out["status"] = capo_securitylake.types.source_collection_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataLakeSourceStatus:
     out: DataLakeSourceStatus = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:

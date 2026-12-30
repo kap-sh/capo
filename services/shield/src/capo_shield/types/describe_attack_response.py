@@ -14,17 +14,6 @@ class DescribeAttackResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAttackResponse) -> dict:
-    out: dict = {}
-    if "attack" in value:
-        import capo_shield.types.attack_detail
-
-        out["Attack"] = capo_shield.types.attack_detail.serialize_aws_json_1_1(
-            value["attack"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAttackResponse:
     out: DescribeAttackResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attack") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAttackResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAttackResponse) -> dict:
-    out: dict = {}
-    if "attack" in value:
-        import capo_shield.types.attack_detail
-
-        out["Attack"] = capo_shield.types.attack_detail.serialize_cbor(value["attack"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAttackResponse:
     out: DescribeAttackResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attack") is not None:

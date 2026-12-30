@@ -18,22 +18,6 @@ class DisableRouteServerPropagationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisableRouteServerPropagationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "route_server_propagation" in value:
-        import capo_ec2.types.route_server_propagation
-
-        capo_ec2.types.route_server_propagation.serialize_ec2_query(
-            value["route_server_propagation"],
-            pairs,
-            f"{key_prefix}RouteServerPropagation",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DisableRouteServerPropagationResult:
     out: DisableRouteServerPropagationResult = {}  # type: ignore[typeddict-item]
     child_route_server_propagation = el.find("routeServerPropagation")

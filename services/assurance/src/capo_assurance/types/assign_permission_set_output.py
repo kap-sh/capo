@@ -14,16 +14,6 @@ class AssignPermissionSetOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssignPermissionSetOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.assignment_id_list
-
-    out["assignmentIds"] = capo_assurance.types.assignment_id_list.serialize_cbor(
-        value["assignment_ids"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssignPermissionSetOutput:
     out: AssignPermissionSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("assignmentIds") is not None:

@@ -35,30 +35,3 @@ def serialize_aws_json_1_0(value: RestoreFromBackupConfiguration) -> dict:
             value["clone_table_space_list"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RestoreFromBackupConfiguration:
-    out: RestoreFromBackupConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("autonomousDatabaseBackupId") is not None:
-        out["autonomous_database_backup_id"] = data["autonomousDatabaseBackupId"]
-    else:
-        out["autonomous_database_backup_id"] = ""
-    if data.get("cloneType") is not None:
-        import capo_odb.types.clone_type
-
-        out["clone_type"] = capo_odb.types.clone_type.deserialize_aws_json_1_0(
-            data["cloneType"]
-        )
-    else:
-        import typing
-
-        out["clone_type"] = typing.cast("capo_odb.types.clone_type.CloneType", "")
-    if data.get("cloneTableSpaceList") is not None:
-        import capo_odb.types.integer_list
-
-        out["clone_table_space_list"] = (
-            capo_odb.types.integer_list.deserialize_aws_json_1_0(
-                data["cloneTableSpaceList"]
-            )
-        )
-    return out

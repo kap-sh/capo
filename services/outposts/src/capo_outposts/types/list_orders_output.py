@@ -18,21 +18,6 @@ class ListOrdersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOrdersOutput) -> dict:
-    out: dict = {}
-    if "orders" in value:
-        import capo_outposts.types.order_summary_list_definition
-
-        out["Orders"] = (
-            capo_outposts.types.order_summary_list_definition.serialize_json(
-                value["orders"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListOrdersOutput:
     out: ListOrdersOutput = {}  # type: ignore[typeddict-item]
     if data.get("Orders") is not None:

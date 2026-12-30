@@ -15,9 +15,5 @@ KxClusterStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxClusterStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> KxClusterStatus:
     return cast(KxClusterStatus, data)

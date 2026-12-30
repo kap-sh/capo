@@ -21,16 +21,3 @@ def serialize_json(value: RecordLength) -> dict:
     out["min"] = value.get("min", 0)
     out["max"] = value.get("max", 0)
     return out
-
-
-def deserialize_json(data: dict) -> RecordLength:
-    out: RecordLength = {}  # type: ignore[typeddict-item]
-    if data.get("min") is not None:
-        out["min"] = data["min"]
-    else:
-        out["min"] = 0
-    if data.get("max") is not None:
-        out["max"] = data["max"]
-    else:
-        out["max"] = 0
-    return out

@@ -17,15 +17,6 @@ class SubscriptionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubscriptionInfo) -> dict:
-    out: dict = {}
-    if "vendor_name" in value:
-        out["VendorName"] = value["vendor_name"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubscriptionInfo:
     out: SubscriptionInfo = {}  # type: ignore[typeddict-item]
     if data.get("VendorName") is not None:

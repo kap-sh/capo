@@ -11,15 +11,6 @@ DataSourceSyncJobs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceSyncJobs) -> list:
-    import capo_qbusiness.types.data_source_sync_job
-
-    out: list = []
-    for item in value:
-        out.append(capo_qbusiness.types.data_source_sync_job.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataSourceSyncJobs:
     import capo_qbusiness.types.data_source_sync_job
 

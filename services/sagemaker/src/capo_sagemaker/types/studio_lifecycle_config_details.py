@@ -31,35 +31,6 @@ class StudioLifecycleConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StudioLifecycleConfigDetails) -> dict:
-    out: dict = {}
-    if "studio_lifecycle_config_arn" in value:
-        out["StudioLifecycleConfigArn"] = value["studio_lifecycle_config_arn"]
-    if "studio_lifecycle_config_name" in value:
-        out["StudioLifecycleConfigName"] = value["studio_lifecycle_config_name"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "studio_lifecycle_config_app_type" in value:
-        import capo_sagemaker.types.studio_lifecycle_config_app_type
-
-        out["StudioLifecycleConfigAppType"] = (
-            capo_sagemaker.types.studio_lifecycle_config_app_type.serialize_aws_json_1_1(
-                value["studio_lifecycle_config_app_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StudioLifecycleConfigDetails:
     out: StudioLifecycleConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("StudioLifecycleConfigArn") is not None:

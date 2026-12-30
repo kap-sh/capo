@@ -16,16 +16,6 @@ class GetDataProtectionPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetDataProtectionPolicyResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "data_protection_policy" in value:
-        pairs.append(
-            (f"{key_prefix}DataProtectionPolicy", str(value["data_protection_policy"]))
-        )
-
-
 def deserialize_query(el: Element) -> GetDataProtectionPolicyResponse:
     out: GetDataProtectionPolicyResponse = {}  # type: ignore[typeddict-item]
     child_data_protection_policy = el.find("DataProtectionPolicy")

@@ -17,12 +17,3 @@ class GetVectorEnrichmentJobInput(TypedDict, closed=True):
 def serialize_json(value: GetVectorEnrichmentJobInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetVectorEnrichmentJobInput:
-    out: GetVectorEnrichmentJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

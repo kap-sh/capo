@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_agreement.errors import DeserializationError, SerializationError
+from capo_marketplace_agreement.errors import DeserializationError
 from capo_marketplace_agreement.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ Approver: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Approver) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"Approver: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "emailApprover" in value:
-        import capo_marketplace_agreement.types.email_approver
-
-        return {
-            "emailApprover": capo_marketplace_agreement.types.email_approver.serialize_aws_json_1_0(
-                value["emailApprover"]
-            )
-        }
-    elif "procurementToolApprover" in value:
-        import capo_marketplace_agreement.types.procurement_tool_approver
-
-        return {
-            "procurementToolApprover": capo_marketplace_agreement.types.procurement_tool_approver.serialize_aws_json_1_0(
-                value["procurementToolApprover"]
-            )
-        }
-    elif "awsOrganizationAdminApprover" in value:
-        import capo_marketplace_agreement.types.aws_organization_admin_approver
-
-        return {
-            "awsOrganizationAdminApprover": capo_marketplace_agreement.types.aws_organization_admin_approver.serialize_aws_json_1_0(
-                value["awsOrganizationAdminApprover"]
-            )
-        }
-    else:
-        raise SerializationError("Approver: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> Approver:
     if data.get("emailApprover") is not None:
         import capo_marketplace_agreement.types.email_approver
@@ -102,39 +69,6 @@ def deserialize_aws_json_1_0(data: dict) -> Approver:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Approver) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"Approver: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "emailApprover" in value:
-        import capo_marketplace_agreement.types.email_approver
-
-        return {
-            "emailApprover": capo_marketplace_agreement.types.email_approver.serialize_cbor(
-                value["emailApprover"]
-            )
-        }
-    elif "procurementToolApprover" in value:
-        import capo_marketplace_agreement.types.procurement_tool_approver
-
-        return {
-            "procurementToolApprover": capo_marketplace_agreement.types.procurement_tool_approver.serialize_cbor(
-                value["procurementToolApprover"]
-            )
-        }
-    elif "awsOrganizationAdminApprover" in value:
-        import capo_marketplace_agreement.types.aws_organization_admin_approver
-
-        return {
-            "awsOrganizationAdminApprover": capo_marketplace_agreement.types.aws_organization_admin_approver.serialize_cbor(
-                value["awsOrganizationAdminApprover"]
-            )
-        }
-    else:
-        raise SerializationError("Approver: no variant present")
-
-
 def deserialize_cbor(data: dict) -> Approver:
     if data.get("emailApprover") is not None:
         import capo_marketplace_agreement.types.email_approver

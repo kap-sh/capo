@@ -39,24 +39,3 @@ def serialize_json(value: HLSTimestampRange) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> HLSTimestampRange:
-    out: HLSTimestampRange = {}  # type: ignore[typeddict-item]
-    if data.get("StartTimestamp") is not None:
-        import capo_kinesis_video_archived_media.types.timestamp
-
-        out["start_timestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.deserialize_json(
-                data["StartTimestamp"]
-            )
-        )
-    if data.get("EndTimestamp") is not None:
-        import capo_kinesis_video_archived_media.types.timestamp
-
-        out["end_timestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.deserialize_json(
-                data["EndTimestamp"]
-            )
-        )
-    return out

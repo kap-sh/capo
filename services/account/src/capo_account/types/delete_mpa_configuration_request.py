@@ -27,15 +27,6 @@ def serialize_json(value: DeleteMpaConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeleteMpaConfigurationRequest:
-    out: DeleteMpaConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("RequesterComment") is not None:
-        out["requester_comment"] = data["RequesterComment"]
-    return out
-
-
 def redact_sensitive(value: DeleteMpaConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "requester_comment" in value:

@@ -18,21 +18,6 @@ class ProtectedQueryStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryStatistics) -> dict:
-    out: dict = {}
-    if "total_duration_in_millis" in value:
-        out["totalDurationInMillis"] = value["total_duration_in_millis"]
-    if "billed_resource_utilization" in value:
-        import capo_cleanrooms.types.billed_resource_utilization
-
-        out["billedResourceUtilization"] = (
-            capo_cleanrooms.types.billed_resource_utilization.serialize_json(
-                value["billed_resource_utilization"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectedQueryStatistics:
     out: ProtectedQueryStatistics = {}  # type: ignore[typeddict-item]
     if data.get("totalDurationInMillis") is not None:

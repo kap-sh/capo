@@ -19,18 +19,6 @@ class PathMappingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathMappingRule) -> dict:
-    out: dict = {}
-    import capo_deadline.types.path_format
-
-    out["sourcePathFormat"] = capo_deadline.types.path_format.serialize_json(
-        value["source_path_format"]
-    )
-    out["sourcePath"] = value["source_path"]
-    out["destinationPath"] = value["destination_path"]
-    return out
-
-
 def deserialize_json(data: dict) -> PathMappingRule:
     out: PathMappingRule = {}  # type: ignore[typeddict-item]
     if data.get("sourcePathFormat") is not None:

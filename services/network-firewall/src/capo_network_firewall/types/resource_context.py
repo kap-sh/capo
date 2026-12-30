@@ -30,26 +30,6 @@ class ResourceContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceContext) -> dict:
-    out: dict = {}
-    if "context_type" in value:
-        import capo_network_firewall.types.context_type
-
-        out["ContextType"] = (
-            capo_network_firewall.types.context_type.serialize_aws_json_1_0(
-                value["context_type"]
-            )
-        )
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "attachment_type" in value:
-        out["AttachmentType"] = value["attachment_type"]
-    out["PublicId"] = value["public_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceContext:
     out: ResourceContext = {}  # type: ignore[typeddict-item]
     if data.get("ContextType") is not None:
@@ -74,24 +54,6 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceContext:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceContext) -> dict:
-    out: dict = {}
-    if "context_type" in value:
-        import capo_network_firewall.types.context_type
-
-        out["ContextType"] = capo_network_firewall.types.context_type.serialize_cbor(
-            value["context_type"]
-        )
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "attachment_type" in value:
-        out["AttachmentType"] = value["attachment_type"]
-    out["PublicId"] = value["public_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceContext:
     out: ResourceContext = {}  # type: ignore[typeddict-item]
     if data.get("ContextType") is not None:

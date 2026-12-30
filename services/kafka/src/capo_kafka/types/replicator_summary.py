@@ -41,49 +41,6 @@ class ReplicatorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicatorSummary) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "current_version" in value:
-        out["currentVersion"] = value["current_version"]
-    if "is_replicator_reference" in value:
-        out["isReplicatorReference"] = value["is_replicator_reference"]
-    if "kafka_clusters_summary" in value:
-        import capo_kafka.types.__list_of_kafka_cluster_summary
-
-        out["kafkaClustersSummary"] = (
-            capo_kafka.types.__list_of_kafka_cluster_summary.serialize_json(
-                value["kafka_clusters_summary"]
-            )
-        )
-    if "replication_info_summary_list" in value:
-        import capo_kafka.types.__list_of_replication_info_summary
-
-        out["replicationInfoSummaryList"] = (
-            capo_kafka.types.__list_of_replication_info_summary.serialize_json(
-                value["replication_info_summary_list"]
-            )
-        )
-    if "replicator_arn" in value:
-        out["replicatorArn"] = value["replicator_arn"]
-    if "replicator_name" in value:
-        out["replicatorName"] = value["replicator_name"]
-    if "replicator_resource_arn" in value:
-        out["replicatorResourceArn"] = value["replicator_resource_arn"]
-    if "replicator_state" in value:
-        import capo_kafka.types.replicator_state
-
-        out["replicatorState"] = capo_kafka.types.replicator_state.serialize_json(
-            value["replicator_state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicatorSummary:
     out: ReplicatorSummary = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:

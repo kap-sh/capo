@@ -53,67 +53,6 @@ class RecordDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordDetail) -> dict:
-    out: dict = {}
-    if "record_id" in value:
-        out["RecordId"] = value["record_id"]
-    if "provisioned_product_name" in value:
-        out["ProvisionedProductName"] = value["provisioned_product_name"]
-    if "status" in value:
-        import capo_service_catalog.types.record_status
-
-        out["Status"] = capo_service_catalog.types.record_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "created_time" in value:
-        import capo_service_catalog.types.created_time
-
-        out["CreatedTime"] = (
-            capo_service_catalog.types.created_time.serialize_aws_json_1_1(
-                value["created_time"]
-            )
-        )
-    if "updated_time" in value:
-        import capo_service_catalog.types.updated_time
-
-        out["UpdatedTime"] = (
-            capo_service_catalog.types.updated_time.serialize_aws_json_1_1(
-                value["updated_time"]
-            )
-        )
-    if "provisioned_product_type" in value:
-        out["ProvisionedProductType"] = value["provisioned_product_type"]
-    if "record_type" in value:
-        out["RecordType"] = value["record_type"]
-    if "provisioned_product_id" in value:
-        out["ProvisionedProductId"] = value["provisioned_product_id"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    if "path_id" in value:
-        out["PathId"] = value["path_id"]
-    if "record_errors" in value:
-        import capo_service_catalog.types.record_errors
-
-        out["RecordErrors"] = (
-            capo_service_catalog.types.record_errors.serialize_aws_json_1_1(
-                value["record_errors"]
-            )
-        )
-    if "record_tags" in value:
-        import capo_service_catalog.types.record_tags
-
-        out["RecordTags"] = (
-            capo_service_catalog.types.record_tags.serialize_aws_json_1_1(
-                value["record_tags"]
-            )
-        )
-    if "launch_role_arn" in value:
-        out["LaunchRoleArn"] = value["launch_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecordDetail:
     out: RecordDetail = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:
@@ -178,59 +117,6 @@ def deserialize_aws_json_1_1(data: dict) -> RecordDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RecordDetail) -> dict:
-    out: dict = {}
-    if "record_id" in value:
-        out["RecordId"] = value["record_id"]
-    if "provisioned_product_name" in value:
-        out["ProvisionedProductName"] = value["provisioned_product_name"]
-    if "status" in value:
-        import capo_service_catalog.types.record_status
-
-        out["Status"] = capo_service_catalog.types.record_status.serialize_cbor(
-            value["status"]
-        )
-    if "created_time" in value:
-        import capo_service_catalog.types.created_time
-
-        out["CreatedTime"] = capo_service_catalog.types.created_time.serialize_cbor(
-            value["created_time"]
-        )
-    if "updated_time" in value:
-        import capo_service_catalog.types.updated_time
-
-        out["UpdatedTime"] = capo_service_catalog.types.updated_time.serialize_cbor(
-            value["updated_time"]
-        )
-    if "provisioned_product_type" in value:
-        out["ProvisionedProductType"] = value["provisioned_product_type"]
-    if "record_type" in value:
-        out["RecordType"] = value["record_type"]
-    if "provisioned_product_id" in value:
-        out["ProvisionedProductId"] = value["provisioned_product_id"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    if "path_id" in value:
-        out["PathId"] = value["path_id"]
-    if "record_errors" in value:
-        import capo_service_catalog.types.record_errors
-
-        out["RecordErrors"] = capo_service_catalog.types.record_errors.serialize_cbor(
-            value["record_errors"]
-        )
-    if "record_tags" in value:
-        import capo_service_catalog.types.record_tags
-
-        out["RecordTags"] = capo_service_catalog.types.record_tags.serialize_cbor(
-            value["record_tags"]
-        )
-    if "launch_role_arn" in value:
-        out["LaunchRoleArn"] = value["launch_role_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RecordDetail:
     out: RecordDetail = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:

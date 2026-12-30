@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
         value["tags_to_add"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagsToAdd") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags_to_add"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(
-            data["TagsToAdd"]
-        )
-    else:
-        out["tags_to_add"] = {}
-    return out

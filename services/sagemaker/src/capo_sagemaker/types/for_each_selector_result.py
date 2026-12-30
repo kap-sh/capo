@@ -17,15 +17,6 @@ class ForEachSelectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ForEachSelectorResult) -> dict:
-    out: dict = {}
-    if "step_name" in value:
-        out["StepName"] = value["step_name"]
-    if "index" in value:
-        out["Index"] = value["index"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ForEachSelectorResult:
     out: ForEachSelectorResult = {}  # type: ignore[typeddict-item]
     if data.get("StepName") is not None:

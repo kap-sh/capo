@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteWebACLRequest) -> dict:
     out["WebACLId"] = value["web_acl_id"]
     out["ChangeToken"] = value["change_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteWebACLRequest:
-    out: DeleteWebACLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebACLId") is not None:
-        out["web_acl_id"] = data["WebACLId"]
-    else:
-        out["web_acl_id"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    return out

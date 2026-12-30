@@ -23,16 +23,6 @@ class PartnerIntegrationOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PartnerIntegrationOutputMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "database_name" in value:
-        pairs.append((f"{key_prefix}DatabaseName", str(value["database_name"])))
-    if "partner_name" in value:
-        pairs.append((f"{key_prefix}PartnerName", str(value["partner_name"])))
-
-
 def deserialize_query(el: Element) -> PartnerIntegrationOutputMessage:
     out: PartnerIntegrationOutputMessage = {}  # type: ignore[typeddict-item]
     child_database_name = el.find("DatabaseName")

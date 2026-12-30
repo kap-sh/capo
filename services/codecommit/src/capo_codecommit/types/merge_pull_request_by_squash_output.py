@@ -13,17 +13,6 @@ class MergePullRequestBySquashOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergePullRequestBySquashOutput) -> dict:
-    out: dict = {}
-    if "pull_request" in value:
-        import capo_codecommit.types.pull_request
-
-        out["pullRequest"] = capo_codecommit.types.pull_request.serialize_aws_json_1_1(
-            value["pull_request"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MergePullRequestBySquashOutput:
     out: MergePullRequestBySquashOutput = {}  # type: ignore[typeddict-item]
     if data.get("pullRequest") is not None:

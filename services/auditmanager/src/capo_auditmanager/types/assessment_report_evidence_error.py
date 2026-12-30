@@ -20,17 +20,6 @@ class AssessmentReportEvidenceError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentReportEvidenceError) -> dict:
-    out: dict = {}
-    if "evidence_id" in value:
-        out["evidenceId"] = value["evidence_id"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentReportEvidenceError:
     out: AssessmentReportEvidenceError = {}  # type: ignore[typeddict-item]
     if data.get("evidenceId") is not None:

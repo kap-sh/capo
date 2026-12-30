@@ -17,19 +17,6 @@ class ExportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportSummary) -> dict:
-    out: dict = {}
-    if "export_id" in value:
-        out["ExportId"] = value["export_id"]
-    if "status" in value:
-        import capo_mailmanager.types.export_status
-
-        out["Status"] = capo_mailmanager.types.export_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExportSummary:
     out: ExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExportId") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> ExportSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportSummary) -> dict:
-    out: dict = {}
-    if "export_id" in value:
-        out["ExportId"] = value["export_id"]
-    if "status" in value:
-        import capo_mailmanager.types.export_status
-
-        out["Status"] = capo_mailmanager.types.export_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExportSummary:
     out: ExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExportId") is not None:

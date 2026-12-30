@@ -31,26 +31,3 @@ def serialize_json(value: UpdateLiveSourceRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateLiveSourceRequest:
-    out: UpdateLiveSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HttpPackageConfigurations") is not None:
-        import capo_mediatailor.types.http_package_configurations
-
-        out["http_package_configurations"] = (
-            capo_mediatailor.types.http_package_configurations.deserialize_json(
-                data["HttpPackageConfigurations"]
-            )
-        )
-    else:
-        out["http_package_configurations"] = []
-    if data.get("LiveSourceName") is not None:
-        out["live_source_name"] = data["LiveSourceName"]
-    else:
-        out["live_source_name"] = ""
-    if data.get("SourceLocationName") is not None:
-        out["source_location_name"] = data["SourceLocationName"]
-    else:
-        out["source_location_name"] = ""
-    return out

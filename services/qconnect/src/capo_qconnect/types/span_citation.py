@@ -22,19 +22,6 @@ class SpanCitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanCitation) -> dict:
-    out: dict = {}
-    if "content_id" in value:
-        out["contentId"] = value["content_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "knowledge_base_id" in value:
-        out["knowledgeBaseId"] = value["knowledge_base_id"]
-    if "knowledge_base_arn" in value:
-        out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SpanCitation:
     out: SpanCitation = {}  # type: ignore[typeddict-item]
     if data.get("contentId") is not None:

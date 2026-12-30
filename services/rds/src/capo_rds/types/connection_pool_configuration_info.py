@@ -28,43 +28,6 @@ class ConnectionPoolConfigurationInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ConnectionPoolConfigurationInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "max_connections_percent" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxConnectionsPercent",
-                str(value["max_connections_percent"]),
-            )
-        )
-    if "max_idle_connections_percent" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxIdleConnectionsPercent",
-                str(value["max_idle_connections_percent"]),
-            )
-        )
-    if "connection_borrow_timeout" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ConnectionBorrowTimeout",
-                str(value["connection_borrow_timeout"]),
-            )
-        )
-    if "session_pinning_filters" in value:
-        import capo_rds.types.string_list
-
-        capo_rds.types.string_list.serialize_query(
-            value["session_pinning_filters"],
-            pairs,
-            f"{key_prefix}SessionPinningFilters",
-        )
-    if "init_query" in value:
-        pairs.append((f"{key_prefix}InitQuery", str(value["init_query"])))
-
-
 def deserialize_query(el: Element) -> ConnectionPoolConfigurationInfo:
     out: ConnectionPoolConfigurationInfo = {}  # type: ignore[typeddict-item]
     child_max_connections_percent = el.find("MaxConnectionsPercent")

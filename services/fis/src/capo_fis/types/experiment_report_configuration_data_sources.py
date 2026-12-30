@@ -16,19 +16,6 @@ class ExperimentReportConfigurationDataSources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentReportConfigurationDataSources) -> dict:
-    out: dict = {}
-    if "cloud_watch_dashboards" in value:
-        import capo_fis.types.experiment_report_configuration_cloud_watch_dashboard_list
-
-        out["cloudWatchDashboards"] = (
-            capo_fis.types.experiment_report_configuration_cloud_watch_dashboard_list.serialize_json(
-                value["cloud_watch_dashboards"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentReportConfigurationDataSources:
     out: ExperimentReportConfigurationDataSources = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchDashboards") is not None:

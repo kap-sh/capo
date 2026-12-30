@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetRegexPatternSetRequest) -> dict:
     out: dict = {}
     out["RegexPatternSetId"] = value["regex_pattern_set_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRegexPatternSetRequest:
-    out: GetRegexPatternSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegexPatternSetId") is not None:
-        out["regex_pattern_set_id"] = data["RegexPatternSetId"]
-    else:
-        out["regex_pattern_set_id"] = ""
-    return out

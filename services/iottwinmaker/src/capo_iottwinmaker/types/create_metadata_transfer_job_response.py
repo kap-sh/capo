@@ -27,23 +27,6 @@ class CreateMetadataTransferJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMetadataTransferJobResponse) -> dict:
-    out: dict = {}
-    out["metadataTransferJobId"] = value["metadata_transfer_job_id"]
-    out["arn"] = value["arn"]
-    import capo_iottwinmaker.types.timestamp
-
-    out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["creation_date_time"]
-    )
-    import capo_iottwinmaker.types.metadata_transfer_job_status
-
-    out["status"] = capo_iottwinmaker.types.metadata_transfer_job_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMetadataTransferJobResponse:
     out: CreateMetadataTransferJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadataTransferJobId") is not None:

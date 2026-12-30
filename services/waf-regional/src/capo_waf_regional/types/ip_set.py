@@ -20,21 +20,6 @@ class IPSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IPSet) -> dict:
-    out: dict = {}
-    out["IPSetId"] = value["ip_set_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_waf_regional.types.ip_set_descriptors
-
-    out["IPSetDescriptors"] = (
-        capo_waf_regional.types.ip_set_descriptors.serialize_aws_json_1_1(
-            value["ip_set_descriptors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IPSet:
     out: IPSet = {}  # type: ignore[typeddict-item]
     if data.get("IPSetId") is not None:

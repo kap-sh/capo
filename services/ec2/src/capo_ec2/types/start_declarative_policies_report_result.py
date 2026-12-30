@@ -16,16 +16,6 @@ class StartDeclarativePoliciesReportResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: StartDeclarativePoliciesReportResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "report_id" in value:
-        pairs.append((f"{key_prefix}ReportId", str(value["report_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> StartDeclarativePoliciesReportResult:
     out: StartDeclarativePoliciesReportResult = {}  # type: ignore[typeddict-item]
     child_report_id = el.find("reportId")

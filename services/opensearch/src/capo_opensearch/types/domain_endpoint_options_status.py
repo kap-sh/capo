@@ -19,19 +19,6 @@ class DomainEndpointOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainEndpointOptionsStatus) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.domain_endpoint_options
-
-    out["Options"] = capo_opensearch.types.domain_endpoint_options.serialize_json(
-        value["options"]
-    )
-    import capo_opensearch.types.option_status
-
-    out["Status"] = capo_opensearch.types.option_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> DomainEndpointOptionsStatus:
     out: DomainEndpointOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:

@@ -36,28 +36,3 @@ def serialize_json(value: PrincipalGroup) -> dict:
             value["membership_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> PrincipalGroup:
-    out: PrincipalGroup = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("access") is not None:
-        import capo_qbusiness.types.read_access_type
-
-        out["access"] = capo_qbusiness.types.read_access_type.deserialize_json(
-            data["access"]
-        )
-    else:
-        import typing
-
-        out["access"] = typing.cast(
-            "capo_qbusiness.types.read_access_type.ReadAccessType", ""
-        )
-    if data.get("membershipType") is not None:
-        import capo_qbusiness.types.membership_type
-
-        out["membership_type"] = capo_qbusiness.types.membership_type.deserialize_json(
-            data["membershipType"]
-        )
-    return out

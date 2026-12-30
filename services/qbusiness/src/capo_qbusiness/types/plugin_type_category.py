@@ -12,9 +12,5 @@ PluginTypeCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginTypeCategory) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PluginTypeCategory:
     return cast(PluginTypeCategory, data)

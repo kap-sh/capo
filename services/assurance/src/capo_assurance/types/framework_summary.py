@@ -31,28 +31,6 @@ class FrameworkSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FrameworkSummary) -> dict:
-    out: dict = {}
-    import capo_assurance.types.framework_type
-
-    out["type"] = capo_assurance.types.framework_type.serialize_cbor(value["type"])
-    if "framework" in value:
-        out["framework"] = value["framework"]
-    if "environment" in value:
-        out["environment"] = value["environment"]
-    if "framework_version" in value:
-        out["frameworkVersion"] = value["framework_version"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "status" in value:
-        import capo_assurance.types.release_status
-
-        out["status"] = capo_assurance.types.release_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> FrameworkSummary:
     out: FrameworkSummary = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

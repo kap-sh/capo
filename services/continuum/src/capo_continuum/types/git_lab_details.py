@@ -27,29 +27,6 @@ class GitLabDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabDetails) -> dict:
-    out: dict = {}
-    out["instanceUrl"] = value["instance_url"]
-    import capo_continuum.types.git_lab_target_type
-
-    out["targetType"] = capo_continuum.types.git_lab_target_type.serialize_json(
-        value["target_type"]
-    )
-    out["targetPath"] = value["target_path"]
-    import capo_continuum.types.git_lab_token_rotation
-
-    out["tokenRotation"] = capo_continuum.types.git_lab_token_rotation.serialize_json(
-        value["token_rotation"]
-    )
-    if "expires_at" in value:
-        import capo_continuum._protocol.serialize
-
-        out["expiresAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GitLabDetails:
     out: GitLabDetails = {}  # type: ignore[typeddict-item]
     if data.get("instanceUrl") is not None:

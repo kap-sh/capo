@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ecr#TargetStorageClass``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TargetStorageClass: TypeAlias = Literal[
     "STANDARD",
@@ -11,7 +11,3 @@ TargetStorageClass: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: TargetStorageClass) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> TargetStorageClass:
-    return cast(TargetStorageClass, data)

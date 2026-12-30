@@ -24,18 +24,3 @@ def serialize_aws_json_1_0(value: GetProtectConfigurationCountryRuleSetRequest) 
     out["ProtectConfigurationId"] = value["protect_configuration_id"]
     out["NumberCapability"] = value["number_capability"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> GetProtectConfigurationCountryRuleSetRequest:
-    out: GetProtectConfigurationCountryRuleSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectConfigurationId") is not None:
-        out["protect_configuration_id"] = data["ProtectConfigurationId"]
-    else:
-        out["protect_configuration_id"] = ""
-    if data.get("NumberCapability") is not None:
-        out["number_capability"] = data["NumberCapability"]
-    else:
-        out["number_capability"] = ""
-    return out

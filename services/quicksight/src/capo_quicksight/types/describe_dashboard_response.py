@@ -20,19 +20,6 @@ class DescribeDashboardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDashboardResponse) -> dict:
-    out: dict = {}
-    if "dashboard" in value:
-        import capo_quicksight.types.dashboard
-
-        out["Dashboard"] = capo_quicksight.types.dashboard.serialize_json(
-            value["dashboard"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDashboardResponse:
     out: DescribeDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("Dashboard") is not None:

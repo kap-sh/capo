@@ -14,12 +14,6 @@ class ValidationProofOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationProofOutput) -> dict:
-    out: dict = {}
-    out["consoleOutput"] = value["console_output"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationProofOutput:
     out: ValidationProofOutput = {}  # type: ignore[typeddict-item]
     if data.get("consoleOutput") is not None:

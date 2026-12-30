@@ -11,15 +11,6 @@ ExportImageTasks: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportImageTasks) -> list:
-    import capo_appstream.types.export_image_task
-
-    out: list = []
-    for item in value:
-        out.append(capo_appstream.types.export_image_task.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ExportImageTasks:
     import capo_appstream.types.export_image_task
 
@@ -34,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> ExportImageTasks:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportImageTasks) -> list:
-    import capo_appstream.types.export_image_task
-
-    out: list = []
-    for item in value:
-        out.append(capo_appstream.types.export_image_task.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ExportImageTasks:
     import capo_appstream.types.export_image_task
 

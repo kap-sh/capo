@@ -19,16 +19,3 @@ class DeleteAccessEntryRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAccessEntryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAccessEntryRequest:
-    out: DeleteAccessEntryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("principalArn") is not None:
-        out["principal_arn"] = data["principalArn"]
-    else:
-        out["principal_arn"] = ""
-    return out

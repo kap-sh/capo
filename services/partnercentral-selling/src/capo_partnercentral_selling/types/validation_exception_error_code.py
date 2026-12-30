@@ -18,9 +18,5 @@ ValidationExceptionErrorCode: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidationExceptionErrorCode) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> ValidationExceptionErrorCode:
     return cast(ValidationExceptionErrorCode, data)

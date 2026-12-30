@@ -27,35 +27,6 @@ class IterableFormItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IterableFormItem) -> dict:
-    out: dict = {}
-    if "item_id" in value:
-        out["ItemId"] = value["item_id"]
-    if "item_name" in value:
-        out["ItemName"] = value["item_name"]
-    if "glossary_terms" in value:
-        import capo_glue.types.glossary_term_id_output_list
-
-        out["GlossaryTerms"] = (
-            capo_glue.types.glossary_term_id_output_list.serialize_aws_json_1_1(
-                value["glossary_terms"]
-            )
-        )
-    if "forms" in value:
-        import capo_glue.types.asset_form_map
-
-        out["Forms"] = capo_glue.types.asset_form_map.serialize_aws_json_1_1(
-            value["forms"]
-        )
-    if "attachments" in value:
-        import capo_glue.types.asset_form_map
-
-        out["Attachments"] = capo_glue.types.asset_form_map.serialize_aws_json_1_1(
-            value["attachments"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IterableFormItem:
     out: IterableFormItem = {}  # type: ignore[typeddict-item]
     if data.get("ItemId") is not None:

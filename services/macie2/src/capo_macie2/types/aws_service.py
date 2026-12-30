@@ -14,13 +14,6 @@ class AwsService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsService) -> dict:
-    out: dict = {}
-    if "invoked_by" in value:
-        out["invokedBy"] = value["invoked_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> AwsService:
     out: AwsService = {}  # type: ignore[typeddict-item]
     if data.get("invokedBy") is not None:

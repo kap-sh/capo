@@ -15,19 +15,6 @@ class DescribeElasticsearchInstanceTypeLimitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeElasticsearchInstanceTypeLimitsResponse) -> dict:
-    out: dict = {}
-    if "limits_by_role" in value:
-        import capo_elasticsearch_service.types.limits_by_role
-
-        out["LimitsByRole"] = (
-            capo_elasticsearch_service.types.limits_by_role.serialize_json(
-                value["limits_by_role"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeElasticsearchInstanceTypeLimitsResponse:
     out: DescribeElasticsearchInstanceTypeLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LimitsByRole") is not None:

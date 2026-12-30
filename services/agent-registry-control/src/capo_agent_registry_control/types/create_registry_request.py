@@ -115,67 +115,6 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRegistryRequest:
-    out: CreateRegistryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_agent_registry_control.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_agent_registry_control.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("discoveryConfiguration") is not None:
-        import capo_agent_registry_control.types.discovery_configuration
-
-        out["discovery_configuration"] = (
-            capo_agent_registry_control.types.discovery_configuration.deserialize_json(
-                data["discoveryConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_agent_registry_control.types.tags_map
-
-        out["tags"] = capo_agent_registry_control.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    if data.get("approvalConfiguration") is not None:
-        import capo_agent_registry_control.types.approval_configuration
-
-        out["approval_configuration"] = (
-            capo_agent_registry_control.types.approval_configuration.deserialize_json(
-                data["approvalConfiguration"]
-            )
-        )
-    if data.get("customMetadataSchemaConfiguration") is not None:
-        import capo_agent_registry_control.types.custom_metadata_schema_configuration
-
-        out["custom_metadata_schema_configuration"] = (
-            capo_agent_registry_control.types.custom_metadata_schema_configuration.deserialize_json(
-                data["customMetadataSchemaConfiguration"]
-            )
-        )
-    if data.get("autoDetectionConfiguration") is not None:
-        import capo_agent_registry_control.types.auto_detection_configuration
-
-        out["auto_detection_configuration"] = (
-            capo_agent_registry_control.types.auto_detection_configuration.deserialize_json(
-                data["autoDetectionConfiguration"]
-            )
-        )
-    if data.get("recordVisibilityConfiguration") is not None:
-        out["record_visibility_configuration"] = data["recordVisibilityConfiguration"]
-    return out
-
-
 def redact_sensitive(value: CreateRegistryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

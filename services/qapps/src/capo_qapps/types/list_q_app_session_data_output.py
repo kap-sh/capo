@@ -23,21 +23,6 @@ class ListQAppSessionDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQAppSessionDataOutput) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    out["sessionArn"] = value["session_arn"]
-    if "session_data" in value:
-        import capo_qapps.types.q_app_session_data_list
-
-        out["sessionData"] = capo_qapps.types.q_app_session_data_list.serialize_json(
-            value["session_data"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQAppSessionDataOutput:
     out: ListQAppSessionDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

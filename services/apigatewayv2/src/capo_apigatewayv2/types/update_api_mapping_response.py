@@ -24,19 +24,6 @@ class UpdateApiMappingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApiMappingResponse) -> dict:
-    out: dict = {}
-    if "api_id" in value:
-        out["apiId"] = value["api_id"]
-    if "api_mapping_id" in value:
-        out["apiMappingId"] = value["api_mapping_id"]
-    if "api_mapping_key" in value:
-        out["apiMappingKey"] = value["api_mapping_key"]
-    if "stage" in value:
-        out["stage"] = value["stage"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateApiMappingResponse:
     out: UpdateApiMappingResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiId") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import DeserializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ NodeTraceElements: TypeAlias = NodeTraceElementsAgentTracesMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeTraceElements) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"NodeTraceElements: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "agentTraces" in value:
-        import capo_bedrock_agent_runtime.types.agent_traces
-
-        return {
-            "agentTraces": capo_bedrock_agent_runtime.types.agent_traces.serialize_json(
-                value["agentTraces"]
-            )
-        }
-    else:
-        raise SerializationError("NodeTraceElements: no variant present")
-
-
 def deserialize_json(data: dict) -> NodeTraceElements:
     if data.get("agentTraces") is not None:
         import capo_bedrock_agent_runtime.types.agent_traces

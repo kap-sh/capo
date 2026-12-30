@@ -53,32 +53,3 @@ def serialize_json(value: GetFindingHistoryRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> GetFindingHistoryRequest:
-    out: GetFindingHistoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FindingIdentifier") is not None:
-        import capo_securityhub.types.aws_security_finding_identifier
-
-        out["finding_identifier"] = (
-            capo_securityhub.types.aws_security_finding_identifier.deserialize_json(
-                data["FindingIdentifier"]
-            )
-        )
-    if data.get("StartTime") is not None:
-        import capo_securityhub.types.timestamp
-
-        out["start_time"] = capo_securityhub.types.timestamp.deserialize_json(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_securityhub.types.timestamp
-
-        out["end_time"] = capo_securityhub.types.timestamp.deserialize_json(
-            data["EndTime"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

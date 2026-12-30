@@ -47,50 +47,6 @@ class IcebergTableMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergTableMetadata) -> dict:
-    out: dict = {}
-    if "format_version" in value:
-        out["FormatVersion"] = value["format_version"]
-    if "table_uuid" in value:
-        out["TableUuid"] = value["table_uuid"]
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "properties" in value:
-        import capo_glue.types.string_to_string_map
-
-        out["Properties"] = capo_glue.types.string_to_string_map.serialize_aws_json_1_1(
-            value["properties"]
-        )
-    if "schemas" in value:
-        import capo_glue.types.iceberg_schema_list
-
-        out["Schemas"] = capo_glue.types.iceberg_schema_list.serialize_aws_json_1_1(
-            value["schemas"]
-        )
-    out["CurrentSchemaId"] = value.get("current_schema_id", 0)
-    out["LastColumnId"] = value.get("last_column_id", 0)
-    if "partition_specs" in value:
-        import capo_glue.types.iceberg_partition_spec_list
-
-        out["PartitionSpecs"] = (
-            capo_glue.types.iceberg_partition_spec_list.serialize_aws_json_1_1(
-                value["partition_specs"]
-            )
-        )
-    out["DefaultSpecId"] = value.get("default_spec_id", 0)
-    out["LastPartitionId"] = value.get("last_partition_id", 0)
-    if "sort_orders" in value:
-        import capo_glue.types.iceberg_sort_order_list
-
-        out["SortOrders"] = (
-            capo_glue.types.iceberg_sort_order_list.serialize_aws_json_1_1(
-                value["sort_orders"]
-            )
-        )
-    out["DefaultSortOrderId"] = value.get("default_sort_order_id", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IcebergTableMetadata:
     out: IcebergTableMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FormatVersion") is not None:

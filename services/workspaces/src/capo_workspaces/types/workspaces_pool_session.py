@@ -45,52 +45,6 @@ class WorkspacesPoolSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspacesPoolSession) -> dict:
-    out: dict = {}
-    if "authentication_type" in value:
-        import capo_workspaces.types.authentication_type
-
-        out["AuthenticationType"] = (
-            capo_workspaces.types.authentication_type.serialize_aws_json_1_1(
-                value["authentication_type"]
-            )
-        )
-    if "connection_state" in value:
-        import capo_workspaces.types.session_connection_state
-
-        out["ConnectionState"] = (
-            capo_workspaces.types.session_connection_state.serialize_aws_json_1_1(
-                value["connection_state"]
-            )
-        )
-    out["SessionId"] = value["session_id"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    out["PoolId"] = value["pool_id"]
-    if "expiration_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["ExpirationTime"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["expiration_time"]
-        )
-    if "network_access_configuration" in value:
-        import capo_workspaces.types.network_access_configuration
-
-        out["NetworkAccessConfiguration"] = (
-            capo_workspaces.types.network_access_configuration.serialize_aws_json_1_1(
-                value["network_access_configuration"]
-            )
-        )
-    if "start_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["StartTime"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    out["UserId"] = value["user_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolSession:
     out: WorkspacesPoolSession = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationType") is not None:
@@ -149,52 +103,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspacesPoolSession) -> dict:
-    out: dict = {}
-    if "authentication_type" in value:
-        import capo_workspaces.types.authentication_type
-
-        out["AuthenticationType"] = (
-            capo_workspaces.types.authentication_type.serialize_cbor(
-                value["authentication_type"]
-            )
-        )
-    if "connection_state" in value:
-        import capo_workspaces.types.session_connection_state
-
-        out["ConnectionState"] = (
-            capo_workspaces.types.session_connection_state.serialize_cbor(
-                value["connection_state"]
-            )
-        )
-    out["SessionId"] = value["session_id"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    out["PoolId"] = value["pool_id"]
-    if "expiration_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["ExpirationTime"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["expiration_time"]
-        )
-    if "network_access_configuration" in value:
-        import capo_workspaces.types.network_access_configuration
-
-        out["NetworkAccessConfiguration"] = (
-            capo_workspaces.types.network_access_configuration.serialize_cbor(
-                value["network_access_configuration"]
-            )
-        )
-    if "start_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["StartTime"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["start_time"]
-        )
-    out["UserId"] = value["user_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspacesPoolSession:
     out: WorkspacesPoolSession = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationType") is not None:

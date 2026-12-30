@@ -22,27 +22,6 @@ class CopySnapshotAndUpdateVolumeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopySnapshotAndUpdateVolumeResponse) -> dict:
-    out: dict = {}
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    if "lifecycle" in value:
-        import capo_fsx.types.volume_lifecycle
-
-        out["Lifecycle"] = capo_fsx.types.volume_lifecycle.serialize_aws_json_1_1(
-            value["lifecycle"]
-        )
-    if "administrative_actions" in value:
-        import capo_fsx.types.administrative_actions
-
-        out["AdministrativeActions"] = (
-            capo_fsx.types.administrative_actions.serialize_aws_json_1_1(
-                value["administrative_actions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CopySnapshotAndUpdateVolumeResponse:
     out: CopySnapshotAndUpdateVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("VolumeId") is not None:

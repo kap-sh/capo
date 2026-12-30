@@ -24,31 +24,6 @@ class VerificationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerificationDetails) -> dict:
-    out: dict = {}
-    if "method" in value:
-        import capo_securityagent.types.domain_verification_method
-
-        out["method"] = (
-            capo_securityagent.types.domain_verification_method.serialize_json(
-                value["method"]
-            )
-        )
-    if "dns_txt" in value:
-        import capo_securityagent.types.dns_verification
-
-        out["dnsTxt"] = capo_securityagent.types.dns_verification.serialize_json(
-            value["dns_txt"]
-        )
-    if "http_route" in value:
-        import capo_securityagent.types.http_verification
-
-        out["httpRoute"] = capo_securityagent.types.http_verification.serialize_json(
-            value["http_route"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VerificationDetails:
     out: VerificationDetails = {}  # type: ignore[typeddict-item]
     if data.get("method") is not None:

@@ -57,36 +57,3 @@ def serialize_aws_json_1_1(value: CreateDashboardRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDashboardRequest:
-    out: CreateDashboardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RefreshSchedule") is not None:
-        import capo_cloudtrail.types.refresh_schedule
-
-        out["refresh_schedule"] = (
-            capo_cloudtrail.types.refresh_schedule.deserialize_aws_json_1_1(
-                data["RefreshSchedule"]
-            )
-        )
-    if data.get("TagsList") is not None:
-        import capo_cloudtrail.types.tags_list
-
-        out["tags_list"] = capo_cloudtrail.types.tags_list.deserialize_aws_json_1_1(
-            data["TagsList"]
-        )
-    if data.get("TerminationProtectionEnabled") is not None:
-        out["termination_protection_enabled"] = data["TerminationProtectionEnabled"]
-    if data.get("Widgets") is not None:
-        import capo_cloudtrail.types.request_widget_list
-
-        out["widgets"] = (
-            capo_cloudtrail.types.request_widget_list.deserialize_aws_json_1_1(
-                data["Widgets"]
-            )
-        )
-    return out

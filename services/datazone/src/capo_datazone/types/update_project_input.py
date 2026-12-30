@@ -98,63 +98,6 @@ def serialize_json(value: UpdateProjectInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateProjectInput:
-    out: UpdateProjectInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("resourceTags") is not None:
-        import capo_datazone.types.tags
-
-        out["resource_tags"] = capo_datazone.types.tags.deserialize_json(
-            data["resourceTags"]
-        )
-    if data.get("glossaryTerms") is not None:
-        import capo_datazone.types.glossary_terms
-
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
-            data["glossaryTerms"]
-        )
-    if data.get("domainUnitId") is not None:
-        out["domain_unit_id"] = data["domainUnitId"]
-    if data.get("environmentDeploymentDetails") is not None:
-        import capo_datazone.types.environment_deployment_details
-
-        out["environment_deployment_details"] = (
-            capo_datazone.types.environment_deployment_details.deserialize_json(
-                data["environmentDeploymentDetails"]
-            )
-        )
-    if data.get("userParameters") is not None:
-        import capo_datazone.types.environment_configuration_user_parameters_list
-
-        out["user_parameters"] = (
-            capo_datazone.types.environment_configuration_user_parameters_list.deserialize_json(
-                data["userParameters"]
-            )
-        )
-    if data.get("projectProfileVersion") is not None:
-        out["project_profile_version"] = data["projectProfileVersion"]
-    if data.get("projectProfileAction") is not None:
-        import capo_datazone.types.project_profile_action
-
-        out["project_profile_action"] = (
-            capo_datazone.types.project_profile_action.deserialize_json(
-                data["projectProfileAction"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateProjectInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

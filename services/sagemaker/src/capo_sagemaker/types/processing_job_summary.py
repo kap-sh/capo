@@ -39,47 +39,6 @@ class ProcessingJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingJobSummary) -> dict:
-    out: dict = {}
-    if "processing_job_name" in value:
-        out["ProcessingJobName"] = value["processing_job_name"]
-    if "processing_job_arn" in value:
-        out["ProcessingJobArn"] = value["processing_job_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "processing_end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["ProcessingEndTime"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-                value["processing_end_time"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "processing_job_status" in value:
-        import capo_sagemaker.types.processing_job_status
-
-        out["ProcessingJobStatus"] = (
-            capo_sagemaker.types.processing_job_status.serialize_aws_json_1_1(
-                value["processing_job_status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "exit_message" in value:
-        out["ExitMessage"] = value["exit_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProcessingJobSummary:
     out: ProcessingJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProcessingJobName") is not None:

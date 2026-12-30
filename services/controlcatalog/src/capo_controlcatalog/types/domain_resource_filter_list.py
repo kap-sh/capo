@@ -20,16 +20,3 @@ def serialize_json(value: DomainResourceFilterList) -> list:
             capo_controlcatalog.types.domain_resource_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> DomainResourceFilterList:
-    import capo_controlcatalog.types.domain_resource_filter
-
-    out: DomainResourceFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_controlcatalog.types.domain_resource_filter.deserialize_json(item)
-        )
-    return out

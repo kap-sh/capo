@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: DescribeActivationsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeActivationsRequest:
-    out: DescribeActivationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_ssm.types.describe_activations_filter_list
-
-        out["filters"] = (
-            capo_ssm.types.describe_activations_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

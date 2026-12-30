@@ -19,25 +19,6 @@ class ApiAgenticCommerceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiAgenticCommerceConfiguration) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.api_payment_protocol_list
-
-    out["paymentProtocols"] = (
-        capo_marketplace_discovery.types.api_payment_protocol_list.serialize_json(
-            value["payment_protocols"]
-        )
-    )
-    import capo_marketplace_discovery.types.api_public_key_source
-
-    out["publicKeySource"] = (
-        capo_marketplace_discovery.types.api_public_key_source.serialize_json(
-            value["public_key_source"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ApiAgenticCommerceConfiguration:
     out: ApiAgenticCommerceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("paymentProtocols") is not None:

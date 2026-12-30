@@ -14,15 +14,6 @@ class ListTagsForCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForCertificateResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_acm.types.tag_list
-
-        out["Tags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTagsForCertificateResponse:
     out: ListTagsForCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

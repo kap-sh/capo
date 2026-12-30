@@ -49,26 +49,3 @@ def serialize_aws_json_1_1(value: CreateOrganizationRequest) -> dict:
     if "enable_interoperability" in value:
         out["EnableInteroperability"] = value["enable_interoperability"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateOrganizationRequest:
-    out: CreateOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    if data.get("Alias") is not None:
-        out["alias"] = data["Alias"]
-    else:
-        out["alias"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Domains") is not None:
-        import capo_workmail.types.domains
-
-        out["domains"] = capo_workmail.types.domains.deserialize_aws_json_1_1(
-            data["Domains"]
-        )
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("EnableInteroperability") is not None:
-        out["enable_interoperability"] = data["EnableInteroperability"]
-    return out

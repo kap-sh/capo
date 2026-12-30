@@ -17,18 +17,6 @@ class ListBackendEnvironmentsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackendEnvironmentsResult) -> dict:
-    out: dict = {}
-    import capo_amplify.types.backend_environments
-
-    out["backendEnvironments"] = capo_amplify.types.backend_environments.serialize_json(
-        value["backend_environments"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBackendEnvironmentsResult:
     out: ListBackendEnvironmentsResult = {}  # type: ignore[typeddict-item]
     if data.get("backendEnvironments") is not None:

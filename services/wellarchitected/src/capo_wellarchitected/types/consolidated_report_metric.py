@@ -34,43 +34,6 @@ class ConsolidatedReportMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsolidatedReportMetric) -> dict:
-    out: dict = {}
-    if "metric_type" in value:
-        import capo_wellarchitected.types.metric_type
-
-        out["MetricType"] = capo_wellarchitected.types.metric_type.serialize_json(
-            value["metric_type"]
-        )
-    if "risk_counts" in value:
-        import capo_wellarchitected.types.risk_counts
-
-        out["RiskCounts"] = capo_wellarchitected.types.risk_counts.serialize_json(
-            value["risk_counts"]
-        )
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "workload_name" in value:
-        out["WorkloadName"] = value["workload_name"]
-    if "workload_arn" in value:
-        out["WorkloadArn"] = value["workload_arn"]
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "lenses" in value:
-        import capo_wellarchitected.types.lens_metrics
-
-        out["Lenses"] = capo_wellarchitected.types.lens_metrics.serialize_json(
-            value["lenses"]
-        )
-    if "lenses_applied_count" in value:
-        out["LensesAppliedCount"] = value["lenses_applied_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConsolidatedReportMetric:
     out: ConsolidatedReportMetric = {}  # type: ignore[typeddict-item]
     if data.get("MetricType") is not None:

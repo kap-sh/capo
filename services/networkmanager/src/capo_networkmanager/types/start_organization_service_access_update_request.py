@@ -18,12 +18,3 @@ def serialize_json(value: StartOrganizationServiceAccessUpdateRequest) -> dict:
     out: dict = {}
     out["Action"] = value["action"]
     return out
-
-
-def deserialize_json(data: dict) -> StartOrganizationServiceAccessUpdateRequest:
-    out: StartOrganizationServiceAccessUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        out["action"] = data["Action"]
-    else:
-        out["action"] = ""
-    return out

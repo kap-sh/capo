@@ -38,59 +38,6 @@ class Record(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Record) -> dict:
-    out: dict = {}
-    if "event_version" in value:
-        out["eventVersion"] = value["event_version"]
-    if "created_at" in value:
-        import capo_keyspacesstreams.types.date
-
-        out["createdAt"] = capo_keyspacesstreams.types.date.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "origin" in value:
-        import capo_keyspacesstreams.types.origin_type
-
-        out["origin"] = capo_keyspacesstreams.types.origin_type.serialize_aws_json_1_0(
-            value["origin"]
-        )
-    if "partition_keys" in value:
-        import capo_keyspacesstreams.types.keyspaces_keys_map
-
-        out["partitionKeys"] = (
-            capo_keyspacesstreams.types.keyspaces_keys_map.serialize_aws_json_1_0(
-                value["partition_keys"]
-            )
-        )
-    if "clustering_keys" in value:
-        import capo_keyspacesstreams.types.keyspaces_keys_map
-
-        out["clusteringKeys"] = (
-            capo_keyspacesstreams.types.keyspaces_keys_map.serialize_aws_json_1_0(
-                value["clustering_keys"]
-            )
-        )
-    if "new_image" in value:
-        import capo_keyspacesstreams.types.keyspaces_row
-
-        out["newImage"] = (
-            capo_keyspacesstreams.types.keyspaces_row.serialize_aws_json_1_0(
-                value["new_image"]
-            )
-        )
-    if "old_image" in value:
-        import capo_keyspacesstreams.types.keyspaces_row
-
-        out["oldImage"] = (
-            capo_keyspacesstreams.types.keyspaces_row.serialize_aws_json_1_0(
-                value["old_image"]
-            )
-        )
-    if "sequence_number" in value:
-        out["sequenceNumber"] = value["sequence_number"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("eventVersion") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#SortMlflowAppBy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortMlflowAppBy: TypeAlias = Literal[
     "Name",
@@ -12,7 +12,3 @@ SortMlflowAppBy: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: SortMlflowAppBy) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> SortMlflowAppBy:
-    return cast(SortMlflowAppBy, data)

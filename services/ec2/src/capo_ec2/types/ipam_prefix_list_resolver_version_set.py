@@ -13,19 +13,6 @@ IpamPrefixListResolverVersionSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamPrefixListResolverVersionSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.ipam_prefix_list_resolver_version
-
-        capo_ec2.types.ipam_prefix_list_resolver_version.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverVersionSet:
     import capo_ec2.types.ipam_prefix_list_resolver_version
 

@@ -34,22 +34,3 @@ def serialize_json(value: UpdateBrokerStorageRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateBrokerStorageRequest:
-    out: UpdateBrokerStorageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("currentVersion") is not None:
-        out["current_version"] = data["currentVersion"]
-    if data.get("targetBrokerEBSVolumeInfo") is not None:
-        import capo_kafka.types.__list_of_broker_ebs_volume_info
-
-        out["target_broker_ebs_volume_info"] = (
-            capo_kafka.types.__list_of_broker_ebs_volume_info.deserialize_json(
-                data["targetBrokerEBSVolumeInfo"]
-            )
-        )
-    return out

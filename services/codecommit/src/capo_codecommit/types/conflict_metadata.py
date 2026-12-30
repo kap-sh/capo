@@ -45,51 +45,6 @@ class ConflictMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConflictMetadata) -> dict:
-    out: dict = {}
-    if "file_path" in value:
-        out["filePath"] = value["file_path"]
-    if "file_sizes" in value:
-        import capo_codecommit.types.file_sizes
-
-        out["fileSizes"] = capo_codecommit.types.file_sizes.serialize_aws_json_1_1(
-            value["file_sizes"]
-        )
-    if "file_modes" in value:
-        import capo_codecommit.types.file_modes
-
-        out["fileModes"] = capo_codecommit.types.file_modes.serialize_aws_json_1_1(
-            value["file_modes"]
-        )
-    if "object_types" in value:
-        import capo_codecommit.types.object_types
-
-        out["objectTypes"] = capo_codecommit.types.object_types.serialize_aws_json_1_1(
-            value["object_types"]
-        )
-    out["numberOfConflicts"] = value.get("number_of_conflicts", 0)
-    if "is_binary_file" in value:
-        import capo_codecommit.types.is_binary_file
-
-        out["isBinaryFile"] = (
-            capo_codecommit.types.is_binary_file.serialize_aws_json_1_1(
-                value["is_binary_file"]
-            )
-        )
-    out["contentConflict"] = value.get("content_conflict", False)
-    out["fileModeConflict"] = value.get("file_mode_conflict", False)
-    out["objectTypeConflict"] = value.get("object_type_conflict", False)
-    if "merge_operations" in value:
-        import capo_codecommit.types.merge_operations
-
-        out["mergeOperations"] = (
-            capo_codecommit.types.merge_operations.serialize_aws_json_1_1(
-                value["merge_operations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConflictMetadata:
     out: ConflictMetadata = {}  # type: ignore[typeddict-item]
     if data.get("filePath") is not None:

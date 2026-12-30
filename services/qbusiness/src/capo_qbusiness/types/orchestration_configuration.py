@@ -22,20 +22,3 @@ def serialize_json(value: OrchestrationConfiguration) -> dict:
         value["control"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> OrchestrationConfiguration:
-    out: OrchestrationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("control") is not None:
-        import capo_qbusiness.types.orchestration_control
-
-        out["control"] = capo_qbusiness.types.orchestration_control.deserialize_json(
-            data["control"]
-        )
-    else:
-        import typing
-
-        out["control"] = typing.cast(
-            "capo_qbusiness.types.orchestration_control.OrchestrationControl", ""
-        )
-    return out

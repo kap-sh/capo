@@ -10,9 +10,5 @@ AnomalySeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnomalySeverity) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AnomalySeverity:
     return cast(AnomalySeverity, data)

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.message
     import capo_sns.types.message_attribute_map
@@ -59,39 +57,3 @@ def serialize_query(
         )
     if "message_group_id" in value:
         pairs.append((f"{key_prefix}MessageGroupId", str(value["message_group_id"])))
-
-
-def deserialize_query(el: Element) -> PublishBatchRequestEntry:
-    out: PublishBatchRequestEntry = {}  # type: ignore[typeddict-item]
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    child_message = el.find("Message")
-    if child_message is not None:
-        out["message"] = str(child_message.text or "")
-    else:
-        out["message"] = ""
-    child_subject = el.find("Subject")
-    if child_subject is not None:
-        out["subject"] = str(child_subject.text or "")
-    child_message_structure = el.find("MessageStructure")
-    if child_message_structure is not None:
-        out["message_structure"] = str(child_message_structure.text or "")
-    child_message_attributes = el.find("MessageAttributes")
-    if child_message_attributes is not None:
-        import capo_sns.types.message_attribute_map
-
-        out["message_attributes"] = (
-            capo_sns.types.message_attribute_map.deserialize_query(
-                child_message_attributes
-            )
-        )
-    child_message_deduplication_id = el.find("MessageDeduplicationId")
-    if child_message_deduplication_id is not None:
-        out["message_deduplication_id"] = str(child_message_deduplication_id.text or "")
-    child_message_group_id = el.find("MessageGroupId")
-    if child_message_group_id is not None:
-        out["message_group_id"] = str(child_message_group_id.text or "")
-    return out

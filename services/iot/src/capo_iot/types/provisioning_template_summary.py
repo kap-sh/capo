@@ -31,35 +31,6 @@ class ProvisioningTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisioningTemplateSummary) -> dict:
-    out: dict = {}
-    if "template_arn" in value:
-        out["templateArn"] = value["template_arn"]
-    if "template_name" in value:
-        out["templateName"] = value["template_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "creation_date" in value:
-        import capo_iot.types.date_type
-
-        out["creationDate"] = capo_iot.types.date_type.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.date_type
-
-        out["lastModifiedDate"] = capo_iot.types.date_type.serialize_json(
-            value["last_modified_date"]
-        )
-    if "enabled" in value:
-        out["enabled"] = value["enabled"]
-    if "type" in value:
-        import capo_iot.types.template_type
-
-        out["type"] = capo_iot.types.template_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> ProvisioningTemplateSummary:
     out: ProvisioningTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("templateArn") is not None:

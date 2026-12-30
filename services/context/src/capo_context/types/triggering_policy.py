@@ -14,12 +14,6 @@ class TriggeringPolicy(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TriggeringPolicy) -> dict:
-    out: dict = {}
-    out["policyId"] = value["policy_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TriggeringPolicy:
     out: TriggeringPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyId") is not None:

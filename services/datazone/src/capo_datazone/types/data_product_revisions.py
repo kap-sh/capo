@@ -11,15 +11,6 @@ DataProductRevisions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductRevisions) -> list:
-    import capo_datazone.types.data_product_revision
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.data_product_revision.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataProductRevisions:
     import capo_datazone.types.data_product_revision
 

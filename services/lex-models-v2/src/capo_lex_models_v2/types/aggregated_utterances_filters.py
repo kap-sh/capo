@@ -20,16 +20,3 @@ def serialize_json(value: AggregatedUtterancesFilters) -> list:
             capo_lex_models_v2.types.aggregated_utterances_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AggregatedUtterancesFilters:
-    import capo_lex_models_v2.types.aggregated_utterances_filter
-
-    out: AggregatedUtterancesFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lex_models_v2.types.aggregated_utterances_filter.deserialize_json(item)
-        )
-    return out

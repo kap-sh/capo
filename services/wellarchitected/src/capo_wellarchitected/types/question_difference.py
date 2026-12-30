@@ -22,23 +22,6 @@ class QuestionDifference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuestionDifference) -> dict:
-    out: dict = {}
-    if "question_id" in value:
-        out["QuestionId"] = value["question_id"]
-    if "question_title" in value:
-        out["QuestionTitle"] = value["question_title"]
-    if "difference_status" in value:
-        import capo_wellarchitected.types.difference_status
-
-        out["DifferenceStatus"] = (
-            capo_wellarchitected.types.difference_status.serialize_json(
-                value["difference_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuestionDifference:
     out: QuestionDifference = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:

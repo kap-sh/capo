@@ -17,16 +17,6 @@ class ListResourceSetResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceSetResourcesResponse) -> dict:
-    out: dict = {}
-    import capo_fms.types.resource_list
-
-    out["Items"] = capo_fms.types.resource_list.serialize_aws_json_1_1(value["items"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourceSetResourcesResponse:
     out: ListResourceSetResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
@@ -43,16 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListResourceSetResourcesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListResourceSetResourcesResponse) -> dict:
-    out: dict = {}
-    import capo_fms.types.resource_list
-
-    out["Items"] = capo_fms.types.resource_list.serialize_cbor(value["items"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListResourceSetResourcesResponse:
     out: ListResourceSetResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

@@ -29,19 +29,6 @@ class DescribeReportCreationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReportCreationOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "s3_location" in value:
-        out["S3Location"] = value["s3_location"]
-    if "start_date" in value:
-        out["StartDate"] = value["start_date"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeReportCreationOutput:
     out: DescribeReportCreationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -56,19 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReportCreationOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeReportCreationOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "s3_location" in value:
-        out["S3Location"] = value["s3_location"]
-    if "start_date" in value:
-        out["StartDate"] = value["start_date"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeReportCreationOutput:
     out: DescribeReportCreationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

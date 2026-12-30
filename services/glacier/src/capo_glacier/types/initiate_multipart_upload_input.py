@@ -23,16 +23,3 @@ class InitiateMultipartUploadInput(TypedDict, closed=True):
 def serialize_json(value: InitiateMultipartUploadInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> InitiateMultipartUploadInput:
-    out: InitiateMultipartUploadInput = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("vaultName") is not None:
-        out["vault_name"] = data["vaultName"]
-    else:
-        out["vault_name"] = ""
-    return out

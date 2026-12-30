@@ -22,26 +22,8 @@ def serialize_aws_json_1_1(value: GetResiliencyGroupRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetResiliencyGroupRequest:
-    out: GetResiliencyGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resiliencyGroupId") is not None:
-        out["resiliency_group_id"] = data["resiliencyGroupId"]
-    else:
-        out["resiliency_group_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetResiliencyGroupRequest) -> dict:
     out: dict = {}
     out["resiliencyGroupId"] = value["resiliency_group_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetResiliencyGroupRequest:
-    out: GetResiliencyGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resiliencyGroupId") is not None:
-        out["resiliency_group_id"] = data["resiliencyGroupId"]
-    else:
-        out["resiliency_group_id"] = ""
     return out

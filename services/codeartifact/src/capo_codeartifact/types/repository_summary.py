@@ -31,29 +31,6 @@ class RepositorySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositorySummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "administrator_account" in value:
-        out["administratorAccount"] = value["administrator_account"]
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "domain_owner" in value:
-        out["domainOwner"] = value["domain_owner"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_time" in value:
-        import capo_codeartifact.types.timestamp
-
-        out["createdTime"] = capo_codeartifact.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RepositorySummary:
     out: RepositorySummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

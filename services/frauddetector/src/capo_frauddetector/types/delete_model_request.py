@@ -26,26 +26,3 @@ def serialize_aws_json_1_1(value: DeleteModelRequest) -> dict:
         value["model_type"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteModelRequest:
-    out: DeleteModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("modelType") is not None:
-        import capo_frauddetector.types.model_type_enum
-
-        out["model_type"] = (
-            capo_frauddetector.types.model_type_enum.deserialize_aws_json_1_1(
-                data["modelType"]
-            )
-        )
-    else:
-        import typing
-
-        out["model_type"] = typing.cast(
-            "capo_frauddetector.types.model_type_enum.ModelTypeEnum", ""
-        )
-    return out

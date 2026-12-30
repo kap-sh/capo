@@ -19,21 +19,6 @@ class ListDelegatedServicesForAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDelegatedServicesForAccountResponse) -> dict:
-    out: dict = {}
-    if "delegated_services" in value:
-        import capo_organizations.types.delegated_services
-
-        out["DelegatedServices"] = (
-            capo_organizations.types.delegated_services.serialize_aws_json_1_1(
-                value["delegated_services"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDelegatedServicesForAccountResponse:
     out: ListDelegatedServicesForAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("DelegatedServices") is not None:

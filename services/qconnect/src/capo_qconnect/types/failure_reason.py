@@ -9,9 +9,5 @@ FailureReason: TypeAlias = list["capo_qconnect.types.non_empty_string.NonEmptySt
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureReason) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> FailureReason:
     return [item for item in data if item is not None]

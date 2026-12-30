@@ -14,12 +14,6 @@ class ProcurementToolApprover(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProcurementToolApprover) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApprover:
     out: ProcurementToolApprover = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -30,12 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApprover:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProcurementToolApprover) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProcurementToolApprover:
     out: ProcurementToolApprover = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

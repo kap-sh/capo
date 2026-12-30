@@ -38,42 +38,6 @@ class RollbackDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RollbackDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rollback_reason" in value:
-        pairs.append((f"{key_prefix}RollbackReason", str(value["rollback_reason"])))
-    if "rollback_start_time" in value:
-        import capo_auto_scaling.types.timestamp_type
-
-        capo_auto_scaling.types.timestamp_type.serialize_query(
-            value["rollback_start_time"], pairs, f"{key_prefix}RollbackStartTime"
-        )
-    if "percentage_complete_on_rollback" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PercentageCompleteOnRollback",
-                str(value["percentage_complete_on_rollback"]),
-            )
-        )
-    if "instances_to_update_on_rollback" in value:
-        pairs.append(
-            (
-                f"{key_prefix}InstancesToUpdateOnRollback",
-                str(value["instances_to_update_on_rollback"]),
-            )
-        )
-    if "progress_details_on_rollback" in value:
-        import capo_auto_scaling.types.instance_refresh_progress_details
-
-        capo_auto_scaling.types.instance_refresh_progress_details.serialize_query(
-            value["progress_details_on_rollback"],
-            pairs,
-            f"{key_prefix}ProgressDetailsOnRollback",
-        )
-
-
 def deserialize_query(el: Element) -> RollbackDetails:
     out: RollbackDetails = {}  # type: ignore[typeddict-item]
     child_rollback_reason = el.find("RollbackReason")

@@ -34,13 +34,6 @@ class ChannelNotBroadcasting_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelNotBroadcasting_) -> dict:
-    out: dict = {}
-    if "exception_message" in value:
-        out["exceptionMessage"] = value["exception_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelNotBroadcasting_:
     out: ChannelNotBroadcasting_ = {}  # type: ignore[typeddict-item]
     if data.get("exceptionMessage") is not None:

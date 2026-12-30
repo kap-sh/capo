@@ -32,20 +32,3 @@ def serialize_json(value: AssetModelHierarchyDefinition) -> dict:
     out["name"] = value["name"]
     out["childAssetModelId"] = value["child_asset_model_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AssetModelHierarchyDefinition:
-    out: AssetModelHierarchyDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("externalId") is not None:
-        out["external_id"] = data["externalId"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("childAssetModelId") is not None:
-        out["child_asset_model_id"] = data["childAssetModelId"]
-    else:
-        out["child_asset_model_id"] = ""
-    return out

@@ -16,21 +16,6 @@ class OperationalHour(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationalHour) -> dict:
-    out: dict = {}
-    if "start" in value:
-        import capo_connect.types.override_time_slice
-
-        out["Start"] = capo_connect.types.override_time_slice.serialize_json(
-            value["start"]
-        )
-    if "end" in value:
-        import capo_connect.types.override_time_slice
-
-        out["End"] = capo_connect.types.override_time_slice.serialize_json(value["end"])
-    return out
-
-
 def deserialize_json(data: dict) -> OperationalHour:
     out: OperationalHour = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:

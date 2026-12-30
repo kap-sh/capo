@@ -16,21 +16,6 @@ class TimePeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimePeriod) -> dict:
-    out: dict = {}
-    if "start" in value:
-        import capo_lightsail.types.iso_date
-
-        out["start"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["start"]
-        )
-    if "end" in value:
-        import capo_lightsail.types.iso_date
-
-        out["end"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(value["end"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TimePeriod:
     out: TimePeriod = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:

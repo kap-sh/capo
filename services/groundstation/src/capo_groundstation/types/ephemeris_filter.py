@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_groundstation.errors import DeserializationError, SerializationError
+from capo_groundstation.errors import SerializationError
 from capo_groundstation.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,21 +34,3 @@ def serialize_json(value: EphemerisFilter) -> dict:
         }
     else:
         raise SerializationError("EphemerisFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> EphemerisFilter:
-    if data.get("azEl") is not None:
-        import capo_groundstation.types.az_el_ephemeris_filter
-
-        return {
-            "azEl": capo_groundstation.types.az_el_ephemeris_filter.deserialize_json(
-                data["azEl"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("EphemerisFilter: no recognized variant key")

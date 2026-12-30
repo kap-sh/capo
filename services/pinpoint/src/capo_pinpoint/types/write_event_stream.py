@@ -23,12 +23,3 @@ def serialize_json(value: WriteEventStream) -> dict:
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> WriteEventStream:
-    out: WriteEventStream = {}  # type: ignore[typeddict-item]
-    if data.get("DestinationStreamArn") is not None:
-        out["destination_stream_arn"] = data["DestinationStreamArn"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    return out

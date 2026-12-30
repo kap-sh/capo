@@ -54,69 +54,6 @@ class CodeReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeReviewSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "code_review_arn" in value:
-        out["CodeReviewArn"] = value["code_review_arn"]
-    if "repository_name" in value:
-        out["RepositoryName"] = value["repository_name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "provider_type" in value:
-        import capo_codeguru_reviewer.types.provider_type
-
-        out["ProviderType"] = capo_codeguru_reviewer.types.provider_type.serialize_json(
-            value["provider_type"]
-        )
-    if "state" in value:
-        import capo_codeguru_reviewer.types.job_state
-
-        out["State"] = capo_codeguru_reviewer.types.job_state.serialize_json(
-            value["state"]
-        )
-    if "created_time_stamp" in value:
-        import capo_codeguru_reviewer.types.time_stamp
-
-        out["CreatedTimeStamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.serialize_json(
-                value["created_time_stamp"]
-            )
-        )
-    if "last_updated_time_stamp" in value:
-        import capo_codeguru_reviewer.types.time_stamp
-
-        out["LastUpdatedTimeStamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.serialize_json(
-                value["last_updated_time_stamp"]
-            )
-        )
-    if "type" in value:
-        import capo_codeguru_reviewer.types.type
-
-        out["Type"] = capo_codeguru_reviewer.types.type.serialize_json(value["type"])
-    if "pull_request_id" in value:
-        out["PullRequestId"] = value["pull_request_id"]
-    if "metrics_summary" in value:
-        import capo_codeguru_reviewer.types.metrics_summary
-
-        out["MetricsSummary"] = (
-            capo_codeguru_reviewer.types.metrics_summary.serialize_json(
-                value["metrics_summary"]
-            )
-        )
-    if "source_code_type" in value:
-        import capo_codeguru_reviewer.types.source_code_type
-
-        out["SourceCodeType"] = (
-            capo_codeguru_reviewer.types.source_code_type.serialize_json(
-                value["source_code_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeReviewSummary:
     out: CodeReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

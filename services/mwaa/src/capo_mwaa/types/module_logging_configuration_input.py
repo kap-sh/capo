@@ -22,16 +22,3 @@ def serialize_json(value: ModuleLoggingConfigurationInput) -> dict:
     out["Enabled"] = value["enabled"]
     out["LogLevel"] = value["log_level"]
     return out
-
-
-def deserialize_json(data: dict) -> ModuleLoggingConfigurationInput:
-    out: ModuleLoggingConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("LogLevel") is not None:
-        out["log_level"] = data["LogLevel"]
-    else:
-        out["log_level"] = ""
-    return out

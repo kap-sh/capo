@@ -11,20 +11,6 @@ TenantDatabasesList: TypeAlias = list["capo_rds.types.tenant_database.TenantData
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TenantDatabasesList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.tenant_database
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.tenant_database.serialize_query(
-            item, pairs, f"{prefix}.TenantDatabase.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> TenantDatabasesList:
     import capo_rds.types.tenant_database
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> TenantDatabasesList:
     for child in el.findall("TenantDatabase"):
         out.append(capo_rds.types.tenant_database.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: TenantDatabasesList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.tenant_database
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.tenant_database.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> TenantDatabasesList:

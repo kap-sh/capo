@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetDbClusterInput) -> dict:
     out: dict = {}
     out["dbClusterId"] = value["db_cluster_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetDbClusterInput:
-    out: GetDbClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("dbClusterId") is not None:
-        out["db_cluster_id"] = data["dbClusterId"]
-    else:
-        out["db_cluster_id"] = ""
-    return out

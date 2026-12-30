@@ -31,24 +31,3 @@ def serialize_aws_json_1_1(value: StartAccessRequestRequest) -> dict:
 
         out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartAccessRequestRequest:
-    out: StartAccessRequestRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Reason") is not None:
-        out["reason"] = data["Reason"]
-    else:
-        out["reason"] = ""
-    if data.get("Targets") is not None:
-        import capo_ssm.types.targets
-
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
-            data["Targets"]
-        )
-    else:
-        out["targets"] = []
-    if data.get("Tags") is not None:
-        import capo_ssm.types.tag_list
-
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    return out

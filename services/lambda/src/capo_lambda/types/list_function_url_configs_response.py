@@ -19,20 +19,6 @@ class ListFunctionUrlConfigsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFunctionUrlConfigsResponse) -> dict:
-    out: dict = {}
-    import capo_lambda.types.function_url_config_list
-
-    out["FunctionUrlConfigs"] = (
-        capo_lambda.types.function_url_config_list.serialize_json(
-            value["function_url_configs"]
-        )
-    )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFunctionUrlConfigsResponse:
     out: ListFunctionUrlConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FunctionUrlConfigs") is not None:

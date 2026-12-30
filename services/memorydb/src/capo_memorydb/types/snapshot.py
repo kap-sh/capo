@@ -32,37 +32,6 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Snapshot) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "source" in value:
-        out["Source"] = value["source"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "cluster_configuration" in value:
-        import capo_memorydb.types.cluster_configuration
-
-        out["ClusterConfiguration"] = (
-            capo_memorydb.types.cluster_configuration.serialize_aws_json_1_1(
-                value["cluster_configuration"]
-            )
-        )
-    if "data_tiering" in value:
-        import capo_memorydb.types.data_tiering_status
-
-        out["DataTiering"] = (
-            capo_memorydb.types.data_tiering_status.serialize_aws_json_1_1(
-                value["data_tiering"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -95,35 +64,6 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Snapshot) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "source" in value:
-        out["Source"] = value["source"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "cluster_configuration" in value:
-        import capo_memorydb.types.cluster_configuration
-
-        out["ClusterConfiguration"] = (
-            capo_memorydb.types.cluster_configuration.serialize_cbor(
-                value["cluster_configuration"]
-            )
-        )
-    if "data_tiering" in value:
-        import capo_memorydb.types.data_tiering_status
-
-        out["DataTiering"] = capo_memorydb.types.data_tiering_status.serialize_cbor(
-            value["data_tiering"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

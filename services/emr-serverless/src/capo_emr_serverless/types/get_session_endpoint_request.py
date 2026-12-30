@@ -20,16 +20,3 @@ class GetSessionEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: GetSessionEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSessionEndpointRequest:
-    out: GetSessionEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    return out

@@ -48,43 +48,6 @@ class GetFieldResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFieldResponse) -> dict:
-    out: dict = {}
-    out["fieldId"] = value["field_id"]
-    out["name"] = value["name"]
-    out["fieldArn"] = value["field_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["type"] = value["type"]
-    out["namespace"] = value["namespace"]
-    if "tags" in value:
-        import capo_connectcases.types.tags
-
-        out["tags"] = capo_connectcases.types.tags.serialize_json(value["tags"])
-    out["deleted"] = value.get("deleted", False)
-    if "created_time" in value:
-        import capo_connectcases.types.created_time
-
-        out["createdTime"] = capo_connectcases.types.created_time.serialize_json(
-            value["created_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_connectcases.types.last_modified_time
-
-        out["lastModifiedTime"] = (
-            capo_connectcases.types.last_modified_time.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    if "attributes" in value:
-        import capo_connectcases.types.field_attributes
-
-        out["attributes"] = capo_connectcases.types.field_attributes.serialize_json(
-            value["attributes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFieldResponse:
     out: GetFieldResponse = {}  # type: ignore[typeddict-item]
     if data.get("fieldId") is not None:

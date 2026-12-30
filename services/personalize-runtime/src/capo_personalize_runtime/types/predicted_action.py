@@ -17,23 +17,6 @@ class PredictedAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictedAction) -> dict:
-    out: dict = {}
-    if "action_id" in value:
-        out["actionId"] = value["action_id"]
-    if "score" in value:
-        out["score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PredictedAction:
     out: PredictedAction = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:

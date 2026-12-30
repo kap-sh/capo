@@ -30,45 +30,6 @@ class TestGridSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestGridSession) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_device_farm.types.test_grid_session_status
-
-        out["status"] = (
-            capo_device_farm.types.test_grid_session_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "created" in value:
-        import capo_device_farm.types.date_time
-
-        out["created"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "ended" in value:
-        import capo_device_farm.types.date_time
-
-        out["ended"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["ended"]
-        )
-    if "billing_minutes" in value:
-        out["billingMinutes"] = (
-            "NaN"
-            if value["billing_minutes"] != value["billing_minutes"]
-            else "Infinity"
-            if value["billing_minutes"] == float("inf")
-            else "-Infinity"
-            if value["billing_minutes"] == float("-inf")
-            else value["billing_minutes"]
-        )
-    if "selenium_properties" in value:
-        out["seleniumProperties"] = value["selenium_properties"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestGridSession:
     out: TestGridSession = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

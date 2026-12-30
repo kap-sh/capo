@@ -25,14 +25,3 @@ def serialize_json(value: AgentCoreRuntimeInvocation) -> dict:
     if "request_template" in value:
         out["requestTemplate"] = value["request_template"]
     return out
-
-
-def deserialize_json(data: dict) -> AgentCoreRuntimeInvocation:
-    out: AgentCoreRuntimeInvocation = {}  # type: ignore[typeddict-item]
-    if data.get("agentRuntimeEndpointArn") is not None:
-        out["agent_runtime_endpoint_arn"] = data["agentRuntimeEndpointArn"]
-    else:
-        out["agent_runtime_endpoint_arn"] = ""
-    if data.get("requestTemplate") is not None:
-        out["request_template"] = data["requestTemplate"]
-    return out

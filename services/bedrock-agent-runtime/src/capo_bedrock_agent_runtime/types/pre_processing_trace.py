@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import DeserializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ PreProcessingTrace: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreProcessingTrace) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PreProcessingTrace: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "modelInvocationInput" in value:
-        import capo_bedrock_agent_runtime.types.model_invocation_input
-
-        return {
-            "modelInvocationInput": capo_bedrock_agent_runtime.types.model_invocation_input.serialize_json(
-                value["modelInvocationInput"]
-            )
-        }
-    elif "modelInvocationOutput" in value:
-        import capo_bedrock_agent_runtime.types.pre_processing_model_invocation_output
-
-        return {
-            "modelInvocationOutput": capo_bedrock_agent_runtime.types.pre_processing_model_invocation_output.serialize_json(
-                value["modelInvocationOutput"]
-            )
-        }
-    else:
-        raise SerializationError("PreProcessingTrace: no variant present")
-
-
 def deserialize_json(data: dict) -> PreProcessingTrace:
     if data.get("modelInvocationInput") is not None:
         import capo_bedrock_agent_runtime.types.model_invocation_input

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lambda._protocol.eventstream import HeaderValue, Message
+from capo_lambda._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_lambda.types.blob
@@ -16,25 +16,9 @@ class InvokeResponseStreamUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeResponseStreamUpdate) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> InvokeResponseStreamUpdate:
     out: InvokeResponseStreamUpdate = {}  # type: ignore[typeddict-item]
     return out
-
-
-def serialize_event_json(value: InvokeResponseStreamUpdate) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "PayloadChunk",
-        ":content-type": "application/octet-stream",
-    }
-    payload = b""
-    payload = value["payload"]
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> InvokeResponseStreamUpdate:

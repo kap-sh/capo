@@ -17,18 +17,6 @@ class ListTrainedModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTrainedModelsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_cleanroomsml.types.trained_model_list
-
-    out["trainedModels"] = capo_cleanroomsml.types.trained_model_list.serialize_json(
-        value["trained_models"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListTrainedModelsResponse:
     out: ListTrainedModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

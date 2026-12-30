@@ -34,45 +34,6 @@ class ApplyGuardrailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplyGuardrailResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.guardrail_usage
-
-    out["usage"] = capo_bedrock_runtime.types.guardrail_usage.serialize_json(
-        value["usage"]
-    )
-    import capo_bedrock_runtime.types.guardrail_action
-
-    out["action"] = capo_bedrock_runtime.types.guardrail_action.serialize_json(
-        value["action"]
-    )
-    if "action_reason" in value:
-        out["actionReason"] = value["action_reason"]
-    import capo_bedrock_runtime.types.guardrail_output_content_list
-
-    out["outputs"] = (
-        capo_bedrock_runtime.types.guardrail_output_content_list.serialize_json(
-            value["outputs"]
-        )
-    )
-    import capo_bedrock_runtime.types.guardrail_assessment_list
-
-    out["assessments"] = (
-        capo_bedrock_runtime.types.guardrail_assessment_list.serialize_json(
-            value["assessments"]
-        )
-    )
-    if "guardrail_coverage" in value:
-        import capo_bedrock_runtime.types.guardrail_coverage
-
-        out["guardrailCoverage"] = (
-            capo_bedrock_runtime.types.guardrail_coverage.serialize_json(
-                value["guardrail_coverage"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApplyGuardrailResponse:
     out: ApplyGuardrailResponse = {}  # type: ignore[typeddict-item]
     if data.get("usage") is not None:

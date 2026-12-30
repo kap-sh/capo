@@ -24,23 +24,6 @@ class SearchEvaluationFormsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchEvaluationFormsResponse) -> dict:
-    out: dict = {}
-    if "evaluation_form_search_summary_list" in value:
-        import capo_connect.types.evaluation_form_search_summary_list
-
-        out["EvaluationFormSearchSummaryList"] = (
-            capo_connect.types.evaluation_form_search_summary_list.serialize_json(
-                value["evaluation_form_search_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchEvaluationFormsResponse:
     out: SearchEvaluationFormsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormSearchSummaryList") is not None:

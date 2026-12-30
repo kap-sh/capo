@@ -17,19 +17,6 @@ class RedrivePipelineExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedrivePipelineExecutionResponse) -> dict:
-    out: dict = {}
-    out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    import capo_iotsitewise.types.redrive_compute_node_name_list
-
-    out["computeNodeNames"] = (
-        capo_iotsitewise.types.redrive_compute_node_name_list.serialize_json(
-            value["compute_node_names"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RedrivePipelineExecutionResponse:
     out: RedrivePipelineExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:

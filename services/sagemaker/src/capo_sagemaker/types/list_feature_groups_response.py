@@ -19,21 +19,6 @@ class ListFeatureGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFeatureGroupsResponse) -> dict:
-    out: dict = {}
-    if "feature_group_summaries" in value:
-        import capo_sagemaker.types.feature_group_summaries
-
-        out["FeatureGroupSummaries"] = (
-            capo_sagemaker.types.feature_group_summaries.serialize_aws_json_1_1(
-                value["feature_group_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListFeatureGroupsResponse:
     out: ListFeatureGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupSummaries") is not None:

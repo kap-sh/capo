@@ -55,33 +55,6 @@ def serialize_json(value: UpdateBrandProfileAttributeInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBrandProfileAttributeInput:
-    out: UpdateBrandProfileAttributeInput = {}  # type: ignore[typeddict-item]
-    if data.get("brandProfileId") is not None:
-        out["brand_profile_id"] = data["brandProfileId"]
-    else:
-        out["brand_profile_id"] = ""
-    if data.get("attributeName") is not None:
-        out["attribute_name"] = data["attributeName"]
-    else:
-        out["attribute_name"] = ""
-    if data.get("attributeValue") is not None:
-        out["attribute_value"] = data["attributeValue"]
-    if data.get("attachmentBody") is not None:
-        import capo_endusermessaging.types._prelude.blob
-
-        out["attachment_body"] = (
-            capo_endusermessaging.types._prelude.blob.deserialize_json(
-                data["attachmentBody"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("category") is not None:
-        out["category"] = data["category"]
-    return out
-
-
 def redact_sensitive(value: UpdateBrandProfileAttributeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_name" in value:

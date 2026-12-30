@@ -13,15 +13,6 @@ class DeleteAddonResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAddonResponse) -> dict:
-    out: dict = {}
-    if "addon" in value:
-        import capo_eks.types.addon
-
-        out["addon"] = capo_eks.types.addon.serialize_json(value["addon"])
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAddonResponse:
     out: DeleteAddonResponse = {}  # type: ignore[typeddict-item]
     if data.get("addon") is not None:

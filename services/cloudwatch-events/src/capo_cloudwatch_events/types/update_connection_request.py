@@ -53,33 +53,6 @@ def serialize_aws_json_1_1(value: UpdateConnectionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateConnectionRequest:
-    out: UpdateConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AuthorizationType") is not None:
-        import capo_cloudwatch_events.types.connection_authorization_type
-
-        out["authorization_type"] = (
-            capo_cloudwatch_events.types.connection_authorization_type.deserialize_aws_json_1_1(
-                data["AuthorizationType"]
-            )
-        )
-    if data.get("AuthParameters") is not None:
-        import capo_cloudwatch_events.types.update_connection_auth_request_parameters
-
-        out["auth_parameters"] = (
-            capo_cloudwatch_events.types.update_connection_auth_request_parameters.deserialize_aws_json_1_1(
-                data["AuthParameters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateConnectionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_parameters" in value:

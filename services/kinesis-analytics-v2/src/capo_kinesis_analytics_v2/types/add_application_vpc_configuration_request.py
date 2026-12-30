@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.application_name
     import capo_kinesis_analytics_v2.types.application_version_id
@@ -45,29 +43,4 @@ def serialize_aws_json_1_1(value: AddApplicationVpcConfigurationRequest) -> dict
     )
     if "conditional_token" in value:
         out["ConditionalToken"] = value["conditional_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddApplicationVpcConfigurationRequest:
-    out: AddApplicationVpcConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("CurrentApplicationVersionId") is not None:
-        out["current_application_version_id"] = data["CurrentApplicationVersionId"]
-    if data.get("VpcConfiguration") is not None:
-        import capo_kinesis_analytics_v2.types.vpc_configuration
-
-        out["vpc_configuration"] = (
-            capo_kinesis_analytics_v2.types.vpc_configuration.deserialize_aws_json_1_1(
-                data["VpcConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AddApplicationVpcConfigurationRequest.vpc_configuration required"
-        )
-    if data.get("ConditionalToken") is not None:
-        out["conditional_token"] = data["ConditionalToken"]
     return out

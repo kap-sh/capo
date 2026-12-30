@@ -30,22 +30,6 @@ class ChainedInvokeStartedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChainedInvokeStartedDetails) -> dict:
-    out: dict = {}
-    out["FunctionName"] = value["function_name"]
-    if "tenant_id" in value:
-        out["TenantId"] = value["tenant_id"]
-    if "input" in value:
-        import capo_lambda.types.event_input
-
-        out["Input"] = capo_lambda.types.event_input.serialize_json(value["input"])
-    if "executed_version" in value:
-        out["ExecutedVersion"] = value["executed_version"]
-    if "durable_execution_arn" in value:
-        out["DurableExecutionArn"] = value["durable_execution_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChainedInvokeStartedDetails:
     out: ChainedInvokeStartedDetails = {}  # type: ignore[typeddict-item]
     if data.get("FunctionName") is not None:

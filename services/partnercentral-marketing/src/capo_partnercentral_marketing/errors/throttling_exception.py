@@ -19,14 +19,6 @@ class ThrottlingException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThrottlingException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    if "retry_after_seconds" in value:
-        out["RetryAfterSeconds"] = value["retry_after_seconds"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ThrottlingException_:
     out: ThrottlingException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

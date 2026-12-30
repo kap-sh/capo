@@ -8,22 +8,12 @@ class ModifyEndpointEncryptionModeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyEndpointEncryptionModeResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModifyEndpointEncryptionModeResponse:
     out: ModifyEndpointEncryptionModeResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyEndpointEncryptionModeResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> ModifyEndpointEncryptionModeResponse:
     out: ModifyEndpointEncryptionModeResponse = {}  # type: ignore[typeddict-item]
     return out

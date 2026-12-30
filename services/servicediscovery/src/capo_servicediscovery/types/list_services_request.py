@@ -37,23 +37,6 @@ def serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListServicesRequest:
-    out: ListServicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filters") is not None:
-        import capo_servicediscovery.types.service_filters
-
-        out["filters"] = (
-            capo_servicediscovery.types.service_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListServicesRequest) -> dict:
     out: dict = {}
@@ -66,20 +49,5 @@ def serialize_cbor(value: ListServicesRequest) -> dict:
 
         out["Filters"] = capo_servicediscovery.types.service_filters.serialize_cbor(
             value["filters"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListServicesRequest:
-    out: ListServicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filters") is not None:
-        import capo_servicediscovery.types.service_filters
-
-        out["filters"] = capo_servicediscovery.types.service_filters.deserialize_cbor(
-            data["Filters"]
         )
     return out

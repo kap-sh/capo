@@ -19,20 +19,6 @@ class CampaignAssetLayout(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignAssetLayout) -> dict:
-    out: dict = {}
-    if "selected" in value:
-        out["Selected"] = value["selected"]
-    import capo_partnercentral_marketing.types.campaign_asset_layout_option_list
-
-    out["Options"] = (
-        capo_partnercentral_marketing.types.campaign_asset_layout_option_list.serialize_cbor(
-            value["options"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CampaignAssetLayout:
     out: CampaignAssetLayout = {}  # type: ignore[typeddict-item]
     if data.get("Selected") is not None:

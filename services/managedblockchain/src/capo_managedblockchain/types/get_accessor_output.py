@@ -14,17 +14,6 @@ class GetAccessorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccessorOutput) -> dict:
-    out: dict = {}
-    if "accessor" in value:
-        import capo_managedblockchain.types.accessor
-
-        out["Accessor"] = capo_managedblockchain.types.accessor.serialize_json(
-            value["accessor"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccessorOutput:
     out: GetAccessorOutput = {}  # type: ignore[typeddict-item]
     if data.get("Accessor") is not None:

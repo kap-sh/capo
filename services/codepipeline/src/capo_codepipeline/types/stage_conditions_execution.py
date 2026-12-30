@@ -19,21 +19,6 @@ class StageConditionsExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StageConditionsExecution) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_codepipeline.types.condition_execution_status
-
-        out["status"] = (
-            capo_codepipeline.types.condition_execution_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StageConditionsExecution:
     out: StageConditionsExecution = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> StageConditionsExecution:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StageConditionsExecution) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_codepipeline.types.condition_execution_status
-
-        out["status"] = (
-            capo_codepipeline.types.condition_execution_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StageConditionsExecution:
     out: StageConditionsExecution = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -17,19 +17,6 @@ class ListWebExperiencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWebExperiencesResponse) -> dict:
-    out: dict = {}
-    if "web_experiences" in value:
-        import capo_qbusiness.types.web_experiences
-
-        out["webExperiences"] = capo_qbusiness.types.web_experiences.serialize_json(
-            value["web_experiences"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListWebExperiencesResponse:
     out: ListWebExperiencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("webExperiences") is not None:

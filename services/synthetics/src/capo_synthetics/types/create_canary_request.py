@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_synthetics.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_synthetics.types.add_replica_locations
     import capo_synthetics.types.artifact_config_input
@@ -150,103 +148,4 @@ def serialize_json(value: CreateCanaryRequest) -> dict:
         )
     if "kms_key_arn" in value:
         out["KmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCanaryRequest:
-    out: CreateCanaryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Code") is not None:
-        import capo_synthetics.types.canary_code_input
-
-        out["code"] = capo_synthetics.types.canary_code_input.deserialize_json(
-            data["Code"]
-        )
-    else:
-        raise DeserializationError("CreateCanaryRequest.code required")
-    if data.get("ArtifactS3Location") is not None:
-        out["artifact_s3_location"] = data["ArtifactS3Location"]
-    else:
-        out["artifact_s3_location"] = ""
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("Schedule") is not None:
-        import capo_synthetics.types.canary_schedule_input
-
-        out["schedule"] = capo_synthetics.types.canary_schedule_input.deserialize_json(
-            data["Schedule"]
-        )
-    else:
-        raise DeserializationError("CreateCanaryRequest.schedule required")
-    if data.get("RunConfig") is not None:
-        import capo_synthetics.types.canary_run_config_input
-
-        out["run_config"] = (
-            capo_synthetics.types.canary_run_config_input.deserialize_json(
-                data["RunConfig"]
-            )
-        )
-    if data.get("SuccessRetentionPeriodInDays") is not None:
-        out["success_retention_period_in_days"] = data["SuccessRetentionPeriodInDays"]
-    if data.get("FailureRetentionPeriodInDays") is not None:
-        out["failure_retention_period_in_days"] = data["FailureRetentionPeriodInDays"]
-    if data.get("RuntimeVersion") is not None:
-        out["runtime_version"] = data["RuntimeVersion"]
-    else:
-        out["runtime_version"] = ""
-    if data.get("VpcConfig") is not None:
-        import capo_synthetics.types.vpc_config_input
-
-        out["vpc_config"] = capo_synthetics.types.vpc_config_input.deserialize_json(
-            data["VpcConfig"]
-        )
-    if data.get("ResourcesToReplicateTags") is not None:
-        import capo_synthetics.types.resource_list
-
-        out["resources_to_replicate_tags"] = (
-            capo_synthetics.types.resource_list.deserialize_json(
-                data["ResourcesToReplicateTags"]
-            )
-        )
-    if data.get("ProvisionedResourceCleanup") is not None:
-        import capo_synthetics.types.provisioned_resource_cleanup_setting
-
-        out["provisioned_resource_cleanup"] = (
-            capo_synthetics.types.provisioned_resource_cleanup_setting.deserialize_json(
-                data["ProvisionedResourceCleanup"]
-            )
-        )
-    if data.get("BrowserConfigs") is not None:
-        import capo_synthetics.types.browser_configs
-
-        out["browser_configs"] = capo_synthetics.types.browser_configs.deserialize_json(
-            data["BrowserConfigs"]
-        )
-    if data.get("AddReplicaLocations") is not None:
-        import capo_synthetics.types.add_replica_locations
-
-        out["add_replica_locations"] = (
-            capo_synthetics.types.add_replica_locations.deserialize_json(
-                data["AddReplicaLocations"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_synthetics.types.tag_map
-
-        out["tags"] = capo_synthetics.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("ArtifactConfig") is not None:
-        import capo_synthetics.types.artifact_config_input
-
-        out["artifact_config"] = (
-            capo_synthetics.types.artifact_config_input.deserialize_json(
-                data["ArtifactConfig"]
-            )
-        )
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
     return out

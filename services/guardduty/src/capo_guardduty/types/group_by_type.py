@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.guardduty#GroupByType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 GroupByType: TypeAlias = Literal[
     "ACCOUNT",
@@ -14,7 +14,3 @@ GroupByType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GroupByType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GroupByType:
-    return cast(GroupByType, data)

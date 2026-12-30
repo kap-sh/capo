@@ -11,8 +11,3 @@ class GetAccountUsageInput(TypedDict, closed=True):
 def serialize_json(value: GetAccountUsageInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAccountUsageInput:
-    out: GetAccountUsageInput = {}  # type: ignore[typeddict-item]
-    return out

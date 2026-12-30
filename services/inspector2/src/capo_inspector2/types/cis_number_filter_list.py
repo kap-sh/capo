@@ -18,14 +18,3 @@ def serialize_json(value: CisNumberFilterList) -> list:
     for item in value:
         out.append(capo_inspector2.types.cis_number_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> CisNumberFilterList:
-    import capo_inspector2.types.cis_number_filter
-
-    out: CisNumberFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_inspector2.types.cis_number_filter.deserialize_json(item))
-    return out

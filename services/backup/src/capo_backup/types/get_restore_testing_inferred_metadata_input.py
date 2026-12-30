@@ -16,18 +16,3 @@ class GetRestoreTestingInferredMetadataInput(TypedDict, closed=True):
 def serialize_json(value: GetRestoreTestingInferredMetadataInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRestoreTestingInferredMetadataInput:
-    out: GetRestoreTestingInferredMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultAccountId") is not None:
-        out["backup_vault_account_id"] = data["BackupVaultAccountId"]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("RecoveryPointArn") is not None:
-        out["recovery_point_arn"] = data["RecoveryPointArn"]
-    else:
-        out["recovery_point_arn"] = ""
-    return out

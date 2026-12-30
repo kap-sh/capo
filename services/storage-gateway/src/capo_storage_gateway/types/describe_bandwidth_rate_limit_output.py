@@ -23,21 +23,6 @@ class DescribeBandwidthRateLimitOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBandwidthRateLimitOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "average_upload_rate_limit_in_bits_per_sec" in value:
-        out["AverageUploadRateLimitInBitsPerSec"] = value[
-            "average_upload_rate_limit_in_bits_per_sec"
-        ]
-    if "average_download_rate_limit_in_bits_per_sec" in value:
-        out["AverageDownloadRateLimitInBitsPerSec"] = value[
-            "average_download_rate_limit_in_bits_per_sec"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeBandwidthRateLimitOutput:
     out: DescribeBandwidthRateLimitOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

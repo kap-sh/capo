@@ -19,21 +19,6 @@ class FrontOfQuotaSharesDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrontOfQuotaSharesDetail) -> dict:
-    out: dict = {}
-    if "quota_shares" in value:
-        import capo_batch.types.front_of_quota_shares_job_summary_map
-
-        out["quotaShares"] = (
-            capo_batch.types.front_of_quota_shares_job_summary_map.serialize_json(
-                value["quota_shares"]
-            )
-        )
-    if "last_updated_at" in value:
-        out["lastUpdatedAt"] = value["last_updated_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> FrontOfQuotaSharesDetail:
     out: FrontOfQuotaSharesDetail = {}  # type: ignore[typeddict-item]
     if data.get("quotaShares") is not None:

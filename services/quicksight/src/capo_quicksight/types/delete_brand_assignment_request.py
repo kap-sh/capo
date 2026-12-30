@@ -17,12 +17,3 @@ class DeleteBrandAssignmentRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteBrandAssignmentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBrandAssignmentRequest:
-    out: DeleteBrandAssignmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    return out

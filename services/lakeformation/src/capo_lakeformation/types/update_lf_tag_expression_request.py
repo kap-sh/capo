@@ -40,24 +40,3 @@ def serialize_json(value: UpdateLFTagExpressionRequest) -> dict:
         value["expression"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateLFTagExpressionRequest:
-    out: UpdateLFTagExpressionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("Expression") is not None:
-        import capo_lakeformation.types.expression
-
-        out["expression"] = capo_lakeformation.types.expression.deserialize_json(
-            data["Expression"]
-        )
-    else:
-        out["expression"] = []
-    return out

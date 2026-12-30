@@ -41,39 +41,6 @@ class NumberValidateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberValidateResponse) -> dict:
-    out: dict = {}
-    if "carrier" in value:
-        out["Carrier"] = value["carrier"]
-    if "city" in value:
-        out["City"] = value["city"]
-    if "cleansed_phone_number_e164" in value:
-        out["CleansedPhoneNumberE164"] = value["cleansed_phone_number_e164"]
-    if "cleansed_phone_number_national" in value:
-        out["CleansedPhoneNumberNational"] = value["cleansed_phone_number_national"]
-    if "country" in value:
-        out["Country"] = value["country"]
-    if "country_code_iso2" in value:
-        out["CountryCodeIso2"] = value["country_code_iso2"]
-    if "country_code_numeric" in value:
-        out["CountryCodeNumeric"] = value["country_code_numeric"]
-    if "county" in value:
-        out["County"] = value["county"]
-    if "original_country_code_iso2" in value:
-        out["OriginalCountryCodeIso2"] = value["original_country_code_iso2"]
-    if "original_phone_number" in value:
-        out["OriginalPhoneNumber"] = value["original_phone_number"]
-    if "phone_type" in value:
-        out["PhoneType"] = value["phone_type"]
-    if "phone_type_code" in value:
-        out["PhoneTypeCode"] = value["phone_type_code"]
-    if "timezone" in value:
-        out["Timezone"] = value["timezone"]
-    if "zip_code" in value:
-        out["ZipCode"] = value["zip_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> NumberValidateResponse:
     out: NumberValidateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Carrier") is not None:

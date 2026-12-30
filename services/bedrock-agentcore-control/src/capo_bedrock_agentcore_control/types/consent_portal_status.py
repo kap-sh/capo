@@ -14,9 +14,5 @@ ConsentPortalStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsentPortalStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ConsentPortalStatus:
     return cast(ConsentPortalStatus, data)

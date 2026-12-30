@@ -22,29 +22,6 @@ class MatchItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchItem) -> dict:
-    out: dict = {}
-    if "match_id" in value:
-        out["MatchId"] = value["match_id"]
-    if "profile_ids" in value:
-        import capo_customer_profiles.types.profile_id_list
-
-        out["ProfileIds"] = capo_customer_profiles.types.profile_id_list.serialize_json(
-            value["profile_ids"]
-        )
-    if "confidence_score" in value:
-        out["ConfidenceScore"] = (
-            "NaN"
-            if value["confidence_score"] != value["confidence_score"]
-            else "Infinity"
-            if value["confidence_score"] == float("inf")
-            else "-Infinity"
-            if value["confidence_score"] == float("-inf")
-            else value["confidence_score"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MatchItem:
     out: MatchItem = {}  # type: ignore[typeddict-item]
     if data.get("MatchId") is not None:

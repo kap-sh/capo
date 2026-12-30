@@ -47,50 +47,6 @@ class CollaborationTrainedModelExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationTrainedModelExportJobSummary) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["name"] = value["name"]
-    import capo_cleanroomsml.types.trained_model_export_output_configuration
-
-    out["outputConfiguration"] = (
-        capo_cleanroomsml.types.trained_model_export_output_configuration.serialize_json(
-            value["output_configuration"]
-        )
-    )
-    import capo_cleanroomsml.types.trained_model_export_job_status
-
-    out["status"] = (
-        capo_cleanroomsml.types.trained_model_export_job_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "status_details" in value:
-        import capo_cleanroomsml.types.status_details
-
-        out["statusDetails"] = capo_cleanroomsml.types.status_details.serialize_json(
-            value["status_details"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["creatorAccountId"] = value["creator_account_id"]
-    out["trainedModelArn"] = value["trained_model_arn"]
-    if "trained_model_version_identifier" in value:
-        out["trainedModelVersionIdentifier"] = value["trained_model_version_identifier"]
-    out["membershipIdentifier"] = value["membership_identifier"]
-    out["collaborationIdentifier"] = value["collaboration_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> CollaborationTrainedModelExportJobSummary:
     out: CollaborationTrainedModelExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

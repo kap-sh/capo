@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -19,17 +19,6 @@ class ContinuousDeploymentPolicySummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ContinuousDeploymentPolicySummary, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_cloudfront.types.continuous_deployment_policy
-
-    capo_cloudfront.types.continuous_deployment_policy.serialize_xml(
-        value["continuous_deployment_policy"], el, "ContinuousDeploymentPolicy"
-    )
-
-
 def deserialize_xml(el: Element) -> ContinuousDeploymentPolicySummary:
     out: ContinuousDeploymentPolicySummary = {}  # type: ignore[typeddict-item]
     child_continuous_deployment_policy = el.find("ContinuousDeploymentPolicy")

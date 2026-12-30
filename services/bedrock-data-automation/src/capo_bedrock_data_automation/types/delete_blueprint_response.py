@@ -8,11 +8,6 @@ class DeleteBlueprintResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBlueprintResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteBlueprintResponse:
     out: DeleteBlueprintResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: TaskSetFieldList) -> list:
     for item in value:
         out.append(capo_ecs.types.task_set_field.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> TaskSetFieldList:
-    import capo_ecs.types.task_set_field
-
-    out: TaskSetFieldList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_ecs.types.task_set_field.deserialize_aws_json_1_1(item))
-    return out

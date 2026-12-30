@@ -28,17 +28,6 @@ def serialize_json(value: BidirectionalInputPayloadPart) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BidirectionalInputPayloadPart:
-    out: BidirectionalInputPayloadPart = {}  # type: ignore[typeddict-item]
-    if data.get("bytes") is not None:
-        import capo_bedrock_runtime.types.part_body
-
-        out["bytes"] = capo_bedrock_runtime.types.part_body.deserialize_json(
-            data["bytes"]
-        )
-    return out
-
-
 def serialize_event_json(value: BidirectionalInputPayloadPart) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -48,12 +37,3 @@ def serialize_event_json(value: BidirectionalInputPayloadPart) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> BidirectionalInputPayloadPart:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: BidirectionalInputPayloadPart = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out

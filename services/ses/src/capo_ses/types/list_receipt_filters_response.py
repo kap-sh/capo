@@ -16,18 +16,6 @@ class ListReceiptFiltersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListReceiptFiltersResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "filters" in value:
-        import capo_ses.types.receipt_filter_list
-
-        capo_ses.types.receipt_filter_list.serialize_query(
-            value["filters"], pairs, f"{key_prefix}Filters"
-        )
-
-
 def deserialize_query(el: Element) -> ListReceiptFiltersResponse:
     out: ListReceiptFiltersResponse = {}  # type: ignore[typeddict-item]
     child_filters = el.find("Filters")

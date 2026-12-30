@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -116,64 +115,6 @@ def serialize_json(value: PinGenerationAttributes) -> dict:
         }
     else:
         raise SerializationError("PinGenerationAttributes: no variant present")
-
-
-def deserialize_json(data: dict) -> PinGenerationAttributes:
-    if data.get("VisaPin") is not None:
-        import capo_payment_cryptography_data.types.visa_pin
-
-        return {
-            "VisaPin": capo_payment_cryptography_data.types.visa_pin.deserialize_json(
-                data["VisaPin"]
-            )
-        }
-    elif data.get("VisaPinVerificationValue") is not None:
-        import capo_payment_cryptography_data.types.visa_pin_verification_value
-
-        return {
-            "VisaPinVerificationValue": capo_payment_cryptography_data.types.visa_pin_verification_value.deserialize_json(
-                data["VisaPinVerificationValue"]
-            )
-        }
-    elif data.get("Ibm3624PinOffset") is not None:
-        import capo_payment_cryptography_data.types.ibm3624_pin_offset
-
-        return {
-            "Ibm3624PinOffset": capo_payment_cryptography_data.types.ibm3624_pin_offset.deserialize_json(
-                data["Ibm3624PinOffset"]
-            )
-        }
-    elif data.get("Ibm3624NaturalPin") is not None:
-        import capo_payment_cryptography_data.types.ibm3624_natural_pin
-
-        return {
-            "Ibm3624NaturalPin": capo_payment_cryptography_data.types.ibm3624_natural_pin.deserialize_json(
-                data["Ibm3624NaturalPin"]
-            )
-        }
-    elif data.get("Ibm3624RandomPin") is not None:
-        import capo_payment_cryptography_data.types.ibm3624_random_pin
-
-        return {
-            "Ibm3624RandomPin": capo_payment_cryptography_data.types.ibm3624_random_pin.deserialize_json(
-                data["Ibm3624RandomPin"]
-            )
-        }
-    elif data.get("Ibm3624PinFromOffset") is not None:
-        import capo_payment_cryptography_data.types.ibm3624_pin_from_offset
-
-        return {
-            "Ibm3624PinFromOffset": capo_payment_cryptography_data.types.ibm3624_pin_from_offset.deserialize_json(
-                data["Ibm3624PinFromOffset"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("PinGenerationAttributes: no recognized variant key")
 
 
 def redact_sensitive(value: PinGenerationAttributes) -> dict[str, Any]:

@@ -31,25 +31,6 @@ def serialize_json(value: BatchCreateDelegationByAssessmentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchCreateDelegationByAssessmentRequest:
-    out: BatchCreateDelegationByAssessmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("createDelegationRequests") is not None:
-        import capo_auditmanager.types.create_delegation_requests
-
-        out["create_delegation_requests"] = (
-            capo_auditmanager.types.create_delegation_requests.deserialize_json(
-                data["createDelegationRequests"]
-            )
-        )
-    else:
-        out["create_delegation_requests"] = []
-    if data.get("assessmentId") is not None:
-        out["assessment_id"] = data["assessmentId"]
-    else:
-        out["assessment_id"] = ""
-    return out
-
-
 def redact_sensitive(value: BatchCreateDelegationByAssessmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_delegation_requests" in value:

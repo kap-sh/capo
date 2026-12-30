@@ -25,25 +25,6 @@ class Isoline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Isoline) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.isoline_connection_list
-
-    out["Connections"] = capo_geo_routes.types.isoline_connection_list.serialize_json(
-        value["connections"]
-    )
-    out["DistanceThreshold"] = value.get("distance_threshold", 0)
-    import capo_geo_routes.types.isoline_shape_geometry_list
-
-    out["Geometries"] = (
-        capo_geo_routes.types.isoline_shape_geometry_list.serialize_json(
-            value["geometries"]
-        )
-    )
-    out["TimeThreshold"] = value.get("time_threshold", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> Isoline:
     out: Isoline = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:

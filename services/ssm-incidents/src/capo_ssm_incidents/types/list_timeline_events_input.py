@@ -49,26 +49,3 @@ def serialize_json(value: ListTimelineEventsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTimelineEventsInput:
-    out: ListTimelineEventsInput = {}  # type: ignore[typeddict-item]
-    if data.get("incidentRecordArn") is not None:
-        out["incident_record_arn"] = data["incidentRecordArn"]
-    else:
-        out["incident_record_arn"] = ""
-    if data.get("filters") is not None:
-        import capo_ssm_incidents.types.filter_list
-
-        out["filters"] = capo_ssm_incidents.types.filter_list.deserialize_json(
-            data["filters"]
-        )
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

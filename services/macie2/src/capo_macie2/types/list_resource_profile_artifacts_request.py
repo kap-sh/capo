@@ -19,12 +19,3 @@ class ListResourceProfileArtifactsRequest(TypedDict, closed=True):
 def serialize_json(value: ListResourceProfileArtifactsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListResourceProfileArtifactsRequest:
-    out: ListResourceProfileArtifactsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    return out

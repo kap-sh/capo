@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.enabled
     import capo_ses.types.identity
@@ -35,31 +33,3 @@ def serialize_query(
         value["notification_type"], pairs, f"{key_prefix}NotificationType"
     )
     pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
-
-
-def deserialize_query(el: Element) -> SetIdentityHeadersInNotificationsEnabledRequest:
-    out: SetIdentityHeadersInNotificationsEnabledRequest = {}  # type: ignore[typeddict-item]
-    child_identity = el.find("Identity")
-    if child_identity is not None:
-        out["identity"] = str(child_identity.text or "")
-    else:
-        out["identity"] = ""
-    child_notification_type = el.find("NotificationType")
-    if child_notification_type is not None:
-        import capo_ses.types.notification_type
-
-        out["notification_type"] = capo_ses.types.notification_type.deserialize_query(
-            child_notification_type
-        )
-    else:
-        import typing
-
-        out["notification_type"] = typing.cast(
-            "capo_ses.types.notification_type.NotificationType", ""
-        )
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    else:
-        out["enabled"] = False
-    return out

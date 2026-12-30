@@ -38,27 +38,6 @@ def serialize_json(value: DynamicCardVerificationValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DynamicCardVerificationValue:
-    out: DynamicCardVerificationValue = {}  # type: ignore[typeddict-item]
-    if data.get("PanSequenceNumber") is not None:
-        out["pan_sequence_number"] = data["PanSequenceNumber"]
-    else:
-        out["pan_sequence_number"] = ""
-    if data.get("CardExpiryDate") is not None:
-        out["card_expiry_date"] = data["CardExpiryDate"]
-    else:
-        out["card_expiry_date"] = ""
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("ApplicationTransactionCounter") is not None:
-        out["application_transaction_counter"] = data["ApplicationTransactionCounter"]
-    else:
-        out["application_transaction_counter"] = ""
-    return out
-
-
 def redact_sensitive(value: DynamicCardVerificationValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "card_expiry_date" in value:

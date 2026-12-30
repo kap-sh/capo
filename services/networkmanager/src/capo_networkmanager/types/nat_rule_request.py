@@ -25,20 +25,3 @@ def serialize_json(value: NatRuleRequest) -> dict:
     out["MatchSourceCidr"] = value["match_source_cidr"]
     out["NatCidr"] = value["nat_cidr"]
     return out
-
-
-def deserialize_json(data: dict) -> NatRuleRequest:
-    out: NatRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleNumber") is not None:
-        out["rule_number"] = data["RuleNumber"]
-    else:
-        out["rule_number"] = 0
-    if data.get("MatchSourceCidr") is not None:
-        out["match_source_cidr"] = data["MatchSourceCidr"]
-    else:
-        out["match_source_cidr"] = ""
-    if data.get("NatCidr") is not None:
-        out["nat_cidr"] = data["NatCidr"]
-    else:
-        out["nat_cidr"] = ""
-    return out

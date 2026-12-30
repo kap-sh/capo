@@ -14,10 +14,3 @@ def serialize_json(value: ListSubscriptionsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListSubscriptionsInput:
-    out: ListSubscriptionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

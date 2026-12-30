@@ -16,13 +16,6 @@ class VpcEndpointAssociationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcEndpointAssociationMetadata) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_association_arn" in value:
-        out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociationMetadata:
     out: VpcEndpointAssociationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociationArn") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociationMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcEndpointAssociationMetadata) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_association_arn" in value:
-        out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> VpcEndpointAssociationMetadata:
     out: VpcEndpointAssociationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociationArn") is not None:

@@ -22,19 +22,6 @@ def serialize_json(value: UpsertEntitiesInfo) -> list:
     return out
 
 
-def deserialize_json(data: list) -> UpsertEntitiesInfo:
-    import capo_bedrock_data_automation.types.upsert_entity_info
-
-    out: UpsertEntitiesInfo = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_data_automation.types.upsert_entity_info.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: UpsertEntitiesInfo) -> list[Any]:
     import capo_bedrock_data_automation.types.upsert_entity_info
 

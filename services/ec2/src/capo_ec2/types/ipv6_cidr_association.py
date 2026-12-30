@@ -18,18 +18,6 @@ class Ipv6CidrAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: Ipv6CidrAssociation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipv6_cidr" in value:
-        pairs.append((f"{key_prefix}Ipv6Cidr", str(value["ipv6_cidr"])))
-    if "associated_resource" in value:
-        pairs.append(
-            (f"{key_prefix}AssociatedResource", str(value["associated_resource"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> Ipv6CidrAssociation:
     out: Ipv6CidrAssociation = {}  # type: ignore[typeddict-item]
     child_ipv6_cidr = el.find("ipv6Cidr")

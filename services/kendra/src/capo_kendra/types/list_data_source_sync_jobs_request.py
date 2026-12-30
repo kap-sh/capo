@@ -56,36 +56,3 @@ def serialize_aws_json_1_1(value: ListDataSourceSyncJobsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDataSourceSyncJobsRequest:
-    out: ListDataSourceSyncJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("StartTimeFilter") is not None:
-        import capo_kendra.types.time_range
-
-        out["start_time_filter"] = (
-            capo_kendra.types.time_range.deserialize_aws_json_1_1(
-                data["StartTimeFilter"]
-            )
-        )
-    if data.get("StatusFilter") is not None:
-        import capo_kendra.types.data_source_sync_job_status
-
-        out["status_filter"] = (
-            capo_kendra.types.data_source_sync_job_status.deserialize_aws_json_1_1(
-                data["StatusFilter"]
-            )
-        )
-    return out

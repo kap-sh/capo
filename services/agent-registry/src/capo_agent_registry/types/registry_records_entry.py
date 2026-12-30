@@ -26,22 +26,3 @@ def serialize_json(value: RegistryRecordsEntry) -> dict:
         value["record_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> RegistryRecordsEntry:
-    out: RegistryRecordsEntry = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    else:
-        out["registry_id"] = ""
-    if data.get("recordIds") is not None:
-        import capo_agent_registry.types.registry_record_id_list
-
-        out["record_ids"] = (
-            capo_agent_registry.types.registry_record_id_list.deserialize_json(
-                data["recordIds"]
-            )
-        )
-    else:
-        out["record_ids"] = []
-    return out

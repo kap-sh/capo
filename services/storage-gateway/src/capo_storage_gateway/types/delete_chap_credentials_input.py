@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteChapCredentialsInput) -> dict:
     out["TargetARN"] = value["target_arn"]
     out["InitiatorName"] = value["initiator_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteChapCredentialsInput:
-    out: DeleteChapCredentialsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TargetARN") is not None:
-        out["target_arn"] = data["TargetARN"]
-    else:
-        out["target_arn"] = ""
-    if data.get("InitiatorName") is not None:
-        out["initiator_name"] = data["InitiatorName"]
-    else:
-        out["initiator_name"] = ""
-    return out

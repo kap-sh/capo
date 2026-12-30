@@ -20,20 +20,6 @@ class OptionGroupOptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OptionGroupOptionsMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "option_group_options" in value:
-        import capo_rds.types.option_group_options_list
-
-        capo_rds.types.option_group_options_list.serialize_query(
-            value["option_group_options"], pairs, f"{key_prefix}OptionGroupOptions"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> OptionGroupOptionsMessage:
     out: OptionGroupOptionsMessage = {}  # type: ignore[typeddict-item]
     child_option_group_options = el.find("OptionGroupOptions")

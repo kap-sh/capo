@@ -22,18 +22,3 @@ def serialize_json(value: ResaleAuthorizationResellerRoleFilterValueList) -> lis
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> ResaleAuthorizationResellerRoleFilterValueList:
-    import capo_marketplace_catalog.types.resale_authorization_reseller_role_string
-
-    out: ResaleAuthorizationResellerRoleFilterValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_catalog.types.resale_authorization_reseller_role_string.deserialize_json(
-                item
-            )
-        )
-    return out

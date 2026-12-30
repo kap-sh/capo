@@ -55,50 +55,6 @@ class IdNamespaceAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdNamespaceAssociation) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["membershipId"] = value["membership_id"]
-    out["membershipArn"] = value["membership_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    out["collaborationArn"] = value["collaboration_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    import capo_cleanrooms.types.id_namespace_association_input_reference_config
-
-    out["inputReferenceConfig"] = (
-        capo_cleanrooms.types.id_namespace_association_input_reference_config.serialize_json(
-            value["input_reference_config"]
-        )
-    )
-    import capo_cleanrooms.types.id_namespace_association_input_reference_properties
-
-    out["inputReferenceProperties"] = (
-        capo_cleanrooms.types.id_namespace_association_input_reference_properties.serialize_json(
-            value["input_reference_properties"]
-        )
-    )
-    if "id_mapping_config" in value:
-        import capo_cleanrooms.types.id_mapping_config
-
-        out["idMappingConfig"] = capo_cleanrooms.types.id_mapping_config.serialize_json(
-            value["id_mapping_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IdNamespaceAssociation:
     out: IdNamespaceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

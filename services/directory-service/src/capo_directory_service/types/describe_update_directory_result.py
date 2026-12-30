@@ -19,21 +19,6 @@ class DescribeUpdateDirectoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUpdateDirectoryResult) -> dict:
-    out: dict = {}
-    if "update_activities" in value:
-        import capo_directory_service.types.update_activities
-
-        out["UpdateActivities"] = (
-            capo_directory_service.types.update_activities.serialize_aws_json_1_1(
-                value["update_activities"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeUpdateDirectoryResult:
     out: DescribeUpdateDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdateActivities") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUpdateDirectoryResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeUpdateDirectoryResult) -> dict:
-    out: dict = {}
-    if "update_activities" in value:
-        import capo_directory_service.types.update_activities
-
-        out["UpdateActivities"] = (
-            capo_directory_service.types.update_activities.serialize_cbor(
-                value["update_activities"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeUpdateDirectoryResult:
     out: DescribeUpdateDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("UpdateActivities") is not None:

@@ -29,20 +29,3 @@ def serialize_json(value: UpdateSmsChannelRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSmsChannelRequest:
-    out: UpdateSmsChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("SMSChannelRequest") is not None:
-        import capo_pinpoint.types.sms_channel_request
-
-        out["sms_channel_request"] = (
-            capo_pinpoint.types.sms_channel_request.deserialize_json(
-                data["SMSChannelRequest"]
-            )
-        )
-    return out

@@ -36,33 +36,6 @@ class StartRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRunResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "tags" in value:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    if "uuid" in value:
-        out["uuid"] = value["uuid"]
-    if "run_output_uri" in value:
-        out["runOutputUri"] = value["run_output_uri"]
-    if "configuration" in value:
-        import capo_omics.types.configuration_details
-
-        out["configuration"] = capo_omics.types.configuration_details.serialize_json(
-            value["configuration"]
-        )
-    if "networking_mode" in value:
-        out["networkingMode"] = value["networking_mode"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartRunResponse:
     out: StartRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

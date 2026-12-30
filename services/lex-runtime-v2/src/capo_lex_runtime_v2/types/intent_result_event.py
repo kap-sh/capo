@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_runtime_v2._protocol.eventstream import HeaderValue, Message
+from capo_lex_runtime_v2._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_lex_runtime_v2.types.event_id
@@ -38,49 +38,6 @@ class IntentResultEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentResultEvent) -> dict:
-    out: dict = {}
-    if "input_mode" in value:
-        import capo_lex_runtime_v2.types.input_mode
-
-        out["inputMode"] = capo_lex_runtime_v2.types.input_mode.serialize_json(
-            value["input_mode"]
-        )
-    if "interpretations" in value:
-        import capo_lex_runtime_v2.types.interpretations
-
-        out["interpretations"] = (
-            capo_lex_runtime_v2.types.interpretations.serialize_json(
-                value["interpretations"]
-            )
-        )
-    if "session_state" in value:
-        import capo_lex_runtime_v2.types.session_state
-
-        out["sessionState"] = capo_lex_runtime_v2.types.session_state.serialize_json(
-            value["session_state"]
-        )
-    if "request_attributes" in value:
-        import capo_lex_runtime_v2.types.string_map
-
-        out["requestAttributes"] = capo_lex_runtime_v2.types.string_map.serialize_json(
-            value["request_attributes"]
-        )
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "event_id" in value:
-        out["eventId"] = value["event_id"]
-    if "recognized_bot_member" in value:
-        import capo_lex_runtime_v2.types.recognized_bot_member
-
-        out["recognizedBotMember"] = (
-            capo_lex_runtime_v2.types.recognized_bot_member.serialize_json(
-                value["recognized_bot_member"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IntentResultEvent:
     out: IntentResultEvent = {}  # type: ignore[typeddict-item]
     if data.get("inputMode") is not None:
@@ -124,17 +81,6 @@ def deserialize_json(data: dict) -> IntentResultEvent:
             )
         )
     return out
-
-
-def serialize_event_json(value: IntentResultEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "IntentResultEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> IntentResultEvent:

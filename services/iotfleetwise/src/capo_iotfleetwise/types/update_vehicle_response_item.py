@@ -17,15 +17,6 @@ class UpdateVehicleResponseItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateVehicleResponseItem) -> dict:
-    out: dict = {}
-    if "vehicle_name" in value:
-        out["vehicleName"] = value["vehicle_name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateVehicleResponseItem:
     out: UpdateVehicleResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("vehicleName") is not None:

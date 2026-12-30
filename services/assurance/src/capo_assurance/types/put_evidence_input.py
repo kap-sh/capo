@@ -94,57 +94,6 @@ def serialize_cbor(value: PutEvidenceInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> PutEvidenceInput:
-    out: PutEvidenceInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("content") is not None:
-        import capo_assurance.types.evidence_content
-
-        out["content"] = capo_assurance.types.evidence_content.deserialize_cbor(
-            data["content"]
-        )
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("evidenceId") is not None:
-        out["evidence_id"] = data["evidenceId"]
-    if data.get("contentMIMEType") is not None:
-        out["content_mime_type"] = data["contentMIMEType"]
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    else:
-        out["project"] = ""
-    if data.get("reference") is not None:
-        out["reference"] = data["reference"]
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    if data.get("controlReferences") is not None:
-        import capo_assurance.types.control_reference_list
-
-        out["control_references"] = (
-            capo_assurance.types.control_reference_list.deserialize_cbor(
-                data["controlReferences"]
-            )
-        )
-    if data.get("linkMode") is not None:
-        import capo_assurance.types.link_mode
-
-        out["link_mode"] = capo_assurance.types.link_mode.deserialize_cbor(
-            data["linkMode"]
-        )
-    if data.get("purpose") is not None:
-        import capo_assurance.types.evidence_purpose
-
-        out["purpose"] = capo_assurance.types.evidence_purpose.deserialize_cbor(
-            data["purpose"]
-        )
-    return out
-
-
 def redact_sensitive(value: PutEvidenceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

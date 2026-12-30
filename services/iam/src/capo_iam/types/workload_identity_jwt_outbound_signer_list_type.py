@@ -13,22 +13,6 @@ workloadIdentityJwtOutboundSignerListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: workloadIdentityJwtOutboundSignerListType,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_iam.types.workload_identity_jwt_outbound_signer_detail
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.workload_identity_jwt_outbound_signer_detail.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> workloadIdentityJwtOutboundSignerListType:
     import capo_iam.types.workload_identity_jwt_outbound_signer_detail
 
@@ -40,22 +24,6 @@ def deserialize_query(el: Element) -> workloadIdentityJwtOutboundSignerListType:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: workloadIdentityJwtOutboundSignerListType,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_iam.types.workload_identity_jwt_outbound_signer_detail
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.workload_identity_jwt_outbound_signer_detail.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

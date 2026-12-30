@@ -6,9 +6,5 @@ ServiceResourceIdName: TypeAlias = Literal["TrainingJobArn",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceResourceIdName) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ServiceResourceIdName:
     return cast(ServiceResourceIdName, data)

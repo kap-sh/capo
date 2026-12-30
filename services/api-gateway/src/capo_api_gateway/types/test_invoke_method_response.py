@@ -32,31 +32,6 @@ class TestInvokeMethodResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestInvokeMethodResponse) -> dict:
-    out: dict = {}
-    out["status"] = value.get("status", 0)
-    if "body" in value:
-        out["body"] = value["body"]
-    if "headers" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["headers"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
-            value["headers"]
-        )
-    if "multi_value_headers" in value:
-        import capo_api_gateway.types.map_of_string_to_list
-
-        out["multiValueHeaders"] = (
-            capo_api_gateway.types.map_of_string_to_list.serialize_json(
-                value["multi_value_headers"]
-            )
-        )
-    if "log" in value:
-        out["log"] = value["log"]
-    out["latency"] = value.get("latency", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> TestInvokeMethodResponse:
     out: TestInvokeMethodResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

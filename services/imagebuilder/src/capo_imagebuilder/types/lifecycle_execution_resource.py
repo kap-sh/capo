@@ -45,59 +45,6 @@ class LifecycleExecutionResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecycleExecutionResource) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "state" in value:
-        import capo_imagebuilder.types.lifecycle_execution_resource_state
-
-        out["state"] = (
-            capo_imagebuilder.types.lifecycle_execution_resource_state.serialize_json(
-                value["state"]
-            )
-        )
-    if "action" in value:
-        import capo_imagebuilder.types.lifecycle_execution_resource_action
-
-        out["action"] = (
-            capo_imagebuilder.types.lifecycle_execution_resource_action.serialize_json(
-                value["action"]
-            )
-        )
-    if "region" in value:
-        out["region"] = value["region"]
-    if "snapshots" in value:
-        import capo_imagebuilder.types.lifecycle_execution_snapshot_resource_list
-
-        out["snapshots"] = (
-            capo_imagebuilder.types.lifecycle_execution_snapshot_resource_list.serialize_json(
-                value["snapshots"]
-            )
-        )
-    if "image_uris" in value:
-        import capo_imagebuilder.types.string_list
-
-        out["imageUris"] = capo_imagebuilder.types.string_list.serialize_json(
-            value["image_uris"]
-        )
-    if "start_time" in value:
-        import capo_imagebuilder.types.date_time_timestamp
-
-        out["startTime"] = capo_imagebuilder.types.date_time_timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_imagebuilder.types.date_time_timestamp
-
-        out["endTime"] = capo_imagebuilder.types.date_time_timestamp.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LifecycleExecutionResource:
     out: LifecycleExecutionResource = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

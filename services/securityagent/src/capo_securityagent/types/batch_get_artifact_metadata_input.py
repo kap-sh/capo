@@ -26,20 +26,3 @@ def serialize_json(value: BatchGetArtifactMetadataInput) -> dict:
         value["artifact_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetArtifactMetadataInput:
-    out: BatchGetArtifactMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("artifactIds") is not None:
-        import capo_securityagent.types.artifact_ids
-
-        out["artifact_ids"] = capo_securityagent.types.artifact_ids.deserialize_json(
-            data["artifactIds"]
-        )
-    else:
-        out["artifact_ids"] = []
-    return out

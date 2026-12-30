@@ -27,27 +27,6 @@ class FileShareInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileShareInfo) -> dict:
-    out: dict = {}
-    if "file_share_type" in value:
-        import capo_storage_gateway.types.file_share_type
-
-        out["FileShareType"] = (
-            capo_storage_gateway.types.file_share_type.serialize_aws_json_1_1(
-                value["file_share_type"]
-            )
-        )
-    if "file_share_arn" in value:
-        out["FileShareARN"] = value["file_share_arn"]
-    if "file_share_id" in value:
-        out["FileShareId"] = value["file_share_id"]
-    if "file_share_status" in value:
-        out["FileShareStatus"] = value["file_share_status"]
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileShareInfo:
     out: FileShareInfo = {}  # type: ignore[typeddict-item]
     if data.get("FileShareType") is not None:

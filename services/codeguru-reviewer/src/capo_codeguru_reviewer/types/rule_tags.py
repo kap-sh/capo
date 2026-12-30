@@ -9,9 +9,5 @@ RuleTags: TypeAlias = list["capo_codeguru_reviewer.types.rule_tag.RuleTag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleTags) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> RuleTags:
     return [item for item in data if item is not None]

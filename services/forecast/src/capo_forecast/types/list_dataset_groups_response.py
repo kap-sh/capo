@@ -17,21 +17,6 @@ class ListDatasetGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDatasetGroupsResponse) -> dict:
-    out: dict = {}
-    if "dataset_groups" in value:
-        import capo_forecast.types.dataset_groups
-
-        out["DatasetGroups"] = (
-            capo_forecast.types.dataset_groups.serialize_aws_json_1_1(
-                value["dataset_groups"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDatasetGroupsResponse:
     out: ListDatasetGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetGroups") is not None:

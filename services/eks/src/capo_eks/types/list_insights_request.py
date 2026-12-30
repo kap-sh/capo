@@ -35,20 +35,3 @@ def serialize_json(value: ListInsightsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListInsightsRequest:
-    out: ListInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("filter") is not None:
-        import capo_eks.types.insights_filter
-
-        out["filter"] = capo_eks.types.insights_filter.deserialize_json(data["filter"])
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -41,26 +41,3 @@ def serialize_aws_json_1_0(value: ImportSignalCatalogRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ImportSignalCatalogRequest:
-    out: ImportSignalCatalogRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("vss") is not None:
-        import capo_iotfleetwise.types.formatted_vss
-
-        out["vss"] = capo_iotfleetwise.types.formatted_vss.deserialize_aws_json_1_0(
-            data["vss"]
-        )
-    if data.get("tags") is not None:
-        import capo_iotfleetwise.types.tag_list
-
-        out["tags"] = capo_iotfleetwise.types.tag_list.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    return out

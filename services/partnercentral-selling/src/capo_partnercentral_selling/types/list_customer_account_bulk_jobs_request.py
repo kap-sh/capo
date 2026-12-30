@@ -41,24 +41,3 @@ def serialize_aws_json_1_0(value: ListCustomerAccountBulkJobsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListCustomerAccountBulkJobsRequest:
-    out: ListCustomerAccountBulkJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Filter") is not None:
-        import capo_partnercentral_selling.types.customer_account_bulk_job_filter
-
-        out["filter"] = (
-            capo_partnercentral_selling.types.customer_account_bulk_job_filter.deserialize_aws_json_1_0(
-                data["Filter"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

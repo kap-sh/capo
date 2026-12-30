@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.applicationcostprofiler#S3BucketRegion``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 S3BucketRegion: TypeAlias = Literal[
     "ap-east-1",
@@ -13,7 +13,3 @@ S3BucketRegion: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: S3BucketRegion) -> str:
     return value
-
-
-def deserialize_json(data: str) -> S3BucketRegion:
-    return cast(S3BucketRegion, data)

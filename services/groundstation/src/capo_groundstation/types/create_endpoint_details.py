@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_groundstation.errors import DeserializationError, SerializationError
+from capo_groundstation.errors import SerializationError
 from capo_groundstation.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -55,29 +55,3 @@ def serialize_json(value: CreateEndpointDetails) -> dict:
         }
     else:
         raise SerializationError("CreateEndpointDetails: no variant present")
-
-
-def deserialize_json(data: dict) -> CreateEndpointDetails:
-    if data.get("uplinkAwsGroundStationAgentEndpoint") is not None:
-        import capo_groundstation.types.uplink_aws_ground_station_agent_endpoint
-
-        return {
-            "uplinkAwsGroundStationAgentEndpoint": capo_groundstation.types.uplink_aws_ground_station_agent_endpoint.deserialize_json(
-                data["uplinkAwsGroundStationAgentEndpoint"]
-            )
-        }
-    elif data.get("downlinkAwsGroundStationAgentEndpoint") is not None:
-        import capo_groundstation.types.downlink_aws_ground_station_agent_endpoint
-
-        return {
-            "downlinkAwsGroundStationAgentEndpoint": capo_groundstation.types.downlink_aws_ground_station_agent_endpoint.deserialize_json(
-                data["downlinkAwsGroundStationAgentEndpoint"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("CreateEndpointDetails: no recognized variant key")

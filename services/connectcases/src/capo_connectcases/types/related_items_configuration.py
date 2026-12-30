@@ -26,16 +26,3 @@ def serialize_json(value: RelatedItemsConfiguration) -> dict:
     if "custom" in value:
         out["custom"] = value["custom"]
     return out
-
-
-def deserialize_json(data: dict) -> RelatedItemsConfiguration:
-    out: RelatedItemsConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("comment") is not None:
-        out["comment"] = data["comment"]
-    if data.get("connectCase") is not None:
-        out["connect_case"] = data["connectCase"]
-    if data.get("contact") is not None:
-        out["contact"] = data["contact"]
-    if data.get("custom") is not None:
-        out["custom"] = data["custom"]
-    return out

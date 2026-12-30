@@ -52,57 +52,6 @@ class Alert(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Alert) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "alert_id" in value:
-        out["alertId"] = value["alert_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["accountId"] = value["account_id"]
-    if "space_id" in value:
-        out["spaceId"] = value["space_id"]
-    if "profile_id" in value:
-        out["profileId"] = value["profile_id"]
-    import capo_cloudwatchomni.types.rule
-
-    out["rule"] = capo_cloudwatchomni.types.rule.serialize_cbor(value["rule"])
-    if "notification_status" in value:
-        import capo_cloudwatchomni.types.notification_status
-
-        out["notificationStatus"] = (
-            capo_cloudwatchomni.types.notification_status.serialize_cbor(
-                value["notification_status"]
-            )
-        )
-    if "state" in value:
-        import capo_cloudwatchomni.types.alert_state_info
-
-        out["state"] = capo_cloudwatchomni.types.alert_state_info.serialize_cbor(
-            value["state"]
-        )
-    if "notification_rules" in value:
-        import capo_cloudwatchomni.types.notification_rule_list
-
-        out["notificationRules"] = (
-            capo_cloudwatchomni.types.notification_rule_list.serialize_cbor(
-                value["notification_rules"]
-            )
-        )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    out["alertArn"] = value["alert_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Alert:
     out: Alert = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

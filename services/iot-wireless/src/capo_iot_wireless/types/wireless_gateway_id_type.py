@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotwireless#WirelessGatewayIdType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 WirelessGatewayIdType: TypeAlias = Literal[
     "GatewayEui",
@@ -12,7 +12,3 @@ WirelessGatewayIdType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: WirelessGatewayIdType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> WirelessGatewayIdType:
-    return cast(WirelessGatewayIdType, data)

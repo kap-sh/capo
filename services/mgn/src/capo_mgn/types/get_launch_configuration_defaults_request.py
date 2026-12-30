@@ -23,14 +23,3 @@ def serialize_json(value: GetLaunchConfigurationDefaultsRequest) -> dict:
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetLaunchConfigurationDefaultsRequest:
-    out: GetLaunchConfigurationDefaultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerID") is not None:
-        out["source_server_id"] = data["sourceServerID"]
-    else:
-        out["source_server_id"] = ""
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out

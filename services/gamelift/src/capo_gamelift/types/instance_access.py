@@ -30,33 +30,6 @@ class InstanceAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceAccess) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "operating_system" in value:
-        import capo_gamelift.types.operating_system
-
-        out["OperatingSystem"] = (
-            capo_gamelift.types.operating_system.serialize_aws_json_1_1(
-                value["operating_system"]
-            )
-        )
-    if "credentials" in value:
-        import capo_gamelift.types.instance_credentials
-
-        out["Credentials"] = (
-            capo_gamelift.types.instance_credentials.serialize_aws_json_1_1(
-                value["credentials"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceAccess:
     out: InstanceAccess = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -85,29 +58,6 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceAccess:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceAccess) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "operating_system" in value:
-        import capo_gamelift.types.operating_system
-
-        out["OperatingSystem"] = capo_gamelift.types.operating_system.serialize_cbor(
-            value["operating_system"]
-        )
-    if "credentials" in value:
-        import capo_gamelift.types.instance_credentials
-
-        out["Credentials"] = capo_gamelift.types.instance_credentials.serialize_cbor(
-            value["credentials"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InstanceAccess:
     out: InstanceAccess = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

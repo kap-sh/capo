@@ -39,47 +39,6 @@ class DataGroupRestoreWindow(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DataGroupRestoreWindow, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "data_group_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}DataGroupIdentifier", str(value["data_group_identifier"]))
-        )
-    if "db_cluster_automated_backups_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DBClusterAutomatedBackupsArn",
-                str(value["db_cluster_automated_backups_arn"]),
-            )
-        )
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-    if "storage_encryption_type" in value:
-        import capo_rds.types.storage_encryption_type
-
-        capo_rds.types.storage_encryption_type.serialize_query(
-            value["storage_encryption_type"],
-            pairs,
-            f"{key_prefix}StorageEncryptionType",
-        )
-    if "additional_encryption_context" in value:
-        import capo_rds.types.encryption_context_map
-
-        capo_rds.types.encryption_context_map.serialize_query(
-            value["additional_encryption_context"],
-            pairs,
-            f"{key_prefix}AdditionalEncryptionContext",
-        )
-    if "restore_window" in value:
-        import capo_rds.types.restore_window
-
-        capo_rds.types.restore_window.serialize_query(
-            value["restore_window"], pairs, f"{key_prefix}RestoreWindow"
-        )
-
-
 def deserialize_query(el: Element) -> DataGroupRestoreWindow:
     out: DataGroupRestoreWindow = {}  # type: ignore[typeddict-item]
     child_data_group_identifier = el.find("DataGroupIdentifier")

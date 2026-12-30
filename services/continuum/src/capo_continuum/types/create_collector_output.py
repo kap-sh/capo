@@ -30,30 +30,6 @@ class CreateCollectorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCollectorOutput) -> dict:
-    out: dict = {}
-    out["collectorId"] = value["collector_id"]
-    out["collectorArn"] = value["collector_arn"]
-    import capo_continuum.types.collector_type
-
-    out["type"] = capo_continuum.types.collector_type.serialize_json(value["type"])
-    import capo_continuum.types.collector_status
-
-    out["status"] = capo_continuum.types.collector_status.serialize_json(
-        value["status"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "tags" in value:
-        import capo_continuum.types.tag_map
-
-        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCollectorOutput:
     out: CreateCollectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("collectorId") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean_optional
     import capo_elasticache.types.destination_details
@@ -62,43 +60,3 @@ def serialize_query(
         )
     if "enabled" in value:
         pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
-
-
-def deserialize_query(el: Element) -> LogDeliveryConfigurationRequest:
-    out: LogDeliveryConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_log_type = el.find("LogType")
-    if child_log_type is not None:
-        import capo_elasticache.types.log_type
-
-        out["log_type"] = capo_elasticache.types.log_type.deserialize_query(
-            child_log_type
-        )
-    child_destination_type = el.find("DestinationType")
-    if child_destination_type is not None:
-        import capo_elasticache.types.destination_type
-
-        out["destination_type"] = (
-            capo_elasticache.types.destination_type.deserialize_query(
-                child_destination_type
-            )
-        )
-    child_destination_details = el.find("DestinationDetails")
-    if child_destination_details is not None:
-        import capo_elasticache.types.destination_details
-
-        out["destination_details"] = (
-            capo_elasticache.types.destination_details.deserialize_query(
-                child_destination_details
-            )
-        )
-    child_log_format = el.find("LogFormat")
-    if child_log_format is not None:
-        import capo_elasticache.types.log_format
-
-        out["log_format"] = capo_elasticache.types.log_format.deserialize_query(
-            child_log_format
-        )
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    return out

@@ -24,24 +24,6 @@ class UpdateProductPageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProductPageResponse) -> dict:
-    out: dict = {}
-    out["productPageId"] = value["product_page_id"]
-    out["productPageArn"] = value["product_page_arn"]
-    if "display_content" in value:
-        import capo_apiportal.types.display_content
-
-        out["displayContent"] = capo_apiportal.types.display_content.serialize_json(
-            value["display_content"]
-        )
-    import capo_apiportal.types._prelude.timestamp
-
-    out["updatedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateProductPageResponse:
     out: UpdateProductPageResponse = {}  # type: ignore[typeddict-item]
     if data.get("productPageId") is not None:

@@ -23,13 +23,6 @@ def serialize_json(value: RoadSnapTrailerOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RoadSnapTrailerOptions:
-    out: RoadSnapTrailerOptions = {}  # type: ignore[typeddict-item]
-    if data.get("TrailerCount") is not None:
-        out["trailer_count"] = data["TrailerCount"]
-    return out
-
-
 def redact_sensitive(value: RoadSnapTrailerOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trailer_count" in value:

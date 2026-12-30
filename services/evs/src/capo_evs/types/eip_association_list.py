@@ -9,15 +9,6 @@ EipAssociationList: TypeAlias = list["capo_evs.types.eip_association.EipAssociat
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EipAssociationList) -> list:
-    import capo_evs.types.eip_association
-
-    out: list = []
-    for item in value:
-        out.append(capo_evs.types.eip_association.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> EipAssociationList:
     import capo_evs.types.eip_association
 

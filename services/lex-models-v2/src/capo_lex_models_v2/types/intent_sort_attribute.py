@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lexmodelsv2#IntentSortAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IntentSortAttribute: TypeAlias = Literal[
     "IntentName",
@@ -11,7 +11,3 @@ IntentSortAttribute: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: IntentSortAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IntentSortAttribute:
-    return cast(IntentSortAttribute, data)

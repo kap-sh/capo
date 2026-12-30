@@ -18,22 +18,6 @@ class ModifyAccountVpcEncryptionControlResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyAccountVpcEncryptionControlResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "account_vpc_encryption_control" in value:
-        import capo_ec2.types.account_vpc_encryption_control
-
-        capo_ec2.types.account_vpc_encryption_control.serialize_ec2_query(
-            value["account_vpc_encryption_control"],
-            pairs,
-            f"{key_prefix}AccountVpcEncryptionControl",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyAccountVpcEncryptionControlResult:
     out: ModifyAccountVpcEncryptionControlResult = {}  # type: ignore[typeddict-item]
     child_account_vpc_encryption_control = el.find("accountVpcEncryptionControl")

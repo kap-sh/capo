@@ -51,28 +51,3 @@ def serialize_json(value: ListCredentialProvidersRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListCredentialProvidersRequest:
-    out: ListCredentialProvidersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("credentialProviderPoolIdentifier") is not None:
-        out["credential_provider_pool_identifier"] = data[
-            "credentialProviderPoolIdentifier"
-        ]
-    else:
-        out["credential_provider_pool_identifier"] = ""
-    if data.get("nameContains") is not None:
-        out["name_contains"] = data["nameContains"]
-    if data.get("providerTypes") is not None:
-        import capo_credentialbroker_control.types.provider_type_filter
-
-        out["provider_types"] = (
-            capo_credentialbroker_control.types.provider_type_filter.deserialize_json(
-                data["providerTypes"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

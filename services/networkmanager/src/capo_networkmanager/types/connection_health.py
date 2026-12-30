@@ -20,29 +20,6 @@ class ConnectionHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionHealth) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_networkmanager.types.connection_type
-
-        out["Type"] = capo_networkmanager.types.connection_type.serialize_json(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_networkmanager.types.connection_status
-
-        out["Status"] = capo_networkmanager.types.connection_status.serialize_json(
-            value["status"]
-        )
-    if "timestamp" in value:
-        import capo_networkmanager.types.date_time
-
-        out["Timestamp"] = capo_networkmanager.types.date_time.serialize_json(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectionHealth:
     out: ConnectionHealth = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

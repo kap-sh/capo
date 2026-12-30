@@ -18,14 +18,6 @@ class DeleteConsoleAuthorizationConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConsoleAuthorizationConfigurationOutput) -> dict:
-    out: dict = {}
-    out["targetId"] = value["target_id"]
-    out["scope"] = value["scope"]
-    out["consoleAuthorizationEnabled"] = value["console_authorization_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteConsoleAuthorizationConfigurationOutput:
     out: DeleteConsoleAuthorizationConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:

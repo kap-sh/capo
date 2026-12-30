@@ -11,15 +11,6 @@ TargetSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetSummaryList) -> list:
-    import capo_vpc_lattice.types.target_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_vpc_lattice.types.target_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TargetSummaryList:
     import capo_vpc_lattice.types.target_summary
 

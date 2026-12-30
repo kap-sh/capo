@@ -16,13 +16,6 @@ class CreateTrialComponentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTrialComponentResponse) -> dict:
-    out: dict = {}
-    if "trial_component_arn" in value:
-        out["TrialComponentArn"] = value["trial_component_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateTrialComponentResponse:
     out: CreateTrialComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrialComponentArn") is not None:

@@ -16,16 +16,6 @@ class GetControlGroupOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetControlGroupOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.control_group
-
-    out["controlGroup"] = capo_assurance.types.control_group.serialize_cbor(
-        value["control_group"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetControlGroupOutput:
     out: GetControlGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("controlGroup") is not None:

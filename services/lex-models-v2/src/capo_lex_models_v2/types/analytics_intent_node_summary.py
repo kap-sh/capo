@@ -32,25 +32,6 @@ class AnalyticsIntentNodeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsIntentNodeSummary) -> dict:
-    out: dict = {}
-    if "intent_name" in value:
-        out["intentName"] = value["intent_name"]
-    if "intent_path" in value:
-        out["intentPath"] = value["intent_path"]
-    if "intent_count" in value:
-        out["intentCount"] = value["intent_count"]
-    if "intent_level" in value:
-        out["intentLevel"] = value["intent_level"]
-    if "node_type" in value:
-        import capo_lex_models_v2.types.analytics_node_type
-
-        out["nodeType"] = capo_lex_models_v2.types.analytics_node_type.serialize_json(
-            value["node_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyticsIntentNodeSummary:
     out: AnalyticsIntentNodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:

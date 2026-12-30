@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptographydata#DukptKeyVariant``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DukptKeyVariant: TypeAlias = Literal[
     "BIDIRECTIONAL",
@@ -12,7 +12,3 @@ DukptKeyVariant: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DukptKeyVariant) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DukptKeyVariant:
-    return cast(DukptKeyVariant, data)

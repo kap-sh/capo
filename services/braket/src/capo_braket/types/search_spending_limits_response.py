@@ -18,20 +18,6 @@ class SearchSpendingLimitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSpendingLimitsResponse) -> dict:
-    out: dict = {}
-    import capo_braket.types.spending_limit_summary_list
-
-    out["spendingLimits"] = (
-        capo_braket.types.spending_limit_summary_list.serialize_json(
-            value["spending_limits"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchSpendingLimitsResponse:
     out: SearchSpendingLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("spendingLimits") is not None:

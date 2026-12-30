@@ -107,63 +107,6 @@ def serialize_aws_json_1_1(value: UpdateFileSystemRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateFileSystemRequest:
-    out: UpdateFileSystemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("StorageCapacity") is not None:
-        out["storage_capacity"] = data["StorageCapacity"]
-    if data.get("WindowsConfiguration") is not None:
-        import capo_fsx.types.update_file_system_windows_configuration
-
-        out["windows_configuration"] = (
-            capo_fsx.types.update_file_system_windows_configuration.deserialize_aws_json_1_1(
-                data["WindowsConfiguration"]
-            )
-        )
-    if data.get("LustreConfiguration") is not None:
-        import capo_fsx.types.update_file_system_lustre_configuration
-
-        out["lustre_configuration"] = (
-            capo_fsx.types.update_file_system_lustre_configuration.deserialize_aws_json_1_1(
-                data["LustreConfiguration"]
-            )
-        )
-    if data.get("OntapConfiguration") is not None:
-        import capo_fsx.types.update_file_system_ontap_configuration
-
-        out["ontap_configuration"] = (
-            capo_fsx.types.update_file_system_ontap_configuration.deserialize_aws_json_1_1(
-                data["OntapConfiguration"]
-            )
-        )
-    if data.get("OpenZFSConfiguration") is not None:
-        import capo_fsx.types.update_file_system_open_zfs_configuration
-
-        out["open_zfs_configuration"] = (
-            capo_fsx.types.update_file_system_open_zfs_configuration.deserialize_aws_json_1_1(
-                data["OpenZFSConfiguration"]
-            )
-        )
-    if data.get("StorageType") is not None:
-        import capo_fsx.types.storage_type
-
-        out["storage_type"] = capo_fsx.types.storage_type.deserialize_aws_json_1_1(
-            data["StorageType"]
-        )
-    if data.get("FileSystemTypeVersion") is not None:
-        out["file_system_type_version"] = data["FileSystemTypeVersion"]
-    if data.get("NetworkType") is not None:
-        import capo_fsx.types.network_type
-
-        out["network_type"] = capo_fsx.types.network_type.deserialize_aws_json_1_1(
-            data["NetworkType"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateFileSystemRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "windows_configuration" in value:

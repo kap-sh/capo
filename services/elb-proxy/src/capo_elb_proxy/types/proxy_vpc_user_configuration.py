@@ -34,26 +34,3 @@ def serialize_cbor(value: ProxyVpcUserConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> ProxyVpcUserConfiguration:
-    out: ProxyVpcUserConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("subnets") is not None:
-        import capo_elb_proxy.types.subnet_details_list
-
-        out["subnets"] = capo_elb_proxy.types.subnet_details_list.deserialize_cbor(
-            data["subnets"]
-        )
-    else:
-        out["subnets"] = []
-    if data.get("securityGroups") is not None:
-        import capo_elb_proxy.types.security_group_details_list
-
-        out["security_groups"] = (
-            capo_elb_proxy.types.security_group_details_list.deserialize_cbor(
-                data["securityGroups"]
-            )
-        )
-    else:
-        out["security_groups"] = []
-    return out

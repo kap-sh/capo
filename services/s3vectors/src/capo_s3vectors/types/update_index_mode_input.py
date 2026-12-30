@@ -39,24 +39,3 @@ def serialize_json(value: UpdateIndexModeInput) -> dict:
         value["index_mode"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIndexModeInput:
-    out: UpdateIndexModeInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("indexArn") is not None:
-        out["index_arn"] = data["indexArn"]
-    if data.get("indexMode") is not None:
-        import capo_s3vectors.types.index_mode
-
-        out["index_mode"] = capo_s3vectors.types.index_mode.deserialize_json(
-            data["indexMode"]
-        )
-    else:
-        import typing
-
-        out["index_mode"] = typing.cast("capo_s3vectors.types.index_mode.IndexMode", "")
-    return out

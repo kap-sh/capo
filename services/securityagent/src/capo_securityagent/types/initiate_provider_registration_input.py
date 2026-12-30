@@ -43,29 +43,6 @@ def serialize_json(value: InitiateProviderRegistrationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InitiateProviderRegistrationInput:
-    out: InitiateProviderRegistrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("provider") is not None:
-        import capo_securityagent.types.provider
-
-        out["provider"] = capo_securityagent.types.provider.deserialize_json(
-            data["provider"]
-        )
-    else:
-        import typing
-
-        out["provider"] = typing.cast("capo_securityagent.types.provider.Provider", "")
-    if data.get("targetUrl") is not None:
-        out["target_url"] = data["targetUrl"]
-    if data.get("organizationName") is not None:
-        out["organization_name"] = data["organizationName"]
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    if data.get("clientSecret") is not None:
-        out["client_secret"] = data["clientSecret"]
-    return out
-
-
 def redact_sensitive(value: InitiateProviderRegistrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:

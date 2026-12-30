@@ -16,13 +16,6 @@ class GitHubDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitHubDetails) -> dict:
-    out: dict = {}
-    if "organization_name" in value:
-        out["organizationName"] = value["organization_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GitHubDetails:
     out: GitHubDetails = {}  # type: ignore[typeddict-item]
     if data.get("organizationName") is not None:

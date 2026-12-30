@@ -39,20 +39,3 @@ def serialize_json(value: ListCoverageRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListCoverageRequest:
-    out: ListCoverageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filterCriteria") is not None:
-        import capo_inspector2.types.coverage_filter_criteria
-
-        out["filter_criteria"] = (
-            capo_inspector2.types.coverage_filter_criteria.deserialize_json(
-                data["filterCriteria"]
-            )
-        )
-    return out

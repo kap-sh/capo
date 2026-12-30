@@ -31,41 +31,6 @@ class InsightEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightEvent) -> dict:
-    out: dict = {}
-    if "summary" in value:
-        out["Summary"] = value["summary"]
-    if "event_time" in value:
-        import capo_xray.types.timestamp
-
-        out["EventTime"] = capo_xray.types.timestamp.serialize_json(value["event_time"])
-    if "client_request_impact_statistics" in value:
-        import capo_xray.types.request_impact_statistics
-
-        out["ClientRequestImpactStatistics"] = (
-            capo_xray.types.request_impact_statistics.serialize_json(
-                value["client_request_impact_statistics"]
-            )
-        )
-    if "root_cause_service_request_impact_statistics" in value:
-        import capo_xray.types.request_impact_statistics
-
-        out["RootCauseServiceRequestImpactStatistics"] = (
-            capo_xray.types.request_impact_statistics.serialize_json(
-                value["root_cause_service_request_impact_statistics"]
-            )
-        )
-    if "top_anomalous_services" in value:
-        import capo_xray.types.anomalous_service_list
-
-        out["TopAnomalousServices"] = (
-            capo_xray.types.anomalous_service_list.serialize_json(
-                value["top_anomalous_services"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InsightEvent:
     out: InsightEvent = {}  # type: ignore[typeddict-item]
     if data.get("Summary") is not None:

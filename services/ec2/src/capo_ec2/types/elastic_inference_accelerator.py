@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.elastic_inference_accelerator_count
     import capo_ec2.types.string
@@ -29,14 +27,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Type", str(value["type"])))
     if "count" in value:
         pairs.append((f"{key_prefix}Count", str(value["count"])))
-
-
-def deserialize_ec2_query(el: Element) -> ElasticInferenceAccelerator:
-    out: ElasticInferenceAccelerator = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        out["type"] = str(child_type.text or "")
-    child_count = el.find("Count")
-    if child_count is not None:
-        out["count"] = int(child_count.text or "")
-    return out

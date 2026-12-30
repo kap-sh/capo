@@ -41,37 +41,6 @@ class ProfileQuestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileQuestion) -> dict:
-    out: dict = {}
-    if "question_id" in value:
-        out["QuestionId"] = value["question_id"]
-    if "question_title" in value:
-        out["QuestionTitle"] = value["question_title"]
-    if "question_description" in value:
-        out["QuestionDescription"] = value["question_description"]
-    if "question_choices" in value:
-        import capo_wellarchitected.types.profile_question_choices
-
-        out["QuestionChoices"] = (
-            capo_wellarchitected.types.profile_question_choices.serialize_json(
-                value["question_choices"]
-            )
-        )
-    if "selected_choice_ids" in value:
-        import capo_wellarchitected.types.selected_choice_ids
-
-        out["SelectedChoiceIds"] = (
-            capo_wellarchitected.types.selected_choice_ids.serialize_json(
-                value["selected_choice_ids"]
-            )
-        )
-    if "min_selected_choices" in value:
-        out["MinSelectedChoices"] = value["min_selected_choices"]
-    if "max_selected_choices" in value:
-        out["MaxSelectedChoices"] = value["max_selected_choices"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileQuestion:
     out: ProfileQuestion = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:

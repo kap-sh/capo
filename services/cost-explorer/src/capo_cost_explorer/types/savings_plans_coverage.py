@@ -21,33 +21,6 @@ class SavingsPlansCoverage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansCoverage) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_cost_explorer.types.attributes
-
-        out["Attributes"] = capo_cost_explorer.types.attributes.serialize_aws_json_1_1(
-            value["attributes"]
-        )
-    if "coverage" in value:
-        import capo_cost_explorer.types.savings_plans_coverage_data
-
-        out["Coverage"] = (
-            capo_cost_explorer.types.savings_plans_coverage_data.serialize_aws_json_1_1(
-                value["coverage"]
-            )
-        )
-    if "time_period" in value:
-        import capo_cost_explorer.types.date_interval
-
-        out["TimePeriod"] = (
-            capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
-                value["time_period"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansCoverage:
     out: SavingsPlansCoverage = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:

@@ -27,29 +27,6 @@ class FixtureSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixtureSummary) -> dict:
-    out: dict = {}
-    out["fixtureId"] = value["fixture_id"]
-    out["name"] = value["name"]
-    if "fixture_group" in value:
-        out["fixtureGroup"] = value["fixture_group"]
-    if "scheduled_start" in value:
-        import capo_elementalinference._protocol.serialize
-
-        out["scheduledStart"] = (
-            capo_elementalinference._protocol.serialize.fmt_date_time(
-                value["scheduled_start"]
-            )
-        )
-    out["status"] = value["status"]
-    import capo_elementalinference.types.competitor_list
-
-    out["competitors"] = capo_elementalinference.types.competitor_list.serialize_json(
-        value["competitors"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FixtureSummary:
     out: FixtureSummary = {}  # type: ignore[typeddict-item]
     if data.get("fixtureId") is not None:

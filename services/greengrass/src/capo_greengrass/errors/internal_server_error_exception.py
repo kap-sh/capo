@@ -20,19 +20,6 @@ class InternalServerErrorException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalServerErrorException_) -> dict:
-    out: dict = {}
-    if "error_details" in value:
-        import capo_greengrass.types.error_details
-
-        out["ErrorDetails"] = capo_greengrass.types.error_details.serialize_json(
-            value["error_details"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InternalServerErrorException_:
     out: InternalServerErrorException_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorDetails") is not None:

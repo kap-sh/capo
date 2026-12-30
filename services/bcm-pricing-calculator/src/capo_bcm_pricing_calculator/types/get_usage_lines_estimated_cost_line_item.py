@@ -30,26 +30,6 @@ class GetUsageLinesEstimatedCostLineItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostLineItem) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    if "service_code" in value:
-        out["serviceCode"] = value["service_code"]
-    if "usage_type" in value:
-        out["usageType"] = value["usage_type"]
-    if "operation" in value:
-        out["operation"] = value["operation"]
-    if "estimated_cost" in value:
-        import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_estimated_cost
-
-        out["estimatedCost"] = (
-            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_estimated_cost.serialize_aws_json_1_0(
-                value["estimated_cost"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostLineItem:
     out: GetUsageLinesEstimatedCostLineItem = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

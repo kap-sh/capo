@@ -35,29 +35,6 @@ class VideoConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoConfiguration) -> dict:
-    out: dict = {}
-    if "avc_profile" in value:
-        out["avcProfile"] = value["avc_profile"]
-    if "avc_level" in value:
-        out["avcLevel"] = value["avc_level"]
-    if "codec" in value:
-        out["codec"] = value["codec"]
-    if "encoder" in value:
-        out["encoder"] = value["encoder"]
-    out["targetBitrate"] = value.get("target_bitrate", 0)
-    out["targetFramerate"] = value.get("target_framerate", 0)
-    out["videoHeight"] = value.get("video_height", 0)
-    out["videoWidth"] = value.get("video_width", 0)
-    if "level" in value:
-        out["level"] = value["level"]
-    if "track" in value:
-        out["track"] = value["track"]
-    if "profile" in value:
-        out["profile"] = value["profile"]
-    return out
-
-
 def deserialize_json(data: dict) -> VideoConfiguration:
     out: VideoConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("avcProfile") is not None:

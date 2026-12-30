@@ -18,21 +18,6 @@ class DescribeSnapmirrorPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSnapmirrorPoliciesResponse) -> dict:
-    out: dict = {}
-    if "snapmirror_policies" in value:
-        import capo_fsx.types.snapmirror_policies
-
-        out["SnapmirrorPolicies"] = (
-            capo_fsx.types.snapmirror_policies.serialize_aws_json_1_1(
-                value["snapmirror_policies"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSnapmirrorPoliciesResponse:
     out: DescribeSnapmirrorPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapmirrorPolicies") is not None:

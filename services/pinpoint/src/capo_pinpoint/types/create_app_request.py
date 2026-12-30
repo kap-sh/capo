@@ -26,16 +26,3 @@ def serialize_json(value: CreateAppRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateAppRequest:
-    out: CreateAppRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CreateApplicationRequest") is not None:
-        import capo_pinpoint.types.create_application_request
-
-        out["create_application_request"] = (
-            capo_pinpoint.types.create_application_request.deserialize_json(
-                data["CreateApplicationRequest"]
-            )
-        )
-    return out

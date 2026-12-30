@@ -21,20 +21,6 @@ class ListRecommendationsResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListRecommendationsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "recommendations" in value:
-        import capo_redshift.types.recommendation_list
-
-        capo_redshift.types.recommendation_list.serialize_query(
-            value["recommendations"], pairs, f"{key_prefix}Recommendations"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> ListRecommendationsResult:
     out: ListRecommendationsResult = {}  # type: ignore[typeddict-item]
     child_recommendations = el.find("Recommendations")

@@ -9,15 +9,6 @@ WavesList: TypeAlias = list["capo_mgn.types.wave.Wave"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WavesList) -> list:
-    import capo_mgn.types.wave
-
-    out: list = []
-    for item in value:
-        out.append(capo_mgn.types.wave.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> WavesList:
     import capo_mgn.types.wave
 

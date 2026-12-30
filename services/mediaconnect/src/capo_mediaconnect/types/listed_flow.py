@@ -28,35 +28,6 @@ class ListedFlow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListedFlow) -> dict:
-    out: dict = {}
-    if "availability_zone" in value:
-        out["availabilityZone"] = value["availability_zone"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "source_type" in value:
-        import capo_mediaconnect.types.source_type
-
-        out["sourceType"] = capo_mediaconnect.types.source_type.serialize_json(
-            value["source_type"]
-        )
-    if "status" in value:
-        import capo_mediaconnect.types.status
-
-        out["status"] = capo_mediaconnect.types.status.serialize_json(value["status"])
-    if "maintenance" in value:
-        import capo_mediaconnect.types.maintenance
-
-        out["maintenance"] = capo_mediaconnect.types.maintenance.serialize_json(
-            value["maintenance"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListedFlow:
     out: ListedFlow = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:

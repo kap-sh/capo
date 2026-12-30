@@ -11,13 +11,6 @@ class AppGitLabSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppGitLabSource) -> dict:
-    out: dict = {}
-    out["RepositoryUrl"] = value["repository_url"]
-    out["Owner"] = value["owner"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppGitLabSource:
     out: AppGitLabSource = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryUrl") is not None:

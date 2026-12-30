@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot_wireless.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_wireless.types.client_request_token
     import capo_iot_wireless.types.destination_name
@@ -54,39 +52,4 @@ def serialize_json(value: StartWirelessDeviceImportTaskRequest) -> dict:
     out["Sidewalk"] = capo_iot_wireless.types.sidewalk_start_import_info.serialize_json(
         value["sidewalk"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartWirelessDeviceImportTaskRequest:
-    out: StartWirelessDeviceImportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DestinationName") is not None:
-        out["destination_name"] = data["DestinationName"]
-    else:
-        out["destination_name"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_iot_wireless.types.tag_list
-
-        out["tags"] = capo_iot_wireless.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("Positioning") is not None:
-        import capo_iot_wireless.types.positioning_config_status
-
-        out["positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.deserialize_json(
-                data["Positioning"]
-            )
-        )
-    if data.get("Sidewalk") is not None:
-        import capo_iot_wireless.types.sidewalk_start_import_info
-
-        out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_start_import_info.deserialize_json(
-                data["Sidewalk"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartWirelessDeviceImportTaskRequest.sidewalk required"
-        )
     return out

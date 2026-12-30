@@ -9,15 +9,6 @@ JobList: TypeAlias = list["capo_codepipeline.types.job.Job"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobList) -> list:
-    import capo_codepipeline.types.job
-
-    out: list = []
-    for item in value:
-        out.append(capo_codepipeline.types.job.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> JobList:
     import capo_codepipeline.types.job
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> JobList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JobList) -> list:
-    import capo_codepipeline.types.job
-
-    out: list = []
-    for item in value:
-        out.append(capo_codepipeline.types.job.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> JobList:
     import capo_codepipeline.types.job
 

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetAssignmentRequest) -> dict:
     out: dict = {}
     out["AssignmentId"] = value["assignment_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAssignmentRequest:
-    out: GetAssignmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssignmentId") is not None:
-        out["assignment_id"] = data["AssignmentId"]
-    else:
-        out["assignment_id"] = ""
-    return out

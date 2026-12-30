@@ -61,32 +61,3 @@ def serialize_aws_json_1_1(value: PutEventsRequestEntry) -> dict:
     if "trace_header" in value:
         out["TraceHeader"] = value["trace_header"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutEventsRequestEntry:
-    out: PutEventsRequestEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Time") is not None:
-        import capo_cloudwatch_events.types.event_time
-
-        out["time"] = capo_cloudwatch_events.types.event_time.deserialize_aws_json_1_1(
-            data["Time"]
-        )
-    if data.get("Source") is not None:
-        out["source"] = data["Source"]
-    if data.get("Resources") is not None:
-        import capo_cloudwatch_events.types.event_resource_list
-
-        out["resources"] = (
-            capo_cloudwatch_events.types.event_resource_list.deserialize_aws_json_1_1(
-                data["Resources"]
-            )
-        )
-    if data.get("DetailType") is not None:
-        out["detail_type"] = data["DetailType"]
-    if data.get("Detail") is not None:
-        out["detail"] = data["Detail"]
-    if data.get("EventBusName") is not None:
-        out["event_bus_name"] = data["EventBusName"]
-    if data.get("TraceHeader") is not None:
-        out["trace_header"] = data["TraceHeader"]
-    return out

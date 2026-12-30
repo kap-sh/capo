@@ -30,28 +30,6 @@ class UnsupportedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnsupportedResource) -> dict:
-    out: dict = {}
-    import capo_resiliencehub.types.logical_resource_id
-
-    out["logicalResourceId"] = (
-        capo_resiliencehub.types.logical_resource_id.serialize_json(
-            value["logical_resource_id"]
-        )
-    )
-    import capo_resiliencehub.types.physical_resource_id
-
-    out["physicalResourceId"] = (
-        capo_resiliencehub.types.physical_resource_id.serialize_json(
-            value["physical_resource_id"]
-        )
-    )
-    out["resourceType"] = value["resource_type"]
-    if "unsupported_resource_status" in value:
-        out["unsupportedResourceStatus"] = value["unsupported_resource_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnsupportedResource:
     out: UnsupportedResource = {}  # type: ignore[typeddict-item]
     if data.get("logicalResourceId") is not None:

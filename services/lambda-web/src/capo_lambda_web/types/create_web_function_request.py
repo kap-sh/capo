@@ -45,31 +45,6 @@ def serialize_json(value: CreateWebFunctionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateWebFunctionRequest:
-    out: CreateWebFunctionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("functionName") is not None:
-        out["function_name"] = data["functionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("revisionConfig") is not None:
-        import capo_lambda_web.types.revision_config
-
-        out["revision_config"] = capo_lambda_web.types.revision_config.deserialize_json(
-            data["revisionConfig"]
-        )
-    if data.get("endpointConfig") is not None:
-        import capo_lambda_web.types.endpoint_config
-
-        out["endpoint_config"] = capo_lambda_web.types.endpoint_config.deserialize_json(
-            data["endpointConfig"]
-        )
-    if data.get("tags") is not None:
-        import capo_lambda_web.types.tags
-
-        out["tags"] = capo_lambda_web.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateWebFunctionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "revision_config" in value:

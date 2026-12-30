@@ -18,14 +18,3 @@ def serialize_json(value: ComponentVersionList) -> list:
     for item in value:
         out.append(capo_groundstation.types.component_version.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ComponentVersionList:
-    import capo_groundstation.types.component_version
-
-    out: ComponentVersionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_groundstation.types.component_version.deserialize_json(item))
-    return out

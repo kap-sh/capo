@@ -24,21 +24,6 @@ def serialize_json(value: StartNetworkMigrationMappingUpdateSegments) -> list:
     return out
 
 
-def deserialize_json(data: list) -> StartNetworkMigrationMappingUpdateSegments:
-    import capo_mgn.types.start_network_migration_mapping_update_segment
-
-    out: StartNetworkMigrationMappingUpdateSegments = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_mgn.types.start_network_migration_mapping_update_segment.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StartNetworkMigrationMappingUpdateSegments) -> list[Any]:
     import capo_mgn.types.start_network_migration_mapping_update_segment
 

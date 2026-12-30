@@ -27,35 +27,6 @@ class DeactivateCampaignAssetResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeactivateCampaignAssetResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_partnercentral_marketing.types.campaign_asset_state
-
-    out["State"] = (
-        capo_partnercentral_marketing.types.campaign_asset_state.serialize_cbor(
-            value["state"]
-        )
-    )
-    if "last_activation_status" in value:
-        import capo_partnercentral_marketing.types.attempt_status
-
-        out["LastActivationStatus"] = (
-            capo_partnercentral_marketing.types.attempt_status.serialize_cbor(
-                value["last_activation_status"]
-            )
-        )
-    if "state_reason" in value:
-        import capo_partnercentral_marketing.types.campaign_asset_state_reason
-
-        out["StateReason"] = (
-            capo_partnercentral_marketing.types.campaign_asset_state_reason.serialize_cbor(
-                value["state_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeactivateCampaignAssetResponse:
     out: DeactivateCampaignAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

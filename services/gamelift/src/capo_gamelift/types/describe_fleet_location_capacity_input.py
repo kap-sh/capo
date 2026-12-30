@@ -28,15 +28,6 @@ def serialize_aws_json_1_1(value: DescribeFleetLocationCapacityInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeFleetLocationCapacityInput:
-    out: DescribeFleetLocationCapacityInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeFleetLocationCapacityInput) -> dict:
     out: dict = {}
@@ -44,13 +35,4 @@ def serialize_cbor(value: DescribeFleetLocationCapacityInput) -> dict:
         out["FleetId"] = value["fleet_id"]
     if "location" in value:
         out["Location"] = value["location"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeFleetLocationCapacityInput:
-    out: DescribeFleetLocationCapacityInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
     return out

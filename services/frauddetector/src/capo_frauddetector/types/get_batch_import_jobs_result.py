@@ -19,21 +19,6 @@ class GetBatchImportJobsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBatchImportJobsResult) -> dict:
-    out: dict = {}
-    if "batch_imports" in value:
-        import capo_frauddetector.types.batch_import_list
-
-        out["batchImports"] = (
-            capo_frauddetector.types.batch_import_list.serialize_aws_json_1_1(
-                value["batch_imports"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBatchImportJobsResult:
     out: GetBatchImportJobsResult = {}  # type: ignore[typeddict-item]
     if data.get("batchImports") is not None:

@@ -24,16 +24,3 @@ def serialize_json(value: UserProficiencyDisassociate) -> dict:
     out["AttributeName"] = value["attribute_name"]
     out["AttributeValue"] = value["attribute_value"]
     return out
-
-
-def deserialize_json(data: dict) -> UserProficiencyDisassociate:
-    out: UserProficiencyDisassociate = {}  # type: ignore[typeddict-item]
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    else:
-        out["attribute_name"] = ""
-    if data.get("AttributeValue") is not None:
-        out["attribute_value"] = data["AttributeValue"]
-    else:
-        out["attribute_value"] = ""
-    return out

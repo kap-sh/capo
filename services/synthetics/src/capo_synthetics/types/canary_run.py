@@ -42,49 +42,6 @@ class CanaryRun(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryRun) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "scheduled_run_id" in value:
-        out["ScheduledRunId"] = value["scheduled_run_id"]
-    if "retry_attempt" in value:
-        out["RetryAttempt"] = value["retry_attempt"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_synthetics.types.canary_run_status
-
-        out["Status"] = capo_synthetics.types.canary_run_status.serialize_json(
-            value["status"]
-        )
-    if "timeline" in value:
-        import capo_synthetics.types.canary_run_timeline
-
-        out["Timeline"] = capo_synthetics.types.canary_run_timeline.serialize_json(
-            value["timeline"]
-        )
-    if "artifact_s3_location" in value:
-        out["ArtifactS3Location"] = value["artifact_s3_location"]
-    if "dry_run_config" in value:
-        import capo_synthetics.types.canary_dry_run_config_output
-
-        out["DryRunConfig"] = (
-            capo_synthetics.types.canary_dry_run_config_output.serialize_json(
-                value["dry_run_config"]
-            )
-        )
-    if "browser_type" in value:
-        import capo_synthetics.types.browser_type
-
-        out["BrowserType"] = capo_synthetics.types.browser_type.serialize_json(
-            value["browser_type"]
-        )
-    if "location" in value:
-        out["Location"] = value["location"]
-    return out
-
-
 def deserialize_json(data: dict) -> CanaryRun:
     out: CanaryRun = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

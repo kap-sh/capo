@@ -24,23 +24,6 @@ class GetDataLakeSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataLakeSourcesResponse) -> dict:
-    out: dict = {}
-    if "data_lake_arn" in value:
-        out["dataLakeArn"] = value["data_lake_arn"]
-    if "data_lake_sources" in value:
-        import capo_securitylake.types.data_lake_source_list
-
-        out["dataLakeSources"] = (
-            capo_securitylake.types.data_lake_source_list.serialize_json(
-                value["data_lake_sources"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataLakeSourcesResponse:
     out: GetDataLakeSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataLakeArn") is not None:

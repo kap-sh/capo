@@ -16,17 +16,6 @@ class GetChannelNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelNamespaceResponse) -> dict:
-    out: dict = {}
-    if "channel_namespace" in value:
-        import capo_appsync.types.channel_namespace
-
-        out["channelNamespace"] = capo_appsync.types.channel_namespace.serialize_json(
-            value["channel_namespace"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetChannelNamespaceResponse:
     out: GetChannelNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelNamespace") is not None:

@@ -10,9 +10,5 @@ InputDeviceActiveInput: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeviceActiveInput) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InputDeviceActiveInput:
     return cast(InputDeviceActiveInput, data)

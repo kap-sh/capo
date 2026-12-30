@@ -56,36 +56,3 @@ def serialize_aws_json_1_0(value: UpdateTableReplicaAutoScalingInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateTableReplicaAutoScalingInput:
-    out: UpdateTableReplicaAutoScalingInput = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalSecondaryIndexUpdates") is not None:
-        import capo_dynamodb.types.global_secondary_index_auto_scaling_update_list
-
-        out["global_secondary_index_updates"] = (
-            capo_dynamodb.types.global_secondary_index_auto_scaling_update_list.deserialize_aws_json_1_0(
-                data["GlobalSecondaryIndexUpdates"]
-            )
-        )
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("ProvisionedWriteCapacityAutoScalingUpdate") is not None:
-        import capo_dynamodb.types.auto_scaling_settings_update
-
-        out["provisioned_write_capacity_auto_scaling_update"] = (
-            capo_dynamodb.types.auto_scaling_settings_update.deserialize_aws_json_1_0(
-                data["ProvisionedWriteCapacityAutoScalingUpdate"]
-            )
-        )
-    if data.get("ReplicaUpdates") is not None:
-        import capo_dynamodb.types.replica_auto_scaling_update_list
-
-        out["replica_updates"] = (
-            capo_dynamodb.types.replica_auto_scaling_update_list.deserialize_aws_json_1_0(
-                data["ReplicaUpdates"]
-            )
-        )
-    return out

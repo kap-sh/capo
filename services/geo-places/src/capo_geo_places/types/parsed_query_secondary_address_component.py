@@ -22,16 +22,6 @@ class ParsedQuerySecondaryAddressComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParsedQuerySecondaryAddressComponent) -> dict:
-    out: dict = {}
-    out["StartIndex"] = value["start_index"]
-    out["EndIndex"] = value["end_index"]
-    out["Value"] = value["value"]
-    out["Number"] = value["number"]
-    out["Designator"] = value["designator"]
-    return out
-
-
 def deserialize_json(data: dict) -> ParsedQuerySecondaryAddressComponent:
     out: ParsedQuerySecondaryAddressComponent = {}  # type: ignore[typeddict-item]
     if data.get("StartIndex") is not None:

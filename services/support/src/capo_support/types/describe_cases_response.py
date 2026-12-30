@@ -17,19 +17,6 @@ class DescribeCasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCasesResponse) -> dict:
-    out: dict = {}
-    if "cases" in value:
-        import capo_support.types.case_list
-
-        out["cases"] = capo_support.types.case_list.serialize_aws_json_1_1(
-            value["cases"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCasesResponse:
     out: DescribeCasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("cases") is not None:

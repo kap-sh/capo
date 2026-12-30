@@ -11,17 +11,6 @@ PathToObjectIdentifiersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathToObjectIdentifiersList) -> list:
-    import capo_clouddirectory.types.path_to_object_identifiers
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_clouddirectory.types.path_to_object_identifiers.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> PathToObjectIdentifiersList:
     import capo_clouddirectory.types.path_to_object_identifiers
 

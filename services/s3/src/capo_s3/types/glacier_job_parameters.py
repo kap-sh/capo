@@ -21,17 +21,3 @@ def serialize_xml(value: GlacierJobParameters, parent: Element, tag: str) -> Non
     import capo_s3.types.tier
 
     capo_s3.types.tier.serialize_xml(value["tier"], el, "Tier")
-
-
-def deserialize_xml(el: Element) -> GlacierJobParameters:
-    out: GlacierJobParameters = {}  # type: ignore[typeddict-item]
-    child_tier = el.find("Tier")
-    if child_tier is not None:
-        import capo_s3.types.tier
-
-        out["tier"] = capo_s3.types.tier.deserialize_xml(child_tier)
-    else:
-        import typing
-
-        out["tier"] = typing.cast("capo_s3.types.tier.Tier", "")
-    return out

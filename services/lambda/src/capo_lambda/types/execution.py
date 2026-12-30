@@ -35,30 +35,6 @@ class Execution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Execution) -> dict:
-    out: dict = {}
-    out["DurableExecutionArn"] = value["durable_execution_arn"]
-    out["DurableExecutionName"] = value["durable_execution_name"]
-    out["FunctionArn"] = value["function_arn"]
-    import capo_lambda.types.execution_status
-
-    out["Status"] = capo_lambda.types.execution_status.serialize_json(value["status"])
-    import capo_lambda.types.execution_timestamp
-
-    out["StartTimestamp"] = capo_lambda.types.execution_timestamp.serialize_json(
-        value["start_timestamp"]
-    )
-    if "end_timestamp" in value:
-        import capo_lambda.types.execution_timestamp
-
-        out["EndTimestamp"] = capo_lambda.types.execution_timestamp.serialize_json(
-            value["end_timestamp"]
-        )
-    if "kms_key_arn" in value:
-        out["KMSKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Execution:
     out: Execution = {}  # type: ignore[typeddict-item]
     if data.get("DurableExecutionArn") is not None:

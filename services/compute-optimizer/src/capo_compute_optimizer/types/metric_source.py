@@ -21,21 +21,6 @@ class MetricSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricSource) -> dict:
-    out: dict = {}
-    if "provider" in value:
-        import capo_compute_optimizer.types.metric_source_provider
-
-        out["provider"] = (
-            capo_compute_optimizer.types.metric_source_provider.serialize_aws_json_1_0(
-                value["provider"]
-            )
-        )
-    if "provider_arn" in value:
-        out["providerArn"] = value["provider_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MetricSource:
     out: MetricSource = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> MetricSource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricSource) -> dict:
-    out: dict = {}
-    if "provider" in value:
-        import capo_compute_optimizer.types.metric_source_provider
-
-        out["provider"] = (
-            capo_compute_optimizer.types.metric_source_provider.serialize_cbor(
-                value["provider"]
-            )
-        )
-    if "provider_arn" in value:
-        out["providerArn"] = value["provider_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MetricSource:
     out: MetricSource = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:

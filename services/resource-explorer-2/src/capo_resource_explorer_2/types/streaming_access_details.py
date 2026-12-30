@@ -16,17 +16,6 @@ class StreamingAccessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamingAccessDetails) -> dict:
-    out: dict = {}
-    out["ServicePrincipal"] = value["service_principal"]
-    import capo_resource_explorer_2._protocol.serialize
-
-    out["CreatedAt"] = capo_resource_explorer_2._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StreamingAccessDetails:
     out: StreamingAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("ServicePrincipal") is not None:

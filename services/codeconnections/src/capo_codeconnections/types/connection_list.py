@@ -9,15 +9,6 @@ ConnectionList: TypeAlias = list["capo_codeconnections.types.connection.Connecti
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectionList) -> list:
-    import capo_codeconnections.types.connection
-
-    out: list = []
-    for item in value:
-        out.append(capo_codeconnections.types.connection.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ConnectionList:
     import capo_codeconnections.types.connection
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_0(data: list) -> ConnectionList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionList) -> list:
-    import capo_codeconnections.types.connection
-
-    out: list = []
-    for item in value:
-        out.append(capo_codeconnections.types.connection.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ConnectionList:
     import capo_codeconnections.types.connection
 

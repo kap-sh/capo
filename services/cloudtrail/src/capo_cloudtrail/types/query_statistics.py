@@ -19,17 +19,6 @@ class QueryStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryStatistics) -> dict:
-    out: dict = {}
-    if "results_count" in value:
-        out["ResultsCount"] = value["results_count"]
-    if "total_results_count" in value:
-        out["TotalResultsCount"] = value["total_results_count"]
-    if "bytes_scanned" in value:
-        out["BytesScanned"] = value["bytes_scanned"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueryStatistics:
     out: QueryStatistics = {}  # type: ignore[typeddict-item]
     if data.get("ResultsCount") is not None:

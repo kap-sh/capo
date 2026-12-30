@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_devops_agent.errors import DeserializationError, SerializationError
+from capo_devops_agent.errors import SerializationError
 from capo_devops_agent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -109,66 +109,6 @@ def serialize_json(value: MCPServerAuthorizationConfig) -> dict:
         }
     else:
         raise SerializationError("MCPServerAuthorizationConfig: no variant present")
-
-
-def deserialize_json(data: dict) -> MCPServerAuthorizationConfig:
-    if data.get("oAuthClientCredentials") is not None:
-        import capo_devops_agent.types.mcp_server_o_auth_client_credentials_config
-
-        return {
-            "oAuthClientCredentials": capo_devops_agent.types.mcp_server_o_auth_client_credentials_config.deserialize_json(
-                data["oAuthClientCredentials"]
-            )
-        }
-    elif data.get("oAuth3LO") is not None:
-        import capo_devops_agent.types.mcp_server_o_auth3_lo_config
-
-        return {
-            "oAuth3LO": capo_devops_agent.types.mcp_server_o_auth3_lo_config.deserialize_json(
-                data["oAuth3LO"]
-            )
-        }
-    elif data.get("apiKey") is not None:
-        import capo_devops_agent.types.mcp_server_api_key_config
-
-        return {
-            "apiKey": capo_devops_agent.types.mcp_server_api_key_config.deserialize_json(
-                data["apiKey"]
-            )
-        }
-    elif data.get("bearerToken") is not None:
-        import capo_devops_agent.types.mcp_server_bearer_token_config
-
-        return {
-            "bearerToken": capo_devops_agent.types.mcp_server_bearer_token_config.deserialize_json(
-                data["bearerToken"]
-            )
-        }
-    elif data.get("customHeaders") is not None:
-        import capo_devops_agent.types.mcp_server_custom_headers_config
-
-        return {
-            "customHeaders": capo_devops_agent.types.mcp_server_custom_headers_config.deserialize_json(
-                data["customHeaders"]
-            )
-        }
-    elif data.get("authorizationDiscovery") is not None:
-        import capo_devops_agent.types.mcp_server_authorization_discovery_config
-
-        return {
-            "authorizationDiscovery": capo_devops_agent.types.mcp_server_authorization_discovery_config.deserialize_json(
-                data["authorizationDiscovery"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "MCPServerAuthorizationConfig: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: MCPServerAuthorizationConfig) -> dict[str, Any]:

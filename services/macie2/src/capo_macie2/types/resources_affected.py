@@ -17,19 +17,6 @@ class ResourcesAffected(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesAffected) -> dict:
-    out: dict = {}
-    if "s3_bucket" in value:
-        import capo_macie2.types.s3_bucket
-
-        out["s3Bucket"] = capo_macie2.types.s3_bucket.serialize_json(value["s3_bucket"])
-    if "s3_object" in value:
-        import capo_macie2.types.s3_object
-
-        out["s3Object"] = capo_macie2.types.s3_object.serialize_json(value["s3_object"])
-    return out
-
-
 def deserialize_json(data: dict) -> ResourcesAffected:
     out: ResourcesAffected = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:

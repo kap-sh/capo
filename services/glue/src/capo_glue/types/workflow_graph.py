@@ -17,19 +17,6 @@ class WorkflowGraph(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkflowGraph) -> dict:
-    out: dict = {}
-    if "nodes" in value:
-        import capo_glue.types.node_list
-
-        out["Nodes"] = capo_glue.types.node_list.serialize_aws_json_1_1(value["nodes"])
-    if "edges" in value:
-        import capo_glue.types.edge_list
-
-        out["Edges"] = capo_glue.types.edge_list.serialize_aws_json_1_1(value["edges"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkflowGraph:
     out: WorkflowGraph = {}  # type: ignore[typeddict-item]
     if data.get("Nodes") is not None:

@@ -33,22 +33,3 @@ def serialize_aws_json_1_0(value: ListGiMinorVersionsInput) -> dict:
     if "availability_zone_id" in value:
         out["availabilityZoneId"] = value["availability_zone_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListGiMinorVersionsInput:
-    out: ListGiMinorVersionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("giVersion") is not None:
-        out["gi_version"] = data["giVersion"]
-    else:
-        out["gi_version"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("shapeFamily") is not None:
-        out["shape_family"] = data["shapeFamily"]
-    if data.get("availabilityZone") is not None:
-        out["availability_zone"] = data["availabilityZone"]
-    if data.get("availabilityZoneId") is not None:
-        out["availability_zone_id"] = data["availabilityZoneId"]
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#JwkEllipticCurve``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The elliptic curve of a JSON Web Key.</p>"""
 JwkEllipticCurve: TypeAlias = Literal[
@@ -13,7 +13,3 @@ JwkEllipticCurve: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: JwkEllipticCurve) -> str:
     return value
-
-
-def deserialize_json(data: str) -> JwkEllipticCurve:
-    return cast(JwkEllipticCurve, data)

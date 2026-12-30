@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ssm#InstanceInformationFilterKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 InstanceInformationFilterKey: TypeAlias = Literal[
     "InstanceIds",
@@ -17,7 +17,3 @@ InstanceInformationFilterKey: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: InstanceInformationFilterKey) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> InstanceInformationFilterKey:
-    return cast(InstanceInformationFilterKey, data)

@@ -52,32 +52,3 @@ def serialize_json(value: PurchaseOfferingRequest) -> dict:
 
         out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> PurchaseOfferingRequest:
-    out: PurchaseOfferingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("count") is not None:
-        out["count"] = data["count"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("OfferingId") is not None:
-        out["offering_id"] = data["OfferingId"]
-    else:
-        out["offering_id"] = ""
-    if data.get("renewalSettings") is not None:
-        import capo_medialive.types.renewal_settings
-
-        out["renewal_settings"] = (
-            capo_medialive.types.renewal_settings.deserialize_json(
-                data["renewalSettings"]
-            )
-        )
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    if data.get("start") is not None:
-        out["start"] = data["start"]
-    if data.get("tags") is not None:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
-    return out

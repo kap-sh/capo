@@ -24,29 +24,6 @@ class FileVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileVersion) -> dict:
-    out: dict = {}
-    if "commit" in value:
-        import capo_codecommit.types.commit
-
-        out["commit"] = capo_codecommit.types.commit.serialize_aws_json_1_1(
-            value["commit"]
-        )
-    if "blob_id" in value:
-        out["blobId"] = value["blob_id"]
-    if "path" in value:
-        out["path"] = value["path"]
-    if "revision_children" in value:
-        import capo_codecommit.types.revision_children
-
-        out["revisionChildren"] = (
-            capo_codecommit.types.revision_children.serialize_aws_json_1_1(
-                value["revision_children"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileVersion:
     out: FileVersion = {}  # type: ignore[typeddict-item]
     if data.get("commit") is not None:

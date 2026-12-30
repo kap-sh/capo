@@ -17,16 +17,6 @@ class GetDurableExecutionHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDurableExecutionHistoryResponse) -> dict:
-    out: dict = {}
-    import capo_lambda.types.events
-
-    out["Events"] = capo_lambda.types.events.serialize_json(value["events"])
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDurableExecutionHistoryResponse:
     out: GetDurableExecutionHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:

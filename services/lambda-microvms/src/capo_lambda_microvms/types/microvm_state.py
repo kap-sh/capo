@@ -14,9 +14,5 @@ MicrovmState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MicrovmState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MicrovmState:
     return cast(MicrovmState, data)

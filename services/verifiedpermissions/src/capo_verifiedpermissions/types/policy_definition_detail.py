@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError, SerializationError
+from capo_verifiedpermissions.errors import DeserializationError
 from capo_verifiedpermissions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ PolicyDefinitionDetail: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PolicyDefinitionDetail) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PolicyDefinitionDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "static" in value:
-        import capo_verifiedpermissions.types.static_policy_definition_detail
-
-        return {
-            "static": capo_verifiedpermissions.types.static_policy_definition_detail.serialize_aws_json_1_0(
-                value["static"]
-            )
-        }
-    elif "templateLinked" in value:
-        import capo_verifiedpermissions.types.template_linked_policy_definition_detail
-
-        return {
-            "templateLinked": capo_verifiedpermissions.types.template_linked_policy_definition_detail.serialize_aws_json_1_0(
-                value["templateLinked"]
-            )
-        }
-    else:
-        raise SerializationError("PolicyDefinitionDetail: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> PolicyDefinitionDetail:
     if data.get("static") is not None:
         import capo_verifiedpermissions.types.static_policy_definition_detail

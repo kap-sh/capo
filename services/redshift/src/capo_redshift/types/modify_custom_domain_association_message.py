@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.custom_domain_certificate_arn_string
     import capo_redshift.types.custom_domain_name_string
@@ -47,19 +45,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}ClusterIdentifier", str(value["cluster_identifier"]))
         )
-
-
-def deserialize_query(el: Element) -> ModifyCustomDomainAssociationMessage:
-    out: ModifyCustomDomainAssociationMessage = {}  # type: ignore[typeddict-item]
-    child_custom_domain_name = el.find("CustomDomainName")
-    if child_custom_domain_name is not None:
-        out["custom_domain_name"] = str(child_custom_domain_name.text or "")
-    child_custom_domain_certificate_arn = el.find("CustomDomainCertificateArn")
-    if child_custom_domain_certificate_arn is not None:
-        out["custom_domain_certificate_arn"] = str(
-            child_custom_domain_certificate_arn.text or ""
-        )
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    return out

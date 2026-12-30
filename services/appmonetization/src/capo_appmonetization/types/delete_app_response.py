@@ -20,19 +20,6 @@ class DeleteAppResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAppResponse) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    import capo_appmonetization.types.app_status
-
-    out["status"] = capo_appmonetization.types.app_status.serialize_json(
-        value["status"]
-    )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAppResponse:
     out: DeleteAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

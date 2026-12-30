@@ -21,20 +21,6 @@ class ListIdentityProvidersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIdentityProvidersResponse) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.providers_list_type
-
-    out["Providers"] = (
-        capo_cognito_identity_provider.types.providers_list_type.serialize_aws_json_1_1(
-            value["providers"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListIdentityProvidersResponse:
     out: ListIdentityProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Providers") is not None:

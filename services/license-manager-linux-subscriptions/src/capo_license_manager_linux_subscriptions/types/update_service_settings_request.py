@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_license_manager_linux_subscriptions.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery
     import capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings
@@ -33,27 +31,4 @@ def serialize_json(value: UpdateServiceSettingsRequest) -> dict:
     )
     if "allow_update" in value:
         out["AllowUpdate"] = value["allow_update"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateServiceSettingsRequest:
-    out: UpdateServiceSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LinuxSubscriptionsDiscovery") is not None:
-        out["linux_subscriptions_discovery"] = data["LinuxSubscriptionsDiscovery"]
-    else:
-        out["linux_subscriptions_discovery"] = ""
-    if data.get("LinuxSubscriptionsDiscoverySettings") is not None:
-        import capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings
-
-        out["linux_subscriptions_discovery_settings"] = (
-            capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings.deserialize_json(
-                data["LinuxSubscriptionsDiscoverySettings"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateServiceSettingsRequest.linux_subscriptions_discovery_settings required"
-        )
-    if data.get("AllowUpdate") is not None:
-        out["allow_update"] = data["AllowUpdate"]
     return out

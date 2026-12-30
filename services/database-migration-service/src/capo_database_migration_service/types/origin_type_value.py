@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.databasemigrationservice#OriginTypeValue``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OriginTypeValue: TypeAlias = Literal[
     "SOURCE",
@@ -11,7 +11,3 @@ OriginTypeValue: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: OriginTypeValue) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> OriginTypeValue:
-    return cast(OriginTypeValue, data)

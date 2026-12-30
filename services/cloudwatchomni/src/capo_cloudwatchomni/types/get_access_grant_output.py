@@ -16,16 +16,6 @@ class GetAccessGrantOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAccessGrantOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.access_grant
-
-    out["accessGrant"] = capo_cloudwatchomni.types.access_grant.serialize_cbor(
-        value["access_grant"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAccessGrantOutput:
     out: GetAccessGrantOutput = {}  # type: ignore[typeddict-item]
     if data.get("accessGrant") is not None:

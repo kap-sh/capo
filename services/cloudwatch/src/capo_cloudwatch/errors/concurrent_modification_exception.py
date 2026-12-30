@@ -17,13 +17,6 @@ class ConcurrentModificationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConcurrentModificationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConcurrentModificationException_:
     out: ConcurrentModificationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -32,14 +25,6 @@ def deserialize_aws_json_1_0(data: dict) -> ConcurrentModificationException_:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ConcurrentModificationException_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> ConcurrentModificationException_:
     out: ConcurrentModificationException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
@@ -49,13 +34,6 @@ def deserialize_query(el: Element) -> ConcurrentModificationException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConcurrentModificationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConcurrentModificationException_:
     out: ConcurrentModificationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

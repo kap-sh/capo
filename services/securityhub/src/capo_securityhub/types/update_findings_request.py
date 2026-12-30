@@ -43,26 +43,3 @@ def serialize_json(value: UpdateFindingsRequest) -> dict:
             value["record_state"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFindingsRequest:
-    out: UpdateFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_securityhub.types.aws_security_finding_filters
-
-        out["filters"] = (
-            capo_securityhub.types.aws_security_finding_filters.deserialize_json(
-                data["Filters"]
-            )
-        )
-    if data.get("Note") is not None:
-        import capo_securityhub.types.note_update
-
-        out["note"] = capo_securityhub.types.note_update.deserialize_json(data["Note"])
-    if data.get("RecordState") is not None:
-        import capo_securityhub.types.record_state
-
-        out["record_state"] = capo_securityhub.types.record_state.deserialize_json(
-            data["RecordState"]
-        )
-    return out

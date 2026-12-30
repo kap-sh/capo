@@ -26,23 +26,6 @@ class AutoMLCandidateStep(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLCandidateStep) -> dict:
-    out: dict = {}
-    if "candidate_step_type" in value:
-        import capo_sagemaker.types.candidate_step_type
-
-        out["CandidateStepType"] = (
-            capo_sagemaker.types.candidate_step_type.serialize_aws_json_1_1(
-                value["candidate_step_type"]
-            )
-        )
-    if "candidate_step_arn" in value:
-        out["CandidateStepArn"] = value["candidate_step_arn"]
-    if "candidate_step_name" in value:
-        out["CandidateStepName"] = value["candidate_step_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidateStep:
     out: AutoMLCandidateStep = {}  # type: ignore[typeddict-item]
     if data.get("CandidateStepType") is not None:

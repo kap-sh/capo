@@ -38,21 +38,6 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeAppBlockBuilderAppBlockAssociationsRequest:
-    out: DescribeAppBlockBuilderAppBlockAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppBlockArn") is not None:
-        out["app_block_arn"] = data["AppBlockArn"]
-    if data.get("AppBlockBuilderName") is not None:
-        out["app_block_builder_name"] = data["AppBlockBuilderName"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeAppBlockBuilderAppBlockAssociationsRequest) -> dict:
     out: dict = {}
@@ -64,17 +49,4 @@ def serialize_cbor(value: DescribeAppBlockBuilderAppBlockAssociationsRequest) ->
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeAppBlockBuilderAppBlockAssociationsRequest:
-    out: DescribeAppBlockBuilderAppBlockAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppBlockArn") is not None:
-        out["app_block_arn"] = data["AppBlockArn"]
-    if data.get("AppBlockBuilderName") is not None:
-        out["app_block_builder_name"] = data["AppBlockBuilderName"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

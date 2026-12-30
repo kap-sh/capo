@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.excess_capacity_termination_policy
     import capo_ec2.types.integer
@@ -69,42 +67,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}ExcessCapacityTerminationPolicy",
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifySpotFleetRequestRequest:
-    out: ModifySpotFleetRequestRequest = {}  # type: ignore[typeddict-item]
-    child_launch_template_configs = el.find("LaunchTemplateConfig")
-    if child_launch_template_configs is not None:
-        import capo_ec2.types.launch_template_config_list
-
-        out["launch_template_configs"] = (
-            capo_ec2.types.launch_template_config_list.deserialize_ec2_query(
-                child_launch_template_configs
-            )
-        )
-    child_on_demand_target_capacity = el.find("OnDemandTargetCapacity")
-    if child_on_demand_target_capacity is not None:
-        out["on_demand_target_capacity"] = int(
-            child_on_demand_target_capacity.text or ""
-        )
-    child_context = el.find("Context")
-    if child_context is not None:
-        out["context"] = str(child_context.text or "")
-    child_spot_fleet_request_id = el.find("spotFleetRequestId")
-    if child_spot_fleet_request_id is not None:
-        out["spot_fleet_request_id"] = str(child_spot_fleet_request_id.text or "")
-    child_target_capacity = el.find("targetCapacity")
-    if child_target_capacity is not None:
-        out["target_capacity"] = int(child_target_capacity.text or "")
-    child_excess_capacity_termination_policy = el.find(
-        "excessCapacityTerminationPolicy"
-    )
-    if child_excess_capacity_termination_policy is not None:
-        import capo_ec2.types.excess_capacity_termination_policy
-
-        out["excess_capacity_termination_policy"] = (
-            capo_ec2.types.excess_capacity_termination_policy.deserialize_ec2_query(
-                child_excess_capacity_termination_policy
-            )
-        )
-    return out

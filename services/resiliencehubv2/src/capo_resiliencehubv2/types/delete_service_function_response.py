@@ -14,13 +14,6 @@ class DeleteServiceFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteServiceFunctionResponse) -> dict:
-    out: dict = {}
-    if "service_function_id" in value:
-        out["serviceFunctionId"] = value["service_function_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteServiceFunctionResponse:
     out: DeleteServiceFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceFunctionId") is not None:

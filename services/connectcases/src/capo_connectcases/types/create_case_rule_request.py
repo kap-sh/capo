@@ -36,26 +36,3 @@ def serialize_json(value: CreateCaseRuleRequest) -> dict:
         value["rule"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateCaseRuleRequest:
-    out: CreateCaseRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("rule") is not None:
-        import capo_connectcases.types.case_rule_details
-
-        out["rule"] = capo_connectcases.types.case_rule_details.deserialize_json(
-            data["rule"]
-        )
-    else:
-        out["rule"] = {"$unknown": {"name": ""}}
-    return out

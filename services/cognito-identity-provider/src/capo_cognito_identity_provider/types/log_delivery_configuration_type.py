@@ -19,19 +19,6 @@ class LogDeliveryConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogDeliveryConfigurationType) -> dict:
-    out: dict = {}
-    out["UserPoolId"] = value["user_pool_id"]
-    import capo_cognito_identity_provider.types.log_configuration_list_type
-
-    out["LogConfigurations"] = (
-        capo_cognito_identity_provider.types.log_configuration_list_type.serialize_aws_json_1_1(
-            value["log_configurations"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogDeliveryConfigurationType:
     out: LogDeliveryConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

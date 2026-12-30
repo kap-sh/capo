@@ -59,41 +59,6 @@ def serialize_cbor(value: AgenticRetrieveStreamRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AgenticRetrieveStreamRequest:
-    out: AgenticRetrieveStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("messages") is not None:
-        import capo_context.types.message_list
-
-        out["messages"] = capo_context.types.message_list.deserialize_cbor(
-            data["messages"]
-        )
-    else:
-        out["messages"] = []
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("analysisConfiguration") is not None:
-        import capo_context.types.analysis_configuration
-
-        out["analysis_configuration"] = (
-            capo_context.types.analysis_configuration.deserialize_cbor(
-                data["analysisConfiguration"]
-            )
-        )
-    if data.get("retrievalConfiguration") is not None:
-        import capo_context.types.stream_retrieval_configuration
-
-        out["retrieval_configuration"] = (
-            capo_context.types.stream_retrieval_configuration.deserialize_cbor(
-                data["retrievalConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AgenticRetrieveStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:

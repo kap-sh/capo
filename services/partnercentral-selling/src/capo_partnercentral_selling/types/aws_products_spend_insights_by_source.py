@@ -20,27 +20,6 @@ class AwsProductsSpendInsightsBySource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsProductsSpendInsightsBySource) -> dict:
-    out: dict = {}
-    if "partner" in value:
-        import capo_partnercentral_selling.types.aws_product_insights
-
-        out["Partner"] = (
-            capo_partnercentral_selling.types.aws_product_insights.serialize_aws_json_1_0(
-                value["partner"]
-            )
-        )
-    if "aws" in value:
-        import capo_partnercentral_selling.types.aws_product_insights
-
-        out["AWS"] = (
-            capo_partnercentral_selling.types.aws_product_insights.serialize_aws_json_1_0(
-                value["aws"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsProductsSpendInsightsBySource:
     out: AwsProductsSpendInsightsBySource = {}  # type: ignore[typeddict-item]
     if data.get("Partner") is not None:

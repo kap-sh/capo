@@ -49,42 +49,6 @@ class Service(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Service) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["arn"] = value["arn"]
-    out["templateName"] = value["template_name"]
-    import capo_proton.types._prelude.timestamp
-
-    out["createdAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_proton.types._prelude.timestamp
-
-    out["lastModifiedAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["last_modified_at"]
-    )
-    out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    out["spec"] = value["spec"]
-    if "pipeline" in value:
-        import capo_proton.types.service_pipeline
-
-        out["pipeline"] = capo_proton.types.service_pipeline.serialize_aws_json_1_0(
-            value["pipeline"]
-        )
-    if "repository_connection_arn" in value:
-        out["repositoryConnectionArn"] = value["repository_connection_arn"]
-    if "repository_id" in value:
-        out["repositoryId"] = value["repository_id"]
-    if "branch_name" in value:
-        out["branchName"] = value["branch_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -15,18 +15,6 @@ class CreateTenantDatabaseResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateTenantDatabaseResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "tenant_database" in value:
-        import capo_rds.types.tenant_database
-
-        capo_rds.types.tenant_database.serialize_query(
-            value["tenant_database"], pairs, f"{key_prefix}TenantDatabase"
-        )
-
-
 def deserialize_query(el: Element) -> CreateTenantDatabaseResult:
     out: CreateTenantDatabaseResult = {}  # type: ignore[typeddict-item]
     child_tenant_database = el.find("TenantDatabase")

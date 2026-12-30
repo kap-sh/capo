@@ -18,16 +18,6 @@ class EnvironmentLink(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: EnvironmentLink, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "link_name" in value:
-        pairs.append((f"{key_prefix}LinkName", str(value["link_name"])))
-    if "environment_name" in value:
-        pairs.append((f"{key_prefix}EnvironmentName", str(value["environment_name"])))
-
-
 def deserialize_query(el: Element) -> EnvironmentLink:
     out: EnvironmentLink = {}  # type: ignore[typeddict-item]
     child_link_name = el.find("LinkName")

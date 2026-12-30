@@ -21,16 +21,3 @@ class GetSegmentsRequest(TypedDict, closed=True):
 def serialize_json(value: GetSegmentsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSegmentsRequest:
-    out: GetSegmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("Token") is not None:
-        out["token"] = data["Token"]
-    return out

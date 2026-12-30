@@ -20,19 +20,6 @@ class ServiceOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceOverride) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "override_value" in value:
-        out["overrideValue"] = value["override_value"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceOverride:
     out: ServiceOverride = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

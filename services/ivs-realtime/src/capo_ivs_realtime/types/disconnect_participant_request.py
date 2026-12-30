@@ -29,18 +29,3 @@ def serialize_json(value: DisconnectParticipantRequest) -> dict:
     if "reason" in value:
         out["reason"] = value["reason"]
     return out
-
-
-def deserialize_json(data: dict) -> DisconnectParticipantRequest:
-    out: DisconnectParticipantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("stageArn") is not None:
-        out["stage_arn"] = data["stageArn"]
-    else:
-        out["stage_arn"] = ""
-    if data.get("participantId") is not None:
-        out["participant_id"] = data["participantId"]
-    else:
-        out["participant_id"] = ""
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptographydata#PinBlockLengthPosition``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PinBlockLengthPosition: TypeAlias = Literal[
     "NONE",
@@ -11,7 +11,3 @@ PinBlockLengthPosition: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PinBlockLengthPosition) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PinBlockLengthPosition:
-    return cast(PinBlockLengthPosition, data)

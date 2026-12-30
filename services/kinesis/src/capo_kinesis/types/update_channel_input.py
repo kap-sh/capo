@@ -57,36 +57,3 @@ def serialize_aws_json_1_1(value: UpdateChannelInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateChannelInput:
-    out: UpdateChannelInput = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelARN") is not None:
-        out["channel_arn"] = data["ChannelARN"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("S3DestinationConfiguration") is not None:
-        import capo_kinesis.types.s3_destination_update_input
-
-        out["s3_destination_configuration"] = (
-            capo_kinesis.types.s3_destination_update_input.deserialize_aws_json_1_1(
-                data["S3DestinationConfiguration"]
-            )
-        )
-    if data.get("S3TablesDestinationConfiguration") is not None:
-        import capo_kinesis.types.s3_tables_destination_update_input
-
-        out["s3_tables_destination_configuration"] = (
-            capo_kinesis.types.s3_tables_destination_update_input.deserialize_aws_json_1_1(
-                data["S3TablesDestinationConfiguration"]
-            )
-        )
-    if data.get("LoggingConfiguration") is not None:
-        import capo_kinesis.types.channel_logging_update_input
-
-        out["logging_configuration"] = (
-            capo_kinesis.types.channel_logging_update_input.deserialize_aws_json_1_1(
-                data["LoggingConfiguration"]
-            )
-        )
-    return out

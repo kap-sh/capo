@@ -14,18 +14,6 @@ class DescribeElasticsearchDomainsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeElasticsearchDomainsResponse) -> dict:
-    out: dict = {}
-    import capo_elasticsearch_service.types.elasticsearch_domain_status_list
-
-    out["DomainStatusList"] = (
-        capo_elasticsearch_service.types.elasticsearch_domain_status_list.serialize_json(
-            value["domain_status_list"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeElasticsearchDomainsResponse:
     out: DescribeElasticsearchDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainStatusList") is not None:

@@ -52,28 +52,3 @@ def serialize_aws_json_1_1(value: UpdateClusterSoftwareRequest) -> dict:
     if "image_id" in value:
         out["ImageId"] = value["image_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateClusterSoftwareRequest:
-    out: UpdateClusterSoftwareRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    if data.get("InstanceGroups") is not None:
-        import capo_sagemaker.types.update_cluster_software_instance_groups
-
-        out["instance_groups"] = (
-            capo_sagemaker.types.update_cluster_software_instance_groups.deserialize_aws_json_1_1(
-                data["InstanceGroups"]
-            )
-        )
-    if data.get("DeploymentConfig") is not None:
-        import capo_sagemaker.types.deployment_configuration
-
-        out["deployment_config"] = (
-            capo_sagemaker.types.deployment_configuration.deserialize_aws_json_1_1(
-                data["DeploymentConfig"]
-            )
-        )
-    if data.get("ImageId") is not None:
-        out["image_id"] = data["ImageId"]
-    return out

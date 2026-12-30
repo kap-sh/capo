@@ -30,31 +30,6 @@ class TextSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextSegment) -> dict:
-    out: dict = {}
-    if "begin_offset" in value:
-        out["beginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["endOffset"] = value["end_offset"]
-    if "snippet_excerpt" in value:
-        import capo_qbusiness.types.snippet_excerpt
-
-        out["snippetExcerpt"] = capo_qbusiness.types.snippet_excerpt.serialize_json(
-            value["snippet_excerpt"]
-        )
-    if "media_id" in value:
-        out["mediaId"] = value["media_id"]
-    if "media_mime_type" in value:
-        out["mediaMimeType"] = value["media_mime_type"]
-    if "source_details" in value:
-        import capo_qbusiness.types.source_details
-
-        out["sourceDetails"] = capo_qbusiness.types.source_details.serialize_json(
-            value["source_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TextSegment:
     out: TextSegment = {}  # type: ignore[typeddict-item]
     if data.get("beginOffset") is not None:

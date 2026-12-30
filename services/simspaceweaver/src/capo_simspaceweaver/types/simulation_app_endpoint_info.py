@@ -19,21 +19,6 @@ class SimulationAppEndpointInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimulationAppEndpointInfo) -> dict:
-    out: dict = {}
-    if "address" in value:
-        out["Address"] = value["address"]
-    if "ingress_port_mappings" in value:
-        import capo_simspaceweaver.types.app_port_mappings
-
-        out["IngressPortMappings"] = (
-            capo_simspaceweaver.types.app_port_mappings.serialize_json(
-                value["ingress_port_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SimulationAppEndpointInfo:
     out: SimulationAppEndpointInfo = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:

@@ -18,17 +18,6 @@ class LabelCountersForWorkteam(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelCountersForWorkteam) -> dict:
-    out: dict = {}
-    if "human_labeled" in value:
-        out["HumanLabeled"] = value["human_labeled"]
-    if "pending_human" in value:
-        out["PendingHuman"] = value["pending_human"]
-    if "total" in value:
-        out["Total"] = value["total"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LabelCountersForWorkteam:
     out: LabelCountersForWorkteam = {}  # type: ignore[typeddict-item]
     if data.get("HumanLabeled") is not None:

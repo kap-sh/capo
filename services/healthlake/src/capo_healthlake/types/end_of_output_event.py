@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_healthlake._protocol.eventstream import HeaderValue, Message
+from capo_healthlake._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_healthlake.types.agent_message_string
@@ -29,22 +29,6 @@ class EndOfOutputEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EndOfOutputEvent) -> dict:
-    out: dict = {}
-    out["FinalResponseMessage"] = value["final_response_message"]
-    if "options" in value:
-        import capo_healthlake.types.data_transformation_chat_options_list
-
-        out["Options"] = (
-            capo_healthlake.types.data_transformation_chat_options_list.serialize_aws_json_1_0(
-                value["options"]
-            )
-        )
-    if "conversation_id" in value:
-        out["ConversationId"] = value["conversation_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EndOfOutputEvent:
     out: EndOfOutputEvent = {}  # type: ignore[typeddict-item]
     if data.get("FinalResponseMessage") is not None:
@@ -62,17 +46,6 @@ def deserialize_aws_json_1_0(data: dict) -> EndOfOutputEvent:
     if data.get("ConversationId") is not None:
         out["conversation_id"] = data["ConversationId"]
     return out
-
-
-def serialize_event_aws_json_1_0(value: EndOfOutputEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "EndOfOutputEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_aws_json_1_0(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_aws_json_1_0(message: Message) -> EndOfOutputEvent:

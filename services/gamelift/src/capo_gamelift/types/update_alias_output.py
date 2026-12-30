@@ -14,15 +14,6 @@ class UpdateAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAliasOutput) -> dict:
-    out: dict = {}
-    if "alias" in value:
-        import capo_gamelift.types.alias
-
-        out["Alias"] = capo_gamelift.types.alias.serialize_aws_json_1_1(value["alias"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateAliasOutput:
     out: UpdateAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
@@ -33,15 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateAliasOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAliasOutput) -> dict:
-    out: dict = {}
-    if "alias" in value:
-        import capo_gamelift.types.alias
-
-        out["Alias"] = capo_gamelift.types.alias.serialize_cbor(value["alias"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateAliasOutput:
     out: UpdateAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:

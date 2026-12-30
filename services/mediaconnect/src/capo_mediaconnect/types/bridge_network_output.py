@@ -24,27 +24,6 @@ class BridgeNetworkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BridgeNetworkOutput) -> dict:
-    out: dict = {}
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "network_name" in value:
-        out["networkName"] = value["network_name"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "protocol" in value:
-        import capo_mediaconnect.types.protocol
-
-        out["protocol"] = capo_mediaconnect.types.protocol.serialize_json(
-            value["protocol"]
-        )
-    if "ttl" in value:
-        out["ttl"] = value["ttl"]
-    return out
-
-
 def deserialize_json(data: dict) -> BridgeNetworkOutput:
     out: BridgeNetworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("ipAddress") is not None:

@@ -19,20 +19,6 @@ class EventCategoriesMap(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: EventCategoriesMap, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source_type" in value:
-        pairs.append((f"{key_prefix}SourceType", str(value["source_type"])))
-    if "events" in value:
-        import capo_redshift.types.event_info_map_list
-
-        capo_redshift.types.event_info_map_list.serialize_query(
-            value["events"], pairs, f"{key_prefix}Events"
-        )
-
-
 def deserialize_query(el: Element) -> EventCategoriesMap:
     out: EventCategoriesMap = {}  # type: ignore[typeddict-item]
     child_source_type = el.find("SourceType")

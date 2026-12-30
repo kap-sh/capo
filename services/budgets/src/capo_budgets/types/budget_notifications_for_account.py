@@ -15,19 +15,6 @@ class BudgetNotificationsForAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BudgetNotificationsForAccount) -> dict:
-    out: dict = {}
-    if "notifications" in value:
-        import capo_budgets.types.notifications
-
-        out["Notifications"] = capo_budgets.types.notifications.serialize_aws_json_1_1(
-            value["notifications"]
-        )
-    if "budget_name" in value:
-        out["BudgetName"] = value["budget_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BudgetNotificationsForAccount:
     out: BudgetNotificationsForAccount = {}  # type: ignore[typeddict-item]
     if data.get("Notifications") is not None:

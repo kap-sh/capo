@@ -11,19 +11,6 @@ MaintenanceWindowTaskParametersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowTaskParametersList) -> list:
-    import capo_ssm.types.maintenance_window_task_parameters
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ssm.types.maintenance_window_task_parameters.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> MaintenanceWindowTaskParametersList:
     import capo_ssm.types.maintenance_window_task_parameters
 

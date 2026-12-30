@@ -44,44 +44,6 @@ class UpdateDomainLayoutResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainLayoutResponse) -> dict:
-    out: dict = {}
-    if "layout_definition_name" in value:
-        out["LayoutDefinitionName"] = value["layout_definition_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    out["IsDefault"] = value.get("is_default", False)
-    if "layout_type" in value:
-        import capo_customer_profiles.types.layout_type
-
-        out["LayoutType"] = capo_customer_profiles.types.layout_type.serialize_json(
-            value["layout_type"]
-        )
-    if "layout" in value:
-        out["Layout"] = value["layout"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDomainLayoutResponse:
     out: UpdateDomainLayoutResponse = {}  # type: ignore[typeddict-item]
     if data.get("LayoutDefinitionName") is not None:

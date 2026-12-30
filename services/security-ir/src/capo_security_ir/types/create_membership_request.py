@@ -56,41 +56,6 @@ def serialize_json(value: CreateMembershipRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMembershipRequest:
-    out: CreateMembershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("membershipName") is not None:
-        out["membership_name"] = data["membershipName"]
-    else:
-        out["membership_name"] = ""
-    if data.get("incidentResponseTeam") is not None:
-        import capo_security_ir.types.incident_response_team
-
-        out["incident_response_team"] = (
-            capo_security_ir.types.incident_response_team.deserialize_json(
-                data["incidentResponseTeam"]
-            )
-        )
-    else:
-        out["incident_response_team"] = []
-    if data.get("optInFeatures") is not None:
-        import capo_security_ir.types.opt_in_features
-
-        out["opt_in_features"] = (
-            capo_security_ir.types.opt_in_features.deserialize_json(
-                data["optInFeatures"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_security_ir.types.tag_map
-
-        out["tags"] = capo_security_ir.types.tag_map.deserialize_json(data["tags"])
-    if data.get("coverEntireOrganization") is not None:
-        out["cover_entire_organization"] = data["coverEntireOrganization"]
-    return out
-
-
 def redact_sensitive(value: CreateMembershipRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "membership_name" in value:

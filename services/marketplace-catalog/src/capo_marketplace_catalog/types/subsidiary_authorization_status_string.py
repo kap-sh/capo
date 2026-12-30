@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.marketplacecatalog#SubsidiaryAuthorizationStatusString``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SubsidiaryAuthorizationStatusString: TypeAlias = Literal[
     "Draft",
@@ -12,7 +12,3 @@ SubsidiaryAuthorizationStatusString: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SubsidiaryAuthorizationStatusString) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SubsidiaryAuthorizationStatusString:
-    return cast(SubsidiaryAuthorizationStatusString, data)

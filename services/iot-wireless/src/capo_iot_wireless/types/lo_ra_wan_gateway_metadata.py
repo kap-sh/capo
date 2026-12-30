@@ -19,33 +19,6 @@ class LoRaWANGatewayMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANGatewayMetadata) -> dict:
-    out: dict = {}
-    if "gateway_eui" in value:
-        out["GatewayEui"] = value["gateway_eui"]
-    if "snr" in value:
-        out["Snr"] = (
-            "NaN"
-            if value["snr"] != value["snr"]
-            else "Infinity"
-            if value["snr"] == float("inf")
-            else "-Infinity"
-            if value["snr"] == float("-inf")
-            else value["snr"]
-        )
-    if "rssi" in value:
-        out["Rssi"] = (
-            "NaN"
-            if value["rssi"] != value["rssi"]
-            else "Infinity"
-            if value["rssi"] == float("inf")
-            else "-Infinity"
-            if value["rssi"] == float("-inf")
-            else value["rssi"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LoRaWANGatewayMetadata:
     out: LoRaWANGatewayMetadata = {}  # type: ignore[typeddict-item]
     if data.get("GatewayEui") is not None:

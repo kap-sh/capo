@@ -16,19 +16,6 @@ class AnalysisDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalysisDetails) -> dict:
-    out: dict = {}
-    if "savings_plans_purchase_analysis_details" in value:
-        import capo_cost_explorer.types.savings_plans_purchase_analysis_details
-
-        out["SavingsPlansPurchaseAnalysisDetails"] = (
-            capo_cost_explorer.types.savings_plans_purchase_analysis_details.serialize_aws_json_1_1(
-                value["savings_plans_purchase_analysis_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AnalysisDetails:
     out: AnalysisDetails = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlansPurchaseAnalysisDetails") is not None:

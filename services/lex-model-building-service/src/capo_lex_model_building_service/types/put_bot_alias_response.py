@@ -45,51 +45,6 @@ class PutBotAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutBotAliasResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "bot_name" in value:
-        out["botName"] = value["bot_name"]
-    if "last_updated_date" in value:
-        import capo_lex_model_building_service.types.timestamp
-
-        out["lastUpdatedDate"] = (
-            capo_lex_model_building_service.types.timestamp.serialize_json(
-                value["last_updated_date"]
-            )
-        )
-    if "created_date" in value:
-        import capo_lex_model_building_service.types.timestamp
-
-        out["createdDate"] = (
-            capo_lex_model_building_service.types.timestamp.serialize_json(
-                value["created_date"]
-            )
-        )
-    if "checksum" in value:
-        out["checksum"] = value["checksum"]
-    if "conversation_logs" in value:
-        import capo_lex_model_building_service.types.conversation_logs_response
-
-        out["conversationLogs"] = (
-            capo_lex_model_building_service.types.conversation_logs_response.serialize_json(
-                value["conversation_logs"]
-            )
-        )
-    if "tags" in value:
-        import capo_lex_model_building_service.types.tag_list
-
-        out["tags"] = capo_lex_model_building_service.types.tag_list.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutBotAliasResponse:
     out: PutBotAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

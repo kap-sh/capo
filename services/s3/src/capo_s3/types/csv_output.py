@@ -48,27 +48,3 @@ def serialize_xml(value: CSVOutput, parent: Element, tag: str) -> None:
         SubElement(el, "FieldDelimiter").text = str(value["field_delimiter"])
     if "quote_character" in value:
         SubElement(el, "QuoteCharacter").text = str(value["quote_character"])
-
-
-def deserialize_xml(el: Element) -> CSVOutput:
-    out: CSVOutput = {}  # type: ignore[typeddict-item]
-    child_quote_fields = el.find("QuoteFields")
-    if child_quote_fields is not None:
-        import capo_s3.types.quote_fields
-
-        out["quote_fields"] = capo_s3.types.quote_fields.deserialize_xml(
-            child_quote_fields
-        )
-    child_quote_escape_character = el.find("QuoteEscapeCharacter")
-    if child_quote_escape_character is not None:
-        out["quote_escape_character"] = str(child_quote_escape_character.text or "")
-    child_record_delimiter = el.find("RecordDelimiter")
-    if child_record_delimiter is not None:
-        out["record_delimiter"] = str(child_record_delimiter.text or "")
-    child_field_delimiter = el.find("FieldDelimiter")
-    if child_field_delimiter is not None:
-        out["field_delimiter"] = str(child_field_delimiter.text or "")
-    child_quote_character = el.find("QuoteCharacter")
-    if child_quote_character is not None:
-        out["quote_character"] = str(child_quote_character.text or "")
-    return out

@@ -17,12 +17,3 @@ class DeleteSupplyChainPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSupplyChainPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSupplyChainPolicyRequest:
-    out: DeleteSupplyChainPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_license_manager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_license_manager.types.arn
     import capo_license_manager.types.license_conversion_context
@@ -44,39 +42,4 @@ def serialize_aws_json_1_1(
             value["destination_license_context"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> CreateLicenseConversionTaskForResourceRequest:
-    out: CreateLicenseConversionTaskForResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("SourceLicenseContext") is not None:
-        import capo_license_manager.types.license_conversion_context
-
-        out["source_license_context"] = (
-            capo_license_manager.types.license_conversion_context.deserialize_aws_json_1_1(
-                data["SourceLicenseContext"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateLicenseConversionTaskForResourceRequest.source_license_context required"
-        )
-    if data.get("DestinationLicenseContext") is not None:
-        import capo_license_manager.types.license_conversion_context
-
-        out["destination_license_context"] = (
-            capo_license_manager.types.license_conversion_context.deserialize_aws_json_1_1(
-                data["DestinationLicenseContext"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateLicenseConversionTaskForResourceRequest.destination_license_context required"
-        )
     return out

@@ -35,43 +35,6 @@ class VectorIndexInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VectorIndexInfo) -> dict:
-    out: dict = {}
-    if "index_name" in value:
-        out["IndexName"] = value["index_name"]
-    if "vector_attribute" in value:
-        import capo_dynamodb.types.vector_attribute_definition
-
-        out["VectorAttribute"] = (
-            capo_dynamodb.types.vector_attribute_definition.serialize_aws_json_1_0(
-                value["vector_attribute"]
-            )
-        )
-    if "search_schema" in value:
-        import capo_dynamodb.types.search_schema
-
-        out["SearchSchema"] = capo_dynamodb.types.search_schema.serialize_aws_json_1_0(
-            value["search_schema"]
-        )
-    if "projection" in value:
-        import capo_dynamodb.types.projection
-
-        out["Projection"] = capo_dynamodb.types.projection.serialize_aws_json_1_0(
-            value["projection"]
-        )
-    if "dimensions" in value:
-        out["Dimensions"] = value["dimensions"]
-    if "distance_function" in value:
-        import capo_dynamodb.types.vector_distance_function
-
-        out["DistanceFunction"] = (
-            capo_dynamodb.types.vector_distance_function.serialize_aws_json_1_0(
-                value["distance_function"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VectorIndexInfo:
     out: VectorIndexInfo = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:

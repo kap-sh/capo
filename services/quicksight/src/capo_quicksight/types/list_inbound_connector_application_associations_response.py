@@ -21,21 +21,6 @@ class ListInboundConnectorApplicationAssociationsResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInboundConnectorApplicationAssociationsResponse) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    import capo_quicksight.types.inbound_connector_application_association_summary_list
-
-    out["ApplicationAssociations"] = (
-        capo_quicksight.types.inbound_connector_application_association_summary_list.serialize_json(
-            value["application_associations"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInboundConnectorApplicationAssociationsResponse:
     out: ListInboundConnectorApplicationAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

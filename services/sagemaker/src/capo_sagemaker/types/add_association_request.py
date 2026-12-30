@@ -40,20 +40,3 @@ def serialize_aws_json_1_1(value: AddAssociationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddAssociationRequest:
-    out: AddAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceArn") is not None:
-        out["source_arn"] = data["SourceArn"]
-    if data.get("DestinationArn") is not None:
-        out["destination_arn"] = data["DestinationArn"]
-    if data.get("AssociationType") is not None:
-        import capo_sagemaker.types.association_edge_type
-
-        out["association_type"] = (
-            capo_sagemaker.types.association_edge_type.deserialize_aws_json_1_1(
-                data["AssociationType"]
-            )
-        )
-    return out

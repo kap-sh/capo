@@ -15,18 +15,6 @@ class ModifyDBSubnetGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyDBSubnetGroupResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_subnet_group" in value:
-        import capo_rds.types.db_subnet_group
-
-        capo_rds.types.db_subnet_group.serialize_query(
-            value["db_subnet_group"], pairs, f"{key_prefix}DBSubnetGroup"
-        )
-
-
 def deserialize_query(el: Element) -> ModifyDBSubnetGroupResult:
     out: ModifyDBSubnetGroupResult = {}  # type: ignore[typeddict-item]
     child_db_subnet_group = el.find("DBSubnetGroup")

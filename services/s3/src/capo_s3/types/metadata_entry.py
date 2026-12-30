@@ -25,14 +25,3 @@ def serialize_xml(value: MetadataEntry, parent: Element, tag: str) -> None:
         SubElement(el, "Name").text = str(value["name"])
     if "value" in value:
         SubElement(el, "Value").text = str(value["value"])
-
-
-def deserialize_xml(el: Element) -> MetadataEntry:
-    out: MetadataEntry = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_value = el.find("Value")
-    if child_value is not None:
-        out["value"] = str(child_value.text or "")
-    return out

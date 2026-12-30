@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: StartRecommendationsRequestEntryList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> StartRecommendationsRequestEntryList:
-    import capo_database_migration_service.types.start_recommendations_request_entry
-
-    out: StartRecommendationsRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_database_migration_service.types.start_recommendations_request_entry.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

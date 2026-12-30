@@ -23,30 +23,6 @@ class DisassociateNetworkingFlexCostAllocationPolicyResult(TypedDict, closed=Tru
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisassociateNetworkingFlexCostAllocationPolicyResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "fca_policy_disassociations" in value:
-        import capo_ec2.types.flex_cost_allocation_policy_association_id_list
-
-        capo_ec2.types.flex_cost_allocation_policy_association_id_list.serialize_ec2_query(
-            value["fca_policy_disassociations"],
-            pairs,
-            f"{key_prefix}FcaPolicyDisassociations",
-        )
-    if "fca_policy_disassociation_failures" in value:
-        import capo_ec2.types.flex_cost_allocation_operation_failure_list
-
-        capo_ec2.types.flex_cost_allocation_operation_failure_list.serialize_ec2_query(
-            value["fca_policy_disassociation_failures"],
-            pairs,
-            f"{key_prefix}FcaPolicyDisassociationFailures",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DisassociateNetworkingFlexCostAllocationPolicyResult:

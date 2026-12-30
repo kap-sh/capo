@@ -56,58 +56,6 @@ class GetFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFunctionResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_elementalinference.types.function_target
-
-    out["target"] = capo_elementalinference.types.function_target.serialize_json(
-        value["target"]
-    )
-    out["requestExpression"] = value["request_expression"]
-    if "response_expression" in value:
-        out["responseExpression"] = value["response_expression"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_elementalinference.types.event_bridge_delivery_mode
-
-    out["eventBridgeDelivery"] = (
-        capo_elementalinference.types.event_bridge_delivery_mode.serialize_json(
-            value.get("event_bridge_delivery", "DISABLED")
-        )
-    )
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    import capo_elementalinference.types.function_status
-
-    out["status"] = capo_elementalinference.types.function_status.serialize_json(
-        value["status"]
-    )
-    if "references" in value:
-        import capo_elementalinference.types.feed_references
-
-        out["references"] = (
-            capo_elementalinference.types.feed_references.serialize_json(
-                value["references"]
-            )
-        )
-    if "context_types" in value:
-        import capo_elementalinference.types.context_type_list
-
-        out["contextTypes"] = (
-            capo_elementalinference.types.context_type_list.serialize_json(
-                value["context_types"]
-            )
-        )
-    if "tags" in value:
-        import capo_elementalinference.types.tag_map
-
-        out["tags"] = capo_elementalinference.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFunctionResponse:
     out: GetFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

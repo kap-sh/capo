@@ -11,15 +11,6 @@ WorkflowSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowSummaryList) -> list:
-    import capo_imagebuilder.types.workflow_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_imagebuilder.types.workflow_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> WorkflowSummaryList:
     import capo_imagebuilder.types.workflow_summary
 

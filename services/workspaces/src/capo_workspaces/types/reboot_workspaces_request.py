@@ -28,21 +28,6 @@ def serialize_aws_json_1_1(value: RebootWorkspacesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RebootWorkspacesRequest:
-    out: RebootWorkspacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RebootWorkspaceRequests") is not None:
-        import capo_workspaces.types.reboot_workspace_requests
-
-        out["reboot_workspace_requests"] = (
-            capo_workspaces.types.reboot_workspace_requests.deserialize_aws_json_1_1(
-                data["RebootWorkspaceRequests"]
-            )
-        )
-    else:
-        out["reboot_workspace_requests"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RebootWorkspacesRequest) -> dict:
     out: dict = {}
@@ -53,19 +38,4 @@ def serialize_cbor(value: RebootWorkspacesRequest) -> dict:
             value["reboot_workspace_requests"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> RebootWorkspacesRequest:
-    out: RebootWorkspacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RebootWorkspaceRequests") is not None:
-        import capo_workspaces.types.reboot_workspace_requests
-
-        out["reboot_workspace_requests"] = (
-            capo_workspaces.types.reboot_workspace_requests.deserialize_cbor(
-                data["RebootWorkspaceRequests"]
-            )
-        )
-    else:
-        out["reboot_workspace_requests"] = []
     return out

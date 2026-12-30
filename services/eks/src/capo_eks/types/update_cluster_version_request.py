@@ -38,26 +38,3 @@ def serialize_json(value: UpdateClusterVersionRequest) -> dict:
             value["rollback_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateClusterVersionRequest:
-    out: UpdateClusterVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    if data.get("rollbackConfig") is not None:
-        import capo_eks.types.rollback_config
-
-        out["rollback_config"] = capo_eks.types.rollback_config.deserialize_json(
-            data["rollbackConfig"]
-        )
-    return out

@@ -16,19 +16,6 @@ class DescribeDatasetExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDatasetExportJobResponse) -> dict:
-    out: dict = {}
-    if "dataset_export_job" in value:
-        import capo_personalize.types.dataset_export_job
-
-        out["datasetExportJob"] = (
-            capo_personalize.types.dataset_export_job.serialize_aws_json_1_1(
-                value["dataset_export_job"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetExportJobResponse:
     out: DescribeDatasetExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetExportJob") is not None:

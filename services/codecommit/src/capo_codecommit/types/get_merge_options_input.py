@@ -51,36 +51,3 @@ def serialize_aws_json_1_1(value: GetMergeOptionsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMergeOptionsInput:
-    out: GetMergeOptionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("sourceCommitSpecifier") is not None:
-        out["source_commit_specifier"] = data["sourceCommitSpecifier"]
-    else:
-        out["source_commit_specifier"] = ""
-    if data.get("destinationCommitSpecifier") is not None:
-        out["destination_commit_specifier"] = data["destinationCommitSpecifier"]
-    else:
-        out["destination_commit_specifier"] = ""
-    if data.get("conflictDetailLevel") is not None:
-        import capo_codecommit.types.conflict_detail_level_type_enum
-
-        out["conflict_detail_level"] = (
-            capo_codecommit.types.conflict_detail_level_type_enum.deserialize_aws_json_1_1(
-                data["conflictDetailLevel"]
-            )
-        )
-    if data.get("conflictResolutionStrategy") is not None:
-        import capo_codecommit.types.conflict_resolution_strategy_type_enum
-
-        out["conflict_resolution_strategy"] = (
-            capo_codecommit.types.conflict_resolution_strategy_type_enum.deserialize_aws_json_1_1(
-                data["conflictResolutionStrategy"]
-            )
-        )
-    return out

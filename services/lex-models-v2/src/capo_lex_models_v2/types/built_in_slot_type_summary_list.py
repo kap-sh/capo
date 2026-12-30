@@ -11,17 +11,6 @@ BuiltInSlotTypeSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuiltInSlotTypeSummaryList) -> list:
-    import capo_lex_models_v2.types.built_in_slot_type_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lex_models_v2.types.built_in_slot_type_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BuiltInSlotTypeSummaryList:
     import capo_lex_models_v2.types.built_in_slot_type_summary
 

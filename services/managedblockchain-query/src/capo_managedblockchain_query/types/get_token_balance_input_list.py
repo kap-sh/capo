@@ -22,18 +22,3 @@ def serialize_json(value: GetTokenBalanceInputList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> GetTokenBalanceInputList:
-    import capo_managedblockchain_query.types.batch_get_token_balance_input_item
-
-    out: GetTokenBalanceInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_managedblockchain_query.types.batch_get_token_balance_input_item.deserialize_json(
-                item
-            )
-        )
-    return out

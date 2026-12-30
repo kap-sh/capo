@@ -14,16 +14,6 @@ class ImageBlockStart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageBlockStart) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.image_format
-
-    out["format"] = capo_bedrock_runtime.types.image_format.serialize_json(
-        value["format"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ImageBlockStart:
     out: ImageBlockStart = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:

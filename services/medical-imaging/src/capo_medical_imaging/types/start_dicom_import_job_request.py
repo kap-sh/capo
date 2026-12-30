@@ -59,43 +59,6 @@ def serialize_json(value: StartDICOMImportJobRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartDICOMImportJobRequest:
-    out: StartDICOMImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    if data.get("dataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["dataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("datastoreId") is not None:
-        out["datastore_id"] = data["datastoreId"]
-    else:
-        out["datastore_id"] = ""
-    if data.get("inputS3Uri") is not None:
-        out["input_s3_uri"] = data["inputS3Uri"]
-    else:
-        out["input_s3_uri"] = ""
-    if data.get("outputS3Uri") is not None:
-        out["output_s3_uri"] = data["outputS3Uri"]
-    else:
-        out["output_s3_uri"] = ""
-    if data.get("inputOwnerAccountId") is not None:
-        out["input_owner_account_id"] = data["inputOwnerAccountId"]
-    if data.get("importConfiguration") is not None:
-        import capo_medical_imaging.types.import_configuration
-
-        out["import_configuration"] = (
-            capo_medical_imaging.types.import_configuration.deserialize_json(
-                data["importConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StartDICOMImportJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_configuration" in value:

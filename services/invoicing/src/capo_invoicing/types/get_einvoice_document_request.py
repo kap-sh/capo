@@ -26,26 +26,3 @@ def serialize_aws_json_1_0(value: GetEinvoiceDocumentRequest) -> dict:
         value["document_format"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetEinvoiceDocumentRequest:
-    out: GetEinvoiceDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EinvoiceId") is not None:
-        out["einvoice_id"] = data["EinvoiceId"]
-    else:
-        out["einvoice_id"] = ""
-    if data.get("DocumentFormat") is not None:
-        import capo_invoicing.types.document_format
-
-        out["document_format"] = (
-            capo_invoicing.types.document_format.deserialize_aws_json_1_0(
-                data["DocumentFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["document_format"] = typing.cast(
-            "capo_invoicing.types.document_format.DocumentFormat", ""
-        )
-    return out

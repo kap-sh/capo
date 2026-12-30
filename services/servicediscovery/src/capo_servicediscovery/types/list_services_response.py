@@ -19,21 +19,6 @@ class ListServicesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListServicesResponse) -> dict:
-    out: dict = {}
-    if "services" in value:
-        import capo_servicediscovery.types.service_summaries_list
-
-        out["Services"] = (
-            capo_servicediscovery.types.service_summaries_list.serialize_aws_json_1_1(
-                value["services"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListServicesResponse:
     out: ListServicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Services") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListServicesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListServicesResponse) -> dict:
-    out: dict = {}
-    if "services" in value:
-        import capo_servicediscovery.types.service_summaries_list
-
-        out["Services"] = (
-            capo_servicediscovery.types.service_summaries_list.serialize_cbor(
-                value["services"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListServicesResponse:
     out: ListServicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Services") is not None:

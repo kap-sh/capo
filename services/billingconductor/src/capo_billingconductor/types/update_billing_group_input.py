@@ -69,43 +69,6 @@ def serialize_json(value: UpdateBillingGroupInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBillingGroupInput:
-    out: UpdateBillingGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Status") is not None:
-        import capo_billingconductor.types.billing_group_status
-
-        out["status"] = (
-            capo_billingconductor.types.billing_group_status.deserialize_json(
-                data["Status"]
-            )
-        )
-    if data.get("ComputationPreference") is not None:
-        import capo_billingconductor.types.computation_preference
-
-        out["computation_preference"] = (
-            capo_billingconductor.types.computation_preference.deserialize_json(
-                data["ComputationPreference"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AccountGrouping") is not None:
-        import capo_billingconductor.types.update_billing_group_account_grouping
-
-        out["account_grouping"] = (
-            capo_billingconductor.types.update_billing_group_account_grouping.deserialize_json(
-                data["AccountGrouping"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateBillingGroupInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

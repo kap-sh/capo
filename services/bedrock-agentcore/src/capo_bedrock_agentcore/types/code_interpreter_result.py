@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agentcore._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.content_block_list
@@ -24,26 +24,6 @@ class CodeInterpreterResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeInterpreterResult) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.content_block_list
-
-    out["content"] = capo_bedrock_agentcore.types.content_block_list.serialize_json(
-        value["content"]
-    )
-    if "structured_content" in value:
-        import capo_bedrock_agentcore.types.tool_result_structured_content
-
-        out["structuredContent"] = (
-            capo_bedrock_agentcore.types.tool_result_structured_content.serialize_json(
-                value["structured_content"]
-            )
-        )
-    if "is_error" in value:
-        out["isError"] = value["is_error"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeInterpreterResult:
     out: CodeInterpreterResult = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
@@ -67,17 +47,6 @@ def deserialize_json(data: dict) -> CodeInterpreterResult:
     if data.get("isError") is not None:
         out["is_error"] = data["isError"]
     return out
-
-
-def serialize_event_json(value: CodeInterpreterResult) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "result",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> CodeInterpreterResult:

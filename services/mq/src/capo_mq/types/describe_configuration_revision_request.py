@@ -19,16 +19,3 @@ class DescribeConfigurationRevisionRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeConfigurationRevisionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeConfigurationRevisionRequest:
-    out: DescribeConfigurationRevisionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationId") is not None:
-        out["configuration_id"] = data["ConfigurationId"]
-    else:
-        out["configuration_id"] = ""
-    if data.get("ConfigurationRevision") is not None:
-        out["configuration_revision"] = data["ConfigurationRevision"]
-    else:
-        out["configuration_revision"] = ""
-    return out

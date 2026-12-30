@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudsearch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudsearch.types.domain_name
     import capo_cloudsearch.types.standard_name
@@ -26,18 +24,3 @@ def serialize_query(
     pairs.append(
         (f"{key_prefix}AnalysisSchemeName", str(value["analysis_scheme_name"]))
     )
-
-
-def deserialize_query(el: Element) -> DeleteAnalysisSchemeRequest:
-    out: DeleteAnalysisSchemeRequest = {}  # type: ignore[typeddict-item]
-    child_domain_name = el.find("DomainName")
-    if child_domain_name is not None:
-        out["domain_name"] = str(child_domain_name.text or "")
-    else:
-        out["domain_name"] = ""
-    child_analysis_scheme_name = el.find("AnalysisSchemeName")
-    if child_analysis_scheme_name is not None:
-        out["analysis_scheme_name"] = str(child_analysis_scheme_name.text or "")
-    else:
-        out["analysis_scheme_name"] = ""
-    return out

@@ -19,21 +19,6 @@ class FairshareUtilizationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FairshareUtilizationDetail) -> dict:
-    out: dict = {}
-    if "active_share_count" in value:
-        out["activeShareCount"] = value["active_share_count"]
-    if "top_capacity_utilization" in value:
-        import capo_batch.types.fairshare_capacity_utilization_list
-
-        out["topCapacityUtilization"] = (
-            capo_batch.types.fairshare_capacity_utilization_list.serialize_json(
-                value["top_capacity_utilization"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FairshareUtilizationDetail:
     out: FairshareUtilizationDetail = {}  # type: ignore[typeddict-item]
     if data.get("activeShareCount") is not None:

@@ -44,49 +44,6 @@ class TableRestoreStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableRestoreStatus) -> dict:
-    out: dict = {}
-    if "table_restore_request_id" in value:
-        out["tableRestoreRequestId"] = value["table_restore_request_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "request_time" in value:
-        import capo_redshift_serverless.types._prelude.timestamp
-
-        out["requestTime"] = (
-            capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["request_time"]
-            )
-        )
-    if "namespace_name" in value:
-        out["namespaceName"] = value["namespace_name"]
-    if "workgroup_name" in value:
-        out["workgroupName"] = value["workgroup_name"]
-    if "snapshot_name" in value:
-        out["snapshotName"] = value["snapshot_name"]
-    if "progress_in_mega_bytes" in value:
-        out["progressInMegaBytes"] = value["progress_in_mega_bytes"]
-    if "total_data_in_mega_bytes" in value:
-        out["totalDataInMegaBytes"] = value["total_data_in_mega_bytes"]
-    if "source_database_name" in value:
-        out["sourceDatabaseName"] = value["source_database_name"]
-    if "source_schema_name" in value:
-        out["sourceSchemaName"] = value["source_schema_name"]
-    if "source_table_name" in value:
-        out["sourceTableName"] = value["source_table_name"]
-    if "target_database_name" in value:
-        out["targetDatabaseName"] = value["target_database_name"]
-    if "target_schema_name" in value:
-        out["targetSchemaName"] = value["target_schema_name"]
-    if "new_table_name" in value:
-        out["newTableName"] = value["new_table_name"]
-    if "recovery_point_id" in value:
-        out["recoveryPointId"] = value["recovery_point_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TableRestoreStatus:
     out: TableRestoreStatus = {}  # type: ignore[typeddict-item]
     if data.get("tableRestoreRequestId") is not None:

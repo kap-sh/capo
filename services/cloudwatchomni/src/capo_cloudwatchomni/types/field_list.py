@@ -9,15 +9,6 @@ FieldList: TypeAlias = list["capo_cloudwatchomni.types.field.Field"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FieldList) -> list:
-    import capo_cloudwatchomni.types.field
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.field.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> FieldList:
     import capo_cloudwatchomni.types.field
 

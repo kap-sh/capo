@@ -38,43 +38,6 @@ class DatabaseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseResponse) -> dict:
-    out: dict = {}
-    if "database_id" in value:
-        out["DatabaseId"] = value["database_id"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "number_of_schemas" in value:
-        out["NumberOfSchemas"] = value["number_of_schemas"]
-    if "server" in value:
-        import capo_database_migration_service.types.server_short_info_response
-
-        out["Server"] = (
-            capo_database_migration_service.types.server_short_info_response.serialize_aws_json_1_1(
-                value["server"]
-            )
-        )
-    if "software_details" in value:
-        import capo_database_migration_service.types.database_instance_software_details_response
-
-        out["SoftwareDetails"] = (
-            capo_database_migration_service.types.database_instance_software_details_response.serialize_aws_json_1_1(
-                value["software_details"]
-            )
-        )
-    if "collectors" in value:
-        import capo_database_migration_service.types.collectors_list
-
-        out["Collectors"] = (
-            capo_database_migration_service.types.collectors_list.serialize_aws_json_1_1(
-                value["collectors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatabaseResponse:
     out: DatabaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseId") is not None:

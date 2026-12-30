@@ -27,15 +27,6 @@ def serialize_aws_json_1_0(value: InstanceIpv6Address) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InstanceIpv6Address:
-    out: InstanceIpv6Address = {}  # type: ignore[typeddict-item]
-    if data.get("Ipv6Address") is not None:
-        out["ipv6_address"] = data["Ipv6Address"]
-    if data.get("IsPrimaryIpv6") is not None:
-        out["is_primary_ipv6"] = data["IsPrimaryIpv6"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: InstanceIpv6Address) -> dict:
     out: dict = {}
@@ -43,15 +34,6 @@ def serialize_cbor(value: InstanceIpv6Address) -> dict:
         out["Ipv6Address"] = value["ipv6_address"]
     if "is_primary_ipv6" in value:
         out["IsPrimaryIpv6"] = value["is_primary_ipv6"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> InstanceIpv6Address:
-    out: InstanceIpv6Address = {}  # type: ignore[typeddict-item]
-    if data.get("Ipv6Address") is not None:
-        out["ipv6_address"] = data["Ipv6Address"]
-    if data.get("IsPrimaryIpv6") is not None:
-        out["is_primary_ipv6"] = data["IsPrimaryIpv6"]
     return out
 
 

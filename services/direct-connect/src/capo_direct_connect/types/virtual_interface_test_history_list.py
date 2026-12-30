@@ -11,19 +11,6 @@ VirtualInterfaceTestHistoryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VirtualInterfaceTestHistoryList) -> list:
-    import capo_direct_connect.types.virtual_interface_test_history
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_direct_connect.types.virtual_interface_test_history.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> VirtualInterfaceTestHistoryList:
     import capo_direct_connect.types.virtual_interface_test_history
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> VirtualInterfaceTestHistoryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VirtualInterfaceTestHistoryList) -> list:
-    import capo_direct_connect.types.virtual_interface_test_history
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_direct_connect.types.virtual_interface_test_history.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> VirtualInterfaceTestHistoryList:
     import capo_direct_connect.types.virtual_interface_test_history
 

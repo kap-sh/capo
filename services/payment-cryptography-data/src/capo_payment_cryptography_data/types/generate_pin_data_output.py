@@ -31,21 +31,6 @@ class GeneratePinDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeneratePinDataOutput) -> dict:
-    out: dict = {}
-    out["GenerationKeyArn"] = value["generation_key_arn"]
-    out["GenerationKeyCheckValue"] = value["generation_key_check_value"]
-    out["EncryptionKeyArn"] = value["encryption_key_arn"]
-    out["EncryptionKeyCheckValue"] = value["encryption_key_check_value"]
-    out["EncryptedPinBlock"] = value["encrypted_pin_block"]
-    import capo_payment_cryptography_data.types.pin_data
-
-    out["PinData"] = capo_payment_cryptography_data.types.pin_data.serialize_json(
-        value["pin_data"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GeneratePinDataOutput:
     out: GeneratePinDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("GenerationKeyArn") is not None:

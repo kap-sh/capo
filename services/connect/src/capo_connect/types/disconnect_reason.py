@@ -19,10 +19,3 @@ def serialize_json(value: DisconnectReason) -> dict:
     if "code" in value:
         out["Code"] = value["code"]
     return out
-
-
-def deserialize_json(data: dict) -> DisconnectReason:
-    out: DisconnectReason = {}  # type: ignore[typeddict-item]
-    if data.get("Code") is not None:
-        out["code"] = data["Code"]
-    return out

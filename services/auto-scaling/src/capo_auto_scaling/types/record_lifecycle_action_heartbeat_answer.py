@@ -10,14 +10,6 @@ class RecordLifecycleActionHeartbeatAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RecordLifecycleActionHeartbeatAnswer,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> RecordLifecycleActionHeartbeatAnswer:
     out: RecordLifecycleActionHeartbeatAnswer = {}  # type: ignore[typeddict-item]
     return out

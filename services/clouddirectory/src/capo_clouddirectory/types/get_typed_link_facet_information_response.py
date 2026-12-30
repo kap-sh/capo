@@ -16,19 +16,6 @@ class GetTypedLinkFacetInformationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTypedLinkFacetInformationResponse) -> dict:
-    out: dict = {}
-    if "identity_attribute_order" in value:
-        import capo_clouddirectory.types.attribute_name_list
-
-        out["IdentityAttributeOrder"] = (
-            capo_clouddirectory.types.attribute_name_list.serialize_json(
-                value["identity_attribute_order"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTypedLinkFacetInformationResponse:
     out: GetTypedLinkFacetInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityAttributeOrder") is not None:

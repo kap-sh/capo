@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.fsx#StorageVirtualMachinePeerFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 StorageVirtualMachinePeerFilterName: TypeAlias = Literal[
     "file-system-id",
@@ -11,7 +11,3 @@ StorageVirtualMachinePeerFilterName: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: StorageVirtualMachinePeerFilterName) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> StorageVirtualMachinePeerFilterName:
-    return cast(StorageVirtualMachinePeerFilterName, data)

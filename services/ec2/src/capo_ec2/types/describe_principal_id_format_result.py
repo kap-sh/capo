@@ -21,20 +21,6 @@ class DescribePrincipalIdFormatResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribePrincipalIdFormatResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "principals" in value:
-        import capo_ec2.types.principal_id_format_list
-
-        capo_ec2.types.principal_id_format_list.serialize_ec2_query(
-            value["principals"], pairs, f"{key_prefix}PrincipalSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribePrincipalIdFormatResult:
     out: DescribePrincipalIdFormatResult = {}  # type: ignore[typeddict-item]
     child_principals = el.find("principalSet")

@@ -16,18 +16,6 @@ class UpdateConfiguredAudienceModelAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfiguredAudienceModelAssociationOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.configured_audience_model_association
-
-    out["configuredAudienceModelAssociation"] = (
-        capo_cleanrooms.types.configured_audience_model_association.serialize_json(
-            value["configured_audience_model_association"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConfiguredAudienceModelAssociationOutput:
     out: UpdateConfiguredAudienceModelAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("configuredAudienceModelAssociation") is not None:

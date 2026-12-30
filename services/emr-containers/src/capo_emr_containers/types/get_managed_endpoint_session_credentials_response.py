@@ -24,33 +24,6 @@ class GetManagedEndpointSessionCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedEndpointSessionCredentialsResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "credentials" in value:
-        import capo_emr_containers.types.credentials
-
-        out["credentials"] = capo_emr_containers.types.credentials.serialize_json(
-            value["credentials"]
-        )
-    if "endpoint_credentials" in value:
-        import capo_emr_containers.types.credentials
-
-        out["endpointCredentials"] = (
-            capo_emr_containers.types.credentials.serialize_json(
-                value["endpoint_credentials"]
-            )
-        )
-    if "expires_at" in value:
-        import capo_emr_containers.types.date
-
-        out["expiresAt"] = capo_emr_containers.types.date.serialize_json(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetManagedEndpointSessionCredentialsResponse:
     out: GetManagedEndpointSessionCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

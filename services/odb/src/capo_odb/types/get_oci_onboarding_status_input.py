@@ -11,8 +11,3 @@ class GetOciOnboardingStatusInput(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: GetOciOnboardingStatusInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetOciOnboardingStatusInput:
-    out: GetOciOnboardingStatusInput = {}  # type: ignore[typeddict-item]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_location.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_location.types.geofence_geometry
     import capo_location.types.id
@@ -37,33 +35,6 @@ def serialize_json(value: PutGeofenceRequest) -> dict:
 
         out["GeofenceProperties"] = capo_location.types.property_map.serialize_json(
             value["geofence_properties"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> PutGeofenceRequest:
-    out: PutGeofenceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionName") is not None:
-        out["collection_name"] = data["CollectionName"]
-    else:
-        out["collection_name"] = ""
-    if data.get("GeofenceId") is not None:
-        out["geofence_id"] = data["GeofenceId"]
-    else:
-        out["geofence_id"] = ""
-    if data.get("Geometry") is not None:
-        import capo_location.types.geofence_geometry
-
-        out["geometry"] = capo_location.types.geofence_geometry.deserialize_json(
-            data["Geometry"]
-        )
-    else:
-        raise DeserializationError("PutGeofenceRequest.geometry required")
-    if data.get("GeofenceProperties") is not None:
-        import capo_location.types.property_map
-
-        out["geofence_properties"] = capo_location.types.property_map.deserialize_json(
-            data["GeofenceProperties"]
         )
     return out
 

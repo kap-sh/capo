@@ -25,24 +25,3 @@ def serialize_json(value: UpdateSolFunctionPackageInput) -> dict:
         value["operational_state"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSolFunctionPackageInput:
-    out: UpdateSolFunctionPackageInput = {}  # type: ignore[typeddict-item]
-    if data.get("vnfPkgId") is not None:
-        out["vnf_pkg_id"] = data["vnfPkgId"]
-    else:
-        out["vnf_pkg_id"] = ""
-    if data.get("operationalState") is not None:
-        import capo_tnb.types.operational_state
-
-        out["operational_state"] = capo_tnb.types.operational_state.deserialize_json(
-            data["operationalState"]
-        )
-    else:
-        import typing
-
-        out["operational_state"] = typing.cast(
-            "capo_tnb.types.operational_state.OperationalState", ""
-        )
-    return out

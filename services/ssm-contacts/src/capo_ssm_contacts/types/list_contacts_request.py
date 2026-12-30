@@ -38,20 +38,3 @@ def serialize_aws_json_1_1(value: ListContactsRequest) -> dict:
             value["type"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListContactsRequest:
-    out: ListContactsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("AliasPrefix") is not None:
-        out["alias_prefix"] = data["AliasPrefix"]
-    if data.get("Type") is not None:
-        import capo_ssm_contacts.types.contact_type
-
-        out["type"] = capo_ssm_contacts.types.contact_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    return out

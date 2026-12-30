@@ -11,15 +11,6 @@ ConfiguredTeamsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTeamsList) -> list:
-    import capo_chatbot.types.configured_team
-
-    out: list = []
-    for item in value:
-        out.append(capo_chatbot.types.configured_team.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ConfiguredTeamsList:
     import capo_chatbot.types.configured_team
 

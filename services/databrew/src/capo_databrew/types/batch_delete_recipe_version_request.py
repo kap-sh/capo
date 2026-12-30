@@ -25,22 +25,3 @@ def serialize_json(value: BatchDeleteRecipeVersionRequest) -> dict:
         value["recipe_versions"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteRecipeVersionRequest:
-    out: BatchDeleteRecipeVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RecipeVersions") is not None:
-        import capo_databrew.types.recipe_version_list
-
-        out["recipe_versions"] = (
-            capo_databrew.types.recipe_version_list.deserialize_json(
-                data["RecipeVersions"]
-            )
-        )
-    else:
-        out["recipe_versions"] = []
-    return out

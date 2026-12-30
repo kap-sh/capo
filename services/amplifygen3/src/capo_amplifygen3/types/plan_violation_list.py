@@ -11,15 +11,6 @@ PlanViolationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanViolationList) -> list:
-    import capo_amplifygen3.types.plan_violation
-
-    out: list = []
-    for item in value:
-        out.append(capo_amplifygen3.types.plan_violation.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PlanViolationList:
     import capo_amplifygen3.types.plan_violation
 

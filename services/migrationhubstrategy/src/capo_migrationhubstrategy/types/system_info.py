@@ -24,29 +24,6 @@ class SystemInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemInfo) -> dict:
-    out: dict = {}
-    if "os_info" in value:
-        import capo_migrationhubstrategy.types.os_info
-
-        out["osInfo"] = capo_migrationhubstrategy.types.os_info.serialize_json(
-            value["os_info"]
-        )
-    if "file_system_type" in value:
-        out["fileSystemType"] = value["file_system_type"]
-    if "network_info_list" in value:
-        import capo_migrationhubstrategy.types.network_info_list
-
-        out["networkInfoList"] = (
-            capo_migrationhubstrategy.types.network_info_list.serialize_json(
-                value["network_info_list"]
-            )
-        )
-    if "cpu_architecture" in value:
-        out["cpuArchitecture"] = value["cpu_architecture"]
-    return out
-
-
 def deserialize_json(data: dict) -> SystemInfo:
     out: SystemInfo = {}  # type: ignore[typeddict-item]
     if data.get("osInfo") is not None:

@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_sagemakertrainingsessionruntime.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_sagemakertrainingsessionruntime.types._unknown import UnknownUnionMember
 
@@ -59,63 +58,6 @@ OperationResult: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationResult) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"OperationResult: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "forward" in value:
-        import capo_sagemakertrainingsessionruntime.types.forward_result
-
-        return {
-            "forward": capo_sagemakertrainingsessionruntime.types.forward_result.serialize_json(
-                value["forward"]
-            )
-        }
-    elif "forwardBackward" in value:
-        import capo_sagemakertrainingsessionruntime.types.forward_backward_result
-
-        return {
-            "forwardBackward": capo_sagemakertrainingsessionruntime.types.forward_backward_result.serialize_json(
-                value["forwardBackward"]
-            )
-        }
-    elif "optimizerStep" in value:
-        import capo_sagemakertrainingsessionruntime.types.optimizer_step_result
-
-        return {
-            "optimizerStep": capo_sagemakertrainingsessionruntime.types.optimizer_step_result.serialize_json(
-                value["optimizerStep"]
-            )
-        }
-    elif "saveWeights" in value:
-        import capo_sagemakertrainingsessionruntime.types.save_weights_result
-
-        return {
-            "saveWeights": capo_sagemakertrainingsessionruntime.types.save_weights_result.serialize_json(
-                value["saveWeights"]
-            )
-        }
-    elif "saveState" in value:
-        import capo_sagemakertrainingsessionruntime.types.save_state_result
-
-        return {
-            "saveState": capo_sagemakertrainingsessionruntime.types.save_state_result.serialize_json(
-                value["saveState"]
-            )
-        }
-    elif "loadState" in value:
-        import capo_sagemakertrainingsessionruntime.types.load_state_result
-
-        return {
-            "loadState": capo_sagemakertrainingsessionruntime.types.load_state_result.serialize_json(
-                value["loadState"]
-            )
-        }
-    else:
-        raise SerializationError("OperationResult: no variant present")
-
-
 def deserialize_json(data: dict) -> OperationResult:
     if data.get("forward") is not None:
         import capo_sagemakertrainingsessionruntime.types.forward_result

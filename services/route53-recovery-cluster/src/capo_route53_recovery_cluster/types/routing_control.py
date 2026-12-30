@@ -34,29 +34,6 @@ class RoutingControl(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RoutingControl) -> dict:
-    out: dict = {}
-    if "control_panel_arn" in value:
-        out["ControlPanelArn"] = value["control_panel_arn"]
-    if "control_panel_name" in value:
-        out["ControlPanelName"] = value["control_panel_name"]
-    if "routing_control_arn" in value:
-        out["RoutingControlArn"] = value["routing_control_arn"]
-    if "routing_control_name" in value:
-        out["RoutingControlName"] = value["routing_control_name"]
-    if "routing_control_state" in value:
-        import capo_route53_recovery_cluster.types.routing_control_state
-
-        out["RoutingControlState"] = (
-            capo_route53_recovery_cluster.types.routing_control_state.serialize_aws_json_1_0(
-                value["routing_control_state"]
-            )
-        )
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RoutingControl:
     out: RoutingControl = {}  # type: ignore[typeddict-item]
     if data.get("ControlPanelArn") is not None:

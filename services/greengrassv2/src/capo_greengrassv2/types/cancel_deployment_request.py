@@ -17,12 +17,3 @@ class CancelDeploymentRequest(TypedDict, closed=True):
 def serialize_json(value: CancelDeploymentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelDeploymentRequest:
-    out: CancelDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("deploymentId") is not None:
-        out["deployment_id"] = data["deploymentId"]
-    else:
-        out["deployment_id"] = ""
-    return out

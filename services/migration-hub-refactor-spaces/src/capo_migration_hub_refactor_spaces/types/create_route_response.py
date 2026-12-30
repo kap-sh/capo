@@ -65,57 +65,6 @@ class CreateRouteResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRouteResponse) -> dict:
-    out: dict = {}
-    if "route_id" in value:
-        out["RouteId"] = value["route_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "created_by_account_id" in value:
-        out["CreatedByAccountId"] = value["created_by_account_id"]
-    if "route_type" in value:
-        out["RouteType"] = value["route_type"]
-    if "service_id" in value:
-        out["ServiceId"] = value["service_id"]
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "uri_path_route" in value:
-        import capo_migration_hub_refactor_spaces.types.uri_path_route_input
-
-        out["UriPathRoute"] = (
-            capo_migration_hub_refactor_spaces.types.uri_path_route_input.serialize_json(
-                value["uri_path_route"]
-            )
-        )
-    if "state" in value:
-        out["State"] = value["state"]
-    if "tags" in value:
-        import capo_migration_hub_refactor_spaces.types.tag_map
-
-        out["Tags"] = capo_migration_hub_refactor_spaces.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    if "last_updated_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    if "created_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["CreatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["created_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRouteResponse:
     out: CreateRouteResponse = {}  # type: ignore[typeddict-item]
     if data.get("RouteId") is not None:

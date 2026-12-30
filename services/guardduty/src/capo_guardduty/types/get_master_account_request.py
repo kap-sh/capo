@@ -17,12 +17,3 @@ class GetMasterAccountRequest(TypedDict, closed=True):
 def serialize_json(value: GetMasterAccountRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMasterAccountRequest:
-    out: GetMasterAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    return out

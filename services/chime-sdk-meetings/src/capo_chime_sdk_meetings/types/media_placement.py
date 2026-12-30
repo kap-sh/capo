@@ -28,27 +28,6 @@ class MediaPlacement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPlacement) -> dict:
-    out: dict = {}
-    if "audio_host_url" in value:
-        out["AudioHostUrl"] = value["audio_host_url"]
-    if "audio_fallback_url" in value:
-        out["AudioFallbackUrl"] = value["audio_fallback_url"]
-    if "signaling_url" in value:
-        out["SignalingUrl"] = value["signaling_url"]
-    if "turn_control_url" in value:
-        out["TurnControlUrl"] = value["turn_control_url"]
-    if "screen_data_url" in value:
-        out["ScreenDataUrl"] = value["screen_data_url"]
-    if "screen_viewing_url" in value:
-        out["ScreenViewingUrl"] = value["screen_viewing_url"]
-    if "screen_sharing_url" in value:
-        out["ScreenSharingUrl"] = value["screen_sharing_url"]
-    if "event_ingestion_url" in value:
-        out["EventIngestionUrl"] = value["event_ingestion_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> MediaPlacement:
     out: MediaPlacement = {}  # type: ignore[typeddict-item]
     if data.get("AudioHostUrl") is not None:

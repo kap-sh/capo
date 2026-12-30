@@ -11,19 +11,6 @@ SpecializationTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpecializationTypeList) -> list:
-    import capo_marketplace_discovery.types.specialization_type_detail
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_discovery.types.specialization_type_detail.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> SpecializationTypeList:
     import capo_marketplace_discovery.types.specialization_type_detail
 

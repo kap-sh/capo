@@ -18,12 +18,3 @@ def serialize_json(value: StopStreamRequest) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> StopStreamRequest:
-    out: StopStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("channelArn") is not None:
-        out["channel_arn"] = data["channelArn"]
-    else:
-        out["channel_arn"] = ""
-    return out

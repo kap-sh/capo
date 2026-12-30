@@ -28,18 +28,3 @@ class ListExecutionsInput(TypedDict, closed=True):
 def serialize_json(value: ListExecutionsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListExecutionsInput:
-    out: ListExecutionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    else:
-        out["task_id"] = ""
-    if data.get("state") is not None:
-        out["state"] = data["state"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

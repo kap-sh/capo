@@ -26,18 +26,3 @@ def serialize_json(value: PutPolicyInput) -> dict:
         out["token"] = value["token"]
     out["policy"] = value["policy"]
     return out
-
-
-def deserialize_json(data: dict) -> PutPolicyInput:
-    out: PutPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("token") is not None:
-        out["token"] = data["token"]
-    if data.get("policy") is not None:
-        out["policy"] = data["policy"]
-    else:
-        out["policy"] = ""
-    return out

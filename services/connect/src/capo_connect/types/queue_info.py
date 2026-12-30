@@ -17,19 +17,6 @@ class QueueInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueInfo) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "enqueue_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["EnqueueTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["enqueue_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueueInfo:
     out: QueueInfo = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

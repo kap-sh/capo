@@ -17,12 +17,3 @@ class DescribeSdiSourceRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeSdiSourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSdiSourceRequest:
-    out: DescribeSdiSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SdiSourceId") is not None:
-        out["sdi_source_id"] = data["SdiSourceId"]
-    else:
-        out["sdi_source_id"] = ""
-    return out

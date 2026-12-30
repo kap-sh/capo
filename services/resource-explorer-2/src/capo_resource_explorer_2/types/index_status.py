@@ -23,27 +23,6 @@ class IndexStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "index" in value:
-        import capo_resource_explorer_2.types.index
-
-        out["Index"] = capo_resource_explorer_2.types.index.serialize_json(
-            value["index"]
-        )
-    if "error_details" in value:
-        import capo_resource_explorer_2.types.error_details
-
-        out["ErrorDetails"] = (
-            capo_resource_explorer_2.types.error_details.serialize_json(
-                value["error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IndexStatus:
     out: IndexStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

@@ -18,14 +18,3 @@ def serialize_json(value: IngestionJobFilters) -> list:
     for item in value:
         out.append(capo_bedrock_agent.types.ingestion_job_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> IngestionJobFilters:
-    import capo_bedrock_agent.types.ingestion_job_filter
-
-    out: IngestionJobFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_bedrock_agent.types.ingestion_job_filter.deserialize_json(item))
-    return out

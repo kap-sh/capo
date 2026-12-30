@@ -19,19 +19,6 @@ class GetQuerySuggestionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQuerySuggestionsResponse) -> dict:
-    out: dict = {}
-    if "query_suggestions_id" in value:
-        out["QuerySuggestionsId"] = value["query_suggestions_id"]
-    if "suggestions" in value:
-        import capo_kendra.types.suggestion_list
-
-        out["Suggestions"] = capo_kendra.types.suggestion_list.serialize_aws_json_1_1(
-            value["suggestions"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetQuerySuggestionsResponse:
     out: GetQuerySuggestionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("QuerySuggestionsId") is not None:

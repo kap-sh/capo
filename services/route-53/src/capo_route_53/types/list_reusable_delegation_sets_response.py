@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.delegation_sets
@@ -26,24 +26,6 @@ class ListReusableDelegationSetsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListReusableDelegationSetsResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.delegation_sets
-
-    capo_route_53.types.delegation_sets.serialize_xml(
-        value["delegation_sets"], el, "DelegationSets"
-    )
-    SubElement(el, "Marker").text = str(value["marker"])
-    SubElement(el, "IsTruncated").text = (
-        "true" if value.get("is_truncated", False) else "false"
-    )
-    if "next_marker" in value:
-        SubElement(el, "NextMarker").text = str(value["next_marker"])
-    SubElement(el, "MaxItems").text = str(value["max_items"])
-
-
 def deserialize_xml(el: Element) -> ListReusableDelegationSetsResponse:
     out: ListReusableDelegationSetsResponse = {}  # type: ignore[typeddict-item]
     child_delegation_sets = el.find("DelegationSets")

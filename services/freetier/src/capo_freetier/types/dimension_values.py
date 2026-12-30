@@ -34,34 +34,3 @@ def serialize_aws_json_1_0(value: DimensionValues) -> dict:
         value["match_options"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DimensionValues:
-    out: DimensionValues = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        import capo_freetier.types.dimension
-
-        out["key"] = capo_freetier.types.dimension.deserialize_aws_json_1_0(data["Key"])
-    else:
-        import typing
-
-        out["key"] = typing.cast("capo_freetier.types.dimension.Dimension", "")
-    if data.get("Values") is not None:
-        import capo_freetier.types.values
-
-        out["values"] = capo_freetier.types.values.deserialize_aws_json_1_0(
-            data["Values"]
-        )
-    else:
-        out["values"] = []
-    if data.get("MatchOptions") is not None:
-        import capo_freetier.types.match_options
-
-        out["match_options"] = (
-            capo_freetier.types.match_options.deserialize_aws_json_1_0(
-                data["MatchOptions"]
-            )
-        )
-    else:
-        out["match_options"] = []
-    return out

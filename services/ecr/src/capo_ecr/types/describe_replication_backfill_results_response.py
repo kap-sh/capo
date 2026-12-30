@@ -52,61 +52,6 @@ class DescribeReplicationBackfillResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReplicationBackfillResultsResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "replication_backfill_id" in value:
-        out["replicationBackfillId"] = value["replication_backfill_id"]
-    if "destination" in value:
-        import capo_ecr.types.replication_destination
-
-        out["destination"] = (
-            capo_ecr.types.replication_destination.serialize_aws_json_1_1(
-                value["destination"]
-            )
-        )
-    if "status" in value:
-        import capo_ecr.types.replication_backfill_status
-
-        out["status"] = (
-            capo_ecr.types.replication_backfill_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "progress" in value:
-        import capo_ecr.types.replication_backfill_progress
-
-        out["progress"] = (
-            capo_ecr.types.replication_backfill_progress.serialize_aws_json_1_1(
-                value["progress"]
-            )
-        )
-    if "results" in value:
-        import capo_ecr.types.replication_backfill_result_list
-
-        out["results"] = (
-            capo_ecr.types.replication_backfill_result_list.serialize_aws_json_1_1(
-                value["results"]
-            )
-        )
-    if "started_at" in value:
-        import capo_ecr.types.date
-
-        out["startedAt"] = capo_ecr.types.date.serialize_aws_json_1_1(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_ecr.types.date
-
-        out["endedAt"] = capo_ecr.types.date.serialize_aws_json_1_1(value["ended_at"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationBackfillResultsResponse:
     out: DescribeReplicationBackfillResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

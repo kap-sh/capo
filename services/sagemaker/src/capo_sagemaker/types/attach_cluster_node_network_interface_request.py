@@ -33,14 +33,3 @@ def serialize_aws_json_1_1(value: AttachClusterNodeNetworkInterfaceRequest) -> d
     if "network_interface_id" in value:
         out["NetworkInterfaceId"] = value["network_interface_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttachClusterNodeNetworkInterfaceRequest:
-    out: AttachClusterNodeNetworkInterfaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    if data.get("NodeId") is not None:
-        out["node_id"] = data["NodeId"]
-    if data.get("NetworkInterfaceId") is not None:
-        out["network_interface_id"] = data["NetworkInterfaceId"]
-    return out

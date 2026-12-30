@@ -16,19 +16,6 @@ class DeliveryAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeliveryAttributes) -> dict:
-    out: dict = {}
-    if "shared_pool_delivery_mode" in value:
-        import capo_sesv2.types.account_shared_pool_delivery_mode
-
-        out["SharedPoolDeliveryMode"] = (
-            capo_sesv2.types.account_shared_pool_delivery_mode.serialize_json(
-                value["shared_pool_delivery_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeliveryAttributes:
     out: DeliveryAttributes = {}  # type: ignore[typeddict-item]
     if data.get("SharedPoolDeliveryMode") is not None:

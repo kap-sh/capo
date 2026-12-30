@@ -39,29 +39,6 @@ def serialize_json(value: InboundRawMessage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InboundRawMessage:
-    out: InboundRawMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Subject") is not None:
-        out["subject"] = data["Subject"]
-    else:
-        out["subject"] = ""
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    else:
-        out["body"] = ""
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    else:
-        out["content_type"] = ""
-    if data.get("Headers") is not None:
-        import capo_connect.types.email_headers
-
-        out["headers"] = capo_connect.types.email_headers.deserialize_json(
-            data["Headers"]
-        )
-    return out
-
-
 def redact_sensitive(value: InboundRawMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subject" in value:

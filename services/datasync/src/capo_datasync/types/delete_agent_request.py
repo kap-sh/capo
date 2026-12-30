@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: DeleteAgentRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteAgentRequest:
-    out: DeleteAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgentArn") is not None:
-        out["agent_arn"] = data["AgentArn"]
-    else:
-        out["agent_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteAgentRequest) -> dict:
     out: dict = {}
     out["AgentArn"] = value["agent_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteAgentRequest:
-    out: DeleteAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgentArn") is not None:
-        out["agent_arn"] = data["AgentArn"]
-    else:
-        out["agent_arn"] = ""
     return out

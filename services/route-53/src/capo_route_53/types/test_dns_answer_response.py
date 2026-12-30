@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.dns_name
@@ -31,22 +31,6 @@ class TestDNSAnswerResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TestDNSAnswerResponse, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Nameserver").text = str(value["nameserver"])
-    SubElement(el, "RecordName").text = str(value["record_name"])
-    import capo_route_53.types.rr_type
-
-    capo_route_53.types.rr_type.serialize_xml(value["record_type"], el, "RecordType")
-    import capo_route_53.types.record_data
-
-    capo_route_53.types.record_data.serialize_xml(
-        value["record_data"], el, "RecordData"
-    )
-    SubElement(el, "ResponseCode").text = str(value["response_code"])
-    SubElement(el, "Protocol").text = str(value["protocol"])
-
-
 def deserialize_xml(el: Element) -> TestDNSAnswerResponse:
     out: TestDNSAnswerResponse = {}  # type: ignore[typeddict-item]
     child_nameserver = el.find("Nameserver")

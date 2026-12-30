@@ -18,12 +18,3 @@ def serialize_json(value: StartElasticsearchServiceSoftwareUpdateRequest) -> dic
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     return out
-
-
-def deserialize_json(data: dict) -> StartElasticsearchServiceSoftwareUpdateRequest:
-    out: StartElasticsearchServiceSoftwareUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

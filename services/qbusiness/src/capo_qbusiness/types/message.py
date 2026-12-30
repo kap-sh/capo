@@ -39,49 +39,6 @@ class Message(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Message) -> dict:
-    out: dict = {}
-    if "message_id" in value:
-        out["messageId"] = value["message_id"]
-    if "body" in value:
-        out["body"] = value["body"]
-    if "time" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["time"] = capo_qbusiness.types.timestamp.serialize_json(value["time"])
-    if "type" in value:
-        import capo_qbusiness.types.message_type
-
-        out["type"] = capo_qbusiness.types.message_type.serialize_json(value["type"])
-    if "attachments" in value:
-        import capo_qbusiness.types.attachments_output
-
-        out["attachments"] = capo_qbusiness.types.attachments_output.serialize_json(
-            value["attachments"]
-        )
-    if "source_attribution" in value:
-        import capo_qbusiness.types.source_attributions
-
-        out["sourceAttribution"] = (
-            capo_qbusiness.types.source_attributions.serialize_json(
-                value["source_attribution"]
-            )
-        )
-    if "action_review" in value:
-        import capo_qbusiness.types.action_review
-
-        out["actionReview"] = capo_qbusiness.types.action_review.serialize_json(
-            value["action_review"]
-        )
-    if "action_execution" in value:
-        import capo_qbusiness.types.action_execution
-
-        out["actionExecution"] = capo_qbusiness.types.action_execution.serialize_json(
-            value["action_execution"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Message:
     out: Message = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:

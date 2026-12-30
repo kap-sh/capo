@@ -13,19 +13,6 @@ ComparisonMetrics: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ComparisonMetrics) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_cost_explorer.types.comparison_metric_value
-
-        out[key] = (
-            capo_cost_explorer.types.comparison_metric_value.serialize_aws_json_1_1(
-                value
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComparisonMetrics:
     out: ComparisonMetrics = {}
     for key, value in data.items():

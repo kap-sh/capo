@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_backup_external.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_backup_external.types.appliance_arn
     import capo_backup_external.types.aws_tag_map
@@ -108,83 +106,6 @@ def serialize_json(value: CreateResourceProviderInput) -> dict:
     if "auto_delete_not_found_targets_after_days" in value:
         out["AutoDeleteNotFoundTargetsAfterDays"] = value[
             "auto_delete_not_found_targets_after_days"
-        ]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateResourceProviderInput:
-    out: CreateResourceProviderInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplianceArn") is not None:
-        out["appliance_arn"] = data["ApplianceArn"]
-    else:
-        out["appliance_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ProviderConfiguration") is not None:
-        import capo_backup_external.types.resource_provider_configuration
-
-        out["provider_configuration"] = (
-            capo_backup_external.types.resource_provider_configuration.deserialize_json(
-                data["ProviderConfiguration"]
-            )
-        )
-    else:
-        out["provider_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("ProviderType") is not None:
-        import capo_backup_external.types.resource_provider_type
-
-        out["provider_type"] = (
-            capo_backup_external.types.resource_provider_type.deserialize_json(
-                data["ProviderType"]
-            )
-        )
-    else:
-        import typing
-
-        out["provider_type"] = typing.cast(
-            "capo_backup_external.types.resource_provider_type.ResourceProviderType", ""
-        )
-    if data.get("SecretConfigurationArn") is not None:
-        out["secret_configuration_arn"] = data["SecretConfigurationArn"]
-    if data.get("Tags") is not None:
-        import capo_backup_external.types.aws_tag_map
-
-        out["tags"] = capo_backup_external.types.aws_tag_map.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("TargetConfiguration") is not None:
-        import capo_backup_external.types.resource_target_configurations
-
-        out["target_configuration"] = (
-            capo_backup_external.types.resource_target_configurations.deserialize_json(
-                data["TargetConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateResourceProviderInput.target_configuration required"
-        )
-    if data.get("TargetTagsOnCreate") is not None:
-        import capo_backup_external.types.resource_target_tags_on_create
-
-        out["target_tags_on_create"] = (
-            capo_backup_external.types.resource_target_tags_on_create.deserialize_json(
-                data["TargetTagsOnCreate"]
-            )
-        )
-    if data.get("TargetTagKeysToSync") is not None:
-        import capo_backup_external.types.resource_target_tag_key_to_sync_list
-
-        out["target_tag_keys_to_sync"] = (
-            capo_backup_external.types.resource_target_tag_key_to_sync_list.deserialize_json(
-                data["TargetTagKeysToSync"]
-            )
-        )
-    if data.get("AutoDeleteNotFoundTargetsAfterDays") is not None:
-        out["auto_delete_not_found_targets_after_days"] = data[
-            "AutoDeleteNotFoundTargetsAfterDays"
         ]
     return out
 

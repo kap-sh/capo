@@ -11,17 +11,6 @@ InvestigationGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationGroups) -> list:
-    import capo_aiops.types.list_investigation_groups_model
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_aiops.types.list_investigation_groups_model.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> InvestigationGroups:
     import capo_aiops.types.list_investigation_groups_model
 

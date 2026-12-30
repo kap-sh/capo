@@ -11,9 +11,5 @@ JobParameterDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobParameterDefinitions) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> JobParameterDefinitions:
     return [item for item in data if item is not None]

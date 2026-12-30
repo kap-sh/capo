@@ -40,32 +40,6 @@ class CreateRuntimeAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRuntimeAliasResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Arn"] = value["arn"]
-    out["RuntimeVersion"] = value["runtime_version"]
-    out["RuntimeVersionArn"] = value["runtime_version_arn"]
-    import capo_lambda_core.types.runtime_alias_state
-
-    out["State"] = capo_lambda_core.types.runtime_alias_state.serialize_json(
-        value["state"]
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "release_lifecycle" in value:
-        import capo_lambda_core.types.runtime_release_lifecycle
-
-        out["ReleaseLifecycle"] = (
-            capo_lambda_core.types.runtime_release_lifecycle.serialize_json(
-                value["release_lifecycle"]
-            )
-        )
-    out["Created"] = value["created"]
-    out["LastModified"] = value["last_modified"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRuntimeAliasResponse:
     out: CreateRuntimeAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

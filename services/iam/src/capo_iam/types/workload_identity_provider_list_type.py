@@ -13,20 +13,6 @@ workloadIdentityProviderListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: workloadIdentityProviderListType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_iam.types.workload_identity_provider_list_entry
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.workload_identity_provider_list_entry.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> workloadIdentityProviderListType:
     import capo_iam.types.workload_identity_provider_list_entry
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> workloadIdentityProviderListType:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: workloadIdentityProviderListType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_iam.types.workload_identity_provider_list_entry
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.workload_identity_provider_list_entry.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

@@ -54,29 +54,6 @@ def serialize_aws_json_1_0(value: QueryRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> QueryRequest:
-    out: QueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryString") is not None:
-        out["query_string"] = data["QueryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxRows") is not None:
-        out["max_rows"] = data["MaxRows"]
-    if data.get("QueryInsights") is not None:
-        import capo_timestream_query.types.query_insights
-
-        out["query_insights"] = (
-            capo_timestream_query.types.query_insights.deserialize_aws_json_1_0(
-                data["QueryInsights"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: QueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:

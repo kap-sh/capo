@@ -34,25 +34,6 @@ class DnssecKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnssecKey) -> dict:
-    out: dict = {}
-    if "algorithm" in value:
-        out["Algorithm"] = value["algorithm"]
-    if "flags" in value:
-        out["Flags"] = value["flags"]
-    if "public_key" in value:
-        out["PublicKey"] = value["public_key"]
-    if "digest_type" in value:
-        out["DigestType"] = value["digest_type"]
-    if "digest" in value:
-        out["Digest"] = value["digest"]
-    if "key_tag" in value:
-        out["KeyTag"] = value["key_tag"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DnssecKey:
     out: DnssecKey = {}  # type: ignore[typeddict-item]
     if data.get("Algorithm") is not None:
@@ -73,25 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> DnssecKey:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DnssecKey) -> dict:
-    out: dict = {}
-    if "algorithm" in value:
-        out["Algorithm"] = value["algorithm"]
-    if "flags" in value:
-        out["Flags"] = value["flags"]
-    if "public_key" in value:
-        out["PublicKey"] = value["public_key"]
-    if "digest_type" in value:
-        out["DigestType"] = value["digest_type"]
-    if "digest" in value:
-        out["Digest"] = value["digest"]
-    if "key_tag" in value:
-        out["KeyTag"] = value["key_tag"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DnssecKey:
     out: DnssecKey = {}  # type: ignore[typeddict-item]
     if data.get("Algorithm") is not None:

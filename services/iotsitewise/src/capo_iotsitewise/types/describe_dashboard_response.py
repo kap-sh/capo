@@ -35,28 +35,6 @@ class DescribeDashboardResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDashboardResponse) -> dict:
-    out: dict = {}
-    out["dashboardId"] = value["dashboard_id"]
-    out["dashboardArn"] = value["dashboard_arn"]
-    out["dashboardName"] = value["dashboard_name"]
-    out["projectId"] = value["project_id"]
-    if "dashboard_description" in value:
-        out["dashboardDescription"] = value["dashboard_description"]
-    out["dashboardDefinition"] = value["dashboard_definition"]
-    import capo_iotsitewise.types.timestamp
-
-    out["dashboardCreationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["dashboard_creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["dashboardLastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["dashboard_last_update_date"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDashboardResponse:
     out: DescribeDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("dashboardId") is not None:

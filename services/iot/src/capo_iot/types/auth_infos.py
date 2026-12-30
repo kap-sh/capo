@@ -16,14 +16,3 @@ def serialize_json(value: AuthInfos) -> list:
     for item in value:
         out.append(capo_iot.types.auth_info.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AuthInfos:
-    import capo_iot.types.auth_info
-
-    out: AuthInfos = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iot.types.auth_info.deserialize_json(item))
-    return out

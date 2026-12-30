@@ -41,41 +41,6 @@ class AttributeGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeGroup) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "creation_time" in value:
-        import capo_service_catalog_appregistry.types.timestamp
-
-        out["creationTime"] = (
-            capo_service_catalog_appregistry.types.timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "last_update_time" in value:
-        import capo_service_catalog_appregistry.types.timestamp
-
-        out["lastUpdateTime"] = (
-            capo_service_catalog_appregistry.types.timestamp.serialize_json(
-                value["last_update_time"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog_appregistry.types.tags
-
-        out["tags"] = capo_service_catalog_appregistry.types.tags.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AttributeGroup:
     out: AttributeGroup = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

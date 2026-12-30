@@ -13,17 +13,6 @@ class IngressGatewayBridge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngressGatewayBridge) -> dict:
-    out: dict = {}
-    if "instance_id" in value:
-        out["instanceId"] = value["instance_id"]
-    if "max_bitrate" in value:
-        out["maxBitrate"] = value["max_bitrate"]
-    if "max_outputs" in value:
-        out["maxOutputs"] = value["max_outputs"]
-    return out
-
-
 def deserialize_json(data: dict) -> IngressGatewayBridge:
     out: IngressGatewayBridge = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

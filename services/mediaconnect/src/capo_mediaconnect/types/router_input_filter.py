@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_mediaconnect.errors import DeserializationError, SerializationError
+from capo_mediaconnect.errors import SerializationError
 from capo_mediaconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -92,53 +92,3 @@ def serialize_json(value: RouterInputFilter) -> dict:
         }
     else:
         raise SerializationError("RouterInputFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> RouterInputFilter:
-    if data.get("nameContains") is not None:
-        import capo_mediaconnect.types.string_list
-
-        return {
-            "NameContains": capo_mediaconnect.types.string_list.deserialize_json(
-                data["nameContains"]
-            )
-        }
-    elif data.get("regionNames") is not None:
-        import capo_mediaconnect.types.string_list
-
-        return {
-            "RegionNames": capo_mediaconnect.types.string_list.deserialize_json(
-                data["regionNames"]
-            )
-        }
-    elif data.get("networkInterfaceArns") is not None:
-        import capo_mediaconnect.types.router_network_interface_arn_list
-
-        return {
-            "NetworkInterfaceArns": capo_mediaconnect.types.router_network_interface_arn_list.deserialize_json(
-                data["networkInterfaceArns"]
-            )
-        }
-    elif data.get("routingScopes") is not None:
-        import capo_mediaconnect.types.routing_scope_list
-
-        return {
-            "RoutingScopes": capo_mediaconnect.types.routing_scope_list.deserialize_json(
-                data["routingScopes"]
-            )
-        }
-    elif data.get("inputTypes") is not None:
-        import capo_mediaconnect.types.router_input_type_list
-
-        return {
-            "InputTypes": capo_mediaconnect.types.router_input_type_list.deserialize_json(
-                data["inputTypes"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("RouterInputFilter: no recognized variant key")

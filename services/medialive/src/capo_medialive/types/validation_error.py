@@ -16,15 +16,6 @@ class ValidationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationError) -> dict:
-    out: dict = {}
-    if "element_path" in value:
-        out["elementPath"] = value["element_path"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationError:
     out: ValidationError = {}  # type: ignore[typeddict-item]
     if data.get("elementPath") is not None:

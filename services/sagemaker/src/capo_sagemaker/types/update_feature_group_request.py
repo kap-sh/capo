@@ -59,34 +59,3 @@ def serialize_aws_json_1_1(value: UpdateFeatureGroupRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateFeatureGroupRequest:
-    out: UpdateFeatureGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FeatureGroupName") is not None:
-        out["feature_group_name"] = data["FeatureGroupName"]
-    if data.get("FeatureAdditions") is not None:
-        import capo_sagemaker.types.feature_additions
-
-        out["feature_additions"] = (
-            capo_sagemaker.types.feature_additions.deserialize_aws_json_1_1(
-                data["FeatureAdditions"]
-            )
-        )
-    if data.get("OnlineStoreConfig") is not None:
-        import capo_sagemaker.types.online_store_config_update
-
-        out["online_store_config"] = (
-            capo_sagemaker.types.online_store_config_update.deserialize_aws_json_1_1(
-                data["OnlineStoreConfig"]
-            )
-        )
-    if data.get("ThroughputConfig") is not None:
-        import capo_sagemaker.types.throughput_config_update
-
-        out["throughput_config"] = (
-            capo_sagemaker.types.throughput_config_update.deserialize_aws_json_1_1(
-                data["ThroughputConfig"]
-            )
-        )
-    return out

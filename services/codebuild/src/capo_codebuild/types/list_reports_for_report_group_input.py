@@ -47,33 +47,6 @@ def serialize_aws_json_1_1(value: ListReportsForReportGroupInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListReportsForReportGroupInput:
-    out: ListReportsForReportGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("reportGroupArn") is not None:
-        out["report_group_arn"] = data["reportGroupArn"]
-    else:
-        out["report_group_arn"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("sortOrder") is not None:
-        import capo_codebuild.types.sort_order_type
-
-        out["sort_order"] = (
-            capo_codebuild.types.sort_order_type.deserialize_aws_json_1_1(
-                data["sortOrder"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filter") is not None:
-        import capo_codebuild.types.report_filter
-
-        out["filter"] = capo_codebuild.types.report_filter.deserialize_aws_json_1_1(
-            data["filter"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListReportsForReportGroupInput) -> dict:
     out: dict = {}
@@ -93,30 +66,5 @@ def serialize_cbor(value: ListReportsForReportGroupInput) -> dict:
 
         out["filter"] = capo_codebuild.types.report_filter.serialize_cbor(
             value["filter"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListReportsForReportGroupInput:
-    out: ListReportsForReportGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("reportGroupArn") is not None:
-        out["report_group_arn"] = data["reportGroupArn"]
-    else:
-        out["report_group_arn"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("sortOrder") is not None:
-        import capo_codebuild.types.sort_order_type
-
-        out["sort_order"] = capo_codebuild.types.sort_order_type.deserialize_cbor(
-            data["sortOrder"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filter") is not None:
-        import capo_codebuild.types.report_filter
-
-        out["filter"] = capo_codebuild.types.report_filter.deserialize_cbor(
-            data["filter"]
         )
     return out

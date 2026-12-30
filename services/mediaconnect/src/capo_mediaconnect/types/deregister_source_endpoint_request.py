@@ -17,12 +17,3 @@ class DeregisterSourceEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: DeregisterSourceEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterSourceEndpointRequest:
-    out: DeregisterSourceEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

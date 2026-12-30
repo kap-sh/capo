@@ -54,57 +54,6 @@ class SecurityControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityControl) -> dict:
-    out: dict = {}
-    if "security_control_id" in value:
-        out["SecurityControlId"] = value["security_control_id"]
-    if "security_control_arn" in value:
-        out["SecurityControlArn"] = value["security_control_arn"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "remediation_url" in value:
-        out["RemediationUrl"] = value["remediation_url"]
-    if "severity_rating" in value:
-        import capo_securityhub.types.severity_rating
-
-        out["SeverityRating"] = capo_securityhub.types.severity_rating.serialize_json(
-            value["severity_rating"]
-        )
-    if "security_control_status" in value:
-        import capo_securityhub.types.control_status
-
-        out["SecurityControlStatus"] = (
-            capo_securityhub.types.control_status.serialize_json(
-                value["security_control_status"]
-            )
-        )
-    if "update_status" in value:
-        import capo_securityhub.types.update_status
-
-        out["UpdateStatus"] = capo_securityhub.types.update_status.serialize_json(
-            value["update_status"]
-        )
-    if "parameters" in value:
-        import capo_securityhub.types.parameters
-
-        out["Parameters"] = capo_securityhub.types.parameters.serialize_json(
-            value["parameters"]
-        )
-    if "last_update_reason" in value:
-        out["LastUpdateReason"] = value["last_update_reason"]
-    if "provider" in value:
-        import capo_securityhub.types.security_controls_provider
-
-        out["Provider"] = (
-            capo_securityhub.types.security_controls_provider.serialize_json(
-                value["provider"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SecurityControl:
     out: SecurityControl = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControlId") is not None:

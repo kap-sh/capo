@@ -50,49 +50,6 @@ class DescribeChangeSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeChangeSetResponse) -> dict:
-    out: dict = {}
-    if "change_set_id" in value:
-        out["ChangeSetId"] = value["change_set_id"]
-    if "change_set_arn" in value:
-        out["ChangeSetArn"] = value["change_set_arn"]
-    if "change_set_name" in value:
-        out["ChangeSetName"] = value["change_set_name"]
-    if "intent" in value:
-        import capo_marketplace_catalog.types.intent
-
-        out["Intent"] = capo_marketplace_catalog.types.intent.serialize_json(
-            value["intent"]
-        )
-    if "start_time" in value:
-        out["StartTime"] = value["start_time"]
-    if "end_time" in value:
-        out["EndTime"] = value["end_time"]
-    if "status" in value:
-        import capo_marketplace_catalog.types.change_status
-
-        out["Status"] = capo_marketplace_catalog.types.change_status.serialize_json(
-            value["status"]
-        )
-    if "failure_code" in value:
-        import capo_marketplace_catalog.types.failure_code
-
-        out["FailureCode"] = capo_marketplace_catalog.types.failure_code.serialize_json(
-            value["failure_code"]
-        )
-    if "failure_description" in value:
-        out["FailureDescription"] = value["failure_description"]
-    if "change_set" in value:
-        import capo_marketplace_catalog.types.change_set_description
-
-        out["ChangeSet"] = (
-            capo_marketplace_catalog.types.change_set_description.serialize_json(
-                value["change_set"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeChangeSetResponse:
     out: DescribeChangeSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeSetId") is not None:

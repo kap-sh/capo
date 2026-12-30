@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_assurance.errors import DeserializationError, SerializationError
+from capo_assurance.errors import SerializationError
 from capo_assurance.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -46,25 +46,3 @@ def serialize_cbor(value: OrganizationalUnitIdsUpdate) -> dict:
         return {"cleared": value["cleared"]}
     else:
         raise SerializationError("OrganizationalUnitIdsUpdate: no variant present")
-
-
-def deserialize_cbor(data: dict) -> OrganizationalUnitIdsUpdate:
-    if data.get("organizationalUnitIds") is not None:
-        import capo_assurance.types.organizational_unit_id_list
-
-        return {
-            "organizationalUnitIds": capo_assurance.types.organizational_unit_id_list.deserialize_cbor(
-                data["organizationalUnitIds"]
-            )
-        }
-    elif data.get("cleared") is not None:
-        return {"cleared": data["cleared"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "OrganizationalUnitIdsUpdate: no recognized variant key"
-        )

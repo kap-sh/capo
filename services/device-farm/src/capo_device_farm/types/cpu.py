@@ -19,25 +19,6 @@ class CPU(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CPU) -> dict:
-    out: dict = {}
-    if "frequency" in value:
-        out["frequency"] = value["frequency"]
-    if "architecture" in value:
-        out["architecture"] = value["architecture"]
-    if "clock" in value:
-        out["clock"] = (
-            "NaN"
-            if value["clock"] != value["clock"]
-            else "Infinity"
-            if value["clock"] == float("inf")
-            else "-Infinity"
-            if value["clock"] == float("-inf")
-            else value["clock"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CPU:
     out: CPU = {}  # type: ignore[typeddict-item]
     if data.get("frequency") is not None:

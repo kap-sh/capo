@@ -49,49 +49,6 @@ class GetLayerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLayerResponse) -> dict:
-    out: dict = {}
-    if "layer_name" in value:
-        out["LayerName"] = value["layer_name"]
-    if "layer_arn" in value:
-        out["LayerArn"] = value["layer_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "state" in value:
-        import capo_lambda.types.layer_state
-
-        out["State"] = capo_lambda.types.layer_state.serialize_json(value["state"])
-    if "last_modified" in value:
-        out["LastModified"] = value["last_modified"]
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "state_reason_code" in value:
-        import capo_lambda.types.layer_state_reason_code
-
-        out["StateReasonCode"] = (
-            capo_lambda.types.layer_state_reason_code.serialize_json(
-                value["state_reason_code"]
-            )
-        )
-    if "last_update_status" in value:
-        import capo_lambda.types.last_update_status
-
-        out["LastUpdateStatus"] = capo_lambda.types.last_update_status.serialize_json(
-            value["last_update_status"]
-        )
-    if "last_update_status_reason" in value:
-        out["LastUpdateStatusReason"] = value["last_update_status_reason"]
-    if "last_update_status_reason_code" in value:
-        import capo_lambda.types.layer_last_update_status_reason_code
-
-        out["LastUpdateStatusReasonCode"] = (
-            capo_lambda.types.layer_last_update_status_reason_code.serialize_json(
-                value["last_update_status_reason_code"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLayerResponse:
     out: GetLayerResponse = {}  # type: ignore[typeddict-item]
     if data.get("LayerName") is not None:

@@ -62,37 +62,6 @@ def serialize_aws_json_1_1(value: UpdateConnectionOAuthRequestParameters) -> dic
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateConnectionOAuthRequestParameters:
-    out: UpdateConnectionOAuthRequestParameters = {}  # type: ignore[typeddict-item]
-    if data.get("ClientParameters") is not None:
-        import capo_eventbridge.types.update_connection_o_auth_client_request_parameters
-
-        out["client_parameters"] = (
-            capo_eventbridge.types.update_connection_o_auth_client_request_parameters.deserialize_aws_json_1_1(
-                data["ClientParameters"]
-            )
-        )
-    if data.get("AuthorizationEndpoint") is not None:
-        out["authorization_endpoint"] = data["AuthorizationEndpoint"]
-    if data.get("HttpMethod") is not None:
-        import capo_eventbridge.types.connection_o_auth_http_method
-
-        out["http_method"] = (
-            capo_eventbridge.types.connection_o_auth_http_method.deserialize_aws_json_1_1(
-                data["HttpMethod"]
-            )
-        )
-    if data.get("OAuthHttpParameters") is not None:
-        import capo_eventbridge.types.connection_http_parameters
-
-        out["o_auth_http_parameters"] = (
-            capo_eventbridge.types.connection_http_parameters.deserialize_aws_json_1_1(
-                data["OAuthHttpParameters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateConnectionOAuthRequestParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_parameters" in value:

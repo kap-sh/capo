@@ -31,24 +31,3 @@ def serialize_json(value: ConfluenceDocumentResource) -> dict:
     if "space_title" in value:
         out["spaceTitle"] = value["space_title"]
     return out
-
-
-def deserialize_json(data: dict) -> ConfluenceDocumentResource:
-    out: ConfluenceDocumentResource = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("spaceKey") is not None:
-        out["space_key"] = data["spaceKey"]
-    else:
-        out["space_key"] = ""
-    if data.get("pageId") is not None:
-        out["page_id"] = data["pageId"]
-    else:
-        out["page_id"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("spaceTitle") is not None:
-        out["space_title"] = data["spaceTitle"]
-    return out

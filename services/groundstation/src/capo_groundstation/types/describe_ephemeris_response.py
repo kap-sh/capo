@@ -51,63 +51,6 @@ class DescribeEphemerisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEphemerisResponse) -> dict:
-    out: dict = {}
-    if "ephemeris_id" in value:
-        out["ephemerisId"] = value["ephemeris_id"]
-    if "satellite_id" in value:
-        out["satelliteId"] = value["satellite_id"]
-    if "status" in value:
-        import capo_groundstation.types.ephemeris_status
-
-        out["status"] = capo_groundstation.types.ephemeris_status.serialize_json(
-            value["status"]
-        )
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    if "creation_time" in value:
-        import capo_groundstation.types._prelude.timestamp
-
-        out["creationTime"] = (
-            capo_groundstation.types._prelude.timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "enabled" in value:
-        out["enabled"] = value["enabled"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "tags" in value:
-        import capo_groundstation.types.tags_map
-
-        out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
-    if "supplied_data" in value:
-        import capo_groundstation.types.ephemeris_type_description
-
-        out["suppliedData"] = (
-            capo_groundstation.types.ephemeris_type_description.serialize_json(
-                value["supplied_data"]
-            )
-        )
-    if "invalid_reason" in value:
-        import capo_groundstation.types.ephemeris_invalid_reason
-
-        out["invalidReason"] = (
-            capo_groundstation.types.ephemeris_invalid_reason.serialize_json(
-                value["invalid_reason"]
-            )
-        )
-    if "error_reasons" in value:
-        import capo_groundstation.types.ephemeris_error_reason_list
-
-        out["errorReasons"] = (
-            capo_groundstation.types.ephemeris_error_reason_list.serialize_json(
-                value["error_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeEphemerisResponse:
     out: DescribeEphemerisResponse = {}  # type: ignore[typeddict-item]
     if data.get("ephemerisId") is not None:

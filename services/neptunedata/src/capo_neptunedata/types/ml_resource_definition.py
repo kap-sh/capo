@@ -19,23 +19,6 @@ class MlResourceDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MlResourceDefinition) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "output_location" in value:
-        out["outputLocation"] = value["output_location"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "cloudwatch_log_url" in value:
-        out["cloudwatchLogUrl"] = value["cloudwatch_log_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> MlResourceDefinition:
     out: MlResourceDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -46,20 +46,3 @@ def serialize_aws_json_1_1(value: SearchUsersRequest) -> dict:
     if "max_users" in value:
         out["MaxUsers"] = value["max_users"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchUsersRequest:
-    out: SearchUsersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionId") is not None:
-        out["collection_id"] = data["CollectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    if data.get("FaceId") is not None:
-        out["face_id"] = data["FaceId"]
-    if data.get("UserMatchThreshold") is not None:
-        out["user_match_threshold"] = float(data["UserMatchThreshold"])
-    if data.get("MaxUsers") is not None:
-        out["max_users"] = data["MaxUsers"]
-    return out

@@ -39,24 +39,3 @@ def serialize_json(value: ListJobsFilterCriteria) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListJobsFilterCriteria:
-    out: ListJobsFilterCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("excludes") is not None:
-        import capo_macie2.types.__list_of_list_jobs_filter_term
-
-        out["excludes"] = (
-            capo_macie2.types.__list_of_list_jobs_filter_term.deserialize_json(
-                data["excludes"]
-            )
-        )
-    if data.get("includes") is not None:
-        import capo_macie2.types.__list_of_list_jobs_filter_term
-
-        out["includes"] = (
-            capo_macie2.types.__list_of_list_jobs_filter_term.deserialize_json(
-                data["includes"]
-            )
-        )
-    return out

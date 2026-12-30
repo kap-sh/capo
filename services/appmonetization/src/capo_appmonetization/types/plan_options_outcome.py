@@ -29,37 +29,6 @@ class PlanOptionsOutcome(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanOptionsOutcome) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.pricing_preference_outcome
-
-    out["preferenceOutcome"] = (
-        capo_appmonetization.types.pricing_preference_outcome.serialize_json(
-            value["preference_outcome"]
-        )
-    )
-    if "free_tier" in value:
-        import capo_appmonetization.types.free_tier_outcome
-
-        out["freeTier"] = capo_appmonetization.types.free_tier_outcome.serialize_json(
-            value["free_tier"]
-        )
-    if "max_tier" in value:
-        import capo_appmonetization.types.max_tier_outcome
-
-        out["maxTier"] = capo_appmonetization.types.max_tier_outcome.serialize_json(
-            value["max_tier"]
-        )
-    import capo_appmonetization.types.evaluated_plan_price_list
-
-    out["evaluatedPlanPrices"] = (
-        capo_appmonetization.types.evaluated_plan_price_list.serialize_json(
-            value["evaluated_plan_prices"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PlanOptionsOutcome:
     out: PlanOptionsOutcome = {}  # type: ignore[typeddict-item]
     if data.get("preferenceOutcome") is not None:

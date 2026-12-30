@@ -34,29 +34,6 @@ class EC2ResourceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2ResourceDetails) -> dict:
-    out: dict = {}
-    if "hourly_on_demand_rate" in value:
-        out["HourlyOnDemandRate"] = value["hourly_on_demand_rate"]
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "platform" in value:
-        out["Platform"] = value["platform"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "sku" in value:
-        out["Sku"] = value["sku"]
-    if "memory" in value:
-        out["Memory"] = value["memory"]
-    if "network_performance" in value:
-        out["NetworkPerformance"] = value["network_performance"]
-    if "storage" in value:
-        out["Storage"] = value["storage"]
-    if "vcpu" in value:
-        out["Vcpu"] = value["vcpu"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EC2ResourceDetails:
     out: EC2ResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("HourlyOnDemandRate") is not None:

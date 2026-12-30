@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityagent#SecurityRequirementArtifactFormat``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SecurityRequirementArtifactFormat: TypeAlias = Literal[
     "MD",
@@ -14,7 +14,3 @@ SecurityRequirementArtifactFormat: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SecurityRequirementArtifactFormat) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SecurityRequirementArtifactFormat:
-    return cast(SecurityRequirementArtifactFormat, data)

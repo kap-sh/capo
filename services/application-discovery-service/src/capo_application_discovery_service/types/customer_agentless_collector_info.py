@@ -40,20 +40,6 @@ class CustomerAgentlessCollectorInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomerAgentlessCollectorInfo) -> dict:
-    out: dict = {}
-    out["activeAgentlessCollectors"] = value.get("active_agentless_collectors", 0)
-    out["healthyAgentlessCollectors"] = value.get("healthy_agentless_collectors", 0)
-    out["denyListedAgentlessCollectors"] = value.get(
-        "deny_listed_agentless_collectors", 0
-    )
-    out["shutdownAgentlessCollectors"] = value.get("shutdown_agentless_collectors", 0)
-    out["unhealthyAgentlessCollectors"] = value.get("unhealthy_agentless_collectors", 0)
-    out["totalAgentlessCollectors"] = value.get("total_agentless_collectors", 0)
-    out["unknownAgentlessCollectors"] = value.get("unknown_agentless_collectors", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomerAgentlessCollectorInfo:
     out: CustomerAgentlessCollectorInfo = {}  # type: ignore[typeddict-item]
     if data.get("activeAgentlessCollectors") is not None:

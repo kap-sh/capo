@@ -24,19 +24,6 @@ def serialize_json(value: PutMetadataRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutMetadataRequest:
-    out: PutMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("channelArn") is not None:
-        out["channel_arn"] = data["channelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("metadata") is not None:
-        out["metadata"] = data["metadata"]
-    else:
-        out["metadata"] = ""
-    return out
-
-
 def redact_sensitive(value: PutMetadataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:

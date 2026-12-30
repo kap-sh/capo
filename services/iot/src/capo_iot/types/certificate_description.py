@@ -50,63 +50,6 @@ class CertificateDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateDescription) -> dict:
-    out: dict = {}
-    if "certificate_arn" in value:
-        out["certificateArn"] = value["certificate_arn"]
-    if "certificate_id" in value:
-        out["certificateId"] = value["certificate_id"]
-    if "ca_certificate_id" in value:
-        out["caCertificateId"] = value["ca_certificate_id"]
-    if "status" in value:
-        import capo_iot.types.certificate_status
-
-        out["status"] = capo_iot.types.certificate_status.serialize_json(
-            value["status"]
-        )
-    if "certificate_pem" in value:
-        out["certificatePem"] = value["certificate_pem"]
-    if "owned_by" in value:
-        out["ownedBy"] = value["owned_by"]
-    if "previous_owned_by" in value:
-        out["previousOwnedBy"] = value["previous_owned_by"]
-    if "creation_date" in value:
-        import capo_iot.types.date_type
-
-        out["creationDate"] = capo_iot.types.date_type.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.date_type
-
-        out["lastModifiedDate"] = capo_iot.types.date_type.serialize_json(
-            value["last_modified_date"]
-        )
-    if "customer_version" in value:
-        out["customerVersion"] = value["customer_version"]
-    if "transfer_data" in value:
-        import capo_iot.types.transfer_data
-
-        out["transferData"] = capo_iot.types.transfer_data.serialize_json(
-            value["transfer_data"]
-        )
-    if "generation_id" in value:
-        out["generationId"] = value["generation_id"]
-    if "validity" in value:
-        import capo_iot.types.certificate_validity
-
-        out["validity"] = capo_iot.types.certificate_validity.serialize_json(
-            value["validity"]
-        )
-    if "certificate_mode" in value:
-        import capo_iot.types.certificate_mode
-
-        out["certificateMode"] = capo_iot.types.certificate_mode.serialize_json(
-            value["certificate_mode"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CertificateDescription:
     out: CertificateDescription = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:

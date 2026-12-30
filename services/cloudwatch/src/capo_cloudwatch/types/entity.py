@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.entity_attributes_map
     import capo_cloudwatch.types.entity_key_attributes_map
@@ -44,27 +42,6 @@ def serialize_aws_json_1_0(value: Entity) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Entity:
-    out: Entity = {}  # type: ignore[typeddict-item]
-    if data.get("KeyAttributes") is not None:
-        import capo_cloudwatch.types.entity_key_attributes_map
-
-        out["key_attributes"] = (
-            capo_cloudwatch.types.entity_key_attributes_map.deserialize_aws_json_1_0(
-                data["KeyAttributes"]
-            )
-        )
-    if data.get("Attributes") is not None:
-        import capo_cloudwatch.types.entity_attributes_map
-
-        out["attributes"] = (
-            capo_cloudwatch.types.entity_attributes_map.deserialize_aws_json_1_0(
-                data["Attributes"]
-            )
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(value: Entity, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -80,29 +57,6 @@ def serialize_query(value: Entity, pairs: list[tuple[str, str]], prefix: str) ->
         capo_cloudwatch.types.entity_attributes_map.serialize_query(
             value["attributes"], pairs, f"{key_prefix}Attributes"
         )
-
-
-def deserialize_query(el: Element) -> Entity:
-    out: Entity = {}  # type: ignore[typeddict-item]
-    child_key_attributes = el.find("KeyAttributes")
-    if child_key_attributes is not None:
-        import capo_cloudwatch.types.entity_key_attributes_map
-
-        out["key_attributes"] = (
-            capo_cloudwatch.types.entity_key_attributes_map.deserialize_query(
-                child_key_attributes
-            )
-        )
-    child_attributes = el.find("Attributes")
-    if child_attributes is not None:
-        import capo_cloudwatch.types.entity_attributes_map
-
-        out["attributes"] = (
-            capo_cloudwatch.types.entity_attributes_map.deserialize_query(
-                child_attributes
-            )
-        )
-    return out
 
 
 # --- rpcv2Cbor ser/de ---
@@ -121,26 +75,5 @@ def serialize_cbor(value: Entity) -> dict:
 
         out["Attributes"] = capo_cloudwatch.types.entity_attributes_map.serialize_cbor(
             value["attributes"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> Entity:
-    out: Entity = {}  # type: ignore[typeddict-item]
-    if data.get("KeyAttributes") is not None:
-        import capo_cloudwatch.types.entity_key_attributes_map
-
-        out["key_attributes"] = (
-            capo_cloudwatch.types.entity_key_attributes_map.deserialize_cbor(
-                data["KeyAttributes"]
-            )
-        )
-    if data.get("Attributes") is not None:
-        import capo_cloudwatch.types.entity_attributes_map
-
-        out["attributes"] = (
-            capo_cloudwatch.types.entity_attributes_map.deserialize_cbor(
-                data["Attributes"]
-            )
         )
     return out

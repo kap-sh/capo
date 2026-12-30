@@ -11,8 +11,3 @@ class StartDiscoveryInput(TypedDict, closed=True):
 def serialize_json(value: StartDiscoveryInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StartDiscoveryInput:
-    out: StartDiscoveryInput = {}  # type: ignore[typeddict-item]
-    return out

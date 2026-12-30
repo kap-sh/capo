@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ebs#ChecksumAggregationMethod``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ChecksumAggregationMethod: TypeAlias = Literal["LINEAR",]
 
@@ -8,7 +8,3 @@ ChecksumAggregationMethod: TypeAlias = Literal["LINEAR",]
 # --- restJson1 ser/de ---
 def serialize_json(value: ChecksumAggregationMethod) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ChecksumAggregationMethod:
-    return cast(ChecksumAggregationMethod, data)

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import DeserializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -46,55 +46,6 @@ FlowTrace: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowTrace) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"FlowTrace: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "nodeInputTrace" in value:
-        import capo_bedrock_agent_runtime.types.flow_trace_node_input_event
-
-        return {
-            "nodeInputTrace": capo_bedrock_agent_runtime.types.flow_trace_node_input_event.serialize_json(
-                value["nodeInputTrace"]
-            )
-        }
-    elif "nodeOutputTrace" in value:
-        import capo_bedrock_agent_runtime.types.flow_trace_node_output_event
-
-        return {
-            "nodeOutputTrace": capo_bedrock_agent_runtime.types.flow_trace_node_output_event.serialize_json(
-                value["nodeOutputTrace"]
-            )
-        }
-    elif "conditionNodeResultTrace" in value:
-        import capo_bedrock_agent_runtime.types.flow_trace_condition_node_result_event
-
-        return {
-            "conditionNodeResultTrace": capo_bedrock_agent_runtime.types.flow_trace_condition_node_result_event.serialize_json(
-                value["conditionNodeResultTrace"]
-            )
-        }
-    elif "nodeActionTrace" in value:
-        import capo_bedrock_agent_runtime.types.flow_trace_node_action_event
-
-        return {
-            "nodeActionTrace": capo_bedrock_agent_runtime.types.flow_trace_node_action_event.serialize_json(
-                value["nodeActionTrace"]
-            )
-        }
-    elif "nodeDependencyTrace" in value:
-        import capo_bedrock_agent_runtime.types.flow_trace_dependency_event
-
-        return {
-            "nodeDependencyTrace": capo_bedrock_agent_runtime.types.flow_trace_dependency_event.serialize_json(
-                value["nodeDependencyTrace"]
-            )
-        }
-    else:
-        raise SerializationError("FlowTrace: no variant present")
-
-
 def deserialize_json(data: dict) -> FlowTrace:
     if data.get("nodeInputTrace") is not None:
         import capo_bedrock_agent_runtime.types.flow_trace_node_input_event

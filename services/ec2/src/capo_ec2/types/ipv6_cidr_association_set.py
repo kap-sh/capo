@@ -13,19 +13,6 @@ Ipv6CidrAssociationSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: Ipv6CidrAssociationSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.ipv6_cidr_association
-
-        capo_ec2.types.ipv6_cidr_association.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> Ipv6CidrAssociationSet:
     import capo_ec2.types.ipv6_cidr_association
 

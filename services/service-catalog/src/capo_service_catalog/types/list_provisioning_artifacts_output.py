@@ -19,21 +19,6 @@ class ListProvisioningArtifactsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProvisioningArtifactsOutput) -> dict:
-    out: dict = {}
-    if "provisioning_artifact_details" in value:
-        import capo_service_catalog.types.provisioning_artifact_details
-
-        out["ProvisioningArtifactDetails"] = (
-            capo_service_catalog.types.provisioning_artifact_details.serialize_aws_json_1_1(
-                value["provisioning_artifact_details"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListProvisioningArtifactsOutput:
     out: ListProvisioningArtifactsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningArtifactDetails") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListProvisioningArtifactsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProvisioningArtifactsOutput) -> dict:
-    out: dict = {}
-    if "provisioning_artifact_details" in value:
-        import capo_service_catalog.types.provisioning_artifact_details
-
-        out["ProvisioningArtifactDetails"] = (
-            capo_service_catalog.types.provisioning_artifact_details.serialize_cbor(
-                value["provisioning_artifact_details"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListProvisioningArtifactsOutput:
     out: ListProvisioningArtifactsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningArtifactDetails") is not None:

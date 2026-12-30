@@ -51,41 +51,6 @@ def serialize_json(value: RegisterIdentityProviderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegisterIdentityProviderRequest:
-    out: RegisterIdentityProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityProvider") is not None:
-        import capo_license_manager_user_subscriptions.types.identity_provider
-
-        out["identity_provider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.deserialize_json(
-                data["IdentityProvider"]
-            )
-        )
-    else:
-        out["identity_provider"] = {"$unknown": {"name": ""}}
-    if data.get("Product") is not None:
-        out["product"] = data["Product"]
-    else:
-        out["product"] = ""
-    if data.get("Settings") is not None:
-        import capo_license_manager_user_subscriptions.types.settings
-
-        out["settings"] = (
-            capo_license_manager_user_subscriptions.types.settings.deserialize_json(
-                data["Settings"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_license_manager_user_subscriptions.types.tags
-
-        out["tags"] = (
-            capo_license_manager_user_subscriptions.types.tags.deserialize_json(
-                data["Tags"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RegisterIdentityProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

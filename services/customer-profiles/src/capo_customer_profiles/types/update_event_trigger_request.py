@@ -76,49 +76,6 @@ def serialize_json(value: UpdateEventTriggerRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateEventTriggerRequest:
-    out: UpdateEventTriggerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("EventTriggerName") is not None:
-        out["event_trigger_name"] = data["EventTriggerName"]
-    else:
-        out["event_trigger_name"] = ""
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EventTriggerConditions") is not None:
-        import capo_customer_profiles.types.event_trigger_conditions
-
-        out["event_trigger_conditions"] = (
-            capo_customer_profiles.types.event_trigger_conditions.deserialize_json(
-                data["EventTriggerConditions"]
-            )
-        )
-    if data.get("SegmentFilter") is not None:
-        out["segment_filter"] = data["SegmentFilter"]
-    if data.get("IntentFilterDefinition") is not None:
-        import capo_customer_profiles.types.intent_filter_definition
-
-        out["intent_filter_definition"] = (
-            capo_customer_profiles.types.intent_filter_definition.deserialize_json(
-                data["IntentFilterDefinition"]
-            )
-        )
-    if data.get("EventTriggerLimits") is not None:
-        import capo_customer_profiles.types.event_trigger_limits
-
-        out["event_trigger_limits"] = (
-            capo_customer_profiles.types.event_trigger_limits.deserialize_json(
-                data["EventTriggerLimits"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateEventTriggerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

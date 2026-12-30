@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_amplifygen3.errors import DeserializationError, SerializationError
+from capo_amplifygen3.errors import SerializationError
 from capo_amplifygen3.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,23 +36,3 @@ def serialize_json(value: EnvironmentSourceConfigRequest) -> dict:
         }
     else:
         raise SerializationError("EnvironmentSourceConfigRequest: no variant present")
-
-
-def deserialize_json(data: dict) -> EnvironmentSourceConfigRequest:
-    if data.get("GitSource") is not None:
-        import capo_amplifygen3.types.environment_git_source_request
-
-        return {
-            "GitSource": capo_amplifygen3.types.environment_git_source_request.deserialize_json(
-                data["GitSource"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "EnvironmentSourceConfigRequest: no recognized variant key"
-        )

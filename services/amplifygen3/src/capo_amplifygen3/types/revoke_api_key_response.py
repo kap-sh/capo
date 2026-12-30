@@ -17,17 +17,6 @@ class RevokeApiKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeApiKeyResponse) -> dict:
-    out: dict = {}
-    out["ApiKeyId"] = value["api_key_id"]
-    import capo_amplifygen3.types.api_key_status
-
-    out["Status"] = capo_amplifygen3.types.api_key_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RevokeApiKeyResponse:
     out: RevokeApiKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApiKeyId") is not None:

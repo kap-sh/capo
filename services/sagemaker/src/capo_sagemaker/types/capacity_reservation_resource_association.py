@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_sagemaker.errors import DeserializationError, SerializationError
+from capo_sagemaker.errors import DeserializationError
 from capo_sagemaker.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,33 +30,6 @@ CapacityReservationResourceAssociation: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityReservationResourceAssociation) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"CapacityReservationResourceAssociation: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "HyperPodClusters" in value:
-        import capo_sagemaker.types.capacity_reservation_hyper_pod_clusters_association
-
-        return {
-            "HyperPodClusters": capo_sagemaker.types.capacity_reservation_hyper_pod_clusters_association.serialize_aws_json_1_1(
-                value["HyperPodClusters"]
-            )
-        }
-    elif "Endpoints" in value:
-        import capo_sagemaker.types.capacity_reservation_endpoints_association
-
-        return {
-            "Endpoints": capo_sagemaker.types.capacity_reservation_endpoints_association.serialize_aws_json_1_1(
-                value["Endpoints"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "CapacityReservationResourceAssociation: no variant present"
-        )
-
-
 def deserialize_aws_json_1_1(data: dict) -> CapacityReservationResourceAssociation:
     if data.get("HyperPodClusters") is not None:
         import capo_sagemaker.types.capacity_reservation_hyper_pod_clusters_association

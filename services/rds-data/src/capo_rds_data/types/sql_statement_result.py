@@ -17,18 +17,6 @@ class SqlStatementResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SqlStatementResult) -> dict:
-    out: dict = {}
-    if "result_frame" in value:
-        import capo_rds_data.types.result_frame
-
-        out["resultFrame"] = capo_rds_data.types.result_frame.serialize_json(
-            value["result_frame"]
-        )
-    out["numberOfRecordsUpdated"] = value.get("number_of_records_updated", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> SqlStatementResult:
     out: SqlStatementResult = {}  # type: ignore[typeddict-item]
     if data.get("resultFrame") is not None:

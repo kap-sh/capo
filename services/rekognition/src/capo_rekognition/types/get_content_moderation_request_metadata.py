@@ -21,27 +21,6 @@ class GetContentModerationRequestMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContentModerationRequestMetadata) -> dict:
-    out: dict = {}
-    if "sort_by" in value:
-        import capo_rekognition.types.content_moderation_sort_by
-
-        out["SortBy"] = (
-            capo_rekognition.types.content_moderation_sort_by.serialize_aws_json_1_1(
-                value["sort_by"]
-            )
-        )
-    if "aggregate_by" in value:
-        import capo_rekognition.types.content_moderation_aggregate_by
-
-        out["AggregateBy"] = (
-            capo_rekognition.types.content_moderation_aggregate_by.serialize_aws_json_1_1(
-                value["aggregate_by"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContentModerationRequestMetadata:
     out: GetContentModerationRequestMetadata = {}  # type: ignore[typeddict-item]
     if data.get("SortBy") is not None:

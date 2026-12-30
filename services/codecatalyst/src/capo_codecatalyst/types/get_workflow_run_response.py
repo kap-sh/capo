@@ -36,40 +36,6 @@ class GetWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkflowRunResponse) -> dict:
-    out: dict = {}
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["id"] = value["id"]
-    out["workflowId"] = value["workflow_id"]
-    out["status"] = value["status"]
-    if "status_reasons" in value:
-        import capo_codecatalyst.types.workflow_run_status_reasons
-
-        out["statusReasons"] = (
-            capo_codecatalyst.types.workflow_run_status_reasons.serialize_json(
-                value["status_reasons"]
-            )
-        )
-    import capo_codecatalyst._protocol.serialize
-
-    out["startTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-        value["start_time"]
-    )
-    if "end_time" in value:
-        import capo_codecatalyst._protocol.serialize
-
-        out["endTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-            value["end_time"]
-        )
-    import capo_codecatalyst._protocol.serialize
-
-    out["lastUpdatedTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-        value["last_updated_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkflowRunResponse:
     out: GetWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:

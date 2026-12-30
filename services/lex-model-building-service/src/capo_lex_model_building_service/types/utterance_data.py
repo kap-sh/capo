@@ -30,33 +30,6 @@ class UtteranceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceData) -> dict:
-    out: dict = {}
-    if "utterance_string" in value:
-        out["utteranceString"] = value["utterance_string"]
-    if "count" in value:
-        out["count"] = value["count"]
-    if "distinct_users" in value:
-        out["distinctUsers"] = value["distinct_users"]
-    if "first_uttered_date" in value:
-        import capo_lex_model_building_service.types.timestamp
-
-        out["firstUtteredDate"] = (
-            capo_lex_model_building_service.types.timestamp.serialize_json(
-                value["first_uttered_date"]
-            )
-        )
-    if "last_uttered_date" in value:
-        import capo_lex_model_building_service.types.timestamp
-
-        out["lastUtteredDate"] = (
-            capo_lex_model_building_service.types.timestamp.serialize_json(
-                value["last_uttered_date"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UtteranceData:
     out: UtteranceData = {}  # type: ignore[typeddict-item]
     if data.get("utteranceString") is not None:

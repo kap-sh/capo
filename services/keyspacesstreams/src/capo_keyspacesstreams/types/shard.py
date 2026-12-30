@@ -24,29 +24,6 @@ class Shard(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Shard) -> dict:
-    out: dict = {}
-    if "shard_id" in value:
-        out["shardId"] = value["shard_id"]
-    if "sequence_number_range" in value:
-        import capo_keyspacesstreams.types.sequence_number_range
-
-        out["sequenceNumberRange"] = (
-            capo_keyspacesstreams.types.sequence_number_range.serialize_aws_json_1_0(
-                value["sequence_number_range"]
-            )
-        )
-    if "parent_shard_ids" in value:
-        import capo_keyspacesstreams.types.shard_id_list
-
-        out["parentShardIds"] = (
-            capo_keyspacesstreams.types.shard_id_list.serialize_aws_json_1_0(
-                value["parent_shard_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Shard:
     out: Shard = {}  # type: ignore[typeddict-item]
     if data.get("shardId") is not None:

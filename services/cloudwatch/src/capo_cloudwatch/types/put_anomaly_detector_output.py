@@ -18,13 +18,6 @@ class PutAnomalyDetectorOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutAnomalyDetectorOutput) -> dict:
-    out: dict = {}
-    if "anomaly_detector_id" in value:
-        out["AnomalyDetectorId"] = value["anomaly_detector_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutAnomalyDetectorOutput:
     out: PutAnomalyDetectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyDetectorId") is not None:
@@ -33,16 +26,6 @@ def deserialize_aws_json_1_0(data: dict) -> PutAnomalyDetectorOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PutAnomalyDetectorOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "anomaly_detector_id" in value:
-        pairs.append(
-            (f"{key_prefix}AnomalyDetectorId", str(value["anomaly_detector_id"]))
-        )
-
-
 def deserialize_query(el: Element) -> PutAnomalyDetectorOutput:
     out: PutAnomalyDetectorOutput = {}  # type: ignore[typeddict-item]
     child_anomaly_detector_id = el.find("AnomalyDetectorId")
@@ -52,13 +35,6 @@ def deserialize_query(el: Element) -> PutAnomalyDetectorOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutAnomalyDetectorOutput) -> dict:
-    out: dict = {}
-    if "anomaly_detector_id" in value:
-        out["AnomalyDetectorId"] = value["anomaly_detector_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutAnomalyDetectorOutput:
     out: PutAnomalyDetectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyDetectorId") is not None:

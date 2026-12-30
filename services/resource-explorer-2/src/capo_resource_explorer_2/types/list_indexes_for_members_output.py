@@ -18,21 +18,6 @@ class ListIndexesForMembersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIndexesForMembersOutput) -> dict:
-    out: dict = {}
-    if "indexes" in value:
-        import capo_resource_explorer_2.types.member_index_list
-
-        out["Indexes"] = (
-            capo_resource_explorer_2.types.member_index_list.serialize_json(
-                value["indexes"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIndexesForMembersOutput:
     out: ListIndexesForMembersOutput = {}  # type: ignore[typeddict-item]
     if data.get("Indexes") is not None:

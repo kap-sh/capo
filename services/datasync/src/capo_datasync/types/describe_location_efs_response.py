@@ -37,39 +37,6 @@ class DescribeLocationEfsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLocationEfsResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "ec2_config" in value:
-        import capo_datasync.types.ec2_config
-
-        out["Ec2Config"] = capo_datasync.types.ec2_config.serialize_aws_json_1_1(
-            value["ec2_config"]
-        )
-    if "creation_time" in value:
-        import capo_datasync.types.time
-
-        out["CreationTime"] = capo_datasync.types.time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "access_point_arn" in value:
-        out["AccessPointArn"] = value["access_point_arn"]
-    if "file_system_access_role_arn" in value:
-        out["FileSystemAccessRoleArn"] = value["file_system_access_role_arn"]
-    if "in_transit_encryption" in value:
-        import capo_datasync.types.efs_in_transit_encryption
-
-        out["InTransitEncryption"] = (
-            capo_datasync.types.efs_in_transit_encryption.serialize_aws_json_1_1(
-                value["in_transit_encryption"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeLocationEfsResponse:
     out: DescribeLocationEfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
@@ -104,39 +71,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationEfsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeLocationEfsResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "ec2_config" in value:
-        import capo_datasync.types.ec2_config
-
-        out["Ec2Config"] = capo_datasync.types.ec2_config.serialize_cbor(
-            value["ec2_config"]
-        )
-    if "creation_time" in value:
-        import capo_datasync.types.time
-
-        out["CreationTime"] = capo_datasync.types.time.serialize_cbor(
-            value["creation_time"]
-        )
-    if "access_point_arn" in value:
-        out["AccessPointArn"] = value["access_point_arn"]
-    if "file_system_access_role_arn" in value:
-        out["FileSystemAccessRoleArn"] = value["file_system_access_role_arn"]
-    if "in_transit_encryption" in value:
-        import capo_datasync.types.efs_in_transit_encryption
-
-        out["InTransitEncryption"] = (
-            capo_datasync.types.efs_in_transit_encryption.serialize_cbor(
-                value["in_transit_encryption"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeLocationEfsResponse:
     out: DescribeLocationEfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:

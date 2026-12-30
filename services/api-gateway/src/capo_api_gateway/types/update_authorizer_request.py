@@ -32,24 +32,3 @@ def serialize_json(value: UpdateAuthorizerRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAuthorizerRequest:
-    out: UpdateAuthorizerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("authorizerId") is not None:
-        out["authorizer_id"] = data["authorizerId"]
-    else:
-        out["authorizer_id"] = ""
-    if data.get("patchOperations") is not None:
-        import capo_api_gateway.types.list_of_patch_operation
-
-        out["patch_operations"] = (
-            capo_api_gateway.types.list_of_patch_operation.deserialize_json(
-                data["patchOperations"]
-            )
-        )
-    return out

@@ -17,12 +17,3 @@ class GetSupplyChainPolicyExceptionRequest(TypedDict, closed=True):
 def serialize_json(value: GetSupplyChainPolicyExceptionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSupplyChainPolicyExceptionRequest:
-    out: GetSupplyChainPolicyExceptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

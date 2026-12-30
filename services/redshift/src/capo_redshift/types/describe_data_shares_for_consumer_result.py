@@ -19,22 +19,6 @@ class DescribeDataSharesForConsumerResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDataSharesForConsumerResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "data_shares" in value:
-        import capo_redshift.types.data_share_list
-
-        capo_redshift.types.data_share_list.serialize_query(
-            value["data_shares"], pairs, f"{key_prefix}DataShares"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeDataSharesForConsumerResult:
     out: DescribeDataSharesForConsumerResult = {}  # type: ignore[typeddict-item]
     child_data_shares = el.find("DataShares")

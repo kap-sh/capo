@@ -21,27 +21,6 @@ class SlotResolutionTestResultItemCounts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotResolutionTestResultItemCounts) -> dict:
-    out: dict = {}
-    out["totalResultCount"] = value["total_result_count"]
-    if "speech_transcription_result_counts" in value:
-        import capo_lex_models_v2.types.test_result_match_status_count_map
-
-        out["speechTranscriptionResultCounts"] = (
-            capo_lex_models_v2.types.test_result_match_status_count_map.serialize_json(
-                value["speech_transcription_result_counts"]
-            )
-        )
-    import capo_lex_models_v2.types.test_result_match_status_count_map
-
-    out["slotMatchResultCounts"] = (
-        capo_lex_models_v2.types.test_result_match_status_count_map.serialize_json(
-            value["slot_match_result_counts"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SlotResolutionTestResultItemCounts:
     out: SlotResolutionTestResultItemCounts = {}  # type: ignore[typeddict-item]
     if data.get("totalResultCount") is not None:

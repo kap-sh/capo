@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteRetentionConfigurationRequest) -> dict:
     out: dict = {}
     out["RetentionConfigurationName"] = value["retention_configuration_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteRetentionConfigurationRequest:
-    out: DeleteRetentionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RetentionConfigurationName") is not None:
-        out["retention_configuration_name"] = data["RetentionConfigurationName"]
-    else:
-        out["retention_configuration_name"] = ""
-    return out

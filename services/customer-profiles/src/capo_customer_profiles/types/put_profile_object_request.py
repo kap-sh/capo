@@ -27,23 +27,6 @@ def serialize_json(value: PutProfileObjectRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutProfileObjectRequest:
-    out: PutProfileObjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    else:
-        out["object_type_name"] = ""
-    if data.get("Object") is not None:
-        out["object"] = data["Object"]
-    else:
-        out["object"] = ""
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out
-
-
 def redact_sensitive(value: PutProfileObjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "object" in value:

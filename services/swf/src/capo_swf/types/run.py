@@ -14,13 +14,6 @@ class Run(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Run) -> dict:
-    out: dict = {}
-    if "run_id" in value:
-        out["runId"] = value["run_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Run:
     out: Run = {}  # type: ignore[typeddict-item]
     if data.get("runId") is not None:

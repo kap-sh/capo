@@ -65,62 +65,6 @@ class GetOntologyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetOntologyResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["version"] = value["version"]
-    if "template" in value:
-        out["template"] = value["template"]
-    if "created_at" in value:
-        import capo_context.types._prelude.timestamp
-
-        out["createdAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "published_at" in value:
-        import capo_context.types._prelude.timestamp
-
-        out["publishedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-            value["published_at"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "derivation_version" in value:
-        out["derivationVersion"] = value["derivation_version"]
-    out["id"] = value["id"]
-    import capo_context.types.ontology_status
-
-    out["status"] = capo_context.types.ontology_status.serialize_cbor(value["status"])
-    import capo_context.types._prelude.timestamp
-
-    out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "ontology_induction_id" in value:
-        out["ontologyInductionId"] = value["ontology_induction_id"]
-    if "source" in value:
-        out["source"] = value["source"]
-    if "source_format" in value:
-        import capo_context.types.ontology_source_format
-
-        out["sourceFormat"] = capo_context.types.ontology_source_format.serialize_cbor(
-            value["source_format"]
-        )
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "validation_issues" in value:
-        import capo_context.types.ontology_validation_issues
-
-        out["validationIssues"] = (
-            capo_context.types.ontology_validation_issues.serialize_cbor(
-                value["validation_issues"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetOntologyResponse:
     out: GetOntologyResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

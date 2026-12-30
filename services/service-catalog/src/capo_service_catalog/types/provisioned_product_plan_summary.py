@@ -33,29 +33,6 @@ class ProvisionedProductPlanSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisionedProductPlanSummary) -> dict:
-    out: dict = {}
-    if "plan_name" in value:
-        out["PlanName"] = value["plan_name"]
-    if "plan_id" in value:
-        out["PlanId"] = value["plan_id"]
-    if "provision_product_id" in value:
-        out["ProvisionProductId"] = value["provision_product_id"]
-    if "provision_product_name" in value:
-        out["ProvisionProductName"] = value["provision_product_name"]
-    if "plan_type" in value:
-        import capo_service_catalog.types.provisioned_product_plan_type
-
-        out["PlanType"] = (
-            capo_service_catalog.types.provisioned_product_plan_type.serialize_aws_json_1_1(
-                value["plan_type"]
-            )
-        )
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanSummary:
     out: ProvisionedProductPlanSummary = {}  # type: ignore[typeddict-item]
     if data.get("PlanName") is not None:
@@ -80,29 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisionedProductPlanSummary) -> dict:
-    out: dict = {}
-    if "plan_name" in value:
-        out["PlanName"] = value["plan_name"]
-    if "plan_id" in value:
-        out["PlanId"] = value["plan_id"]
-    if "provision_product_id" in value:
-        out["ProvisionProductId"] = value["provision_product_id"]
-    if "provision_product_name" in value:
-        out["ProvisionProductName"] = value["provision_product_name"]
-    if "plan_type" in value:
-        import capo_service_catalog.types.provisioned_product_plan_type
-
-        out["PlanType"] = (
-            capo_service_catalog.types.provisioned_product_plan_type.serialize_cbor(
-                value["plan_type"]
-            )
-        )
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProvisionedProductPlanSummary:
     out: ProvisionedProductPlanSummary = {}  # type: ignore[typeddict-item]
     if data.get("PlanName") is not None:

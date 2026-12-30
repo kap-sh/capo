@@ -17,13 +17,6 @@ class XssMatchSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: XssMatchSetSummary) -> dict:
-    out: dict = {}
-    out["XssMatchSetId"] = value["xss_match_set_id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> XssMatchSetSummary:
     out: XssMatchSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("XssMatchSetId") is not None:

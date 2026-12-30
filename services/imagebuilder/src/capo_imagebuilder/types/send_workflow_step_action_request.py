@@ -43,37 +43,3 @@ def serialize_json(value: SendWorkflowStepActionRequest) -> dict:
         out["reason"] = value["reason"]
     out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> SendWorkflowStepActionRequest:
-    out: SendWorkflowStepActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("stepExecutionId") is not None:
-        out["step_execution_id"] = data["stepExecutionId"]
-    else:
-        out["step_execution_id"] = ""
-    if data.get("imageBuildVersionArn") is not None:
-        out["image_build_version_arn"] = data["imageBuildVersionArn"]
-    else:
-        out["image_build_version_arn"] = ""
-    if data.get("action") is not None:
-        import capo_imagebuilder.types.workflow_step_action_type
-
-        out["action"] = (
-            capo_imagebuilder.types.workflow_step_action_type.deserialize_json(
-                data["action"]
-            )
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_imagebuilder.types.workflow_step_action_type.WorkflowStepActionType",
-            "",
-        )
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    return out

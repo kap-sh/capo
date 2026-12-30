@@ -16,19 +16,6 @@ class AssociateConnectionsToResiliencyGroupResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateConnectionsToResiliencyGroupResult) -> dict:
-    out: dict = {}
-    if "resiliency_group_associations" in value:
-        import capo_direct_connect.types.resiliency_group_association_list
-
-        out["resiliencyGroupAssociations"] = (
-            capo_direct_connect.types.resiliency_group_association_list.serialize_aws_json_1_1(
-                value["resiliency_group_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociateConnectionsToResiliencyGroupResult:
     out: AssociateConnectionsToResiliencyGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("resiliencyGroupAssociations") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateConnectionsToResiliencyGrou
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateConnectionsToResiliencyGroupResult) -> dict:
-    out: dict = {}
-    if "resiliency_group_associations" in value:
-        import capo_direct_connect.types.resiliency_group_association_list
-
-        out["resiliencyGroupAssociations"] = (
-            capo_direct_connect.types.resiliency_group_association_list.serialize_cbor(
-                value["resiliency_group_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssociateConnectionsToResiliencyGroupResult:
     out: AssociateConnectionsToResiliencyGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("resiliencyGroupAssociations") is not None:

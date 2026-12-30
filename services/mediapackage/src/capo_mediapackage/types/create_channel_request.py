@@ -29,16 +29,3 @@ def serialize_json(value: CreateChannelRequest) -> dict:
 
         out["tags"] = capo_mediapackage.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateChannelRequest:
-    out: CreateChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("tags") is not None:
-        import capo_mediapackage.types.tags
-
-        out["tags"] = capo_mediapackage.types.tags.deserialize_json(data["tags"])
-    return out

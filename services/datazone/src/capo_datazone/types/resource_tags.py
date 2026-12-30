@@ -9,15 +9,6 @@ ResourceTags: TypeAlias = list["capo_datazone.types.resource_tag.ResourceTag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTags) -> list:
-    import capo_datazone.types.resource_tag
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.resource_tag.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ResourceTags:
     import capo_datazone.types.resource_tag
 

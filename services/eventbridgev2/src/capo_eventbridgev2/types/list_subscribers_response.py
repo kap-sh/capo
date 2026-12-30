@@ -19,21 +19,6 @@ class ListSubscribersResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSubscribersResponse) -> dict:
-    out: dict = {}
-    if "subscribers" in value:
-        import capo_eventbridgev2.types.subscriber_summary_list
-
-        out["Subscribers"] = (
-            capo_eventbridgev2.types.subscriber_summary_list.serialize_cbor(
-                value["subscribers"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListSubscribersResponse:
     out: ListSubscribersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Subscribers") is not None:

@@ -16,13 +16,6 @@ class AssociateOpsItemRelatedItemResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateOpsItemRelatedItemResponse) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociateOpsItemRelatedItemResponse:
     out: AssociateOpsItemRelatedItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:

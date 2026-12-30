@@ -11,15 +11,6 @@ DefaultDetections: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultDetections) -> list:
-    import capo_macie2.types.default_detection
-
-    out: list = []
-    for item in value:
-        out.append(capo_macie2.types.default_detection.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DefaultDetections:
     import capo_macie2.types.default_detection
 

@@ -18,12 +18,3 @@ def serialize_json(value: GetEmailAddressInsightsRequest) -> dict:
     out: dict = {}
     out["EmailAddress"] = value["email_address"]
     return out
-
-
-def deserialize_json(data: dict) -> GetEmailAddressInsightsRequest:
-    out: GetEmailAddressInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailAddress") is not None:
-        out["email_address"] = data["EmailAddress"]
-    else:
-        out["email_address"] = ""
-    return out

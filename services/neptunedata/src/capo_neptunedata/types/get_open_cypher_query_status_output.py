@@ -20,21 +20,6 @@ class GetOpenCypherQueryStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOpenCypherQueryStatusOutput) -> dict:
-    out: dict = {}
-    if "query_id" in value:
-        out["queryId"] = value["query_id"]
-    if "query_string" in value:
-        out["queryString"] = value["query_string"]
-    if "query_eval_stats" in value:
-        import capo_neptunedata.types.query_eval_stats
-
-        out["queryEvalStats"] = capo_neptunedata.types.query_eval_stats.serialize_json(
-            value["query_eval_stats"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetOpenCypherQueryStatusOutput:
     out: GetOpenCypherQueryStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:

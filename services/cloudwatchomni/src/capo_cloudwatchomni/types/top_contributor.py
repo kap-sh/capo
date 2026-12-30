@@ -21,17 +21,6 @@ class TopContributor(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TopContributor) -> dict:
-    out: dict = {}
-    if "dimension" in value:
-        out["dimension"] = value["dimension"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "share" in value:
-        out["share"] = value["share"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TopContributor:
     out: TopContributor = {}  # type: ignore[typeddict-item]
     if data.get("dimension") is not None:

@@ -14,15 +14,6 @@ class DescribePromptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePromptResponse) -> dict:
-    out: dict = {}
-    if "prompt" in value:
-        import capo_connect.types.prompt
-
-        out["Prompt"] = capo_connect.types.prompt.serialize_json(value["prompt"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePromptResponse:
     out: DescribePromptResponse = {}  # type: ignore[typeddict-item]
     if data.get("Prompt") is not None:

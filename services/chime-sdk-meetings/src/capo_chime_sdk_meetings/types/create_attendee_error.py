@@ -21,17 +21,6 @@ class CreateAttendeeError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAttendeeError) -> dict:
-    out: dict = {}
-    if "external_user_id" in value:
-        out["ExternalUserId"] = value["external_user_id"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAttendeeError:
     out: CreateAttendeeError = {}  # type: ignore[typeddict-item]
     if data.get("ExternalUserId") is not None:

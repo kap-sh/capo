@@ -17,19 +17,6 @@ class GetInsightEventsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInsightEventsResult) -> dict:
-    out: dict = {}
-    if "insight_events" in value:
-        import capo_xray.types.insight_event_list
-
-        out["InsightEvents"] = capo_xray.types.insight_event_list.serialize_json(
-            value["insight_events"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetInsightEventsResult:
     out: GetInsightEventsResult = {}  # type: ignore[typeddict-item]
     if data.get("InsightEvents") is not None:

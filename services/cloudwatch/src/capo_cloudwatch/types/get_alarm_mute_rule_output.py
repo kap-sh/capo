@@ -43,57 +43,6 @@ class GetAlarmMuteRuleOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAlarmMuteRuleOutput) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "alarm_mute_rule_arn" in value:
-        out["AlarmMuteRuleArn"] = value["alarm_mute_rule_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "rule" in value:
-        import capo_cloudwatch.types.rule
-
-        out["Rule"] = capo_cloudwatch.types.rule.serialize_aws_json_1_0(value["rule"])
-    if "mute_targets" in value:
-        import capo_cloudwatch.types.mute_targets
-
-        out["MuteTargets"] = capo_cloudwatch.types.mute_targets.serialize_aws_json_1_0(
-            value["mute_targets"]
-        )
-    if "start_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["StartDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["start_date"]
-        )
-    if "expire_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["ExpireDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["expire_date"]
-        )
-    if "status" in value:
-        import capo_cloudwatch.types.alarm_mute_rule_status
-
-        out["Status"] = (
-            capo_cloudwatch.types.alarm_mute_rule_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "mute_type" in value:
-        out["MuteType"] = value["mute_type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAlarmMuteRuleOutput:
     out: GetAlarmMuteRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -148,58 +97,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetAlarmMuteRuleOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetAlarmMuteRuleOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "alarm_mute_rule_arn" in value:
-        pairs.append(
-            (f"{key_prefix}AlarmMuteRuleArn", str(value["alarm_mute_rule_arn"]))
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "rule" in value:
-        import capo_cloudwatch.types.rule
-
-        capo_cloudwatch.types.rule.serialize_query(
-            value["rule"], pairs, f"{key_prefix}Rule"
-        )
-    if "mute_targets" in value:
-        import capo_cloudwatch.types.mute_targets
-
-        capo_cloudwatch.types.mute_targets.serialize_query(
-            value["mute_targets"], pairs, f"{key_prefix}MuteTargets"
-        )
-    if "start_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["start_date"], pairs, f"{key_prefix}StartDate"
-        )
-    if "expire_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["expire_date"], pairs, f"{key_prefix}ExpireDate"
-        )
-    if "status" in value:
-        import capo_cloudwatch.types.alarm_mute_rule_status
-
-        capo_cloudwatch.types.alarm_mute_rule_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "last_updated_timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["last_updated_timestamp"], pairs, f"{key_prefix}LastUpdatedTimestamp"
-        )
-    if "mute_type" in value:
-        pairs.append((f"{key_prefix}MuteType", str(value["mute_type"])))
-
-
 def deserialize_query(el: Element) -> GetAlarmMuteRuleOutput:
     out: GetAlarmMuteRuleOutput = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
@@ -260,53 +157,6 @@ def deserialize_query(el: Element) -> GetAlarmMuteRuleOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAlarmMuteRuleOutput) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "alarm_mute_rule_arn" in value:
-        out["AlarmMuteRuleArn"] = value["alarm_mute_rule_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "rule" in value:
-        import capo_cloudwatch.types.rule
-
-        out["Rule"] = capo_cloudwatch.types.rule.serialize_cbor(value["rule"])
-    if "mute_targets" in value:
-        import capo_cloudwatch.types.mute_targets
-
-        out["MuteTargets"] = capo_cloudwatch.types.mute_targets.serialize_cbor(
-            value["mute_targets"]
-        )
-    if "start_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["StartDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["start_date"]
-        )
-    if "expire_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["ExpireDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["expire_date"]
-        )
-    if "status" in value:
-        import capo_cloudwatch.types.alarm_mute_rule_status
-
-        out["Status"] = capo_cloudwatch.types.alarm_mute_rule_status.serialize_cbor(
-            value["status"]
-        )
-    if "last_updated_timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["LastUpdatedTimestamp"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["last_updated_timestamp"]
-        )
-    if "mute_type" in value:
-        out["MuteType"] = value["mute_type"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAlarmMuteRuleOutput:
     out: GetAlarmMuteRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

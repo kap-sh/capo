@@ -21,20 +21,6 @@ class CreateTrafficMirrorSessionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateTrafficMirrorSessionResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "traffic_mirror_session" in value:
-        import capo_ec2.types.traffic_mirror_session
-
-        capo_ec2.types.traffic_mirror_session.serialize_ec2_query(
-            value["traffic_mirror_session"], pairs, f"{key_prefix}TrafficMirrorSession"
-        )
-    if "client_token" in value:
-        pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> CreateTrafficMirrorSessionResult:
     out: CreateTrafficMirrorSessionResult = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_session = el.find("trafficMirrorSession")

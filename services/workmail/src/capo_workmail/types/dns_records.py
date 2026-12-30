@@ -9,15 +9,6 @@ DnsRecords: TypeAlias = list["capo_workmail.types.dns_record.DnsRecord"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsRecords) -> list:
-    import capo_workmail.types.dns_record
-
-    out: list = []
-    for item in value:
-        out.append(capo_workmail.types.dns_record.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DnsRecords:
     import capo_workmail.types.dns_record
 

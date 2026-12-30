@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetConnectionStatusRequest) -> dict:
     out: dict = {}
     out["Target"] = value["target"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetConnectionStatusRequest:
-    out: GetConnectionStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Target") is not None:
-        out["target"] = data["Target"]
-    else:
-        out["target"] = ""
-    return out

@@ -29,29 +29,6 @@ class AwsEnrichmentCustomerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsEnrichmentCustomerSummary) -> dict:
-    out: dict = {}
-    if "industry" in value:
-        out["Industry"] = value["industry"]
-    if "account_planning_qualification" in value:
-        out["AccountPlanningQualification"] = value["account_planning_qualification"]
-    if "eligible_programs" in value:
-        import capo_partnercentral_selling.types.eligible_program_list
-
-        out["EligiblePrograms"] = (
-            capo_partnercentral_selling.types.eligible_program_list.serialize_aws_json_1_0(
-                value["eligible_programs"]
-            )
-        )
-    if "geo" in value:
-        out["Geo"] = value["geo"]
-    if "country" in value:
-        out["Country"] = value["country"]
-    if "segment" in value:
-        out["Segment"] = value["segment"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsEnrichmentCustomerSummary:
     out: AwsEnrichmentCustomerSummary = {}  # type: ignore[typeddict-item]
     if data.get("Industry") is not None:

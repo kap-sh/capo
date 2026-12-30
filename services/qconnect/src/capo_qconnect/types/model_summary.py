@@ -43,43 +43,6 @@ class ModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelSummary) -> dict:
-    out: dict = {}
-    out["modelId"] = value["model_id"]
-    out["displayName"] = value["display_name"]
-    if "cross_region_status" in value:
-        out["crossRegionStatus"] = value["cross_region_status"]
-    if "supports_prompt_caching" in value:
-        out["supportsPromptCaching"] = value["supports_prompt_caching"]
-    if "supported_ai_prompt_types" in value:
-        import capo_qconnect.types.ai_prompt_type_list
-
-        out["supportedAIPromptTypes"] = (
-            capo_qconnect.types.ai_prompt_type_list.serialize_json(
-                value["supported_ai_prompt_types"]
-            )
-        )
-    if "model_lifecycle" in value:
-        out["modelLifecycle"] = value["model_lifecycle"]
-    if "legacy_timestamp" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["legacyTimestamp"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-            value["legacy_timestamp"]
-        )
-    if "end_of_life_timestamp" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["endOfLifeTimestamp"] = (
-            capo_qconnect.types._prelude.timestamp.serialize_json(
-                value["end_of_life_timestamp"]
-            )
-        )
-    if "global_resiliency_status" in value:
-        out["globalResiliencyStatus"] = value["global_resiliency_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelSummary:
     out: ModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:

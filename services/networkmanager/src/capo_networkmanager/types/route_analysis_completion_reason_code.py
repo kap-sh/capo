@@ -18,9 +18,5 @@ RouteAnalysisCompletionReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAnalysisCompletionReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteAnalysisCompletionReasonCode:
     return cast(RouteAnalysisCompletionReasonCode, data)

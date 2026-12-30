@@ -34,31 +34,6 @@ def serialize_aws_json_1_1(value: TagResourcesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TagResourcesInput:
-    out: TagResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARNList") is not None:
-        import capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag
-
-        out["resource_arn_list"] = (
-            capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag.deserialize_aws_json_1_1(
-                data["ResourceARNList"]
-            )
-        )
-    else:
-        out["resource_arn_list"] = []
-    if data.get("Tags") is not None:
-        import capo_resource_groups_tagging_api.types.tag_map
-
-        out["tags"] = (
-            capo_resource_groups_tagging_api.types.tag_map.deserialize_aws_json_1_1(
-                data["Tags"]
-            )
-        )
-    else:
-        out["tags"] = {}
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TagResourcesInput) -> dict:
     out: dict = {}
@@ -74,27 +49,4 @@ def serialize_cbor(value: TagResourcesInput) -> dict:
     out["Tags"] = capo_resource_groups_tagging_api.types.tag_map.serialize_cbor(
         value["tags"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> TagResourcesInput:
-    out: TagResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARNList") is not None:
-        import capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag
-
-        out["resource_arn_list"] = (
-            capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag.deserialize_cbor(
-                data["ResourceARNList"]
-            )
-        )
-    else:
-        out["resource_arn_list"] = []
-    if data.get("Tags") is not None:
-        import capo_resource_groups_tagging_api.types.tag_map
-
-        out["tags"] = capo_resource_groups_tagging_api.types.tag_map.deserialize_cbor(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = {}
     return out

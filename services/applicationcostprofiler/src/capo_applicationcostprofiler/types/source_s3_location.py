@@ -35,24 +35,3 @@ def serialize_json(value: SourceS3Location) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SourceS3Location:
-    out: SourceS3Location = {}  # type: ignore[typeddict-item]
-    if data.get("bucket") is not None:
-        out["bucket"] = data["bucket"]
-    else:
-        out["bucket"] = ""
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("region") is not None:
-        import capo_applicationcostprofiler.types.s3_bucket_region
-
-        out["region"] = (
-            capo_applicationcostprofiler.types.s3_bucket_region.deserialize_json(
-                data["region"]
-            )
-        )
-    return out

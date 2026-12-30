@@ -17,13 +17,6 @@ class ArchiveMetricResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveMetricResponse) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["metricId"] = value["metric_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ArchiveMetricResponse:
     out: ArchiveMetricResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

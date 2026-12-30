@@ -41,51 +41,6 @@ class OAuthClientApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthClientApplicationSummary) -> dict:
-    out: dict = {}
-    if "o_auth_client_application_id" in value:
-        out["OAuthClientApplicationId"] = value["o_auth_client_application_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "o_auth_client_authentication_type" in value:
-        import capo_quicksight.types.o_auth_client_authentication_type
-
-        out["OAuthClientAuthenticationType"] = (
-            capo_quicksight.types.o_auth_client_authentication_type.serialize_json(
-                value["o_auth_client_authentication_type"]
-            )
-        )
-    if "data_source_type" in value:
-        import capo_quicksight.types.data_source_type
-
-        out["DataSourceType"] = capo_quicksight.types.data_source_type.serialize_json(
-            value["data_source_type"]
-        )
-    if "identity_provider_vpc_connection_properties" in value:
-        import capo_quicksight.types.vpc_connection_properties
-
-        out["IdentityProviderVpcConnectionProperties"] = (
-            capo_quicksight.types.vpc_connection_properties.serialize_json(
-                value["identity_provider_vpc_connection_properties"]
-            )
-        )
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> OAuthClientApplicationSummary:
     out: OAuthClientApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("OAuthClientApplicationId") is not None:

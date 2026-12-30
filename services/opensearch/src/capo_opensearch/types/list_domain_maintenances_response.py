@@ -19,21 +19,6 @@ class ListDomainMaintenancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDomainMaintenancesResponse) -> dict:
-    out: dict = {}
-    if "domain_maintenances" in value:
-        import capo_opensearch.types.domain_maintenance_list
-
-        out["DomainMaintenances"] = (
-            capo_opensearch.types.domain_maintenance_list.serialize_json(
-                value["domain_maintenances"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDomainMaintenancesResponse:
     out: ListDomainMaintenancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainMaintenances") is not None:

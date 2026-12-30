@@ -19,12 +19,3 @@ class GetSipMediaApplicationLoggingConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetSipMediaApplicationLoggingConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSipMediaApplicationLoggingConfigurationRequest:
-    out: GetSipMediaApplicationLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SipMediaApplicationId") is not None:
-        out["sip_media_application_id"] = data["SipMediaApplicationId"]
-    else:
-        out["sip_media_application_id"] = ""
-    return out

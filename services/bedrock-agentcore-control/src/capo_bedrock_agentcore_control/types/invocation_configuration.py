@@ -16,13 +16,6 @@ class InvocationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationConfiguration) -> dict:
-    out: dict = {}
-    out["topicArn"] = value["topic_arn"]
-    out["payloadDeliveryBucketName"] = value["payload_delivery_bucket_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvocationConfiguration:
     out: InvocationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("topicArn") is not None:

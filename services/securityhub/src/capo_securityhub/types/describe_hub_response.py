@@ -24,25 +24,6 @@ class DescribeHubResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeHubResponse) -> dict:
-    out: dict = {}
-    if "hub_arn" in value:
-        out["HubArn"] = value["hub_arn"]
-    if "subscribed_at" in value:
-        out["SubscribedAt"] = value["subscribed_at"]
-    if "auto_enable_controls" in value:
-        out["AutoEnableControls"] = value["auto_enable_controls"]
-    if "control_finding_generator" in value:
-        import capo_securityhub.types.control_finding_generator
-
-        out["ControlFindingGenerator"] = (
-            capo_securityhub.types.control_finding_generator.serialize_json(
-                value["control_finding_generator"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeHubResponse:
     out: DescribeHubResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubArn") is not None:

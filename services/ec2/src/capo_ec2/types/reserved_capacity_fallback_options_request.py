@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.reserved_capacity_fallback_market_type_list
 
@@ -30,17 +28,3 @@ def serialize_ec2_query(
         capo_ec2.types.reserved_capacity_fallback_market_type_list.serialize_ec2_query(
             value["market_types"], pairs, f"{key_prefix}MarketType"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ReservedCapacityFallbackOptionsRequest:
-    out: ReservedCapacityFallbackOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_market_types = el.find("MarketType")
-    if child_market_types is not None:
-        import capo_ec2.types.reserved_capacity_fallback_market_type_list
-
-        out["market_types"] = (
-            capo_ec2.types.reserved_capacity_fallback_market_type_list.deserialize_ec2_query(
-                child_market_types
-            )
-        )
-    return out

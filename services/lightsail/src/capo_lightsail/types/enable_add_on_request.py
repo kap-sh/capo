@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_lightsail.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lightsail.types.add_on_request
     import capo_lightsail.types.resource_name
@@ -27,23 +25,4 @@ def serialize_aws_json_1_1(value: EnableAddOnRequest) -> dict:
     out["addOnRequest"] = capo_lightsail.types.add_on_request.serialize_aws_json_1_1(
         value["add_on_request"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EnableAddOnRequest:
-    out: EnableAddOnRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    else:
-        out["resource_name"] = ""
-    if data.get("addOnRequest") is not None:
-        import capo_lightsail.types.add_on_request
-
-        out["add_on_request"] = (
-            capo_lightsail.types.add_on_request.deserialize_aws_json_1_1(
-                data["addOnRequest"]
-            )
-        )
-    else:
-        raise DeserializationError("EnableAddOnRequest.add_on_request required")
     return out

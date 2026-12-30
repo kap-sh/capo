@@ -24,21 +24,6 @@ class GetRoutingControlStateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRoutingControlStateResponse) -> dict:
-    out: dict = {}
-    out["RoutingControlArn"] = value["routing_control_arn"]
-    import capo_route53_recovery_cluster.types.routing_control_state
-
-    out["RoutingControlState"] = (
-        capo_route53_recovery_cluster.types.routing_control_state.serialize_aws_json_1_0(
-            value["routing_control_state"]
-        )
-    )
-    if "routing_control_name" in value:
-        out["RoutingControlName"] = value["routing_control_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetRoutingControlStateResponse:
     out: GetRoutingControlStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoutingControlArn") is not None:

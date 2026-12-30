@@ -39,28 +39,3 @@ def serialize_json(value: CreateAssetRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateAssetRequest:
-    out: CreateAssetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("assetType") is not None:
-        out["asset_type"] = data["assetType"]
-    else:
-        out["asset_type"] = ""
-    if data.get("metadata") is not None:
-        out["metadata"] = data["metadata"]
-    if data.get("content") is not None:
-        import capo_devops_agent.types.asset_content
-
-        out["content"] = capo_devops_agent.types.asset_content.deserialize_json(
-            data["content"]
-        )
-    else:
-        out["content"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

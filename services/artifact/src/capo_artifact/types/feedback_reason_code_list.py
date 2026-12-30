@@ -18,14 +18,3 @@ def serialize_json(value: FeedbackReasonCodeList) -> list:
     for item in value:
         out.append(capo_artifact.types.feedback_reason_code.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FeedbackReasonCodeList:
-    import capo_artifact.types.feedback_reason_code
-
-    out: FeedbackReasonCodeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_artifact.types.feedback_reason_code.deserialize_json(item))
-    return out

@@ -14,12 +14,6 @@ class DeleteQueryDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteQueryDefinitionResponse) -> dict:
-    out: dict = {}
-    out["success"] = value.get("success", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteQueryDefinitionResponse:
     out: DeleteQueryDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("success") is not None:

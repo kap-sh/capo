@@ -36,35 +36,6 @@ class FieldIndex(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FieldIndex) -> dict:
-    out: dict = {}
-    if "log_group_identifier" in value:
-        out["logGroupIdentifier"] = value["log_group_identifier"]
-    if "field_index_name" in value:
-        out["fieldIndexName"] = value["field_index_name"]
-    if "last_scan_time" in value:
-        out["lastScanTime"] = value["last_scan_time"]
-    if "first_event_time" in value:
-        out["firstEventTime"] = value["first_event_time"]
-    if "last_event_time" in value:
-        out["lastEventTime"] = value["last_event_time"]
-    if "type" in value:
-        import capo_cloudwatch_logs.types.index_type
-
-        out["type"] = capo_cloudwatch_logs.types.index_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "index_category" in value:
-        import capo_cloudwatch_logs.types.index_category
-
-        out["indexCategory"] = (
-            capo_cloudwatch_logs.types.index_category.serialize_aws_json_1_1(
-                value["index_category"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FieldIndex:
     out: FieldIndex = {}  # type: ignore[typeddict-item]
     if data.get("logGroupIdentifier") is not None:

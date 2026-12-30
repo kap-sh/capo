@@ -49,38 +49,3 @@ def serialize_aws_json_1_1(value: ListAggregateDiscoveredResourcesRequest) -> di
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAggregateDiscoveredResourcesRequest:
-    out: ListAggregateDiscoveredResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationAggregatorName") is not None:
-        out["configuration_aggregator_name"] = data["ConfigurationAggregatorName"]
-    else:
-        out["configuration_aggregator_name"] = ""
-    if data.get("ResourceType") is not None:
-        import capo_config_service.types.resource_type
-
-        out["resource_type"] = (
-            capo_config_service.types.resource_type.deserialize_aws_json_1_1(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_config_service.types.resource_type.ResourceType", ""
-        )
-    if data.get("Filters") is not None:
-        import capo_config_service.types.resource_filters
-
-        out["filters"] = (
-            capo_config_service.types.resource_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

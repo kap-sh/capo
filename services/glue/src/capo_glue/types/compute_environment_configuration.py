@@ -45,57 +45,6 @@ class ComputeEnvironmentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeEnvironmentConfiguration) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Description"] = value["description"]
-    import capo_glue.types.compute_environment
-
-    out["ComputeEnvironment"] = (
-        capo_glue.types.compute_environment.serialize_aws_json_1_1(
-            value["compute_environment"]
-        )
-    )
-    import capo_glue.types.authentication_types
-
-    out["SupportedAuthenticationTypes"] = (
-        capo_glue.types.authentication_types.serialize_aws_json_1_1(
-            value["supported_authentication_types"]
-        )
-    )
-    import capo_glue.types.properties_map
-
-    out["ConnectionOptions"] = capo_glue.types.properties_map.serialize_aws_json_1_1(
-        value["connection_options"]
-    )
-    import capo_glue.types.property_name_overrides
-
-    out["ConnectionPropertyNameOverrides"] = (
-        capo_glue.types.property_name_overrides.serialize_aws_json_1_1(
-            value["connection_property_name_overrides"]
-        )
-    )
-    import capo_glue.types.property_name_overrides
-
-    out["ConnectionOptionNameOverrides"] = (
-        capo_glue.types.property_name_overrides.serialize_aws_json_1_1(
-            value["connection_option_name_overrides"]
-        )
-    )
-    import capo_glue.types.list_of_string
-
-    out["ConnectionPropertiesRequiredOverrides"] = (
-        capo_glue.types.list_of_string.serialize_aws_json_1_1(
-            value.get("connection_properties_required_overrides", [])
-        )
-    )
-    if "physical_connection_properties_required" in value:
-        out["PhysicalConnectionPropertiesRequired"] = value[
-            "physical_connection_properties_required"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfiguration:
     out: ComputeEnvironmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

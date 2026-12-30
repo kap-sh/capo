@@ -18,20 +18,6 @@ class ListServiceFunctionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceFunctionsResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.service_function_list
-
-    out["serviceFunctions"] = (
-        capo_resiliencehubv2.types.service_function_list.serialize_json(
-            value["service_functions"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListServiceFunctionsResponse:
     out: ListServiceFunctionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceFunctions") is not None:

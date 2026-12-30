@@ -14,15 +14,6 @@ class StartDataQualityRuleRecommendationRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: StartDataQualityRuleRecommendationRunResponse,
-) -> dict:
-    out: dict = {}
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> StartDataQualityRuleRecommendationRunResponse:

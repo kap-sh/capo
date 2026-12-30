@@ -28,16 +28,3 @@ def serialize_aws_json_1_0(value: GetVehicleStatusRequest) -> dict:
         out["maxResults"] = value["max_results"]
     out["vehicleName"] = value["vehicle_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetVehicleStatusRequest:
-    out: GetVehicleStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("vehicleName") is not None:
-        out["vehicle_name"] = data["vehicleName"]
-    else:
-        out["vehicle_name"] = ""
-    return out

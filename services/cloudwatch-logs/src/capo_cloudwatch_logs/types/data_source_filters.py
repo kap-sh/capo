@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: DataSourceFilters) -> list:
             capo_cloudwatch_logs.types.data_source_filter.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> DataSourceFilters:
-    import capo_cloudwatch_logs.types.data_source_filter
-
-    out: DataSourceFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatch_logs.types.data_source_filter.deserialize_aws_json_1_1(item)
-        )
-    return out

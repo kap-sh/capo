@@ -31,35 +31,6 @@ class ImpersonationRole(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImpersonationRole) -> dict:
-    out: dict = {}
-    if "impersonation_role_id" in value:
-        out["ImpersonationRoleId"] = value["impersonation_role_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_workmail.types.impersonation_role_type
-
-        out["Type"] = (
-            capo_workmail.types.impersonation_role_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "date_created" in value:
-        import capo_workmail.types.timestamp
-
-        out["DateCreated"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["date_created"]
-        )
-    if "date_modified" in value:
-        import capo_workmail.types.timestamp
-
-        out["DateModified"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["date_modified"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImpersonationRole:
     out: ImpersonationRole = {}  # type: ignore[typeddict-item]
     if data.get("ImpersonationRoleId") is not None:

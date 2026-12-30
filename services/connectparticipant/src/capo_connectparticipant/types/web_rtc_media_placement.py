@@ -20,19 +20,6 @@ class WebRTCMediaPlacement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebRTCMediaPlacement) -> dict:
-    out: dict = {}
-    if "audio_host_url" in value:
-        out["AudioHostUrl"] = value["audio_host_url"]
-    if "audio_fallback_url" in value:
-        out["AudioFallbackUrl"] = value["audio_fallback_url"]
-    if "signaling_url" in value:
-        out["SignalingUrl"] = value["signaling_url"]
-    if "event_ingestion_url" in value:
-        out["EventIngestionUrl"] = value["event_ingestion_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> WebRTCMediaPlacement:
     out: WebRTCMediaPlacement = {}  # type: ignore[typeddict-item]
     if data.get("AudioHostUrl") is not None:

@@ -19,21 +19,6 @@ class ListApplicationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApplicationsOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_gameliftstreams.types.application_summary_list
-
-        out["Items"] = (
-            capo_gameliftstreams.types.application_summary_list.serialize_json(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListApplicationsOutput:
     out: ListApplicationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

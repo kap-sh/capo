@@ -23,14 +23,3 @@ def serialize_json(value: GetStreamSessionRequest) -> dict:
     if "stream_id" in value:
         out["streamId"] = value["stream_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetStreamSessionRequest:
-    out: GetStreamSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("channelArn") is not None:
-        out["channel_arn"] = data["channelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("streamId") is not None:
-        out["stream_id"] = data["streamId"]
-    return out

@@ -24,29 +24,6 @@ class GetAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssessmentResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "data_collection_details" in value:
-        import capo_migrationhubstrategy.types.data_collection_details
-
-        out["dataCollectionDetails"] = (
-            capo_migrationhubstrategy.types.data_collection_details.serialize_json(
-                value["data_collection_details"]
-            )
-        )
-    if "assessment_targets" in value:
-        import capo_migrationhubstrategy.types.assessment_targets
-
-        out["assessmentTargets"] = (
-            capo_migrationhubstrategy.types.assessment_targets.serialize_json(
-                value["assessment_targets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssessmentResponse:
     out: GetAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

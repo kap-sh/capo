@@ -33,44 +33,6 @@ class ProcessorInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ProcessorInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "supported_architectures" in value:
-        import capo_ec2.types.architecture_type_list
-
-        capo_ec2.types.architecture_type_list.serialize_ec2_query(
-            value["supported_architectures"],
-            pairs,
-            f"{key_prefix}SupportedArchitectures",
-        )
-    if "sustained_clock_speed_in_ghz" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SustainedClockSpeedInGhz",
-                (
-                    "NaN"
-                    if value["sustained_clock_speed_in_ghz"]
-                    != value["sustained_clock_speed_in_ghz"]
-                    else "Infinity"
-                    if value["sustained_clock_speed_in_ghz"] == float("inf")
-                    else "-Infinity"
-                    if value["sustained_clock_speed_in_ghz"] == float("-inf")
-                    else str(value["sustained_clock_speed_in_ghz"])
-                ),
-            )
-        )
-    if "supported_features" in value:
-        import capo_ec2.types.supported_additional_processor_feature_list
-
-        capo_ec2.types.supported_additional_processor_feature_list.serialize_ec2_query(
-            value["supported_features"], pairs, f"{key_prefix}SupportedFeatures"
-        )
-    if "manufacturer" in value:
-        pairs.append((f"{key_prefix}Manufacturer", str(value["manufacturer"])))
-
-
 def deserialize_ec2_query(el: Element) -> ProcessorInfo:
     out: ProcessorInfo = {}  # type: ignore[typeddict-item]
     child_supported_architectures = el.find("supportedArchitectures")

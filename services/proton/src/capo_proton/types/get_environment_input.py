@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetEnvironmentInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetEnvironmentInput:
-    out: GetEnvironmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

@@ -17,18 +17,6 @@ class ListApprovalPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApprovalPoliciesResponse) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.approval_policy_list
-
-    out["Policies"] = capo_quicksight.types.approval_policy_list.serialize_json(
-        value["policies"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListApprovalPoliciesResponse:
     out: ListApprovalPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policies") is not None:

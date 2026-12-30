@@ -40,40 +40,6 @@ def serialize_json(value: UpdatePaymentCredentialProviderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePaymentCredentialProviderRequest:
-    out: UpdatePaymentCredentialProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("credentialProviderVendor") is not None:
-        import capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type
-
-        out["credential_provider_vendor"] = (
-            capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.deserialize_json(
-                data["credentialProviderVendor"]
-            )
-        )
-    else:
-        import typing
-
-        out["credential_provider_vendor"] = typing.cast(
-            "capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType",
-            "",
-        )
-    if data.get("providerConfigurationInput") is not None:
-        import capo_bedrock_agentcore_control.types.payment_provider_configuration_input
-
-        out["provider_configuration_input"] = (
-            capo_bedrock_agentcore_control.types.payment_provider_configuration_input.deserialize_json(
-                data["providerConfigurationInput"]
-            )
-        )
-    else:
-        out["provider_configuration_input"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: UpdatePaymentCredentialProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provider_configuration_input" in value:

@@ -16,13 +16,6 @@ class CreateNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNodeOutput) -> dict:
-    out: dict = {}
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNodeOutput:
     out: CreateNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("NodeId") is not None:

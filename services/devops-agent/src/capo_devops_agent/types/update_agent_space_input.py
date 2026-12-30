@@ -58,37 +58,6 @@ def serialize_json(value: UpdateAgentSpaceInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAgentSpaceInput:
-    out: UpdateAgentSpaceInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("preferences") is not None:
-        import capo_devops_agent.types.agent_space_preferences
-
-        out["preferences"] = (
-            capo_devops_agent.types.agent_space_preferences.deserialize_json(
-                data["preferences"]
-            )
-        )
-    if data.get("awsSourceMode") is not None:
-        import capo_devops_agent.types.aws_source_mode
-
-        out["aws_source_mode"] = (
-            capo_devops_agent.types.aws_source_mode.deserialize_json(
-                data["awsSourceMode"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateAgentSpaceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

@@ -31,25 +31,6 @@ def serialize_json(value: BatchEvaluateGeofencesRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchEvaluateGeofencesRequest:
-    out: BatchEvaluateGeofencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionName") is not None:
-        out["collection_name"] = data["CollectionName"]
-    else:
-        out["collection_name"] = ""
-    if data.get("DevicePositionUpdates") is not None:
-        import capo_location.types.device_position_update_list
-
-        out["device_position_updates"] = (
-            capo_location.types.device_position_update_list.deserialize_json(
-                data["DevicePositionUpdates"]
-            )
-        )
-    else:
-        out["device_position_updates"] = []
-    return out
-
-
 def redact_sensitive(value: BatchEvaluateGeofencesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device_position_updates" in value:

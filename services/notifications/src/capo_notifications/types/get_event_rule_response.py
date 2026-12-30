@@ -42,36 +42,6 @@ class GetEventRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEventRuleResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["notificationConfigurationArn"] = value["notification_configuration_arn"]
-    import capo_notifications.types.creation_time
-
-    out["creationTime"] = capo_notifications.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    out["source"] = value["source"]
-    out["eventType"] = value["event_type"]
-    out["eventPattern"] = value["event_pattern"]
-    import capo_notifications.types.regions
-
-    out["regions"] = capo_notifications.types.regions.serialize_json(value["regions"])
-    import capo_notifications.types.managed_rule_arns
-
-    out["managedRules"] = capo_notifications.types.managed_rule_arns.serialize_json(
-        value["managed_rules"]
-    )
-    import capo_notifications.types.status_summary_by_region
-
-    out["statusSummaryByRegion"] = (
-        capo_notifications.types.status_summary_by_region.serialize_json(
-            value["status_summary_by_region"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEventRuleResponse:
     out: GetEventRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

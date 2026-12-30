@@ -18,22 +18,6 @@ class CreateTransitGatewayPolicyTableEntryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateTransitGatewayPolicyTableEntryResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_policy_table_entry" in value:
-        import capo_ec2.types.transit_gateway_policy_table_entry
-
-        capo_ec2.types.transit_gateway_policy_table_entry.serialize_ec2_query(
-            value["transit_gateway_policy_table_entry"],
-            pairs,
-            f"{key_prefix}TransitGatewayPolicyTableEntry",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateTransitGatewayPolicyTableEntryResult:
     out: CreateTransitGatewayPolicyTableEntryResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_policy_table_entry = el.find("transitGatewayPolicyTableEntry")

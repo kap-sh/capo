@@ -20,21 +20,6 @@ class RedshiftLineageSyncConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftLineageSyncConfigurationOutput) -> dict:
-    out: dict = {}
-    if "lineage_job_id" in value:
-        out["lineageJobId"] = value["lineage_job_id"]
-    if "enabled" in value:
-        out["enabled"] = value["enabled"]
-    if "schedule" in value:
-        import capo_datazone.types.lineage_sync_schedule
-
-        out["schedule"] = capo_datazone.types.lineage_sync_schedule.serialize_json(
-            value["schedule"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RedshiftLineageSyncConfigurationOutput:
     out: RedshiftLineageSyncConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("lineageJobId") is not None:

@@ -15,19 +15,6 @@ class DependencyStateConflict(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyStateConflict) -> dict:
-    out: dict = {}
-    if "dependency" in value:
-        out["dependency"] = value["dependency"]
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "problem" in value:
-        out["problem"] = value["problem"]
-    return out
-
-
 def deserialize_json(data: dict) -> DependencyStateConflict:
     out: DependencyStateConflict = {}  # type: ignore[typeddict-item]
     if data.get("dependency") is not None:

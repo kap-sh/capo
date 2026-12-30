@@ -35,41 +35,6 @@ class GetServiceNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceNetworkResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "auth_type" in value:
-        out["authType"] = value["auth_type"]
-    if "sharing_config" in value:
-        import capo_vpc_lattice.types.sharing_config
-
-        out["sharingConfig"] = capo_vpc_lattice.types.sharing_config.serialize_json(
-            value["sharing_config"]
-        )
-    if "number_of_associated_vp_cs" in value:
-        out["numberOfAssociatedVPCs"] = value["number_of_associated_vp_cs"]
-    if "number_of_associated_services" in value:
-        out["numberOfAssociatedServices"] = value["number_of_associated_services"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceNetworkResponse:
     out: GetServiceNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

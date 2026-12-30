@@ -17,12 +17,3 @@ class GetResourceTargetInput(TypedDict, closed=True):
 def serialize_json(value: GetResourceTargetInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetResourceTargetInput:
-    out: GetResourceTargetInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

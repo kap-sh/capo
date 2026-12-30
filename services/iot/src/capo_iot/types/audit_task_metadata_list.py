@@ -11,15 +11,6 @@ AuditTaskMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditTaskMetadataList) -> list:
-    import capo_iot.types.audit_task_metadata
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.audit_task_metadata.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AuditTaskMetadataList:
     import capo_iot.types.audit_task_metadata
 

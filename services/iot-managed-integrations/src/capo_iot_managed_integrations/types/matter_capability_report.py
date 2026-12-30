@@ -33,24 +33,3 @@ def serialize_json(value: MatterCapabilityReport) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> MatterCapabilityReport:
-    out: MatterCapabilityReport = {}  # type: ignore[typeddict-item]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    if data.get("nodeId") is not None:
-        out["node_id"] = data["nodeId"]
-    if data.get("endpoints") is not None:
-        import capo_iot_managed_integrations.types.matter_capability_report_endpoints
-
-        out["endpoints"] = (
-            capo_iot_managed_integrations.types.matter_capability_report_endpoints.deserialize_json(
-                data["endpoints"]
-            )
-        )
-    else:
-        out["endpoints"] = []
-    return out

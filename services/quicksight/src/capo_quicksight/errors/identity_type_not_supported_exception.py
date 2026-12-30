@@ -18,15 +18,6 @@ class IdentityTypeNotSupportedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityTypeNotSupportedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityTypeNotSupportedException_:
     out: IdentityTypeNotSupportedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

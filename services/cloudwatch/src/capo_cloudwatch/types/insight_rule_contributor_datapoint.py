@@ -21,27 +21,6 @@ class InsightRuleContributorDatapoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InsightRuleContributorDatapoint) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["Timestamp"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["timestamp"]
-        )
-    if "approximate_value" in value:
-        out["ApproximateValue"] = (
-            "NaN"
-            if value["approximate_value"] != value["approximate_value"]
-            else "Infinity"
-            if value["approximate_value"] == float("inf")
-            else "-Infinity"
-            if value["approximate_value"] == float("-inf")
-            else value["approximate_value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InsightRuleContributorDatapoint:
     out: InsightRuleContributorDatapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
@@ -56,33 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> InsightRuleContributorDatapoint:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InsightRuleContributorDatapoint, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["timestamp"], pairs, f"{key_prefix}Timestamp"
-        )
-    if "approximate_value" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ApproximateValue",
-                (
-                    "NaN"
-                    if value["approximate_value"] != value["approximate_value"]
-                    else "Infinity"
-                    if value["approximate_value"] == float("inf")
-                    else "-Infinity"
-                    if value["approximate_value"] == float("-inf")
-                    else str(value["approximate_value"])
-                ),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> InsightRuleContributorDatapoint:
     out: InsightRuleContributorDatapoint = {}  # type: ignore[typeddict-item]
     child_timestamp = el.find("Timestamp")
@@ -99,19 +51,6 @@ def deserialize_query(el: Element) -> InsightRuleContributorDatapoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InsightRuleContributorDatapoint) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["Timestamp"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["timestamp"]
-        )
-    if "approximate_value" in value:
-        out["ApproximateValue"] = value["approximate_value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InsightRuleContributorDatapoint:
     out: InsightRuleContributorDatapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

@@ -33,33 +33,6 @@ class BatchCreateTopicReviewedAnswerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateTopicReviewedAnswerResponse) -> dict:
-    out: dict = {}
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "topic_arn" in value:
-        out["TopicArn"] = value["topic_arn"]
-    if "succeeded_answers" in value:
-        import capo_quicksight.types.succeeded_topic_reviewed_answers
-
-        out["SucceededAnswers"] = (
-            capo_quicksight.types.succeeded_topic_reviewed_answers.serialize_json(
-                value["succeeded_answers"]
-            )
-        )
-    if "invalid_answers" in value:
-        import capo_quicksight.types.invalid_topic_reviewed_answers
-
-        out["InvalidAnswers"] = (
-            capo_quicksight.types.invalid_topic_reviewed_answers.serialize_json(
-                value["invalid_answers"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateTopicReviewedAnswerResponse:
     out: BatchCreateTopicReviewedAnswerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:

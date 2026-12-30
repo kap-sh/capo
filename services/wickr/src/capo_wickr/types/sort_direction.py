@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wickr#SortDirection``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortDirection: TypeAlias = Literal[
     "ASC",
@@ -11,7 +11,3 @@ SortDirection: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SortDirection) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SortDirection:
-    return cast(SortDirection, data)

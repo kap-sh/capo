@@ -16,19 +16,6 @@ class CreateInstanceProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInstanceProfileResponse) -> dict:
-    out: dict = {}
-    if "instance_profile" in value:
-        import capo_database_migration_service.types.instance_profile
-
-        out["InstanceProfile"] = (
-            capo_database_migration_service.types.instance_profile.serialize_aws_json_1_1(
-                value["instance_profile"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateInstanceProfileResponse:
     out: CreateInstanceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceProfile") is not None:

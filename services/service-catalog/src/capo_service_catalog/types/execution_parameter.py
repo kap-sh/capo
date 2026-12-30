@@ -26,23 +26,6 @@ class ExecutionParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionParameter) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "default_values" in value:
-        import capo_service_catalog.types.execution_parameter_value_list
-
-        out["DefaultValues"] = (
-            capo_service_catalog.types.execution_parameter_value_list.serialize_aws_json_1_1(
-                value["default_values"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecutionParameter:
     out: ExecutionParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -61,23 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> ExecutionParameter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecutionParameter) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "default_values" in value:
-        import capo_service_catalog.types.execution_parameter_value_list
-
-        out["DefaultValues"] = (
-            capo_service_catalog.types.execution_parameter_value_list.serialize_cbor(
-                value["default_values"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExecutionParameter:
     out: ExecutionParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

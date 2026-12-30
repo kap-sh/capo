@@ -44,55 +44,6 @@ class DescribeMultiplexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeMultiplexResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "availability_zones" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["availabilityZones"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
-                value["availability_zones"]
-            )
-        )
-    if "destinations" in value:
-        import capo_medialive.types.__list_of_multiplex_output_destination
-
-        out["destinations"] = (
-            capo_medialive.types.__list_of_multiplex_output_destination.serialize_json(
-                value["destinations"]
-            )
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "multiplex_settings" in value:
-        import capo_medialive.types.multiplex_settings
-
-        out["multiplexSettings"] = (
-            capo_medialive.types.multiplex_settings.serialize_json(
-                value["multiplex_settings"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "pipelines_running_count" in value:
-        out["pipelinesRunningCount"] = value["pipelines_running_count"]
-    if "program_count" in value:
-        out["programCount"] = value["program_count"]
-    if "state" in value:
-        import capo_medialive.types.multiplex_state
-
-        out["state"] = capo_medialive.types.multiplex_state.serialize_json(
-            value["state"]
-        )
-    if "tags" in value:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeMultiplexResponse:
     out: DescribeMultiplexResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -36,22 +36,3 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
     if "group_version_id" in value:
         out["GroupVersionId"] = value["group_version_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDeploymentRequest:
-    out: CreateDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeploymentId") is not None:
-        out["deployment_id"] = data["DeploymentId"]
-    if data.get("DeploymentType") is not None:
-        import capo_greengrass.types.deployment_type
-
-        out["deployment_type"] = capo_greengrass.types.deployment_type.deserialize_json(
-            data["DeploymentType"]
-        )
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("GroupVersionId") is not None:
-        out["group_version_id"] = data["GroupVersionId"]
-    return out

@@ -18,12 +18,3 @@ def serialize_json(value: GetSinkPolicyInput) -> dict:
     out: dict = {}
     out["SinkIdentifier"] = value["sink_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> GetSinkPolicyInput:
-    out: GetSinkPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("SinkIdentifier") is not None:
-        out["sink_identifier"] = data["SinkIdentifier"]
-    else:
-        out["sink_identifier"] = ""
-    return out

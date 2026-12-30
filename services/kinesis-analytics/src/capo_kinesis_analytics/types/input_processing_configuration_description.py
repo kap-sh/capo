@@ -16,19 +16,6 @@ class InputProcessingConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputProcessingConfigurationDescription) -> dict:
-    out: dict = {}
-    if "input_lambda_processor_description" in value:
-        import capo_kinesis_analytics.types.input_lambda_processor_description
-
-        out["InputLambdaProcessorDescription"] = (
-            capo_kinesis_analytics.types.input_lambda_processor_description.serialize_aws_json_1_1(
-                value["input_lambda_processor_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InputProcessingConfigurationDescription:
     out: InputProcessingConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("InputLambdaProcessorDescription") is not None:

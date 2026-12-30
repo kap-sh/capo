@@ -10,9 +10,5 @@ PermissionGroupMembershipStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionGroupMembershipStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PermissionGroupMembershipStatus:
     return cast(PermissionGroupMembershipStatus, data)

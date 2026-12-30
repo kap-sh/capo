@@ -9,15 +9,6 @@ RowsList: TypeAlias = list["capo_mailmanager.types.row.Row"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RowsList) -> list:
-    import capo_mailmanager.types.row
-
-    out: list = []
-    for item in value:
-        out.append(capo_mailmanager.types.row.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> RowsList:
     import capo_mailmanager.types.row
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_0(data: list) -> RowsList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RowsList) -> list:
-    import capo_mailmanager.types.row
-
-    out: list = []
-    for item in value:
-        out.append(capo_mailmanager.types.row.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> RowsList:
     import capo_mailmanager.types.row
 

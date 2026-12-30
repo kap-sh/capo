@@ -24,19 +24,6 @@ class RunMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunMetrics) -> dict:
-    out: dict = {}
-    if "number_of_bytes_compacted" in value:
-        out["NumberOfBytesCompacted"] = value["number_of_bytes_compacted"]
-    if "number_of_files_compacted" in value:
-        out["NumberOfFilesCompacted"] = value["number_of_files_compacted"]
-    if "number_of_dpus" in value:
-        out["NumberOfDpus"] = value["number_of_dpus"]
-    if "job_duration_in_hour" in value:
-        out["JobDurationInHour"] = value["job_duration_in_hour"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RunMetrics:
     out: RunMetrics = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfBytesCompacted") is not None:

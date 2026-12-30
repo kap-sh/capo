@@ -21,17 +21,6 @@ class VersionControlInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionControlInfo) -> dict:
-    out: dict = {}
-    if "version_control_type" in value:
-        out["versionControlType"] = value["version_control_type"]
-    if "version_control_configuration_time_stamp" in value:
-        out["versionControlConfigurationTimeStamp"] = value[
-            "version_control_configuration_time_stamp"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> VersionControlInfo:
     out: VersionControlInfo = {}  # type: ignore[typeddict-item]
     if data.get("versionControlType") is not None:

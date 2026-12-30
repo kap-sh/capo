@@ -11,15 +11,6 @@ QuickConnectSearchSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickConnectSearchSummaryList) -> list:
-    import capo_connect.types.quick_connect
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.quick_connect.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> QuickConnectSearchSummaryList:
     import capo_connect.types.quick_connect
 

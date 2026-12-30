@@ -50,27 +50,6 @@ class TemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateSummary) -> dict:
-    out: dict = {}
-    if "template_name" in value:
-        out["templateName"] = value["template_name"]
-    if "meta_template_id" in value:
-        out["metaTemplateId"] = value["meta_template_id"]
-    if "template_status" in value:
-        out["templateStatus"] = value["template_status"]
-    if "template_quality_score" in value:
-        out["templateQualityScore"] = value["template_quality_score"]
-    if "template_language" in value:
-        out["templateLanguage"] = value["template_language"]
-    if "template_category" in value:
-        out["templateCategory"] = value["template_category"]
-    if "template_source" in value:
-        out["templateSource"] = value["template_source"]
-    if "correct_category" in value:
-        out["correctCategory"] = value["correct_category"]
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateSummary:
     out: TemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:

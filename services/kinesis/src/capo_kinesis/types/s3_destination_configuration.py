@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis.types.data_freshness_in_seconds
     import capo_kinesis.types.dead_letter_queue_s3_configuration
@@ -47,31 +45,4 @@ def serialize_aws_json_1_1(value: S3DestinationConfiguration) -> dict:
             value["storage_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> S3DestinationConfiguration:
-    out: S3DestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("DataFreshnessInSeconds") is not None:
-        out["data_freshness_in_seconds"] = data["DataFreshnessInSeconds"]
-    if data.get("DeadLetterQueueS3Configuration") is not None:
-        import capo_kinesis.types.dead_letter_queue_s3_configuration
-
-        out["dead_letter_queue_s3_configuration"] = (
-            capo_kinesis.types.dead_letter_queue_s3_configuration.deserialize_aws_json_1_1(
-                data["DeadLetterQueueS3Configuration"]
-            )
-        )
-    if data.get("StorageConfiguration") is not None:
-        import capo_kinesis.types.s3_storage_configuration
-
-        out["storage_configuration"] = (
-            capo_kinesis.types.s3_storage_configuration.deserialize_aws_json_1_1(
-                data["StorageConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "S3DestinationConfiguration.storage_configuration required"
-        )
     return out

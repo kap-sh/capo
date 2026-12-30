@@ -36,21 +36,6 @@ def serialize_json(value: UpdateTextParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateTextParameters:
-    out: UpdateTextParameters = {}  # type: ignore[typeddict-item]
-    if data.get("inlineTemplateBody") is not None:
-        out["inline_template_body"] = data["inlineTemplateBody"]
-    if data.get("destinationCountryParameters") is not None:
-        import capo_endusermessaging.types.update_destination_country_parameters
-
-        out["destination_country_parameters"] = (
-            capo_endusermessaging.types.update_destination_country_parameters.deserialize_json(
-                data["destinationCountryParameters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateTextParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_template_body" in value:

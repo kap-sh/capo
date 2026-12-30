@@ -31,32 +31,3 @@ def serialize_json(value: TimeRangeFilterInput) -> dict:
         value["end_time"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> TimeRangeFilterInput:
-    out: TimeRangeFilterInput = {}  # type: ignore[typeddict-item]
-    if data.get("StartTime") is not None:
-        import capo_sagemaker_geospatial.types._prelude.timestamp
-
-        out["start_time"] = (
-            capo_sagemaker_geospatial.types._prelude.timestamp.deserialize_json(
-                data["StartTime"]
-            )
-        )
-    else:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("EndTime") is not None:
-        import capo_sagemaker_geospatial.types._prelude.timestamp
-
-        out["end_time"] = (
-            capo_sagemaker_geospatial.types._prelude.timestamp.deserialize_json(
-                data["EndTime"]
-            )
-        )
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    return out

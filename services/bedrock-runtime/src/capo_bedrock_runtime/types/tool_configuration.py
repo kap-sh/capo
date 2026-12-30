@@ -29,20 +29,3 @@ def serialize_json(value: ToolConfiguration) -> dict:
             value["tool_choice"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ToolConfiguration:
-    out: ToolConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("tools") is not None:
-        import capo_bedrock_runtime.types.tools
-
-        out["tools"] = capo_bedrock_runtime.types.tools.deserialize_json(data["tools"])
-    else:
-        out["tools"] = []
-    if data.get("toolChoice") is not None:
-        import capo_bedrock_runtime.types.tool_choice
-
-        out["tool_choice"] = capo_bedrock_runtime.types.tool_choice.deserialize_json(
-            data["toolChoice"]
-        )
-    return out

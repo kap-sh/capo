@@ -27,17 +27,6 @@ def serialize_aws_json_1_1(value: AcceptHandshakeRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AcceptHandshakeRequest:
-    out: AcceptHandshakeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HandshakeId") is not None:
-        out["handshake_id"] = data["HandshakeId"]
-    else:
-        out["handshake_id"] = ""
-    if data.get("OneTimePasscode") is not None:
-        out["one_time_passcode"] = data["OneTimePasscode"]
-    return out
-
-
 def redact_sensitive(value: AcceptHandshakeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "one_time_passcode" in value:

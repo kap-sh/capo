@@ -20,16 +20,3 @@ class GetAIAgentRequest(TypedDict, closed=True):
 def serialize_json(value: GetAIAgentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAIAgentRequest:
-    out: GetAIAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("aiAgentId") is not None:
-        out["ai_agent_id"] = data["aiAgentId"]
-    else:
-        out["ai_agent_id"] = ""
-    return out

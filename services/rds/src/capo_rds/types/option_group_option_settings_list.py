@@ -13,20 +13,6 @@ OptionGroupOptionSettingsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OptionGroupOptionSettingsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.option_group_option_setting
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.option_group_option_setting.serialize_query(
-            item, pairs, f"{prefix}.OptionGroupOptionSetting.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> OptionGroupOptionSettingsList:
     import capo_rds.types.option_group_option_setting
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> OptionGroupOptionSettingsList:
     for child in el.findall("OptionGroupOptionSetting"):
         out.append(capo_rds.types.option_group_option_setting.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: OptionGroupOptionSettingsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.option_group_option_setting
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.option_group_option_setting.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> OptionGroupOptionSettingsList:

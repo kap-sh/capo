@@ -19,21 +19,6 @@ class GetOperationsForResourceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOperationsForResourceResult) -> dict:
-    out: dict = {}
-    if "operations" in value:
-        import capo_lightsail.types.operation_list
-
-        out["operations"] = capo_lightsail.types.operation_list.serialize_aws_json_1_1(
-            value["operations"]
-        )
-    if "next_page_count" in value:
-        out["nextPageCount"] = value["next_page_count"]
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetOperationsForResourceResult:
     out: GetOperationsForResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("operations") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connecthealth#BaseSectionName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 BaseSectionName: TypeAlias = Literal[
     "CHIEF_COMPLAINT",
@@ -28,7 +28,3 @@ BaseSectionName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: BaseSectionName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> BaseSectionName:
-    return cast(BaseSectionName, data)

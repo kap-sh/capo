@@ -17,19 +17,6 @@ class CreateStreamingURLResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStreamingURLResult) -> dict:
-    out: dict = {}
-    if "streaming_url" in value:
-        out["StreamingURL"] = value["streaming_url"]
-    if "expires" in value:
-        import capo_appstream.types.timestamp
-
-        out["Expires"] = capo_appstream.types.timestamp.serialize_aws_json_1_1(
-            value["expires"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateStreamingURLResult:
     out: CreateStreamingURLResult = {}  # type: ignore[typeddict-item]
     if data.get("StreamingURL") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateStreamingURLResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateStreamingURLResult) -> dict:
-    out: dict = {}
-    if "streaming_url" in value:
-        out["StreamingURL"] = value["streaming_url"]
-    if "expires" in value:
-        import capo_appstream.types.timestamp
-
-        out["Expires"] = capo_appstream.types.timestamp.serialize_cbor(value["expires"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateStreamingURLResult:
     out: CreateStreamingURLResult = {}  # type: ignore[typeddict-item]
     if data.get("StreamingURL") is not None:

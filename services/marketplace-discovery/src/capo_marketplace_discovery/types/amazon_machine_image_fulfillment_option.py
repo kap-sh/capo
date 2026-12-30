@@ -53,65 +53,6 @@ class AmazonMachineImageFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonMachineImageFulfillmentOption) -> dict:
-    out: dict = {}
-    out["fulfillmentOptionId"] = value["fulfillment_option_id"]
-    out["fulfillmentOptionName"] = value["fulfillment_option_name"]
-    if "fulfillment_option_version" in value:
-        out["fulfillmentOptionVersion"] = value["fulfillment_option_version"]
-    import capo_marketplace_discovery.types.fulfillment_option_type
-
-    out["fulfillmentOptionType"] = (
-        capo_marketplace_discovery.types.fulfillment_option_type.serialize_json(
-            value["fulfillment_option_type"]
-        )
-    )
-    out["fulfillmentOptionDisplayName"] = value["fulfillment_option_display_name"]
-    import capo_marketplace_discovery.types.amazon_machine_image_operating_system_list
-
-    out["operatingSystems"] = (
-        capo_marketplace_discovery.types.amazon_machine_image_operating_system_list.serialize_json(
-            value["operating_systems"]
-        )
-    )
-    if "recommendation" in value:
-        import capo_marketplace_discovery.types.amazon_machine_image_recommendation
-
-        out["recommendation"] = (
-            capo_marketplace_discovery.types.amazon_machine_image_recommendation.serialize_json(
-                value["recommendation"]
-            )
-        )
-    if "release_notes" in value:
-        out["releaseNotes"] = value["release_notes"]
-    if "usage_instructions" in value:
-        out["usageInstructions"] = value["usage_instructions"]
-    if "available_from_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["availableFromTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["available_from_time"]
-            )
-        )
-    if "access_url_template" in value:
-        out["accessUrlTemplate"] = value["access_url_template"]
-    out["architecture"] = value["architecture"]
-    if "ami_alias" in value:
-        out["amiAlias"] = value["ami_alias"]
-    if "ebs_volume" in value:
-        import capo_marketplace_discovery.types.amazon_machine_image_ebs_volume
-
-        out["ebsVolume"] = (
-            capo_marketplace_discovery.types.amazon_machine_image_ebs_volume.serialize_json(
-                value["ebs_volume"]
-            )
-        )
-    if "short_description" in value:
-        out["shortDescription"] = value["short_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> AmazonMachineImageFulfillmentOption:
     out: AmazonMachineImageFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workspacesinstances#NestedVirtualizationEnum``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 NestedVirtualizationEnum: TypeAlias = Literal[
     "enabled",
@@ -13,14 +13,6 @@ def serialize_aws_json_1_0(value: NestedVirtualizationEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> NestedVirtualizationEnum:
-    return cast(NestedVirtualizationEnum, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: NestedVirtualizationEnum) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> NestedVirtualizationEnum:
-    return cast(NestedVirtualizationEnum, data)

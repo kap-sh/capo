@@ -28,29 +28,6 @@ class TrustedAdvisorCheckSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedAdvisorCheckSummary) -> dict:
-    out: dict = {}
-    out["checkId"] = value["check_id"]
-    out["timestamp"] = value["timestamp"]
-    out["status"] = value["status"]
-    out["hasFlaggedResources"] = value.get("has_flagged_resources", False)
-    import capo_support.types.trusted_advisor_resources_summary
-
-    out["resourcesSummary"] = (
-        capo_support.types.trusted_advisor_resources_summary.serialize_aws_json_1_1(
-            value["resources_summary"]
-        )
-    )
-    import capo_support.types.trusted_advisor_category_specific_summary
-
-    out["categorySpecificSummary"] = (
-        capo_support.types.trusted_advisor_category_specific_summary.serialize_aws_json_1_1(
-            value["category_specific_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorCheckSummary:
     out: TrustedAdvisorCheckSummary = {}  # type: ignore[typeddict-item]
     if data.get("checkId") is not None:

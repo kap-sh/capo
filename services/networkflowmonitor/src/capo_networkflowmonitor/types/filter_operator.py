@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.networkflowmonitor#FilterOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FilterOperator: TypeAlias = Literal[
     "EQUALS",
@@ -13,7 +13,3 @@ FilterOperator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FilterOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FilterOperator:
-    return cast(FilterOperator, data)

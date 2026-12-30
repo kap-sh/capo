@@ -45,28 +45,3 @@ def serialize_aws_json_1_0(value: CreateConnectionInput) -> dict:
     if "host_arn" in value:
         out["HostArn"] = value["host_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateConnectionInput:
-    out: CreateConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ProviderType") is not None:
-        import capo_codestar_connections.types.provider_type
-
-        out["provider_type"] = (
-            capo_codestar_connections.types.provider_type.deserialize_aws_json_1_0(
-                data["ProviderType"]
-            )
-        )
-    if data.get("ConnectionName") is not None:
-        out["connection_name"] = data["ConnectionName"]
-    else:
-        out["connection_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_codestar_connections.types.tag_list
-
-        out["tags"] = capo_codestar_connections.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("HostArn") is not None:
-        out["host_arn"] = data["HostArn"]
-    return out

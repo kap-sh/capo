@@ -27,31 +27,6 @@ class MilestoneSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MilestoneSummary) -> dict:
-    out: dict = {}
-    if "milestone_number" in value:
-        out["MilestoneNumber"] = value["milestone_number"]
-    if "milestone_name" in value:
-        out["MilestoneName"] = value["milestone_name"]
-    if "recorded_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["RecordedAt"] = (
-            capo_wellarchitected.types._prelude.timestamp.serialize_json(
-                value["recorded_at"]
-            )
-        )
-    if "workload_summary" in value:
-        import capo_wellarchitected.types.workload_summary
-
-        out["WorkloadSummary"] = (
-            capo_wellarchitected.types.workload_summary.serialize_json(
-                value["workload_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MilestoneSummary:
     out: MilestoneSummary = {}  # type: ignore[typeddict-item]
     if data.get("MilestoneNumber") is not None:

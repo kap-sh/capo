@@ -24,23 +24,6 @@ class SearchWorkspacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchWorkspacesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "workspaces" in value:
-        import capo_connect.types.workspace_search_summary_list
-
-        out["Workspaces"] = (
-            capo_connect.types.workspace_search_summary_list.serialize_json(
-                value["workspaces"]
-            )
-        )
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchWorkspacesResponse:
     out: SearchWorkspacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

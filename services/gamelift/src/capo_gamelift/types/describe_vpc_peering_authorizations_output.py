@@ -16,19 +16,6 @@ class DescribeVpcPeeringAuthorizationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeVpcPeeringAuthorizationsOutput) -> dict:
-    out: dict = {}
-    if "vpc_peering_authorizations" in value:
-        import capo_gamelift.types.vpc_peering_authorization_list
-
-        out["VpcPeeringAuthorizations"] = (
-            capo_gamelift.types.vpc_peering_authorization_list.serialize_aws_json_1_1(
-                value["vpc_peering_authorizations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeVpcPeeringAuthorizationsOutput:
     out: DescribeVpcPeeringAuthorizationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("VpcPeeringAuthorizations") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeVpcPeeringAuthorizationsOutp
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeVpcPeeringAuthorizationsOutput) -> dict:
-    out: dict = {}
-    if "vpc_peering_authorizations" in value:
-        import capo_gamelift.types.vpc_peering_authorization_list
-
-        out["VpcPeeringAuthorizations"] = (
-            capo_gamelift.types.vpc_peering_authorization_list.serialize_cbor(
-                value["vpc_peering_authorizations"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeVpcPeeringAuthorizationsOutput:
     out: DescribeVpcPeeringAuthorizationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("VpcPeeringAuthorizations") is not None:

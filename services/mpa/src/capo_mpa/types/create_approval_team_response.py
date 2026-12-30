@@ -22,23 +22,6 @@ class CreateApprovalTeamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApprovalTeamResponse) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["CreationTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateApprovalTeamResponse:
     out: CreateApprovalTeamResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

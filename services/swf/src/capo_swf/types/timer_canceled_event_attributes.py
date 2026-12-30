@@ -19,16 +19,6 @@ class TimerCanceledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimerCanceledEventAttributes) -> dict:
-    out: dict = {}
-    out["timerId"] = value["timer_id"]
-    out["startedEventId"] = value.get("started_event_id", 0)
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TimerCanceledEventAttributes:
     out: TimerCanceledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("timerId") is not None:

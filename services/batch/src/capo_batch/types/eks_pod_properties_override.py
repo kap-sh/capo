@@ -46,30 +46,3 @@ def serialize_json(value: EksPodPropertiesOverride) -> dict:
             value["metadata"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EksPodPropertiesOverride:
-    out: EksPodPropertiesOverride = {}  # type: ignore[typeddict-item]
-    if data.get("containers") is not None:
-        import capo_batch.types.eks_container_override_list
-
-        out["containers"] = (
-            capo_batch.types.eks_container_override_list.deserialize_json(
-                data["containers"]
-            )
-        )
-    if data.get("initContainers") is not None:
-        import capo_batch.types.eks_container_override_list
-
-        out["init_containers"] = (
-            capo_batch.types.eks_container_override_list.deserialize_json(
-                data["initContainers"]
-            )
-        )
-    if data.get("metadata") is not None:
-        import capo_batch.types.eks_metadata
-
-        out["metadata"] = capo_batch.types.eks_metadata.deserialize_json(
-            data["metadata"]
-        )
-    return out

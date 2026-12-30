@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cost_explorer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cost_explorer.types.billing_view_arn
     import capo_cost_explorer.types.date_interval
@@ -62,53 +60,4 @@ def serialize_aws_json_1_1(value: GetCostForecastRequest) -> dict:
         out["BillingViewArn"] = value["billing_view_arn"]
     if "prediction_interval_level" in value:
         out["PredictionIntervalLevel"] = value["prediction_interval_level"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCostForecastRequest:
-    out: GetCostForecastRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TimePeriod") is not None:
-        import capo_cost_explorer.types.date_interval
-
-        out["time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
-                data["TimePeriod"]
-            )
-        )
-    else:
-        raise DeserializationError("GetCostForecastRequest.time_period required")
-    if data.get("Metric") is not None:
-        import capo_cost_explorer.types.metric
-
-        out["metric"] = capo_cost_explorer.types.metric.deserialize_aws_json_1_1(
-            data["Metric"]
-        )
-    else:
-        import typing
-
-        out["metric"] = typing.cast("capo_cost_explorer.types.metric.Metric", "")
-    if data.get("Granularity") is not None:
-        import capo_cost_explorer.types.granularity
-
-        out["granularity"] = (
-            capo_cost_explorer.types.granularity.deserialize_aws_json_1_1(
-                data["Granularity"]
-            )
-        )
-    else:
-        import typing
-
-        out["granularity"] = typing.cast(
-            "capo_cost_explorer.types.granularity.Granularity", ""
-        )
-    if data.get("Filter") is not None:
-        import capo_cost_explorer.types.expression
-
-        out["filter"] = capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
-            data["Filter"]
-        )
-    if data.get("BillingViewArn") is not None:
-        out["billing_view_arn"] = data["BillingViewArn"]
-    if data.get("PredictionIntervalLevel") is not None:
-        out["prediction_interval_level"] = data["PredictionIntervalLevel"]
     return out

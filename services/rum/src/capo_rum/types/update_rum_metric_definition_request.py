@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rum.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rum.types.app_monitor_name
     import capo_rum.types.destination_arn
@@ -41,35 +39,4 @@ def serialize_json(value: UpdateRumMetricDefinitionRequest) -> dict:
         value["metric_definition"]
     )
     out["MetricDefinitionId"] = value["metric_definition_id"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateRumMetricDefinitionRequest:
-    out: UpdateRumMetricDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppMonitorName") is not None:
-        out["app_monitor_name"] = data["AppMonitorName"]
-    else:
-        out["app_monitor_name"] = ""
-    if data.get("Destination") is not None:
-        out["destination"] = data["Destination"]
-    else:
-        out["destination"] = ""
-    if data.get("DestinationArn") is not None:
-        out["destination_arn"] = data["DestinationArn"]
-    if data.get("MetricDefinition") is not None:
-        import capo_rum.types.metric_definition_request
-
-        out["metric_definition"] = (
-            capo_rum.types.metric_definition_request.deserialize_json(
-                data["MetricDefinition"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateRumMetricDefinitionRequest.metric_definition required"
-        )
-    if data.get("MetricDefinitionId") is not None:
-        out["metric_definition_id"] = data["MetricDefinitionId"]
-    else:
-        out["metric_definition_id"] = ""
     return out

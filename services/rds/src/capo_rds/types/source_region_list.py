@@ -11,20 +11,6 @@ SourceRegionList: TypeAlias = list["capo_rds.types.source_region.SourceRegion"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SourceRegionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.source_region
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.source_region.serialize_query(
-            item, pairs, f"{prefix}.SourceRegion.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> SourceRegionList:
     import capo_rds.types.source_region
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> SourceRegionList:
     for child in el.findall("SourceRegion"):
         out.append(capo_rds.types.source_region.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: SourceRegionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.source_region
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.source_region.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> SourceRegionList:

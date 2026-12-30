@@ -9,15 +9,6 @@ ScanSummaries: TypeAlias = list["capo_codeguru_security.types.scan_summary.ScanS
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanSummaries) -> list:
-    import capo_codeguru_security.types.scan_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_codeguru_security.types.scan_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ScanSummaries:
     import capo_codeguru_security.types.scan_summary
 

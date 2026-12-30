@@ -14,17 +14,6 @@ class ScoreDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScoreDetails) -> dict:
-    out: dict = {}
-    if "cvss" in value:
-        import capo_ecr_public.types.cvss_score_details
-
-        out["cvss"] = capo_ecr_public.types.cvss_score_details.serialize_aws_json_1_1(
-            value["cvss"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScoreDetails:
     out: ScoreDetails = {}  # type: ignore[typeddict-item]
     if data.get("cvss") is not None:

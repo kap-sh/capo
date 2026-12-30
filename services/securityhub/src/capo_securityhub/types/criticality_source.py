@@ -19,19 +19,6 @@ class CriticalitySource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CriticalitySource) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_securityhub.types.criticality_source_type
-
-        out["Source"] = capo_securityhub.types.criticality_source_type.serialize_json(
-            value["source"]
-        )
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> CriticalitySource:
     out: CriticalitySource = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:

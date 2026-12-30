@@ -20,23 +20,6 @@ class AddonIssue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonIssue) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_eks.types.addon_issue_code
-
-        out["code"] = capo_eks.types.addon_issue_code.serialize_json(value["code"])
-    if "message" in value:
-        out["message"] = value["message"]
-    if "resource_ids" in value:
-        import capo_eks.types.string_list
-
-        out["resourceIds"] = capo_eks.types.string_list.serialize_json(
-            value["resource_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AddonIssue:
     out: AddonIssue = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

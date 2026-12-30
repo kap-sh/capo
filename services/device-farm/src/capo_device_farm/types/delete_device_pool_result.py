@@ -8,11 +8,6 @@ class DeleteDevicePoolResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDevicePoolResult) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteDevicePoolResult:
     out: DeleteDevicePoolResult = {}  # type: ignore[typeddict-item]
     return out

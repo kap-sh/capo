@@ -14,13 +14,6 @@ class City(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: City) -> dict:
-    out: dict = {}
-    if "city_name" in value:
-        out["cityName"] = value["city_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> City:
     out: City = {}  # type: ignore[typeddict-item]
     if data.get("cityName") is not None:

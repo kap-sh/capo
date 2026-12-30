@@ -34,20 +34,3 @@ def serialize_json(value: ListSessionsRequest) -> dict:
 
         out["Filters"] = capo_mpa.types.filters.serialize_json(value["filters"])
     return out
-
-
-def deserialize_json(data: dict) -> ListSessionsRequest:
-    out: ListSessionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApprovalTeamArn") is not None:
-        out["approval_team_arn"] = data["ApprovalTeamArn"]
-    else:
-        out["approval_team_arn"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Filters") is not None:
-        import capo_mpa.types.filters
-
-        out["filters"] = capo_mpa.types.filters.deserialize_json(data["Filters"])
-    return out

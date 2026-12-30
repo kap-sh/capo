@@ -21,15 +21,6 @@ class CreateResourceSnapshotJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateResourceSnapshotJobResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateResourceSnapshotJobResponse:
     out: CreateResourceSnapshotJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

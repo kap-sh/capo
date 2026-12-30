@@ -14,17 +14,6 @@ class DeleteDomainResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDomainResult) -> dict:
-    out: dict = {}
-    if "domain" in value:
-        import capo_codeartifact.types.domain_description
-
-        out["domain"] = capo_codeartifact.types.domain_description.serialize_json(
-            value["domain"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteDomainResult:
     out: DeleteDomainResult = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:

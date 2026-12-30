@@ -14,12 +14,6 @@ class DeleteHsmResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteHsmResponse) -> dict:
-    out: dict = {}
-    out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteHsmResponse:
     out: DeleteHsmResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

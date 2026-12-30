@@ -23,30 +23,6 @@ class CancelCapacityReservationFleetsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CancelCapacityReservationFleetsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "successful_fleet_cancellations" in value:
-        import capo_ec2.types.capacity_reservation_fleet_cancellation_state_set
-
-        capo_ec2.types.capacity_reservation_fleet_cancellation_state_set.serialize_ec2_query(
-            value["successful_fleet_cancellations"],
-            pairs,
-            f"{key_prefix}SuccessfulFleetCancellationSet",
-        )
-    if "failed_fleet_cancellations" in value:
-        import capo_ec2.types.failed_capacity_reservation_fleet_cancellation_result_set
-
-        capo_ec2.types.failed_capacity_reservation_fleet_cancellation_result_set.serialize_ec2_query(
-            value["failed_fleet_cancellations"],
-            pairs,
-            f"{key_prefix}FailedFleetCancellationSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CancelCapacityReservationFleetsResult:
     out: CancelCapacityReservationFleetsResult = {}  # type: ignore[typeddict-item]
     child_successful_fleet_cancellations = el.find("successfulFleetCancellationSet")

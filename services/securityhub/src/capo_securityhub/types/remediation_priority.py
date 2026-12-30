@@ -11,9 +11,5 @@ RemediationPriority: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationPriority) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RemediationPriority:
     return cast(RemediationPriority, data)

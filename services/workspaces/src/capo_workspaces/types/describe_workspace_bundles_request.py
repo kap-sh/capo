@@ -35,23 +35,6 @@ def serialize_aws_json_1_1(value: DescribeWorkspaceBundlesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceBundlesRequest:
-    out: DescribeWorkspaceBundlesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BundleIds") is not None:
-        import capo_workspaces.types.bundle_id_list
-
-        out["bundle_ids"] = (
-            capo_workspaces.types.bundle_id_list.deserialize_aws_json_1_1(
-                data["BundleIds"]
-            )
-        )
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeWorkspaceBundlesRequest) -> dict:
     out: dict = {}
@@ -65,19 +48,4 @@ def serialize_cbor(value: DescribeWorkspaceBundlesRequest) -> dict:
         out["Owner"] = value["owner"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeWorkspaceBundlesRequest:
-    out: DescribeWorkspaceBundlesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BundleIds") is not None:
-        import capo_workspaces.types.bundle_id_list
-
-        out["bundle_ids"] = capo_workspaces.types.bundle_id_list.deserialize_cbor(
-            data["BundleIds"]
-        )
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

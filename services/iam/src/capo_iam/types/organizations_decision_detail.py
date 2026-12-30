@@ -16,18 +16,6 @@ class OrganizationsDecisionDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OrganizationsDecisionDetail, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (
-            f"{key_prefix}AllowedByOrganizations",
-            "true" if value.get("allowed_by_organizations", False) else "false",
-        )
-    )
-
-
 def deserialize_query(el: Element) -> OrganizationsDecisionDetail:
     out: OrganizationsDecisionDetail = {}  # type: ignore[typeddict-item]
     child_allowed_by_organizations = el.find("AllowedByOrganizations")

@@ -57,30 +57,3 @@ def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobStepsRequest) -
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListInferenceRecommendationsJobStepsRequest:
-    out: ListInferenceRecommendationsJobStepsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("Status") is not None:
-        import capo_sagemaker.types.recommendation_job_status
-
-        out["status"] = (
-            capo_sagemaker.types.recommendation_job_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    if data.get("StepType") is not None:
-        import capo_sagemaker.types.recommendation_step_type
-
-        out["step_type"] = (
-            capo_sagemaker.types.recommendation_step_type.deserialize_aws_json_1_1(
-                data["StepType"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

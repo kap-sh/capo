@@ -21,19 +21,6 @@ class CapabilityFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityFailure) -> dict:
-    out: dict = {}
-    if "reason" in value:
-        import capo_opensearch.types.capability_failure_reason
-
-        out["reason"] = capo_opensearch.types.capability_failure_reason.serialize_json(
-            value["reason"]
-        )
-    if "details" in value:
-        out["details"] = value["details"]
-    return out
-
-
 def deserialize_json(data: dict) -> CapabilityFailure:
     out: CapabilityFailure = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:

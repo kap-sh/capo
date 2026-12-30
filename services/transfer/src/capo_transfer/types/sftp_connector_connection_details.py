@@ -16,13 +16,6 @@ class SftpConnectorConnectionDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SftpConnectorConnectionDetails) -> dict:
-    out: dict = {}
-    if "host_key" in value:
-        out["HostKey"] = value["host_key"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SftpConnectorConnectionDetails:
     out: SftpConnectorConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("HostKey") is not None:

@@ -22,16 +22,3 @@ def serialize_json(value: Details) -> dict:
         value["routes_details"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> Details:
-    out: Details = {}  # type: ignore[typeddict-item]
-    if data.get("RoutesDetails") is not None:
-        import capo_sesv2.types.routes_details
-
-        out["routes_details"] = capo_sesv2.types.routes_details.deserialize_json(
-            data["RoutesDetails"]
-        )
-    else:
-        out["routes_details"] = []
-    return out

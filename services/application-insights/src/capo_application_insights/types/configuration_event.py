@@ -49,45 +49,6 @@ class ConfigurationEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationEvent) -> dict:
-    out: dict = {}
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "monitored_resource_arn" in value:
-        out["MonitoredResourceARN"] = value["monitored_resource_arn"]
-    if "event_status" in value:
-        import capo_application_insights.types.configuration_event_status
-
-        out["EventStatus"] = (
-            capo_application_insights.types.configuration_event_status.serialize_aws_json_1_1(
-                value["event_status"]
-            )
-        )
-    if "event_resource_type" in value:
-        import capo_application_insights.types.configuration_event_resource_type
-
-        out["EventResourceType"] = (
-            capo_application_insights.types.configuration_event_resource_type.serialize_aws_json_1_1(
-                value["event_resource_type"]
-            )
-        )
-    if "event_time" in value:
-        import capo_application_insights.types.configuration_event_time
-
-        out["EventTime"] = (
-            capo_application_insights.types.configuration_event_time.serialize_aws_json_1_1(
-                value["event_time"]
-            )
-        )
-    if "event_detail" in value:
-        out["EventDetail"] = value["event_detail"]
-    if "event_resource_name" in value:
-        out["EventResourceName"] = value["event_resource_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfigurationEvent:
     out: ConfigurationEvent = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:
@@ -128,45 +89,6 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfigurationEvent) -> dict:
-    out: dict = {}
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "monitored_resource_arn" in value:
-        out["MonitoredResourceARN"] = value["monitored_resource_arn"]
-    if "event_status" in value:
-        import capo_application_insights.types.configuration_event_status
-
-        out["EventStatus"] = (
-            capo_application_insights.types.configuration_event_status.serialize_cbor(
-                value["event_status"]
-            )
-        )
-    if "event_resource_type" in value:
-        import capo_application_insights.types.configuration_event_resource_type
-
-        out["EventResourceType"] = (
-            capo_application_insights.types.configuration_event_resource_type.serialize_cbor(
-                value["event_resource_type"]
-            )
-        )
-    if "event_time" in value:
-        import capo_application_insights.types.configuration_event_time
-
-        out["EventTime"] = (
-            capo_application_insights.types.configuration_event_time.serialize_cbor(
-                value["event_time"]
-            )
-        )
-    if "event_detail" in value:
-        out["EventDetail"] = value["event_detail"]
-    if "event_resource_name" in value:
-        out["EventResourceName"] = value["event_resource_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConfigurationEvent:
     out: ConfigurationEvent = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:

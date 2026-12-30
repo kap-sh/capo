@@ -22,19 +22,6 @@ def serialize_json(value: CreateTopicReviewedAnswers) -> list:
     return out
 
 
-def deserialize_json(data: list) -> CreateTopicReviewedAnswers:
-    import capo_quicksight.types.create_topic_reviewed_answer
-
-    out: CreateTopicReviewedAnswers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_quicksight.types.create_topic_reviewed_answer.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: CreateTopicReviewedAnswers) -> list[Any]:
     import capo_quicksight.types.create_topic_reviewed_answer
 

@@ -30,32 +30,3 @@ def serialize_json(value: GuardrailImageBlock) -> dict:
         value["source"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> GuardrailImageBlock:
-    out: GuardrailImageBlock = {}  # type: ignore[typeddict-item]
-    if data.get("format") is not None:
-        import capo_bedrock_runtime.types.guardrail_image_format
-
-        out["format"] = (
-            capo_bedrock_runtime.types.guardrail_image_format.deserialize_json(
-                data["format"]
-            )
-        )
-    else:
-        import typing
-
-        out["format"] = typing.cast(
-            "capo_bedrock_runtime.types.guardrail_image_format.GuardrailImageFormat", ""
-        )
-    if data.get("source") is not None:
-        import capo_bedrock_runtime.types.guardrail_image_source
-
-        out["source"] = (
-            capo_bedrock_runtime.types.guardrail_image_source.deserialize_json(
-                data["source"]
-            )
-        )
-    else:
-        out["source"] = {"$unknown": {"name": ""}}
-    return out

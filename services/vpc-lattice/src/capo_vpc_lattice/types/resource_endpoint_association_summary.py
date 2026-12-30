@@ -55,41 +55,6 @@ class ResourceEndpointAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceEndpointAssociationSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "resource_configuration_id" in value:
-        out["resourceConfigurationId"] = value["resource_configuration_id"]
-    if "resource_configuration_arn" in value:
-        out["resourceConfigurationArn"] = value["resource_configuration_arn"]
-    if "resource_configuration_name" in value:
-        out["resourceConfigurationName"] = value["resource_configuration_name"]
-    if "vpc_endpoint_id" in value:
-        out["vpcEndpointId"] = value["vpc_endpoint_id"]
-    if "vpc_endpoint_owner" in value:
-        out["vpcEndpointOwner"] = value["vpc_endpoint_owner"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "payer_responsibility" in value:
-        import capo_vpc_lattice.types.payer_responsibility_list
-
-        out["payerResponsibility"] = (
-            capo_vpc_lattice.types.payer_responsibility_list.serialize_json(
-                value["payer_responsibility"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceEndpointAssociationSummary:
     out: ResourceEndpointAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

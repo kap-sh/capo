@@ -43,26 +43,3 @@ def serialize_aws_json_1_1(value: UpdateFirewallRuleGroupAssociationRequest) -> 
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateFirewallRuleGroupAssociationRequest:
-    out: UpdateFirewallRuleGroupAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallRuleGroupAssociationId") is not None:
-        out["firewall_rule_group_association_id"] = data[
-            "FirewallRuleGroupAssociationId"
-        ]
-    else:
-        out["firewall_rule_group_association_id"] = ""
-    if data.get("Priority") is not None:
-        out["priority"] = data["Priority"]
-    if data.get("MutationProtection") is not None:
-        import capo_route53resolver.types.mutation_protection_status
-
-        out["mutation_protection"] = (
-            capo_route53resolver.types.mutation_protection_status.deserialize_aws_json_1_1(
-                data["MutationProtection"]
-            )
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

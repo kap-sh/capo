@@ -30,27 +30,6 @@ class ListImportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportsResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "import_summaries" in value:
-        import capo_lex_models_v2.types.import_summary_list
-
-        out["importSummaries"] = (
-            capo_lex_models_v2.types.import_summary_list.serialize_json(
-                value["import_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListImportsResponse:
     out: ListImportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

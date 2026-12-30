@@ -27,33 +27,6 @@ class MonitorSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitorSummary) -> dict:
-    out: dict = {}
-    if "monitor_arn" in value:
-        out["MonitorArn"] = value["monitor_arn"]
-    if "monitor_name" in value:
-        out["MonitorName"] = value["monitor_name"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MonitorSummary:
     out: MonitorSummary = {}  # type: ignore[typeddict-item]
     if data.get("MonitorArn") is not None:

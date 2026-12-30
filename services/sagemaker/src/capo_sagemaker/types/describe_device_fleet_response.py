@@ -40,41 +40,6 @@ class DescribeDeviceFleetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDeviceFleetResponse) -> dict:
-    out: dict = {}
-    if "device_fleet_name" in value:
-        out["DeviceFleetName"] = value["device_fleet_name"]
-    if "device_fleet_arn" in value:
-        out["DeviceFleetArn"] = value["device_fleet_arn"]
-    if "output_config" in value:
-        import capo_sagemaker.types.edge_output_config
-
-        out["OutputConfig"] = (
-            capo_sagemaker.types.edge_output_config.serialize_aws_json_1_1(
-                value["output_config"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "iot_role_alias" in value:
-        out["IotRoleAlias"] = value["iot_role_alias"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDeviceFleetResponse:
     out: DescribeDeviceFleetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceFleetName") is not None:

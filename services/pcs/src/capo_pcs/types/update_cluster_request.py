@@ -49,30 +49,3 @@ def serialize_aws_json_1_0(value: UpdateClusterRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateClusterRequest:
-    out: UpdateClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterIdentifier") is not None:
-        out["cluster_identifier"] = data["clusterIdentifier"]
-    else:
-        out["cluster_identifier"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("slurmConfiguration") is not None:
-        import capo_pcs.types.update_cluster_slurm_configuration_request
-
-        out["slurm_configuration"] = (
-            capo_pcs.types.update_cluster_slurm_configuration_request.deserialize_aws_json_1_0(
-                data["slurmConfiguration"]
-            )
-        )
-    if data.get("scheduler") is not None:
-        import capo_pcs.types.update_scheduler_request
-
-        out["scheduler"] = (
-            capo_pcs.types.update_scheduler_request.deserialize_aws_json_1_0(
-                data["scheduler"]
-            )
-        )
-    return out

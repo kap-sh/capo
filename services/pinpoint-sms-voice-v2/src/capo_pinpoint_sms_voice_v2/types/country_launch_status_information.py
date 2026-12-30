@@ -24,23 +24,6 @@ class CountryLaunchStatusInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CountryLaunchStatusInformation) -> dict:
-    out: dict = {}
-    out["IsoCountryCode"] = value["iso_country_code"]
-    out["Status"] = value["status"]
-    if "rcs_platform_id" in value:
-        out["RcsPlatformId"] = value["rcs_platform_id"]
-    out["RegistrationId"] = value["registration_id"]
-    import capo_pinpoint_sms_voice_v2.types.carrier_status_information_list
-
-    out["CarrierStatus"] = (
-        capo_pinpoint_sms_voice_v2.types.carrier_status_information_list.serialize_aws_json_1_0(
-            value["carrier_status"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CountryLaunchStatusInformation:
     out: CountryLaunchStatusInformation = {}  # type: ignore[typeddict-item]
     if data.get("IsoCountryCode") is not None:

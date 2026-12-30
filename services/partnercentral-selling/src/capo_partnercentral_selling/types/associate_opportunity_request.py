@@ -39,35 +39,3 @@ def serialize_aws_json_1_0(value: AssociateOpportunityRequest) -> dict:
     )
     out["RelatedEntityIdentifier"] = value["related_entity_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AssociateOpportunityRequest:
-    out: AssociateOpportunityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("OpportunityIdentifier") is not None:
-        out["opportunity_identifier"] = data["OpportunityIdentifier"]
-    else:
-        out["opportunity_identifier"] = ""
-    if data.get("RelatedEntityType") is not None:
-        import capo_partnercentral_selling.types.related_entity_type
-
-        out["related_entity_type"] = (
-            capo_partnercentral_selling.types.related_entity_type.deserialize_aws_json_1_0(
-                data["RelatedEntityType"]
-            )
-        )
-    else:
-        import typing
-
-        out["related_entity_type"] = typing.cast(
-            "capo_partnercentral_selling.types.related_entity_type.RelatedEntityType",
-            "",
-        )
-    if data.get("RelatedEntityIdentifier") is not None:
-        out["related_entity_identifier"] = data["RelatedEntityIdentifier"]
-    else:
-        out["related_entity_identifier"] = ""
-    return out

@@ -12,15 +12,6 @@ CountByResourceType: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: CountByResourceType) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_guardduty.types.resource_type
-
-        out[capo_guardduty.types.resource_type.serialize_json(key)] = value
-    return out
-
-
 def deserialize_json(data: dict) -> CountByResourceType:
     out: CountByResourceType = {}
     for key, value in data.items():

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.rule_arn
     import capo_elastic_load_balancing_v2.types.rule_priority
@@ -29,14 +27,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}RuleArn", str(value["rule_arn"])))
     if "priority" in value:
         pairs.append((f"{key_prefix}Priority", str(value["priority"])))
-
-
-def deserialize_query(el: Element) -> RulePriorityPair:
-    out: RulePriorityPair = {}  # type: ignore[typeddict-item]
-    child_rule_arn = el.find("RuleArn")
-    if child_rule_arn is not None:
-        out["rule_arn"] = str(child_rule_arn.text or "")
-    child_priority = el.find("Priority")
-    if child_priority is not None:
-        out["priority"] = int(child_priority.text or "")
-    return out

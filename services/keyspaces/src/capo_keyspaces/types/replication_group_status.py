@@ -22,15 +22,6 @@ class ReplicationGroupStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicationGroupStatus) -> dict:
-    out: dict = {}
-    out["region"] = value["region"]
-    out["keyspaceStatus"] = value["keyspace_status"]
-    if "tables_replication_progress" in value:
-        out["tablesReplicationProgress"] = value["tables_replication_progress"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReplicationGroupStatus:
     out: ReplicationGroupStatus = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
@@ -47,15 +38,6 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicationGroupStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplicationGroupStatus) -> dict:
-    out: dict = {}
-    out["region"] = value["region"]
-    out["keyspaceStatus"] = value["keyspace_status"]
-    if "tables_replication_progress" in value:
-        out["tablesReplicationProgress"] = value["tables_replication_progress"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ReplicationGroupStatus:
     out: ReplicationGroupStatus = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:

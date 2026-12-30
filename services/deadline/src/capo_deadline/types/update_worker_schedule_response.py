@@ -27,32 +27,6 @@ class UpdateWorkerScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkerScheduleResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.assigned_sessions
-
-    out["assignedSessions"] = capo_deadline.types.assigned_sessions.serialize_json(
-        value["assigned_sessions"]
-    )
-    import capo_deadline.types.cancel_session_actions
-
-    out["cancelSessionActions"] = (
-        capo_deadline.types.cancel_session_actions.serialize_json(
-            value["cancel_session_actions"]
-        )
-    )
-    if "desired_worker_status" in value:
-        import capo_deadline.types.desired_worker_status
-
-        out["desiredWorkerStatus"] = (
-            capo_deadline.types.desired_worker_status.serialize_json(
-                value["desired_worker_status"]
-            )
-        )
-    out["updateIntervalSeconds"] = value["update_interval_seconds"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateWorkerScheduleResponse:
     out: UpdateWorkerScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("assignedSessions") is not None:

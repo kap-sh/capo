@@ -22,16 +22,3 @@ def serialize_json(value: DeleteArtifactInput) -> dict:
     out["agentSpaceId"] = value["agent_space_id"]
     out["artifactId"] = value["artifact_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteArtifactInput:
-    out: DeleteArtifactInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("artifactId") is not None:
-        out["artifact_id"] = data["artifactId"]
-    else:
-        out["artifact_id"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.additional_key_exchange_methods_request_list
     import capo_ec2.types.additional_key_exchange_requirement
@@ -51,31 +49,3 @@ def serialize_ec2_query(
         capo_ec2.types.additional_key_exchange_requirement.serialize_ec2_query(
             value["requirement"], pairs, f"{key_prefix}Requirement"
         )
-
-
-def deserialize_ec2_query(el: Element) -> VpnAdditionalKeyExchangeRequest:
-    out: VpnAdditionalKeyExchangeRequest = {}  # type: ignore[typeddict-item]
-    child_additional_key_exchange_round = el.find("AdditionalKeyExchangeRound")
-    if child_additional_key_exchange_round is not None:
-        out["additional_key_exchange_round"] = int(
-            child_additional_key_exchange_round.text or ""
-        )
-    child_key_exchange_methods = el.find("KeyExchangeMethod")
-    if child_key_exchange_methods is not None:
-        import capo_ec2.types.additional_key_exchange_methods_request_list
-
-        out["key_exchange_methods"] = (
-            capo_ec2.types.additional_key_exchange_methods_request_list.deserialize_ec2_query(
-                child_key_exchange_methods
-            )
-        )
-    child_requirement = el.find("Requirement")
-    if child_requirement is not None:
-        import capo_ec2.types.additional_key_exchange_requirement
-
-        out["requirement"] = (
-            capo_ec2.types.additional_key_exchange_requirement.deserialize_ec2_query(
-                child_requirement
-            )
-        )
-    return out

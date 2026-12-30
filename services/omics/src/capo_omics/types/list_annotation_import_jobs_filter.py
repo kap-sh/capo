@@ -23,12 +23,3 @@ def serialize_json(value: ListAnnotationImportJobsFilter) -> dict:
     if "store_name" in value:
         out["storeName"] = value["store_name"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAnnotationImportJobsFilter:
-    out: ListAnnotationImportJobsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("storeName") is not None:
-        out["store_name"] = data["storeName"]
-    return out

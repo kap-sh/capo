@@ -21,27 +21,6 @@ class AuthenticationMethodItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationMethodItem) -> dict:
-    out: dict = {}
-    if "authentication_method_type" in value:
-        import capo_sso_admin.types.authentication_method_type
-
-        out["AuthenticationMethodType"] = (
-            capo_sso_admin.types.authentication_method_type.serialize_aws_json_1_1(
-                value["authentication_method_type"]
-            )
-        )
-    if "authentication_method" in value:
-        import capo_sso_admin.types.authentication_method
-
-        out["AuthenticationMethod"] = (
-            capo_sso_admin.types.authentication_method.serialize_aws_json_1_1(
-                value["authentication_method"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AuthenticationMethodItem:
     out: AuthenticationMethodItem = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationMethodType") is not None:

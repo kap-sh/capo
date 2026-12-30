@@ -25,18 +25,6 @@ class ReplicationInstanceTaskLog(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationInstanceTaskLog) -> dict:
-    out: dict = {}
-    if "replication_task_name" in value:
-        out["ReplicationTaskName"] = value["replication_task_name"]
-    if "replication_task_arn" in value:
-        out["ReplicationTaskArn"] = value["replication_task_arn"]
-    out["ReplicationInstanceTaskLogSize"] = value.get(
-        "replication_instance_task_log_size", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationInstanceTaskLog:
     out: ReplicationInstanceTaskLog = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskName") is not None:

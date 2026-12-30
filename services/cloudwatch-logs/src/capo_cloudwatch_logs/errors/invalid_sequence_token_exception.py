@@ -20,15 +20,6 @@ class InvalidSequenceTokenException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidSequenceTokenException_) -> dict:
-    out: dict = {}
-    if "expected_sequence_token" in value:
-        out["expectedSequenceToken"] = value["expected_sequence_token"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidSequenceTokenException_:
     out: InvalidSequenceTokenException_ = {}  # type: ignore[typeddict-item]
     if data.get("expectedSequenceToken") is not None:

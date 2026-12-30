@@ -22,18 +22,6 @@ class SlackWorkspaceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlackWorkspaceConfiguration) -> dict:
-    out: dict = {}
-    out["teamId"] = value["team_id"]
-    if "team_name" in value:
-        out["teamName"] = value["team_name"]
-    if "allow_organization_member_account" in value:
-        out["allowOrganizationMemberAccount"] = value[
-            "allow_organization_member_account"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> SlackWorkspaceConfiguration:
     out: SlackWorkspaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("teamId") is not None:

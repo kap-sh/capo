@@ -72,38 +72,3 @@ def serialize_json(value: ListResourceTelemetryInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListResourceTelemetryInput:
-    out: ListResourceTelemetryInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceIdentifierPrefix") is not None:
-        out["resource_identifier_prefix"] = data["ResourceIdentifierPrefix"]
-    if data.get("ResourceTypes") is not None:
-        import capo_observabilityadmin.types.resource_types
-
-        out["resource_types"] = (
-            capo_observabilityadmin.types.resource_types.deserialize_json(
-                data["ResourceTypes"]
-            )
-        )
-    if data.get("TelemetryConfigurationState") is not None:
-        import capo_observabilityadmin.types.telemetry_configuration_state
-
-        out["telemetry_configuration_state"] = (
-            capo_observabilityadmin.types.telemetry_configuration_state.deserialize_json(
-                data["TelemetryConfigurationState"]
-            )
-        )
-    if data.get("ResourceTags") is not None:
-        import capo_observabilityadmin.types.tag_map_input
-
-        out["resource_tags"] = (
-            capo_observabilityadmin.types.tag_map_input.deserialize_json(
-                data["ResourceTags"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

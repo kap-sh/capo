@@ -17,21 +17,6 @@ class FaceRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FaceRecord) -> dict:
-    out: dict = {}
-    if "face" in value:
-        import capo_rekognition.types.face
-
-        out["Face"] = capo_rekognition.types.face.serialize_aws_json_1_1(value["face"])
-    if "face_detail" in value:
-        import capo_rekognition.types.face_detail
-
-        out["FaceDetail"] = capo_rekognition.types.face_detail.serialize_aws_json_1_1(
-            value["face_detail"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FaceRecord:
     out: FaceRecord = {}  # type: ignore[typeddict-item]
     if data.get("Face") is not None:

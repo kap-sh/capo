@@ -36,20 +36,3 @@ def serialize_aws_json_1_1(value: DescribeDeliveriesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDeliveriesRequest:
-    out: DescribeDeliveriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("deliverySourceNames") is not None:
-        import capo_cloudwatch_logs.types.delivery_source_names
-
-        out["delivery_source_names"] = (
-            capo_cloudwatch_logs.types.delivery_source_names.deserialize_aws_json_1_1(
-                data["deliverySourceNames"]
-            )
-        )
-    return out

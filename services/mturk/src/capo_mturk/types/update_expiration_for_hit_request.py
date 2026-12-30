@@ -26,22 +26,3 @@ def serialize_aws_json_1_1(value: UpdateExpirationForHITRequest) -> dict:
         value["expire_at"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateExpirationForHITRequest:
-    out: UpdateExpirationForHITRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HITId") is not None:
-        out["hit_id"] = data["HITId"]
-    else:
-        out["hit_id"] = ""
-    if data.get("ExpireAt") is not None:
-        import capo_mturk.types.timestamp
-
-        out["expire_at"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
-            data["ExpireAt"]
-        )
-    else:
-        import datetime
-
-        out["expire_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    return out

@@ -24,22 +24,6 @@ class DeleteAgentRuntimeEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAgentRuntimeEndpointResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "agent_runtime_id" in value:
-        out["agentRuntimeId"] = value["agent_runtime_id"]
-    if "endpoint_name" in value:
-        out["endpointName"] = value["endpoint_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAgentRuntimeEndpointResponse:
     out: DeleteAgentRuntimeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -16,16 +16,6 @@ class UpdateOneTimePriceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOneTimePriceResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.one_time_price
-
-    out["oneTimePrice"] = capo_appmonetization.types.one_time_price.serialize_json(
-        value["one_time_price"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateOneTimePriceResponse:
     out: UpdateOneTimePriceResponse = {}  # type: ignore[typeddict-item]
     if data.get("oneTimePrice") is not None:

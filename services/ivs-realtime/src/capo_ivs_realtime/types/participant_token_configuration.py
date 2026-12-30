@@ -54,28 +54,3 @@ def serialize_json(value: ParticipantTokenConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ParticipantTokenConfiguration:
-    out: ParticipantTokenConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("duration") is not None:
-        out["duration"] = data["duration"]
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    if data.get("attributes") is not None:
-        import capo_ivs_realtime.types.participant_token_attributes
-
-        out["attributes"] = (
-            capo_ivs_realtime.types.participant_token_attributes.deserialize_json(
-                data["attributes"]
-            )
-        )
-    if data.get("capabilities") is not None:
-        import capo_ivs_realtime.types.participant_token_capabilities
-
-        out["capabilities"] = (
-            capo_ivs_realtime.types.participant_token_capabilities.deserialize_json(
-                data["capabilities"]
-            )
-        )
-    return out

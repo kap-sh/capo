@@ -24,31 +24,6 @@ class DeploymentConfigurationJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentConfigurationJobSummary) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    import capo_marketplace_deployment.types.deployment_configuration_job_status
-
-    out["status"] = (
-        capo_marketplace_deployment.types.deployment_configuration_job_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_marketplace_deployment.types.deployment_configuration_detail
-
-    out["configuration"] = (
-        capo_marketplace_deployment.types.deployment_configuration_detail.serialize_json(
-            value["configuration"]
-        )
-    )
-    import capo_marketplace_deployment._protocol.serialize
-
-    out["createdAt"] = capo_marketplace_deployment._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentConfigurationJobSummary:
     out: DeploymentConfigurationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

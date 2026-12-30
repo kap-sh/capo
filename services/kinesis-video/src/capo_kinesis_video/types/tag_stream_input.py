@@ -30,20 +30,3 @@ def serialize_json(value: TagStreamInput) -> dict:
 
     out["Tags"] = capo_kinesis_video.types.resource_tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> TagStreamInput:
-    out: TagStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("Tags") is not None:
-        import capo_kinesis_video.types.resource_tags
-
-        out["tags"] = capo_kinesis_video.types.resource_tags.deserialize_json(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = {}
-    return out

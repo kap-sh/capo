@@ -28,24 +28,6 @@ class IdentityUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityUsage) -> dict:
-    out: dict = {}
-    if "identity_id" in value:
-        out["IdentityId"] = value["identity_id"]
-    if "identity_pool_id" in value:
-        out["IdentityPoolId"] = value["identity_pool_id"]
-    if "last_modified_date" in value:
-        import capo_cognito_sync.types.date
-
-        out["LastModifiedDate"] = capo_cognito_sync.types.date.serialize_json(
-            value["last_modified_date"]
-        )
-    out["DatasetCount"] = value.get("dataset_count", 0)
-    if "data_storage" in value:
-        out["DataStorage"] = value["data_storage"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityUsage:
     out: IdentityUsage = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:

@@ -16,19 +16,6 @@ class CreateDataLakeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataLakeResponse) -> dict:
-    out: dict = {}
-    if "data_lakes" in value:
-        import capo_securitylake.types.data_lake_resource_list
-
-        out["dataLakes"] = (
-            capo_securitylake.types.data_lake_resource_list.serialize_json(
-                value["data_lakes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDataLakeResponse:
     out: CreateDataLakeResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataLakes") is not None:

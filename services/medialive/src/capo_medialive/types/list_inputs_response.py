@@ -15,19 +15,6 @@ class ListInputsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInputsResponse) -> dict:
-    out: dict = {}
-    if "inputs" in value:
-        import capo_medialive.types.__list_of_input
-
-        out["inputs"] = capo_medialive.types.__list_of_input.serialize_json(
-            value["inputs"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInputsResponse:
     out: ListInputsResponse = {}  # type: ignore[typeddict-item]
     if data.get("inputs") is not None:

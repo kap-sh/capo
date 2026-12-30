@@ -8,11 +8,6 @@ class DeleteSystemTableConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSystemTableConfigurationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteSystemTableConfigurationOutput:
     out: DeleteSystemTableConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -17,12 +17,3 @@ class GetVoiceProfileRequest(TypedDict, closed=True):
 def serialize_json(value: GetVoiceProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetVoiceProfileRequest:
-    out: GetVoiceProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceProfileId") is not None:
-        out["voice_profile_id"] = data["VoiceProfileId"]
-    else:
-        out["voice_profile_id"] = ""
-    return out

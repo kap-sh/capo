@@ -55,65 +55,6 @@ class DescribeFlowDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFlowDefinitionResponse) -> dict:
-    out: dict = {}
-    if "flow_definition_arn" in value:
-        out["FlowDefinitionArn"] = value["flow_definition_arn"]
-    if "flow_definition_name" in value:
-        out["FlowDefinitionName"] = value["flow_definition_name"]
-    if "flow_definition_status" in value:
-        import capo_sagemaker.types.flow_definition_status
-
-        out["FlowDefinitionStatus"] = (
-            capo_sagemaker.types.flow_definition_status.serialize_aws_json_1_1(
-                value["flow_definition_status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "human_loop_request_source" in value:
-        import capo_sagemaker.types.human_loop_request_source
-
-        out["HumanLoopRequestSource"] = (
-            capo_sagemaker.types.human_loop_request_source.serialize_aws_json_1_1(
-                value["human_loop_request_source"]
-            )
-        )
-    if "human_loop_activation_config" in value:
-        import capo_sagemaker.types.human_loop_activation_config
-
-        out["HumanLoopActivationConfig"] = (
-            capo_sagemaker.types.human_loop_activation_config.serialize_aws_json_1_1(
-                value["human_loop_activation_config"]
-            )
-        )
-    if "human_loop_config" in value:
-        import capo_sagemaker.types.human_loop_config
-
-        out["HumanLoopConfig"] = (
-            capo_sagemaker.types.human_loop_config.serialize_aws_json_1_1(
-                value["human_loop_config"]
-            )
-        )
-    if "output_config" in value:
-        import capo_sagemaker.types.flow_definition_output_config
-
-        out["OutputConfig"] = (
-            capo_sagemaker.types.flow_definition_output_config.serialize_aws_json_1_1(
-                value["output_config"]
-            )
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFlowDefinitionResponse:
     out: DescribeFlowDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowDefinitionArn") is not None:

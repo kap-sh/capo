@@ -19,27 +19,6 @@ class ConditionState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConditionState) -> dict:
-    out: dict = {}
-    if "latest_execution" in value:
-        import capo_codepipeline.types.condition_execution
-
-        out["latestExecution"] = (
-            capo_codepipeline.types.condition_execution.serialize_aws_json_1_1(
-                value["latest_execution"]
-            )
-        )
-    if "rule_states" in value:
-        import capo_codepipeline.types.rule_state_list
-
-        out["ruleStates"] = (
-            capo_codepipeline.types.rule_state_list.serialize_aws_json_1_1(
-                value["rule_states"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConditionState:
     out: ConditionState = {}  # type: ignore[typeddict-item]
     if data.get("latestExecution") is not None:
@@ -62,25 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> ConditionState:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConditionState) -> dict:
-    out: dict = {}
-    if "latest_execution" in value:
-        import capo_codepipeline.types.condition_execution
-
-        out["latestExecution"] = (
-            capo_codepipeline.types.condition_execution.serialize_cbor(
-                value["latest_execution"]
-            )
-        )
-    if "rule_states" in value:
-        import capo_codepipeline.types.rule_state_list
-
-        out["ruleStates"] = capo_codepipeline.types.rule_state_list.serialize_cbor(
-            value["rule_states"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConditionState:
     out: ConditionState = {}  # type: ignore[typeddict-item]
     if data.get("latestExecution") is not None:

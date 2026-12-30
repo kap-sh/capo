@@ -16,13 +16,6 @@ class UpdateVTLDeviceTypeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateVTLDeviceTypeOutput) -> dict:
-    out: dict = {}
-    if "vtl_device_arn" in value:
-        out["VTLDeviceARN"] = value["vtl_device_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateVTLDeviceTypeOutput:
     out: UpdateVTLDeviceTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("VTLDeviceARN") is not None:

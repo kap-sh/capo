@@ -23,35 +23,6 @@ class ScanResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanResult) -> dict:
-    out: dict = {}
-    if "malware_scanner" in value:
-        import capo_backup.types.malware_scanner
-
-        out["MalwareScanner"] = capo_backup.types.malware_scanner.serialize_json(
-            value["malware_scanner"]
-        )
-    if "scan_job_state" in value:
-        import capo_backup.types.scan_job_state
-
-        out["ScanJobState"] = capo_backup.types.scan_job_state.serialize_json(
-            value["scan_job_state"]
-        )
-    if "last_scan_timestamp" in value:
-        import capo_backup.types.timestamp
-
-        out["LastScanTimestamp"] = capo_backup.types.timestamp.serialize_json(
-            value["last_scan_timestamp"]
-        )
-    if "findings" in value:
-        import capo_backup.types.scan_findings
-
-        out["Findings"] = capo_backup.types.scan_findings.serialize_json(
-            value["findings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScanResult:
     out: ScanResult = {}  # type: ignore[typeddict-item]
     if data.get("MalwareScanner") is not None:

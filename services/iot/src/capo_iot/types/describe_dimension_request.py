@@ -17,12 +17,3 @@ class DescribeDimensionRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeDimensionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeDimensionRequest:
-    out: DescribeDimensionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

@@ -35,33 +35,6 @@ class UpdateDashboardPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDashboardPermissionsResponse) -> dict:
-    out: dict = {}
-    if "dashboard_arn" in value:
-        out["DashboardArn"] = value["dashboard_arn"]
-    if "dashboard_id" in value:
-        out["DashboardId"] = value["dashboard_id"]
-    if "permissions" in value:
-        import capo_quicksight.types.update_resource_permission_list
-
-        out["Permissions"] = (
-            capo_quicksight.types.update_resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "link_sharing_configuration" in value:
-        import capo_quicksight.types.link_sharing_configuration
-
-        out["LinkSharingConfiguration"] = (
-            capo_quicksight.types.link_sharing_configuration.serialize_json(
-                value["link_sharing_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDashboardPermissionsResponse:
     out: UpdateDashboardPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:

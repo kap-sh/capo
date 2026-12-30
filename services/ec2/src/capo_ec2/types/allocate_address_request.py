@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.domain_type
@@ -73,40 +71,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}IpamPoolId", str(value["ipam_pool_id"])))
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> AllocateAddressRequest:
-    out: AllocateAddressRequest = {}  # type: ignore[typeddict-item]
-    child_domain = el.find("Domain")
-    if child_domain is not None:
-        import capo_ec2.types.domain_type
-
-        out["domain"] = capo_ec2.types.domain_type.deserialize_ec2_query(child_domain)
-    child_address = el.find("Address")
-    if child_address is not None:
-        out["address"] = str(child_address.text or "")
-    child_public_ipv4_pool = el.find("PublicIpv4Pool")
-    if child_public_ipv4_pool is not None:
-        out["public_ipv4_pool"] = str(child_public_ipv4_pool.text or "")
-    child_network_border_group = el.find("NetworkBorderGroup")
-    if child_network_border_group is not None:
-        out["network_border_group"] = str(child_network_border_group.text or "")
-    child_customer_owned_ipv4_pool = el.find("CustomerOwnedIpv4Pool")
-    if child_customer_owned_ipv4_pool is not None:
-        out["customer_owned_ipv4_pool"] = str(child_customer_owned_ipv4_pool.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_ipam_pool_id = el.find("IpamPoolId")
-    if child_ipam_pool_id is not None:
-        out["ipam_pool_id"] = str(child_ipam_pool_id.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

@@ -32,29 +32,6 @@ class RelatedChange(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RelatedChange) -> dict:
-    out: dict = {}
-    out["changeId"] = value["change_id"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["changedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["changed_at"]
-    )
-    import capo_cloudwatchomni.types.related_change_type
-
-    out["type"] = capo_cloudwatchomni.types.related_change_type.serialize_cbor(
-        value["type"]
-    )
-    out["source"] = value["source"]
-    out["summary"] = value["summary"]
-    import capo_cloudwatchomni.types.observation_node
-
-    out["node"] = capo_cloudwatchomni.types.observation_node.serialize_cbor(
-        value["node"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RelatedChange:
     out: RelatedChange = {}  # type: ignore[typeddict-item]
     if data.get("changeId") is not None:

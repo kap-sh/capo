@@ -22,27 +22,6 @@ class IdentityDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityDocument) -> dict:
-    out: dict = {}
-    if "document_index" in value:
-        out["DocumentIndex"] = value["document_index"]
-    if "identity_document_fields" in value:
-        import capo_textract.types.identity_document_field_list
-
-        out["IdentityDocumentFields"] = (
-            capo_textract.types.identity_document_field_list.serialize_aws_json_1_1(
-                value["identity_document_fields"]
-            )
-        )
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_aws_json_1_1(
-            value["blocks"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IdentityDocument:
     out: IdentityDocument = {}  # type: ignore[typeddict-item]
     if data.get("DocumentIndex") is not None:
@@ -65,25 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityDocument:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdentityDocument) -> dict:
-    out: dict = {}
-    if "document_index" in value:
-        out["DocumentIndex"] = value["document_index"]
-    if "identity_document_fields" in value:
-        import capo_textract.types.identity_document_field_list
-
-        out["IdentityDocumentFields"] = (
-            capo_textract.types.identity_document_field_list.serialize_cbor(
-                value["identity_document_fields"]
-            )
-        )
-    if "blocks" in value:
-        import capo_textract.types.block_list
-
-        out["Blocks"] = capo_textract.types.block_list.serialize_cbor(value["blocks"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> IdentityDocument:
     out: IdentityDocument = {}  # type: ignore[typeddict-item]
     if data.get("DocumentIndex") is not None:

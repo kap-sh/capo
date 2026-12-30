@@ -54,32 +54,3 @@ def serialize_json(value: UpdateScopeInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateScopeInput:
-    out: UpdateScopeInput = {}  # type: ignore[typeddict-item]
-    if data.get("scopeIdentifier") is not None:
-        out["scope_identifier"] = data["scopeIdentifier"]
-    else:
-        out["scope_identifier"] = ""
-    if data.get("updateToken") is not None:
-        out["update_token"] = data["updateToken"]
-    else:
-        out["update_token"] = ""
-    if data.get("scopeDescription") is not None:
-        out["scope_description"] = data["scopeDescription"]
-    if data.get("scopeConfiguration") is not None:
-        import capo_network_security_manager.types.scope_configuration
-
-        out["scope_configuration"] = (
-            capo_network_security_manager.types.scope_configuration.deserialize_json(
-                data["scopeConfiguration"]
-            )
-        )
-    if data.get("isPublished") is not None:
-        out["is_published"] = data["isPublished"]
-    else:
-        out["is_published"] = False
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

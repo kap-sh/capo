@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.dashboard_name
 
@@ -23,13 +21,6 @@ def serialize_aws_json_1_0(value: GetDashboardInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetDashboardInput:
-    out: GetDashboardInput = {}  # type: ignore[typeddict-item]
-    if data.get("DashboardName") is not None:
-        out["dashboard_name"] = data["DashboardName"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: GetDashboardInput, pairs: list[tuple[str, str]], prefix: str
@@ -39,24 +30,9 @@ def serialize_query(
         pairs.append((f"{key_prefix}DashboardName", str(value["dashboard_name"])))
 
 
-def deserialize_query(el: Element) -> GetDashboardInput:
-    out: GetDashboardInput = {}  # type: ignore[typeddict-item]
-    child_dashboard_name = el.find("DashboardName")
-    if child_dashboard_name is not None:
-        out["dashboard_name"] = str(child_dashboard_name.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetDashboardInput) -> dict:
     out: dict = {}
     if "dashboard_name" in value:
         out["DashboardName"] = value["dashboard_name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetDashboardInput:
-    out: GetDashboardInput = {}  # type: ignore[typeddict-item]
-    if data.get("DashboardName") is not None:
-        out["dashboard_name"] = data["DashboardName"]
     return out

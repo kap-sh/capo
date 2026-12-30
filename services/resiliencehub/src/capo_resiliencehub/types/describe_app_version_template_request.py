@@ -22,16 +22,3 @@ def serialize_json(value: DescribeAppVersionTemplateRequest) -> dict:
     out["appArn"] = value["app_arn"]
     out["appVersion"] = value["app_version"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAppVersionTemplateRequest:
-    out: DescribeAppVersionTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("appVersion") is not None:
-        out["app_version"] = data["appVersion"]
-    else:
-        out["app_version"] = ""
-    return out

@@ -34,36 +34,6 @@ class GetLicenseEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLicenseEndpointResponse) -> dict:
-    out: dict = {}
-    out["licenseEndpointId"] = value["license_endpoint_id"]
-    import capo_deadline.types.license_endpoint_status
-
-    out["status"] = capo_deadline.types.license_endpoint_status.serialize_json(
-        value["status"]
-    )
-    out["statusMessage"] = value["status_message"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "dns_name" in value:
-        out["dnsName"] = value["dns_name"]
-    if "subnet_ids" in value:
-        import capo_deadline.types.subnet_id_list
-
-        out["subnetIds"] = capo_deadline.types.subnet_id_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_deadline.types.security_group_id_list
-
-        out["securityGroupIds"] = (
-            capo_deadline.types.security_group_id_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLicenseEndpointResponse:
     out: GetLicenseEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("licenseEndpointId") is not None:

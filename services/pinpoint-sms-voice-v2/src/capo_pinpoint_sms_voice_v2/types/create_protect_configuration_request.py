@@ -34,20 +34,3 @@ def serialize_aws_json_1_0(value: CreateProtectConfigurationRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateProtectConfigurationRequest:
-    out: CreateProtectConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("DeletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["DeletionProtectionEnabled"]
-    if data.get("Tags") is not None:
-        import capo_pinpoint_sms_voice_v2.types.tag_list
-
-        out["tags"] = (
-            capo_pinpoint_sms_voice_v2.types.tag_list.deserialize_aws_json_1_0(
-                data["Tags"]
-            )
-        )
-    return out

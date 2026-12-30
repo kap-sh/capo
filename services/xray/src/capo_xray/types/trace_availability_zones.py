@@ -11,15 +11,6 @@ TraceAvailabilityZones: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceAvailabilityZones) -> list:
-    import capo_xray.types.availability_zone_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.availability_zone_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TraceAvailabilityZones:
     import capo_xray.types.availability_zone_detail
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing.types.access_point_name
     import capo_elastic_load_balancing.types.availability_zones
@@ -78,59 +76,3 @@ def serialize_query(
         capo_elastic_load_balancing.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateAccessPointInput:
-    out: CreateAccessPointInput = {}  # type: ignore[typeddict-item]
-    child_load_balancer_name = el.find("LoadBalancerName")
-    if child_load_balancer_name is not None:
-        out["load_balancer_name"] = str(child_load_balancer_name.text or "")
-    else:
-        out["load_balancer_name"] = ""
-    child_listeners = el.find("Listeners")
-    if child_listeners is not None:
-        import capo_elastic_load_balancing.types.listeners
-
-        out["listeners"] = (
-            capo_elastic_load_balancing.types.listeners.deserialize_query(
-                child_listeners
-            )
-        )
-    else:
-        out["listeners"] = []
-    child_availability_zones = el.find("AvailabilityZones")
-    if child_availability_zones is not None:
-        import capo_elastic_load_balancing.types.availability_zones
-
-        out["availability_zones"] = (
-            capo_elastic_load_balancing.types.availability_zones.deserialize_query(
-                child_availability_zones
-            )
-        )
-    child_subnets = el.find("Subnets")
-    if child_subnets is not None:
-        import capo_elastic_load_balancing.types.subnets
-
-        out["subnets"] = capo_elastic_load_balancing.types.subnets.deserialize_query(
-            child_subnets
-        )
-    child_security_groups = el.find("SecurityGroups")
-    if child_security_groups is not None:
-        import capo_elastic_load_balancing.types.security_groups
-
-        out["security_groups"] = (
-            capo_elastic_load_balancing.types.security_groups.deserialize_query(
-                child_security_groups
-            )
-        )
-    child_scheme = el.find("Scheme")
-    if child_scheme is not None:
-        out["scheme"] = str(child_scheme.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_elastic_load_balancing.types.tag_list
-
-        out["tags"] = capo_elastic_load_balancing.types.tag_list.deserialize_query(
-            child_tags
-        )
-    return out

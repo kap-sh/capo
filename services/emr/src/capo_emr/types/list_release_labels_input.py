@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: ListReleaseLabelsInput) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListReleaseLabelsInput:
-    out: ListReleaseLabelsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_emr.types.release_label_filter
-
-        out["filters"] = capo_emr.types.release_label_filter.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

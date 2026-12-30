@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteDetectorRequest) -> dict:
     out: dict = {}
     out["detectorId"] = value["detector_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDetectorRequest:
-    out: DeleteDetectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("detectorId") is not None:
-        out["detector_id"] = data["detectorId"]
-    else:
-        out["detector_id"] = ""
-    return out

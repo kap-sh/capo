@@ -36,39 +36,6 @@ class ScheduleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "creation_date" in value:
-        import capo_scheduler.types.creation_date
-
-        out["CreationDate"] = capo_scheduler.types.creation_date.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modification_date" in value:
-        import capo_scheduler.types.last_modification_date
-
-        out["LastModificationDate"] = (
-            capo_scheduler.types.last_modification_date.serialize_json(
-                value["last_modification_date"]
-            )
-        )
-    if "target" in value:
-        import capo_scheduler.types.target_summary
-
-        out["Target"] = capo_scheduler.types.target_summary.serialize_json(
-            value["target"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduleSummary:
     out: ScheduleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.marketplacecommerceanalytics#DataSetType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DataSetType: TypeAlias = Literal[
     "customer_subscriber_hourly_monthly_subscriptions",
@@ -34,7 +34,3 @@ DataSetType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: DataSetType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> DataSetType:
-    return cast(DataSetType, data)

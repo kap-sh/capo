@@ -47,37 +47,6 @@ class IdMappingTableSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingTableSummary) -> dict:
-    out: dict = {}
-    out["collaborationArn"] = value["collaboration_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    out["membershipId"] = value["membership_id"]
-    out["membershipArn"] = value["membership_arn"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cleanrooms.types.id_mapping_table_input_reference_config
-
-    out["inputReferenceConfig"] = (
-        capo_cleanrooms.types.id_mapping_table_input_reference_config.serialize_json(
-            value["input_reference_config"]
-        )
-    )
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdMappingTableSummary:
     out: IdMappingTableSummary = {}  # type: ignore[typeddict-item]
     if data.get("collaborationArn") is not None:

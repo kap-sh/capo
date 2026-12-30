@@ -23,19 +23,6 @@ class WorkspacePage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspacePage) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "page" in value:
-        out["Page"] = value["page"]
-    if "slug" in value:
-        out["Slug"] = value["slug"]
-    if "input_data" in value:
-        out["InputData"] = value["input_data"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkspacePage:
     out: WorkspacePage = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

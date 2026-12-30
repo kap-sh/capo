@@ -25,14 +25,3 @@ def serialize_json(value: DeleteAlternateContactRequest) -> dict:
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAlternateContactRequest:
-    out: DeleteAlternateContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AlternateContactType") is not None:
-        out["alternate_contact_type"] = data["AlternateContactType"]
-    else:
-        out["alternate_contact_type"] = ""
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    return out

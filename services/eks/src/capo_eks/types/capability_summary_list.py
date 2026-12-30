@@ -11,15 +11,6 @@ CapabilitySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilitySummaryList) -> list:
-    import capo_eks.types.capability_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_eks.types.capability_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CapabilitySummaryList:
     import capo_eks.types.capability_summary
 

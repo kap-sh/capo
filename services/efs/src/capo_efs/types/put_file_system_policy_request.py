@@ -30,20 +30,3 @@ def serialize_json(value: PutFileSystemPolicyRequest) -> dict:
             "bypass_policy_lockout_safety_check"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> PutFileSystemPolicyRequest:
-    out: PutFileSystemPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    else:
-        out["file_system_id"] = ""
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    else:
-        out["policy"] = ""
-    if data.get("BypassPolicyLockoutSafetyCheck") is not None:
-        out["bypass_policy_lockout_safety_check"] = data[
-            "BypassPolicyLockoutSafetyCheck"
-        ]
-    return out

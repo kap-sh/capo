@@ -9,15 +9,6 @@ NetworkList: TypeAlias = list["capo_internetmonitor.types.network.Network"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkList) -> list:
-    import capo_internetmonitor.types.network
-
-    out: list = []
-    for item in value:
-        out.append(capo_internetmonitor.types.network.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> NetworkList:
     import capo_internetmonitor.types.network
 

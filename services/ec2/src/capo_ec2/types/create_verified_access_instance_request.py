@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -59,34 +57,3 @@ def serialize_ec2_query(
                 str(value["cidr_endpoints_custom_sub_domain"]),
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateVerifiedAccessInstanceRequest:
-    out: CreateVerifiedAccessInstanceRequest = {}  # type: ignore[typeddict-item]
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_fips_enabled = el.find("FIPSEnabled")
-    if child_fips_enabled is not None:
-        out["fips_enabled"] = (child_fips_enabled.text or "").lower() == "true"
-    child_cidr_endpoints_custom_sub_domain = el.find("CidrEndpointsCustomSubDomain")
-    if child_cidr_endpoints_custom_sub_domain is not None:
-        out["cidr_endpoints_custom_sub_domain"] = str(
-            child_cidr_endpoints_custom_sub_domain.text or ""
-        )
-    return out

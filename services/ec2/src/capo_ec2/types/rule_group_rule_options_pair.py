@@ -19,20 +19,6 @@ class RuleGroupRuleOptionsPair(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RuleGroupRuleOptionsPair, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rule_group_arn" in value:
-        pairs.append((f"{key_prefix}RuleGroupArn", str(value["rule_group_arn"])))
-    if "rule_options" in value:
-        import capo_ec2.types.rule_option_list
-
-        capo_ec2.types.rule_option_list.serialize_ec2_query(
-            value["rule_options"], pairs, f"{key_prefix}RuleOptionSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RuleGroupRuleOptionsPair:
     out: RuleGroupRuleOptionsPair = {}  # type: ignore[typeddict-item]
     child_rule_group_arn = el.find("ruleGroupArn")

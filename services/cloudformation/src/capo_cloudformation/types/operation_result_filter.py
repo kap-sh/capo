@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.operation_result_filter_name
     import capo_cloudformation.types.operation_result_filter_values
@@ -35,20 +33,3 @@ def serialize_query(
         )
     if "values" in value:
         pairs.append((f"{key_prefix}Values", str(value["values"])))
-
-
-def deserialize_query(el: Element) -> OperationResultFilter:
-    out: OperationResultFilter = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        import capo_cloudformation.types.operation_result_filter_name
-
-        out["name"] = (
-            capo_cloudformation.types.operation_result_filter_name.deserialize_query(
-                child_name
-            )
-        )
-    child_values = el.find("Values")
-    if child_values is not None:
-        out["values"] = str(child_values.text or "")
-    return out

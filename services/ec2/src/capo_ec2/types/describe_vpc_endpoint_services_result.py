@@ -22,26 +22,6 @@ class DescribeVpcEndpointServicesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpcEndpointServicesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "service_names" in value:
-        import capo_ec2.types.value_string_list
-
-        capo_ec2.types.value_string_list.serialize_ec2_query(
-            value["service_names"], pairs, f"{key_prefix}ServiceNameSet"
-        )
-    if "service_details" in value:
-        import capo_ec2.types.service_detail_set
-
-        capo_ec2.types.service_detail_set.serialize_ec2_query(
-            value["service_details"], pairs, f"{key_prefix}ServiceDetailSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeVpcEndpointServicesResult:
     out: DescribeVpcEndpointServicesResult = {}  # type: ignore[typeddict-item]
     child_service_names = el.find("serviceNameSet")

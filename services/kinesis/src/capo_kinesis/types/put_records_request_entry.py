@@ -30,18 +30,3 @@ def serialize_aws_json_1_1(value: PutRecordsRequestEntry) -> dict:
     if "partition_key" in value:
         out["PartitionKey"] = value["partition_key"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRecordsRequestEntry:
-    out: PutRecordsRequestEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Data") is not None:
-        import capo_kinesis.types.data
-
-        out["data"] = capo_kinesis.types.data.deserialize_aws_json_1_1(data["Data"])
-    else:
-        out["data"] = b""
-    if data.get("ExplicitHashKey") is not None:
-        out["explicit_hash_key"] = data["ExplicitHashKey"]
-    if data.get("PartitionKey") is not None:
-        out["partition_key"] = data["PartitionKey"]
-    return out

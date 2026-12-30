@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_mgn.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mgn.types.client_idempotency_token
     import capo_mgn.types.enrichment_source_s3_configuration
@@ -49,37 +47,4 @@ def serialize_json(value: StartImportFileEnrichmentRequest) -> dict:
     )
     if "ip_assignment_strategy" in value:
         out["ipAssignmentStrategy"] = value["ip_assignment_strategy"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartImportFileEnrichmentRequest:
-    out: StartImportFileEnrichmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("s3BucketSource") is not None:
-        import capo_mgn.types.enrichment_source_s3_configuration
-
-        out["s3_bucket_source"] = (
-            capo_mgn.types.enrichment_source_s3_configuration.deserialize_json(
-                data["s3BucketSource"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartImportFileEnrichmentRequest.s3_bucket_source required"
-        )
-    if data.get("s3BucketTarget") is not None:
-        import capo_mgn.types.enrichment_target_s3_configuration
-
-        out["s3_bucket_target"] = (
-            capo_mgn.types.enrichment_target_s3_configuration.deserialize_json(
-                data["s3BucketTarget"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartImportFileEnrichmentRequest.s3_bucket_target required"
-        )
-    if data.get("ipAssignmentStrategy") is not None:
-        out["ip_assignment_strategy"] = data["ipAssignmentStrategy"]
     return out

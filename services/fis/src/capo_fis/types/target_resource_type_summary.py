@@ -21,15 +21,6 @@ class TargetResourceTypeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetResourceTypeSummary) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> TargetResourceTypeSummary:
     out: TargetResourceTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

@@ -29,42 +29,6 @@ class SnapshotOperationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotOperationInfo) -> dict:
-    out: dict = {}
-    out["SnapshotOperationId"] = value["snapshot_operation_id"]
-    import capo_kinesis_analytics_v2.types.snapshot_operation
-
-    out["SnapshotOperation"] = (
-        capo_kinesis_analytics_v2.types.snapshot_operation.serialize_aws_json_1_1(
-            value["snapshot_operation"]
-        )
-    )
-    import capo_kinesis_analytics_v2.types.snapshot_operation_status
-
-    out["SnapshotOperationStatus"] = (
-        capo_kinesis_analytics_v2.types.snapshot_operation_status.serialize_aws_json_1_1(
-            value["snapshot_operation_status"]
-        )
-    )
-    if "start_time" in value:
-        import capo_kinesis_analytics_v2.types.timestamp
-
-        out["StartTime"] = (
-            capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
-                value["start_time"]
-            )
-        )
-    if "end_time" in value:
-        import capo_kinesis_analytics_v2.types.timestamp
-
-        out["EndTime"] = (
-            capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
-                value["end_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfo:
     out: SnapshotOperationInfo = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotOperationId") is not None:

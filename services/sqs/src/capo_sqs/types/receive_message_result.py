@@ -14,17 +14,6 @@ class ReceiveMessageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReceiveMessageResult) -> dict:
-    out: dict = {}
-    if "messages" in value:
-        import capo_sqs.types.message_list
-
-        out["Messages"] = capo_sqs.types.message_list.serialize_aws_json_1_0(
-            value["messages"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReceiveMessageResult:
     out: ReceiveMessageResult = {}  # type: ignore[typeddict-item]
     if data.get("Messages") is not None:

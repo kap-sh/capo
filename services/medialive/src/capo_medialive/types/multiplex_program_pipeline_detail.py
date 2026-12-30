@@ -16,15 +16,6 @@ class MultiplexProgramPipelineDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexProgramPipelineDetail) -> dict:
-    out: dict = {}
-    if "active_channel_pipeline" in value:
-        out["activeChannelPipeline"] = value["active_channel_pipeline"]
-    if "pipeline_id" in value:
-        out["pipelineId"] = value["pipeline_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MultiplexProgramPipelineDetail:
     out: MultiplexProgramPipelineDetail = {}  # type: ignore[typeddict-item]
     if data.get("activeChannelPipeline") is not None:

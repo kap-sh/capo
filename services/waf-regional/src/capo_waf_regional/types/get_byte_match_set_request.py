@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetByteMatchSetRequest) -> dict:
     out: dict = {}
     out["ByteMatchSetId"] = value["byte_match_set_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetByteMatchSetRequest:
-    out: GetByteMatchSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ByteMatchSetId") is not None:
-        out["byte_match_set_id"] = data["ByteMatchSetId"]
-    else:
-        out["byte_match_set_id"] = ""
-    return out

@@ -20,18 +20,6 @@ class CreateRequesterGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRequesterGatewayResponse) -> dict:
-    out: dict = {}
-    out["gatewayId"] = value["gateway_id"]
-    out["domainName"] = value["domain_name"]
-    import capo_rtbfabric.types.requester_gateway_status
-
-    out["status"] = capo_rtbfabric.types.requester_gateway_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRequesterGatewayResponse:
     out: CreateRequesterGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:

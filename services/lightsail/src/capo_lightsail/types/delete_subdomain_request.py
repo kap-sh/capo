@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteSubdomainRequest) -> dict:
     out: dict = {}
     out["subdomainName"] = value["subdomain_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteSubdomainRequest:
-    out: DeleteSubdomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("subdomainName") is not None:
-        out["subdomain_name"] = data["subdomainName"]
-    else:
-        out["subdomain_name"] = ""
-    return out

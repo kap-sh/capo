@@ -22,17 +22,6 @@ class ScheduledWindowExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduledWindowExecution) -> dict:
-    out: dict = {}
-    if "window_id" in value:
-        out["WindowId"] = value["window_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "execution_time" in value:
-        out["ExecutionTime"] = value["execution_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScheduledWindowExecution:
     out: ScheduledWindowExecution = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:

@@ -22,16 +22,3 @@ def serialize_json(value: IamIdentityCenter) -> dict:
     out["InstanceArn"] = value["instance_arn"]
     out["Region"] = value["region"]
     return out
-
-
-def deserialize_json(data: dict) -> IamIdentityCenter:
-    out: IamIdentityCenter = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("Region") is not None:
-        out["region"] = data["Region"]
-    else:
-        out["region"] = ""
-    return out

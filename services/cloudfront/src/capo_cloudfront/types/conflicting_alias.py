@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.string
@@ -20,16 +20,6 @@ class ConflictingAlias(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ConflictingAlias, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "alias" in value:
-        SubElement(el, "Alias").text = str(value["alias"])
-    if "distribution_id" in value:
-        SubElement(el, "DistributionId").text = str(value["distribution_id"])
-    if "account_id" in value:
-        SubElement(el, "AccountId").text = str(value["account_id"])
-
-
 def deserialize_xml(el: Element) -> ConflictingAlias:
     out: ConflictingAlias = {}  # type: ignore[typeddict-item]
     child_alias = el.find("Alias")

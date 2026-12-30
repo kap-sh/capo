@@ -19,16 +19,3 @@ class DescribeUserRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeUserRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeUserRequest:
-    out: DescribeUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BrokerId") is not None:
-        out["broker_id"] = data["BrokerId"]
-    else:
-        out["broker_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    return out

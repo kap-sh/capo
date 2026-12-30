@@ -20,12 +20,3 @@ def serialize_json(value: GetLandingZoneOperationInput) -> dict:
     out: dict = {}
     out["operationIdentifier"] = value["operation_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> GetLandingZoneOperationInput:
-    out: GetLandingZoneOperationInput = {}  # type: ignore[typeddict-item]
-    if data.get("operationIdentifier") is not None:
-        out["operation_identifier"] = data["operationIdentifier"]
-    else:
-        out["operation_identifier"] = ""
-    return out

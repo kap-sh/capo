@@ -16,19 +16,6 @@ class UpdateCallAnalyticsCategoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCallAnalyticsCategoryResponse) -> dict:
-    out: dict = {}
-    if "category_properties" in value:
-        import capo_transcribe.types.category_properties
-
-        out["CategoryProperties"] = (
-            capo_transcribe.types.category_properties.serialize_aws_json_1_1(
-                value["category_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateCallAnalyticsCategoryResponse:
     out: UpdateCallAnalyticsCategoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("CategoryProperties") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateCallAnalyticsCategoryResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateCallAnalyticsCategoryResponse) -> dict:
-    out: dict = {}
-    if "category_properties" in value:
-        import capo_transcribe.types.category_properties
-
-        out["CategoryProperties"] = (
-            capo_transcribe.types.category_properties.serialize_cbor(
-                value["category_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateCallAnalyticsCategoryResponse:
     out: UpdateCallAnalyticsCategoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("CategoryProperties") is not None:

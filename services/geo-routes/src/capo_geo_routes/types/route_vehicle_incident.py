@@ -33,31 +33,6 @@ class RouteVehicleIncident(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteVehicleIncident) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "end_time" in value:
-        out["EndTime"] = value["end_time"]
-    if "severity" in value:
-        import capo_geo_routes.types.route_vehicle_incident_severity
-
-        out["Severity"] = (
-            capo_geo_routes.types.route_vehicle_incident_severity.serialize_json(
-                value["severity"]
-            )
-        )
-    if "start_time" in value:
-        out["StartTime"] = value["start_time"]
-    if "type" in value:
-        import capo_geo_routes.types.route_vehicle_incident_type
-
-        out["Type"] = capo_geo_routes.types.route_vehicle_incident_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteVehicleIncident:
     out: RouteVehicleIncident = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

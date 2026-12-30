@@ -11,19 +11,6 @@ GetLowLatencyHlsManifests: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLowLatencyHlsManifests) -> list:
-    import capo_mediapackagev2.types.get_low_latency_hls_manifest_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mediapackagev2.types.get_low_latency_hls_manifest_configuration.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> GetLowLatencyHlsManifests:
     import capo_mediapackagev2.types.get_low_latency_hls_manifest_configuration
 

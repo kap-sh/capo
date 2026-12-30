@@ -86,55 +86,6 @@ def serialize_json(value: CreateProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateProfileRequest:
-    out: CreateProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("requireInstanceProperties") is not None:
-        out["require_instance_properties"] = data["requireInstanceProperties"]
-    if data.get("sessionPolicy") is not None:
-        out["session_policy"] = data["sessionPolicy"]
-    if data.get("roleArns") is not None:
-        import capo_rolesanywhere.types.role_arn_list
-
-        out["role_arns"] = capo_rolesanywhere.types.role_arn_list.deserialize_json(
-            data["roleArns"]
-        )
-    else:
-        out["role_arns"] = []
-    if data.get("managedPolicyArns") is not None:
-        import capo_rolesanywhere.types.managed_policy_list
-
-        out["managed_policy_arns"] = (
-            capo_rolesanywhere.types.managed_policy_list.deserialize_json(
-                data["managedPolicyArns"]
-            )
-        )
-    if data.get("durationSeconds") is not None:
-        out["duration_seconds"] = data["durationSeconds"]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    if data.get("tags") is not None:
-        import capo_rolesanywhere.types.tag_list
-
-        out["tags"] = capo_rolesanywhere.types.tag_list.deserialize_json(data["tags"])
-    if data.get("acceptRoleSessionName") is not None:
-        out["accept_role_session_name"] = data["acceptRoleSessionName"]
-    if data.get("aliasName") is not None:
-        out["alias_name"] = data["aliasName"]
-    if data.get("tipConfiguration") is not None:
-        import capo_rolesanywhere.types.tip_configuration
-
-        out["tip_configuration"] = (
-            capo_rolesanywhere.types.tip_configuration.deserialize_json(
-                data["tipConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

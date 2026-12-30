@@ -17,19 +17,6 @@ class ListLogSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLogSourcesResponse) -> dict:
-    out: dict = {}
-    if "sources" in value:
-        import capo_securitylake.types.log_source_list
-
-        out["sources"] = capo_securitylake.types.log_source_list.serialize_json(
-            value["sources"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLogSourcesResponse:
     out: ListLogSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("sources") is not None:

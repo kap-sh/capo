@@ -21,21 +21,6 @@ class RecoveryLifeCycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryLifeCycle) -> dict:
-    out: dict = {}
-    if "api_call_date_time" in value:
-        import capo_drs._protocol.serialize
-
-        out["apiCallDateTime"] = capo_drs._protocol.serialize.fmt_date_time(
-            value["api_call_date_time"]
-        )
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    if "last_recovery_result" in value:
-        out["lastRecoveryResult"] = value["last_recovery_result"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryLifeCycle:
     out: RecoveryLifeCycle = {}  # type: ignore[typeddict-item]
     if data.get("apiCallDateTime") is not None:

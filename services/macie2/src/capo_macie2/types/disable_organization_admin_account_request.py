@@ -17,10 +17,3 @@ class DisableOrganizationAdminAccountRequest(TypedDict, closed=True):
 def serialize_json(value: DisableOrganizationAdminAccountRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisableOrganizationAdminAccountRequest:
-    out: DisableOrganizationAdminAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("adminAccountId") is not None:
-        out["admin_account_id"] = data["adminAccountId"]
-    return out

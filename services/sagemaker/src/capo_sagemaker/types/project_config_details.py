@@ -29,25 +29,6 @@ class ProjectConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectConfigDetails) -> dict:
-    out: dict = {}
-    if "repository_config" in value:
-        import capo_sagemaker.types.repository_config
-
-        out["RepositoryConfig"] = (
-            capo_sagemaker.types.repository_config.serialize_aws_json_1_1(
-                value["repository_config"]
-            )
-        )
-    if "repository_url" in value:
-        out["RepositoryUrl"] = value["repository_url"]
-    if "leaderboard_arn" in value:
-        out["LeaderboardArn"] = value["leaderboard_arn"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProjectConfigDetails:
     out: ProjectConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryConfig") is not None:

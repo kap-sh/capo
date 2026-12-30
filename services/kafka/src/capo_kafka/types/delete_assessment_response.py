@@ -17,19 +17,6 @@ class DeleteAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAssessmentResponse) -> dict:
-    out: dict = {}
-    if "assessment_arn" in value:
-        out["assessmentArn"] = value["assessment_arn"]
-    if "status" in value:
-        import capo_kafka.types.assessment_status
-
-        out["status"] = capo_kafka.types.assessment_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAssessmentResponse:
     out: DeleteAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentArn") is not None:

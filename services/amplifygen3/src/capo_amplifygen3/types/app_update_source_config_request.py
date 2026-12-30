@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_amplifygen3.errors import DeserializationError, SerializationError
+from capo_amplifygen3.errors import SerializationError
 from capo_amplifygen3.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -65,39 +65,3 @@ def serialize_json(value: AppUpdateSourceConfigRequest) -> dict:
         }
     else:
         raise SerializationError("AppUpdateSourceConfigRequest: no variant present")
-
-
-def deserialize_json(data: dict) -> AppUpdateSourceConfigRequest:
-    if data.get("GitHubSource") is not None:
-        import capo_amplifygen3.types.app_update_git_hub_source_request
-
-        return {
-            "GitHubSource": capo_amplifygen3.types.app_update_git_hub_source_request.deserialize_json(
-                data["GitHubSource"]
-            )
-        }
-    elif data.get("GitLabSource") is not None:
-        import capo_amplifygen3.types.app_update_git_lab_source_request
-
-        return {
-            "GitLabSource": capo_amplifygen3.types.app_update_git_lab_source_request.deserialize_json(
-                data["GitLabSource"]
-            )
-        }
-    elif data.get("NoSource") is not None:
-        import capo_amplifygen3.types.no_source
-
-        return {
-            "NoSource": capo_amplifygen3.types.no_source.deserialize_json(
-                data["NoSource"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "AppUpdateSourceConfigRequest: no recognized variant key"
-        )

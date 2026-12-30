@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.bucket_name
@@ -53,48 +53,6 @@ class ListMultipartUploadsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListMultipartUploadsOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "bucket" in value:
-        SubElement(el, "Bucket").text = str(value["bucket"])
-    if "key_marker" in value:
-        SubElement(el, "KeyMarker").text = str(value["key_marker"])
-    if "upload_id_marker" in value:
-        SubElement(el, "UploadIdMarker").text = str(value["upload_id_marker"])
-    if "next_key_marker" in value:
-        SubElement(el, "NextKeyMarker").text = str(value["next_key_marker"])
-    if "prefix" in value:
-        SubElement(el, "Prefix").text = str(value["prefix"])
-    if "delimiter" in value:
-        SubElement(el, "Delimiter").text = str(value["delimiter"])
-    if "next_upload_id_marker" in value:
-        SubElement(el, "NextUploadIdMarker").text = str(value["next_upload_id_marker"])
-    if "max_uploads" in value:
-        SubElement(el, "MaxUploads").text = str(value["max_uploads"])
-    if "is_truncated" in value:
-        SubElement(el, "IsTruncated").text = (
-            "true" if value["is_truncated"] else "false"
-        )
-    if "uploads" in value:
-        import capo_s3.types.multipart_upload_list
-
-        capo_s3.types.multipart_upload_list.serialize_xml_flat(
-            value["uploads"], el, "Upload"
-        )
-    if "common_prefixes" in value:
-        import capo_s3.types.common_prefix_list
-
-        capo_s3.types.common_prefix_list.serialize_xml_flat(
-            value["common_prefixes"], el, "CommonPrefixes"
-        )
-    if "encoding_type" in value:
-        import capo_s3.types.encoding_type
-
-        capo_s3.types.encoding_type.serialize_xml(
-            value["encoding_type"], el, "EncodingType"
-        )
-
-
 def deserialize_xml(el: Element) -> ListMultipartUploadsOutput:
     out: ListMultipartUploadsOutput = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")

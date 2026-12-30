@@ -47,48 +47,6 @@ class ManagedNotificationEventOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedNotificationEventOverview) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["managedNotificationConfigurationArn"] = value[
-        "managed_notification_configuration_arn"
-    ]
-    out["relatedAccount"] = value["related_account"]
-    import capo_notifications.types.creation_time
-
-    out["creationTime"] = capo_notifications.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_notifications.types.managed_notification_event_summary
-
-    out["notificationEvent"] = (
-        capo_notifications.types.managed_notification_event_summary.serialize_json(
-            value["notification_event"]
-        )
-    )
-    if "aggregation_event_type" in value:
-        out["aggregationEventType"] = value["aggregation_event_type"]
-    if "organizational_unit_id" in value:
-        out["organizationalUnitId"] = value["organizational_unit_id"]
-    if "aggregation_summary" in value:
-        import capo_notifications.types.aggregation_summary
-
-        out["aggregationSummary"] = (
-            capo_notifications.types.aggregation_summary.serialize_json(
-                value["aggregation_summary"]
-            )
-        )
-    if "aggregated_notification_regions" in value:
-        import capo_notifications.types.aggregated_notification_regions
-
-        out["aggregatedNotificationRegions"] = (
-            capo_notifications.types.aggregated_notification_regions.serialize_json(
-                value["aggregated_notification_regions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedNotificationEventOverview:
     out: ManagedNotificationEventOverview = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_devops_agent.errors import DeserializationError, SerializationError
+from capo_devops_agent.errors import SerializationError
 from capo_devops_agent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,26 +36,6 @@ def serialize_json(value: PagerDutyAuthorizationConfig) -> dict:
         }
     else:
         raise SerializationError("PagerDutyAuthorizationConfig: no variant present")
-
-
-def deserialize_json(data: dict) -> PagerDutyAuthorizationConfig:
-    if data.get("oAuthClientCredentials") is not None:
-        import capo_devops_agent.types.pager_duty_o_auth_client_credentials_config
-
-        return {
-            "oAuthClientCredentials": capo_devops_agent.types.pager_duty_o_auth_client_credentials_config.deserialize_json(
-                data["oAuthClientCredentials"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "PagerDutyAuthorizationConfig: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: PagerDutyAuthorizationConfig) -> dict[str, Any]:

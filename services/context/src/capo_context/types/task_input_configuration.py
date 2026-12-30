@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_context.errors import DeserializationError, SerializationError
+from capo_context.errors import SerializationError
 from capo_context.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -65,40 +65,6 @@ def serialize_cbor(value: TaskInputConfiguration) -> dict:
         }
     else:
         raise SerializationError("TaskInputConfiguration: no variant present")
-
-
-def deserialize_cbor(data: dict) -> TaskInputConfiguration:
-    if data.get("importDataDictionary") is not None:
-        import capo_context.types.import_data_dictionary_task_configuration
-
-        return {
-            "importDataDictionary": capo_context.types.import_data_dictionary_task_configuration.deserialize_cbor(
-                data["importDataDictionary"]
-            )
-        }
-    elif data.get("importVerifiedQueries") is not None:
-        import capo_context.types.import_verified_queries_task_configuration
-
-        return {
-            "importVerifiedQueries": capo_context.types.import_verified_queries_task_configuration.deserialize_cbor(
-                data["importVerifiedQueries"]
-            )
-        }
-    elif data.get("importOntology") is not None:
-        import capo_context.types.import_ontology_task_configuration
-
-        return {
-            "importOntology": capo_context.types.import_ontology_task_configuration.deserialize_cbor(
-                data["importOntology"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("TaskInputConfiguration: no recognized variant key")
 
 
 def redact_sensitive(value: TaskInputConfiguration) -> dict[str, Any]:

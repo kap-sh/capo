@@ -43,24 +43,3 @@ def serialize_json(value: SizingBackupRule) -> dict:
     if "log_backup_frequency_in_minutes" in value:
         out["LogBackupFrequencyInMinutes"] = value["log_backup_frequency_in_minutes"]
     return out
-
-
-def deserialize_json(data: dict) -> SizingBackupRule:
-    out: SizingBackupRule = {}  # type: ignore[typeddict-item]
-    if data.get("Frequency") is not None:
-        out["frequency"] = data["Frequency"]
-    if data.get("FrequencyUnit") is not None:
-        import capo_backup_external.types.sizing_interval_unit
-
-        out["frequency_unit"] = (
-            capo_backup_external.types.sizing_interval_unit.deserialize_json(
-                data["FrequencyUnit"]
-            )
-        )
-    if data.get("DeleteAfterDays") is not None:
-        out["delete_after_days"] = data["DeleteAfterDays"]
-    if data.get("EnableContinuousBackup") is not None:
-        out["enable_continuous_backup"] = data["EnableContinuousBackup"]
-    if data.get("LogBackupFrequencyInMinutes") is not None:
-        out["log_backup_frequency_in_minutes"] = data["LogBackupFrequencyInMinutes"]
-    return out

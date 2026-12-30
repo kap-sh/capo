@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kinesis.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis.types.cloud_watch_logs_update_input
 
@@ -27,21 +25,4 @@ def serialize_aws_json_1_1(value: ChannelLoggingUpdateInput) -> dict:
             value["cloud_watch_logs"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ChannelLoggingUpdateInput:
-    out: ChannelLoggingUpdateInput = {}  # type: ignore[typeddict-item]
-    if data.get("CloudWatchLogs") is not None:
-        import capo_kinesis.types.cloud_watch_logs_update_input
-
-        out["cloud_watch_logs"] = (
-            capo_kinesis.types.cloud_watch_logs_update_input.deserialize_aws_json_1_1(
-                data["CloudWatchLogs"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ChannelLoggingUpdateInput.cloud_watch_logs required"
-        )
     return out

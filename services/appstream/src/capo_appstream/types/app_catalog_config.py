@@ -20,19 +20,6 @@ def serialize_aws_json_1_1(value: AppCatalogConfig) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AppCatalogConfig:
-    import capo_appstream.types.application_config
-
-    out: AppCatalogConfig = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_appstream.types.application_config.deserialize_aws_json_1_1(item)
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AppCatalogConfig) -> list:
     import capo_appstream.types.application_config
@@ -40,17 +27,6 @@ def serialize_cbor(value: AppCatalogConfig) -> list:
     out: list = []
     for item in value:
         out.append(capo_appstream.types.application_config.serialize_cbor(item))
-    return out
-
-
-def deserialize_cbor(data: list) -> AppCatalogConfig:
-    import capo_appstream.types.application_config
-
-    out: AppCatalogConfig = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_appstream.types.application_config.deserialize_cbor(item))
     return out
 
 

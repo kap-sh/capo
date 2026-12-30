@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 ManagedCertificateStatus: TypeAlias = Literal[
     "pending-validation",
@@ -16,16 +16,8 @@ ManagedCertificateStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ManagedCertificateStatus) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> ManagedCertificateStatus:
     return cast(ManagedCertificateStatus, text)
-
-
-def serialize_xml(value: ManagedCertificateStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> ManagedCertificateStatus:

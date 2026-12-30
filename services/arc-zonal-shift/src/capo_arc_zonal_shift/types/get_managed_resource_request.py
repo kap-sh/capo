@@ -19,12 +19,3 @@ class GetManagedResourceRequest(TypedDict, closed=True):
 def serialize_json(value: GetManagedResourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetManagedResourceRequest:
-    out: GetManagedResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceIdentifier") is not None:
-        out["resource_identifier"] = data["resourceIdentifier"]
-    else:
-        out["resource_identifier"] = ""
-    return out

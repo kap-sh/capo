@@ -17,23 +17,6 @@ class Participants(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Participants) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_workdocs.types.user_metadata_list
-
-        out["Users"] = capo_workdocs.types.user_metadata_list.serialize_json(
-            value["users"]
-        )
-    if "groups" in value:
-        import capo_workdocs.types.group_metadata_list
-
-        out["Groups"] = capo_workdocs.types.group_metadata_list.serialize_json(
-            value["groups"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Participants:
     out: Participants = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:

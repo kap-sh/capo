@@ -26,20 +26,3 @@ def serialize_json(value: QueryConditionItem) -> dict:
     out["comparator"] = value["comparator"]
     out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> QueryConditionItem:
-    out: QueryConditionItem = {}  # type: ignore[typeddict-item]
-    if data.get("field") is not None:
-        out["field"] = data["field"]
-    else:
-        out["field"] = ""
-    if data.get("comparator") is not None:
-        out["comparator"] = data["comparator"]
-    else:
-        out["comparator"] = ""
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    return out

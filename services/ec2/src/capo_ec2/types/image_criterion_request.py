@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.creation_date_condition_request
     import capo_ec2.types.deprecation_time_condition_request
@@ -100,71 +98,3 @@ def serialize_ec2_query(
         capo_ec2.types.scan_result_condition_request.serialize_ec2_query(
             value["scan_result_condition"], pairs, f"{key_prefix}ScanResultCondition"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ImageCriterionRequest:
-    out: ImageCriterionRequest = {}  # type: ignore[typeddict-item]
-    child_image_providers = el.find("ImageProvider")
-    if child_image_providers is not None:
-        import capo_ec2.types.image_provider_request_list
-
-        out["image_providers"] = (
-            capo_ec2.types.image_provider_request_list.deserialize_ec2_query(
-                child_image_providers
-            )
-        )
-    child_marketplace_product_codes = el.find("MarketplaceProductCode")
-    if child_marketplace_product_codes is not None:
-        import capo_ec2.types.marketplace_product_code_request_list
-
-        out["marketplace_product_codes"] = (
-            capo_ec2.types.marketplace_product_code_request_list.deserialize_ec2_query(
-                child_marketplace_product_codes
-            )
-        )
-    child_image_names = el.find("ImageName")
-    if child_image_names is not None:
-        import capo_ec2.types.image_name_criteria_request_list
-
-        out["image_names"] = (
-            capo_ec2.types.image_name_criteria_request_list.deserialize_ec2_query(
-                child_image_names
-            )
-        )
-    child_deprecation_time_condition = el.find("DeprecationTimeCondition")
-    if child_deprecation_time_condition is not None:
-        import capo_ec2.types.deprecation_time_condition_request
-
-        out["deprecation_time_condition"] = (
-            capo_ec2.types.deprecation_time_condition_request.deserialize_ec2_query(
-                child_deprecation_time_condition
-            )
-        )
-    child_creation_date_condition = el.find("CreationDateCondition")
-    if child_creation_date_condition is not None:
-        import capo_ec2.types.creation_date_condition_request
-
-        out["creation_date_condition"] = (
-            capo_ec2.types.creation_date_condition_request.deserialize_ec2_query(
-                child_creation_date_condition
-            )
-        )
-    child_image_watermarks = el.find("ImageWatermark")
-    if child_image_watermarks is not None:
-        import capo_ec2.types.image_watermark_filter_request_list
-
-        out["image_watermarks"] = (
-            capo_ec2.types.image_watermark_filter_request_list.deserialize_ec2_query(
-                child_image_watermarks
-            )
-        )
-    child_scan_result_condition = el.find("ScanResultCondition")
-    if child_scan_result_condition is not None:
-        import capo_ec2.types.scan_result_condition_request
-
-        out["scan_result_condition"] = (
-            capo_ec2.types.scan_result_condition_request.deserialize_ec2_query(
-                child_scan_result_condition
-            )
-        )
-    return out

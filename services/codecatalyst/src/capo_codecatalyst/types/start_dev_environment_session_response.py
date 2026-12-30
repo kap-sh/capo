@@ -25,23 +25,6 @@ class StartDevEnvironmentSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDevEnvironmentSessionResponse) -> dict:
-    out: dict = {}
-    import capo_codecatalyst.types.dev_environment_access_details
-
-    out["accessDetails"] = (
-        capo_codecatalyst.types.dev_environment_access_details.serialize_json(
-            value["access_details"]
-        )
-    )
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartDevEnvironmentSessionResponse:
     out: StartDevEnvironmentSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessDetails") is not None:

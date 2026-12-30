@@ -33,28 +33,3 @@ class ListSbomValidationResultsRequest(TypedDict, closed=True):
 def serialize_json(value: ListSbomValidationResultsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListSbomValidationResultsRequest:
-    out: ListSbomValidationResultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("packageName") is not None:
-        out["package_name"] = data["packageName"]
-    else:
-        out["package_name"] = ""
-    if data.get("versionName") is not None:
-        out["version_name"] = data["versionName"]
-    else:
-        out["version_name"] = ""
-    if data.get("validationResult") is not None:
-        import capo_iot.types.sbom_validation_result
-
-        out["validation_result"] = (
-            capo_iot.types.sbom_validation_result.deserialize_json(
-                data["validationResult"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

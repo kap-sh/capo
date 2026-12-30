@@ -9,9 +9,5 @@ referencedSegmentsList: TypeAlias = list["capo_mgn.types.segment_id.SegmentID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: referencedSegmentsList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> referencedSegmentsList:
     return [item for item in data if item is not None]

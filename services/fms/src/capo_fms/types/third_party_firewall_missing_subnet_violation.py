@@ -27,19 +27,6 @@ class ThirdPartyFirewallMissingSubnetViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThirdPartyFirewallMissingSubnetViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "vpc" in value:
-        out["VPC"] = value["vpc"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "target_violation_reason" in value:
-        out["TargetViolationReason"] = value["target_violation_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ThirdPartyFirewallMissingSubnetViolation:
     out: ThirdPartyFirewallMissingSubnetViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
@@ -54,19 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> ThirdPartyFirewallMissingSubnetViola
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThirdPartyFirewallMissingSubnetViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "vpc" in value:
-        out["VPC"] = value["vpc"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "target_violation_reason" in value:
-        out["TargetViolationReason"] = value["target_violation_reason"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ThirdPartyFirewallMissingSubnetViolation:
     out: ThirdPartyFirewallMissingSubnetViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:

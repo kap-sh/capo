@@ -54,32 +54,3 @@ def serialize_json(value: StartTopicReassignmentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartTopicReassignmentRequest:
-    out: StartTopicReassignmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("targetInstanceType") is not None:
-        out["target_instance_type"] = data["targetInstanceType"]
-    if data.get("topicsToExclude") is not None:
-        import capo_kafka.types.__list_of__string_min1_max256
-
-        out["topics_to_exclude"] = (
-            capo_kafka.types.__list_of__string_min1_max256.deserialize_json(
-                data["topicsToExclude"]
-            )
-        )
-    if data.get("topicsToInclude") is not None:
-        import capo_kafka.types.__list_of__string_min1_max256
-
-        out["topics_to_include"] = (
-            capo_kafka.types.__list_of__string_min1_max256.deserialize_json(
-                data["topicsToInclude"]
-            )
-        )
-    return out

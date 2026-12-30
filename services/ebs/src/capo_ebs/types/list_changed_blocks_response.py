@@ -26,29 +26,6 @@ class ListChangedBlocksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChangedBlocksResponse) -> dict:
-    out: dict = {}
-    if "changed_blocks" in value:
-        import capo_ebs.types.changed_blocks
-
-        out["ChangedBlocks"] = capo_ebs.types.changed_blocks.serialize_json(
-            value["changed_blocks"]
-        )
-    if "expiry_time" in value:
-        import capo_ebs.types.time_stamp
-
-        out["ExpiryTime"] = capo_ebs.types.time_stamp.serialize_json(
-            value["expiry_time"]
-        )
-    if "volume_size" in value:
-        out["VolumeSize"] = value["volume_size"]
-    if "block_size" in value:
-        out["BlockSize"] = value["block_size"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListChangedBlocksResponse:
     out: ListChangedBlocksResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangedBlocks") is not None:

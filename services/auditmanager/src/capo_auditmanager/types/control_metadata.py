@@ -30,31 +30,6 @@ class ControlMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlMetadata) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "control_sources" in value:
-        out["controlSources"] = value["control_sources"]
-    if "created_at" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["createdAt"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["lastUpdatedAt"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlMetadata:
     out: ControlMetadata = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

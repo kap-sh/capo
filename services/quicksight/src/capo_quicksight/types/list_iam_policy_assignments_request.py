@@ -31,28 +31,3 @@ class ListIAMPolicyAssignmentsRequest(TypedDict, closed=True):
 def serialize_json(value: ListIAMPolicyAssignmentsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListIAMPolicyAssignmentsRequest:
-    out: ListIAMPolicyAssignmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("AssignmentStatus") is not None:
-        import capo_quicksight.types.assignment_status
-
-        out["assignment_status"] = (
-            capo_quicksight.types.assignment_status.deserialize_json(
-                data["AssignmentStatus"]
-            )
-        )
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    else:
-        out["namespace"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

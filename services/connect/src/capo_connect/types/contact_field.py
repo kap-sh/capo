@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#ContactField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ContactField: TypeAlias = Literal[
     "CUSTOMER_ENDPOINT",
@@ -12,7 +12,3 @@ ContactField: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ContactField) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ContactField:
-    return cast(ContactField, data)

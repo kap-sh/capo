@@ -32,24 +32,3 @@ def serialize_json(value: CreateBotVersionRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateBotVersionRequest:
-    out: CreateBotVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("botVersionLocaleSpecification") is not None:
-        import capo_lex_models_v2.types.bot_version_locale_specification
-
-        out["bot_version_locale_specification"] = (
-            capo_lex_models_v2.types.bot_version_locale_specification.deserialize_json(
-                data["botVersionLocaleSpecification"]
-            )
-        )
-    else:
-        out["bot_version_locale_specification"] = {}
-    return out

@@ -51,27 +51,6 @@ def serialize_aws_json_1_1(value: ListProvisionedProductPlansInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListProvisionedProductPlansInput:
-    out: ListProvisionedProductPlansInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProvisionProductId") is not None:
-        out["provision_product_id"] = data["ProvisionProductId"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("AccessLevelFilter") is not None:
-        import capo_service_catalog.types.access_level_filter
-
-        out["access_level_filter"] = (
-            capo_service_catalog.types.access_level_filter.deserialize_aws_json_1_1(
-                data["AccessLevelFilter"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListProvisionedProductPlansInput) -> dict:
     out: dict = {}
@@ -89,27 +68,6 @@ def serialize_cbor(value: ListProvisionedProductPlansInput) -> dict:
         out["AccessLevelFilter"] = (
             capo_service_catalog.types.access_level_filter.serialize_cbor(
                 value["access_level_filter"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListProvisionedProductPlansInput:
-    out: ListProvisionedProductPlansInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProvisionProductId") is not None:
-        out["provision_product_id"] = data["ProvisionProductId"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("AccessLevelFilter") is not None:
-        import capo_service_catalog.types.access_level_filter
-
-        out["access_level_filter"] = (
-            capo_service_catalog.types.access_level_filter.deserialize_cbor(
-                data["AccessLevelFilter"]
             )
         )
     return out

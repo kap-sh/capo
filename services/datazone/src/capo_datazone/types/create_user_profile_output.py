@@ -26,33 +26,6 @@ class CreateUserProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserProfileOutput) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "type" in value:
-        import capo_datazone.types.user_profile_type
-
-        out["type"] = capo_datazone.types.user_profile_type.serialize_json(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_datazone.types.user_profile_status
-
-        out["status"] = capo_datazone.types.user_profile_status.serialize_json(
-            value["status"]
-        )
-    if "details" in value:
-        import capo_datazone.types.user_profile_details
-
-        out["details"] = capo_datazone.types.user_profile_details.serialize_json(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateUserProfileOutput:
     out: CreateUserProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

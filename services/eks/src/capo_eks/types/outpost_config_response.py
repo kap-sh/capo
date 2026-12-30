@@ -29,33 +29,6 @@ class OutpostConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutpostConfigResponse) -> dict:
-    out: dict = {}
-    import capo_eks.types.string_list
-
-    out["outpostArns"] = capo_eks.types.string_list.serialize_json(
-        value["outpost_arns"]
-    )
-    out["controlPlaneInstanceType"] = value["control_plane_instance_type"]
-    if "control_plane_placement" in value:
-        import capo_eks.types.control_plane_placement_response
-
-        out["controlPlanePlacement"] = (
-            capo_eks.types.control_plane_placement_response.serialize_json(
-                value["control_plane_placement"]
-            )
-        )
-    if "etcd_instance_type" in value:
-        out["etcdInstanceType"] = value["etcd_instance_type"]
-    if "etcd_placement" in value:
-        import capo_eks.types.etcd_placement_response
-
-        out["etcdPlacement"] = capo_eks.types.etcd_placement_response.serialize_json(
-            value["etcd_placement"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OutpostConfigResponse:
     out: OutpostConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("outpostArns") is not None:

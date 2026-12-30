@@ -33,23 +33,6 @@ def serialize_json(value: AutomatedReasoningPolicyIterativeRefinementContent) ->
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyIterativeRefinementContent:
-    out: AutomatedReasoningPolicyIterativeRefinementContent = {}  # type: ignore[typeddict-item]
-    if data.get("documents") is not None:
-        import capo_bedrock.types.automated_reasoning_policy_iterative_refinement_document_list
-
-        out["documents"] = (
-            capo_bedrock.types.automated_reasoning_policy_iterative_refinement_document_list.deserialize_json(
-                data["documents"]
-            )
-        )
-    else:
-        out["documents"] = []
-    if data.get("feedback") is not None:
-        out["feedback"] = data["feedback"]
-    return out
-
-
 def redact_sensitive(
     value: AutomatedReasoningPolicyIterativeRefinementContent,
 ) -> dict[str, Any]:

@@ -19,21 +19,6 @@ class ListPermissionSetProvisioningStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPermissionSetProvisioningStatusResponse) -> dict:
-    out: dict = {}
-    if "permission_sets_provisioning_status" in value:
-        import capo_sso_admin.types.permission_set_provisioning_status_list
-
-        out["PermissionSetsProvisioningStatus"] = (
-            capo_sso_admin.types.permission_set_provisioning_status_list.serialize_aws_json_1_1(
-                value["permission_sets_provisioning_status"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPermissionSetProvisioningStatusResponse:
     out: ListPermissionSetProvisioningStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("PermissionSetsProvisioningStatus") is not None:

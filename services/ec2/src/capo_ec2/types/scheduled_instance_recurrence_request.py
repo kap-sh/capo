@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -52,31 +50,3 @@ def serialize_ec2_query(
         )
     if "occurrence_unit" in value:
         pairs.append((f"{key_prefix}OccurrenceUnit", str(value["occurrence_unit"])))
-
-
-def deserialize_ec2_query(el: Element) -> ScheduledInstanceRecurrenceRequest:
-    out: ScheduledInstanceRecurrenceRequest = {}  # type: ignore[typeddict-item]
-    child_frequency = el.find("Frequency")
-    if child_frequency is not None:
-        out["frequency"] = str(child_frequency.text or "")
-    child_interval = el.find("Interval")
-    if child_interval is not None:
-        out["interval"] = int(child_interval.text or "")
-    child_occurrence_days = el.find("OccurrenceDay")
-    if child_occurrence_days is not None:
-        import capo_ec2.types.occurrence_day_request_set
-
-        out["occurrence_days"] = (
-            capo_ec2.types.occurrence_day_request_set.deserialize_ec2_query(
-                child_occurrence_days
-            )
-        )
-    child_occurrence_relative_to_end = el.find("OccurrenceRelativeToEnd")
-    if child_occurrence_relative_to_end is not None:
-        out["occurrence_relative_to_end"] = (
-            child_occurrence_relative_to_end.text or ""
-        ).lower() == "true"
-    child_occurrence_unit = el.find("OccurrenceUnit")
-    if child_occurrence_unit is not None:
-        out["occurrence_unit"] = str(child_occurrence_unit.text or "")
-    return out

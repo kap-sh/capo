@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: DescribeServicesRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeServicesRequest:
-    out: DescribeServicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceCodeList") is not None:
-        import capo_support.types.service_code_list
-
-        out["service_code_list"] = (
-            capo_support.types.service_code_list.deserialize_aws_json_1_1(
-                data["serviceCodeList"]
-            )
-        )
-    if data.get("language") is not None:
-        out["language"] = data["language"]
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

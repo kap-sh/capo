@@ -8,11 +8,6 @@ class UpsolverMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpsolverMetadata) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpsolverMetadata:
     out: UpsolverMetadata = {}  # type: ignore[typeddict-item]
     return out

@@ -25,31 +25,6 @@ class PrivateLinkConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrivateLinkConfig) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_id" in value:
-        out["VpcEndpointId"] = value["vpc_endpoint_id"]
-    if "private_link_endpoint" in value:
-        out["PrivateLinkEndpoint"] = value["private_link_endpoint"]
-    if "subnet_arns" in value:
-        import capo_datasync.types.pl_subnet_arn_list
-
-        out["SubnetArns"] = (
-            capo_datasync.types.pl_subnet_arn_list.serialize_aws_json_1_1(
-                value["subnet_arns"]
-            )
-        )
-    if "security_group_arns" in value:
-        import capo_datasync.types.pl_security_group_arn_list
-
-        out["SecurityGroupArns"] = (
-            capo_datasync.types.pl_security_group_arn_list.serialize_aws_json_1_1(
-                value["security_group_arns"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PrivateLinkConfig:
     out: PrivateLinkConfig = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:
@@ -76,29 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateLinkConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PrivateLinkConfig) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_id" in value:
-        out["VpcEndpointId"] = value["vpc_endpoint_id"]
-    if "private_link_endpoint" in value:
-        out["PrivateLinkEndpoint"] = value["private_link_endpoint"]
-    if "subnet_arns" in value:
-        import capo_datasync.types.pl_subnet_arn_list
-
-        out["SubnetArns"] = capo_datasync.types.pl_subnet_arn_list.serialize_cbor(
-            value["subnet_arns"]
-        )
-    if "security_group_arns" in value:
-        import capo_datasync.types.pl_security_group_arn_list
-
-        out["SecurityGroupArns"] = (
-            capo_datasync.types.pl_security_group_arn_list.serialize_cbor(
-                value["security_group_arns"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PrivateLinkConfig:
     out: PrivateLinkConfig = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:

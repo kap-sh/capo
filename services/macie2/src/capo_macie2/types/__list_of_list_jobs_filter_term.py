@@ -18,14 +18,3 @@ def serialize_json(value: __listOfListJobsFilterTerm) -> list:
     for item in value:
         out.append(capo_macie2.types.list_jobs_filter_term.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfListJobsFilterTerm:
-    import capo_macie2.types.list_jobs_filter_term
-
-    out: __listOfListJobsFilterTerm = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_macie2.types.list_jobs_filter_term.deserialize_json(item))
-    return out

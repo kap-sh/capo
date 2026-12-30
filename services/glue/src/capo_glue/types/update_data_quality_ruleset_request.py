@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: UpdateDataQualityRulesetRequest) -> dict:
     if "ruleset" in value:
         out["Ruleset"] = value["ruleset"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDataQualityRulesetRequest:
-    out: UpdateDataQualityRulesetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Ruleset") is not None:
-        out["ruleset"] = data["Ruleset"]
-    return out

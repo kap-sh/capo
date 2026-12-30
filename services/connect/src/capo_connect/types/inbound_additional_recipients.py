@@ -41,27 +41,6 @@ def serialize_json(value: InboundAdditionalRecipients) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InboundAdditionalRecipients:
-    out: InboundAdditionalRecipients = {}  # type: ignore[typeddict-item]
-    if data.get("ToAddresses") is not None:
-        import capo_connect.types.email_address_recipient_list
-
-        out["to_addresses"] = (
-            capo_connect.types.email_address_recipient_list.deserialize_json(
-                data["ToAddresses"]
-            )
-        )
-    if data.get("CcAddresses") is not None:
-        import capo_connect.types.email_address_recipient_list
-
-        out["cc_addresses"] = (
-            capo_connect.types.email_address_recipient_list.deserialize_json(
-                data["CcAddresses"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: InboundAdditionalRecipients) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "to_addresses" in value:

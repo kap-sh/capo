@@ -49,42 +49,6 @@ def serialize_json(value: CreateStorageProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateStorageProfileRequest:
-    out: CreateStorageProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("osFamily") is not None:
-        import capo_deadline.types.storage_profile_operating_system_family
-
-        out["os_family"] = (
-            capo_deadline.types.storage_profile_operating_system_family.deserialize_json(
-                data["osFamily"]
-            )
-        )
-    else:
-        import typing
-
-        out["os_family"] = typing.cast(
-            "capo_deadline.types.storage_profile_operating_system_family.StorageProfileOperatingSystemFamily",
-            "",
-        )
-    if data.get("fileSystemLocations") is not None:
-        import capo_deadline.types.file_system_locations_list
-
-        out["file_system_locations"] = (
-            capo_deadline.types.file_system_locations_list.deserialize_json(
-                data["fileSystemLocations"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateStorageProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_system_locations" in value:

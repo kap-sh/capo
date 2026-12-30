@@ -17,20 +17,6 @@ class IdMappingTableSchemaTypeProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingTableSchemaTypeProperties) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.id_mapping_table_input_source_list
-
-    out["idMappingTableInputSource"] = (
-        capo_cleanrooms.types.id_mapping_table_input_source_list.serialize_json(
-            value["id_mapping_table_input_source"]
-        )
-    )
-    if "id_mapping_table_id" in value:
-        out["idMappingTableId"] = value["id_mapping_table_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdMappingTableSchemaTypeProperties:
     out: IdMappingTableSchemaTypeProperties = {}  # type: ignore[typeddict-item]
     if data.get("idMappingTableInputSource") is not None:

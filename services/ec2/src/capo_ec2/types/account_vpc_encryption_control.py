@@ -36,42 +36,6 @@ class AccountVpcEncryptionControl(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AccountVpcEncryptionControl, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        import capo_ec2.types.account_vpc_encryption_control_state
-
-        capo_ec2.types.account_vpc_encryption_control_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "mode" in value:
-        import capo_ec2.types.account_vpc_encryption_control_mode
-
-        capo_ec2.types.account_vpc_encryption_control_mode.serialize_ec2_query(
-            value["mode"], pairs, f"{key_prefix}Mode"
-        )
-    if "exclusions" in value:
-        import capo_ec2.types.account_vpc_encryption_control_exclusions
-
-        capo_ec2.types.account_vpc_encryption_control_exclusions.serialize_ec2_query(
-            value["exclusions"], pairs, f"{key_prefix}Exclusions"
-        )
-    if "managed_by" in value:
-        import capo_ec2.types.managed_by
-
-        capo_ec2.types.managed_by.serialize_ec2_query(
-            value["managed_by"], pairs, f"{key_prefix}ManagedBy"
-        )
-    if "last_update_timestamp" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["last_update_timestamp"], pairs, f"{key_prefix}LastUpdateTimestamp"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AccountVpcEncryptionControl:
     out: AccountVpcEncryptionControl = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")

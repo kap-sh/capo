@@ -36,36 +36,6 @@ def serialize_json(value: ContactAttributeFilterGroup) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ContactAttributeFilterGroup:
-    out: ContactAttributeFilterGroup = {}  # type: ignore[typeddict-item]
-    if data.get("LogicalOperator") is not None:
-        import capo_sesv2.types.contact_attribute_logical_operator
-
-        out["logical_operator"] = (
-            capo_sesv2.types.contact_attribute_logical_operator.deserialize_json(
-                data["LogicalOperator"]
-            )
-        )
-    else:
-        import typing
-
-        out["logical_operator"] = typing.cast(
-            "capo_sesv2.types.contact_attribute_logical_operator.ContactAttributeLogicalOperator",
-            "",
-        )
-    if data.get("Expressions") is not None:
-        import capo_sesv2.types.contact_attribute_expressions
-
-        out["expressions"] = (
-            capo_sesv2.types.contact_attribute_expressions.deserialize_json(
-                data["Expressions"]
-            )
-        )
-    else:
-        out["expressions"] = []
-    return out
-
-
 def redact_sensitive(value: ContactAttributeFilterGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expressions" in value:

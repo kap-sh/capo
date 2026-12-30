@@ -32,20 +32,3 @@ def serialize_aws_json_1_1(value: CreateSnapshotCopyConfigurationRequest) -> dic
     if "destination_kms_key_id" in value:
         out["destinationKmsKeyId"] = value["destination_kms_key_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotCopyConfigurationRequest:
-    out: CreateSnapshotCopyConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("destinationRegion") is not None:
-        out["destination_region"] = data["destinationRegion"]
-    else:
-        out["destination_region"] = ""
-    if data.get("snapshotRetentionPeriod") is not None:
-        out["snapshot_retention_period"] = data["snapshotRetentionPeriod"]
-    if data.get("destinationKmsKeyId") is not None:
-        out["destination_kms_key_id"] = data["destinationKmsKeyId"]
-    return out

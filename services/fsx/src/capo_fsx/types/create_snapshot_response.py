@@ -14,17 +14,6 @@ class CreateSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapshotResponse) -> dict:
-    out: dict = {}
-    if "snapshot" in value:
-        import capo_fsx.types.snapshot
-
-        out["Snapshot"] = capo_fsx.types.snapshot.serialize_aws_json_1_1(
-            value["snapshot"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResponse:
     out: CreateSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Snapshot") is not None:

@@ -11,15 +11,6 @@ RepositorySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositorySummaryList) -> list:
-    import capo_codeartifact.types.repository_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_codeartifact.types.repository_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RepositorySummaryList:
     import capo_codeartifact.types.repository_summary
 

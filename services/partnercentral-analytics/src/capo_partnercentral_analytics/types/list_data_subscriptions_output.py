@@ -17,20 +17,6 @@ class ListDataSubscriptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataSubscriptionsOutput) -> dict:
-    out: dict = {}
-    import capo_partnercentral_analytics.types.data_subscription_summary_list
-
-    out["dataSubscriptions"] = (
-        capo_partnercentral_analytics.types.data_subscription_summary_list.serialize_json(
-            value["data_subscriptions"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataSubscriptionsOutput:
     out: ListDataSubscriptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("dataSubscriptions") is not None:

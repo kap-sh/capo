@@ -19,21 +19,6 @@ class ListNetworkAnalyzerConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkAnalyzerConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "network_analyzer_configuration_list" in value:
-        import capo_iot_wireless.types.network_analyzer_configuration_list
-
-        out["NetworkAnalyzerConfigurationList"] = (
-            capo_iot_wireless.types.network_analyzer_configuration_list.serialize_json(
-                value["network_analyzer_configuration_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListNetworkAnalyzerConfigurationsResponse:
     out: ListNetworkAnalyzerConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

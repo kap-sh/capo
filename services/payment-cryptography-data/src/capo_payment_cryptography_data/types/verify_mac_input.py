@@ -49,35 +49,6 @@ def serialize_json(value: VerifyMacInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VerifyMacInput:
-    out: VerifyMacInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyIdentifier") is not None:
-        out["key_identifier"] = data["KeyIdentifier"]
-    else:
-        out["key_identifier"] = ""
-    if data.get("MessageData") is not None:
-        out["message_data"] = data["MessageData"]
-    else:
-        out["message_data"] = ""
-    if data.get("Mac") is not None:
-        out["mac"] = data["Mac"]
-    else:
-        out["mac"] = ""
-    if data.get("VerificationAttributes") is not None:
-        import capo_payment_cryptography_data.types.mac_attributes
-
-        out["verification_attributes"] = (
-            capo_payment_cryptography_data.types.mac_attributes.deserialize_json(
-                data["VerificationAttributes"]
-            )
-        )
-    else:
-        out["verification_attributes"] = {"$unknown": {"name": ""}}
-    if data.get("MacLength") is not None:
-        out["mac_length"] = data["MacLength"]
-    return out
-
-
 def redact_sensitive(value: VerifyMacInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_data" in value:

@@ -18,18 +18,6 @@ class CreateNotifyCodeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotifyCodeConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_endusermessaging.types.notify_code_configuration
-
-    out["notifyCodeConfiguration"] = (
-        capo_endusermessaging.types.notify_code_configuration.serialize_json(
-            value["notify_code_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNotifyCodeConfigurationOutput:
     out: CreateNotifyCodeConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("notifyCodeConfiguration") is not None:

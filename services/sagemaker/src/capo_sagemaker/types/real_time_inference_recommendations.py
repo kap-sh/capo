@@ -11,19 +11,6 @@ RealTimeInferenceRecommendations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RealTimeInferenceRecommendations) -> list:
-    import capo_sagemaker.types.real_time_inference_recommendation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_sagemaker.types.real_time_inference_recommendation.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> RealTimeInferenceRecommendations:
     import capo_sagemaker.types.real_time_inference_recommendation
 

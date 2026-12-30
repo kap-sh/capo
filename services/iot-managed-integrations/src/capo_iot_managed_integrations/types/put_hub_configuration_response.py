@@ -16,15 +16,6 @@ class PutHubConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutHubConfigurationResponse) -> dict:
-    out: dict = {}
-    if "hub_token_timer_expiry_setting_in_seconds" in value:
-        out["HubTokenTimerExpirySettingInSeconds"] = value[
-            "hub_token_timer_expiry_setting_in_seconds"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> PutHubConfigurationResponse:
     out: PutHubConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubTokenTimerExpirySettingInSeconds") is not None:

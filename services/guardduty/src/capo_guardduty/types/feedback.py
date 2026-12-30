@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.guardduty#Feedback``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Feedback: TypeAlias = Literal[
     "USEFUL",
@@ -11,7 +11,3 @@ Feedback: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Feedback) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Feedback:
-    return cast(Feedback, data)

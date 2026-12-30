@@ -51,36 +51,3 @@ def serialize_json(value: UpdateContactEvaluationRequest) -> dict:
             value["updated_by"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateContactEvaluationRequest:
-    out: UpdateContactEvaluationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("EvaluationId") is not None:
-        out["evaluation_id"] = data["EvaluationId"]
-    else:
-        out["evaluation_id"] = ""
-    if data.get("Answers") is not None:
-        import capo_connect.types.evaluation_answers_input_map
-
-        out["answers"] = (
-            capo_connect.types.evaluation_answers_input_map.deserialize_json(
-                data["Answers"]
-            )
-        )
-    if data.get("Notes") is not None:
-        import capo_connect.types.evaluation_notes_map
-
-        out["notes"] = capo_connect.types.evaluation_notes_map.deserialize_json(
-            data["Notes"]
-        )
-    if data.get("UpdatedBy") is not None:
-        import capo_connect.types.evaluator_user_union
-
-        out["updated_by"] = capo_connect.types.evaluator_user_union.deserialize_json(
-            data["UpdatedBy"]
-        )
-    return out

@@ -31,20 +31,3 @@ def serialize_xml(value: BucketInfo, parent: Element, tag: str) -> None:
         import capo_s3.types.bucket_type
 
         capo_s3.types.bucket_type.serialize_xml(value["type"], el, "Type")
-
-
-def deserialize_xml(el: Element) -> BucketInfo:
-    out: BucketInfo = {}  # type: ignore[typeddict-item]
-    child_data_redundancy = el.find("DataRedundancy")
-    if child_data_redundancy is not None:
-        import capo_s3.types.data_redundancy
-
-        out["data_redundancy"] = capo_s3.types.data_redundancy.deserialize_xml(
-            child_data_redundancy
-        )
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_s3.types.bucket_type
-
-        out["type"] = capo_s3.types.bucket_type.deserialize_xml(child_type)
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.create_verified_access_endpoint_subnet_id_list
     import capo_ec2.types.rds_db_cluster_arn
@@ -72,41 +70,3 @@ def serialize_ec2_query(
         capo_ec2.types.create_verified_access_endpoint_subnet_id_list.serialize_ec2_query(
             value["subnet_ids"], pairs, f"{key_prefix}SubnetId"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateVerifiedAccessEndpointRdsOptions:
-    out: CreateVerifiedAccessEndpointRdsOptions = {}  # type: ignore[typeddict-item]
-    child_protocol = el.find("Protocol")
-    if child_protocol is not None:
-        import capo_ec2.types.verified_access_endpoint_protocol
-
-        out["protocol"] = (
-            capo_ec2.types.verified_access_endpoint_protocol.deserialize_ec2_query(
-                child_protocol
-            )
-        )
-    child_port = el.find("Port")
-    if child_port is not None:
-        out["port"] = int(child_port.text or "")
-    child_rds_db_instance_arn = el.find("RdsDbInstanceArn")
-    if child_rds_db_instance_arn is not None:
-        out["rds_db_instance_arn"] = str(child_rds_db_instance_arn.text or "")
-    child_rds_db_cluster_arn = el.find("RdsDbClusterArn")
-    if child_rds_db_cluster_arn is not None:
-        out["rds_db_cluster_arn"] = str(child_rds_db_cluster_arn.text or "")
-    child_rds_db_proxy_arn = el.find("RdsDbProxyArn")
-    if child_rds_db_proxy_arn is not None:
-        out["rds_db_proxy_arn"] = str(child_rds_db_proxy_arn.text or "")
-    child_rds_endpoint = el.find("RdsEndpoint")
-    if child_rds_endpoint is not None:
-        out["rds_endpoint"] = str(child_rds_endpoint.text or "")
-    child_subnet_ids = el.find("SubnetId")
-    if child_subnet_ids is not None:
-        import capo_ec2.types.create_verified_access_endpoint_subnet_id_list
-
-        out["subnet_ids"] = (
-            capo_ec2.types.create_verified_access_endpoint_subnet_id_list.deserialize_ec2_query(
-                child_subnet_ids
-            )
-        )
-    return out

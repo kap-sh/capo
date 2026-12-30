@@ -29,31 +29,6 @@ class AlarmContributor(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AlarmContributor) -> dict:
-    out: dict = {}
-    if "contributor_id" in value:
-        out["ContributorId"] = value["contributor_id"]
-    if "contributor_attributes" in value:
-        import capo_cloudwatch.types.contributor_attributes
-
-        out["ContributorAttributes"] = (
-            capo_cloudwatch.types.contributor_attributes.serialize_aws_json_1_0(
-                value["contributor_attributes"]
-            )
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "state_transitioned_timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["StateTransitionedTimestamp"] = (
-            capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-                value["state_transitioned_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AlarmContributor:
     out: AlarmContributor = {}  # type: ignore[typeddict-item]
     if data.get("ContributorId") is not None:
@@ -80,30 +55,6 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmContributor:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AlarmContributor, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "contributor_id" in value:
-        pairs.append((f"{key_prefix}ContributorId", str(value["contributor_id"])))
-    if "contributor_attributes" in value:
-        import capo_cloudwatch.types.contributor_attributes
-
-        capo_cloudwatch.types.contributor_attributes.serialize_query(
-            value["contributor_attributes"], pairs, f"{key_prefix}ContributorAttributes"
-        )
-    if "state_reason" in value:
-        pairs.append((f"{key_prefix}StateReason", str(value["state_reason"])))
-    if "state_transitioned_timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["state_transitioned_timestamp"],
-            pairs,
-            f"{key_prefix}StateTransitionedTimestamp",
-        )
-
-
 def deserialize_query(el: Element) -> AlarmContributor:
     out: AlarmContributor = {}  # type: ignore[typeddict-item]
     child_contributor_id = el.find("ContributorId")
@@ -134,31 +85,6 @@ def deserialize_query(el: Element) -> AlarmContributor:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlarmContributor) -> dict:
-    out: dict = {}
-    if "contributor_id" in value:
-        out["ContributorId"] = value["contributor_id"]
-    if "contributor_attributes" in value:
-        import capo_cloudwatch.types.contributor_attributes
-
-        out["ContributorAttributes"] = (
-            capo_cloudwatch.types.contributor_attributes.serialize_cbor(
-                value["contributor_attributes"]
-            )
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "state_transitioned_timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["StateTransitionedTimestamp"] = (
-            capo_cloudwatch.types.timestamp.serialize_cbor(
-                value["state_transitioned_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AlarmContributor:
     out: AlarmContributor = {}  # type: ignore[typeddict-item]
     if data.get("ContributorId") is not None:

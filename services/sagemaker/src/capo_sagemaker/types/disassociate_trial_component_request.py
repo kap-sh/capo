@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: DisassociateTrialComponentRequest) -> dict:
     if "trial_name" in value:
         out["TrialName"] = value["trial_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisassociateTrialComponentRequest:
-    out: DisassociateTrialComponentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrialComponentName") is not None:
-        out["trial_component_name"] = data["TrialComponentName"]
-    if data.get("TrialName") is not None:
-        out["trial_name"] = data["TrialName"]
-    return out

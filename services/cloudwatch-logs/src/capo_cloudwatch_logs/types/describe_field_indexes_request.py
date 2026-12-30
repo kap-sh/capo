@@ -41,28 +41,3 @@ def serialize_aws_json_1_1(value: DescribeFieldIndexesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeFieldIndexesRequest:
-    out: DescribeFieldIndexesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupIdentifiers") is not None:
-        import capo_cloudwatch_logs.types.describe_field_indexes_log_group_identifiers
-
-        out["log_group_identifiers"] = (
-            capo_cloudwatch_logs.types.describe_field_indexes_log_group_identifiers.deserialize_aws_json_1_1(
-                data["logGroupIdentifiers"]
-            )
-        )
-    else:
-        out["log_group_identifiers"] = []
-    if data.get("indexCategories") is not None:
-        import capo_cloudwatch_logs.types.index_categories
-
-        out["index_categories"] = (
-            capo_cloudwatch_logs.types.index_categories.deserialize_aws_json_1_1(
-                data["indexCategories"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

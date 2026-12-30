@@ -35,22 +35,3 @@ def serialize_json(value: CreateUserHierarchyGroupRequest) -> dict:
 
         out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateUserHierarchyGroupRequest:
-    out: CreateUserHierarchyGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ParentGroupId") is not None:
-        out["parent_group_id"] = data["ParentGroupId"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_connect.types.tag_map
-
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
-    return out

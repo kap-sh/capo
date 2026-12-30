@@ -11,15 +11,6 @@ RecommendedStepList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendedStepList) -> list:
-    import capo_accessanalyzer.types.recommended_step
-
-    out: list = []
-    for item in value:
-        out.append(capo_accessanalyzer.types.recommended_step.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RecommendedStepList:
     import capo_accessanalyzer.types.recommended_step
 

@@ -21,22 +21,6 @@ class CreateEnrichmentJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnrichmentJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    import capo_iotsitewise.types.enrichment_job_status
-
-    out["status"] = capo_iotsitewise.types.enrichment_job_status.serialize_json(
-        value["status"]
-    )
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["createdAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateEnrichmentJobResponse:
     out: CreateEnrichmentJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

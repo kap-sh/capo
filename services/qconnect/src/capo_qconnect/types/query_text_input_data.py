@@ -20,15 +20,6 @@ def serialize_json(value: QueryTextInputData) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QueryTextInputData:
-    out: QueryTextInputData = {}  # type: ignore[typeddict-item]
-    if data.get("text") is not None:
-        out["text"] = data["text"]
-    else:
-        out["text"] = ""
-    return out
-
-
 def redact_sensitive(value: QueryTextInputData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:

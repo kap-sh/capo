@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotsitewise#ListAssetModelPropertiesFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ListAssetModelPropertiesFilter: TypeAlias = Literal[
     "ALL",
@@ -11,7 +11,3 @@ ListAssetModelPropertiesFilter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ListAssetModelPropertiesFilter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ListAssetModelPropertiesFilter:
-    return cast(ListAssetModelPropertiesFilter, data)

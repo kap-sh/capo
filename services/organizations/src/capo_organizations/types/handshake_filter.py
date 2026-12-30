@@ -30,18 +30,3 @@ def serialize_aws_json_1_1(value: HandshakeFilter) -> dict:
     if "parent_handshake_id" in value:
         out["ParentHandshakeId"] = value["parent_handshake_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> HandshakeFilter:
-    out: HandshakeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ActionType") is not None:
-        import capo_organizations.types.action_type
-
-        out["action_type"] = (
-            capo_organizations.types.action_type.deserialize_aws_json_1_1(
-                data["ActionType"]
-            )
-        )
-    if data.get("ParentHandshakeId") is not None:
-        out["parent_handshake_id"] = data["ParentHandshakeId"]
-    return out

@@ -16,14 +16,6 @@ class SupportedOperation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SupportedOperation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "operation_name" in value:
-        pairs.append((f"{key_prefix}OperationName", str(value["operation_name"])))
-
-
 def deserialize_query(el: Element) -> SupportedOperation:
     out: SupportedOperation = {}  # type: ignore[typeddict-item]
     child_operation_name = el.find("OperationName")

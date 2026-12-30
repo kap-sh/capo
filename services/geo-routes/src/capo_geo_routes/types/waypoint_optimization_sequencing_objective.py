@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.georoutes#WaypointOptimizationSequencingObjective``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 WaypointOptimizationSequencingObjective: TypeAlias = Literal[
     "FastestRoute",
@@ -11,7 +11,3 @@ WaypointOptimizationSequencingObjective: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: WaypointOptimizationSequencingObjective) -> str:
     return value
-
-
-def deserialize_json(data: str) -> WaypointOptimizationSequencingObjective:
-    return cast(WaypointOptimizationSequencingObjective, data)

@@ -59,30 +59,3 @@ def serialize_json(value: RequestContext) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RequestContext:
-    out: RequestContext = {}  # type: ignore[typeddict-item]
-    if data.get("nonAwsCostsNote") is not None:
-        out["non_aws_costs_note"] = data["nonAwsCostsNote"]
-    if data.get("valueBasis") is not None:
-        out["value_basis"] = data["valueBasis"]
-    if data.get("expectedUsersBasis") is not None:
-        out["expected_users_basis"] = data["expectedUsersBasis"]
-    if data.get("usageSources") is not None:
-        import capo_appmonetization.types.usage_source_map
-
-        out["usage_sources"] = (
-            capo_appmonetization.types.usage_source_map.deserialize_json(
-                data["usageSources"]
-            )
-        )
-    if data.get("customerTypeDescriptions") is not None:
-        import capo_appmonetization.types.customer_type_description_map
-
-        out["customer_type_descriptions"] = (
-            capo_appmonetization.types.customer_type_description_map.deserialize_json(
-                data["customerTypeDescriptions"]
-            )
-        )
-    return out

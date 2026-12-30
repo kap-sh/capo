@@ -18,17 +18,6 @@ class LastSuccessfulReplicatedUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LastSuccessfulReplicatedUpdate) -> dict:
-    out: dict = {}
-    out["metadataLocation"] = value["metadata_location"]
-    import capo_s3tables._protocol.serialize
-
-    out["timestamp"] = capo_s3tables._protocol.serialize.fmt_date_time(
-        value["timestamp"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> LastSuccessfulReplicatedUpdate:
     out: LastSuccessfulReplicatedUpdate = {}  # type: ignore[typeddict-item]
     if data.get("metadataLocation") is not None:

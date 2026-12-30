@@ -45,30 +45,3 @@ def serialize_json(value: ControlPlaneTagFilter) -> dict:
             value["tag_condition"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ControlPlaneTagFilter:
-    out: ControlPlaneTagFilter = {}  # type: ignore[typeddict-item]
-    if data.get("OrConditions") is not None:
-        import capo_connect.types.tag_or_condition_list
-
-        out["or_conditions"] = (
-            capo_connect.types.tag_or_condition_list.deserialize_json(
-                data["OrConditions"]
-            )
-        )
-    if data.get("AndConditions") is not None:
-        import capo_connect.types.tag_and_condition_list
-
-        out["and_conditions"] = (
-            capo_connect.types.tag_and_condition_list.deserialize_json(
-                data["AndConditions"]
-            )
-        )
-    if data.get("TagCondition") is not None:
-        import capo_connect.types.tag_condition
-
-        out["tag_condition"] = capo_connect.types.tag_condition.deserialize_json(
-            data["TagCondition"]
-        )
-    return out

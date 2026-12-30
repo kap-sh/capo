@@ -18,14 +18,3 @@ def serialize_json(value: SearchFilterExpressions) -> list:
     for item in value:
         out.append(capo_deadline.types.search_filter_expression.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SearchFilterExpressions:
-    import capo_deadline.types.search_filter_expression
-
-    out: SearchFilterExpressions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_deadline.types.search_filter_expression.deserialize_json(item))
-    return out

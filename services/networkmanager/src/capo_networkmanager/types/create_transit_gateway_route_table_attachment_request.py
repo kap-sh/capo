@@ -41,24 +41,3 @@ def serialize_json(value: CreateTransitGatewayRouteTableAttachmentRequest) -> di
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateTransitGatewayRouteTableAttachmentRequest:
-    out: CreateTransitGatewayRouteTableAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PeeringId") is not None:
-        out["peering_id"] = data["PeeringId"]
-    else:
-        out["peering_id"] = ""
-    if data.get("TransitGatewayRouteTableArn") is not None:
-        out["transit_gateway_route_table_arn"] = data["TransitGatewayRouteTableArn"]
-    else:
-        out["transit_gateway_route_table_arn"] = ""
-    if data.get("RoutingPolicyLabel") is not None:
-        out["routing_policy_label"] = data["RoutingPolicyLabel"]
-    if data.get("Tags") is not None:
-        import capo_networkmanager.types.tag_list
-
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

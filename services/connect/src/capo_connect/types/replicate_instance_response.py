@@ -17,15 +17,6 @@ class ReplicateInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicateInstanceResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicateInstanceResponse:
     out: ReplicateInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

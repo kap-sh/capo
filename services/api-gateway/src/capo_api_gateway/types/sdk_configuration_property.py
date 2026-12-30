@@ -23,20 +23,6 @@ class SdkConfigurationProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SdkConfigurationProperty) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "friendly_name" in value:
-        out["friendlyName"] = value["friendly_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["required"] = value.get("required", False)
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> SdkConfigurationProperty:
     out: SdkConfigurationProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

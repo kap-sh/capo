@@ -19,21 +19,6 @@ class ListGatewayClusterAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGatewayClusterAssociationsResponse) -> dict:
-    out: dict = {}
-    if "gateway_cluster_associations" in value:
-        import capo_ecs.types.gateway_cluster_association_summary_list
-
-        out["gatewayClusterAssociations"] = (
-            capo_ecs.types.gateway_cluster_association_summary_list.serialize_aws_json_1_1(
-                value["gateway_cluster_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListGatewayClusterAssociationsResponse:
     out: ListGatewayClusterAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayClusterAssociations") is not None:

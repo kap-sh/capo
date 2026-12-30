@@ -18,14 +18,3 @@ def serialize_json(value: ResourceTypeFilters) -> list:
     for item in value:
         out.append(capo_devops_guru.types.resource_type_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ResourceTypeFilters:
-    import capo_devops_guru.types.resource_type_filter
-
-    out: ResourceTypeFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_devops_guru.types.resource_type_filter.deserialize_json(item))
-    return out

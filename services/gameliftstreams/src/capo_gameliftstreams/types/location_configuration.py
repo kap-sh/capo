@@ -59,28 +59,3 @@ def serialize_json(value: LocationConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> LocationConfiguration:
-    out: LocationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("LocationName") is not None:
-        out["location_name"] = data["LocationName"]
-    else:
-        out["location_name"] = ""
-    if data.get("AlwaysOnCapacity") is not None:
-        out["always_on_capacity"] = data["AlwaysOnCapacity"]
-    if data.get("OnDemandCapacity") is not None:
-        out["on_demand_capacity"] = data["OnDemandCapacity"]
-    if data.get("TargetIdleCapacity") is not None:
-        out["target_idle_capacity"] = data["TargetIdleCapacity"]
-    if data.get("MaximumCapacity") is not None:
-        out["maximum_capacity"] = data["MaximumCapacity"]
-    if data.get("VpcTransitConfiguration") is not None:
-        import capo_gameliftstreams.types.vpc_transit_configuration
-
-        out["vpc_transit_configuration"] = (
-            capo_gameliftstreams.types.vpc_transit_configuration.deserialize_json(
-                data["VpcTransitConfiguration"]
-            )
-        )
-    return out

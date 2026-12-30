@@ -37,45 +37,6 @@ class WorkerSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerSearchSummary) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["fleetId"] = value["fleet_id"]
-    if "worker_id" in value:
-        out["workerId"] = value["worker_id"]
-    if "status" in value:
-        import capo_deadline.types.worker_status
-
-        out["status"] = capo_deadline.types.worker_status.serialize_json(
-            value["status"]
-        )
-    if "host_properties" in value:
-        import capo_deadline.types.host_properties_response
-
-        out["hostProperties"] = (
-            capo_deadline.types.host_properties_response.serialize_json(
-                value["host_properties"]
-            )
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_deadline.types.created_at
-
-        out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkerSearchSummary:
     out: WorkerSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("fleetId") is not None:

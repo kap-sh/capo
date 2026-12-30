@@ -24,19 +24,6 @@ def serialize_aws_json_1_0(value: AssociateContractRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AssociateContractRequest:
-    out: AssociateContractRequest = {}  # type: ignore[typeddict-item]
-    if data.get("contractArn") is not None:
-        out["contract_arn"] = data["contractArn"]
-    else:
-        out["contract_arn"] = ""
-    if data.get("contractDocumentId") is not None:
-        out["contract_document_id"] = data["contractDocumentId"]
-    else:
-        out["contract_document_id"] = ""
-    return out
-
-
 def redact_sensitive(value: AssociateContractRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contract_document_id" in value:

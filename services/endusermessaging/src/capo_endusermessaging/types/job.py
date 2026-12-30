@@ -44,40 +44,6 @@ class Job(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Job) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    import capo_endusermessaging.types.job_status
-
-    out["status"] = capo_endusermessaging.types.job_status.serialize_json(
-        value["status"]
-    )
-    out["operationType"] = value["operation_type"]
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["createdAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["updatedAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "brand_profile_id" in value:
-        out["brandProfileId"] = value["brand_profile_id"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "resources" in value:
-        import capo_endusermessaging.types.job_resource_list
-
-        out["resources"] = capo_endusermessaging.types.job_resource_list.serialize_json(
-            value["resources"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

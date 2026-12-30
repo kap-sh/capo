@@ -37,41 +37,6 @@ class NamespaceInfoV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamespaceInfoV2) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "capacity_region" in value:
-        out["CapacityRegion"] = value["capacity_region"]
-    if "creation_status" in value:
-        import capo_quicksight.types.namespace_status
-
-        out["CreationStatus"] = capo_quicksight.types.namespace_status.serialize_json(
-            value["creation_status"]
-        )
-    if "identity_store" in value:
-        import capo_quicksight.types.identity_store
-
-        out["IdentityStore"] = capo_quicksight.types.identity_store.serialize_json(
-            value["identity_store"]
-        )
-    if "namespace_error" in value:
-        import capo_quicksight.types.namespace_error
-
-        out["NamespaceError"] = capo_quicksight.types.namespace_error.serialize_json(
-            value["namespace_error"]
-        )
-    if "iam_identity_center_application_arn" in value:
-        out["IamIdentityCenterApplicationArn"] = value[
-            "iam_identity_center_application_arn"
-        ]
-    if "iam_identity_center_instance_arn" in value:
-        out["IamIdentityCenterInstanceArn"] = value["iam_identity_center_instance_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> NamespaceInfoV2:
     out: NamespaceInfoV2 = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

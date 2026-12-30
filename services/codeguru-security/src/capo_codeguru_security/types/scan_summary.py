@@ -29,33 +29,6 @@ class ScanSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanSummary) -> dict:
-    out: dict = {}
-    import capo_codeguru_security.types.scan_state
-
-    out["scanState"] = capo_codeguru_security.types.scan_state.serialize_json(
-        value["scan_state"]
-    )
-    import capo_codeguru_security.types._prelude.timestamp
-
-    out["createdAt"] = capo_codeguru_security.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_codeguru_security.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_codeguru_security.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    out["scanName"] = value["scan_name"]
-    out["runId"] = value["run_id"]
-    if "scan_name_arn" in value:
-        out["scanNameArn"] = value["scan_name_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScanSummary:
     out: ScanSummary = {}  # type: ignore[typeddict-item]
     if data.get("scanState") is not None:

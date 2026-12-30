@@ -47,27 +47,6 @@ def serialize_aws_json_1_0(value: UpdateFirewallDescriptionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateFirewallDescriptionRequest:
-    out: UpdateFirewallDescriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_aws_json_1_0(
-                data["FirewallType"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateFirewallDescriptionRequest) -> dict:
     out: dict = {}
@@ -84,26 +63,5 @@ def serialize_cbor(value: UpdateFirewallDescriptionRequest) -> dict:
 
         out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
             value["firewall_type"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateFirewallDescriptionRequest:
-    out: UpdateFirewallDescriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_cbor(
-                data["FirewallType"]
-            )
         )
     return out

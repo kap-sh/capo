@@ -44,30 +44,3 @@ def serialize_json(value: MonitorContactRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> MonitorContactRequest:
-    out: MonitorContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("AllowedMonitorCapabilities") is not None:
-        import capo_connect.types.allowed_monitor_capabilities
-
-        out["allowed_monitor_capabilities"] = (
-            capo_connect.types.allowed_monitor_capabilities.deserialize_json(
-                data["AllowedMonitorCapabilities"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

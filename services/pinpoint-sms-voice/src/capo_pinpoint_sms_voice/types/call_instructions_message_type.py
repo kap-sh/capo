@@ -19,10 +19,3 @@ def serialize_json(value: CallInstructionsMessageType) -> dict:
     if "text" in value:
         out["Text"] = value["text"]
     return out
-
-
-def deserialize_json(data: dict) -> CallInstructionsMessageType:
-    out: CallInstructionsMessageType = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    return out

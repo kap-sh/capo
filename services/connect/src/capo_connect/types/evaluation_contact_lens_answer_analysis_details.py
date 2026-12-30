@@ -16,19 +16,6 @@ class EvaluationContactLensAnswerAnalysisDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationContactLensAnswerAnalysisDetails) -> dict:
-    out: dict = {}
-    if "matched_rule_categories" in value:
-        import capo_connect.types.evaluation_automation_rule_category_list
-
-        out["MatchedRuleCategories"] = (
-            capo_connect.types.evaluation_automation_rule_category_list.serialize_json(
-                value["matched_rule_categories"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationContactLensAnswerAnalysisDetails:
     out: EvaluationContactLensAnswerAnalysisDetails = {}  # type: ignore[typeddict-item]
     if data.get("MatchedRuleCategories") is not None:

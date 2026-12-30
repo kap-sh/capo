@@ -19,21 +19,6 @@ class GetWebAccountSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWebAccountSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_lambda_web.types.account_quotas
-
-    out["accountQuotas"] = capo_lambda_web.types.account_quotas.serialize_json(
-        value["account_quotas"]
-    )
-    import capo_lambda_web.types.account_usage
-
-    out["accountUsage"] = capo_lambda_web.types.account_usage.serialize_json(
-        value["account_usage"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWebAccountSettingsResponse:
     out: GetWebAccountSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountQuotas") is not None:

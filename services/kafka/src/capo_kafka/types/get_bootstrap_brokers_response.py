@@ -58,57 +58,6 @@ class GetBootstrapBrokersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBootstrapBrokersResponse) -> dict:
-    out: dict = {}
-    if "bootstrap_broker_string" in value:
-        out["bootstrapBrokerString"] = value["bootstrap_broker_string"]
-    if "bootstrap_broker_string_tls" in value:
-        out["bootstrapBrokerStringTls"] = value["bootstrap_broker_string_tls"]
-    if "bootstrap_broker_string_sasl_scram" in value:
-        out["bootstrapBrokerStringSaslScram"] = value[
-            "bootstrap_broker_string_sasl_scram"
-        ]
-    if "bootstrap_broker_string_sasl_iam" in value:
-        out["bootstrapBrokerStringSaslIam"] = value["bootstrap_broker_string_sasl_iam"]
-    if "bootstrap_broker_string_public_tls" in value:
-        out["bootstrapBrokerStringPublicTls"] = value[
-            "bootstrap_broker_string_public_tls"
-        ]
-    if "bootstrap_broker_string_public_sasl_scram" in value:
-        out["bootstrapBrokerStringPublicSaslScram"] = value[
-            "bootstrap_broker_string_public_sasl_scram"
-        ]
-    if "bootstrap_broker_string_public_sasl_iam" in value:
-        out["bootstrapBrokerStringPublicSaslIam"] = value[
-            "bootstrap_broker_string_public_sasl_iam"
-        ]
-    if "bootstrap_broker_string_vpc_connectivity_tls" in value:
-        out["bootstrapBrokerStringVpcConnectivityTls"] = value[
-            "bootstrap_broker_string_vpc_connectivity_tls"
-        ]
-    if "bootstrap_broker_string_vpc_connectivity_sasl_scram" in value:
-        out["bootstrapBrokerStringVpcConnectivitySaslScram"] = value[
-            "bootstrap_broker_string_vpc_connectivity_sasl_scram"
-        ]
-    if "bootstrap_broker_string_vpc_connectivity_sasl_iam" in value:
-        out["bootstrapBrokerStringVpcConnectivitySaslIam"] = value[
-            "bootstrap_broker_string_vpc_connectivity_sasl_iam"
-        ]
-    if "bootstrap_broker_string_ipv6" in value:
-        out["bootstrapBrokerStringIpv6"] = value["bootstrap_broker_string_ipv6"]
-    if "bootstrap_broker_string_tls_ipv6" in value:
-        out["bootstrapBrokerStringTlsIpv6"] = value["bootstrap_broker_string_tls_ipv6"]
-    if "bootstrap_broker_string_sasl_scram_ipv6" in value:
-        out["bootstrapBrokerStringSaslScramIpv6"] = value[
-            "bootstrap_broker_string_sasl_scram_ipv6"
-        ]
-    if "bootstrap_broker_string_sasl_iam_ipv6" in value:
-        out["bootstrapBrokerStringSaslIamIpv6"] = value[
-            "bootstrap_broker_string_sasl_iam_ipv6"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBootstrapBrokersResponse:
     out: GetBootstrapBrokersResponse = {}  # type: ignore[typeddict-item]
     if data.get("bootstrapBrokerString") is not None:

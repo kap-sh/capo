@@ -27,24 +27,6 @@ class AssociatedEnvironment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedEnvironment) -> dict:
-    out: dict = {}
-    out["environmentId"] = value["environment_id"]
-    out["environmentArn"] = value["environment_arn"]
-    out["name"] = value["name"]
-    import capo_continuum.types.environment_status
-
-    out["status"] = capo_continuum.types.environment_status.serialize_json(
-        value["status"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedEnvironment:
     out: AssociatedEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

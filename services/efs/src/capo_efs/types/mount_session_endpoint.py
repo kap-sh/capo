@@ -31,24 +31,6 @@ class MountSessionEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MountSessionEndpoint) -> dict:
-    out: dict = {}
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    if "ipv4_address" in value:
-        out["Ipv4Address"] = value["ipv4_address"]
-    if "ipv6_address" in value:
-        out["Ipv6Address"] = value["ipv6_address"]
-    out["Port"] = value.get("port", 0)
-    if "mount_token" in value:
-        out["MountToken"] = value["mount_token"]
-    if "issued_at" in value:
-        import capo_efs.types.timestamp
-
-        out["IssuedAt"] = capo_efs.types.timestamp.serialize_json(value["issued_at"])
-    return out
-
-
 def deserialize_json(data: dict) -> MountSessionEndpoint:
     out: MountSessionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZoneId") is not None:

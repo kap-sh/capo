@@ -46,53 +46,6 @@ class RejectAgreementCancellationRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RejectAgreementCancellationRequestOutput) -> dict:
-    out: dict = {}
-    if "agreement_id" in value:
-        out["agreementId"] = value["agreement_id"]
-    if "agreement_cancellation_request_id" in value:
-        out["agreementCancellationRequestId"] = value[
-            "agreement_cancellation_request_id"
-        ]
-    if "status" in value:
-        import capo_marketplace_agreement.types.agreement_cancellation_request_status
-
-        out["status"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "reason_code" in value:
-        import capo_marketplace_agreement.types.agreement_cancellation_request_reason_code
-
-        out["reasonCode"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.serialize_aws_json_1_0(
-                value["reason_code"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["createdAt"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["updatedAt"] = (
-            capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RejectAgreementCancellationRequestOutput:
     out: RejectAgreementCancellationRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:
@@ -141,49 +94,6 @@ def deserialize_aws_json_1_0(data: dict) -> RejectAgreementCancellationRequestOu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RejectAgreementCancellationRequestOutput) -> dict:
-    out: dict = {}
-    if "agreement_id" in value:
-        out["agreementId"] = value["agreement_id"]
-    if "agreement_cancellation_request_id" in value:
-        out["agreementCancellationRequestId"] = value[
-            "agreement_cancellation_request_id"
-        ]
-    if "status" in value:
-        import capo_marketplace_agreement.types.agreement_cancellation_request_status
-
-        out["status"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "reason_code" in value:
-        import capo_marketplace_agreement.types.agreement_cancellation_request_reason_code
-
-        out["reasonCode"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.serialize_cbor(
-                value["reason_code"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["createdAt"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["updatedAt"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RejectAgreementCancellationRequestOutput:
     out: RejectAgreementCancellationRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:

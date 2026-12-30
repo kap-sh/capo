@@ -11,9 +11,5 @@ DeliveryStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeliveryStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> DeliveryStatus:
     return cast(DeliveryStatus, data)

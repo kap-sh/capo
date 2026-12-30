@@ -55,52 +55,6 @@ def serialize_json(value: ApplyGuardrailRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ApplyGuardrailRequest:
-    out: ApplyGuardrailRequest = {}  # type: ignore[typeddict-item]
-    if data.get("guardrailIdentifier") is not None:
-        out["guardrail_identifier"] = data["guardrailIdentifier"]
-    else:
-        out["guardrail_identifier"] = ""
-    if data.get("guardrailVersion") is not None:
-        out["guardrail_version"] = data["guardrailVersion"]
-    else:
-        out["guardrail_version"] = ""
-    if data.get("source") is not None:
-        import capo_bedrock_runtime.types.guardrail_content_source
-
-        out["source"] = (
-            capo_bedrock_runtime.types.guardrail_content_source.deserialize_json(
-                data["source"]
-            )
-        )
-    else:
-        import typing
-
-        out["source"] = typing.cast(
-            "capo_bedrock_runtime.types.guardrail_content_source.GuardrailContentSource",
-            "",
-        )
-    if data.get("content") is not None:
-        import capo_bedrock_runtime.types.guardrail_content_block_list
-
-        out["content"] = (
-            capo_bedrock_runtime.types.guardrail_content_block_list.deserialize_json(
-                data["content"]
-            )
-        )
-    else:
-        out["content"] = []
-    if data.get("outputScope") is not None:
-        import capo_bedrock_runtime.types.guardrail_output_scope
-
-        out["output_scope"] = (
-            capo_bedrock_runtime.types.guardrail_output_scope.deserialize_json(
-                data["outputScope"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ApplyGuardrailRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

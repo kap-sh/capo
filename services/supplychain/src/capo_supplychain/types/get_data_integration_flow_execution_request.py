@@ -24,20 +24,3 @@ class GetDataIntegrationFlowExecutionRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataIntegrationFlowExecutionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataIntegrationFlowExecutionRequest:
-    out: GetDataIntegrationFlowExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("flowName") is not None:
-        out["flow_name"] = data["flowName"]
-    else:
-        out["flow_name"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    return out

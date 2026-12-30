@@ -70,59 +70,6 @@ class CreateApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "created_by_account_id" in value:
-        out["CreatedByAccountId"] = value["created_by_account_id"]
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "environment_id" in value:
-        out["EnvironmentId"] = value["environment_id"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "proxy_type" in value:
-        out["ProxyType"] = value["proxy_type"]
-    if "api_gateway_proxy" in value:
-        import capo_migration_hub_refactor_spaces.types.api_gateway_proxy_input
-
-        out["ApiGatewayProxy"] = (
-            capo_migration_hub_refactor_spaces.types.api_gateway_proxy_input.serialize_json(
-                value["api_gateway_proxy"]
-            )
-        )
-    if "state" in value:
-        out["State"] = value["state"]
-    if "tags" in value:
-        import capo_migration_hub_refactor_spaces.types.tag_map
-
-        out["Tags"] = capo_migration_hub_refactor_spaces.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    if "last_updated_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    if "created_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["CreatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["created_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateApplicationResponse:
     out: CreateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -16,17 +16,6 @@ class PartnerBadgeDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PartnerBadgeDetail) -> dict:
-    out: dict = {}
-    out["Url"] = value["url"]
-    import capo_partnercentral_marketing.types.timestamp
-
-    out["AttachedAt"] = capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-        value["attached_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PartnerBadgeDetail:
     out: PartnerBadgeDetail = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

@@ -16,19 +16,6 @@ class UpdateShareInvitationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateShareInvitationOutput) -> dict:
-    out: dict = {}
-    if "share_invitation" in value:
-        import capo_wellarchitected.types.share_invitation
-
-        out["ShareInvitation"] = (
-            capo_wellarchitected.types.share_invitation.serialize_json(
-                value["share_invitation"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateShareInvitationOutput:
     out: UpdateShareInvitationOutput = {}  # type: ignore[typeddict-item]
     if data.get("ShareInvitation") is not None:

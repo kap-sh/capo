@@ -23,14 +23,3 @@ def serialize_json(value: DataUpdateRequestDetails) -> dict:
             value["data_updated_at"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DataUpdateRequestDetails:
-    out: DataUpdateRequestDetails = {}  # type: ignore[typeddict-item]
-    if data.get("DataUpdatedAt") is not None:
-        import capo_dataexchange.types.timestamp
-
-        out["data_updated_at"] = capo_dataexchange.types.timestamp.deserialize_json(
-            data["DataUpdatedAt"]
-        )
-    return out

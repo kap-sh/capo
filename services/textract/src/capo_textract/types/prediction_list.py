@@ -9,15 +9,6 @@ PredictionList: TypeAlias = list["capo_textract.types.prediction.Prediction"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictionList) -> list:
-    import capo_textract.types.prediction
-
-    out: list = []
-    for item in value:
-        out.append(capo_textract.types.prediction.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> PredictionList:
     import capo_textract.types.prediction
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> PredictionList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PredictionList) -> list:
-    import capo_textract.types.prediction
-
-    out: list = []
-    for item in value:
-        out.append(capo_textract.types.prediction.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> PredictionList:
     import capo_textract.types.prediction
 

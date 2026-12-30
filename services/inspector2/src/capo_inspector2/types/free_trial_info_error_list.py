@@ -11,15 +11,6 @@ FreeTrialInfoErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeTrialInfoErrorList) -> list:
-    import capo_inspector2.types.free_trial_info_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector2.types.free_trial_info_error.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FreeTrialInfoErrorList:
     import capo_inspector2.types.free_trial_info_error
 

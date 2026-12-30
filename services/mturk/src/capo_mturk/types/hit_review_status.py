@@ -11,9 +11,5 @@ HITReviewStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HITReviewStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> HITReviewStatus:
     return cast(HITReviewStatus, data)

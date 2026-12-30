@@ -19,10 +19,3 @@ def serialize_json(value: ZonalShiftConfigRequest) -> dict:
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> ZonalShiftConfigRequest:
-    out: ZonalShiftConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    return out

@@ -18,18 +18,6 @@ class CreateServiceTemplateVersionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateServiceTemplateVersionOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.service_template_version
-
-    out["serviceTemplateVersion"] = (
-        capo_proton.types.service_template_version.serialize_aws_json_1_0(
-            value["service_template_version"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateServiceTemplateVersionOutput:
     out: CreateServiceTemplateVersionOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceTemplateVersion") is not None:

@@ -23,14 +23,3 @@ def serialize_json(value: OrderBy) -> dict:
         out["order"] = value["order"]
     out["propertyName"] = value["property_name"]
     return out
-
-
-def deserialize_json(data: dict) -> OrderBy:
-    out: OrderBy = {}  # type: ignore[typeddict-item]
-    if data.get("order") is not None:
-        out["order"] = data["order"]
-    if data.get("propertyName") is not None:
-        out["property_name"] = data["propertyName"]
-    else:
-        out["property_name"] = ""
-    return out

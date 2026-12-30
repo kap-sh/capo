@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_servicediscovery.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_servicediscovery.types.private_dns_properties_mutable_change
 
@@ -28,23 +26,6 @@ def serialize_aws_json_1_1(value: PrivateDnsNamespacePropertiesChange) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PrivateDnsNamespacePropertiesChange:
-    out: PrivateDnsNamespacePropertiesChange = {}  # type: ignore[typeddict-item]
-    if data.get("DnsProperties") is not None:
-        import capo_servicediscovery.types.private_dns_properties_mutable_change
-
-        out["dns_properties"] = (
-            capo_servicediscovery.types.private_dns_properties_mutable_change.deserialize_aws_json_1_1(
-                data["DnsProperties"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PrivateDnsNamespacePropertiesChange.dns_properties required"
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PrivateDnsNamespacePropertiesChange) -> dict:
     out: dict = {}
@@ -55,21 +36,4 @@ def serialize_cbor(value: PrivateDnsNamespacePropertiesChange) -> dict:
             value["dns_properties"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> PrivateDnsNamespacePropertiesChange:
-    out: PrivateDnsNamespacePropertiesChange = {}  # type: ignore[typeddict-item]
-    if data.get("DnsProperties") is not None:
-        import capo_servicediscovery.types.private_dns_properties_mutable_change
-
-        out["dns_properties"] = (
-            capo_servicediscovery.types.private_dns_properties_mutable_change.deserialize_cbor(
-                data["DnsProperties"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PrivateDnsNamespacePropertiesChange.dns_properties required"
-        )
     return out

@@ -27,31 +27,6 @@ class VsamDetailAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VsamDetailAttributes) -> dict:
-    out: dict = {}
-    if "encoding" in value:
-        out["encoding"] = value["encoding"]
-    if "record_format" in value:
-        out["recordFormat"] = value["record_format"]
-    if "compressed" in value:
-        out["compressed"] = value["compressed"]
-    if "cache_at_startup" in value:
-        out["cacheAtStartup"] = value["cache_at_startup"]
-    if "primary_key" in value:
-        import capo_m2.types.primary_key
-
-        out["primaryKey"] = capo_m2.types.primary_key.serialize_json(
-            value["primary_key"]
-        )
-    if "alternate_keys" in value:
-        import capo_m2.types.alternate_key_list
-
-        out["alternateKeys"] = capo_m2.types.alternate_key_list.serialize_json(
-            value["alternate_keys"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VsamDetailAttributes:
     out: VsamDetailAttributes = {}  # type: ignore[typeddict-item]
     if data.get("encoding") is not None:

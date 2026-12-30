@@ -30,39 +30,6 @@ class ContactEvaluation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactEvaluation) -> dict:
-    out: dict = {}
-    if "form_id" in value:
-        out["FormId"] = value["form_id"]
-    if "evaluation_arn" in value:
-        out["EvaluationArn"] = value["evaluation_arn"]
-    if "status" in value:
-        import capo_connect.types.status
-
-        out["Status"] = capo_connect.types.status.serialize_json(value["status"])
-    if "start_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["StartTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["start_timestamp"]
-        )
-    if "end_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["EndTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["end_timestamp"]
-        )
-    if "delete_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["DeleteTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["delete_timestamp"]
-        )
-    if "export_location" in value:
-        out["ExportLocation"] = value["export_location"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactEvaluation:
     out: ContactEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("FormId") is not None:

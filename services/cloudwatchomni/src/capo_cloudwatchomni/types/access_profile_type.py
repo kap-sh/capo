@@ -10,9 +10,5 @@ AccessProfileType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessProfileType) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> AccessProfileType:
     return cast(AccessProfileType, data)

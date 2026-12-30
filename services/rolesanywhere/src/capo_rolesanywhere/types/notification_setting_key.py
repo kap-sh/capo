@@ -25,14 +25,3 @@ def serialize_json(value: NotificationSettingKey) -> dict:
     if "channel" in value:
         out["channel"] = value["channel"]
     return out
-
-
-def deserialize_json(data: dict) -> NotificationSettingKey:
-    out: NotificationSettingKey = {}  # type: ignore[typeddict-item]
-    if data.get("event") is not None:
-        out["event"] = data["event"]
-    else:
-        out["event"] = ""
-    if data.get("channel") is not None:
-        out["channel"] = data["channel"]
-    return out

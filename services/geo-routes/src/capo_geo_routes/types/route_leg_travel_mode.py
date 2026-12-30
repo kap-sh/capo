@@ -27,9 +27,5 @@ RouteLegTravelMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteLegTravelMode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteLegTravelMode:
     return cast(RouteLegTravelMode, data)

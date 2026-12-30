@@ -31,29 +31,6 @@ class FirewallRuleGroupMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallRuleGroupMetadata) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "share_status" in value:
-        import capo_route53resolver.types.share_status
-
-        out["ShareStatus"] = (
-            capo_route53resolver.types.share_status.serialize_aws_json_1_1(
-                value["share_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FirewallRuleGroupMetadata:
     out: FirewallRuleGroupMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

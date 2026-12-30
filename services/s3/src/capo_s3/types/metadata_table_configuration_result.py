@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -19,17 +19,6 @@ class MetadataTableConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: MetadataTableConfigurationResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_s3.types.s3_tables_destination_result
-
-    capo_s3.types.s3_tables_destination_result.serialize_xml(
-        value["s3_tables_destination_result"], el, "S3TablesDestinationResult"
-    )
-
-
 def deserialize_xml(el: Element) -> MetadataTableConfigurationResult:
     out: MetadataTableConfigurationResult = {}  # type: ignore[typeddict-item]
     child_s3_tables_destination_result = el.find("S3TablesDestinationResult")

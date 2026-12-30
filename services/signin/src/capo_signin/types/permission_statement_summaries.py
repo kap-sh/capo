@@ -11,15 +11,6 @@ PermissionStatementSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionStatementSummaries) -> list:
-    import capo_signin.types.permission_statement_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_signin.types.permission_statement_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PermissionStatementSummaries:
     import capo_signin.types.permission_statement_summary
 

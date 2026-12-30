@@ -25,35 +25,6 @@ class RouterOutputSourceEndpointConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterOutputSourceEndpointConnectionDetails) -> dict:
-    out: dict = {}
-    if "destination_decryption_type" in value:
-        import capo_mediaconnect.types.endpoint_encryption_type
-
-        out["destinationDecryptionType"] = (
-            capo_mediaconnect.types.endpoint_encryption_type.serialize_json(
-                value["destination_decryption_type"]
-            )
-        )
-    if "destination_decryption_configuration" in value:
-        import capo_mediaconnect.types.endpoint_encryption_configuration
-
-        out["destinationDecryptionConfiguration"] = (
-            capo_mediaconnect.types.endpoint_encryption_configuration.serialize_json(
-                value["destination_decryption_configuration"]
-            )
-        )
-    if "destination_endpoint_type" in value:
-        import capo_mediaconnect.types.destination_endpoint_type
-
-        out["destinationEndpointType"] = (
-            capo_mediaconnect.types.destination_endpoint_type.serialize_json(
-                value["destination_endpoint_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouterOutputSourceEndpointConnectionDetails:
     out: RouterOutputSourceEndpointConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("destinationDecryptionType") is not None:

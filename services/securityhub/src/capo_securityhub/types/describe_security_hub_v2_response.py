@@ -25,29 +25,6 @@ class DescribeSecurityHubV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSecurityHubV2Response) -> dict:
-    out: dict = {}
-    if "hub_v2_arn" in value:
-        out["HubV2Arn"] = value["hub_v2_arn"]
-    if "subscribed_at" in value:
-        out["SubscribedAt"] = value["subscribed_at"]
-    if "features" in value:
-        import capo_securityhub.types.features
-
-        out["Features"] = capo_securityhub.types.features.serialize_json(
-            value["features"]
-        )
-    if "security_hub_plan" in value:
-        import capo_securityhub.types.security_hub_plan
-
-        out["SecurityHubPlan"] = (
-            capo_securityhub.types.security_hub_plan.serialize_json(
-                value["security_hub_plan"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeSecurityHubV2Response:
     out: DescribeSecurityHubV2Response = {}  # type: ignore[typeddict-item]
     if data.get("HubV2Arn") is not None:

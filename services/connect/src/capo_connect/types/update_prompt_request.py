@@ -35,22 +35,3 @@ def serialize_json(value: UpdatePromptRequest) -> dict:
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePromptRequest:
-    out: UpdatePromptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("PromptId") is not None:
-        out["prompt_id"] = data["PromptId"]
-    else:
-        out["prompt_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("S3Uri") is not None:
-        out["s3_uri"] = data["S3Uri"]
-    return out

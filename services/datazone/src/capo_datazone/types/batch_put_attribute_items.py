@@ -11,15 +11,6 @@ BatchPutAttributeItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutAttributeItems) -> list:
-    import capo_datazone.types.batch_put_attribute_output
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.batch_put_attribute_output.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BatchPutAttributeItems:
     import capo_datazone.types.batch_put_attribute_output
 

@@ -11,15 +11,6 @@ ListSessionsForWorkerSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionsForWorkerSummaries) -> list:
-    import capo_deadline.types.worker_session_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.worker_session_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListSessionsForWorkerSummaries:
     import capo_deadline.types.worker_session_summary
 

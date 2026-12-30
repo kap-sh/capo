@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.data_table_lock_version
     import capo_connect.types.data_table_name
@@ -38,31 +36,4 @@ def serialize_json(value: DataTableDeleteValueIdentifier) -> dict:
     out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
         value["lock_version"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> DataTableDeleteValueIdentifier:
-    out: DataTableDeleteValueIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("PrimaryValues") is not None:
-        import capo_connect.types.primary_values_set
-
-        out["primary_values"] = capo_connect.types.primary_values_set.deserialize_json(
-            data["PrimaryValues"]
-        )
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    else:
-        out["attribute_name"] = ""
-    if data.get("LockVersion") is not None:
-        import capo_connect.types.data_table_lock_version
-
-        out["lock_version"] = (
-            capo_connect.types.data_table_lock_version.deserialize_json(
-                data["LockVersion"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "DataTableDeleteValueIdentifier.lock_version required"
-        )
     return out

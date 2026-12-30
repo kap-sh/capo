@@ -17,19 +17,6 @@ class AvailableFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailableFilter) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_connect.types.available_filter_type
-
-        out["Type"] = capo_connect.types.available_filter_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AvailableFilter:
     out: AvailableFilter = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

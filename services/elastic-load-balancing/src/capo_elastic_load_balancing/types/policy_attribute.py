@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing.types.attribute_name
     import capo_elastic_load_balancing.types.attribute_value
@@ -31,14 +29,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}AttributeName", str(value["attribute_name"])))
     if "attribute_value" in value:
         pairs.append((f"{key_prefix}AttributeValue", str(value["attribute_value"])))
-
-
-def deserialize_query(el: Element) -> PolicyAttribute:
-    out: PolicyAttribute = {}  # type: ignore[typeddict-item]
-    child_attribute_name = el.find("AttributeName")
-    if child_attribute_name is not None:
-        out["attribute_name"] = str(child_attribute_name.text or "")
-    child_attribute_value = el.find("AttributeValue")
-    if child_attribute_value is not None:
-        out["attribute_value"] = str(child_attribute_value.text or "")
-    return out

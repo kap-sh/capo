@@ -19,21 +19,6 @@ class ListReplicatorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReplicatorsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "replicators" in value:
-        import capo_kafka.types.__list_of_replicator_summary
-
-        out["replicators"] = (
-            capo_kafka.types.__list_of_replicator_summary.serialize_json(
-                value["replicators"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListReplicatorsResponse:
     out: ListReplicatorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

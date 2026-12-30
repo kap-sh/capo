@@ -24,23 +24,6 @@ class PipelineBlueprint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineBlueprint) -> dict:
-    out: dict = {}
-    if "blueprint_name" in value:
-        out["BlueprintName"] = value["blueprint_name"]
-    if "pipeline_configuration_body" in value:
-        out["PipelineConfigurationBody"] = value["pipeline_configuration_body"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "display_description" in value:
-        out["DisplayDescription"] = value["display_description"]
-    if "service" in value:
-        out["Service"] = value["service"]
-    if "use_case" in value:
-        out["UseCase"] = value["use_case"]
-    return out
-
-
 def deserialize_json(data: dict) -> PipelineBlueprint:
     out: PipelineBlueprint = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintName") is not None:

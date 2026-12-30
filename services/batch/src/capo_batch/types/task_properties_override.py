@@ -27,16 +27,3 @@ def serialize_json(value: TaskPropertiesOverride) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TaskPropertiesOverride:
-    out: TaskPropertiesOverride = {}  # type: ignore[typeddict-item]
-    if data.get("containers") is not None:
-        import capo_batch.types.list_task_container_overrides
-
-        out["containers"] = (
-            capo_batch.types.list_task_container_overrides.deserialize_json(
-                data["containers"]
-            )
-        )
-    return out

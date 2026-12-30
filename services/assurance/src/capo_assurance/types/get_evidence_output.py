@@ -52,68 +52,6 @@ class GetEvidenceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEvidenceOutput) -> dict:
-    out: dict = {}
-    out["evidenceId"] = value["evidence_id"]
-    out["version"] = value["version"]
-    out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    if "status" in value:
-        import capo_assurance.types.evidence_status
-
-        out["status"] = capo_assurance.types.evidence_status.serialize_cbor(
-            value["status"]
-        )
-    if "checksum" in value:
-        out["checksum"] = value["checksum"]
-    if "reference" in value:
-        out["reference"] = value["reference"]
-    if "linked_controls" in value:
-        import capo_assurance.types.control_reference_detail_list
-
-        out["linkedControls"] = (
-            capo_assurance.types.control_reference_detail_list.serialize_cbor(
-                value["linked_controls"]
-            )
-        )
-    if "uploaded_by" in value:
-        out["uploadedBy"] = value["uploaded_by"]
-    if "link_mode" in value:
-        import capo_assurance.types.link_mode
-
-        out["linkMode"] = capo_assurance.types.link_mode.serialize_cbor(
-            value["link_mode"]
-        )
-    if "purpose" in value:
-        import capo_assurance.types.evidence_purpose
-
-        out["purpose"] = capo_assurance.types.evidence_purpose.serialize_cbor(
-            value["purpose"]
-        )
-    if "last_auto_analysis_started_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["lastAutoAnalysisStartedAt"] = (
-            capo_assurance.types._prelude.timestamp.serialize_cbor(
-                value["last_auto_analysis_started_at"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEvidenceOutput:
     out: GetEvidenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("evidenceId") is not None:

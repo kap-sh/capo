@@ -27,16 +27,3 @@ class GetIntentVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: GetIntentVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIntentVersionsRequest:
-    out: GetIntentVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

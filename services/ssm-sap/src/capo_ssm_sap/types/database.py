@@ -49,59 +49,6 @@ class Database(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Database) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "component_id" in value:
-        out["ComponentId"] = value["component_id"]
-    if "credentials" in value:
-        import capo_ssm_sap.types.application_credential_list
-
-        out["Credentials"] = (
-            capo_ssm_sap.types.application_credential_list.serialize_json(
-                value["credentials"]
-            )
-        )
-    if "database_id" in value:
-        out["DatabaseId"] = value["database_id"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "database_type" in value:
-        import capo_ssm_sap.types.database_type
-
-        out["DatabaseType"] = capo_ssm_sap.types.database_type.serialize_json(
-            value["database_type"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "status" in value:
-        import capo_ssm_sap.types.database_status
-
-        out["Status"] = capo_ssm_sap.types.database_status.serialize_json(
-            value["status"]
-        )
-    if "primary_host" in value:
-        out["PrimaryHost"] = value["primary_host"]
-    if "sql_port" in value:
-        out["SQLPort"] = value["sql_port"]
-    if "last_updated" in value:
-        import capo_ssm_sap.types._prelude.timestamp
-
-        out["LastUpdated"] = capo_ssm_sap.types._prelude.timestamp.serialize_json(
-            value["last_updated"]
-        )
-    if "connected_component_arns" in value:
-        import capo_ssm_sap.types.component_arn_list
-
-        out["ConnectedComponentArns"] = (
-            capo_ssm_sap.types.component_arn_list.serialize_json(
-                value["connected_component_arns"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Database:
     out: Database = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

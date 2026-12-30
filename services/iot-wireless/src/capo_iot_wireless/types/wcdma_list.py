@@ -16,14 +16,3 @@ def serialize_json(value: WcdmaList) -> list:
     for item in value:
         out.append(capo_iot_wireless.types.wcdma_obj.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> WcdmaList:
-    import capo_iot_wireless.types.wcdma_obj
-
-    out: WcdmaList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iot_wireless.types.wcdma_obj.deserialize_json(item))
-    return out

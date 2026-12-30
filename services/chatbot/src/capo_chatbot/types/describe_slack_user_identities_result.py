@@ -19,21 +19,6 @@ class DescribeSlackUserIdentitiesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSlackUserIdentitiesResult) -> dict:
-    out: dict = {}
-    if "slack_user_identities" in value:
-        import capo_chatbot.types.slack_user_identities_list
-
-        out["SlackUserIdentities"] = (
-            capo_chatbot.types.slack_user_identities_list.serialize_json(
-                value["slack_user_identities"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeSlackUserIdentitiesResult:
     out: DescribeSlackUserIdentitiesResult = {}  # type: ignore[typeddict-item]
     if data.get("SlackUserIdentities") is not None:

@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.datapoint_value
 
@@ -26,10 +24,6 @@ def serialize_aws_json_1_0(value: Counts) -> list:
     ]
 
 
-def deserialize_aws_json_1_0(data: list) -> Counts:
-    return [float(item) for item in data if item is not None]
-
-
 # --- awsQuery ser/de ---
 def serialize_query(value: Counts, pairs: list[tuple[str, str]], prefix: str) -> None:
     if not value:
@@ -50,13 +44,6 @@ def serialize_query(value: Counts, pairs: list[tuple[str, str]], prefix: str) ->
                 ),
             )
         )
-
-
-def deserialize_query(el: Element) -> Counts:
-    out: Counts = []
-    for child in el.findall("member"):
-        out.append(float(child.text or ""))
-    return out
 
 
 def serialize_query_flat(
@@ -82,17 +69,6 @@ def serialize_query_flat(
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> Counts:
-    out: Counts = []
-    for child in parent.findall(tag):
-        out.append(float(child.text or ""))
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: Counts) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> Counts:
-    return [float(item) for item in data if item is not None]

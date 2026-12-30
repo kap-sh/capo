@@ -19,27 +19,6 @@ class CreateWorkspacesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkspacesResult) -> dict:
-    out: dict = {}
-    if "failed_requests" in value:
-        import capo_workspaces.types.failed_create_workspace_requests
-
-        out["FailedRequests"] = (
-            capo_workspaces.types.failed_create_workspace_requests.serialize_aws_json_1_1(
-                value["failed_requests"]
-            )
-        )
-    if "pending_requests" in value:
-        import capo_workspaces.types.workspace_list
-
-        out["PendingRequests"] = (
-            capo_workspaces.types.workspace_list.serialize_aws_json_1_1(
-                value["pending_requests"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateWorkspacesResult:
     out: CreateWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedRequests") is not None:
@@ -62,25 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspacesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateWorkspacesResult) -> dict:
-    out: dict = {}
-    if "failed_requests" in value:
-        import capo_workspaces.types.failed_create_workspace_requests
-
-        out["FailedRequests"] = (
-            capo_workspaces.types.failed_create_workspace_requests.serialize_cbor(
-                value["failed_requests"]
-            )
-        )
-    if "pending_requests" in value:
-        import capo_workspaces.types.workspace_list
-
-        out["PendingRequests"] = capo_workspaces.types.workspace_list.serialize_cbor(
-            value["pending_requests"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateWorkspacesResult:
     out: CreateWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedRequests") is not None:

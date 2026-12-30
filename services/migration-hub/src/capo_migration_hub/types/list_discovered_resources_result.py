@@ -19,21 +19,6 @@ class ListDiscoveredResourcesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDiscoveredResourcesResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "discovered_resource_list" in value:
-        import capo_migration_hub.types.discovered_resource_list
-
-        out["DiscoveredResourceList"] = (
-            capo_migration_hub.types.discovered_resource_list.serialize_aws_json_1_1(
-                value["discovered_resource_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesResult:
     out: ListDiscoveredResourcesResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

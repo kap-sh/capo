@@ -9,15 +9,6 @@ ViewSearchSummaryList: TypeAlias = list["capo_connect.types.view.View"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewSearchSummaryList) -> list:
-    import capo_connect.types.view
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.view.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ViewSearchSummaryList:
     import capo_connect.types.view
 

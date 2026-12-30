@@ -17,16 +17,6 @@ class ListApplicationAccessScopesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationAccessScopesResponse) -> dict:
-    out: dict = {}
-    import capo_sso_admin.types.scopes
-
-    out["Scopes"] = capo_sso_admin.types.scopes.serialize_aws_json_1_1(value["scopes"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListApplicationAccessScopesResponse:
     out: ListApplicationAccessScopesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Scopes") is not None:

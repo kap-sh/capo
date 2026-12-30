@@ -19,25 +19,6 @@ class CrossRegionS3RestoreSourcesAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CrossRegionS3RestoreSourcesAccess) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["region"] = value["region"]
-    if "ipv4_addresses" in value:
-        import capo_odb.types.string_list
-
-        out["ipv4Addresses"] = capo_odb.types.string_list.serialize_aws_json_1_0(
-            value["ipv4_addresses"]
-        )
-    if "status" in value:
-        import capo_odb.types.managed_resource_status
-
-        out["status"] = capo_odb.types.managed_resource_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CrossRegionS3RestoreSourcesAccess:
     out: CrossRegionS3RestoreSourcesAccess = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:

@@ -27,29 +27,6 @@ class PostTimeSeriesDataPointsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostTimeSeriesDataPointsOutput) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "entity_id" in value:
-        out["entityId"] = value["entity_id"]
-    if "entity_type" in value:
-        import capo_datazone.types.time_series_entity_type
-
-        out["entityType"] = capo_datazone.types.time_series_entity_type.serialize_json(
-            value["entity_type"]
-        )
-    if "forms" in value:
-        import capo_datazone.types.time_series_data_point_form_output_list
-
-        out["forms"] = (
-            capo_datazone.types.time_series_data_point_form_output_list.serialize_json(
-                value["forms"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PostTimeSeriesDataPointsOutput:
     out: PostTimeSeriesDataPointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

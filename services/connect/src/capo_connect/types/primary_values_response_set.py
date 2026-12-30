@@ -11,15 +11,6 @@ PrimaryValuesResponseSet: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryValuesResponseSet) -> list:
-    import capo_connect.types.primary_value_response
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.primary_value_response.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PrimaryValuesResponseSet:
     import capo_connect.types.primary_value_response
 

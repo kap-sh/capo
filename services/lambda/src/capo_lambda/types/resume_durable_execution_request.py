@@ -29,19 +29,6 @@ def serialize_json(value: ResumeDurableExecutionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResumeDurableExecutionRequest:
-    out: ResumeDurableExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DurableExecutionArn") is not None:
-        out["durable_execution_arn"] = data["DurableExecutionArn"]
-    else:
-        out["durable_execution_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Reason") is not None:
-        out["reason"] = data["Reason"]
-    return out
-
-
 def redact_sensitive(value: ResumeDurableExecutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "reason" in value:

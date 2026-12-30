@@ -17,17 +17,6 @@ class ChainedInvokeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChainedInvokeDetails) -> dict:
-    out: dict = {}
-    if "result" in value:
-        out["Result"] = value["result"]
-    if "error" in value:
-        import capo_lambda.types.error_object
-
-        out["Error"] = capo_lambda.types.error_object.serialize_json(value["error"])
-    return out
-
-
 def deserialize_json(data: dict) -> ChainedInvokeDetails:
     out: ChainedInvokeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:

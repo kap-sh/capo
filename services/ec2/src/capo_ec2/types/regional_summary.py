@@ -21,28 +21,6 @@ class RegionalSummary(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RegionalSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "region_name" in value:
-        pairs.append((f"{key_prefix}RegionName", str(value["region_name"])))
-    if "number_of_matched_accounts" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NumberOfMatchedAccounts",
-                str(value["number_of_matched_accounts"]),
-            )
-        )
-    if "number_of_unmatched_accounts" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NumberOfUnmatchedAccounts",
-                str(value["number_of_unmatched_accounts"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RegionalSummary:
     out: RegionalSummary = {}  # type: ignore[typeddict-item]
     child_region_name = el.find("regionName")

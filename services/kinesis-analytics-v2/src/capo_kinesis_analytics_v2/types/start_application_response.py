@@ -16,13 +16,6 @@ class StartApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartApplicationResponse) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartApplicationResponse:
     out: StartApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:

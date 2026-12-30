@@ -9,13 +9,6 @@ class Overrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Overrides) -> dict:
-    out: dict = {}
-    if "forced" in value:
-        out["forced"] = value["forced"]
-    return out
-
-
 def deserialize_json(data: dict) -> Overrides:
     out: Overrides = {}  # type: ignore[typeddict-item]
     if data.get("forced") is not None:

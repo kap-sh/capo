@@ -17,19 +17,6 @@ class ValidatePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidatePipelineResponse) -> dict:
-    out: dict = {}
-    if "is_valid" in value:
-        out["isValid"] = value["is_valid"]
-    if "errors" in value:
-        import capo_osis.types.validation_message_list
-
-        out["Errors"] = capo_osis.types.validation_message_list.serialize_json(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidatePipelineResponse:
     out: ValidatePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("isValid") is not None:

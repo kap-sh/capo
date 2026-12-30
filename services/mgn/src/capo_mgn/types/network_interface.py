@@ -19,19 +19,6 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkInterface) -> dict:
-    out: dict = {}
-    if "mac_address" in value:
-        out["macAddress"] = value["mac_address"]
-    if "ips" in value:
-        import capo_mgn.types.i_ps_list
-
-        out["ips"] = capo_mgn.types.i_ps_list.serialize_json(value["ips"])
-    if "is_primary" in value:
-        out["isPrimary"] = value["is_primary"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("macAddress") is not None:

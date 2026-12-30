@@ -26,31 +26,6 @@ class EntityRecognizerMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityRecognizerMetadata) -> dict:
-    out: dict = {}
-    if "number_of_trained_documents" in value:
-        out["NumberOfTrainedDocuments"] = value["number_of_trained_documents"]
-    if "number_of_test_documents" in value:
-        out["NumberOfTestDocuments"] = value["number_of_test_documents"]
-    if "evaluation_metrics" in value:
-        import capo_comprehend.types.entity_recognizer_evaluation_metrics
-
-        out["EvaluationMetrics"] = (
-            capo_comprehend.types.entity_recognizer_evaluation_metrics.serialize_aws_json_1_1(
-                value["evaluation_metrics"]
-            )
-        )
-    if "entity_types" in value:
-        import capo_comprehend.types.entity_recognizer_metadata_entity_types_list
-
-        out["EntityTypes"] = (
-            capo_comprehend.types.entity_recognizer_metadata_entity_types_list.serialize_aws_json_1_1(
-                value["entity_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadata:
     out: EntityRecognizerMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfTrainedDocuments") is not None:
@@ -77,31 +52,6 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityRecognizerMetadata) -> dict:
-    out: dict = {}
-    if "number_of_trained_documents" in value:
-        out["NumberOfTrainedDocuments"] = value["number_of_trained_documents"]
-    if "number_of_test_documents" in value:
-        out["NumberOfTestDocuments"] = value["number_of_test_documents"]
-    if "evaluation_metrics" in value:
-        import capo_comprehend.types.entity_recognizer_evaluation_metrics
-
-        out["EvaluationMetrics"] = (
-            capo_comprehend.types.entity_recognizer_evaluation_metrics.serialize_cbor(
-                value["evaluation_metrics"]
-            )
-        )
-    if "entity_types" in value:
-        import capo_comprehend.types.entity_recognizer_metadata_entity_types_list
-
-        out["EntityTypes"] = (
-            capo_comprehend.types.entity_recognizer_metadata_entity_types_list.serialize_cbor(
-                value["entity_types"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EntityRecognizerMetadata:
     out: EntityRecognizerMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfTrainedDocuments") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.request_charged
@@ -15,10 +15,6 @@ class PutObjectRetentionOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutObjectRetentionOutput, parent: Element, tag: str) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> PutObjectRetentionOutput:
     out: PutObjectRetentionOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ssm#StepExecutionFilterKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 StepExecutionFilterKey: TypeAlias = Literal[
     "StartTimeBefore",
@@ -18,7 +18,3 @@ StepExecutionFilterKey: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: StepExecutionFilterKey) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> StepExecutionFilterKey:
-    return cast(StepExecutionFilterKey, data)

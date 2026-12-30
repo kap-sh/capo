@@ -38,28 +38,6 @@ class AccessLogSubscriptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessLogSubscriptionSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["resourceId"] = value["resource_id"]
-    out["resourceArn"] = value["resource_arn"]
-    out["destinationArn"] = value["destination_arn"]
-    if "service_network_log_type" in value:
-        out["serviceNetworkLogType"] = value["service_network_log_type"]
-    import capo_vpc_lattice.types.timestamp
-
-    out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_vpc_lattice.types.timestamp
-
-    out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AccessLogSubscriptionSummary:
     out: AccessLogSubscriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

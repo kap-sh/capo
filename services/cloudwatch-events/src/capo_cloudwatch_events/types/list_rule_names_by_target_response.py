@@ -17,21 +17,6 @@ class ListRuleNamesByTargetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRuleNamesByTargetResponse) -> dict:
-    out: dict = {}
-    if "rule_names" in value:
-        import capo_cloudwatch_events.types.rule_name_list
-
-        out["RuleNames"] = (
-            capo_cloudwatch_events.types.rule_name_list.serialize_aws_json_1_1(
-                value["rule_names"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListRuleNamesByTargetResponse:
     out: ListRuleNamesByTargetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleNames") is not None:

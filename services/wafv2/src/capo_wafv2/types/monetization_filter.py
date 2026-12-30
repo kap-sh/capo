@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: MonetizationFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MonetizationFilter:
-    out: MonetizationFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Values") is not None:
-        import capo_wafv2.types.monetization_filter_value_list
-
-        out["values"] = (
-            capo_wafv2.types.monetization_filter_value_list.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

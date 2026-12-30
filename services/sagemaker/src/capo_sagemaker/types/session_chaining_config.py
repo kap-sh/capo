@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: SessionChainingConfig) -> dict:
     if "enable_session_tag_chaining" in value:
         out["EnableSessionTagChaining"] = value["enable_session_tag_chaining"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SessionChainingConfig:
-    out: SessionChainingConfig = {}  # type: ignore[typeddict-item]
-    if data.get("EnableSessionTagChaining") is not None:
-        out["enable_session_tag_chaining"] = data["EnableSessionTagChaining"]
-    return out

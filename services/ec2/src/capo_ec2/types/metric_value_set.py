@@ -11,17 +11,6 @@ MetricValueSet: TypeAlias = list["capo_ec2.types.metric_value.MetricValue"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MetricValueSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.metric_value
-
-        capo_ec2.types.metric_value.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> MetricValueSet:
     import capo_ec2.types.metric_value
 

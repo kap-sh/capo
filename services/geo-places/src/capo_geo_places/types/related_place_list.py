@@ -9,15 +9,6 @@ RelatedPlaceList: TypeAlias = list["capo_geo_places.types.related_place.RelatedP
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedPlaceList) -> list:
-    import capo_geo_places.types.related_place
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_places.types.related_place.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RelatedPlaceList:
     import capo_geo_places.types.related_place
 

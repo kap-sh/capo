@@ -17,17 +17,6 @@ class AlarmStateInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AlarmStateInformation) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    import capo_ssm.types.external_alarm_state
-
-    out["State"] = capo_ssm.types.external_alarm_state.serialize_aws_json_1_1(
-        value["state"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AlarmStateInformation:
     out: AlarmStateInformation = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

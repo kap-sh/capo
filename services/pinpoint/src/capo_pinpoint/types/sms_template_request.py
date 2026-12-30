@@ -38,20 +38,3 @@ def serialize_json(value: SMSTemplateRequest) -> dict:
     if "template_description" in value:
         out["TemplateDescription"] = value["template_description"]
     return out
-
-
-def deserialize_json(data: dict) -> SMSTemplateRequest:
-    out: SMSTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    if data.get("DefaultSubstitutions") is not None:
-        out["default_substitutions"] = data["DefaultSubstitutions"]
-    if data.get("RecommenderId") is not None:
-        out["recommender_id"] = data["RecommenderId"]
-    if data.get("tags") is not None:
-        import capo_pinpoint.types.map_of__string
-
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
-    if data.get("TemplateDescription") is not None:
-        out["template_description"] = data["TemplateDescription"]
-    return out

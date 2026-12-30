@@ -12,12 +12,3 @@ class DeleteClusterInput(TypedDict, closed=True):
 def serialize_json(value: DeleteClusterInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteClusterInput:
-    out: DeleteClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("clusterArn") is not None:
-        out["cluster_arn"] = data["clusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    return out

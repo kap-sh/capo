@@ -14,17 +14,6 @@ class DescribeTagsOnboardingStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTagsOnboardingStatusResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_health.types.tags_onboarding_status
-
-        out["status"] = capo_health.types.tags_onboarding_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTagsOnboardingStatusResponse:
     out: DescribeTagsOnboardingStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
@@ -39,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTagsOnboardingStatusResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTagsOnboardingStatusResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_health.types.tags_onboarding_status
-
-        out["status"] = capo_health.types.tags_onboarding_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeTagsOnboardingStatusResponse:
     out: DescribeTagsOnboardingStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

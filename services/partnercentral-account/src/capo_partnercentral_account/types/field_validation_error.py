@@ -18,20 +18,6 @@ class FieldValidationError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FieldValidationError) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Message"] = value["message"]
-    import capo_partnercentral_account.types.field_validation_code
-
-    out["Code"] = (
-        capo_partnercentral_account.types.field_validation_code.serialize_aws_json_1_0(
-            value["code"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FieldValidationError:
     out: FieldValidationError = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

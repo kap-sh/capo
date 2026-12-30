@@ -24,17 +24,6 @@ class OntologyValidationIssue(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyValidationIssue) -> dict:
-    out: dict = {}
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    if "line" in value:
-        out["line"] = value["line"]
-    if "subject" in value:
-        out["subject"] = value["subject"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> OntologyValidationIssue:
     out: OntologyValidationIssue = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

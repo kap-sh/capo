@@ -16,19 +16,6 @@ class GetNetworkProfileResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetNetworkProfileResult) -> dict:
-    out: dict = {}
-    if "network_profile" in value:
-        import capo_device_farm.types.network_profile
-
-        out["networkProfile"] = (
-            capo_device_farm.types.network_profile.serialize_aws_json_1_1(
-                value["network_profile"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetNetworkProfileResult:
     out: GetNetworkProfileResult = {}  # type: ignore[typeddict-item]
     if data.get("networkProfile") is not None:

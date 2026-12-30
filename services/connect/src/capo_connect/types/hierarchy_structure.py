@@ -22,41 +22,6 @@ class HierarchyStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyStructure) -> dict:
-    out: dict = {}
-    if "level_one" in value:
-        import capo_connect.types.hierarchy_level
-
-        out["LevelOne"] = capo_connect.types.hierarchy_level.serialize_json(
-            value["level_one"]
-        )
-    if "level_two" in value:
-        import capo_connect.types.hierarchy_level
-
-        out["LevelTwo"] = capo_connect.types.hierarchy_level.serialize_json(
-            value["level_two"]
-        )
-    if "level_three" in value:
-        import capo_connect.types.hierarchy_level
-
-        out["LevelThree"] = capo_connect.types.hierarchy_level.serialize_json(
-            value["level_three"]
-        )
-    if "level_four" in value:
-        import capo_connect.types.hierarchy_level
-
-        out["LevelFour"] = capo_connect.types.hierarchy_level.serialize_json(
-            value["level_four"]
-        )
-    if "level_five" in value:
-        import capo_connect.types.hierarchy_level
-
-        out["LevelFive"] = capo_connect.types.hierarchy_level.serialize_json(
-            value["level_five"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HierarchyStructure:
     out: HierarchyStructure = {}  # type: ignore[typeddict-item]
     if data.get("LevelOne") is not None:

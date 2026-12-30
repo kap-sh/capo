@@ -17,23 +17,6 @@ class BatchCheckLayerAvailabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchCheckLayerAvailabilityResponse) -> dict:
-    out: dict = {}
-    if "layers" in value:
-        import capo_ecr.types.layer_list
-
-        out["layers"] = capo_ecr.types.layer_list.serialize_aws_json_1_1(
-            value["layers"]
-        )
-    if "failures" in value:
-        import capo_ecr.types.layer_failure_list
-
-        out["failures"] = capo_ecr.types.layer_failure_list.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchCheckLayerAvailabilityResponse:
     out: BatchCheckLayerAvailabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("layers") is not None:

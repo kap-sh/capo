@@ -30,43 +30,6 @@ class ProductViewDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductViewDetail) -> dict:
-    out: dict = {}
-    if "product_view_summary" in value:
-        import capo_service_catalog.types.product_view_summary
-
-        out["ProductViewSummary"] = (
-            capo_service_catalog.types.product_view_summary.serialize_aws_json_1_1(
-                value["product_view_summary"]
-            )
-        )
-    if "status" in value:
-        import capo_service_catalog.types.status
-
-        out["Status"] = capo_service_catalog.types.status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "product_arn" in value:
-        out["ProductARN"] = value["product_arn"]
-    if "created_time" in value:
-        import capo_service_catalog.types.created_time
-
-        out["CreatedTime"] = (
-            capo_service_catalog.types.created_time.serialize_aws_json_1_1(
-                value["created_time"]
-            )
-        )
-    if "source_connection" in value:
-        import capo_service_catalog.types.source_connection_detail
-
-        out["SourceConnection"] = (
-            capo_service_catalog.types.source_connection_detail.serialize_aws_json_1_1(
-                value["source_connection"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProductViewDetail:
     out: ProductViewDetail = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:
@@ -105,41 +68,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProductViewDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProductViewDetail) -> dict:
-    out: dict = {}
-    if "product_view_summary" in value:
-        import capo_service_catalog.types.product_view_summary
-
-        out["ProductViewSummary"] = (
-            capo_service_catalog.types.product_view_summary.serialize_cbor(
-                value["product_view_summary"]
-            )
-        )
-    if "status" in value:
-        import capo_service_catalog.types.status
-
-        out["Status"] = capo_service_catalog.types.status.serialize_cbor(
-            value["status"]
-        )
-    if "product_arn" in value:
-        out["ProductARN"] = value["product_arn"]
-    if "created_time" in value:
-        import capo_service_catalog.types.created_time
-
-        out["CreatedTime"] = capo_service_catalog.types.created_time.serialize_cbor(
-            value["created_time"]
-        )
-    if "source_connection" in value:
-        import capo_service_catalog.types.source_connection_detail
-
-        out["SourceConnection"] = (
-            capo_service_catalog.types.source_connection_detail.serialize_cbor(
-                value["source_connection"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProductViewDetail:
     out: ProductViewDetail = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:

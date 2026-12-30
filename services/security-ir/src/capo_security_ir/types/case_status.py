@@ -14,9 +14,5 @@ CaseStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CaseStatus:
     return cast(CaseStatus, data)

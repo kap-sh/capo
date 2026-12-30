@@ -27,28 +27,6 @@ class SessionLoggerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionLoggerSummary) -> dict:
-    out: dict = {}
-    out["sessionLoggerArn"] = value["session_logger_arn"]
-    if "log_configuration" in value:
-        import capo_workspaces_web.types.log_configuration
-
-        out["logConfiguration"] = (
-            capo_workspaces_web.types.log_configuration.serialize_json(
-                value["log_configuration"]
-            )
-        )
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "creation_date" in value:
-        import capo_workspaces_web.types.timestamp
-
-        out["creationDate"] = capo_workspaces_web.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionLoggerSummary:
     out: SessionLoggerSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionLoggerArn") is not None:

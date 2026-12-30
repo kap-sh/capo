@@ -25,29 +25,6 @@ class CancelSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelSubscriptionResponse) -> dict:
-    out: dict = {}
-    if "subscription_arn" in value:
-        out["subscriptionArn"] = value["subscription_arn"]
-    if "current_subscription" in value:
-        import capo_qbusiness.types.subscription_details
-
-        out["currentSubscription"] = (
-            capo_qbusiness.types.subscription_details.serialize_json(
-                value["current_subscription"]
-            )
-        )
-    if "next_subscription" in value:
-        import capo_qbusiness.types.subscription_details
-
-        out["nextSubscription"] = (
-            capo_qbusiness.types.subscription_details.serialize_json(
-                value["next_subscription"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelSubscriptionResponse:
     out: CancelSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptionArn") is not None:

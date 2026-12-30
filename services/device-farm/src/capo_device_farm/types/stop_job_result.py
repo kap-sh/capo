@@ -14,15 +14,6 @@ class StopJobResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopJobResult) -> dict:
-    out: dict = {}
-    if "job" in value:
-        import capo_device_farm.types.job
-
-        out["job"] = capo_device_farm.types.job.serialize_aws_json_1_1(value["job"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopJobResult:
     out: StopJobResult = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:

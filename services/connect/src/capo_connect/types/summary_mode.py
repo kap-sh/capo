@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#SummaryMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SummaryMode: TypeAlias = Literal[
     "PostContact",
@@ -12,7 +12,3 @@ SummaryMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SummaryMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SummaryMode:
-    return cast(SummaryMode, data)

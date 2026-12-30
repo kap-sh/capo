@@ -50,59 +50,6 @@ class EksPodPropertiesDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksPodPropertiesDetail) -> dict:
-    out: dict = {}
-    if "service_account_name" in value:
-        out["serviceAccountName"] = value["service_account_name"]
-    if "host_network" in value:
-        out["hostNetwork"] = value["host_network"]
-    if "dns_policy" in value:
-        out["dnsPolicy"] = value["dns_policy"]
-    if "image_pull_secrets" in value:
-        import capo_batch.types.image_pull_secrets
-
-        out["imagePullSecrets"] = capo_batch.types.image_pull_secrets.serialize_json(
-            value["image_pull_secrets"]
-        )
-    if "containers" in value:
-        import capo_batch.types.eks_container_details
-
-        out["containers"] = capo_batch.types.eks_container_details.serialize_json(
-            value["containers"]
-        )
-    if "init_containers" in value:
-        import capo_batch.types.eks_container_details
-
-        out["initContainers"] = capo_batch.types.eks_container_details.serialize_json(
-            value["init_containers"]
-        )
-    if "volumes" in value:
-        import capo_batch.types.eks_volumes
-
-        out["volumes"] = capo_batch.types.eks_volumes.serialize_json(value["volumes"])
-    if "pod_name" in value:
-        out["podName"] = value["pod_name"]
-    if "node_name" in value:
-        out["nodeName"] = value["node_name"]
-    if "metadata" in value:
-        import capo_batch.types.eks_metadata
-
-        out["metadata"] = capo_batch.types.eks_metadata.serialize_json(
-            value["metadata"]
-        )
-    if "share_process_namespace" in value:
-        out["shareProcessNamespace"] = value["share_process_namespace"]
-    if "security_context" in value:
-        import capo_batch.types.eks_pod_security_context
-
-        out["securityContext"] = (
-            capo_batch.types.eks_pod_security_context.serialize_json(
-                value["security_context"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EksPodPropertiesDetail:
     out: EksPodPropertiesDetail = {}  # type: ignore[typeddict-item]
     if data.get("serviceAccountName") is not None:

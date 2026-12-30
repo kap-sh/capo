@@ -18,18 +18,6 @@ class GetTableBucketStorageClassResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketStorageClassResponse) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.storage_class_configuration
-
-    out["storageClassConfiguration"] = (
-        capo_s3tables.types.storage_class_configuration.serialize_json(
-            value["storage_class_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableBucketStorageClassResponse:
     out: GetTableBucketStorageClassResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageClassConfiguration") is not None:

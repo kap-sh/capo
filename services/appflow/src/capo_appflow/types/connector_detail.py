@@ -57,59 +57,6 @@ class ConnectorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorDetail) -> dict:
-    out: dict = {}
-    if "connector_description" in value:
-        out["connectorDescription"] = value["connector_description"]
-    if "connector_name" in value:
-        out["connectorName"] = value["connector_name"]
-    if "connector_owner" in value:
-        out["connectorOwner"] = value["connector_owner"]
-    if "connector_version" in value:
-        out["connectorVersion"] = value["connector_version"]
-    if "application_type" in value:
-        out["applicationType"] = value["application_type"]
-    if "connector_type" in value:
-        import capo_appflow.types.connector_type
-
-        out["connectorType"] = capo_appflow.types.connector_type.serialize_json(
-            value["connector_type"]
-        )
-    if "connector_label" in value:
-        out["connectorLabel"] = value["connector_label"]
-    if "registered_at" in value:
-        import capo_appflow.types.date
-
-        out["registeredAt"] = capo_appflow.types.date.serialize_json(
-            value["registered_at"]
-        )
-    if "registered_by" in value:
-        out["registeredBy"] = value["registered_by"]
-    if "connector_provisioning_type" in value:
-        import capo_appflow.types.connector_provisioning_type
-
-        out["connectorProvisioningType"] = (
-            capo_appflow.types.connector_provisioning_type.serialize_json(
-                value["connector_provisioning_type"]
-            )
-        )
-    if "connector_modes" in value:
-        import capo_appflow.types.connector_mode_list
-
-        out["connectorModes"] = capo_appflow.types.connector_mode_list.serialize_json(
-            value["connector_modes"]
-        )
-    if "supported_data_transfer_types" in value:
-        import capo_appflow.types.supported_data_transfer_type_list
-
-        out["supportedDataTransferTypes"] = (
-            capo_appflow.types.supported_data_transfer_type_list.serialize_json(
-                value["supported_data_transfer_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorDetail:
     out: ConnectorDetail = {}  # type: ignore[typeddict-item]
     if data.get("connectorDescription") is not None:

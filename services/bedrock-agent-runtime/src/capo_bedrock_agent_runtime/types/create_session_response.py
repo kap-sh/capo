@@ -23,25 +23,6 @@ class CreateSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSessionResponse) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    out["sessionArn"] = value["session_arn"]
-    import capo_bedrock_agent_runtime.types.session_status
-
-    out["sessionStatus"] = (
-        capo_bedrock_agent_runtime.types.session_status.serialize_json(
-            value["session_status"]
-        )
-    )
-    import capo_bedrock_agent_runtime.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSessionResponse:
     out: CreateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

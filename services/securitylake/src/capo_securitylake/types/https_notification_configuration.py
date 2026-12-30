@@ -38,26 +38,3 @@ def serialize_json(value: HttpsNotificationConfiguration) -> dict:
         )
     out["targetRoleArn"] = value["target_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> HttpsNotificationConfiguration:
-    out: HttpsNotificationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("endpoint") is not None:
-        out["endpoint"] = data["endpoint"]
-    else:
-        out["endpoint"] = ""
-    if data.get("authorizationApiKeyName") is not None:
-        out["authorization_api_key_name"] = data["authorizationApiKeyName"]
-    if data.get("authorizationApiKeyValue") is not None:
-        out["authorization_api_key_value"] = data["authorizationApiKeyValue"]
-    if data.get("httpMethod") is not None:
-        import capo_securitylake.types.http_method
-
-        out["http_method"] = capo_securitylake.types.http_method.deserialize_json(
-            data["httpMethod"]
-        )
-    if data.get("targetRoleArn") is not None:
-        out["target_role_arn"] = data["targetRoleArn"]
-    else:
-        out["target_role_arn"] = ""
-    return out

@@ -47,33 +47,6 @@ def serialize_aws_json_1_1(value: UpdateWebAppCustomizationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateWebAppCustomizationRequest:
-    out: UpdateWebAppCustomizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebAppId") is not None:
-        out["web_app_id"] = data["WebAppId"]
-    else:
-        out["web_app_id"] = ""
-    if data.get("Title") is not None:
-        out["title"] = data["Title"]
-    if data.get("LogoFile") is not None:
-        import capo_transfer.types.web_app_logo_file
-
-        out["logo_file"] = (
-            capo_transfer.types.web_app_logo_file.deserialize_aws_json_1_1(
-                data["LogoFile"]
-            )
-        )
-    if data.get("FaviconFile") is not None:
-        import capo_transfer.types.web_app_favicon_file
-
-        out["favicon_file"] = (
-            capo_transfer.types.web_app_favicon_file.deserialize_aws_json_1_1(
-                data["FaviconFile"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateWebAppCustomizationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logo_file" in value:

@@ -22,21 +22,6 @@ class CreatePluginResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePluginResponse) -> dict:
-    out: dict = {}
-    if "plugin_id" in value:
-        out["pluginId"] = value["plugin_id"]
-    if "plugin_arn" in value:
-        out["pluginArn"] = value["plugin_arn"]
-    if "build_status" in value:
-        import capo_qbusiness.types.plugin_build_status
-
-        out["buildStatus"] = capo_qbusiness.types.plugin_build_status.serialize_json(
-            value["build_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePluginResponse:
     out: CreatePluginResponse = {}  # type: ignore[typeddict-item]
     if data.get("pluginId") is not None:

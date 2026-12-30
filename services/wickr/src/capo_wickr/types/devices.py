@@ -9,15 +9,6 @@ Devices: TypeAlias = list["capo_wickr.types.basic_device_object.BasicDeviceObjec
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Devices) -> list:
-    import capo_wickr.types.basic_device_object
-
-    out: list = []
-    for item in value:
-        out.append(capo_wickr.types.basic_device_object.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Devices:
     import capo_wickr.types.basic_device_object
 

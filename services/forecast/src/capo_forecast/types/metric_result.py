@@ -17,23 +17,6 @@ class MetricResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricResult) -> dict:
-    out: dict = {}
-    if "metric_name" in value:
-        out["MetricName"] = value["metric_name"]
-    if "metric_value" in value:
-        out["MetricValue"] = (
-            "NaN"
-            if value["metric_value"] != value["metric_value"]
-            else "Infinity"
-            if value["metric_value"] == float("inf")
-            else "-Infinity"
-            if value["metric_value"] == float("-inf")
-            else value["metric_value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetricResult:
     out: MetricResult = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:

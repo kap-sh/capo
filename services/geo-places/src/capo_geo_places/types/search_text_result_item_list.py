@@ -11,15 +11,6 @@ SearchTextResultItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTextResultItemList) -> list:
-    import capo_geo_places.types.search_text_result_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_places.types.search_text_result_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SearchTextResultItemList:
     import capo_geo_places.types.search_text_result_item
 

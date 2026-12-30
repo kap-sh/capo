@@ -14,16 +14,6 @@ class PutComplianceInquiryFeedbackResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutComplianceInquiryFeedbackResponse) -> dict:
-    out: dict = {}
-    import capo_artifact.types.timestamp_attribute
-
-    out["submittedAt"] = capo_artifact.types.timestamp_attribute.serialize_json(
-        value["submitted_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PutComplianceInquiryFeedbackResponse:
     out: PutComplianceInquiryFeedbackResponse = {}  # type: ignore[typeddict-item]
     if data.get("submittedAt") is not None:

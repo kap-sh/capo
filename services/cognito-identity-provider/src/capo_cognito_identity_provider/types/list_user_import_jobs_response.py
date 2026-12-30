@@ -21,21 +21,6 @@ class ListUserImportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUserImportJobsResponse) -> dict:
-    out: dict = {}
-    if "user_import_jobs" in value:
-        import capo_cognito_identity_provider.types.user_import_jobs_list_type
-
-        out["UserImportJobs"] = (
-            capo_cognito_identity_provider.types.user_import_jobs_list_type.serialize_aws_json_1_1(
-                value["user_import_jobs"]
-            )
-        )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListUserImportJobsResponse:
     out: ListUserImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserImportJobs") is not None:

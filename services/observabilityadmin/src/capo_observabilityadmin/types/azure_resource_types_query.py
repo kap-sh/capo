@@ -25,14 +25,3 @@ def serialize_json(value: AzureResourceTypesQuery) -> dict:
             value["scope"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AzureResourceTypesQuery:
-    out: AzureResourceTypesQuery = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_observabilityadmin.types.azure_query_scope
-
-        out["scope"] = capo_observabilityadmin.types.azure_query_scope.deserialize_json(
-            data["Scope"]
-        )
-    return out

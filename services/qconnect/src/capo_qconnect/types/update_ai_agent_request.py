@@ -49,35 +49,6 @@ def serialize_json(value: UpdateAIAgentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAIAgentRequest:
-    out: UpdateAIAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("aiAgentId") is not None:
-        out["ai_agent_id"] = data["aiAgentId"]
-    else:
-        out["ai_agent_id"] = ""
-    if data.get("visibilityStatus") is not None:
-        out["visibility_status"] = data["visibilityStatus"]
-    else:
-        out["visibility_status"] = ""
-    if data.get("configuration") is not None:
-        import capo_qconnect.types.ai_agent_configuration
-
-        out["configuration"] = (
-            capo_qconnect.types.ai_agent_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out
-
-
 def redact_sensitive(value: UpdateAIAgentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:

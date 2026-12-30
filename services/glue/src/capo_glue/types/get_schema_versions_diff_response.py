@@ -14,13 +14,6 @@ class GetSchemaVersionsDiffResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSchemaVersionsDiffResponse) -> dict:
-    out: dict = {}
-    if "diff" in value:
-        out["Diff"] = value["diff"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSchemaVersionsDiffResponse:
     out: GetSchemaVersionsDiffResponse = {}  # type: ignore[typeddict-item]
     if data.get("Diff") is not None:

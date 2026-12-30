@@ -31,27 +31,6 @@ class SessionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionConfiguration) -> dict:
-    out: dict = {}
-    if "execution_role" in value:
-        out["ExecutionRole"] = value["execution_role"]
-    if "working_directory" in value:
-        out["WorkingDirectory"] = value["working_directory"]
-    if "idle_timeout_seconds" in value:
-        out["IdleTimeoutSeconds"] = value["idle_timeout_seconds"]
-    if "session_idle_timeout_in_minutes" in value:
-        out["SessionIdleTimeoutInMinutes"] = value["session_idle_timeout_in_minutes"]
-    if "encryption_configuration" in value:
-        import capo_athena.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_athena.types.encryption_configuration.serialize_json(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionConfiguration:
     out: SessionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionRole") is not None:

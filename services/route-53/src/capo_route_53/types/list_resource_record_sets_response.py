@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.dns_name
@@ -32,33 +32,6 @@ class ListResourceRecordSetsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListResourceRecordSetsResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.resource_record_sets
-
-    capo_route_53.types.resource_record_sets.serialize_xml(
-        value["resource_record_sets"], el, "ResourceRecordSets"
-    )
-    SubElement(el, "IsTruncated").text = (
-        "true" if value.get("is_truncated", False) else "false"
-    )
-    if "next_record_name" in value:
-        SubElement(el, "NextRecordName").text = str(value["next_record_name"])
-    if "next_record_type" in value:
-        import capo_route_53.types.rr_type
-
-        capo_route_53.types.rr_type.serialize_xml(
-            value["next_record_type"], el, "NextRecordType"
-        )
-    if "next_record_identifier" in value:
-        SubElement(el, "NextRecordIdentifier").text = str(
-            value["next_record_identifier"]
-        )
-    SubElement(el, "MaxItems").text = str(value["max_items"])
-
-
 def deserialize_xml(el: Element) -> ListResourceRecordSetsResponse:
     out: ListResourceRecordSetsResponse = {}  # type: ignore[typeddict-item]
     child_resource_record_sets = el.find("ResourceRecordSets")

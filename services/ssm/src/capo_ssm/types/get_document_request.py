@@ -39,24 +39,3 @@ def serialize_aws_json_1_1(value: GetDocumentRequest) -> dict:
             value["document_format"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDocumentRequest:
-    out: GetDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("VersionName") is not None:
-        out["version_name"] = data["VersionName"]
-    if data.get("DocumentVersion") is not None:
-        out["document_version"] = data["DocumentVersion"]
-    if data.get("DocumentFormat") is not None:
-        import capo_ssm.types.document_format
-
-        out["document_format"] = (
-            capo_ssm.types.document_format.deserialize_aws_json_1_1(
-                data["DocumentFormat"]
-            )
-        )
-    return out

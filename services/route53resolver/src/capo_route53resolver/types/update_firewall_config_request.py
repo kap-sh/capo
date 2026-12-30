@@ -30,27 +30,3 @@ def serialize_aws_json_1_1(value: UpdateFirewallConfigRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateFirewallConfigRequest:
-    out: UpdateFirewallConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("FirewallFailOpen") is not None:
-        import capo_route53resolver.types.firewall_fail_open_status
-
-        out["firewall_fail_open"] = (
-            capo_route53resolver.types.firewall_fail_open_status.deserialize_aws_json_1_1(
-                data["FirewallFailOpen"]
-            )
-        )
-    else:
-        import typing
-
-        out["firewall_fail_open"] = typing.cast(
-            "capo_route53resolver.types.firewall_fail_open_status.FirewallFailOpenStatus",
-            "",
-        )
-    return out

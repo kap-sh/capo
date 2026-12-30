@@ -24,20 +24,6 @@ class UpdateAssetOwnerOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetOwnerOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["revision"] = value["revision"]
-    import capo_datazone.types.asset_ownership_transfer
-
-    out["ownershipTransfer"] = (
-        capo_datazone.types.asset_ownership_transfer.serialize_json(
-            value["ownership_transfer"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAssetOwnerOutput:
     out: UpdateAssetOwnerOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

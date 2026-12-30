@@ -19,21 +19,6 @@ class DescribeReplicationTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReplicationTasksResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "replication_tasks" in value:
-        import capo_database_migration_service.types.replication_task_list
-
-        out["ReplicationTasks"] = (
-            capo_database_migration_service.types.replication_task_list.serialize_aws_json_1_1(
-                value["replication_tasks"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationTasksResponse:
     out: DescribeReplicationTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

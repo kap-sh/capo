@@ -20,18 +20,6 @@ class UpdateMapResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMapResponse) -> dict:
-    out: dict = {}
-    out["MapName"] = value["map_name"]
-    out["MapArn"] = value["map_arn"]
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateMapResponse:
     out: UpdateMapResponse = {}  # type: ignore[typeddict-item]
     if data.get("MapName") is not None:

@@ -39,55 +39,6 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Connection) -> dict:
-    out: dict = {}
-    if "connection_arn" in value:
-        out["ConnectionArn"] = value["connection_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "connection_state" in value:
-        import capo_eventbridge.types.connection_state
-
-        out["ConnectionState"] = (
-            capo_eventbridge.types.connection_state.serialize_aws_json_1_1(
-                value["connection_state"]
-            )
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "authorization_type" in value:
-        import capo_eventbridge.types.connection_authorization_type
-
-        out["AuthorizationType"] = (
-            capo_eventbridge.types.connection_authorization_type.serialize_aws_json_1_1(
-                value["authorization_type"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["CreationTime"] = capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "last_authorized_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["LastAuthorizedTime"] = (
-            capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-                value["last_authorized_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:

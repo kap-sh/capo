@@ -16,13 +16,6 @@ class InvalidNotificationConfig_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidNotificationConfig_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidNotificationConfig_:
     out: InvalidNotificationConfig_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

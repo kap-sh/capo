@@ -19,21 +19,6 @@ class ListManagedPoliciesInPermissionSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListManagedPoliciesInPermissionSetResponse) -> dict:
-    out: dict = {}
-    if "attached_managed_policies" in value:
-        import capo_sso_admin.types.attached_managed_policy_list
-
-        out["AttachedManagedPolicies"] = (
-            capo_sso_admin.types.attached_managed_policy_list.serialize_aws_json_1_1(
-                value["attached_managed_policies"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListManagedPoliciesInPermissionSetResponse:
     out: ListManagedPoliciesInPermissionSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachedManagedPolicies") is not None:

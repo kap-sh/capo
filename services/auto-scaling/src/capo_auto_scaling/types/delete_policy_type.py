@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.resource_name
     import capo_auto_scaling.types.xml_string_max_len255
@@ -31,14 +29,3 @@ def serialize_query(
         )
     if "policy_name" in value:
         pairs.append((f"{key_prefix}PolicyName", str(value["policy_name"])))
-
-
-def deserialize_query(el: Element) -> DeletePolicyType:
-    out: DeletePolicyType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_policy_name = el.find("PolicyName")
-    if child_policy_name is not None:
-        out["policy_name"] = str(child_policy_name.text or "")
-    return out

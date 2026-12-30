@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: SetKeepJobFlowAliveWhenNoStepsInput) -> dict:
     if "keep_job_flow_alive_when_no_steps" in value:
         out["KeepJobFlowAliveWhenNoSteps"] = value["keep_job_flow_alive_when_no_steps"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetKeepJobFlowAliveWhenNoStepsInput:
-    out: SetKeepJobFlowAliveWhenNoStepsInput = {}  # type: ignore[typeddict-item]
-    if data.get("JobFlowIds") is not None:
-        import capo_emr.types.xml_string_list
-
-        out["job_flow_ids"] = capo_emr.types.xml_string_list.deserialize_aws_json_1_1(
-            data["JobFlowIds"]
-        )
-    if data.get("KeepJobFlowAliveWhenNoSteps") is not None:
-        out["keep_job_flow_alive_when_no_steps"] = data["KeepJobFlowAliveWhenNoSteps"]
-    return out

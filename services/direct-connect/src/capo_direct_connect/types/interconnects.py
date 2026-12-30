@@ -21,21 +21,6 @@ class Interconnects(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Interconnects) -> dict:
-    out: dict = {}
-    if "interconnects" in value:
-        import capo_direct_connect.types.interconnect_list
-
-        out["interconnects"] = (
-            capo_direct_connect.types.interconnect_list.serialize_aws_json_1_1(
-                value["interconnects"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Interconnects:
     out: Interconnects = {}  # type: ignore[typeddict-item]
     if data.get("interconnects") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> Interconnects:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Interconnects) -> dict:
-    out: dict = {}
-    if "interconnects" in value:
-        import capo_direct_connect.types.interconnect_list
-
-        out["interconnects"] = (
-            capo_direct_connect.types.interconnect_list.serialize_cbor(
-                value["interconnects"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Interconnects:
     out: Interconnects = {}  # type: ignore[typeddict-item]
     if data.get("interconnects") is not None:

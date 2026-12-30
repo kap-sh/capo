@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.assertion_encryption_mode_type
@@ -99,56 +97,6 @@ def serialize_query(
                 "true" if value["remove_identity_center_instance"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> UpdateSAMLProviderRequest:
-    out: UpdateSAMLProviderRequest = {}  # type: ignore[typeddict-item]
-    child_saml_metadata_document = el.find("SAMLMetadataDocument")
-    if child_saml_metadata_document is not None:
-        out["saml_metadata_document"] = str(child_saml_metadata_document.text or "")
-    child_saml_provider_arn = el.find("SAMLProviderArn")
-    if child_saml_provider_arn is not None:
-        out["saml_provider_arn"] = str(child_saml_provider_arn.text or "")
-    else:
-        out["saml_provider_arn"] = ""
-    child_assertion_encryption_mode = el.find("AssertionEncryptionMode")
-    if child_assertion_encryption_mode is not None:
-        import capo_iam.types.assertion_encryption_mode_type
-
-        out["assertion_encryption_mode"] = (
-            capo_iam.types.assertion_encryption_mode_type.deserialize_query(
-                child_assertion_encryption_mode
-            )
-        )
-    child_add_private_key = el.find("AddPrivateKey")
-    if child_add_private_key is not None:
-        out["add_private_key"] = str(child_add_private_key.text or "")
-    child_remove_private_key = el.find("RemovePrivateKey")
-    if child_remove_private_key is not None:
-        out["remove_private_key"] = str(child_remove_private_key.text or "")
-    child_context_provider = el.find("ContextProvider")
-    if child_context_provider is not None:
-        import capo_iam.types.context_provider
-
-        out["context_provider"] = capo_iam.types.context_provider.deserialize_query(
-            child_context_provider
-        )
-    child_identity_center_instance_arn = el.find("IdentityCenterInstanceArn")
-    if child_identity_center_instance_arn is not None:
-        out["identity_center_instance_arn"] = str(
-            child_identity_center_instance_arn.text or ""
-        )
-    child_remove_context_provider = el.find("RemoveContextProvider")
-    if child_remove_context_provider is not None:
-        out["remove_context_provider"] = (
-            child_remove_context_provider.text or ""
-        ).lower() == "true"
-    child_remove_identity_center_instance = el.find("RemoveIdentityCenterInstance")
-    if child_remove_identity_center_instance is not None:
-        out["remove_identity_center_instance"] = (
-            child_remove_identity_center_instance.text or ""
-        ).lower() == "true"
-    return out
 
 
 def redact_sensitive(value: UpdateSAMLProviderRequest) -> dict[str, Any]:

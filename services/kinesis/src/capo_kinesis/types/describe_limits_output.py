@@ -33,19 +33,6 @@ class DescribeLimitsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLimitsOutput) -> dict:
-    out: dict = {}
-    out["ShardLimit"] = value["shard_limit"]
-    out["OpenShardCount"] = value["open_shard_count"]
-    out["OnDemandStreamCount"] = value["on_demand_stream_count"]
-    out["OnDemandStreamCountLimit"] = value["on_demand_stream_count_limit"]
-    if "channel_count" in value:
-        out["ChannelCount"] = value["channel_count"]
-    if "channel_count_limit" in value:
-        out["ChannelCountLimit"] = value["channel_count_limit"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeLimitsOutput:
     out: DescribeLimitsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ShardLimit") is not None:

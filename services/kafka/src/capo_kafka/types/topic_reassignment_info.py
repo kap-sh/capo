@@ -34,31 +34,6 @@ class TopicReassignmentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicReassignmentInfo) -> dict:
-    out: dict = {}
-    if "completed_topics" in value:
-        out["completedTopics"] = value["completed_topics"]
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "status" in value:
-        import capo_kafka.types.topic_reassignment_status
-
-        out["status"] = capo_kafka.types.topic_reassignment_status.serialize_json(
-            value["status"]
-        )
-    if "target_instance_type" in value:
-        out["targetInstanceType"] = value["target_instance_type"]
-    if "topic_reassignment_operation_arn" in value:
-        out["topicReassignmentOperationArn"] = value["topic_reassignment_operation_arn"]
-    if "total_topics" in value:
-        out["totalTopics"] = value["total_topics"]
-    return out
-
-
 def deserialize_json(data: dict) -> TopicReassignmentInfo:
     out: TopicReassignmentInfo = {}  # type: ignore[typeddict-item]
     if data.get("completedTopics") is not None:

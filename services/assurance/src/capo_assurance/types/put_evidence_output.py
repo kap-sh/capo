@@ -11,13 +11,6 @@ class PutEvidenceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutEvidenceOutput) -> dict:
-    out: dict = {}
-    out["evidenceId"] = value["evidence_id"]
-    out["version"] = value["version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutEvidenceOutput:
     out: PutEvidenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("evidenceId") is not None:

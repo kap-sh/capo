@@ -11,17 +11,6 @@ class SearchScopeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchScopeSummary) -> dict:
-    out: dict = {}
-    if "total_recovery_points_to_scan_count" in value:
-        out["TotalRecoveryPointsToScanCount"] = value[
-            "total_recovery_points_to_scan_count"
-        ]
-    if "total_items_to_scan_count" in value:
-        out["TotalItemsToScanCount"] = value["total_items_to_scan_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchScopeSummary:
     out: SearchScopeSummary = {}  # type: ignore[typeddict-item]
     if data.get("TotalRecoveryPointsToScanCount") is not None:

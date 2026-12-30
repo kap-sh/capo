@@ -40,22 +40,3 @@ def serialize_aws_json_1_1(value: RStudioServerProDomainSettingsForUpdate) -> di
     if "r_studio_package_manager_url" in value:
         out["RStudioPackageManagerUrl"] = value["r_studio_package_manager_url"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RStudioServerProDomainSettingsForUpdate:
-    out: RStudioServerProDomainSettingsForUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("DomainExecutionRoleArn") is not None:
-        out["domain_execution_role_arn"] = data["DomainExecutionRoleArn"]
-    if data.get("DefaultResourceSpec") is not None:
-        import capo_sagemaker.types.resource_spec
-
-        out["default_resource_spec"] = (
-            capo_sagemaker.types.resource_spec.deserialize_aws_json_1_1(
-                data["DefaultResourceSpec"]
-            )
-        )
-    if data.get("RStudioConnectUrl") is not None:
-        out["r_studio_connect_url"] = data["RStudioConnectUrl"]
-    if data.get("RStudioPackageManagerUrl") is not None:
-        out["r_studio_package_manager_url"] = data["RStudioPackageManagerUrl"]
-    return out

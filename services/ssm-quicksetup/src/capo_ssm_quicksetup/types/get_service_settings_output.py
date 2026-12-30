@@ -16,19 +16,6 @@ class GetServiceSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceSettingsOutput) -> dict:
-    out: dict = {}
-    if "service_settings" in value:
-        import capo_ssm_quicksetup.types.service_settings
-
-        out["ServiceSettings"] = (
-            capo_ssm_quicksetup.types.service_settings.serialize_json(
-                value["service_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceSettingsOutput:
     out: GetServiceSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSettings") is not None:

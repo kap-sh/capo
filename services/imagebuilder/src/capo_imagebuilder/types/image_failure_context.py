@@ -44,41 +44,6 @@ class ImageFailureContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageFailureContext) -> dict:
-    out: dict = {}
-    if "image_status" in value:
-        import capo_imagebuilder.types.image_status
-
-        out["imageStatus"] = capo_imagebuilder.types.image_status.serialize_json(
-            value["image_status"]
-        )
-    if "workflow_execution_id" in value:
-        out["workflowExecutionId"] = value["workflow_execution_id"]
-    if "workflow_arn" in value:
-        out["workflowArn"] = value["workflow_arn"]
-    if "step_execution_id" in value:
-        out["stepExecutionId"] = value["step_execution_id"]
-    if "failed_step" in value:
-        out["failedStep"] = value["failed_step"]
-    if "component_failure" in value:
-        import capo_imagebuilder.types.component_failure_context
-
-        out["componentFailure"] = (
-            capo_imagebuilder.types.component_failure_context.serialize_json(
-                value["component_failure"]
-            )
-        )
-    if "distribution_failure" in value:
-        import capo_imagebuilder.types.distribution_failure_context
-
-        out["distributionFailure"] = (
-            capo_imagebuilder.types.distribution_failure_context.serialize_json(
-                value["distribution_failure"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImageFailureContext:
     out: ImageFailureContext = {}  # type: ignore[typeddict-item]
     if data.get("imageStatus") is not None:

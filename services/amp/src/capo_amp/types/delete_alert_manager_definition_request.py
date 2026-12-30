@@ -20,14 +20,3 @@ class DeleteAlertManagerDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAlertManagerDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAlertManagerDefinitionRequest:
-    out: DeleteAlertManagerDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

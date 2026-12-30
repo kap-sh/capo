@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lexmodelsv2#AggregatedUtterancesFilterOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AggregatedUtterancesFilterOperator: TypeAlias = Literal[
     "CO",
@@ -11,7 +11,3 @@ AggregatedUtterancesFilterOperator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AggregatedUtterancesFilterOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AggregatedUtterancesFilterOperator:
-    return cast(AggregatedUtterancesFilterOperator, data)

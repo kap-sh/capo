@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: GetLicenseConversionTaskRequest) -> dict:
     out: dict = {}
     out["LicenseConversionTaskId"] = value["license_conversion_task_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetLicenseConversionTaskRequest:
-    out: GetLicenseConversionTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseConversionTaskId") is not None:
-        out["license_conversion_task_id"] = data["LicenseConversionTaskId"]
-    else:
-        out["license_conversion_task_id"] = ""
-    return out

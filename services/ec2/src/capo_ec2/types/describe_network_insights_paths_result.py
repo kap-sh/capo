@@ -21,22 +21,6 @@ class DescribeNetworkInsightsPathsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeNetworkInsightsPathsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_insights_paths" in value:
-        import capo_ec2.types.network_insights_path_list
-
-        capo_ec2.types.network_insights_path_list.serialize_ec2_query(
-            value["network_insights_paths"],
-            pairs,
-            f"{key_prefix}NetworkInsightsPathSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeNetworkInsightsPathsResult:
     out: DescribeNetworkInsightsPathsResult = {}  # type: ignore[typeddict-item]
     child_network_insights_paths = el.find("networkInsightsPathSet")

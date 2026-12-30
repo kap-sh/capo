@@ -31,25 +31,6 @@ class PhysicalNetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhysicalNetworkInterface) -> dict:
-    out: dict = {}
-    if "physical_network_interface_id" in value:
-        out["physicalNetworkInterfaceId"] = value["physical_network_interface_id"]
-    if "physical_connector_type" in value:
-        out["physicalConnectorType"] = value["physical_connector_type"]
-    if "ip_address_assignment" in value:
-        out["ipAddressAssignment"] = value["ip_address_assignment"]
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "netmask" in value:
-        out["netmask"] = value["netmask"]
-    if "default_gateway" in value:
-        out["defaultGateway"] = value["default_gateway"]
-    if "mac_address" in value:
-        out["macAddress"] = value["mac_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> PhysicalNetworkInterface:
     out: PhysicalNetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("physicalNetworkInterfaceId") is not None:

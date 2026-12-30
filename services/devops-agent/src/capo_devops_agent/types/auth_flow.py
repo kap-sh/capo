@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.devopsagent#AuthFlow``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Authentication flow type for operator app.</p>"""
 AuthFlow: TypeAlias = Literal[
@@ -13,7 +13,3 @@ AuthFlow: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AuthFlow) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AuthFlow:
-    return cast(AuthFlow, data)

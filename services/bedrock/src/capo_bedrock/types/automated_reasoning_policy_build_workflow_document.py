@@ -47,42 +47,6 @@ def serialize_json(value: AutomatedReasoningPolicyBuildWorkflowDocument) -> dict
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildWorkflowDocument:
-    out: AutomatedReasoningPolicyBuildWorkflowDocument = {}  # type: ignore[typeddict-item]
-    if data.get("document") is not None:
-        import capo_bedrock.types.automated_reasoning_policy_build_document_blob
-
-        out["document"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_document_blob.deserialize_json(
-                data["document"]
-            )
-        )
-    else:
-        out["document"] = b""
-    if data.get("documentContentType") is not None:
-        import capo_bedrock.types.automated_reasoning_policy_build_document_content_type
-
-        out["document_content_type"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_document_content_type.deserialize_json(
-                data["documentContentType"]
-            )
-        )
-    else:
-        import typing
-
-        out["document_content_type"] = typing.cast(
-            "capo_bedrock.types.automated_reasoning_policy_build_document_content_type.AutomatedReasoningPolicyBuildDocumentContentType",
-            "",
-        )
-    if data.get("documentName") is not None:
-        out["document_name"] = data["documentName"]
-    else:
-        out["document_name"] = ""
-    if data.get("documentDescription") is not None:
-        out["document_description"] = data["documentDescription"]
-    return out
-
-
 def redact_sensitive(
     value: AutomatedReasoningPolicyBuildWorkflowDocument,
 ) -> dict[str, Any]:

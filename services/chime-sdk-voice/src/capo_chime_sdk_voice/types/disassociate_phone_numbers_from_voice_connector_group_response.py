@@ -16,21 +16,6 @@ class DisassociatePhoneNumbersFromVoiceConnectorGroupResponse(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: DisassociatePhoneNumbersFromVoiceConnectorGroupResponse,
-) -> dict:
-    out: dict = {}
-    if "phone_number_errors" in value:
-        import capo_chime_sdk_voice.types.phone_number_error_list
-
-        out["PhoneNumberErrors"] = (
-            capo_chime_sdk_voice.types.phone_number_error_list.serialize_json(
-                value["phone_number_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> DisassociatePhoneNumbersFromVoiceConnectorGroupResponse:

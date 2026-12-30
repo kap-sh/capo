@@ -9,9 +9,5 @@ PayerResponsibilityPayer: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PayerResponsibilityPayer) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PayerResponsibilityPayer:
     return cast(PayerResponsibilityPayer, data)

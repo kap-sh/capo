@@ -24,25 +24,6 @@ class ResolverConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolverConfig) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "autodefined_reverse" in value:
-        import capo_route53resolver.types.resolver_autodefined_reverse_status
-
-        out["AutodefinedReverse"] = (
-            capo_route53resolver.types.resolver_autodefined_reverse_status.serialize_aws_json_1_1(
-                value["autodefined_reverse"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResolverConfig:
     out: ResolverConfig = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

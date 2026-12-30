@@ -19,23 +19,6 @@ class SearchPlaceIndexForPositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchPlaceIndexForPositionResponse) -> dict:
-    out: dict = {}
-    import capo_location.types.search_place_index_for_position_summary
-
-    out["Summary"] = (
-        capo_location.types.search_place_index_for_position_summary.serialize_json(
-            value["summary"]
-        )
-    )
-    import capo_location.types.search_for_position_result_list
-
-    out["Results"] = capo_location.types.search_for_position_result_list.serialize_json(
-        value["results"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchPlaceIndexForPositionResponse:
     out: SearchPlaceIndexForPositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Summary") is not None:

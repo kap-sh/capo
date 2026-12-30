@@ -73,51 +73,6 @@ def serialize_json(value: CreateAgentProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAgentProfileRequest:
-    out: CreateAgentProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("businessOverview") is not None:
-        out["business_overview"] = data["businessOverview"]
-    if data.get("pillars") is not None:
-        import capo_wellarchitected.types.pillars
-
-        out["pillars"] = capo_wellarchitected.types.pillars.deserialize_json(
-            data["pillars"]
-        )
-    else:
-        out["pillars"] = []
-    if data.get("deletionProtection") is not None:
-        out["deletion_protection"] = data["deletionProtection"]
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("aggregationConfiguration") is not None:
-        import capo_wellarchitected.types.aggregation_configurations
-
-        out["aggregation_configuration"] = (
-            capo_wellarchitected.types.aggregation_configurations.deserialize_json(
-                data["aggregationConfiguration"]
-            )
-        )
-    else:
-        out["aggregation_configuration"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_wellarchitected.types.tags
-
-        out["tags"] = capo_wellarchitected.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateAgentProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

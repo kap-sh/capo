@@ -82,51 +82,6 @@ def serialize_json(value: CreateProjectProfileInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateProjectProfileInput:
-    out: CreateProjectProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("status") is not None:
-        import capo_datazone.types.status
-
-        out["status"] = capo_datazone.types.status.deserialize_json(data["status"])
-    if data.get("projectResourceTags") is not None:
-        import capo_datazone.types.project_resource_tag_parameters
-
-        out["project_resource_tags"] = (
-            capo_datazone.types.project_resource_tag_parameters.deserialize_json(
-                data["projectResourceTags"]
-            )
-        )
-    if data.get("allowCustomProjectResourceTags") is not None:
-        out["allow_custom_project_resource_tags"] = data[
-            "allowCustomProjectResourceTags"
-        ]
-    if data.get("projectResourceTagsDescription") is not None:
-        out["project_resource_tags_description"] = data[
-            "projectResourceTagsDescription"
-        ]
-    if data.get("environmentConfigurations") is not None:
-        import capo_datazone.types.environment_configurations_list
-
-        out["environment_configurations"] = (
-            capo_datazone.types.environment_configurations_list.deserialize_json(
-                data["environmentConfigurations"]
-            )
-        )
-    if data.get("domainUnitIdentifier") is not None:
-        out["domain_unit_identifier"] = data["domainUnitIdentifier"]
-    return out
-
-
 def redact_sensitive(value: CreateProjectProfileInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

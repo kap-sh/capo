@@ -54,69 +54,6 @@ class RecommendationTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationTemplate) -> dict:
-    out: dict = {}
-    if "templates_location" in value:
-        import capo_resiliencehub.types.s3_location
-
-        out["templatesLocation"] = capo_resiliencehub.types.s3_location.serialize_json(
-            value["templates_location"]
-        )
-    out["assessmentArn"] = value["assessment_arn"]
-    if "app_arn" in value:
-        out["appArn"] = value["app_arn"]
-    if "recommendation_ids" in value:
-        import capo_resiliencehub.types.recommendation_id_list
-
-        out["recommendationIds"] = (
-            capo_resiliencehub.types.recommendation_id_list.serialize_json(
-                value["recommendation_ids"]
-            )
-        )
-    import capo_resiliencehub.types.render_recommendation_type_list
-
-    out["recommendationTypes"] = (
-        capo_resiliencehub.types.render_recommendation_type_list.serialize_json(
-            value["recommendation_types"]
-        )
-    )
-    import capo_resiliencehub.types.template_format
-
-    out["format"] = capo_resiliencehub.types.template_format.serialize_json(
-        value["format"]
-    )
-    out["recommendationTemplateArn"] = value["recommendation_template_arn"]
-    if "message" in value:
-        out["message"] = value["message"]
-    import capo_resiliencehub.types.recommendation_template_status
-
-    out["status"] = (
-        capo_resiliencehub.types.recommendation_template_status.serialize_json(
-            value["status"]
-        )
-    )
-    out["name"] = value["name"]
-    if "start_time" in value:
-        import capo_resiliencehub.types.time_stamp
-
-        out["startTime"] = capo_resiliencehub.types.time_stamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_resiliencehub.types.time_stamp
-
-        out["endTime"] = capo_resiliencehub.types.time_stamp.serialize_json(
-            value["end_time"]
-        )
-    if "tags" in value:
-        import capo_resiliencehub.types.tag_map
-
-        out["tags"] = capo_resiliencehub.types.tag_map.serialize_json(value["tags"])
-    if "needs_replacements" in value:
-        out["needsReplacements"] = value["needs_replacements"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationTemplate:
     out: RecommendationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("templatesLocation") is not None:

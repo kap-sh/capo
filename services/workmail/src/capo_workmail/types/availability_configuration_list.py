@@ -11,17 +11,6 @@ AvailabilityConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AvailabilityConfigurationList) -> list:
-    import capo_workmail.types.availability_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workmail.types.availability_configuration.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AvailabilityConfigurationList:
     import capo_workmail.types.availability_configuration
 

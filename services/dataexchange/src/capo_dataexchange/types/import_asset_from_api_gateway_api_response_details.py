@@ -43,30 +43,6 @@ class ImportAssetFromApiGatewayApiResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportAssetFromApiGatewayApiResponseDetails) -> dict:
-    out: dict = {}
-    if "api_description" in value:
-        out["ApiDescription"] = value["api_description"]
-    out["ApiId"] = value["api_id"]
-    if "api_key" in value:
-        out["ApiKey"] = value["api_key"]
-    out["ApiName"] = value["api_name"]
-    out["ApiSpecificationMd5Hash"] = value["api_specification_md5_hash"]
-    out["ApiSpecificationUploadUrl"] = value["api_specification_upload_url"]
-    import capo_dataexchange.types.timestamp
-
-    out["ApiSpecificationUploadUrlExpiresAt"] = (
-        capo_dataexchange.types.timestamp.serialize_json(
-            value["api_specification_upload_url_expires_at"]
-        )
-    )
-    out["DataSetId"] = value["data_set_id"]
-    out["ProtocolType"] = value["protocol_type"]
-    out["RevisionId"] = value["revision_id"]
-    out["Stage"] = value["stage"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportAssetFromApiGatewayApiResponseDetails:
     out: ImportAssetFromApiGatewayApiResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("ApiDescription") is not None:

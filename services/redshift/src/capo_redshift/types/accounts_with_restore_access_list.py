@@ -13,20 +13,6 @@ AccountsWithRestoreAccessList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AccountsWithRestoreAccessList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.account_with_restore_access
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.account_with_restore_access.serialize_query(
-            item, pairs, f"{prefix}.AccountWithRestoreAccess.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> AccountsWithRestoreAccessList:
     import capo_redshift.types.account_with_restore_access
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> AccountsWithRestoreAccessList:
             capo_redshift.types.account_with_restore_access.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: AccountsWithRestoreAccessList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.account_with_restore_access
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.account_with_restore_access.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> AccountsWithRestoreAccessList:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
 
@@ -46,24 +44,3 @@ def serialize_query(
                 str(value["account_with_restore_access"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> AuthorizeSnapshotAccessMessage:
-    out: AuthorizeSnapshotAccessMessage = {}  # type: ignore[typeddict-item]
-    child_snapshot_identifier = el.find("SnapshotIdentifier")
-    if child_snapshot_identifier is not None:
-        out["snapshot_identifier"] = str(child_snapshot_identifier.text or "")
-    child_snapshot_arn = el.find("SnapshotArn")
-    if child_snapshot_arn is not None:
-        out["snapshot_arn"] = str(child_snapshot_arn.text or "")
-    child_snapshot_cluster_identifier = el.find("SnapshotClusterIdentifier")
-    if child_snapshot_cluster_identifier is not None:
-        out["snapshot_cluster_identifier"] = str(
-            child_snapshot_cluster_identifier.text or ""
-        )
-    child_account_with_restore_access = el.find("AccountWithRestoreAccess")
-    if child_account_with_restore_access is not None:
-        out["account_with_restore_access"] = str(
-            child_account_with_restore_access.text or ""
-        )
-    return out

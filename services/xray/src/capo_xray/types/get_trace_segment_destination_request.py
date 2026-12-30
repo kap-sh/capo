@@ -11,8 +11,3 @@ class GetTraceSegmentDestinationRequest(TypedDict, closed=True):
 def serialize_json(value: GetTraceSegmentDestinationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTraceSegmentDestinationRequest:
-    out: GetTraceSegmentDestinationRequest = {}  # type: ignore[typeddict-item]
-    return out

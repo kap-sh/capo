@@ -97,55 +97,6 @@ def serialize_json(value: RunMicrovmRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RunMicrovmRequest:
-    out: RunMicrovmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ingressNetworkConnectors") is not None:
-        import capo_lambda_microvms.types.network_connector_list
-
-        out["ingress_network_connectors"] = (
-            capo_lambda_microvms.types.network_connector_list.deserialize_json(
-                data["ingressNetworkConnectors"]
-            )
-        )
-    if data.get("egressNetworkConnectors") is not None:
-        import capo_lambda_microvms.types.network_connector_list
-
-        out["egress_network_connectors"] = (
-            capo_lambda_microvms.types.network_connector_list.deserialize_json(
-                data["egressNetworkConnectors"]
-            )
-        )
-    if data.get("imageIdentifier") is not None:
-        out["image_identifier"] = data["imageIdentifier"]
-    else:
-        out["image_identifier"] = ""
-    if data.get("imageVersion") is not None:
-        out["image_version"] = data["imageVersion"]
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    if data.get("idlePolicy") is not None:
-        import capo_lambda_microvms.types.idle_policy
-
-        out["idle_policy"] = capo_lambda_microvms.types.idle_policy.deserialize_json(
-            data["idlePolicy"]
-        )
-    if data.get("logging") is not None:
-        import capo_lambda_microvms.types.logging
-
-        out["logging"] = capo_lambda_microvms.types.logging.deserialize_json(
-            data["logging"]
-        )
-    if data.get("kmsKeyIdentifier") is not None:
-        out["kms_key_identifier"] = data["kmsKeyIdentifier"]
-    if data.get("runHookPayload") is not None:
-        out["run_hook_payload"] = data["runHookPayload"]
-    if data.get("maximumDurationInSeconds") is not None:
-        out["maximum_duration_in_seconds"] = data["maximumDurationInSeconds"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: RunMicrovmRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "run_hook_payload" in value:

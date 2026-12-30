@@ -42,24 +42,3 @@ def serialize_json(value: UpdateApplicationInput) -> dict:
     if "application_log_output_uri" in value:
         out["ApplicationLogOutputUri"] = value["application_log_output_uri"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateApplicationInput:
-    out: UpdateApplicationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ApplicationLogPaths") is not None:
-        import capo_gameliftstreams.types.file_paths
-
-        out["application_log_paths"] = (
-            capo_gameliftstreams.types.file_paths.deserialize_json(
-                data["ApplicationLogPaths"]
-            )
-        )
-    if data.get("ApplicationLogOutputUri") is not None:
-        out["application_log_output_uri"] = data["ApplicationLogOutputUri"]
-    return out

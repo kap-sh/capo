@@ -36,41 +36,6 @@ class CoreNetworkRoutingInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkRoutingInformation) -> dict:
-    out: dict = {}
-    if "prefix" in value:
-        out["Prefix"] = value["prefix"]
-    if "next_hop" in value:
-        import capo_networkmanager.types.routing_information_next_hop
-
-        out["NextHop"] = (
-            capo_networkmanager.types.routing_information_next_hop.serialize_json(
-                value["next_hop"]
-            )
-        )
-    if "local_preference" in value:
-        out["LocalPreference"] = value["local_preference"]
-    if "med" in value:
-        out["Med"] = value["med"]
-    if "as_path" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["AsPath"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["as_path"]
-            )
-        )
-    if "communities" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["Communities"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["communities"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoreNetworkRoutingInformation:
     out: CoreNetworkRoutingInformation = {}  # type: ignore[typeddict-item]
     if data.get("Prefix") is not None:

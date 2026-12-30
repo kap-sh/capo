@@ -34,26 +34,3 @@ def serialize_aws_json_1_1(value: UpdateSizeConstraintSetRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSizeConstraintSetRequest:
-    out: UpdateSizeConstraintSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SizeConstraintSetId") is not None:
-        out["size_constraint_set_id"] = data["SizeConstraintSetId"]
-    else:
-        out["size_constraint_set_id"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    if data.get("Updates") is not None:
-        import capo_waf_regional.types.size_constraint_set_updates
-
-        out["updates"] = (
-            capo_waf_regional.types.size_constraint_set_updates.deserialize_aws_json_1_1(
-                data["Updates"]
-            )
-        )
-    else:
-        out["updates"] = []
-    return out

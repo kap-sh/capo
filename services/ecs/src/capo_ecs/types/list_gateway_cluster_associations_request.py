@@ -45,24 +45,3 @@ def serialize_aws_json_1_1(value: ListGatewayClusterAssociationsRequest) -> dict
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListGatewayClusterAssociationsRequest:
-    out: ListGatewayClusterAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gateway") is not None:
-        out["gateway"] = data["gateway"]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("status") is not None:
-        import capo_ecs.types.gateway_cluster_association_status_list
-
-        out["status"] = (
-            capo_ecs.types.gateway_cluster_association_status_list.deserialize_aws_json_1_1(
-                data["status"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

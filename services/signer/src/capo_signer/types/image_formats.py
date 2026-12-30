@@ -9,15 +9,6 @@ ImageFormats: TypeAlias = list["capo_signer.types.image_format.ImageFormat"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageFormats) -> list:
-    import capo_signer.types.image_format
-
-    out: list = []
-    for item in value:
-        out.append(capo_signer.types.image_format.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ImageFormats:
     import capo_signer.types.image_format
 

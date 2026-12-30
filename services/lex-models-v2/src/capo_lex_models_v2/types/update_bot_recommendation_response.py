@@ -44,55 +44,6 @@ class UpdateBotRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBotRecommendationResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "bot_recommendation_status" in value:
-        import capo_lex_models_v2.types.bot_recommendation_status
-
-        out["botRecommendationStatus"] = (
-            capo_lex_models_v2.types.bot_recommendation_status.serialize_json(
-                value["bot_recommendation_status"]
-            )
-        )
-    if "bot_recommendation_id" in value:
-        out["botRecommendationId"] = value["bot_recommendation_id"]
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    if "transcript_source_setting" in value:
-        import capo_lex_models_v2.types.transcript_source_setting
-
-        out["transcriptSourceSetting"] = (
-            capo_lex_models_v2.types.transcript_source_setting.serialize_json(
-                value["transcript_source_setting"]
-            )
-        )
-    if "encryption_setting" in value:
-        import capo_lex_models_v2.types.encryption_setting
-
-        out["encryptionSetting"] = (
-            capo_lex_models_v2.types.encryption_setting.serialize_json(
-                value["encryption_setting"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBotRecommendationResponse:
     out: UpdateBotRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

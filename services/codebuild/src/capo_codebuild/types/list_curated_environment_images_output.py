@@ -16,19 +16,6 @@ class ListCuratedEnvironmentImagesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCuratedEnvironmentImagesOutput) -> dict:
-    out: dict = {}
-    if "platforms" in value:
-        import capo_codebuild.types.environment_platforms
-
-        out["platforms"] = (
-            capo_codebuild.types.environment_platforms.serialize_aws_json_1_1(
-                value["platforms"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCuratedEnvironmentImagesOutput:
     out: ListCuratedEnvironmentImagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("platforms") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListCuratedEnvironmentImagesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCuratedEnvironmentImagesOutput) -> dict:
-    out: dict = {}
-    if "platforms" in value:
-        import capo_codebuild.types.environment_platforms
-
-        out["platforms"] = capo_codebuild.types.environment_platforms.serialize_cbor(
-            value["platforms"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListCuratedEnvironmentImagesOutput:
     out: ListCuratedEnvironmentImagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("platforms") is not None:

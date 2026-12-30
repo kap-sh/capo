@@ -41,31 +41,6 @@ def serialize_aws_json_1_0(
     return out
 
 
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> AssociateAwsTrainingCertificationEmailDomainRequest:
-    out: AssociateAwsTrainingCertificationEmailDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Email") is not None:
-        out["email"] = data["Email"]
-    else:
-        out["email"] = ""
-    if data.get("EmailVerificationCode") is not None:
-        out["email_verification_code"] = data["EmailVerificationCode"]
-    else:
-        out["email_verification_code"] = ""
-    return out
-
-
 def redact_sensitive(
     value: AssociateAwsTrainingCertificationEmailDomainRequest,
 ) -> dict[str, Any]:

@@ -21,23 +21,6 @@ class DescribeWorkingStorageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkingStorageOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "disk_ids" in value:
-        import capo_storage_gateway.types.disk_ids
-
-        out["DiskIds"] = capo_storage_gateway.types.disk_ids.serialize_aws_json_1_1(
-            value["disk_ids"]
-        )
-    out["WorkingStorageUsedInBytes"] = value.get("working_storage_used_in_bytes", 0)
-    out["WorkingStorageAllocatedInBytes"] = value.get(
-        "working_storage_allocated_in_bytes", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWorkingStorageOutput:
     out: DescribeWorkingStorageOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

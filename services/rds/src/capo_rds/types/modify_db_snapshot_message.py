@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
 
@@ -32,17 +30,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}EngineVersion", str(value["engine_version"])))
     if "option_group_name" in value:
         pairs.append((f"{key_prefix}OptionGroupName", str(value["option_group_name"])))
-
-
-def deserialize_query(el: Element) -> ModifyDBSnapshotMessage:
-    out: ModifyDBSnapshotMessage = {}  # type: ignore[typeddict-item]
-    child_db_snapshot_identifier = el.find("DBSnapshotIdentifier")
-    if child_db_snapshot_identifier is not None:
-        out["db_snapshot_identifier"] = str(child_db_snapshot_identifier.text or "")
-    child_engine_version = el.find("EngineVersion")
-    if child_engine_version is not None:
-        out["engine_version"] = str(child_engine_version.text or "")
-    child_option_group_name = el.find("OptionGroupName")
-    if child_option_group_name is not None:
-        out["option_group_name"] = str(child_option_group_name.text or "")
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean
     import capo_elasticache.types.string
@@ -39,18 +37,3 @@ def serialize_query(
                 "true" if value["apply_immediately"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> RebalanceSlotsInGlobalReplicationGroupMessage:
-    out: RebalanceSlotsInGlobalReplicationGroupMessage = {}  # type: ignore[typeddict-item]
-    child_global_replication_group_id = el.find("GlobalReplicationGroupId")
-    if child_global_replication_group_id is not None:
-        out["global_replication_group_id"] = str(
-            child_global_replication_group_id.text or ""
-        )
-    child_apply_immediately = el.find("ApplyImmediately")
-    if child_apply_immediately is not None:
-        out["apply_immediately"] = (
-            child_apply_immediately.text or ""
-        ).lower() == "true"
-    return out

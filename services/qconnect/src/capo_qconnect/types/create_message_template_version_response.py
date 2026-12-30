@@ -16,19 +16,6 @@ class CreateMessageTemplateVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMessageTemplateVersionResponse) -> dict:
-    out: dict = {}
-    if "message_template" in value:
-        import capo_qconnect.types.extended_message_template_data
-
-        out["messageTemplate"] = (
-            capo_qconnect.types.extended_message_template_data.serialize_json(
-                value["message_template"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMessageTemplateVersionResponse:
     out: CreateMessageTemplateVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("messageTemplate") is not None:

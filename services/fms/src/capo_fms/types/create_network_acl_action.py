@@ -20,18 +20,6 @@ class CreateNetworkAclAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNetworkAclAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "vpc" in value:
-        import capo_fms.types.action_target
-
-        out["Vpc"] = capo_fms.types.action_target.serialize_aws_json_1_1(value["vpc"])
-    out["FMSCanRemediate"] = value.get("fms_can_remediate", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateNetworkAclAction:
     out: CreateNetworkAclAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -48,18 +36,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateNetworkAclAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateNetworkAclAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "vpc" in value:
-        import capo_fms.types.action_target
-
-        out["Vpc"] = capo_fms.types.action_target.serialize_cbor(value["vpc"])
-    out["FMSCanRemediate"] = value.get("fms_can_remediate", False)
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateNetworkAclAction:
     out: CreateNetworkAclAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

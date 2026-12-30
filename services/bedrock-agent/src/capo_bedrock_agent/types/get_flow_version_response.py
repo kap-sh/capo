@@ -47,34 +47,6 @@ class GetFlowVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFlowVersionResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["executionRoleArn"] = value["execution_role_arn"]
-    if "customer_encryption_key_arn" in value:
-        out["customerEncryptionKeyArn"] = value["customer_encryption_key_arn"]
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_bedrock_agent.types.flow_status
-
-    out["status"] = capo_bedrock_agent.types.flow_status.serialize_json(value["status"])
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["version"] = value["version"]
-    if "definition" in value:
-        import capo_bedrock_agent.types.flow_definition
-
-        out["definition"] = capo_bedrock_agent.types.flow_definition.serialize_json(
-            value["definition"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFlowVersionResponse:
     out: GetFlowVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

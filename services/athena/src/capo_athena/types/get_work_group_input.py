@@ -17,12 +17,3 @@ class GetWorkGroupInput(TypedDict, closed=True):
 def serialize_json(value: GetWorkGroupInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetWorkGroupInput:
-    out: GetWorkGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    return out

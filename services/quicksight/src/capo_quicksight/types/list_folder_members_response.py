@@ -24,23 +24,6 @@ class ListFolderMembersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFolderMembersResponse) -> dict:
-    out: dict = {}
-    if "folder_member_list" in value:
-        import capo_quicksight.types.folder_member_list
-
-        out["FolderMemberList"] = (
-            capo_quicksight.types.folder_member_list.serialize_json(
-                value["folder_member_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFolderMembersResponse:
     out: ListFolderMembersResponse = {}  # type: ignore[typeddict-item]
     if data.get("FolderMemberList") is not None:

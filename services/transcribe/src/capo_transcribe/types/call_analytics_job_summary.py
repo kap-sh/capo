@@ -39,57 +39,6 @@ class CallAnalyticsJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CallAnalyticsJobSummary) -> dict:
-    out: dict = {}
-    if "call_analytics_job_name" in value:
-        out["CallAnalyticsJobName"] = value["call_analytics_job_name"]
-    if "creation_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CreationTime"] = capo_transcribe.types.date_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "start_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["StartTime"] = capo_transcribe.types.date_time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "completion_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CompletionTime"] = capo_transcribe.types.date_time.serialize_aws_json_1_1(
-            value["completion_time"]
-        )
-    if "language_code" in value:
-        import capo_transcribe.types.language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.language_code.serialize_aws_json_1_1(
-                value["language_code"]
-            )
-        )
-    if "call_analytics_job_status" in value:
-        import capo_transcribe.types.call_analytics_job_status
-
-        out["CallAnalyticsJobStatus"] = (
-            capo_transcribe.types.call_analytics_job_status.serialize_aws_json_1_1(
-                value["call_analytics_job_status"]
-            )
-        )
-    if "call_analytics_job_details" in value:
-        import capo_transcribe.types.call_analytics_job_details
-
-        out["CallAnalyticsJobDetails"] = (
-            capo_transcribe.types.call_analytics_job_details.serialize_aws_json_1_1(
-                value["call_analytics_job_details"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSummary:
     out: CallAnalyticsJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJobName") is not None:
@@ -144,55 +93,6 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CallAnalyticsJobSummary) -> dict:
-    out: dict = {}
-    if "call_analytics_job_name" in value:
-        out["CallAnalyticsJobName"] = value["call_analytics_job_name"]
-    if "creation_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CreationTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["creation_time"]
-        )
-    if "start_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["StartTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["start_time"]
-        )
-    if "completion_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CompletionTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["completion_time"]
-        )
-    if "language_code" in value:
-        import capo_transcribe.types.language_code
-
-        out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
-            value["language_code"]
-        )
-    if "call_analytics_job_status" in value:
-        import capo_transcribe.types.call_analytics_job_status
-
-        out["CallAnalyticsJobStatus"] = (
-            capo_transcribe.types.call_analytics_job_status.serialize_cbor(
-                value["call_analytics_job_status"]
-            )
-        )
-    if "call_analytics_job_details" in value:
-        import capo_transcribe.types.call_analytics_job_details
-
-        out["CallAnalyticsJobDetails"] = (
-            capo_transcribe.types.call_analytics_job_details.serialize_cbor(
-                value["call_analytics_job_details"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CallAnalyticsJobSummary:
     out: CallAnalyticsJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJobName") is not None:

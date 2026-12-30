@@ -39,24 +39,3 @@ def serialize_json(value: UpdateSchedulingPolicyRequest) -> dict:
             value["fairshare_policy"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSchedulingPolicyRequest:
-    out: UpdateSchedulingPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    if data.get("quotaSharePolicy") is not None:
-        import capo_batch.types.quota_share_policy
-
-        out["quota_share_policy"] = (
-            capo_batch.types.quota_share_policy.deserialize_json(
-                data["quotaSharePolicy"]
-            )
-        )
-    if data.get("fairsharePolicy") is not None:
-        import capo_batch.types.fairshare_policy
-
-        out["fairshare_policy"] = capo_batch.types.fairshare_policy.deserialize_json(
-            data["fairsharePolicy"]
-        )
-    return out

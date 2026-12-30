@@ -17,20 +17,6 @@ class ListInterfaceRelationshipsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInterfaceRelationshipsResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.interface_relationship_summaries
-
-    out["interfaceRelationshipSummaries"] = (
-        capo_iotsitewise.types.interface_relationship_summaries.serialize_json(
-            value["interface_relationship_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInterfaceRelationshipsResponse:
     out: ListInterfaceRelationshipsResponse = {}  # type: ignore[typeddict-item]
     if data.get("interfaceRelationshipSummaries") is not None:

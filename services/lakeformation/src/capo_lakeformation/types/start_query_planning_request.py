@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_lakeformation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lakeformation.types.query_planning_context
     import capo_lakeformation.types.synthetic_start_query_planning_request_query_string
@@ -31,27 +29,6 @@ def serialize_json(value: StartQueryPlanningRequest) -> dict:
         )
     )
     out["QueryString"] = value["query_string"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartQueryPlanningRequest:
-    out: StartQueryPlanningRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryPlanningContext") is not None:
-        import capo_lakeformation.types.query_planning_context
-
-        out["query_planning_context"] = (
-            capo_lakeformation.types.query_planning_context.deserialize_json(
-                data["QueryPlanningContext"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartQueryPlanningRequest.query_planning_context required"
-        )
-    if data.get("QueryString") is not None:
-        out["query_string"] = data["QueryString"]
-    else:
-        out["query_string"] = ""
     return out
 
 

@@ -21,21 +21,6 @@ class DescribeFleetCapacityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFleetCapacityOutput) -> dict:
-    out: dict = {}
-    if "fleet_capacity" in value:
-        import capo_gamelift.types.fleet_capacity_list
-
-        out["FleetCapacity"] = (
-            capo_gamelift.types.fleet_capacity_list.serialize_aws_json_1_1(
-                value["fleet_capacity"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFleetCapacityOutput:
     out: DescribeFleetCapacityOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetCapacity") is not None:
@@ -52,19 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetCapacityOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFleetCapacityOutput) -> dict:
-    out: dict = {}
-    if "fleet_capacity" in value:
-        import capo_gamelift.types.fleet_capacity_list
-
-        out["FleetCapacity"] = capo_gamelift.types.fleet_capacity_list.serialize_cbor(
-            value["fleet_capacity"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeFleetCapacityOutput:
     out: DescribeFleetCapacityOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetCapacity") is not None:

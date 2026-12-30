@@ -17,15 +17,6 @@ class InternalException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InternalException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InternalException_:
     out: InternalException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> InternalException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InternalException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InternalException_:
     out: InternalException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

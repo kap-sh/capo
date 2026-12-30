@@ -17,19 +17,6 @@ class ResumeWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResumeWorkflowRunResponse) -> dict:
-    out: dict = {}
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "node_ids" in value:
-        import capo_glue.types.node_id_list
-
-        out["NodeIds"] = capo_glue.types.node_id_list.serialize_aws_json_1_1(
-            value["node_ids"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResumeWorkflowRunResponse:
     out: ResumeWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:

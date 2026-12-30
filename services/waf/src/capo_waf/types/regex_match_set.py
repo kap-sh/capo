@@ -22,23 +22,6 @@ class RegexMatchSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegexMatchSet) -> dict:
-    out: dict = {}
-    if "regex_match_set_id" in value:
-        out["RegexMatchSetId"] = value["regex_match_set_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "regex_match_tuples" in value:
-        import capo_waf.types.regex_match_tuples
-
-        out["RegexMatchTuples"] = (
-            capo_waf.types.regex_match_tuples.serialize_aws_json_1_1(
-                value["regex_match_tuples"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegexMatchSet:
     out: RegexMatchSet = {}  # type: ignore[typeddict-item]
     if data.get("RegexMatchSetId") is not None:

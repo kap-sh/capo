@@ -11,8 +11,3 @@ class GetHubConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetHubConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetHubConfigurationRequest:
-    out: GetHubConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

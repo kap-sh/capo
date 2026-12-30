@@ -23,12 +23,3 @@ def serialize_json(value: RegisterConnectorV2Request) -> dict:
     if "auth_state" in value:
         out["AuthState"] = value["auth_state"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisterConnectorV2Request:
-    out: RegisterConnectorV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("AuthCode") is not None:
-        out["auth_code"] = data["AuthCode"]
-    if data.get("AuthState") is not None:
-        out["auth_state"] = data["AuthState"]
-    return out

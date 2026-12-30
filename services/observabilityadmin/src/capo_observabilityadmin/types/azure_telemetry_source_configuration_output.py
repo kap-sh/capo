@@ -21,15 +21,6 @@ class AzureTelemetrySourceConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureTelemetrySourceConfigurationOutput) -> dict:
-    out: dict = {}
-    if "aws_config_connector_arn" in value:
-        out["AwsConfigConnectorArn"] = value["aws_config_connector_arn"]
-    if "service_linked_recorder_arn" in value:
-        out["ServiceLinkedRecorderArn"] = value["service_linked_recorder_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AzureTelemetrySourceConfigurationOutput:
     out: AzureTelemetrySourceConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("AwsConfigConnectorArn") is not None:

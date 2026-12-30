@@ -30,29 +30,6 @@ class ChannelAssociatedWithFlowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelAssociatedWithFlowSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    if "mode" in value:
-        import capo_chime_sdk_messaging.types.channel_mode
-
-        out["Mode"] = capo_chime_sdk_messaging.types.channel_mode.serialize_json(
-            value["mode"]
-        )
-    if "privacy" in value:
-        import capo_chime_sdk_messaging.types.channel_privacy
-
-        out["Privacy"] = capo_chime_sdk_messaging.types.channel_privacy.serialize_json(
-            value["privacy"]
-        )
-    if "metadata" in value:
-        out["Metadata"] = value["metadata"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelAssociatedWithFlowSummary:
     out: ChannelAssociatedWithFlowSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

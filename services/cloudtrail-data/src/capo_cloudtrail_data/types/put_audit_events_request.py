@@ -28,22 +28,3 @@ def serialize_json(value: PutAuditEventsRequest) -> dict:
         value["audit_events"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutAuditEventsRequest:
-    out: PutAuditEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("auditEvents") is not None:
-        import capo_cloudtrail_data.types.audit_events
-
-        out["audit_events"] = capo_cloudtrail_data.types.audit_events.deserialize_json(
-            data["auditEvents"]
-        )
-    else:
-        out["audit_events"] = []
-    if data.get("channelArn") is not None:
-        out["channel_arn"] = data["channelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("externalId") is not None:
-        out["external_id"] = data["externalId"]
-    return out

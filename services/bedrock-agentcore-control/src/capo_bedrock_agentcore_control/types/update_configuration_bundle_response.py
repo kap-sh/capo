@@ -24,21 +24,6 @@ class UpdateConfigurationBundleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationBundleResponse) -> dict:
-    out: dict = {}
-    out["bundleArn"] = value["bundle_arn"]
-    out["bundleId"] = value["bundle_id"]
-    out["versionId"] = value["version_id"]
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConfigurationBundleResponse:
     out: UpdateConfigurationBundleResponse = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:

@@ -43,54 +43,6 @@ class PlacementGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PlacementGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "group_name" in value:
-        pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
-    if "state" in value:
-        import capo_ec2.types.placement_group_state
-
-        capo_ec2.types.placement_group_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "strategy" in value:
-        import capo_ec2.types.placement_strategy
-
-        capo_ec2.types.placement_strategy.serialize_ec2_query(
-            value["strategy"], pairs, f"{key_prefix}Strategy"
-        )
-    if "partition_count" in value:
-        pairs.append((f"{key_prefix}PartitionCount", str(value["partition_count"])))
-    if "group_id" in value:
-        pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "group_arn" in value:
-        pairs.append((f"{key_prefix}GroupArn", str(value["group_arn"])))
-    if "spread_level" in value:
-        import capo_ec2.types.spread_level
-
-        capo_ec2.types.spread_level.serialize_ec2_query(
-            value["spread_level"], pairs, f"{key_prefix}SpreadLevel"
-        )
-    if "linked_group_id" in value:
-        pairs.append((f"{key_prefix}LinkedGroupId", str(value["linked_group_id"])))
-    if "operator" in value:
-        import capo_ec2.types.operator_response
-
-        capo_ec2.types.operator_response.serialize_ec2_query(
-            value["operator"], pairs, f"{key_prefix}Operator"
-        )
-    if "parent_group_id" in value:
-        pairs.append((f"{key_prefix}ParentGroupId", str(value["parent_group_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> PlacementGroup:
     out: PlacementGroup = {}  # type: ignore[typeddict-item]
     child_group_name = el.find("groupName")

@@ -21,31 +21,6 @@ class ServiceDeploymentAlarms(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceDeploymentAlarms) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_ecs.types.service_deployment_rollback_monitors_status
-
-        out["status"] = (
-            capo_ecs.types.service_deployment_rollback_monitors_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "alarm_names" in value:
-        import capo_ecs.types.string_list
-
-        out["alarmNames"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
-            value["alarm_names"]
-        )
-    if "triggered_alarm_names" in value:
-        import capo_ecs.types.string_list
-
-        out["triggeredAlarmNames"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
-            value["triggered_alarm_names"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceDeploymentAlarms:
     out: ServiceDeploymentAlarms = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

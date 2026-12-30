@@ -45,35 +45,6 @@ class EvidenceMeasurement(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvidenceMeasurement) -> dict:
-    out: dict = {}
-    if "quantity" in value:
-        out["quantity"] = value["quantity"]
-    if "statistic" in value:
-        out["statistic"] = value["statistic"]
-    if "unit" in value:
-        out["unit"] = value["unit"]
-    if "transform" in value:
-        out["transform"] = value["transform"]
-    if "current_value" in value:
-        out["currentValue"] = value["current_value"]
-    if "expected_value" in value:
-        out["expectedValue"] = value["expected_value"]
-    if "expected_lower" in value:
-        out["expectedLower"] = value["expected_lower"]
-    if "expected_upper" in value:
-        out["expectedUpper"] = value["expected_upper"]
-    if "threshold" in value:
-        out["threshold"] = value["threshold"]
-    if "sample_count" in value:
-        out["sampleCount"] = value["sample_count"]
-    if "period_minutes" in value:
-        out["periodMinutes"] = value["period_minutes"]
-    if "baseline_is_new" in value:
-        out["baselineIsNew"] = value["baseline_is_new"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EvidenceMeasurement:
     out: EvidenceMeasurement = {}  # type: ignore[typeddict-item]
     if data.get("quantity") is not None:

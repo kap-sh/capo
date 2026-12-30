@@ -11,13 +11,6 @@ class SampleTokenUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleTokenUsage) -> dict:
-    out: dict = {}
-    out["prefill"] = value["prefill"]
-    out["decode"] = value["decode"]
-    return out
-
-
 def deserialize_json(data: dict) -> SampleTokenUsage:
     out: SampleTokenUsage = {}  # type: ignore[typeddict-item]
     if data.get("prefill") is not None:

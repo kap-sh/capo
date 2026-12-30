@@ -41,39 +41,6 @@ class NetworkProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkProfile) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "type" in value:
-        import capo_device_farm.types.network_profile_type
-
-        out["type"] = (
-            capo_device_farm.types.network_profile_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "uplink_bandwidth_bits" in value:
-        out["uplinkBandwidthBits"] = value["uplink_bandwidth_bits"]
-    if "downlink_bandwidth_bits" in value:
-        out["downlinkBandwidthBits"] = value["downlink_bandwidth_bits"]
-    if "uplink_delay_ms" in value:
-        out["uplinkDelayMs"] = value["uplink_delay_ms"]
-    if "downlink_delay_ms" in value:
-        out["downlinkDelayMs"] = value["downlink_delay_ms"]
-    if "uplink_jitter_ms" in value:
-        out["uplinkJitterMs"] = value["uplink_jitter_ms"]
-    if "downlink_jitter_ms" in value:
-        out["downlinkJitterMs"] = value["downlink_jitter_ms"]
-    out["uplinkLossPercent"] = value.get("uplink_loss_percent", 0)
-    out["downlinkLossPercent"] = value.get("downlink_loss_percent", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NetworkProfile:
     out: NetworkProfile = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -14,15 +14,6 @@ class PutPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        import capo_mediaconvert.types.policy
-
-        out["policy"] = capo_mediaconvert.types.policy.serialize_json(value["policy"])
-    return out
-
-
 def deserialize_json(data: dict) -> PutPolicyResponse:
     out: PutPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:

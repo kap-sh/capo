@@ -42,56 +42,6 @@ class TransitGatewayMeteringPolicyRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayMeteringPolicyRule, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source_transit_gateway_attachment_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SourceTransitGatewayAttachmentId",
-                str(value["source_transit_gateway_attachment_id"]),
-            )
-        )
-    if "source_transit_gateway_attachment_type" in value:
-        import capo_ec2.types.transit_gateway_attachment_resource_type
-
-        capo_ec2.types.transit_gateway_attachment_resource_type.serialize_ec2_query(
-            value["source_transit_gateway_attachment_type"],
-            pairs,
-            f"{key_prefix}SourceTransitGatewayAttachmentType",
-        )
-    if "source_cidr_block" in value:
-        pairs.append((f"{key_prefix}SourceCidrBlock", str(value["source_cidr_block"])))
-    if "source_port_range" in value:
-        pairs.append((f"{key_prefix}SourcePortRange", str(value["source_port_range"])))
-    if "destination_transit_gateway_attachment_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DestinationTransitGatewayAttachmentId",
-                str(value["destination_transit_gateway_attachment_id"]),
-            )
-        )
-    if "destination_transit_gateway_attachment_type" in value:
-        import capo_ec2.types.transit_gateway_attachment_resource_type
-
-        capo_ec2.types.transit_gateway_attachment_resource_type.serialize_ec2_query(
-            value["destination_transit_gateway_attachment_type"],
-            pairs,
-            f"{key_prefix}DestinationTransitGatewayAttachmentType",
-        )
-    if "destination_cidr_block" in value:
-        pairs.append(
-            (f"{key_prefix}DestinationCidrBlock", str(value["destination_cidr_block"]))
-        )
-    if "destination_port_range" in value:
-        pairs.append(
-            (f"{key_prefix}DestinationPortRange", str(value["destination_port_range"]))
-        )
-    if "protocol" in value:
-        pairs.append((f"{key_prefix}Protocol", str(value["protocol"])))
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyRule:
     out: TransitGatewayMeteringPolicyRule = {}  # type: ignore[typeddict-item]
     child_source_transit_gateway_attachment_id = el.find(

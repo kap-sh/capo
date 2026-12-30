@@ -36,32 +36,6 @@ class PolicyVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyVersionSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["PolicyArn"] = value["policy_arn"]
-    out["VersionId"] = value["version_id"]
-    import capo_mpa.types.policy_type
-
-    out["PolicyType"] = capo_mpa.types.policy_type.serialize_json(value["policy_type"])
-    out["IsDefault"] = value["is_default"]
-    out["Name"] = value["name"]
-    import capo_mpa.types.policy_status
-
-    out["Status"] = capo_mpa.types.policy_status.serialize_json(value["status"])
-    import capo_mpa.types.iso_timestamp
-
-    out["CreationTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-        value["creation_time"]
-    )
-    import capo_mpa.types.iso_timestamp
-
-    out["LastUpdatedTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-        value["last_updated_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyVersionSummary:
     out: PolicyVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

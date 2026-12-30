@@ -45,29 +45,6 @@ def serialize_json(value: MicrosoftOAuthConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MicrosoftOAuthConfigurationInput:
-    out: MicrosoftOAuthConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientAuthenticationConfiguration") is not None:
-        import capo_credentialbroker_control.types.client_authentication_configuration_input
-
-        out["client_authentication_configuration"] = (
-            capo_credentialbroker_control.types.client_authentication_configuration_input.deserialize_json(
-                data["clientAuthenticationConfiguration"]
-            )
-        )
-    if data.get("tenantId") is not None:
-        out["tenant_id"] = data["tenantId"]
-    if data.get("onBehalfOfTokenExchangeConfiguration") is not None:
-        import capo_credentialbroker_control.types.on_behalf_of_token_exchange_configuration_input
-
-        out["on_behalf_of_token_exchange_configuration"] = (
-            capo_credentialbroker_control.types.on_behalf_of_token_exchange_configuration_input.deserialize_json(
-                data["onBehalfOfTokenExchangeConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MicrosoftOAuthConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_authentication_configuration" in value:

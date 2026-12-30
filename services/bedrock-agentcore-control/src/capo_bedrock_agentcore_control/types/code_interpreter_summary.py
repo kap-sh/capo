@@ -39,39 +39,6 @@ class CodeInterpreterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeInterpreterSummary) -> dict:
-    out: dict = {}
-    out["codeInterpreterId"] = value["code_interpreter_id"]
-    out["codeInterpreterArn"] = value["code_interpreter_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.code_interpreter_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.code_interpreter_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    if "last_updated_at" in value:
-        import capo_bedrock_agentcore_control.types.date_timestamp
-
-        out["lastUpdatedAt"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeInterpreterSummary:
     out: CodeInterpreterSummary = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterId") is not None:

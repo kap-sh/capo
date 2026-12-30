@@ -9,15 +9,6 @@ ChapCredentials: TypeAlias = list["capo_storage_gateway.types.chap_info.ChapInfo
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChapCredentials) -> list:
-    import capo_storage_gateway.types.chap_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_storage_gateway.types.chap_info.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ChapCredentials:
     import capo_storage_gateway.types.chap_info
 

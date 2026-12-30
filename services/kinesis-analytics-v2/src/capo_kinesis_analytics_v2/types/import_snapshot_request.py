@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.import_source_configuration
     import capo_kinesis_analytics_v2.types.snapshot_encryption_configuration
@@ -70,50 +68,5 @@ def serialize_aws_json_1_1(value: ImportSnapshotRequest) -> dict:
 
         out["Tags"] = capo_kinesis_analytics_v2.types.tags.serialize_aws_json_1_1(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ImportSnapshotRequest:
-    out: ImportSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SnapshotName") is not None:
-        out["snapshot_name"] = data["SnapshotName"]
-    else:
-        out["snapshot_name"] = ""
-    if data.get("ImportSourceConfiguration") is not None:
-        import capo_kinesis_analytics_v2.types.import_source_configuration
-
-        out["import_source_configuration"] = (
-            capo_kinesis_analytics_v2.types.import_source_configuration.deserialize_aws_json_1_1(
-                data["ImportSourceConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ImportSnapshotRequest.import_source_configuration required"
-        )
-    if data.get("DestinationEncryptionConfiguration") is not None:
-        import capo_kinesis_analytics_v2.types.snapshot_encryption_configuration
-
-        out["destination_encryption_configuration"] = (
-            capo_kinesis_analytics_v2.types.snapshot_encryption_configuration.deserialize_aws_json_1_1(
-                data["DestinationEncryptionConfiguration"]
-            )
-        )
-    if data.get("SnapshotDescription") is not None:
-        out["snapshot_description"] = data["SnapshotDescription"]
-    if data.get("SnapshotFormat") is not None:
-        import capo_kinesis_analytics_v2.types.snapshot_format
-
-        out["snapshot_format"] = (
-            capo_kinesis_analytics_v2.types.snapshot_format.deserialize_aws_json_1_1(
-                data["SnapshotFormat"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_kinesis_analytics_v2.types.tags
-
-        out["tags"] = capo_kinesis_analytics_v2.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
         )
     return out

@@ -19,20 +19,6 @@ class VolumeStatusDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VolumeStatusDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        import capo_ec2.types.volume_status_name
-
-        capo_ec2.types.volume_status_name.serialize_ec2_query(
-            value["name"], pairs, f"{key_prefix}Name"
-        )
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_ec2_query(el: Element) -> VolumeStatusDetails:
     out: VolumeStatusDetails = {}  # type: ignore[typeddict-item]
     child_name = el.find("name")

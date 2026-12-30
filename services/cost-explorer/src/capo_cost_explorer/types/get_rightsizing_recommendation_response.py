@@ -36,45 +36,6 @@ class GetRightsizingRecommendationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRightsizingRecommendationResponse) -> dict:
-    out: dict = {}
-    if "metadata" in value:
-        import capo_cost_explorer.types.rightsizing_recommendation_metadata
-
-        out["Metadata"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_metadata.serialize_aws_json_1_1(
-                value["metadata"]
-            )
-        )
-    if "summary" in value:
-        import capo_cost_explorer.types.rightsizing_recommendation_summary
-
-        out["Summary"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_summary.serialize_aws_json_1_1(
-                value["summary"]
-            )
-        )
-    if "rightsizing_recommendations" in value:
-        import capo_cost_explorer.types.rightsizing_recommendation_list
-
-        out["RightsizingRecommendations"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_list.serialize_aws_json_1_1(
-                value["rightsizing_recommendations"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    if "configuration" in value:
-        import capo_cost_explorer.types.rightsizing_recommendation_configuration
-
-        out["Configuration"] = (
-            capo_cost_explorer.types.rightsizing_recommendation_configuration.serialize_aws_json_1_1(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRightsizingRecommendationResponse:
     out: GetRightsizingRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:

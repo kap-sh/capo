@@ -50,31 +50,6 @@ def serialize_json(value: StartRestoreJobInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartRestoreJobInput:
-    out: StartRestoreJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("RecoveryPointArn") is not None:
-        out["recovery_point_arn"] = data["RecoveryPointArn"]
-    else:
-        out["recovery_point_arn"] = ""
-    if data.get("Metadata") is not None:
-        import capo_backup.types.metadata
-
-        out["metadata"] = capo_backup.types.metadata.deserialize_json(data["Metadata"])
-    else:
-        out["metadata"] = {}
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("ResourceType") is not None:
-        out["resource_type"] = data["ResourceType"]
-    if data.get("CopySourceTagsToRestoredResource") is not None:
-        out["copy_source_tags_to_restored_resource"] = data[
-            "CopySourceTagsToRestoredResource"
-        ]
-    return out
-
-
 def redact_sensitive(value: StartRestoreJobInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:

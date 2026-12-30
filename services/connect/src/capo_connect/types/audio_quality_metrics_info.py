@@ -19,28 +19,6 @@ class AudioQualityMetricsInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioQualityMetricsInfo) -> dict:
-    out: dict = {}
-    out["QualityScore"] = (
-        "NaN"
-        if value.get("quality_score", 0) != value.get("quality_score", 0)
-        else "Infinity"
-        if value.get("quality_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("quality_score", 0) == float("-inf")
-        else value.get("quality_score", 0)
-    )
-    if "potential_quality_issues" in value:
-        import capo_connect.types.potential_audio_quality_issues
-
-        out["PotentialQualityIssues"] = (
-            capo_connect.types.potential_audio_quality_issues.serialize_json(
-                value["potential_quality_issues"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AudioQualityMetricsInfo:
     out: AudioQualityMetricsInfo = {}  # type: ignore[typeddict-item]
     if data.get("QualityScore") is not None:

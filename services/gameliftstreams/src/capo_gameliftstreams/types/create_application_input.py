@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_gameliftstreams.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_gameliftstreams.types.application_log_output_uri
     import capo_gameliftstreams.types.application_source_uri
@@ -73,49 +71,4 @@ def serialize_json(value: CreateApplicationInput) -> dict:
         out["Tags"] = capo_gameliftstreams.types.tags.serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateApplicationInput:
-    out: CreateApplicationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("RuntimeEnvironment") is not None:
-        import capo_gameliftstreams.types.runtime_environment
-
-        out["runtime_environment"] = (
-            capo_gameliftstreams.types.runtime_environment.deserialize_json(
-                data["RuntimeEnvironment"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateApplicationInput.runtime_environment required"
-        )
-    if data.get("ExecutablePath") is not None:
-        out["executable_path"] = data["ExecutablePath"]
-    else:
-        out["executable_path"] = ""
-    if data.get("ApplicationSourceUri") is not None:
-        out["application_source_uri"] = data["ApplicationSourceUri"]
-    else:
-        out["application_source_uri"] = ""
-    if data.get("ApplicationLogPaths") is not None:
-        import capo_gameliftstreams.types.file_paths
-
-        out["application_log_paths"] = (
-            capo_gameliftstreams.types.file_paths.deserialize_json(
-                data["ApplicationLogPaths"]
-            )
-        )
-    if data.get("ApplicationLogOutputUri") is not None:
-        out["application_log_output_uri"] = data["ApplicationLogOutputUri"]
-    if data.get("Tags") is not None:
-        import capo_gameliftstreams.types.tags
-
-        out["tags"] = capo_gameliftstreams.types.tags.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

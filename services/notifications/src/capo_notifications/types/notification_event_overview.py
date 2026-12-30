@@ -49,40 +49,6 @@ class NotificationEventOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationEventOverview) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["notificationConfigurationArn"] = value["notification_configuration_arn"]
-    out["relatedAccount"] = value["related_account"]
-    import capo_notifications.types.creation_time
-
-    out["creationTime"] = capo_notifications.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_notifications.types.notification_event_summary
-
-    out["notificationEvent"] = (
-        capo_notifications.types.notification_event_summary.serialize_json(
-            value["notification_event"]
-        )
-    )
-    if "aggregation_event_type" in value:
-        out["aggregationEventType"] = value["aggregation_event_type"]
-    if "aggregate_notification_event_arn" in value:
-        out["aggregateNotificationEventArn"] = value["aggregate_notification_event_arn"]
-    if "aggregation_summary" in value:
-        import capo_notifications.types.aggregation_summary
-
-        out["aggregationSummary"] = (
-            capo_notifications.types.aggregation_summary.serialize_json(
-                value["aggregation_summary"]
-            )
-        )
-    if "organizational_unit_id" in value:
-        out["organizationalUnitId"] = value["organizational_unit_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationEventOverview:
     out: NotificationEventOverview = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -20,21 +20,6 @@ class Administrator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Administrator) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "graph_arn" in value:
-        out["GraphArn"] = value["graph_arn"]
-    if "delegation_time" in value:
-        import capo_detective.types.timestamp
-
-        out["DelegationTime"] = capo_detective.types.timestamp.serialize_json(
-            value["delegation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Administrator:
     out: Administrator = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

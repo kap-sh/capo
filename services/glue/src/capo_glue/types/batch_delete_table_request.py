@@ -42,26 +42,3 @@ def serialize_aws_json_1_1(value: BatchDeleteTableRequest) -> dict:
     if "transaction_id" in value:
         out["TransactionId"] = value["transaction_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteTableRequest:
-    out: BatchDeleteTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TablesToDelete") is not None:
-        import capo_glue.types.batch_delete_table_name_list
-
-        out["tables_to_delete"] = (
-            capo_glue.types.batch_delete_table_name_list.deserialize_aws_json_1_1(
-                data["TablesToDelete"]
-            )
-        )
-    else:
-        out["tables_to_delete"] = []
-    if data.get("TransactionId") is not None:
-        out["transaction_id"] = data["TransactionId"]
-    return out

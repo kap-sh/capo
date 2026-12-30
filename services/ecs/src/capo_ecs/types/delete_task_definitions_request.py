@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteTaskDefinitionsRequest) -> dict:
         value["task_definitions"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteTaskDefinitionsRequest:
-    out: DeleteTaskDefinitionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("taskDefinitions") is not None:
-        import capo_ecs.types.string_list
-
-        out["task_definitions"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
-            data["taskDefinitions"]
-        )
-    else:
-        out["task_definitions"] = []
-    return out

@@ -19,16 +19,3 @@ class RemoveFlowSourceRequest(TypedDict, closed=True):
 def serialize_json(value: RemoveFlowSourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RemoveFlowSourceRequest:
-    out: RemoveFlowSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FlowArn") is not None:
-        out["flow_arn"] = data["FlowArn"]
-    else:
-        out["flow_arn"] = ""
-    if data.get("SourceArn") is not None:
-        out["source_arn"] = data["SourceArn"]
-    else:
-        out["source_arn"] = ""
-    return out

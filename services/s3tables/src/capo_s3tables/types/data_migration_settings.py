@@ -40,24 +40,3 @@ def serialize_json(value: DataMigrationSettings) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DataMigrationSettings:
-    out: DataMigrationSettings = {}  # type: ignore[typeddict-item]
-    if data.get("maintenanceSettings") is not None:
-        import capo_s3tables.types.maintenance_settings
-
-        out["maintenance_settings"] = (
-            capo_s3tables.types.maintenance_settings.deserialize_json(
-                data["maintenanceSettings"]
-            )
-        )
-    if data.get("migrationPolicies") is not None:
-        import capo_s3tables.types.migration_policies
-
-        out["migration_policies"] = (
-            capo_s3tables.types.migration_policies.deserialize_json(
-                data["migrationPolicies"]
-            )
-        )
-    return out

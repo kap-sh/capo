@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_accessanalyzer.errors import DeserializationError, SerializationError
+from capo_accessanalyzer.errors import DeserializationError
 from capo_accessanalyzer.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -37,29 +37,6 @@ PathElement: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathElement) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PathElement: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "index" in value:
-        return {"index": value["index"]}
-    elif "key" in value:
-        return {"key": value["key"]}
-    elif "substring" in value:
-        import capo_accessanalyzer.types.substring
-
-        return {
-            "substring": capo_accessanalyzer.types.substring.serialize_json(
-                value["substring"]
-            )
-        }
-    elif "value" in value:
-        return {"value": value["value"]}
-    else:
-        raise SerializationError("PathElement: no variant present")
-
-
 def deserialize_json(data: dict) -> PathElement:
     if data.get("index") is not None:
         return {"index": data["index"]}

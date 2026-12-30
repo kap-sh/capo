@@ -37,37 +37,6 @@ class GetMicrovmImageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMicrovmImageOutput) -> dict:
-    out: dict = {}
-    out["imageArn"] = value["image_arn"]
-    out["name"] = value["name"]
-    import capo_lambda_microvms.types.microvm_image_state
-
-    out["state"] = capo_lambda_microvms.types.microvm_image_state.serialize_json(
-        value["state"]
-    )
-    if "latest_active_image_version" in value:
-        out["latestActiveImageVersion"] = value["latest_active_image_version"]
-    if "latest_failed_image_version" in value:
-        out["latestFailedImageVersion"] = value["latest_failed_image_version"]
-    import capo_lambda_microvms.types._prelude.timestamp
-
-    out["createdAt"] = capo_lambda_microvms.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "tags" in value:
-        import capo_lambda_microvms.types.tags
-
-        out["tags"] = capo_lambda_microvms.types.tags.serialize_json(value["tags"])
-    if "updated_at" in value:
-        import capo_lambda_microvms.types._prelude.timestamp
-
-        out["updatedAt"] = capo_lambda_microvms.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMicrovmImageOutput:
     out: GetMicrovmImageOutput = {}  # type: ignore[typeddict-item]
     if data.get("imageArn") is not None:

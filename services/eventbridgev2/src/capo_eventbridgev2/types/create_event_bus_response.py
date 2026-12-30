@@ -39,45 +39,6 @@ class CreateEventBusResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEventBusResponse) -> dict:
-    out: dict = {}
-    if "event_bus_arn" in value:
-        out["EventBusArn"] = value["event_bus_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "encryption_configuration" in value:
-        import capo_eventbridgev2.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_eventbridgev2.types.encryption_configuration.serialize_cbor(
-                value["encryption_configuration"]
-            )
-        )
-    if "storage_configuration" in value:
-        import capo_eventbridgev2.types.storage_configuration_output
-
-        out["StorageConfiguration"] = (
-            capo_eventbridgev2.types.storage_configuration_output.serialize_cbor(
-                value["storage_configuration"]
-            )
-        )
-    if "state" in value:
-        import capo_eventbridgev2.types.bus_state
-
-        out["State"] = capo_eventbridgev2.types.bus_state.serialize_cbor(value["state"])
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "creation_time" in value:
-        import capo_eventbridgev2.types.timestamp
-
-        out["CreationTime"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateEventBusResponse:
     out: CreateEventBusResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventBusArn") is not None:

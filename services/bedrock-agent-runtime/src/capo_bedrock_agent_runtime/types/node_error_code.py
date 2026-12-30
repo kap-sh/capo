@@ -11,9 +11,5 @@ NodeErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NodeErrorCode:
     return cast(NodeErrorCode, data)

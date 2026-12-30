@@ -30,19 +30,6 @@ def serialize_aws_json_1_0(value: GetPlanEvaluationStatusRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetPlanEvaluationStatusRequest:
-    out: GetPlanEvaluationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("planArn") is not None:
-        out["plan_arn"] = data["planArn"]
-    else:
-        out["plan_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetPlanEvaluationStatusRequest) -> dict:
     out: dict = {}
@@ -51,17 +38,4 @@ def serialize_cbor(value: GetPlanEvaluationStatusRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetPlanEvaluationStatusRequest:
-    out: GetPlanEvaluationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("planArn") is not None:
-        out["plan_arn"] = data["planArn"]
-    else:
-        out["plan_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

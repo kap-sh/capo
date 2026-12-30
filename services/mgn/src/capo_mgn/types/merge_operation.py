@@ -23,14 +23,3 @@ def serialize_json(value: MergeOperation) -> dict:
             value["merge_constructs"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> MergeOperation:
-    out: MergeOperation = {}  # type: ignore[typeddict-item]
-    if data.get("mergeConstructs") is not None:
-        import capo_mgn.types.merge_constructs
-
-        out["merge_constructs"] = capo_mgn.types.merge_constructs.deserialize_json(
-            data["mergeConstructs"]
-        )
-    return out

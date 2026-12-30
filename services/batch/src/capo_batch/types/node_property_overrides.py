@@ -18,14 +18,3 @@ def serialize_json(value: NodePropertyOverrides) -> list:
     for item in value:
         out.append(capo_batch.types.node_property_override.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> NodePropertyOverrides:
-    import capo_batch.types.node_property_override
-
-    out: NodePropertyOverrides = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_batch.types.node_property_override.deserialize_json(item))
-    return out

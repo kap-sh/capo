@@ -20,14 +20,3 @@ class DeleteInstanceRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteInstanceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteInstanceRequest:
-    out: DeleteInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

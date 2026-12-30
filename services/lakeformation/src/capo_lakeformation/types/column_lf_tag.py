@@ -17,19 +17,6 @@ class ColumnLFTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnLFTag) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "lf_tags" in value:
-        import capo_lakeformation.types.lf_tags_list
-
-        out["LFTags"] = capo_lakeformation.types.lf_tags_list.serialize_json(
-            value["lf_tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ColumnLFTag:
     out: ColumnLFTag = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

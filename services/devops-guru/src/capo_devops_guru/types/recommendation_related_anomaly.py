@@ -24,29 +24,6 @@ class RecommendationRelatedAnomaly(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationRelatedAnomaly) -> dict:
-    out: dict = {}
-    if "resources" in value:
-        import capo_devops_guru.types.recommendation_related_anomaly_resources
-
-        out["Resources"] = (
-            capo_devops_guru.types.recommendation_related_anomaly_resources.serialize_json(
-                value["resources"]
-            )
-        )
-    if "source_details" in value:
-        import capo_devops_guru.types.related_anomaly_source_details
-
-        out["SourceDetails"] = (
-            capo_devops_guru.types.related_anomaly_source_details.serialize_json(
-                value["source_details"]
-            )
-        )
-    if "anomaly_id" in value:
-        out["AnomalyId"] = value["anomaly_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationRelatedAnomaly:
     out: RecommendationRelatedAnomaly = {}  # type: ignore[typeddict-item]
     if data.get("Resources") is not None:

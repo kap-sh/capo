@@ -18,12 +18,3 @@ def serialize_cbor(value: DeleteExperimentInput) -> dict:
     out: dict = {}
     out["experimentId"] = value["experiment_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteExperimentInput:
-    out: DeleteExperimentInput = {}  # type: ignore[typeddict-item]
-    if data.get("experimentId") is not None:
-        out["experiment_id"] = data["experimentId"]
-    else:
-        out["experiment_id"] = ""
-    return out

@@ -12,9 +12,5 @@ DomainStatusType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainStatusType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> DomainStatusType:
     return cast(DomainStatusType, data)

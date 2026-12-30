@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_personalize.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_personalize.types.arn
     import capo_personalize.types.dataset_export_job_output
@@ -57,45 +55,6 @@ def serialize_aws_json_1_1(value: CreateDatasetExportJobRequest) -> dict:
         import capo_personalize.types.tags
 
         out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetExportJobRequest:
-    out: CreateDatasetExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("datasetArn") is not None:
-        out["dataset_arn"] = data["datasetArn"]
-    else:
-        out["dataset_arn"] = ""
-    if data.get("ingestionMode") is not None:
-        import capo_personalize.types.ingestion_mode
-
-        out["ingestion_mode"] = (
-            capo_personalize.types.ingestion_mode.deserialize_aws_json_1_1(
-                data["ingestionMode"]
-            )
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("jobOutput") is not None:
-        import capo_personalize.types.dataset_export_job_output
-
-        out["job_output"] = (
-            capo_personalize.types.dataset_export_job_output.deserialize_aws_json_1_1(
-                data["jobOutput"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateDatasetExportJobRequest.job_output required")
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
     return out
 
 

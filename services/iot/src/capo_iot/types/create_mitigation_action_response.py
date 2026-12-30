@@ -17,15 +17,6 @@ class CreateMitigationActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMitigationActionResponse) -> dict:
-    out: dict = {}
-    if "action_arn" in value:
-        out["actionArn"] = value["action_arn"]
-    if "action_id" in value:
-        out["actionId"] = value["action_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMitigationActionResponse:
     out: CreateMitigationActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionArn") is not None:

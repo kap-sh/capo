@@ -19,22 +19,6 @@ class Cvss4(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cvss4) -> dict:
-    out: dict = {}
-    out["baseScore"] = (
-        "NaN"
-        if value.get("base_score", 0) != value.get("base_score", 0)
-        else "Infinity"
-        if value.get("base_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("base_score", 0) == float("-inf")
-        else value.get("base_score", 0)
-    )
-    if "scoring_vector" in value:
-        out["scoringVector"] = value["scoring_vector"]
-    return out
-
-
 def deserialize_json(data: dict) -> Cvss4:
     out: Cvss4 = {}  # type: ignore[typeddict-item]
     if data.get("baseScore") is not None:

@@ -35,49 +35,6 @@ class GetOTelEnrichmentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetOTelEnrichmentOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_cloudwatch.types.o_tel_enrichment_status
-
-        out["Status"] = (
-            capo_cloudwatch.types.o_tel_enrichment_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "include_filters" in value:
-        import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
-
-        out["IncludeFilters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_aws_json_1_0(
-                value["include_filters"]
-            )
-        )
-    if "exclude_filters" in value:
-        import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
-
-        out["ExcludeFilters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_aws_json_1_0(
-                value["exclude_filters"]
-            )
-        )
-    if "created_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreatedAt"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["UpdatedAt"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    if "enable_tag_enrichment" in value:
-        out["EnableTagEnrichment"] = value["enable_tag_enrichment"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetOTelEnrichmentOutput:
     out: GetOTelEnrichmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -122,49 +79,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetOTelEnrichmentOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetOTelEnrichmentOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_cloudwatch.types.o_tel_enrichment_status
-
-        capo_cloudwatch.types.o_tel_enrichment_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "include_filters" in value:
-        import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
-
-        capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_query(
-            value["include_filters"], pairs, f"{key_prefix}IncludeFilters"
-        )
-    if "exclude_filters" in value:
-        import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
-
-        capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_query(
-            value["exclude_filters"], pairs, f"{key_prefix}ExcludeFilters"
-        )
-    if "created_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["created_at"], pairs, f"{key_prefix}CreatedAt"
-        )
-    if "updated_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["updated_at"], pairs, f"{key_prefix}UpdatedAt"
-        )
-    if "enable_tag_enrichment" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EnableTagEnrichment",
-                "true" if value["enable_tag_enrichment"] else "false",
-            )
-        )
-
-
 def deserialize_query(el: Element) -> GetOTelEnrichmentOutput:
     out: GetOTelEnrichmentOutput = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
@@ -215,47 +129,6 @@ def deserialize_query(el: Element) -> GetOTelEnrichmentOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetOTelEnrichmentOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_cloudwatch.types.o_tel_enrichment_status
-
-        out["Status"] = capo_cloudwatch.types.o_tel_enrichment_status.serialize_cbor(
-            value["status"]
-        )
-    if "include_filters" in value:
-        import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
-
-        out["IncludeFilters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_cbor(
-                value["include_filters"]
-            )
-        )
-    if "exclude_filters" in value:
-        import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
-
-        out["ExcludeFilters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_cbor(
-                value["exclude_filters"]
-            )
-        )
-    if "created_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreatedAt"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["UpdatedAt"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    if "enable_tag_enrichment" in value:
-        out["EnableTagEnrichment"] = value["enable_tag_enrichment"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetOTelEnrichmentOutput:
     out: GetOTelEnrichmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

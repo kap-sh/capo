@@ -30,18 +30,3 @@ def serialize_json(value: CreateDirectoryRegistrationRequest) -> dict:
 
         out["Tags"] = capo_pca_connector_ad.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDirectoryRegistrationRequest:
-    out: CreateDirectoryRegistrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_pca_connector_ad.types.tags
-
-        out["tags"] = capo_pca_connector_ad.types.tags.deserialize_json(data["Tags"])
-    return out

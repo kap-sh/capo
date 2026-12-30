@@ -21,17 +21,6 @@ class ActiveDirectoryBackupAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActiveDirectoryBackupAttributes) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "active_directory_id" in value:
-        out["ActiveDirectoryId"] = value["active_directory_id"]
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActiveDirectoryBackupAttributes:
     out: ActiveDirectoryBackupAttributes = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

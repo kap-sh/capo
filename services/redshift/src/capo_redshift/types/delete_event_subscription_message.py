@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
 
@@ -22,11 +20,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "subscription_name" in value:
         pairs.append((f"{key_prefix}SubscriptionName", str(value["subscription_name"])))
-
-
-def deserialize_query(el: Element) -> DeleteEventSubscriptionMessage:
-    out: DeleteEventSubscriptionMessage = {}  # type: ignore[typeddict-item]
-    child_subscription_name = el.find("SubscriptionName")
-    if child_subscription_name is not None:
-        out["subscription_name"] = str(child_subscription_name.text or "")
-    return out

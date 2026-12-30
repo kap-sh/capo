@@ -27,16 +27,3 @@ class ListComplianceInquiryQueriesRequest(TypedDict, closed=True):
 def serialize_json(value: ListComplianceInquiryQueriesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListComplianceInquiryQueriesRequest:
-    out: ListComplianceInquiryQueriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("complianceInquiryId") is not None:
-        out["compliance_inquiry_id"] = data["complianceInquiryId"]
-    else:
-        out["compliance_inquiry_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

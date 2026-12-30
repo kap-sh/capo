@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.data_binding_value_filter
     import capo_iotsitewise.types.max_results
@@ -37,25 +35,4 @@ def serialize_json(value: ListComputationModelDataBindingUsagesRequest) -> dict:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListComputationModelDataBindingUsagesRequest:
-    out: ListComputationModelDataBindingUsagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dataBindingValueFilter") is not None:
-        import capo_iotsitewise.types.data_binding_value_filter
-
-        out["data_binding_value_filter"] = (
-            capo_iotsitewise.types.data_binding_value_filter.deserialize_json(
-                data["dataBindingValueFilter"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ListComputationModelDataBindingUsagesRequest.data_binding_value_filter required"
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
     return out

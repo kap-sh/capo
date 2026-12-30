@@ -21,25 +21,6 @@ class TopicPartitionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicPartitionInfo) -> dict:
-    out: dict = {}
-    if "partition" in value:
-        out["partition"] = value["partition"]
-    if "leader" in value:
-        out["leader"] = value["leader"]
-    if "replicas" in value:
-        import capo_kafka.types.__list_of__integer
-
-        out["replicas"] = capo_kafka.types.__list_of__integer.serialize_json(
-            value["replicas"]
-        )
-    if "isr" in value:
-        import capo_kafka.types.__list_of__integer
-
-        out["isr"] = capo_kafka.types.__list_of__integer.serialize_json(value["isr"])
-    return out
-
-
 def deserialize_json(data: dict) -> TopicPartitionInfo:
     out: TopicPartitionInfo = {}  # type: ignore[typeddict-item]
     if data.get("partition") is not None:

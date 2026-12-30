@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#ProgrammingLanguage``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ProgrammingLanguage: TypeAlias = Literal[
     "python",
@@ -12,7 +12,3 @@ ProgrammingLanguage: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ProgrammingLanguage) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ProgrammingLanguage:
-    return cast(ProgrammingLanguage, data)

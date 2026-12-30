@@ -37,31 +37,3 @@ def serialize_aws_json_1_0(value: AwsSubmission) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AwsSubmission:
-    out: AwsSubmission = {}  # type: ignore[typeddict-item]
-    if data.get("InvolvementType") is not None:
-        import capo_partnercentral_selling.types.sales_involvement_type
-
-        out["involvement_type"] = (
-            capo_partnercentral_selling.types.sales_involvement_type.deserialize_aws_json_1_0(
-                data["InvolvementType"]
-            )
-        )
-    else:
-        import typing
-
-        out["involvement_type"] = typing.cast(
-            "capo_partnercentral_selling.types.sales_involvement_type.SalesInvolvementType",
-            "",
-        )
-    if data.get("Visibility") is not None:
-        import capo_partnercentral_selling.types.visibility
-
-        out["visibility"] = (
-            capo_partnercentral_selling.types.visibility.deserialize_aws_json_1_0(
-                data["Visibility"]
-            )
-        )
-    return out

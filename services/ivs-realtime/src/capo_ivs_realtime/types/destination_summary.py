@@ -22,23 +22,6 @@ class DestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["state"] = value["state"]
-    if "start_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["startTime"] = capo_ivs_realtime.types.time.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["endTime"] = capo_ivs_realtime.types.time.serialize_json(value["end_time"])
-    return out
-
-
 def deserialize_json(data: dict) -> DestinationSummary:
     out: DestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

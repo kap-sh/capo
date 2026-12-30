@@ -11,15 +11,6 @@ UnprocessedAccounts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedAccounts) -> list:
-    import capo_guardduty.types.unprocessed_account
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.unprocessed_account.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UnprocessedAccounts:
     import capo_guardduty.types.unprocessed_account
 

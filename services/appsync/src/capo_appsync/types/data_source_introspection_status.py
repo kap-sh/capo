@@ -10,9 +10,5 @@ DataSourceIntrospectionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceIntrospectionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DataSourceIntrospectionStatus:
     return cast(DataSourceIntrospectionStatus, data)

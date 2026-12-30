@@ -21,24 +21,6 @@ class DefaultClusterParameters(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DefaultClusterParameters, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "parameter_group_family" in value:
-        pairs.append(
-            (f"{key_prefix}ParameterGroupFamily", str(value["parameter_group_family"]))
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "parameters" in value:
-        import capo_redshift.types.parameters_list
-
-        capo_redshift.types.parameters_list.serialize_query(
-            value["parameters"], pairs, f"{key_prefix}Parameters"
-        )
-
-
 def deserialize_query(el: Element) -> DefaultClusterParameters:
     out: DefaultClusterParameters = {}  # type: ignore[typeddict-item]
     child_parameter_group_family = el.find("ParameterGroupFamily")

@@ -24,21 +24,6 @@ def serialize_aws_json_1_0(value: BatchIsAuthorizedInputList) -> list:
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> BatchIsAuthorizedInputList:
-    import capo_verifiedpermissions.types.batch_is_authorized_input_item
-
-    out: BatchIsAuthorizedInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_verifiedpermissions.types.batch_is_authorized_input_item.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: BatchIsAuthorizedInputList) -> list[Any]:
     import capo_verifiedpermissions.types.batch_is_authorized_input_item
 

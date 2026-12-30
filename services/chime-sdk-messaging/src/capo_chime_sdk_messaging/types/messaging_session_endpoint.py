@@ -14,13 +14,6 @@ class MessagingSessionEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessagingSessionEndpoint) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> MessagingSessionEndpoint:
     out: MessagingSessionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

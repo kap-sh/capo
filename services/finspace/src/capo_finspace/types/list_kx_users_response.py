@@ -17,17 +17,6 @@ class ListKxUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKxUsersResponse) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_finspace.types.kx_user_list
-
-        out["users"] = capo_finspace.types.kx_user_list.serialize_json(value["users"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListKxUsersResponse:
     out: ListKxUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("users") is not None:

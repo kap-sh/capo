@@ -16,19 +16,6 @@ class OptimizerStepResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptimizerStepResult) -> dict:
-    out: dict = {}
-    if "metrics" in value:
-        import capo_sagemakertrainingsessionruntime.types.metrics_map
-
-        out["metrics"] = (
-            capo_sagemakertrainingsessionruntime.types.metrics_map.serialize_json(
-                value["metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OptimizerStepResult:
     out: OptimizerStepResult = {}  # type: ignore[typeddict-item]
     if data.get("metrics") is not None:

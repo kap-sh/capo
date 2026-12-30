@@ -22,22 +22,6 @@ class DescribeCustomKeyStoresResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCustomKeyStoresResponse) -> dict:
-    out: dict = {}
-    if "custom_key_stores" in value:
-        import capo_kms.types.custom_key_stores_list
-
-        out["CustomKeyStores"] = (
-            capo_kms.types.custom_key_stores_list.serialize_aws_json_1_1(
-                value["custom_key_stores"]
-            )
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    out["Truncated"] = value.get("truncated", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCustomKeyStoresResponse:
     out: DescribeCustomKeyStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomKeyStores") is not None:

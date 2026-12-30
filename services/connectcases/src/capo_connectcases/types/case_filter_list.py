@@ -16,14 +16,3 @@ def serialize_json(value: CaseFilterList) -> list:
     for item in value:
         out.append(capo_connectcases.types.case_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> CaseFilterList:
-    import capo_connectcases.types.case_filter
-
-    out: CaseFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connectcases.types.case_filter.deserialize_json(item))
-    return out

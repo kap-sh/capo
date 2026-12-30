@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DeletePullThroughCacheRuleRequest) -> dict:
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeletePullThroughCacheRuleRequest:
-    out: DeletePullThroughCacheRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ecrRepositoryPrefix") is not None:
-        out["ecr_repository_prefix"] = data["ecrRepositoryPrefix"]
-    else:
-        out["ecr_repository_prefix"] = ""
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    return out

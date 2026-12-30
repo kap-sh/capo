@@ -22,14 +22,6 @@ class ReEncryptDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReEncryptDataOutput) -> dict:
-    out: dict = {}
-    out["KeyArn"] = value["key_arn"]
-    out["KeyCheckValue"] = value["key_check_value"]
-    out["CipherText"] = value["cipher_text"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReEncryptDataOutput:
     out: ReEncryptDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:

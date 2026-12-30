@@ -58,47 +58,6 @@ def serialize_json(value: UpdateSolNetworkInstanceInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateSolNetworkInstanceInput:
-    out: UpdateSolNetworkInstanceInput = {}  # type: ignore[typeddict-item]
-    if data.get("nsInstanceId") is not None:
-        out["ns_instance_id"] = data["nsInstanceId"]
-    else:
-        out["ns_instance_id"] = ""
-    if data.get("updateType") is not None:
-        import capo_tnb.types.update_sol_network_type
-
-        out["update_type"] = capo_tnb.types.update_sol_network_type.deserialize_json(
-            data["updateType"]
-        )
-    else:
-        import typing
-
-        out["update_type"] = typing.cast(
-            "capo_tnb.types.update_sol_network_type.UpdateSolNetworkType", ""
-        )
-    if data.get("modifyVnfInfoData") is not None:
-        import capo_tnb.types.update_sol_network_modify
-
-        out["modify_vnf_info_data"] = (
-            capo_tnb.types.update_sol_network_modify.deserialize_json(
-                data["modifyVnfInfoData"]
-            )
-        )
-    if data.get("updateNs") is not None:
-        import capo_tnb.types.update_sol_network_service_data
-
-        out["update_ns"] = (
-            capo_tnb.types.update_sol_network_service_data.deserialize_json(
-                data["updateNs"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_tnb.types.tag_map
-
-        out["tags"] = capo_tnb.types.tag_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: UpdateSolNetworkInstanceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

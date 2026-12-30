@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeSchemaRequest) -> dict:
     out: dict = {}
     out["schemaArn"] = value["schema_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSchemaRequest:
-    out: DescribeSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("schemaArn") is not None:
-        out["schema_arn"] = data["schemaArn"]
-    else:
-        out["schema_arn"] = ""
-    return out

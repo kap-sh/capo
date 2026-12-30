@@ -19,21 +19,6 @@ class ListProvisionedModelThroughputsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProvisionedModelThroughputsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "provisioned_model_summaries" in value:
-        import capo_bedrock.types.provisioned_model_summaries
-
-        out["provisionedModelSummaries"] = (
-            capo_bedrock.types.provisioned_model_summaries.serialize_json(
-                value["provisioned_model_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListProvisionedModelThroughputsResponse:
     out: ListProvisionedModelThroughputsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

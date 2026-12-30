@@ -31,42 +31,6 @@ class GetDeliverabilityDashboardOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeliverabilityDashboardOptionsResponse) -> dict:
-    out: dict = {}
-    out["DashboardEnabled"] = value.get("dashboard_enabled", False)
-    if "subscription_expiry_date" in value:
-        import capo_sesv2.types.timestamp
-
-        out["SubscriptionExpiryDate"] = capo_sesv2.types.timestamp.serialize_json(
-            value["subscription_expiry_date"]
-        )
-    if "account_status" in value:
-        import capo_sesv2.types.deliverability_dashboard_account_status
-
-        out["AccountStatus"] = (
-            capo_sesv2.types.deliverability_dashboard_account_status.serialize_json(
-                value["account_status"]
-            )
-        )
-    if "active_subscribed_domains" in value:
-        import capo_sesv2.types.domain_deliverability_tracking_options
-
-        out["ActiveSubscribedDomains"] = (
-            capo_sesv2.types.domain_deliverability_tracking_options.serialize_json(
-                value["active_subscribed_domains"]
-            )
-        )
-    if "pending_expiration_subscribed_domains" in value:
-        import capo_sesv2.types.domain_deliverability_tracking_options
-
-        out["PendingExpirationSubscribedDomains"] = (
-            capo_sesv2.types.domain_deliverability_tracking_options.serialize_json(
-                value["pending_expiration_subscribed_domains"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDeliverabilityDashboardOptionsResponse:
     out: GetDeliverabilityDashboardOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardEnabled") is not None:

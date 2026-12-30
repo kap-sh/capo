@@ -21,25 +21,6 @@ class GetChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelResponse) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.channel_state
-
-    out["state"] = capo_s3tables.types.channel_state.serialize_json(value["state"])
-    out["approximateNumberOfBufferedRows"] = value[
-        "approximate_number_of_buffered_rows"
-    ]
-    if "error_code" in value:
-        import capo_s3tables.types.channel_error_code
-
-        out["errorCode"] = capo_s3tables.types.channel_error_code.serialize_json(
-            value["error_code"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetChannelResponse:
     out: GetChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

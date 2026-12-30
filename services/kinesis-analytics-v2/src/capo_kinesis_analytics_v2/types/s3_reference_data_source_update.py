@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: S3ReferenceDataSourceUpdate) -> dict:
     if "file_key_update" in value:
         out["FileKeyUpdate"] = value["file_key_update"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> S3ReferenceDataSourceUpdate:
-    out: S3ReferenceDataSourceUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("BucketARNUpdate") is not None:
-        out["bucket_arn_update"] = data["BucketARNUpdate"]
-    if data.get("FileKeyUpdate") is not None:
-        out["file_key_update"] = data["FileKeyUpdate"]
-    return out

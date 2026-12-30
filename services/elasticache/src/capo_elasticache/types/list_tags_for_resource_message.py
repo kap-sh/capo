@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.string
 
@@ -22,11 +20,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "resource_name" in value:
         pairs.append((f"{key_prefix}ResourceName", str(value["resource_name"])))
-
-
-def deserialize_query(el: Element) -> ListTagsForResourceMessage:
-    out: ListTagsForResourceMessage = {}  # type: ignore[typeddict-item]
-    child_resource_name = el.find("ResourceName")
-    if child_resource_name is not None:
-        out["resource_name"] = str(child_resource_name.text or "")
-    return out

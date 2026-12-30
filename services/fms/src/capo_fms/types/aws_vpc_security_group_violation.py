@@ -27,29 +27,6 @@ class AwsVPCSecurityGroupViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AwsVPCSecurityGroupViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "violation_target_description" in value:
-        out["ViolationTargetDescription"] = value["violation_target_description"]
-    if "partial_matches" in value:
-        import capo_fms.types.partial_matches
-
-        out["PartialMatches"] = capo_fms.types.partial_matches.serialize_aws_json_1_1(
-            value["partial_matches"]
-        )
-    if "possible_security_group_remediation_actions" in value:
-        import capo_fms.types.security_group_remediation_actions
-
-        out["PossibleSecurityGroupRemediationActions"] = (
-            capo_fms.types.security_group_remediation_actions.serialize_aws_json_1_1(
-                value["possible_security_group_remediation_actions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AwsVPCSecurityGroupViolation:
     out: AwsVPCSecurityGroupViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
@@ -76,29 +53,6 @@ def deserialize_aws_json_1_1(data: dict) -> AwsVPCSecurityGroupViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AwsVPCSecurityGroupViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "violation_target_description" in value:
-        out["ViolationTargetDescription"] = value["violation_target_description"]
-    if "partial_matches" in value:
-        import capo_fms.types.partial_matches
-
-        out["PartialMatches"] = capo_fms.types.partial_matches.serialize_cbor(
-            value["partial_matches"]
-        )
-    if "possible_security_group_remediation_actions" in value:
-        import capo_fms.types.security_group_remediation_actions
-
-        out["PossibleSecurityGroupRemediationActions"] = (
-            capo_fms.types.security_group_remediation_actions.serialize_cbor(
-                value["possible_security_group_remediation_actions"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AwsVPCSecurityGroupViolation:
     out: AwsVPCSecurityGroupViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:

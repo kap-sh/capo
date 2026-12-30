@@ -19,21 +19,6 @@ class ListControlDomainInsightsByAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListControlDomainInsightsByAssessmentResponse) -> dict:
-    out: dict = {}
-    if "control_domain_insights" in value:
-        import capo_auditmanager.types.control_domain_insights_list
-
-        out["controlDomainInsights"] = (
-            capo_auditmanager.types.control_domain_insights_list.serialize_json(
-                value["control_domain_insights"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListControlDomainInsightsByAssessmentResponse:
     out: ListControlDomainInsightsByAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("controlDomainInsights") is not None:

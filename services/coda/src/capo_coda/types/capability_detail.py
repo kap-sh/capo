@@ -50,57 +50,6 @@ class CapabilityDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilityDetail) -> dict:
-    out: dict = {}
-    out["CapabilityArn"] = value["capability_arn"]
-    import capo_coda.types.owner_type
-
-    out["OwnerType"] = capo_coda.types.owner_type.serialize_aws_json_1_0(
-        value["owner_type"]
-    )
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_coda.types.capability_type
-
-    out["Type"] = capo_coda.types.capability_type.serialize_aws_json_1_0(value["type"])
-    if "default_role_name" in value:
-        out["DefaultRoleName"] = value["default_role_name"]
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    if "managed_policy_arns" in value:
-        import capo_coda.types.managed_policy_arn_list
-
-        out["ManagedPolicyArns"] = (
-            capo_coda.types.managed_policy_arn_list.serialize_aws_json_1_0(
-                value["managed_policy_arns"]
-            )
-        )
-    if "policy_document" in value:
-        out["PolicyDocument"] = value["policy_document"]
-    if "parameter_definitions" in value:
-        import capo_coda.types.capability_parameter_definition_list
-
-        out["ParameterDefinitions"] = (
-            capo_coda.types.capability_parameter_definition_list.serialize_aws_json_1_0(
-                value["parameter_definitions"]
-            )
-        )
-    if "tags" in value:
-        import capo_coda.types.tag_map
-
-        out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CapabilityDetail:
     out: CapabilityDetail = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityArn") is not None:

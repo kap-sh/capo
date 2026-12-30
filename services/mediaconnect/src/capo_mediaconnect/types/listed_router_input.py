@@ -58,62 +58,6 @@ class ListedRouterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListedRouterInput) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    import capo_mediaconnect.types.router_input_type
-
-    out["inputType"] = capo_mediaconnect.types.router_input_type.serialize_json(
-        value["input_type"]
-    )
-    import capo_mediaconnect.types.router_input_state
-
-    out["state"] = capo_mediaconnect.types.router_input_state.serialize_json(
-        value["state"]
-    )
-    out["routedOutputs"] = value["routed_outputs"]
-    out["regionName"] = value["region_name"]
-    out["availabilityZone"] = value["availability_zone"]
-    out["maximumBitrate"] = value["maximum_bitrate"]
-    import capo_mediaconnect.types.routing_scope
-
-    out["routingScope"] = capo_mediaconnect.types.routing_scope.serialize_json(
-        value["routing_scope"]
-    )
-    import capo_mediaconnect._protocol.serialize
-
-    out["createdAt"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_mediaconnect._protocol.serialize
-
-    out["updatedAt"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    out["messageCount"] = value["message_count"]
-    if "network_interface_arn" in value:
-        out["networkInterfaceArn"] = value["network_interface_arn"]
-    if "maintenance_schedule_type" in value:
-        import capo_mediaconnect.types.maintenance_schedule_type
-
-        out["maintenanceScheduleType"] = (
-            capo_mediaconnect.types.maintenance_schedule_type.serialize_json(
-                value["maintenance_schedule_type"]
-            )
-        )
-    if "maintenance_schedule" in value:
-        import capo_mediaconnect.types.maintenance_schedule
-
-        out["maintenanceSchedule"] = (
-            capo_mediaconnect.types.maintenance_schedule.serialize_json(
-                value["maintenance_schedule"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListedRouterInput:
     out: ListedRouterInput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

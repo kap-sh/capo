@@ -22,26 +22,6 @@ class CopyImageSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyImageSetResponse) -> dict:
-    out: dict = {}
-    out["datastoreId"] = value["datastore_id"]
-    import capo_medical_imaging.types.copy_source_image_set_properties
-
-    out["sourceImageSetProperties"] = (
-        capo_medical_imaging.types.copy_source_image_set_properties.serialize_json(
-            value["source_image_set_properties"]
-        )
-    )
-    import capo_medical_imaging.types.copy_destination_image_set_properties
-
-    out["destinationImageSetProperties"] = (
-        capo_medical_imaging.types.copy_destination_image_set_properties.serialize_json(
-            value["destination_image_set_properties"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CopyImageSetResponse:
     out: CopyImageSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:

@@ -11,19 +11,6 @@ AggregateComplianceCountList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateComplianceCountList) -> list:
-    import capo_config_service.types.aggregate_compliance_count
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_config_service.types.aggregate_compliance_count.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AggregateComplianceCountList:
     import capo_config_service.types.aggregate_compliance_count
 

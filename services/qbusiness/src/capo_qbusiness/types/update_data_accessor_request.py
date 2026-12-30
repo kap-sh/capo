@@ -54,39 +54,6 @@ def serialize_json(value: UpdateDataAccessorRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDataAccessorRequest:
-    out: UpdateDataAccessorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("dataAccessorId") is not None:
-        out["data_accessor_id"] = data["dataAccessorId"]
-    else:
-        out["data_accessor_id"] = ""
-    if data.get("actionConfigurations") is not None:
-        import capo_qbusiness.types.action_configuration_list
-
-        out["action_configurations"] = (
-            capo_qbusiness.types.action_configuration_list.deserialize_json(
-                data["actionConfigurations"]
-            )
-        )
-    else:
-        out["action_configurations"] = []
-    if data.get("authenticationDetail") is not None:
-        import capo_qbusiness.types.data_accessor_authentication_detail
-
-        out["authentication_detail"] = (
-            capo_qbusiness.types.data_accessor_authentication_detail.deserialize_json(
-                data["authenticationDetail"]
-            )
-        )
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    return out
-
-
 def redact_sensitive(value: UpdateDataAccessorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

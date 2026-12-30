@@ -23,21 +23,6 @@ class ListMetricDataQueryDefinitionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMetricDataQueryDefinitionsOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_cloudwatch.types.metric_data_query_definition_summaries
-
-        out["Items"] = (
-            capo_cloudwatch.types.metric_data_query_definition_summaries.serialize_aws_json_1_0(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListMetricDataQueryDefinitionsOutput:
     out: ListMetricDataQueryDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
@@ -54,22 +39,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListMetricDataQueryDefinitionsOutput
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListMetricDataQueryDefinitionsOutput,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "items" in value:
-        import capo_cloudwatch.types.metric_data_query_definition_summaries
-
-        capo_cloudwatch.types.metric_data_query_definition_summaries.serialize_query(
-            value["items"], pairs, f"{key_prefix}Items"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> ListMetricDataQueryDefinitionsOutput:
     out: ListMetricDataQueryDefinitionsOutput = {}  # type: ignore[typeddict-item]
     child_items = el.find("Items")
@@ -88,21 +57,6 @@ def deserialize_query(el: Element) -> ListMetricDataQueryDefinitionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMetricDataQueryDefinitionsOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_cloudwatch.types.metric_data_query_definition_summaries
-
-        out["Items"] = (
-            capo_cloudwatch.types.metric_data_query_definition_summaries.serialize_cbor(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListMetricDataQueryDefinitionsOutput:
     out: ListMetricDataQueryDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

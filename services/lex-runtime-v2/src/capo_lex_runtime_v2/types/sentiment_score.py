@@ -20,47 +20,6 @@ class SentimentScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SentimentScore) -> dict:
-    out: dict = {}
-    out["positive"] = (
-        "NaN"
-        if value.get("positive", 0) != value.get("positive", 0)
-        else "Infinity"
-        if value.get("positive", 0) == float("inf")
-        else "-Infinity"
-        if value.get("positive", 0) == float("-inf")
-        else value.get("positive", 0)
-    )
-    out["negative"] = (
-        "NaN"
-        if value.get("negative", 0) != value.get("negative", 0)
-        else "Infinity"
-        if value.get("negative", 0) == float("inf")
-        else "-Infinity"
-        if value.get("negative", 0) == float("-inf")
-        else value.get("negative", 0)
-    )
-    out["neutral"] = (
-        "NaN"
-        if value.get("neutral", 0) != value.get("neutral", 0)
-        else "Infinity"
-        if value.get("neutral", 0) == float("inf")
-        else "-Infinity"
-        if value.get("neutral", 0) == float("-inf")
-        else value.get("neutral", 0)
-    )
-    out["mixed"] = (
-        "NaN"
-        if value.get("mixed", 0) != value.get("mixed", 0)
-        else "Infinity"
-        if value.get("mixed", 0) == float("inf")
-        else "-Infinity"
-        if value.get("mixed", 0) == float("-inf")
-        else value.get("mixed", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SentimentScore:
     out: SentimentScore = {}  # type: ignore[typeddict-item]
     if data.get("positive") is not None:

@@ -37,24 +37,3 @@ def serialize_json(value: AttributeAndCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AttributeAndCondition:
-    out: AttributeAndCondition = {}  # type: ignore[typeddict-item]
-    if data.get("TagConditions") is not None:
-        import capo_connect.types.tag_and_condition_list
-
-        out["tag_conditions"] = (
-            capo_connect.types.tag_and_condition_list.deserialize_json(
-                data["TagConditions"]
-            )
-        )
-    if data.get("HierarchyGroupCondition") is not None:
-        import capo_connect.types.hierarchy_group_condition
-
-        out["hierarchy_group_condition"] = (
-            capo_connect.types.hierarchy_group_condition.deserialize_json(
-                data["HierarchyGroupCondition"]
-            )
-        )
-    return out

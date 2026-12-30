@@ -11,17 +11,6 @@ ProfileTemplateQuestionChoices: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileTemplateQuestionChoices) -> list:
-    import capo_wellarchitected.types.profile_template_choice
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_wellarchitected.types.profile_template_choice.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProfileTemplateQuestionChoices:
     import capo_wellarchitected.types.profile_template_choice
 

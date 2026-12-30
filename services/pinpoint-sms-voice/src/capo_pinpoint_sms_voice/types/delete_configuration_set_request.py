@@ -17,12 +17,3 @@ class DeleteConfigurationSetRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteConfigurationSetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteConfigurationSetRequest:
-    out: DeleteConfigurationSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    return out

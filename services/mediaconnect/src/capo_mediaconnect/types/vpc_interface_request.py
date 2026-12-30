@@ -65,38 +65,3 @@ def serialize_json(value: VpcInterfaceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> VpcInterfaceRequest:
-    out: VpcInterfaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("networkInterfaceType") is not None:
-        import capo_mediaconnect.types.network_interface_type
-
-        out["network_interface_type"] = (
-            capo_mediaconnect.types.network_interface_type.deserialize_json(
-                data["networkInterfaceType"]
-            )
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("securityGroupIds") is not None:
-        import capo_mediaconnect.types.__list_of_string
-
-        out["security_group_ids"] = (
-            capo_mediaconnect.types.__list_of_string.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    if data.get("subnetId") is not None:
-        out["subnet_id"] = data["subnetId"]
-    if data.get("vpcInterfaceTags") is not None:
-        import capo_mediaconnect.types.__map_of_string
-
-        out["vpc_interface_tags"] = (
-            capo_mediaconnect.types.__map_of_string.deserialize_json(
-                data["vpcInterfaceTags"]
-            )
-        )
-    return out

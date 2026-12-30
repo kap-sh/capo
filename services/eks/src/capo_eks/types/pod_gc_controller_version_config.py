@@ -16,19 +16,6 @@ class PodGcControllerVersionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PodGcControllerVersionConfig) -> dict:
-    out: dict = {}
-    if "terminated_pod_gc_threshold" in value:
-        import capo_eks.types.integer_parameter_config
-
-        out["terminatedPodGcThreshold"] = (
-            capo_eks.types.integer_parameter_config.serialize_json(
-                value["terminated_pod_gc_threshold"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PodGcControllerVersionConfig:
     out: PodGcControllerVersionConfig = {}  # type: ignore[typeddict-item]
     if data.get("terminatedPodGcThreshold") is not None:

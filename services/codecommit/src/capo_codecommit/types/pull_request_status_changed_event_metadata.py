@@ -16,19 +16,6 @@ class PullRequestStatusChangedEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PullRequestStatusChangedEventMetadata) -> dict:
-    out: dict = {}
-    if "pull_request_status" in value:
-        import capo_codecommit.types.pull_request_status_enum
-
-        out["pullRequestStatus"] = (
-            capo_codecommit.types.pull_request_status_enum.serialize_aws_json_1_1(
-                value["pull_request_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PullRequestStatusChangedEventMetadata:
     out: PullRequestStatusChangedEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestStatus") is not None:

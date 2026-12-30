@@ -23,18 +23,6 @@ class CreateProvisioningTemplateVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProvisioningTemplateVersionResponse) -> dict:
-    out: dict = {}
-    if "template_arn" in value:
-        out["templateArn"] = value["template_arn"]
-    if "template_name" in value:
-        out["templateName"] = value["template_name"]
-    if "version_id" in value:
-        out["versionId"] = value["version_id"]
-    out["isDefaultVersion"] = value.get("is_default_version", False)
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProvisioningTemplateVersionResponse:
     out: CreateProvisioningTemplateVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateArn") is not None:

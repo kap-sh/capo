@@ -11,19 +11,6 @@ ListImportFileTaskInformation: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportFileTaskInformation) -> list:
-    import capo_migrationhubstrategy.types.import_file_task_information
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_migrationhubstrategy.types.import_file_task_information.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ListImportFileTaskInformation:
     import capo_migrationhubstrategy.types.import_file_task_information
 

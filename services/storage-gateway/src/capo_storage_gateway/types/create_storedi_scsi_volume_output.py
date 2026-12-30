@@ -20,16 +20,6 @@ class CreateStorediSCSIVolumeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStorediSCSIVolumeOutput) -> dict:
-    out: dict = {}
-    if "volume_arn" in value:
-        out["VolumeARN"] = value["volume_arn"]
-    out["VolumeSizeInBytes"] = value.get("volume_size_in_bytes", 0)
-    if "target_arn" in value:
-        out["TargetARN"] = value["target_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateStorediSCSIVolumeOutput:
     out: CreateStorediSCSIVolumeOutput = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:

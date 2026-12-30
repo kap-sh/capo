@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeNotebookExecutionInput) -> dict:
     if "notebook_execution_id" in value:
         out["NotebookExecutionId"] = value["notebook_execution_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookExecutionInput:
-    out: DescribeNotebookExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("NotebookExecutionId") is not None:
-        out["notebook_execution_id"] = data["NotebookExecutionId"]
-    return out

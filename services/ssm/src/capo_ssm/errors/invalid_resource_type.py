@@ -11,11 +11,6 @@ class InvalidResourceType_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidResourceType_) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidResourceType_:
     out: InvalidResourceType_ = {}  # type: ignore[typeddict-item]
     return out

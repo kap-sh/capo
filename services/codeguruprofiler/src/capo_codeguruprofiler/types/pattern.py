@@ -28,40 +28,6 @@ class Pattern(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Pattern) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "resolution_steps" in value:
-        out["resolutionSteps"] = value["resolution_steps"]
-    if "target_frames" in value:
-        import capo_codeguruprofiler.types.target_frames
-
-        out["targetFrames"] = capo_codeguruprofiler.types.target_frames.serialize_json(
-            value["target_frames"]
-        )
-    out["thresholdPercent"] = (
-        "NaN"
-        if value.get("threshold_percent", 0) != value.get("threshold_percent", 0)
-        else "Infinity"
-        if value.get("threshold_percent", 0) == float("inf")
-        else "-Infinity"
-        if value.get("threshold_percent", 0) == float("-inf")
-        else value.get("threshold_percent", 0)
-    )
-    if "counters_to_aggregate" in value:
-        import capo_codeguruprofiler.types.strings
-
-        out["countersToAggregate"] = capo_codeguruprofiler.types.strings.serialize_json(
-            value["counters_to_aggregate"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Pattern:
     out: Pattern = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

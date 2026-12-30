@@ -33,35 +33,6 @@ class DataIntegrationAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationAssociationSummary) -> dict:
-    out: dict = {}
-    if "data_integration_association_arn" in value:
-        out["DataIntegrationAssociationArn"] = value["data_integration_association_arn"]
-    if "data_integration_arn" in value:
-        out["DataIntegrationArn"] = value["data_integration_arn"]
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "destination_uri" in value:
-        out["DestinationURI"] = value["destination_uri"]
-    if "last_execution_status" in value:
-        import capo_appintegrations.types.last_execution_status
-
-        out["LastExecutionStatus"] = (
-            capo_appintegrations.types.last_execution_status.serialize_json(
-                value["last_execution_status"]
-            )
-        )
-    if "execution_configuration" in value:
-        import capo_appintegrations.types.execution_configuration
-
-        out["ExecutionConfiguration"] = (
-            capo_appintegrations.types.execution_configuration.serialize_json(
-                value["execution_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataIntegrationAssociationSummary:
     out: DataIntegrationAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("DataIntegrationAssociationArn") is not None:

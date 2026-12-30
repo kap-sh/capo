@@ -11,15 +11,6 @@ DataTableSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableSummaryList) -> list:
-    import capo_connect.types.data_table_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.data_table_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataTableSummaryList:
     import capo_connect.types.data_table_summary
 

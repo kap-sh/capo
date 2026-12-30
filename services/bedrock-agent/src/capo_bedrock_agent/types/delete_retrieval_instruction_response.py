@@ -26,15 +26,6 @@ class DeleteRetrievalInstructionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRetrievalInstructionResponse) -> dict:
-    out: dict = {}
-    out["retrievalInstructionId"] = value["retrieval_instruction_id"]
-    out["retrievalInstructionArn"] = value["retrieval_instruction_arn"]
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteRetrievalInstructionResponse:
     out: DeleteRetrievalInstructionResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievalInstructionId") is not None:

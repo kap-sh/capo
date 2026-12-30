@@ -50,16 +50,3 @@ def serialize_json(value: StatisticSet) -> dict:
             else value["maximum"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StatisticSet:
-    out: StatisticSet = {}  # type: ignore[typeddict-item]
-    if data.get("SampleCount") is not None:
-        out["sample_count"] = data["SampleCount"]
-    if data.get("Sum") is not None:
-        out["sum"] = float(data["Sum"])
-    if data.get("Minimum") is not None:
-        out["minimum"] = float(data["Minimum"])
-    if data.get("Maximum") is not None:
-        out["maximum"] = float(data["Maximum"])
-    return out

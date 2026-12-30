@@ -15,7 +15,3 @@ def serialize_json(value: ContactAttributeDateValue) -> float:
         else value.replace(tzinfo=datetime.timezone.utc)
     )
     return value.timestamp()
-
-
-def deserialize_json(data: float) -> ContactAttributeDateValue:
-    return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

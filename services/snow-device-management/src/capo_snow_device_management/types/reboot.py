@@ -11,8 +11,3 @@ class Reboot(TypedDict, closed=True):
 def serialize_json(value: Reboot) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> Reboot:
-    out: Reboot = {}  # type: ignore[typeddict-item]
-    return out

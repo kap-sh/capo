@@ -18,20 +18,6 @@ class CreateIpamPrefixListResolverResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateIpamPrefixListResolverResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_prefix_list_resolver" in value:
-        import capo_ec2.types.ipam_prefix_list_resolver
-
-        capo_ec2.types.ipam_prefix_list_resolver.serialize_ec2_query(
-            value["ipam_prefix_list_resolver"],
-            pairs,
-            f"{key_prefix}IpamPrefixListResolver",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateIpamPrefixListResolverResult:
     out: CreateIpamPrefixListResolverResult = {}  # type: ignore[typeddict-item]
     child_ipam_prefix_list_resolver = el.find("ipamPrefixListResolver")

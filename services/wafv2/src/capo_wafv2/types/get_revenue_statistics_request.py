@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_wafv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_wafv2.types.currency
     import capo_wafv2.types.group_by_type
@@ -96,80 +94,5 @@ def serialize_aws_json_1_1(value: GetRevenueStatisticsRequest) -> dict:
 
         out["SortOrder"] = capo_wafv2.types.sort_order.serialize_aws_json_1_1(
             value["sort_order"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRevenueStatisticsRequest:
-    out: GetRevenueStatisticsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StatisticType") is not None:
-        import capo_wafv2.types.ranking_statistic_type
-
-        out["statistic_type"] = (
-            capo_wafv2.types.ranking_statistic_type.deserialize_aws_json_1_1(
-                data["StatisticType"]
-            )
-        )
-    else:
-        import typing
-
-        out["statistic_type"] = typing.cast(
-            "capo_wafv2.types.ranking_statistic_type.RankingStatisticType", ""
-        )
-    if data.get("TimeWindow") is not None:
-        import capo_wafv2.types.time_window
-
-        out["time_window"] = capo_wafv2.types.time_window.deserialize_aws_json_1_1(
-            data["TimeWindow"]
-        )
-    else:
-        raise DeserializationError("GetRevenueStatisticsRequest.time_window required")
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("Currency") is not None:
-        import capo_wafv2.types.currency
-
-        out["currency"] = capo_wafv2.types.currency.deserialize_aws_json_1_1(
-            data["Currency"]
-        )
-    else:
-        import typing
-
-        out["currency"] = typing.cast("capo_wafv2.types.currency.Currency", "")
-    if data.get("GroupBy") is not None:
-        import capo_wafv2.types.group_by_type
-
-        out["group_by"] = capo_wafv2.types.group_by_type.deserialize_aws_json_1_1(
-            data["GroupBy"]
-        )
-    if data.get("Filters") is not None:
-        import capo_wafv2.types.monetization_filter_list
-
-        out["filters"] = (
-            capo_wafv2.types.monetization_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("NextMarker") is not None:
-        out["next_marker"] = data["NextMarker"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("SortBy") is not None:
-        import capo_wafv2.types.ranking_sort_by
-
-        out["sort_by"] = capo_wafv2.types.ranking_sort_by.deserialize_aws_json_1_1(
-            data["SortBy"]
-        )
-    if data.get("SortOrder") is not None:
-        import capo_wafv2.types.sort_order
-
-        out["sort_order"] = capo_wafv2.types.sort_order.deserialize_aws_json_1_1(
-            data["SortOrder"]
         )
     return out

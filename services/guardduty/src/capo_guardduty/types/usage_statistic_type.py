@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.guardduty#UsageStatisticType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UsageStatisticType: TypeAlias = Literal[
     "SUM_BY_ACCOUNT",
@@ -15,7 +15,3 @@ UsageStatisticType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UsageStatisticType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UsageStatisticType:
-    return cast(UsageStatisticType, data)

@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: StopAutomationExecutionRequest) -> dict:
 
         out["Type"] = capo_ssm.types.stop_type.serialize_aws_json_1_1(value["type"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopAutomationExecutionRequest:
-    out: StopAutomationExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutomationExecutionId") is not None:
-        out["automation_execution_id"] = data["AutomationExecutionId"]
-    else:
-        out["automation_execution_id"] = ""
-    if data.get("Type") is not None:
-        import capo_ssm.types.stop_type
-
-        out["type"] = capo_ssm.types.stop_type.deserialize_aws_json_1_1(data["Type"])
-    return out

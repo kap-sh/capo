@@ -59,34 +59,3 @@ def serialize_json(value: SamplingParams) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SamplingParams:
-    out: SamplingParams = {}  # type: ignore[typeddict-item]
-    if data.get("maxTokens") is not None:
-        out["max_tokens"] = data["maxTokens"]
-    else:
-        out["max_tokens"] = 0
-    if data.get("temperature") is not None:
-        out["temperature"] = float(data["temperature"])
-    else:
-        out["temperature"] = 1
-    if data.get("topK") is not None:
-        out["top_k"] = data["topK"]
-    else:
-        out["top_k"] = -1
-    if data.get("topP") is not None:
-        out["top_p"] = float(data["topP"])
-    else:
-        out["top_p"] = 1
-    if data.get("seed") is not None:
-        out["seed"] = data["seed"]
-    if data.get("stop") is not None:
-        import capo_sagemakertrainingsessionruntime.types.stop_sequence_list
-
-        out["stop"] = (
-            capo_sagemakertrainingsessionruntime.types.stop_sequence_list.deserialize_json(
-                data["stop"]
-            )
-        )
-    return out

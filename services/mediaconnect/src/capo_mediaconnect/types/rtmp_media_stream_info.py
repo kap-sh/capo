@@ -41,53 +41,6 @@ class RtmpMediaStreamInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpMediaStreamInfo) -> dict:
-    out: dict = {}
-    if "stream_id" in value:
-        out["streamId"] = value["stream_id"]
-    if "stream_type" in value:
-        import capo_mediaconnect.types.source_media_stream_type
-
-        out["streamType"] = (
-            capo_mediaconnect.types.source_media_stream_type.serialize_json(
-                value["stream_type"]
-            )
-        )
-    if "codec" in value:
-        out["codec"] = value["codec"]
-    if "frame_rate" in value:
-        out["frameRate"] = value["frame_rate"]
-    if "frame_resolution" in value:
-        import capo_mediaconnect.types.frame_resolution
-
-        out["frameResolution"] = (
-            capo_mediaconnect.types.frame_resolution.serialize_json(
-                value["frame_resolution"]
-            )
-        )
-    if "scan_mode" in value:
-        import capo_mediaconnect.types.scan_mode
-
-        out["scanMode"] = capo_mediaconnect.types.scan_mode.serialize_json(
-            value["scan_mode"]
-        )
-    if "color" in value:
-        import capo_mediaconnect.types.color_information
-
-        out["color"] = capo_mediaconnect.types.color_information.serialize_json(
-            value["color"]
-        )
-    if "channels" in value:
-        out["channels"] = value["channels"]
-    if "sample_rate" in value:
-        out["sampleRate"] = value["sample_rate"]
-    if "sample_size" in value:
-        out["sampleSize"] = value["sample_size"]
-    if "language" in value:
-        out["language"] = value["language"]
-    return out
-
-
 def deserialize_json(data: dict) -> RtmpMediaStreamInfo:
     out: RtmpMediaStreamInfo = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:

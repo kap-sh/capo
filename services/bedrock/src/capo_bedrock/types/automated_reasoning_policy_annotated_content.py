@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock.errors import DeserializationError, SerializationError
+from capo_bedrock.errors import DeserializationError
 from capo_bedrock.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,25 +21,6 @@ AutomatedReasoningPolicyAnnotatedContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAnnotatedContent) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AutomatedReasoningPolicyAnnotatedContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "line" in value:
-        import capo_bedrock.types.automated_reasoning_policy_annotated_line
-
-        return {
-            "line": capo_bedrock.types.automated_reasoning_policy_annotated_line.serialize_json(
-                value["line"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "AutomatedReasoningPolicyAnnotatedContent: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedContent:
     if data.get("line") is not None:
         import capo_bedrock.types.automated_reasoning_policy_annotated_line

@@ -17,22 +17,6 @@ class GetMailboxDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMailboxDetailsResponse) -> dict:
-    out: dict = {}
-    if "mailbox_quota" in value:
-        out["MailboxQuota"] = value["mailbox_quota"]
-    out["MailboxSize"] = (
-        "NaN"
-        if value.get("mailbox_size", 0) != value.get("mailbox_size", 0)
-        else "Infinity"
-        if value.get("mailbox_size", 0) == float("inf")
-        else "-Infinity"
-        if value.get("mailbox_size", 0) == float("-inf")
-        else value.get("mailbox_size", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMailboxDetailsResponse:
     out: GetMailboxDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MailboxQuota") is not None:

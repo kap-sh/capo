@@ -36,23 +36,6 @@ def serialize_json(value: AcceptPrimaryEmailUpdateRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AcceptPrimaryEmailUpdateRequest:
-    out: AcceptPrimaryEmailUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("PrimaryEmail") is not None:
-        out["primary_email"] = data["PrimaryEmail"]
-    else:
-        out["primary_email"] = ""
-    if data.get("Otp") is not None:
-        out["otp"] = data["Otp"]
-    else:
-        out["otp"] = ""
-    if data.get("RequesterComment") is not None:
-        out["requester_comment"] = data["RequesterComment"]
-    return out
-
-
 def redact_sensitive(value: AcceptPrimaryEmailUpdateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_email" in value:

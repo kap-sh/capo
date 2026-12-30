@@ -14,12 +14,6 @@ class LcmOperationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LcmOperationInfo) -> dict:
-    out: dict = {}
-    out["nsLcmOpOccId"] = value["ns_lcm_op_occ_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> LcmOperationInfo:
     out: LcmOperationInfo = {}  # type: ignore[typeddict-item]
     if data.get("nsLcmOpOccId") is not None:

@@ -43,35 +43,6 @@ class TestEnvPreference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestEnvPreference) -> dict:
-    out: dict = {}
-    import capo_invoicing.types.buyer_domain
-
-    out["BuyerDomain"] = capo_invoicing.types.buyer_domain.serialize_aws_json_1_0(
-        value["buyer_domain"]
-    )
-    out["BuyerIdentifier"] = value["buyer_identifier"]
-    import capo_invoicing.types.supplier_domain
-
-    out["SupplierDomain"] = capo_invoicing.types.supplier_domain.serialize_aws_json_1_0(
-        value["supplier_domain"]
-    )
-    out["SupplierIdentifier"] = value["supplier_identifier"]
-    if "procurement_portal_shared_secret" in value:
-        out["ProcurementPortalSharedSecret"] = value["procurement_portal_shared_secret"]
-    if "procurement_portal_instance_endpoint" in value:
-        out["ProcurementPortalInstanceEndpoint"] = value[
-            "procurement_portal_instance_endpoint"
-        ]
-    if "purchase_order_retrieval_endpoint" in value:
-        out["PurchaseOrderRetrievalEndpoint"] = value[
-            "purchase_order_retrieval_endpoint"
-        ]
-    if "einvoice_delivery_email" in value:
-        out["EinvoiceDeliveryEmail"] = value["einvoice_delivery_email"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TestEnvPreference:
     out: TestEnvPreference = {}  # type: ignore[typeddict-item]
     if data.get("BuyerDomain") is not None:

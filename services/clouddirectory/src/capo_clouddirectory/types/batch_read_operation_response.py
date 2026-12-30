@@ -21,27 +21,6 @@ class BatchReadOperationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchReadOperationResponse) -> dict:
-    out: dict = {}
-    if "successful_response" in value:
-        import capo_clouddirectory.types.batch_read_successful_response
-
-        out["SuccessfulResponse"] = (
-            capo_clouddirectory.types.batch_read_successful_response.serialize_json(
-                value["successful_response"]
-            )
-        )
-    if "exception_response" in value:
-        import capo_clouddirectory.types.batch_read_exception
-
-        out["ExceptionResponse"] = (
-            capo_clouddirectory.types.batch_read_exception.serialize_json(
-                value["exception_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchReadOperationResponse:
     out: BatchReadOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuccessfulResponse") is not None:

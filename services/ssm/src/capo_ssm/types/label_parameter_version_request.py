@@ -33,22 +33,3 @@ def serialize_aws_json_1_1(value: LabelParameterVersionRequest) -> dict:
         value["labels"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> LabelParameterVersionRequest:
-    out: LabelParameterVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ParameterVersion") is not None:
-        out["parameter_version"] = data["ParameterVersion"]
-    if data.get("Labels") is not None:
-        import capo_ssm.types.parameter_label_list
-
-        out["labels"] = capo_ssm.types.parameter_label_list.deserialize_aws_json_1_1(
-            data["Labels"]
-        )
-    else:
-        out["labels"] = []
-    return out

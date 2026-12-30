@@ -25,14 +25,3 @@ def serialize_json(value: RepositoryInput) -> dict:
     if "branch_name" in value:
         out["branchName"] = value["branch_name"]
     return out
-
-
-def deserialize_json(data: dict) -> RepositoryInput:
-    out: RepositoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    return out

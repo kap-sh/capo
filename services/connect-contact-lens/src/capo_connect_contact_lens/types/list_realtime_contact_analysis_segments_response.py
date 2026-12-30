@@ -19,21 +19,6 @@ class ListRealtimeContactAnalysisSegmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRealtimeContactAnalysisSegmentsResponse) -> dict:
-    out: dict = {}
-    if "segments" in value:
-        import capo_connect_contact_lens.types.realtime_contact_analysis_segments
-
-        out["Segments"] = (
-            capo_connect_contact_lens.types.realtime_contact_analysis_segments.serialize_json(
-                value["segments"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRealtimeContactAnalysisSegmentsResponse:
     out: ListRealtimeContactAnalysisSegmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Segments") is not None:

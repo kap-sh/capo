@@ -13,7 +13,3 @@ AttributesList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: AttributesList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> AttributesList:
-    return [item for item in data if item is not None]

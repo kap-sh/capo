@@ -22,16 +22,3 @@ class DescribeContactFlowModuleRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeContactFlowModuleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeContactFlowModuleRequest:
-    out: DescribeContactFlowModuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactFlowModuleId") is not None:
-        out["contact_flow_module_id"] = data["ContactFlowModuleId"]
-    else:
-        out["contact_flow_module_id"] = ""
-    return out

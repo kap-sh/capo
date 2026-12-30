@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: S3ReferenceDataSource) -> dict:
     out["FileKey"] = value["file_key"]
     out["ReferenceRoleARN"] = value["reference_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> S3ReferenceDataSource:
-    out: S3ReferenceDataSource = {}  # type: ignore[typeddict-item]
-    if data.get("BucketARN") is not None:
-        out["bucket_arn"] = data["BucketARN"]
-    else:
-        out["bucket_arn"] = ""
-    if data.get("FileKey") is not None:
-        out["file_key"] = data["FileKey"]
-    else:
-        out["file_key"] = ""
-    if data.get("ReferenceRoleARN") is not None:
-        out["reference_role_arn"] = data["ReferenceRoleARN"]
-    else:
-        out["reference_role_arn"] = ""
-    return out

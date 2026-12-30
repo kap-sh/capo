@@ -17,12 +17,3 @@ class DeleteTopicRuleDestinationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTopicRuleDestinationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTopicRuleDestinationRequest:
-    out: DeleteTopicRuleDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    return out

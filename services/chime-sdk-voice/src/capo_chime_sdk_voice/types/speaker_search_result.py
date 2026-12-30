@@ -19,22 +19,6 @@ class SpeakerSearchResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpeakerSearchResult) -> dict:
-    out: dict = {}
-    out["ConfidenceScore"] = (
-        "NaN"
-        if value.get("confidence_score", 0) != value.get("confidence_score", 0)
-        else "Infinity"
-        if value.get("confidence_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("confidence_score", 0) == float("-inf")
-        else value.get("confidence_score", 0)
-    )
-    if "voice_profile_id" in value:
-        out["VoiceProfileId"] = value["voice_profile_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SpeakerSearchResult:
     out: SpeakerSearchResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfidenceScore") is not None:

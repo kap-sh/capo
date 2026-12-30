@@ -43,40 +43,6 @@ class SourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceProperties) -> dict:
-    out: dict = {}
-    if "last_updated_date_time" in value:
-        out["lastUpdatedDateTime"] = value["last_updated_date_time"]
-    if "recommended_instance_type" in value:
-        out["recommendedInstanceType"] = value["recommended_instance_type"]
-    if "identification_hints" in value:
-        import capo_mgn.types.identification_hints
-
-        out["identificationHints"] = capo_mgn.types.identification_hints.serialize_json(
-            value["identification_hints"]
-        )
-    if "network_interfaces" in value:
-        import capo_mgn.types.network_interfaces
-
-        out["networkInterfaces"] = capo_mgn.types.network_interfaces.serialize_json(
-            value["network_interfaces"]
-        )
-    if "disks" in value:
-        import capo_mgn.types.disks
-
-        out["disks"] = capo_mgn.types.disks.serialize_json(value["disks"])
-    if "cpus" in value:
-        import capo_mgn.types.cpus
-
-        out["cpus"] = capo_mgn.types.cpus.serialize_json(value["cpus"])
-    out["ramBytes"] = value.get("ram_bytes", 0)
-    if "os" in value:
-        import capo_mgn.types.os
-
-        out["os"] = capo_mgn.types.os.serialize_json(value["os"])
-    return out
-
-
 def deserialize_json(data: dict) -> SourceProperties:
     out: SourceProperties = {}  # type: ignore[typeddict-item]
     if data.get("lastUpdatedDateTime") is not None:

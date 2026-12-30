@@ -19,21 +19,6 @@ class ListSettlementRecordsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSettlementRecordsResponse) -> dict:
-    out: dict = {}
-    if "settlements" in value:
-        import capo_wafv2.types.settlement_record_list
-
-        out["Settlements"] = (
-            capo_wafv2.types.settlement_record_list.serialize_aws_json_1_1(
-                value["settlements"]
-            )
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSettlementRecordsResponse:
     out: ListSettlementRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Settlements") is not None:

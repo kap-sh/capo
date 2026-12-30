@@ -36,45 +36,6 @@ class GetQualificationsAssociationDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetQualificationsAssociationDetailsResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    import capo_partnercentral_account.types.qualifications_association_status
-
-    out["Status"] = (
-        capo_partnercentral_account.types.qualifications_association_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "primary_partner" in value:
-        import capo_partnercentral_account.types.qualifications_association_partner
-
-        out["PrimaryPartner"] = (
-            capo_partnercentral_account.types.qualifications_association_partner.serialize_aws_json_1_0(
-                value["primary_partner"]
-            )
-        )
-    if "associated_partners" in value:
-        import capo_partnercentral_account.types.associated_partner_list
-
-        out["AssociatedPartners"] = (
-            capo_partnercentral_account.types.associated_partner_list.serialize_aws_json_1_0(
-                value["associated_partners"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_partnercentral_account.types.date_time
-
-        out["UpdatedAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationDetailsResponse:
     out: GetQualificationsAssociationDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

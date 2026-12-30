@@ -71,38 +71,3 @@ def serialize_json(value: ListPermissionsRequest) -> dict:
     if "include_related" in value:
         out["IncludeRelated"] = value["include_related"]
     return out
-
-
-def deserialize_json(data: dict) -> ListPermissionsRequest:
-    out: ListPermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("Principal") is not None:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["principal"] = (
-            capo_lakeformation.types.data_lake_principal.deserialize_json(
-                data["Principal"]
-            )
-        )
-    if data.get("ResourceType") is not None:
-        import capo_lakeformation.types.data_lake_resource_type
-
-        out["resource_type"] = (
-            capo_lakeformation.types.data_lake_resource_type.deserialize_json(
-                data["ResourceType"]
-            )
-        )
-    if data.get("Resource") is not None:
-        import capo_lakeformation.types.resource
-
-        out["resource"] = capo_lakeformation.types.resource.deserialize_json(
-            data["Resource"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("IncludeRelated") is not None:
-        out["include_related"] = data["IncludeRelated"]
-    return out

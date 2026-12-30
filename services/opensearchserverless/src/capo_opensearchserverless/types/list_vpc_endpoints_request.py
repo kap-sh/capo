@@ -35,20 +35,3 @@ def serialize_aws_json_1_0(value: ListVpcEndpointsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListVpcEndpointsRequest:
-    out: ListVpcEndpointsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vpcEndpointFilters") is not None:
-        import capo_opensearchserverless.types.vpc_endpoint_filters
-
-        out["vpc_endpoint_filters"] = (
-            capo_opensearchserverless.types.vpc_endpoint_filters.deserialize_aws_json_1_0(
-                data["vpcEndpointFilters"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

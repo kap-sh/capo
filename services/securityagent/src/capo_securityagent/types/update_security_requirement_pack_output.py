@@ -26,24 +26,6 @@ class UpdateSecurityRequirementPackOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityRequirementPackOutput) -> dict:
-    out: dict = {}
-    out["packId"] = value["pack_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_securityagent.types.security_requirement_pack_status
-
-        out["status"] = (
-            capo_securityagent.types.security_requirement_pack_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSecurityRequirementPackOutput:
     out: UpdateSecurityRequirementPackOutput = {}  # type: ignore[typeddict-item]
     if data.get("packId") is not None:

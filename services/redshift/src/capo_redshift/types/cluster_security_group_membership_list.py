@@ -13,20 +13,6 @@ ClusterSecurityGroupMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterSecurityGroupMembershipList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.cluster_security_group_membership
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.cluster_security_group_membership.serialize_query(
-            item, pairs, f"{prefix}.ClusterSecurityGroup.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ClusterSecurityGroupMembershipList:
     import capo_redshift.types.cluster_security_group_membership
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> ClusterSecurityGroupMembershipList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: ClusterSecurityGroupMembershipList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.cluster_security_group_membership
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.cluster_security_group_membership.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

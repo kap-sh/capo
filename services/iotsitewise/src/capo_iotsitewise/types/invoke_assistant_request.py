@@ -31,19 +31,6 @@ def serialize_json(value: InvokeAssistantRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeAssistantRequest:
-    out: InvokeAssistantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("conversationId") is not None:
-        out["conversation_id"] = data["conversationId"]
-    if data.get("message") is not None:
-        out["message"] = data["message"]
-    else:
-        out["message"] = ""
-    if data.get("enableTrace") is not None:
-        out["enable_trace"] = data["enableTrace"]
-    return out
-
-
 def redact_sensitive(value: InvokeAssistantRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:

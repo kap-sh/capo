@@ -24,29 +24,6 @@ class ClassificationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClassificationDetails) -> dict:
-    out: dict = {}
-    if "detailed_results_location" in value:
-        out["detailedResultsLocation"] = value["detailed_results_location"]
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "origin_type" in value:
-        import capo_macie2.types.origin_type
-
-        out["originType"] = capo_macie2.types.origin_type.serialize_json(
-            value["origin_type"]
-        )
-    if "result" in value:
-        import capo_macie2.types.classification_result
-
-        out["result"] = capo_macie2.types.classification_result.serialize_json(
-            value["result"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClassificationDetails:
     out: ClassificationDetails = {}  # type: ignore[typeddict-item]
     if data.get("detailedResultsLocation") is not None:

@@ -26,33 +26,6 @@ class LatestRevokeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LatestRevokeRequest) -> dict:
-    out: dict = {}
-    if "mpa_session_arn" in value:
-        out["MpaSessionArn"] = value["mpa_session_arn"]
-    if "status" in value:
-        import capo_backup.types.mpa_revoke_session_status
-
-        out["Status"] = capo_backup.types.mpa_revoke_session_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "initiation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["InitiationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["initiation_date"]
-        )
-    if "expiry_date" in value:
-        import capo_backup.types.timestamp
-
-        out["ExpiryDate"] = capo_backup.types.timestamp.serialize_json(
-            value["expiry_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LatestRevokeRequest:
     out: LatestRevokeRequest = {}  # type: ignore[typeddict-item]
     if data.get("MpaSessionArn") is not None:

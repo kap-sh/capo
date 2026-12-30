@@ -44,36 +44,3 @@ def serialize_json(value: StartPolicyGenerationRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartPolicyGenerationRequest:
-    out: StartPolicyGenerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyEngineId") is not None:
-        out["policy_engine_id"] = data["policyEngineId"]
-    else:
-        out["policy_engine_id"] = ""
-    if data.get("resource") is not None:
-        import capo_bedrock_agentcore_control.types.resource
-
-        out["resource"] = (
-            capo_bedrock_agentcore_control.types.resource.deserialize_json(
-                data["resource"]
-            )
-        )
-    else:
-        out["resource"] = {"$unknown": {"name": ""}}
-    if data.get("content") is not None:
-        import capo_bedrock_agentcore_control.types.content
-
-        out["content"] = capo_bedrock_agentcore_control.types.content.deserialize_json(
-            data["content"]
-        )
-    else:
-        out["content"] = {"$unknown": {"name": ""}}
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

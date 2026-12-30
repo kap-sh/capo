@@ -14,13 +14,6 @@ class DeleteTapePoolOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTapePoolOutput) -> dict:
-    out: dict = {}
-    if "pool_arn" in value:
-        out["PoolARN"] = value["pool_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteTapePoolOutput:
     out: DeleteTapePoolOutput = {}  # type: ignore[typeddict-item]
     if data.get("PoolARN") is not None:

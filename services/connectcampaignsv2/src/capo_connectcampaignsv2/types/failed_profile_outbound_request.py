@@ -21,17 +21,6 @@ class FailedProfileOutboundRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedProfileOutboundRequest) -> dict:
-    out: dict = {}
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedProfileOutboundRequest:
     out: FailedProfileOutboundRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:

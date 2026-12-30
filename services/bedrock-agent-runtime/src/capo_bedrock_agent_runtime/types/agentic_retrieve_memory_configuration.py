@@ -57,36 +57,3 @@ def serialize_json(value: AgenticRetrieveMemoryConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AgenticRetrieveMemoryConfiguration:
-    out: AgenticRetrieveMemoryConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("sessionBinding") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_session_binding
-
-        out["session_binding"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_session_binding.deserialize_json(
-                data["sessionBinding"]
-            )
-        )
-    if data.get("retrievalConfigs") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config_list
-
-        out["retrieval_configs"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config_list.deserialize_json(
-                data["retrievalConfigs"]
-            )
-        )
-    if data.get("persistenceMode") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_persistence_mode
-
-        out["persistence_mode"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_persistence_mode.deserialize_json(
-                data["persistenceMode"]
-            )
-        )
-    return out

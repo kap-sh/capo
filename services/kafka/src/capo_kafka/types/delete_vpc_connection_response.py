@@ -17,19 +17,6 @@ class DeleteVpcConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVpcConnectionResponse) -> dict:
-    out: dict = {}
-    if "vpc_connection_arn" in value:
-        out["vpcConnectionArn"] = value["vpc_connection_arn"]
-    if "state" in value:
-        import capo_kafka.types.vpc_connection_state
-
-        out["state"] = capo_kafka.types.vpc_connection_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteVpcConnectionResponse:
     out: DeleteVpcConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcConnectionArn") is not None:

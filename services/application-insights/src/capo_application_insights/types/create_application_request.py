@@ -92,41 +92,6 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateApplicationRequest:
-    out: CreateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceGroupName") is not None:
-        out["resource_group_name"] = data["ResourceGroupName"]
-    if data.get("OpsCenterEnabled") is not None:
-        out["ops_center_enabled"] = data["OpsCenterEnabled"]
-    if data.get("CWEMonitorEnabled") is not None:
-        out["cwe_monitor_enabled"] = data["CWEMonitorEnabled"]
-    if data.get("OpsItemSNSTopicArn") is not None:
-        out["ops_item_sns_topic_arn"] = data["OpsItemSNSTopicArn"]
-    if data.get("SNSNotificationArn") is not None:
-        out["sns_notification_arn"] = data["SNSNotificationArn"]
-    if data.get("Tags") is not None:
-        import capo_application_insights.types.tag_list
-
-        out["tags"] = capo_application_insights.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("AutoConfigEnabled") is not None:
-        out["auto_config_enabled"] = data["AutoConfigEnabled"]
-    if data.get("AutoCreate") is not None:
-        out["auto_create"] = data["AutoCreate"]
-    if data.get("GroupingType") is not None:
-        import capo_application_insights.types.grouping_type
-
-        out["grouping_type"] = (
-            capo_application_insights.types.grouping_type.deserialize_aws_json_1_1(
-                data["GroupingType"]
-            )
-        )
-    if data.get("AttachMissingPermission") is not None:
-        out["attach_missing_permission"] = data["AttachMissingPermission"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateApplicationRequest) -> dict:
     out: dict = {}
@@ -160,39 +125,4 @@ def serialize_cbor(value: CreateApplicationRequest) -> dict:
         )
     if "attach_missing_permission" in value:
         out["AttachMissingPermission"] = value["attach_missing_permission"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateApplicationRequest:
-    out: CreateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceGroupName") is not None:
-        out["resource_group_name"] = data["ResourceGroupName"]
-    if data.get("OpsCenterEnabled") is not None:
-        out["ops_center_enabled"] = data["OpsCenterEnabled"]
-    if data.get("CWEMonitorEnabled") is not None:
-        out["cwe_monitor_enabled"] = data["CWEMonitorEnabled"]
-    if data.get("OpsItemSNSTopicArn") is not None:
-        out["ops_item_sns_topic_arn"] = data["OpsItemSNSTopicArn"]
-    if data.get("SNSNotificationArn") is not None:
-        out["sns_notification_arn"] = data["SNSNotificationArn"]
-    if data.get("Tags") is not None:
-        import capo_application_insights.types.tag_list
-
-        out["tags"] = capo_application_insights.types.tag_list.deserialize_cbor(
-            data["Tags"]
-        )
-    if data.get("AutoConfigEnabled") is not None:
-        out["auto_config_enabled"] = data["AutoConfigEnabled"]
-    if data.get("AutoCreate") is not None:
-        out["auto_create"] = data["AutoCreate"]
-    if data.get("GroupingType") is not None:
-        import capo_application_insights.types.grouping_type
-
-        out["grouping_type"] = (
-            capo_application_insights.types.grouping_type.deserialize_cbor(
-                data["GroupingType"]
-            )
-        )
-    if data.get("AttachMissingPermission") is not None:
-        out["attach_missing_permission"] = data["AttachMissingPermission"]
     return out

@@ -82,51 +82,6 @@ def serialize_json(value: CreateSlackChannelConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSlackChannelConfigurationRequest:
-    out: CreateSlackChannelConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SlackTeamId") is not None:
-        out["slack_team_id"] = data["SlackTeamId"]
-    else:
-        out["slack_team_id"] = ""
-    if data.get("SlackChannelId") is not None:
-        out["slack_channel_id"] = data["SlackChannelId"]
-    else:
-        out["slack_channel_id"] = ""
-    if data.get("SlackChannelName") is not None:
-        out["slack_channel_name"] = data["SlackChannelName"]
-    if data.get("SnsTopicArns") is not None:
-        import capo_chatbot.types.sns_topic_arn_list
-
-        out["sns_topic_arns"] = capo_chatbot.types.sns_topic_arn_list.deserialize_json(
-            data["SnsTopicArns"]
-        )
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    else:
-        out["iam_role_arn"] = ""
-    if data.get("ConfigurationName") is not None:
-        out["configuration_name"] = data["ConfigurationName"]
-    else:
-        out["configuration_name"] = ""
-    if data.get("LoggingLevel") is not None:
-        out["logging_level"] = data["LoggingLevel"]
-    if data.get("GuardrailPolicyArns") is not None:
-        import capo_chatbot.types.guardrail_policy_arn_list
-
-        out["guardrail_policy_arns"] = (
-            capo_chatbot.types.guardrail_policy_arn_list.deserialize_json(
-                data["GuardrailPolicyArns"]
-            )
-        )
-    if data.get("UserAuthorizationRequired") is not None:
-        out["user_authorization_required"] = data["UserAuthorizationRequired"]
-    if data.get("Tags") is not None:
-        import capo_chatbot.types.tags
-
-        out["tags"] = capo_chatbot.types.tags.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateSlackChannelConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "slack_channel_name" in value:

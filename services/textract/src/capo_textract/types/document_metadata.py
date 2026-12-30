@@ -14,13 +14,6 @@ class DocumentMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentMetadata) -> dict:
-    out: dict = {}
-    if "pages" in value:
-        out["Pages"] = value["pages"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentMetadata:
     out: DocumentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Pages") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentMetadata) -> dict:
-    out: dict = {}
-    if "pages" in value:
-        out["Pages"] = value["pages"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DocumentMetadata:
     out: DocumentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Pages") is not None:

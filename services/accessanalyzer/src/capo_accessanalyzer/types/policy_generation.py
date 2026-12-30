@@ -25,25 +25,6 @@ class PolicyGeneration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyGeneration) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["principalArn"] = value["principal_arn"]
-    out["status"] = value["status"]
-    import capo_accessanalyzer.types.timestamp
-
-    out["startedOn"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["started_on"]
-    )
-    if "completed_on" in value:
-        import capo_accessanalyzer.types.timestamp
-
-        out["completedOn"] = capo_accessanalyzer.types.timestamp.serialize_json(
-            value["completed_on"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyGeneration:
     out: PolicyGeneration = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

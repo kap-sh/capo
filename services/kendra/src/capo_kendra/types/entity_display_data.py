@@ -22,21 +22,6 @@ class EntityDisplayData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityDisplayData) -> dict:
-    out: dict = {}
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    if "identified_user_name" in value:
-        out["IdentifiedUserName"] = value["identified_user_name"]
-    if "first_name" in value:
-        out["FirstName"] = value["first_name"]
-    if "last_name" in value:
-        out["LastName"] = value["last_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntityDisplayData:
     out: EntityDisplayData = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:

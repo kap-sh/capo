@@ -19,10 +19,3 @@ def serialize_json(value: MediaConnectFlowRequest) -> dict:
     if "flow_arn" in value:
         out["flowArn"] = value["flow_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> MediaConnectFlowRequest:
-    out: MediaConnectFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowArn") is not None:
-        out["flow_arn"] = data["flowArn"]
-    return out

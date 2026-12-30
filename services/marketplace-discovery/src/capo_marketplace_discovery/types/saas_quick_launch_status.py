@@ -9,9 +9,5 @@ SaasQuickLaunchStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaasQuickLaunchStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SaasQuickLaunchStatus:
     return cast(SaasQuickLaunchStatus, data)

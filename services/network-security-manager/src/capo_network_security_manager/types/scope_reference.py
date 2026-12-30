@@ -20,12 +20,3 @@ def serialize_json(value: ScopeReference) -> dict:
     out: dict = {}
     out["scopeIdentifier"] = value["scope_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> ScopeReference:
-    out: ScopeReference = {}  # type: ignore[typeddict-item]
-    if data.get("scopeIdentifier") is not None:
-        out["scope_identifier"] = data["scopeIdentifier"]
-    else:
-        out["scope_identifier"] = ""
-    return out

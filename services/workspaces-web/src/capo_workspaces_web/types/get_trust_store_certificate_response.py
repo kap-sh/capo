@@ -17,18 +17,6 @@ class GetTrustStoreCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTrustStoreCertificateResponse) -> dict:
-    out: dict = {}
-    out["trustStoreArn"] = value["trust_store_arn"]
-    if "certificate" in value:
-        import capo_workspaces_web.types.certificate
-
-        out["certificate"] = capo_workspaces_web.types.certificate.serialize_json(
-            value["certificate"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTrustStoreCertificateResponse:
     out: GetTrustStoreCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustStoreArn") is not None:

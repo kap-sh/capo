@@ -19,21 +19,6 @@ class GetExportSnapshotRecordsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetExportSnapshotRecordsResult) -> dict:
-    out: dict = {}
-    if "export_snapshot_records" in value:
-        import capo_lightsail.types.export_snapshot_record_list
-
-        out["exportSnapshotRecords"] = (
-            capo_lightsail.types.export_snapshot_record_list.serialize_aws_json_1_1(
-                value["export_snapshot_records"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetExportSnapshotRecordsResult:
     out: GetExportSnapshotRecordsResult = {}  # type: ignore[typeddict-item]
     if data.get("exportSnapshotRecords") is not None:

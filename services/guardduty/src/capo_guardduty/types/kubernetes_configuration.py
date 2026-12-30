@@ -27,16 +27,3 @@ def serialize_json(value: KubernetesConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> KubernetesConfiguration:
-    out: KubernetesConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("auditLogs") is not None:
-        import capo_guardduty.types.kubernetes_audit_logs_configuration
-
-        out["audit_logs"] = (
-            capo_guardduty.types.kubernetes_audit_logs_configuration.deserialize_json(
-                data["auditLogs"]
-            )
-        )
-    return out

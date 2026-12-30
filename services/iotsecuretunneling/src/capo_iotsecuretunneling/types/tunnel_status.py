@@ -9,9 +9,5 @@ TunnelStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TunnelStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> TunnelStatus:
     return cast(TunnelStatus, data)

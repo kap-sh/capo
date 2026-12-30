@@ -29,22 +29,3 @@ def serialize_json(value: UpdatePermissionsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePermissionsRequest:
-    out: UpdatePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("updateInstructionBatch") is not None:
-        import capo_grafana.types.update_instruction_batch
-
-        out["update_instruction_batch"] = (
-            capo_grafana.types.update_instruction_batch.deserialize_json(
-                data["updateInstructionBatch"]
-            )
-        )
-    else:
-        out["update_instruction_batch"] = []
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    return out

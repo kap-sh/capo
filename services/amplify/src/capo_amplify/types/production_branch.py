@@ -23,23 +23,6 @@ class ProductionBranch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProductionBranch) -> dict:
-    out: dict = {}
-    if "last_deploy_time" in value:
-        import capo_amplify.types.last_deploy_time
-
-        out["lastDeployTime"] = capo_amplify.types.last_deploy_time.serialize_json(
-            value["last_deploy_time"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "thumbnail_url" in value:
-        out["thumbnailUrl"] = value["thumbnail_url"]
-    if "branch_name" in value:
-        out["branchName"] = value["branch_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProductionBranch:
     out: ProductionBranch = {}  # type: ignore[typeddict-item]
     if data.get("lastDeployTime") is not None:

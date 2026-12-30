@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: CreateOrganizationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateOrganizationRequest:
-    out: CreateOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FeatureSet") is not None:
-        import capo_organizations.types.organization_feature_set
-
-        out["feature_set"] = (
-            capo_organizations.types.organization_feature_set.deserialize_aws_json_1_1(
-                data["FeatureSet"]
-            )
-        )
-    return out

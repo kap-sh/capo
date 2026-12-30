@@ -22,16 +22,3 @@ class StopSpeakerSearchTaskRequest(TypedDict, closed=True):
 def serialize_json(value: StopSpeakerSearchTaskRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StopSpeakerSearchTaskRequest:
-    out: StopSpeakerSearchTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorId") is not None:
-        out["voice_connector_id"] = data["VoiceConnectorId"]
-    else:
-        out["voice_connector_id"] = ""
-    if data.get("SpeakerSearchTaskId") is not None:
-        out["speaker_search_task_id"] = data["SpeakerSearchTaskId"]
-    else:
-        out["speaker_search_task_id"] = ""
-    return out

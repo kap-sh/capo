@@ -63,69 +63,6 @@ class VirtualCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualCluster) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "state" in value:
-        import capo_emr_containers.types.virtual_cluster_state
-
-        out["state"] = capo_emr_containers.types.virtual_cluster_state.serialize_json(
-            value["state"]
-        )
-    if "container_provider" in value:
-        import capo_emr_containers.types.container_provider
-
-        out["containerProvider"] = (
-            capo_emr_containers.types.container_provider.serialize_json(
-                value["container_provider"]
-            )
-        )
-    if "created_at" in value:
-        import capo_emr_containers.types.date
-
-        out["createdAt"] = capo_emr_containers.types.date.serialize_json(
-            value["created_at"]
-        )
-    if "tags" in value:
-        import capo_emr_containers.types.tag_map
-
-        out["tags"] = capo_emr_containers.types.tag_map.serialize_json(value["tags"])
-    if "security_configuration_id" in value:
-        out["securityConfigurationId"] = value["security_configuration_id"]
-    if "session_enabled" in value:
-        out["sessionEnabled"] = value["session_enabled"]
-    if "scheduler_configuration" in value:
-        import capo_emr_containers.types.scheduler_configuration
-
-        out["schedulerConfiguration"] = (
-            capo_emr_containers.types.scheduler_configuration.serialize_json(
-                value["scheduler_configuration"]
-            )
-        )
-    if "scheduler_status" in value:
-        import capo_emr_containers.types.scheduler_status
-
-        out["schedulerStatus"] = (
-            capo_emr_containers.types.scheduler_status.serialize_json(
-                value["scheduler_status"]
-            )
-        )
-    if "state_details" in value:
-        out["stateDetails"] = value["state_details"]
-    if "failure_reason" in value:
-        import capo_emr_containers.types.failure_reason
-
-        out["failureReason"] = capo_emr_containers.types.failure_reason.serialize_json(
-            value["failure_reason"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VirtualCluster:
     out: VirtualCluster = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

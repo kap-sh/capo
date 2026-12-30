@@ -26,18 +26,3 @@ def serialize_json(value: SizingStandardBackupConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> SizingStandardBackupConfiguration:
-    out: SizingStandardBackupConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("BackupRules") is not None:
-        import capo_backup_external.types.sizing_backup_rule_list
-
-        out["backup_rules"] = (
-            capo_backup_external.types.sizing_backup_rule_list.deserialize_json(
-                data["BackupRules"]
-            )
-        )
-    else:
-        out["backup_rules"] = []
-    return out

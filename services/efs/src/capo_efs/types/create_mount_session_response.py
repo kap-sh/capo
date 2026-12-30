@@ -24,21 +24,6 @@ class CreateMountSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMountSessionResponse) -> dict:
-    out: dict = {}
-    if "file_system_id" in value:
-        out["FileSystemId"] = value["file_system_id"]
-    if "preferred_availability_zone_id" in value:
-        out["PreferredAvailabilityZoneId"] = value["preferred_availability_zone_id"]
-    if "endpoints" in value:
-        import capo_efs.types.mount_session_endpoints
-
-        out["Endpoints"] = capo_efs.types.mount_session_endpoints.serialize_json(
-            value["endpoints"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMountSessionResponse:
     out: CreateMountSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemId") is not None:

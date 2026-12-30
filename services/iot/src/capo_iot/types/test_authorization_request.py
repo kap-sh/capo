@@ -52,34 +52,3 @@ def serialize_json(value: TestAuthorizationRequest) -> dict:
             value["policy_names_to_skip"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> TestAuthorizationRequest:
-    out: TestAuthorizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("principal") is not None:
-        out["principal"] = data["principal"]
-    if data.get("cognitoIdentityPoolId") is not None:
-        out["cognito_identity_pool_id"] = data["cognitoIdentityPoolId"]
-    if data.get("authInfos") is not None:
-        import capo_iot.types.auth_infos
-
-        out["auth_infos"] = capo_iot.types.auth_infos.deserialize_json(
-            data["authInfos"]
-        )
-    else:
-        out["auth_infos"] = []
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    if data.get("policyNamesToAdd") is not None:
-        import capo_iot.types.policy_names
-
-        out["policy_names_to_add"] = capo_iot.types.policy_names.deserialize_json(
-            data["policyNamesToAdd"]
-        )
-    if data.get("policyNamesToSkip") is not None:
-        import capo_iot.types.policy_names
-
-        out["policy_names_to_skip"] = capo_iot.types.policy_names.deserialize_json(
-            data["policyNamesToSkip"]
-        )
-    return out

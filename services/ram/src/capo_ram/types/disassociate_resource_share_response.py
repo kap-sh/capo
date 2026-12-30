@@ -19,21 +19,6 @@ class DisassociateResourceShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateResourceShareResponse) -> dict:
-    out: dict = {}
-    if "resource_share_associations" in value:
-        import capo_ram.types.resource_share_association_list
-
-        out["resourceShareAssociations"] = (
-            capo_ram.types.resource_share_association_list.serialize_json(
-                value["resource_share_associations"]
-            )
-        )
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateResourceShareResponse:
     out: DisassociateResourceShareResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareAssociations") is not None:

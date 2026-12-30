@@ -11,15 +11,6 @@ BatchGetTaskErrorList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetTaskErrorList) -> list:
-    import capo_assurance.types.batch_get_task_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.batch_get_task_error.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> BatchGetTaskErrorList:
     import capo_assurance.types.batch_get_task_error
 

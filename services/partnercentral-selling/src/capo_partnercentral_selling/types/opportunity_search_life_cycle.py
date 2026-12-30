@@ -25,29 +25,6 @@ class OpportunitySearchLifeCycle(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchLifeCycle) -> dict:
-    out: dict = {}
-    if "review_status" in value:
-        import capo_partnercentral_selling.types.review_status
-
-        out["ReviewStatus"] = (
-            capo_partnercentral_selling.types.review_status.serialize_aws_json_1_0(
-                value["review_status"]
-            )
-        )
-    if "stage" in value:
-        import capo_partnercentral_selling.types.stage
-
-        out["Stage"] = capo_partnercentral_selling.types.stage.serialize_aws_json_1_0(
-            value["stage"]
-        )
-    if "next_steps" in value:
-        out["NextSteps"] = value["next_steps"]
-    if "target_close_date" in value:
-        out["TargetCloseDate"] = value["target_close_date"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchLifeCycle:
     out: OpportunitySearchLifeCycle = {}  # type: ignore[typeddict-item]
     if data.get("ReviewStatus") is not None:

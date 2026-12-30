@@ -36,22 +36,3 @@ def serialize_json(value: InviteMembersRequest) -> dict:
     if "message" in value:
         out["message"] = value["message"]
     return out
-
-
-def deserialize_json(data: dict) -> InviteMembersRequest:
-    out: InviteMembersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("accountIds") is not None:
-        import capo_guardduty.types.account_ids
-
-        out["account_ids"] = capo_guardduty.types.account_ids.deserialize_json(
-            data["accountIds"]
-        )
-    if data.get("disableEmailNotification") is not None:
-        out["disable_email_notification"] = data["disableEmailNotification"]
-    if data.get("message") is not None:
-        out["message"] = data["message"]
-    return out

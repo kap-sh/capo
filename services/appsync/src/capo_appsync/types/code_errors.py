@@ -9,15 +9,6 @@ CodeErrors: TypeAlias = list["capo_appsync.types.code_error.CodeError"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeErrors) -> list:
-    import capo_appsync.types.code_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_appsync.types.code_error.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CodeErrors:
     import capo_appsync.types.code_error
 

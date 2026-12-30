@@ -36,26 +36,3 @@ def serialize_json(value: DeleteBackendAPIRequest) -> dict:
     if "resource_name" in value:
         out["resourceName"] = value["resource_name"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBackendAPIRequest:
-    out: DeleteBackendAPIRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppId") is not None:
-        out["app_id"] = data["AppId"]
-    else:
-        out["app_id"] = ""
-    if data.get("BackendEnvironmentName") is not None:
-        out["backend_environment_name"] = data["BackendEnvironmentName"]
-    else:
-        out["backend_environment_name"] = ""
-    if data.get("resourceConfig") is not None:
-        import capo_amplifybackend.types.backend_api_resource_config
-
-        out["resource_config"] = (
-            capo_amplifybackend.types.backend_api_resource_config.deserialize_json(
-                data["resourceConfig"]
-            )
-        )
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    return out

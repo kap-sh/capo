@@ -16,14 +16,6 @@ class LaunchTemplate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LaunchTemplate, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "id" in value:
-        pairs.append((f"{key_prefix}Id", str(value["id"])))
-
-
 def deserialize_query(el: Element) -> LaunchTemplate:
     out: LaunchTemplate = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

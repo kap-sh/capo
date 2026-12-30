@@ -17,12 +17,3 @@ class CancelSessionRequest(TypedDict, closed=True):
 def serialize_json(value: CancelSessionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelSessionRequest:
-    out: CancelSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionArn") is not None:
-        out["session_arn"] = data["SessionArn"]
-    else:
-        out["session_arn"] = ""
-    return out

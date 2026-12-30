@@ -19,21 +19,6 @@ class ListOrderableInstanceTypesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOrderableInstanceTypesOutput) -> dict:
-    out: dict = {}
-    if "instance_types" in value:
-        import capo_outposts.types.detailed_instance_type_list_definition
-
-        out["InstanceTypes"] = (
-            capo_outposts.types.detailed_instance_type_list_definition.serialize_json(
-                value["instance_types"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListOrderableInstanceTypesOutput:
     out: ListOrderableInstanceTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceTypes") is not None:

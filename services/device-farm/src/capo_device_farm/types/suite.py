@@ -42,67 +42,6 @@ class Suite(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Suite) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_device_farm.types.test_type
-
-        out["type"] = capo_device_farm.types.test_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "created" in value:
-        import capo_device_farm.types.date_time
-
-        out["created"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "status" in value:
-        import capo_device_farm.types.execution_status
-
-        out["status"] = capo_device_farm.types.execution_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "result" in value:
-        import capo_device_farm.types.execution_result
-
-        out["result"] = capo_device_farm.types.execution_result.serialize_aws_json_1_1(
-            value["result"]
-        )
-    if "started" in value:
-        import capo_device_farm.types.date_time
-
-        out["started"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["started"]
-        )
-    if "stopped" in value:
-        import capo_device_farm.types.date_time
-
-        out["stopped"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["stopped"]
-        )
-    if "counters" in value:
-        import capo_device_farm.types.counters
-
-        out["counters"] = capo_device_farm.types.counters.serialize_aws_json_1_1(
-            value["counters"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "device_minutes" in value:
-        import capo_device_farm.types.device_minutes
-
-        out["deviceMinutes"] = (
-            capo_device_farm.types.device_minutes.serialize_aws_json_1_1(
-                value["device_minutes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Suite:
     out: Suite = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

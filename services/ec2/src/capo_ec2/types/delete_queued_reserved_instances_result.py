@@ -23,30 +23,6 @@ class DeleteQueuedReservedInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteQueuedReservedInstancesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "successful_queued_purchase_deletions" in value:
-        import capo_ec2.types.successful_queued_purchase_deletion_set
-
-        capo_ec2.types.successful_queued_purchase_deletion_set.serialize_ec2_query(
-            value["successful_queued_purchase_deletions"],
-            pairs,
-            f"{key_prefix}SuccessfulQueuedPurchaseDeletionSet",
-        )
-    if "failed_queued_purchase_deletions" in value:
-        import capo_ec2.types.failed_queued_purchase_deletion_set
-
-        capo_ec2.types.failed_queued_purchase_deletion_set.serialize_ec2_query(
-            value["failed_queued_purchase_deletions"],
-            pairs,
-            f"{key_prefix}FailedQueuedPurchaseDeletionSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteQueuedReservedInstancesResult:
     out: DeleteQueuedReservedInstancesResult = {}  # type: ignore[typeddict-item]
     child_successful_queued_purchase_deletions = el.find(

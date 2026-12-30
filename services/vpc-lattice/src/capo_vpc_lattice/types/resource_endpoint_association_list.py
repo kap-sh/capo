@@ -11,19 +11,6 @@ ResourceEndpointAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceEndpointAssociationList) -> list:
-    import capo_vpc_lattice.types.resource_endpoint_association_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_vpc_lattice.types.resource_endpoint_association_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ResourceEndpointAssociationList:
     import capo_vpc_lattice.types.resource_endpoint_association_summary
 

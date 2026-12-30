@@ -21,21 +21,6 @@ class VMScannerState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VMScannerState) -> dict:
-    out: dict = {}
-    if "activated" in value:
-        out["activated"] = value["activated"]
-    if "activated_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["activatedAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["activated_at"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> VMScannerState:
     out: VMScannerState = {}  # type: ignore[typeddict-item]
     if data.get("activated") is not None:

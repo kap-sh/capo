@@ -93,59 +93,6 @@ def serialize_json(value: CreateQuickResponseRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateQuickResponseRequest:
-    out: CreateQuickResponseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("content") is not None:
-        import capo_qconnect.types.quick_response_data_provider
-
-        out["content"] = (
-            capo_qconnect.types.quick_response_data_provider.deserialize_json(
-                data["content"]
-            )
-        )
-    else:
-        out["content"] = {"$unknown": {"name": ""}}
-    if data.get("contentType") is not None:
-        out["content_type"] = data["contentType"]
-    if data.get("groupingConfiguration") is not None:
-        import capo_qconnect.types.grouping_configuration
-
-        out["grouping_configuration"] = (
-            capo_qconnect.types.grouping_configuration.deserialize_json(
-                data["groupingConfiguration"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("shortcutKey") is not None:
-        out["shortcut_key"] = data["shortcutKey"]
-    if data.get("isActive") is not None:
-        out["is_active"] = data["isActive"]
-    if data.get("channels") is not None:
-        import capo_qconnect.types.channels
-
-        out["channels"] = capo_qconnect.types.channels.deserialize_json(
-            data["channels"]
-        )
-    if data.get("language") is not None:
-        out["language"] = data["language"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateQuickResponseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

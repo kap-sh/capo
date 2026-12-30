@@ -25,28 +25,6 @@ class ValidateE911AddressResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateE911AddressResponse) -> dict:
-    out: dict = {}
-    out["ValidationResult"] = value.get("validation_result", 0)
-    if "address_external_id" in value:
-        out["AddressExternalId"] = value["address_external_id"]
-    if "address" in value:
-        import capo_chime_sdk_voice.types.address
-
-        out["Address"] = capo_chime_sdk_voice.types.address.serialize_json(
-            value["address"]
-        )
-    if "candidate_address_list" in value:
-        import capo_chime_sdk_voice.types.candidate_address_list
-
-        out["CandidateAddressList"] = (
-            capo_chime_sdk_voice.types.candidate_address_list.serialize_json(
-                value["candidate_address_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidateE911AddressResponse:
     out: ValidateE911AddressResponse = {}  # type: ignore[typeddict-item]
     if data.get("ValidationResult") is not None:

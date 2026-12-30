@@ -11,17 +11,6 @@ AgenticContextMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticContextMetadataList) -> list:
-    import capo_workspaces.types.agentic_context_metadata
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces.types.agentic_context_metadata.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AgenticContextMetadataList:
     import capo_workspaces.types.agentic_context_metadata
 
@@ -38,15 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> AgenticContextMetadataList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticContextMetadataList) -> list:
-    import capo_workspaces.types.agentic_context_metadata
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces.types.agentic_context_metadata.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AgenticContextMetadataList:
     import capo_workspaces.types.agentic_context_metadata
 

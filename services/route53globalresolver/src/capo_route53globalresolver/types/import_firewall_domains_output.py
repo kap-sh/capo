@@ -20,18 +20,6 @@ class ImportFirewallDomainsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportFirewallDomainsOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_route53globalresolver.types.cr_resource_status
-
-    out["status"] = capo_route53globalresolver.types.cr_resource_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportFirewallDomainsOutput:
     out: ImportFirewallDomainsOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

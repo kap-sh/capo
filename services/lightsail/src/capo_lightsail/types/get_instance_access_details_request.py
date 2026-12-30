@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: GetInstanceAccessDetailsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetInstanceAccessDetailsRequest:
-    out: GetInstanceAccessDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceName") is not None:
-        out["instance_name"] = data["instanceName"]
-    else:
-        out["instance_name"] = ""
-    if data.get("protocol") is not None:
-        import capo_lightsail.types.instance_access_protocol
-
-        out["protocol"] = (
-            capo_lightsail.types.instance_access_protocol.deserialize_aws_json_1_1(
-                data["protocol"]
-            )
-        )
-    return out

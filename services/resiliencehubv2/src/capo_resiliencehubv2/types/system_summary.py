@@ -35,35 +35,6 @@ class SystemSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemSummary) -> dict:
-    out: dict = {}
-    out["systemId"] = value["system_id"]
-    out["name"] = value["name"]
-    if "system_arn" in value:
-        out["systemArn"] = value["system_arn"]
-    if "user_journeys_count" in value:
-        out["userJourneysCount"] = value["user_journeys_count"]
-    if "services_count" in value:
-        out["servicesCount"] = value["services_count"]
-    if "organization_id" in value:
-        out["organizationId"] = value["organization_id"]
-    if "ou_id" in value:
-        out["ouId"] = value["ou_id"]
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["updatedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SystemSummary:
     out: SystemSummary = {}  # type: ignore[typeddict-item]
     if data.get("systemId") is not None:

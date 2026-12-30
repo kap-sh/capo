@@ -27,35 +27,6 @@ class RouteRoundaboutExitStepDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteRoundaboutExitStepDetails) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.localized_string_list
-
-    out["Intersection"] = capo_geo_routes.types.localized_string_list.serialize_json(
-        value["intersection"]
-    )
-    if "relative_exit" in value:
-        out["RelativeExit"] = value["relative_exit"]
-    out["RoundaboutAngle"] = (
-        "NaN"
-        if value.get("roundabout_angle", 0) != value.get("roundabout_angle", 0)
-        else "Infinity"
-        if value.get("roundabout_angle", 0) == float("inf")
-        else "-Infinity"
-        if value.get("roundabout_angle", 0) == float("-inf")
-        else value.get("roundabout_angle", 0)
-    )
-    if "steering_direction" in value:
-        import capo_geo_routes.types.route_steering_direction
-
-        out["SteeringDirection"] = (
-            capo_geo_routes.types.route_steering_direction.serialize_json(
-                value["steering_direction"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteRoundaboutExitStepDetails:
     out: RouteRoundaboutExitStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("Intersection") is not None:

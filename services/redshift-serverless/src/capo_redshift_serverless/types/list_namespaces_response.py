@@ -16,20 +16,6 @@ class ListNamespacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListNamespacesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_redshift_serverless.types.namespace_list
-
-    out["namespaces"] = (
-        capo_redshift_serverless.types.namespace_list.serialize_aws_json_1_1(
-            value["namespaces"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListNamespacesResponse:
     out: ListNamespacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

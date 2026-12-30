@@ -24,28 +24,6 @@ class ListModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListModelsResponse) -> dict:
-    out: dict = {}
-    import capo_nova_act.types.model_summaries
-
-    out["modelSummaries"] = capo_nova_act.types.model_summaries.serialize_json(
-        value["model_summaries"]
-    )
-    import capo_nova_act.types.model_aliases
-
-    out["modelAliases"] = capo_nova_act.types.model_aliases.serialize_json(
-        value["model_aliases"]
-    )
-    import capo_nova_act.types.compatibility_information
-
-    out["compatibilityInformation"] = (
-        capo_nova_act.types.compatibility_information.serialize_json(
-            value["compatibility_information"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListModelsResponse:
     out: ListModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelSummaries") is not None:

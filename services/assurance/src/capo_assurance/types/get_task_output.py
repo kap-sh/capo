@@ -16,14 +16,6 @@ class GetTaskOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTaskOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.task
-
-    out["task"] = capo_assurance.types.task.serialize_cbor(value["task"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetTaskOutput:
     out: GetTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("task") is not None:

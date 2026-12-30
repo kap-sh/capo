@@ -19,21 +19,6 @@ class InstancePoolSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstancePoolSummary) -> dict:
-    out: dict = {}
-    if "instance_type" in value:
-        import capo_sagemaker.types.production_variant_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.production_variant_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "current_instance_count" in value:
-        out["CurrentInstanceCount"] = value["current_instance_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstancePoolSummary:
     out: InstancePoolSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:

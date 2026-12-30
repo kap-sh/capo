@@ -19,20 +19,6 @@ class InstanceBlockDeviceMapping(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceBlockDeviceMapping, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "device_name" in value:
-        pairs.append((f"{key_prefix}DeviceName", str(value["device_name"])))
-    if "ebs" in value:
-        import capo_ec2.types.ebs_instance_block_device
-
-        capo_ec2.types.ebs_instance_block_device.serialize_ec2_query(
-            value["ebs"], pairs, f"{key_prefix}Ebs"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceBlockDeviceMapping:
     out: InstanceBlockDeviceMapping = {}  # type: ignore[typeddict-item]
     child_device_name = el.find("deviceName")

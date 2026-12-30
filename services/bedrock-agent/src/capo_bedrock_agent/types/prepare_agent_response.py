@@ -23,23 +23,6 @@ class PrepareAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrepareAgentResponse) -> dict:
-    out: dict = {}
-    out["agentId"] = value["agent_id"]
-    import capo_bedrock_agent.types.agent_status
-
-    out["agentStatus"] = capo_bedrock_agent.types.agent_status.serialize_json(
-        value["agent_status"]
-    )
-    out["agentVersion"] = value["agent_version"]
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["preparedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["prepared_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PrepareAgentResponse:
     out: PrepareAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:

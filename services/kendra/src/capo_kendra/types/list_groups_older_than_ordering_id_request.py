@@ -39,22 +39,3 @@ def serialize_aws_json_1_1(value: ListGroupsOlderThanOrderingIdRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListGroupsOlderThanOrderingIdRequest:
-    out: ListGroupsOlderThanOrderingIdRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    if data.get("OrderingId") is not None:
-        out["ordering_id"] = data["OrderingId"]
-    else:
-        out["ordering_id"] = 0
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

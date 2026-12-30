@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmeetings#TranscribePartialResultsStability``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TranscribePartialResultsStability: TypeAlias = Literal[
     "low",
@@ -12,7 +12,3 @@ TranscribePartialResultsStability: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TranscribePartialResultsStability) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TranscribePartialResultsStability:
-    return cast(TranscribePartialResultsStability, data)

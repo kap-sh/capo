@@ -26,17 +26,6 @@ def serialize_json(value: DisassociateBackupVaultMpaApprovalTeamInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DisassociateBackupVaultMpaApprovalTeamInput:
-    out: DisassociateBackupVaultMpaApprovalTeamInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("RequesterComment") is not None:
-        out["requester_comment"] = data["RequesterComment"]
-    return out
-
-
 def redact_sensitive(
     value: DisassociateBackupVaultMpaApprovalTeamInput,
 ) -> dict[str, Any]:

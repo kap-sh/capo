@@ -21,21 +21,6 @@ class BuiltinIntentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuiltinIntentMetadata) -> dict:
-    out: dict = {}
-    if "signature" in value:
-        out["signature"] = value["signature"]
-    if "supported_locales" in value:
-        import capo_lex_model_building_service.types.locale_list
-
-        out["supportedLocales"] = (
-            capo_lex_model_building_service.types.locale_list.serialize_json(
-                value["supported_locales"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BuiltinIntentMetadata:
     out: BuiltinIntentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("signature") is not None:

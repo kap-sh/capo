@@ -19,21 +19,6 @@ class BatchListIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchListIndexResponse) -> dict:
-    out: dict = {}
-    if "index_attachments" in value:
-        import capo_clouddirectory.types.index_attachment_list
-
-        out["IndexAttachments"] = (
-            capo_clouddirectory.types.index_attachment_list.serialize_json(
-                value["index_attachments"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchListIndexResponse:
     out: BatchListIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexAttachments") is not None:

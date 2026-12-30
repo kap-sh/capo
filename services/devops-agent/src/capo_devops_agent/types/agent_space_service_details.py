@@ -18,12 +18,3 @@ def serialize_json(value: AgentSpaceServiceDetails) -> dict:
     out: dict = {}
     out["assumableRoleArn"] = value["assumable_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AgentSpaceServiceDetails:
-    out: AgentSpaceServiceDetails = {}  # type: ignore[typeddict-item]
-    if data.get("assumableRoleArn") is not None:
-        out["assumable_role_arn"] = data["assumableRoleArn"]
-    else:
-        out["assumable_role_arn"] = ""
-    return out

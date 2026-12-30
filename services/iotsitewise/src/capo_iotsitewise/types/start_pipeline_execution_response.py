@@ -14,12 +14,6 @@ class StartPipelineExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartPipelineExecutionResponse) -> dict:
-    out: dict = {}
-    out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartPipelineExecutionResponse:
     out: StartPipelineExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:

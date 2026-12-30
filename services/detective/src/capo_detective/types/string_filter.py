@@ -18,12 +18,3 @@ def serialize_json(value: StringFilter) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> StringFilter:
-    out: StringFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out

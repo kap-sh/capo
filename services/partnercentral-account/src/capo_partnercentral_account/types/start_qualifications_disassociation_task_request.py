@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_partnercentral_account.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_account.types.catalog
     import capo_partnercentral_account.types.client_token
@@ -40,33 +38,4 @@ def serialize_aws_json_1_0(value: StartQualificationsDisassociationTaskRequest) 
             value["associated_partner"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> StartQualificationsDisassociationTaskRequest:
-    out: StartQualificationsDisassociationTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AssociatedPartner") is not None:
-        import capo_partnercentral_account.types.qualifications_association_partner
-
-        out["associated_partner"] = (
-            capo_partnercentral_account.types.qualifications_association_partner.deserialize_aws_json_1_0(
-                data["AssociatedPartner"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartQualificationsDisassociationTaskRequest.associated_partner required"
-        )
     return out

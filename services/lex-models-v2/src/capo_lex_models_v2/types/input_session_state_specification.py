@@ -22,31 +22,6 @@ class InputSessionStateSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSessionStateSpecification) -> dict:
-    out: dict = {}
-    if "session_attributes" in value:
-        import capo_lex_models_v2.types.string_map
-
-        out["sessionAttributes"] = capo_lex_models_v2.types.string_map.serialize_json(
-            value["session_attributes"]
-        )
-    if "active_contexts" in value:
-        import capo_lex_models_v2.types.active_context_list
-
-        out["activeContexts"] = (
-            capo_lex_models_v2.types.active_context_list.serialize_json(
-                value["active_contexts"]
-            )
-        )
-    if "runtime_hints" in value:
-        import capo_lex_models_v2.types.runtime_hints
-
-        out["runtimeHints"] = capo_lex_models_v2.types.runtime_hints.serialize_json(
-            value["runtime_hints"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InputSessionStateSpecification:
     out: InputSessionStateSpecification = {}  # type: ignore[typeddict-item]
     if data.get("sessionAttributes") is not None:

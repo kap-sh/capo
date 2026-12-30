@@ -16,19 +16,6 @@ class GetRegexMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRegexMatchSetResponse) -> dict:
-    out: dict = {}
-    if "regex_match_set" in value:
-        import capo_waf_regional.types.regex_match_set
-
-        out["RegexMatchSet"] = (
-            capo_waf_regional.types.regex_match_set.serialize_aws_json_1_1(
-                value["regex_match_set"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRegexMatchSetResponse:
     out: GetRegexMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegexMatchSet") is not None:

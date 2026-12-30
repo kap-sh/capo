@@ -19,16 +19,3 @@ class DeleteAssessmentReportRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAssessmentReportRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAssessmentReportRequest:
-    out: DeleteAssessmentReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentId") is not None:
-        out["assessment_id"] = data["assessmentId"]
-    else:
-        out["assessment_id"] = ""
-    if data.get("assessmentReportId") is not None:
-        out["assessment_report_id"] = data["assessmentReportId"]
-    else:
-        out["assessment_report_id"] = ""
-    return out

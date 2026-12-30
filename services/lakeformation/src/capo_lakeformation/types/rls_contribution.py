@@ -27,33 +27,6 @@ class RLSContribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RLSContribution) -> dict:
-    out: dict = {}
-    if "principal" in value:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["Principal"] = capo_lakeformation.types.data_lake_principal.serialize_json(
-            value["principal"]
-        )
-    if "resource" in value:
-        import capo_lakeformation.types.resource
-
-        out["Resource"] = capo_lakeformation.types.resource.serialize_json(
-            value["resource"]
-        )
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    if "issuing_source" in value:
-        out["IssuingSource"] = value["issuing_source"]
-    if "condition" in value:
-        import capo_lakeformation.types.condition
-
-        out["Condition"] = capo_lakeformation.types.condition.serialize_json(
-            value["condition"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RLSContribution:
     out: RLSContribution = {}  # type: ignore[typeddict-item]
     if data.get("Principal") is not None:

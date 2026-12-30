@@ -18,12 +18,3 @@ def serialize_json(value: CompleteOAuthSessionBindingRequest) -> dict:
     out: dict = {}
     out["sessionUri"] = value["session_uri"]
     return out
-
-
-def deserialize_json(data: dict) -> CompleteOAuthSessionBindingRequest:
-    out: CompleteOAuthSessionBindingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionUri") is not None:
-        out["session_uri"] = data["sessionUri"]
-    else:
-        out["session_uri"] = ""
-    return out

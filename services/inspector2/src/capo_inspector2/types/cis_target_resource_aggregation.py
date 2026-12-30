@@ -40,46 +40,6 @@ class CisTargetResourceAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisTargetResourceAggregation) -> dict:
-    out: dict = {}
-    out["scanArn"] = value["scan_arn"]
-    if "target_resource_id" in value:
-        out["targetResourceId"] = value["target_resource_id"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "target_resource_tags" in value:
-        import capo_inspector2.types.target_resource_tags
-
-        out["targetResourceTags"] = (
-            capo_inspector2.types.target_resource_tags.serialize_json(
-                value["target_resource_tags"]
-            )
-        )
-    if "status_counts" in value:
-        import capo_inspector2.types.status_counts
-
-        out["statusCounts"] = capo_inspector2.types.status_counts.serialize_json(
-            value["status_counts"]
-        )
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "target_status" in value:
-        import capo_inspector2.types.cis_target_status
-
-        out["targetStatus"] = capo_inspector2.types.cis_target_status.serialize_json(
-            value["target_status"]
-        )
-    if "target_status_reason" in value:
-        import capo_inspector2.types.cis_target_status_reason
-
-        out["targetStatusReason"] = (
-            capo_inspector2.types.cis_target_status_reason.serialize_json(
-                value["target_status_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CisTargetResourceAggregation:
     out: CisTargetResourceAggregation = {}  # type: ignore[typeddict-item]
     if data.get("scanArn") is not None:

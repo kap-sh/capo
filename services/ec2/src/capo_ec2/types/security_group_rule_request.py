@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.integer
     import capo_ec2.types.prefix_list_resource_id
@@ -57,32 +55,3 @@ def serialize_ec2_query(
         )
     if "description" in value:
         pairs.append((f"{key_prefix}Description", str(value["description"])))
-
-
-def deserialize_ec2_query(el: Element) -> SecurityGroupRuleRequest:
-    out: SecurityGroupRuleRequest = {}  # type: ignore[typeddict-item]
-    child_ip_protocol = el.find("IpProtocol")
-    if child_ip_protocol is not None:
-        out["ip_protocol"] = str(child_ip_protocol.text or "")
-    child_from_port = el.find("FromPort")
-    if child_from_port is not None:
-        out["from_port"] = int(child_from_port.text or "")
-    child_to_port = el.find("ToPort")
-    if child_to_port is not None:
-        out["to_port"] = int(child_to_port.text or "")
-    child_cidr_ipv4 = el.find("CidrIpv4")
-    if child_cidr_ipv4 is not None:
-        out["cidr_ipv4"] = str(child_cidr_ipv4.text or "")
-    child_cidr_ipv6 = el.find("CidrIpv6")
-    if child_cidr_ipv6 is not None:
-        out["cidr_ipv6"] = str(child_cidr_ipv6.text or "")
-    child_prefix_list_id = el.find("PrefixListId")
-    if child_prefix_list_id is not None:
-        out["prefix_list_id"] = str(child_prefix_list_id.text or "")
-    child_referenced_group_id = el.find("ReferencedGroupId")
-    if child_referenced_group_id is not None:
-        out["referenced_group_id"] = str(child_referenced_group_id.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    return out

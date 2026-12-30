@@ -29,25 +29,6 @@ def serialize_json(value: BatchCreateAttendeeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchCreateAttendeeRequest:
-    out: BatchCreateAttendeeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MeetingId") is not None:
-        out["meeting_id"] = data["MeetingId"]
-    else:
-        out["meeting_id"] = ""
-    if data.get("Attendees") is not None:
-        import capo_chime_sdk_meetings.types.create_attendee_request_item_list
-
-        out["attendees"] = (
-            capo_chime_sdk_meetings.types.create_attendee_request_item_list.deserialize_json(
-                data["Attendees"]
-            )
-        )
-    else:
-        out["attendees"] = []
-    return out
-
-
 def redact_sensitive(value: BatchCreateAttendeeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attendees" in value:

@@ -17,9 +17,5 @@ NetworkScopePrincipalStateReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkScopePrincipalStateReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NetworkScopePrincipalStateReasonCode:
     return cast(NetworkScopePrincipalStateReasonCode, data)

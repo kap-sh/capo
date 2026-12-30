@@ -22,18 +22,3 @@ def serialize_json(value: MatterCapabilityReportEndpoints) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> MatterCapabilityReportEndpoints:
-    import capo_iot_managed_integrations.types.matter_capability_report_endpoint
-
-    out: MatterCapabilityReportEndpoints = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iot_managed_integrations.types.matter_capability_report_endpoint.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -22,20 +22,6 @@ class CreateDnsSetupUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDnsSetupUrlResponse) -> dict:
-    out: dict = {}
-    if "setup_url" in value:
-        out["SetupUrl"] = value["setup_url"]
-    import capo_sesv2.types.dns_setup_records
-
-    out["SetupRecords"] = capo_sesv2.types.dns_setup_records.serialize_json(
-        value["setup_records"]
-    )
-    if "dns_provider" in value:
-        out["DnsProvider"] = value["dns_provider"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDnsSetupUrlResponse:
     out: CreateDnsSetupUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("SetupUrl") is not None:

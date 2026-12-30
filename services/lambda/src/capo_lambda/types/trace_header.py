@@ -14,13 +14,6 @@ class TraceHeader(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceHeader) -> dict:
-    out: dict = {}
-    if "x_amzn_trace_id" in value:
-        out["XAmznTraceId"] = value["x_amzn_trace_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> TraceHeader:
     out: TraceHeader = {}  # type: ignore[typeddict-item]
     if data.get("XAmznTraceId") is not None:

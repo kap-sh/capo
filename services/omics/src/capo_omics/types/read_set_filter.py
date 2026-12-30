@@ -69,34 +69,3 @@ def serialize_json(value: ReadSetFilter) -> dict:
     if "creation_type" in value:
         out["creationType"] = value["creation_type"]
     return out
-
-
-def deserialize_json(data: dict) -> ReadSetFilter:
-    out: ReadSetFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("referenceArn") is not None:
-        out["reference_arn"] = data["referenceArn"]
-    if data.get("createdAfter") is not None:
-        import datetime
-
-        out["created_after"] = datetime.datetime.fromisoformat(
-            data["createdAfter"].replace("Z", "+00:00")
-        )
-    if data.get("createdBefore") is not None:
-        import datetime
-
-        out["created_before"] = datetime.datetime.fromisoformat(
-            data["createdBefore"].replace("Z", "+00:00")
-        )
-    if data.get("sampleId") is not None:
-        out["sample_id"] = data["sampleId"]
-    if data.get("subjectId") is not None:
-        out["subject_id"] = data["subjectId"]
-    if data.get("generatedFrom") is not None:
-        out["generated_from"] = data["generatedFrom"]
-    if data.get("creationType") is not None:
-        out["creation_type"] = data["creationType"]
-    return out

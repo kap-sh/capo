@@ -16,14 +16,3 @@ def serialize_json(value: LteList) -> list:
     for item in value:
         out.append(capo_iot_wireless.types.lte_obj.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> LteList:
-    import capo_iot_wireless.types.lte_obj
-
-    out: LteList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iot_wireless.types.lte_obj.deserialize_json(item))
-    return out

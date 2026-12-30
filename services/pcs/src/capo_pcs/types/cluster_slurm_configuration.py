@@ -45,69 +45,6 @@ class ClusterSlurmConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ClusterSlurmConfiguration) -> dict:
-    out: dict = {}
-    if "scale_down_idle_time_in_seconds" in value:
-        out["scaleDownIdleTimeInSeconds"] = value["scale_down_idle_time_in_seconds"]
-    if "slurm_custom_settings" in value:
-        import capo_pcs.types.slurm_custom_settings
-
-        out["slurmCustomSettings"] = (
-            capo_pcs.types.slurm_custom_settings.serialize_aws_json_1_0(
-                value["slurm_custom_settings"]
-            )
-        )
-    if "slurmdbd_custom_settings" in value:
-        import capo_pcs.types.slurmdbd_custom_settings
-
-        out["slurmdbdCustomSettings"] = (
-            capo_pcs.types.slurmdbd_custom_settings.serialize_aws_json_1_0(
-                value["slurmdbd_custom_settings"]
-            )
-        )
-    if "cgroup_custom_settings" in value:
-        import capo_pcs.types.cgroup_custom_settings
-
-        out["cgroupCustomSettings"] = (
-            capo_pcs.types.cgroup_custom_settings.serialize_aws_json_1_0(
-                value["cgroup_custom_settings"]
-            )
-        )
-    if "job_submit_plugins" in value:
-        import capo_pcs.types.job_submit_plugin_list
-
-        out["jobSubmitPlugins"] = (
-            capo_pcs.types.job_submit_plugin_list.serialize_aws_json_1_0(
-                value["job_submit_plugins"]
-            )
-        )
-    if "auth_key" in value:
-        import capo_pcs.types.slurm_auth_key
-
-        out["authKey"] = capo_pcs.types.slurm_auth_key.serialize_aws_json_1_0(
-            value["auth_key"]
-        )
-    if "jwt_auth" in value:
-        import capo_pcs.types.jwt_auth
-
-        out["jwtAuth"] = capo_pcs.types.jwt_auth.serialize_aws_json_1_0(
-            value["jwt_auth"]
-        )
-    if "accounting" in value:
-        import capo_pcs.types.accounting
-
-        out["accounting"] = capo_pcs.types.accounting.serialize_aws_json_1_0(
-            value["accounting"]
-        )
-    if "slurm_rest" in value:
-        import capo_pcs.types.slurm_rest
-
-        out["slurmRest"] = capo_pcs.types.slurm_rest.serialize_aws_json_1_0(
-            value["slurm_rest"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ClusterSlurmConfiguration:
     out: ClusterSlurmConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scaleDownIdleTimeInSeconds") is not None:

@@ -19,21 +19,6 @@ class BatchListObjectParentPathsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchListObjectParentPathsResponse) -> dict:
-    out: dict = {}
-    if "path_to_object_identifiers_list" in value:
-        import capo_clouddirectory.types.path_to_object_identifiers_list
-
-        out["PathToObjectIdentifiersList"] = (
-            capo_clouddirectory.types.path_to_object_identifiers_list.serialize_json(
-                value["path_to_object_identifiers_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchListObjectParentPathsResponse:
     out: BatchListObjectParentPathsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PathToObjectIdentifiersList") is not None:

@@ -53,32 +53,3 @@ def serialize_json(value: ListInsightsStatusFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListInsightsStatusFilter:
-    out: ListInsightsStatusFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Ongoing") is not None:
-        import capo_devops_guru.types.list_insights_ongoing_status_filter
-
-        out["ongoing"] = (
-            capo_devops_guru.types.list_insights_ongoing_status_filter.deserialize_json(
-                data["Ongoing"]
-            )
-        )
-    if data.get("Closed") is not None:
-        import capo_devops_guru.types.list_insights_closed_status_filter
-
-        out["closed"] = (
-            capo_devops_guru.types.list_insights_closed_status_filter.deserialize_json(
-                data["Closed"]
-            )
-        )
-    if data.get("Any") is not None:
-        import capo_devops_guru.types.list_insights_any_status_filter
-
-        out["any"] = (
-            capo_devops_guru.types.list_insights_any_status_filter.deserialize_json(
-                data["Any"]
-            )
-        )
-    return out

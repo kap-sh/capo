@@ -16,19 +16,6 @@ class GetSystemTablesConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSystemTablesConfigurationOutput) -> dict:
-    out: dict = {}
-    if "configurations" in value:
-        import capo_emr.types.system_tables_configuration_summary_list
-
-        out["Configurations"] = (
-            capo_emr.types.system_tables_configuration_summary_list.serialize_aws_json_1_1(
-                value["configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSystemTablesConfigurationOutput:
     out: GetSystemTablesConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configurations") is not None:

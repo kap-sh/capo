@@ -24,14 +24,3 @@ def serialize_json(value: UpdateVpcLinkRequest) -> dict:
     if "name" in value:
         out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateVpcLinkRequest:
-    out: UpdateVpcLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("VpcLinkId") is not None:
-        out["vpc_link_id"] = data["VpcLinkId"]
-    else:
-        out["vpc_link_id"] = ""
-    return out

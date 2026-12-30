@@ -19,21 +19,6 @@ class ListContextStoresResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContextStoresResponse) -> dict:
-    out: dict = {}
-    if "context_stores" in value:
-        import capo_networkmanager.types.context_store_list
-
-        out["ContextStores"] = (
-            capo_networkmanager.types.context_store_list.serialize_json(
-                value["context_stores"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListContextStoresResponse:
     out: ListContextStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContextStores") is not None:

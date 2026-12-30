@@ -11,17 +11,6 @@ NetworkMigrationDeployerJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationDeployerJobList) -> list:
-    import capo_mgn.types.network_migration_deployer_job_details
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mgn.types.network_migration_deployer_job_details.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> NetworkMigrationDeployerJobList:
     import capo_mgn.types.network_migration_deployer_job_details
 

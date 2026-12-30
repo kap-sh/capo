@@ -19,23 +19,6 @@ class CreateEnvironmentHostResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEnvironmentHostResponse) -> dict:
-    out: dict = {}
-    if "environment_summary" in value:
-        import capo_evs.types.environment_summary
-
-        out["environmentSummary"] = (
-            capo_evs.types.environment_summary.serialize_aws_json_1_0(
-                value["environment_summary"]
-            )
-        )
-    if "host" in value:
-        import capo_evs.types.host
-
-        out["host"] = capo_evs.types.host.serialize_aws_json_1_0(value["host"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentHostResponse:
     out: CreateEnvironmentHostResponse = {}  # type: ignore[typeddict-item]
     if data.get("environmentSummary") is not None:

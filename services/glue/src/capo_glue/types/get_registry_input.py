@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.registry_id
 
@@ -23,17 +21,4 @@ def serialize_aws_json_1_1(value: GetRegistryInput) -> dict:
     out["RegistryId"] = capo_glue.types.registry_id.serialize_aws_json_1_1(
         value["registry_id"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRegistryInput:
-    out: GetRegistryInput = {}  # type: ignore[typeddict-item]
-    if data.get("RegistryId") is not None:
-        import capo_glue.types.registry_id
-
-        out["registry_id"] = capo_glue.types.registry_id.deserialize_aws_json_1_1(
-            data["RegistryId"]
-        )
-    else:
-        raise DeserializationError("GetRegistryInput.registry_id required")
     return out

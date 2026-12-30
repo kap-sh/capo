@@ -26,35 +26,6 @@ class TrainingMetricsV2(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingMetricsV2) -> dict:
-    out: dict = {}
-    if "ofi" in value:
-        import capo_frauddetector.types.ofi_training_metrics_value
-
-        out["ofi"] = (
-            capo_frauddetector.types.ofi_training_metrics_value.serialize_aws_json_1_1(
-                value["ofi"]
-            )
-        )
-    if "tfi" in value:
-        import capo_frauddetector.types.tfi_training_metrics_value
-
-        out["tfi"] = (
-            capo_frauddetector.types.tfi_training_metrics_value.serialize_aws_json_1_1(
-                value["tfi"]
-            )
-        )
-    if "ati" in value:
-        import capo_frauddetector.types.ati_training_metrics_value
-
-        out["ati"] = (
-            capo_frauddetector.types.ati_training_metrics_value.serialize_aws_json_1_1(
-                value["ati"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingMetricsV2:
     out: TrainingMetricsV2 = {}  # type: ignore[typeddict-item]
     if data.get("ofi") is not None:

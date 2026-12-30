@@ -30,51 +30,6 @@ class DatasetDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetDescription) -> dict:
-    out: dict = {}
-    if "creation_timestamp" in value:
-        import capo_rekognition.types.date_time
-
-        out["CreationTimestamp"] = (
-            capo_rekognition.types.date_time.serialize_aws_json_1_1(
-                value["creation_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_rekognition.types.date_time
-
-        out["LastUpdatedTimestamp"] = (
-            capo_rekognition.types.date_time.serialize_aws_json_1_1(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "status" in value:
-        import capo_rekognition.types.dataset_status
-
-        out["Status"] = capo_rekognition.types.dataset_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "status_message_code" in value:
-        import capo_rekognition.types.dataset_status_message_code
-
-        out["StatusMessageCode"] = (
-            capo_rekognition.types.dataset_status_message_code.serialize_aws_json_1_1(
-                value["status_message_code"]
-            )
-        )
-    if "dataset_stats" in value:
-        import capo_rekognition.types.dataset_stats
-
-        out["DatasetStats"] = (
-            capo_rekognition.types.dataset_stats.serialize_aws_json_1_1(
-                value["dataset_stats"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetDescription:
     out: DatasetDescription = {}  # type: ignore[typeddict-item]
     if data.get("CreationTimestamp") is not None:

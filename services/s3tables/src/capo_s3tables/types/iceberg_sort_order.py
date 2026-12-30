@@ -25,20 +25,3 @@ def serialize_json(value: IcebergSortOrder) -> dict:
         value["fields"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> IcebergSortOrder:
-    out: IcebergSortOrder = {}  # type: ignore[typeddict-item]
-    if data.get("order-id") is not None:
-        out["order_id"] = data["order-id"]
-    else:
-        out["order_id"] = 0
-    if data.get("fields") is not None:
-        import capo_s3tables.types.iceberg_sort_field_list
-
-        out["fields"] = capo_s3tables.types.iceberg_sort_field_list.deserialize_json(
-            data["fields"]
-        )
-    else:
-        out["fields"] = []
-    return out

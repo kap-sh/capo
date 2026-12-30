@@ -40,27 +40,6 @@ def serialize_json(value: GuardrailWordPolicyConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailWordPolicyConfig:
-    out: GuardrailWordPolicyConfig = {}  # type: ignore[typeddict-item]
-    if data.get("wordsConfig") is not None:
-        import capo_bedrock.types.guardrail_words_config
-
-        out["words_config"] = (
-            capo_bedrock.types.guardrail_words_config.deserialize_json(
-                data["wordsConfig"]
-            )
-        )
-    if data.get("managedWordListsConfig") is not None:
-        import capo_bedrock.types.guardrail_managed_word_lists_config
-
-        out["managed_word_lists_config"] = (
-            capo_bedrock.types.guardrail_managed_word_lists_config.deserialize_json(
-                data["managedWordListsConfig"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GuardrailWordPolicyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "words_config" in value:

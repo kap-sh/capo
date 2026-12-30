@@ -43,41 +43,6 @@ class RuleDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleDetail) -> dict:
-    out: dict = {}
-    if "rule_id" in value:
-        out["ruleId"] = value["rule_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "detector_id" in value:
-        out["detectorId"] = value["detector_id"]
-    if "rule_version" in value:
-        out["ruleVersion"] = value["rule_version"]
-    if "expression" in value:
-        out["expression"] = value["expression"]
-    if "language" in value:
-        import capo_frauddetector.types.language
-
-        out["language"] = capo_frauddetector.types.language.serialize_aws_json_1_1(
-            value["language"]
-        )
-    if "outcomes" in value:
-        import capo_frauddetector.types.non_empty_list_of_strings
-
-        out["outcomes"] = (
-            capo_frauddetector.types.non_empty_list_of_strings.serialize_aws_json_1_1(
-                value["outcomes"]
-            )
-        )
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "created_time" in value:
-        out["createdTime"] = value["created_time"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleDetail:
     out: RuleDetail = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:

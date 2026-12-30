@@ -36,24 +36,3 @@ def serialize_aws_json_1_0(value: SignalWorkflowExecutionInput) -> dict:
     if "input" in value:
         out["input"] = value["input"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SignalWorkflowExecutionInput:
-    out: SignalWorkflowExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("runId") is not None:
-        out["run_id"] = data["runId"]
-    if data.get("signalName") is not None:
-        out["signal_name"] = data["signalName"]
-    else:
-        out["signal_name"] = ""
-    if data.get("input") is not None:
-        out["input"] = data["input"]
-    return out

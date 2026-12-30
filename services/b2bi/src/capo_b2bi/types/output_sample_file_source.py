@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_b2bi.errors import DeserializationError, SerializationError
+from capo_b2bi.errors import SerializationError
 from capo_b2bi.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,21 +36,3 @@ def serialize_aws_json_1_0(value: OutputSampleFileSource) -> dict:
         }
     else:
         raise SerializationError("OutputSampleFileSource: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> OutputSampleFileSource:
-    if data.get("fileLocation") is not None:
-        import capo_b2bi.types.s3_location
-
-        return {
-            "fileLocation": capo_b2bi.types.s3_location.deserialize_aws_json_1_0(
-                data["fileLocation"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("OutputSampleFileSource: no recognized variant key")

@@ -27,16 +27,3 @@ def serialize_json(value: ListResourcesAssociatedToCustomLineItemFilter) -> dict
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListResourcesAssociatedToCustomLineItemFilter:
-    out: ListResourcesAssociatedToCustomLineItemFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Relationship") is not None:
-        import capo_billingconductor.types.custom_line_item_relationship
-
-        out["relationship"] = (
-            capo_billingconductor.types.custom_line_item_relationship.deserialize_json(
-                data["Relationship"]
-            )
-        )
-    return out

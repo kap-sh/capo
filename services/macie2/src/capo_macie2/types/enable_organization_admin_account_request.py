@@ -23,12 +23,3 @@ def serialize_json(value: EnableOrganizationAdminAccountRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> EnableOrganizationAdminAccountRequest:
-    out: EnableOrganizationAdminAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("adminAccountId") is not None:
-        out["admin_account_id"] = data["adminAccountId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

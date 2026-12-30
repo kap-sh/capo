@@ -26,23 +26,6 @@ class StartRunBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRunBatchResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "uuid" in value:
-        out["uuid"] = value["uuid"]
-    if "tags" in value:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> StartRunBatchResponse:
     out: StartRunBatchResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

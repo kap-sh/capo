@@ -31,32 +31,6 @@ class AssessmentRunNotification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentRunNotification) -> dict:
-    out: dict = {}
-    import capo_inspector.types.timestamp
-
-    out["date"] = capo_inspector.types.timestamp.serialize_aws_json_1_1(value["date"])
-    import capo_inspector.types.inspector_event
-
-    out["event"] = capo_inspector.types.inspector_event.serialize_aws_json_1_1(
-        value["event"]
-    )
-    if "message" in value:
-        out["message"] = value["message"]
-    out["error"] = value["error"]
-    if "sns_topic_arn" in value:
-        out["snsTopicArn"] = value["sns_topic_arn"]
-    if "sns_publish_status_code" in value:
-        import capo_inspector.types.assessment_run_notification_sns_status_code
-
-        out["snsPublishStatusCode"] = (
-            capo_inspector.types.assessment_run_notification_sns_status_code.serialize_aws_json_1_1(
-                value["sns_publish_status_code"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssessmentRunNotification:
     out: AssessmentRunNotification = {}  # type: ignore[typeddict-item]
     if data.get("date") is not None:

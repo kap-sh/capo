@@ -29,25 +29,6 @@ class Credentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Credentials) -> dict:
-    out: dict = {}
-    if "access_key_id" in value:
-        out["AccessKeyId"] = value["access_key_id"]
-    if "secret_key" in value:
-        out["SecretKey"] = value["secret_key"]
-    if "session_token" in value:
-        out["SessionToken"] = value["session_token"]
-    if "expiration" in value:
-        import capo_cognito_identity.types.date_type
-
-        out["Expiration"] = (
-            capo_cognito_identity.types.date_type.serialize_aws_json_1_1(
-                value["expiration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Credentials:
     out: Credentials = {}  # type: ignore[typeddict-item]
     if data.get("AccessKeyId") is not None:

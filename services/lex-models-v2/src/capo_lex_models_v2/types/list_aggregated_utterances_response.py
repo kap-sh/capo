@@ -49,61 +49,6 @@ class ListAggregatedUtterancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAggregatedUtterancesResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_alias_id" in value:
-        out["botAliasId"] = value["bot_alias_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "aggregation_duration" in value:
-        import capo_lex_models_v2.types.utterance_aggregation_duration
-
-        out["aggregationDuration"] = (
-            capo_lex_models_v2.types.utterance_aggregation_duration.serialize_json(
-                value["aggregation_duration"]
-            )
-        )
-    if "aggregation_window_start_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["aggregationWindowStartTime"] = (
-            capo_lex_models_v2.types.timestamp.serialize_json(
-                value["aggregation_window_start_time"]
-            )
-        )
-    if "aggregation_window_end_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["aggregationWindowEndTime"] = (
-            capo_lex_models_v2.types.timestamp.serialize_json(
-                value["aggregation_window_end_time"]
-            )
-        )
-    if "aggregation_last_refreshed_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["aggregationLastRefreshedDateTime"] = (
-            capo_lex_models_v2.types.timestamp.serialize_json(
-                value["aggregation_last_refreshed_date_time"]
-            )
-        )
-    if "aggregated_utterances_summaries" in value:
-        import capo_lex_models_v2.types.aggregated_utterances_summary_list
-
-        out["aggregatedUtterancesSummaries"] = (
-            capo_lex_models_v2.types.aggregated_utterances_summary_list.serialize_json(
-                value["aggregated_utterances_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAggregatedUtterancesResponse:
     out: ListAggregatedUtterancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: DescribeRemediationConfigurationsRequest) -> d
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeRemediationConfigurationsRequest:
-    out: DescribeRemediationConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleNames") is not None:
-        import capo_config_service.types.config_rule_names
-
-        out["config_rule_names"] = (
-            capo_config_service.types.config_rule_names.deserialize_aws_json_1_1(
-                data["ConfigRuleNames"]
-            )
-        )
-    else:
-        out["config_rule_names"] = []
-    return out

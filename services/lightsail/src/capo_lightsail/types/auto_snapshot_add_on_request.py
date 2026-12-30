@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: AutoSnapshotAddOnRequest) -> dict:
     if "snapshot_time_of_day" in value:
         out["snapshotTimeOfDay"] = value["snapshot_time_of_day"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AutoSnapshotAddOnRequest:
-    out: AutoSnapshotAddOnRequest = {}  # type: ignore[typeddict-item]
-    if data.get("snapshotTimeOfDay") is not None:
-        out["snapshot_time_of_day"] = data["snapshotTimeOfDay"]
-    return out

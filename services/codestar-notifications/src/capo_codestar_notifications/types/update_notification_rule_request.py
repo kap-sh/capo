@@ -73,47 +73,6 @@ def serialize_json(value: UpdateNotificationRuleRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateNotificationRuleRequest:
-    out: UpdateNotificationRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Status") is not None:
-        import capo_codestar_notifications.types.notification_rule_status
-
-        out["status"] = (
-            capo_codestar_notifications.types.notification_rule_status.deserialize_json(
-                data["Status"]
-            )
-        )
-    if data.get("EventTypeIds") is not None:
-        import capo_codestar_notifications.types.event_type_ids
-
-        out["event_type_ids"] = (
-            capo_codestar_notifications.types.event_type_ids.deserialize_json(
-                data["EventTypeIds"]
-            )
-        )
-    if data.get("Targets") is not None:
-        import capo_codestar_notifications.types.targets
-
-        out["targets"] = capo_codestar_notifications.types.targets.deserialize_json(
-            data["Targets"]
-        )
-    if data.get("DetailType") is not None:
-        import capo_codestar_notifications.types.detail_type
-
-        out["detail_type"] = (
-            capo_codestar_notifications.types.detail_type.deserialize_json(
-                data["DetailType"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateNotificationRuleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

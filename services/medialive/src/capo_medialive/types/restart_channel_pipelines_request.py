@@ -30,20 +30,3 @@ def serialize_json(value: RestartChannelPipelinesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RestartChannelPipelinesRequest:
-    out: RestartChannelPipelinesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelId") is not None:
-        out["channel_id"] = data["ChannelId"]
-    else:
-        out["channel_id"] = ""
-    if data.get("pipelineIds") is not None:
-        import capo_medialive.types.__list_of_channel_pipeline_id_to_restart
-
-        out["pipeline_ids"] = (
-            capo_medialive.types.__list_of_channel_pipeline_id_to_restart.deserialize_json(
-                data["pipelineIds"]
-            )
-        )
-    return out

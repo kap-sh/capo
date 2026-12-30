@@ -11,17 +11,6 @@ SuiteRunsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuiteRunsList) -> list:
-    import capo_iotdeviceadvisor.types.suite_run_information
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iotdeviceadvisor.types.suite_run_information.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> SuiteRunsList:
     import capo_iotdeviceadvisor.types.suite_run_information
 

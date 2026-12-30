@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteIdentityProviderConfigurationRequest) ->
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteIdentityProviderConfigurationRequest:
-    out: DeleteIdentityProviderConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    return out

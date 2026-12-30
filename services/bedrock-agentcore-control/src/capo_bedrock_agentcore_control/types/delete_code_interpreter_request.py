@@ -24,14 +24,3 @@ class DeleteCodeInterpreterRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCodeInterpreterRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCodeInterpreterRequest:
-    out: DeleteCodeInterpreterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("codeInterpreterId") is not None:
-        out["code_interpreter_id"] = data["codeInterpreterId"]
-    else:
-        out["code_interpreter_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

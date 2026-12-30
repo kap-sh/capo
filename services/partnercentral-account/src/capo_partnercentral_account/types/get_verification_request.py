@@ -26,22 +26,3 @@ def serialize_aws_json_1_0(value: GetVerificationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetVerificationRequest:
-    out: GetVerificationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VerificationType") is not None:
-        import capo_partnercentral_account.types.verification_type
-
-        out["verification_type"] = (
-            capo_partnercentral_account.types.verification_type.deserialize_aws_json_1_0(
-                data["VerificationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["verification_type"] = typing.cast(
-            "capo_partnercentral_account.types.verification_type.VerificationType", ""
-        )
-    return out

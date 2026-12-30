@@ -17,13 +17,6 @@ class SuggestedMessageReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestedMessageReference) -> dict:
-    out: dict = {}
-    out["aiAgentId"] = value["ai_agent_id"]
-    out["aiAgentArn"] = value["ai_agent_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestedMessageReference:
     out: SuggestedMessageReference = {}  # type: ignore[typeddict-item]
     if data.get("aiAgentId") is not None:

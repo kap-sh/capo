@@ -19,19 +19,6 @@ class ShipmentInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShipmentInformation) -> dict:
-    out: dict = {}
-    if "shipment_tracking_number" in value:
-        out["ShipmentTrackingNumber"] = value["shipment_tracking_number"]
-    if "shipment_carrier" in value:
-        import capo_outposts.types.shipment_carrier
-
-        out["ShipmentCarrier"] = capo_outposts.types.shipment_carrier.serialize_json(
-            value["shipment_carrier"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ShipmentInformation:
     out: ShipmentInformation = {}  # type: ignore[typeddict-item]
     if data.get("ShipmentTrackingNumber") is not None:

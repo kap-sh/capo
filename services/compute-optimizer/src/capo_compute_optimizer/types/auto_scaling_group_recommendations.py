@@ -11,19 +11,6 @@ AutoScalingGroupRecommendations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutoScalingGroupRecommendations) -> list:
-    import capo_compute_optimizer.types.auto_scaling_group_recommendation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer.types.auto_scaling_group_recommendation.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> AutoScalingGroupRecommendations:
     import capo_compute_optimizer.types.auto_scaling_group_recommendation
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> AutoScalingGroupRecommendations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutoScalingGroupRecommendations) -> list:
-    import capo_compute_optimizer.types.auto_scaling_group_recommendation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer.types.auto_scaling_group_recommendation.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> AutoScalingGroupRecommendations:
     import capo_compute_optimizer.types.auto_scaling_group_recommendation
 

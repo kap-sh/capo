@@ -26,29 +26,6 @@ class HandshakeResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HandshakeResource) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "type" in value:
-        import capo_organizations.types.handshake_resource_type
-
-        out["Type"] = (
-            capo_organizations.types.handshake_resource_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "resources" in value:
-        import capo_organizations.types.handshake_resources
-
-        out["Resources"] = (
-            capo_organizations.types.handshake_resources.serialize_aws_json_1_1(
-                value["resources"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> HandshakeResource:
     out: HandshakeResource = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

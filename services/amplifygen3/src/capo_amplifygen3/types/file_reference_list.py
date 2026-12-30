@@ -11,15 +11,6 @@ FileReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileReferenceList) -> list:
-    import capo_amplifygen3.types.file_reference
-
-    out: list = []
-    for item in value:
-        out.append(capo_amplifygen3.types.file_reference.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FileReferenceList:
     import capo_amplifygen3.types.file_reference
 

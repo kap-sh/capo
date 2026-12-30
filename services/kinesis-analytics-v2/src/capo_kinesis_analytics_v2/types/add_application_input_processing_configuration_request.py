@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.application_name
     import capo_kinesis_analytics_v2.types.application_version_id
@@ -41,35 +39,4 @@ def serialize_aws_json_1_1(
             value["input_processing_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> AddApplicationInputProcessingConfigurationRequest:
-    out: AddApplicationInputProcessingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("CurrentApplicationVersionId") is not None:
-        out["current_application_version_id"] = data["CurrentApplicationVersionId"]
-    else:
-        out["current_application_version_id"] = 0
-    if data.get("InputId") is not None:
-        out["input_id"] = data["InputId"]
-    else:
-        out["input_id"] = ""
-    if data.get("InputProcessingConfiguration") is not None:
-        import capo_kinesis_analytics_v2.types.input_processing_configuration
-
-        out["input_processing_configuration"] = (
-            capo_kinesis_analytics_v2.types.input_processing_configuration.deserialize_aws_json_1_1(
-                data["InputProcessingConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AddApplicationInputProcessingConfigurationRequest.input_processing_configuration required"
-        )
     return out

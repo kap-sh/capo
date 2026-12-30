@@ -14,13 +14,6 @@ class ModelDigests(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelDigests) -> dict:
-    out: dict = {}
-    if "artifact_digest" in value:
-        out["ArtifactDigest"] = value["artifact_digest"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelDigests:
     out: ModelDigests = {}  # type: ignore[typeddict-item]
     if data.get("ArtifactDigest") is not None:

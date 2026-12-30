@@ -50,28 +50,3 @@ def serialize_json(value: ListFreeTrialStatusesV2Request) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListFreeTrialStatusesV2Request:
-    out: ListFreeTrialStatusesV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("AccountIds") is not None:
-        import capo_securityhub.types.free_trial_account_id_list
-
-        out["account_ids"] = (
-            capo_securityhub.types.free_trial_account_id_list.deserialize_json(
-                data["AccountIds"]
-            )
-        )
-    if data.get("Statuses") is not None:
-        import capo_securityhub.types.free_trial_status_value_list
-
-        out["statuses"] = (
-            capo_securityhub.types.free_trial_status_value_list.deserialize_json(
-                data["Statuses"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

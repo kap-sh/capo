@@ -17,15 +17,6 @@ class StrategySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StrategySummary) -> dict:
-    out: dict = {}
-    if "strategy" in value:
-        out["strategy"] = value["strategy"]
-    if "count" in value:
-        out["count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> StrategySummary:
     out: StrategySummary = {}  # type: ignore[typeddict-item]
     if data.get("strategy") is not None:

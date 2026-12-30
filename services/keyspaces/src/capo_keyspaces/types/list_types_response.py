@@ -17,18 +17,6 @@ class ListTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTypesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_keyspaces.types.type_name_list
-
-    out["types"] = capo_keyspaces.types.type_name_list.serialize_aws_json_1_0(
-        value["types"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTypesResponse:
     out: ListTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
@@ -45,16 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListTypesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTypesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_keyspaces.types.type_name_list
-
-    out["types"] = capo_keyspaces.types.type_name_list.serialize_cbor(value["types"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTypesResponse:
     out: ListTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

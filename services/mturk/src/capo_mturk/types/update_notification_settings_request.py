@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: UpdateNotificationSettingsRequest) -> dict:
     if "active" in value:
         out["Active"] = value["active"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateNotificationSettingsRequest:
-    out: UpdateNotificationSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HITTypeId") is not None:
-        out["hit_type_id"] = data["HITTypeId"]
-    else:
-        out["hit_type_id"] = ""
-    if data.get("Notification") is not None:
-        import capo_mturk.types.notification_specification
-
-        out["notification"] = (
-            capo_mturk.types.notification_specification.deserialize_aws_json_1_1(
-                data["Notification"]
-            )
-        )
-    if data.get("Active") is not None:
-        out["active"] = data["Active"]
-    return out

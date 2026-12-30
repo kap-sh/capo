@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(
         "provision_permission_set_request_id"
     ]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribePermissionSetProvisioningStatusRequest:
-    out: DescribePermissionSetProvisioningStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("ProvisionPermissionSetRequestId") is not None:
-        out["provision_permission_set_request_id"] = data[
-            "ProvisionPermissionSetRequestId"
-        ]
-    else:
-        out["provision_permission_set_request_id"] = ""
-    return out

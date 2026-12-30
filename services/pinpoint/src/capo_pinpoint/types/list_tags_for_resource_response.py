@@ -13,17 +13,6 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForResourceResponse) -> dict:
-    out: dict = {}
-    if "tags_model" in value:
-        import capo_pinpoint.types.tags_model
-
-        out["TagsModel"] = capo_pinpoint.types.tags_model.serialize_json(
-            value["tags_model"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("TagsModel") is not None:

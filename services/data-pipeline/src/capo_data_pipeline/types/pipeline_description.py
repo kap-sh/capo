@@ -25,26 +25,6 @@ class PipelineDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineDescription) -> dict:
-    out: dict = {}
-    out["pipelineId"] = value["pipeline_id"]
-    out["name"] = value["name"]
-    import capo_data_pipeline.types.field_list
-
-    out["fields"] = capo_data_pipeline.types.field_list.serialize_aws_json_1_1(
-        value["fields"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_data_pipeline.types.tag_list
-
-        out["tags"] = capo_data_pipeline.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PipelineDescription:
     out: PipelineDescription = {}  # type: ignore[typeddict-item]
     if data.get("pipelineId") is not None:

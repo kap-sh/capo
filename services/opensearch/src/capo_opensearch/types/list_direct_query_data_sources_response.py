@@ -18,21 +18,6 @@ class ListDirectQueryDataSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDirectQueryDataSourcesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "direct_query_data_sources" in value:
-        import capo_opensearch.types.direct_query_data_source_list
-
-        out["DirectQueryDataSources"] = (
-            capo_opensearch.types.direct_query_data_source_list.serialize_json(
-                value["direct_query_data_sources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListDirectQueryDataSourcesResponse:
     out: ListDirectQueryDataSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -11,15 +11,6 @@ Records: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Records) -> list:
-    import capo_guardduty.types.investigation_record
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.investigation_record.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Records:
     import capo_guardduty.types.investigation_record
 

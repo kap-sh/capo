@@ -64,57 +64,6 @@ class MaintenanceWindowExecutionTaskInvocationIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: MaintenanceWindowExecutionTaskInvocationIdentity,
-) -> dict:
-    out: dict = {}
-    if "window_execution_id" in value:
-        out["WindowExecutionId"] = value["window_execution_id"]
-    if "task_execution_id" in value:
-        out["TaskExecutionId"] = value["task_execution_id"]
-    if "invocation_id" in value:
-        out["InvocationId"] = value["invocation_id"]
-    if "execution_id" in value:
-        out["ExecutionId"] = value["execution_id"]
-    if "task_type" in value:
-        import capo_ssm.types.maintenance_window_task_type
-
-        out["TaskType"] = (
-            capo_ssm.types.maintenance_window_task_type.serialize_aws_json_1_1(
-                value["task_type"]
-            )
-        )
-    if "parameters" in value:
-        out["Parameters"] = value["parameters"]
-    if "status" in value:
-        import capo_ssm.types.maintenance_window_execution_status
-
-        out["Status"] = (
-            capo_ssm.types.maintenance_window_execution_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_details" in value:
-        out["StatusDetails"] = value["status_details"]
-    if "start_time" in value:
-        import capo_ssm.types.date_time
-
-        out["StartTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ssm.types.date_time
-
-        out["EndTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "owner_information" in value:
-        out["OwnerInformation"] = value["owner_information"]
-    if "window_target_id" in value:
-        out["WindowTargetId"] = value["window_target_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> MaintenanceWindowExecutionTaskInvocationIdentity:

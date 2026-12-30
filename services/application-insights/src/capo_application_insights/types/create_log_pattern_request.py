@@ -40,31 +40,6 @@ def serialize_aws_json_1_1(value: CreateLogPatternRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateLogPatternRequest:
-    out: CreateLogPatternRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceGroupName") is not None:
-        out["resource_group_name"] = data["ResourceGroupName"]
-    else:
-        out["resource_group_name"] = ""
-    if data.get("PatternSetName") is not None:
-        out["pattern_set_name"] = data["PatternSetName"]
-    else:
-        out["pattern_set_name"] = ""
-    if data.get("PatternName") is not None:
-        out["pattern_name"] = data["PatternName"]
-    else:
-        out["pattern_name"] = ""
-    if data.get("Pattern") is not None:
-        out["pattern"] = data["Pattern"]
-    else:
-        out["pattern"] = ""
-    if data.get("Rank") is not None:
-        out["rank"] = data["Rank"]
-    else:
-        out["rank"] = 0
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateLogPatternRequest) -> dict:
     out: dict = {}
@@ -73,29 +48,4 @@ def serialize_cbor(value: CreateLogPatternRequest) -> dict:
     out["PatternName"] = value["pattern_name"]
     out["Pattern"] = value["pattern"]
     out["Rank"] = value["rank"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateLogPatternRequest:
-    out: CreateLogPatternRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceGroupName") is not None:
-        out["resource_group_name"] = data["ResourceGroupName"]
-    else:
-        out["resource_group_name"] = ""
-    if data.get("PatternSetName") is not None:
-        out["pattern_set_name"] = data["PatternSetName"]
-    else:
-        out["pattern_set_name"] = ""
-    if data.get("PatternName") is not None:
-        out["pattern_name"] = data["PatternName"]
-    else:
-        out["pattern_name"] = ""
-    if data.get("Pattern") is not None:
-        out["pattern"] = data["Pattern"]
-    else:
-        out["pattern"] = ""
-    if data.get("Rank") is not None:
-        out["rank"] = data["Rank"]
-    else:
-        out["rank"] = 0
     return out

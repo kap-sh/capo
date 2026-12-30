@@ -27,32 +27,6 @@ class AccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountSummary) -> dict:
-    out: dict = {}
-    if "industry" in value:
-        import capo_partnercentral_selling.types.industry
-
-        out["Industry"] = (
-            capo_partnercentral_selling.types.industry.serialize_aws_json_1_0(
-                value["industry"]
-            )
-        )
-    if "other_industry" in value:
-        out["OtherIndustry"] = value["other_industry"]
-    out["CompanyName"] = value["company_name"]
-    if "website_url" in value:
-        out["WebsiteUrl"] = value["website_url"]
-    if "address" in value:
-        import capo_partnercentral_selling.types.address_summary
-
-        out["Address"] = (
-            capo_partnercentral_selling.types.address_summary.serialize_aws_json_1_0(
-                value["address"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccountSummary:
     out: AccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("Industry") is not None:

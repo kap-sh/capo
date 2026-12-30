@@ -20,18 +20,3 @@ def serialize_json(value: ConfigurationPolicyAssociationsList) -> list:
             capo_securityhub.types.configuration_policy_association.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ConfigurationPolicyAssociationsList:
-    import capo_securityhub.types.configuration_policy_association
-
-    out: ConfigurationPolicyAssociationsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityhub.types.configuration_policy_association.deserialize_json(
-                item
-            )
-        )
-    return out

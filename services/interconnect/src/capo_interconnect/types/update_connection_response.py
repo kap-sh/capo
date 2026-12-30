@@ -14,17 +14,6 @@ class UpdateConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection" in value:
-        import capo_interconnect.types.connection
-
-        out["connection"] = capo_interconnect.types.connection.serialize_aws_json_1_0(
-            value["connection"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateConnectionResponse:
     out: UpdateConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateConnectionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection" in value:
-        import capo_interconnect.types.connection
-
-        out["connection"] = capo_interconnect.types.connection.serialize_cbor(
-            value["connection"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateConnectionResponse:
     out: UpdateConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:

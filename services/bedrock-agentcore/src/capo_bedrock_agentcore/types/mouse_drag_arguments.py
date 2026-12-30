@@ -35,30 +35,3 @@ def serialize_json(value: MouseDragArguments) -> dict:
             value["button"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> MouseDragArguments:
-    out: MouseDragArguments = {}  # type: ignore[typeddict-item]
-    if data.get("endX") is not None:
-        out["end_x"] = data["endX"]
-    else:
-        out["end_x"] = 0
-    if data.get("endY") is not None:
-        out["end_y"] = data["endY"]
-    else:
-        out["end_y"] = 0
-    if data.get("startX") is not None:
-        out["start_x"] = data["startX"]
-    else:
-        out["start_x"] = 0
-    if data.get("startY") is not None:
-        out["start_y"] = data["startY"]
-    else:
-        out["start_y"] = 0
-    if data.get("button") is not None:
-        import capo_bedrock_agentcore.types.mouse_button
-
-        out["button"] = capo_bedrock_agentcore.types.mouse_button.deserialize_json(
-            data["button"]
-        )
-    return out

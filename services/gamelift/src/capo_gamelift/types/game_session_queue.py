@@ -59,61 +59,6 @@ class GameSessionQueue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameSessionQueue) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "game_session_queue_arn" in value:
-        out["GameSessionQueueArn"] = value["game_session_queue_arn"]
-    if "timeout_in_seconds" in value:
-        out["TimeoutInSeconds"] = value["timeout_in_seconds"]
-    if "player_latency_policies" in value:
-        import capo_gamelift.types.player_latency_policy_list
-
-        out["PlayerLatencyPolicies"] = (
-            capo_gamelift.types.player_latency_policy_list.serialize_aws_json_1_1(
-                value["player_latency_policies"]
-            )
-        )
-    if "destinations" in value:
-        import capo_gamelift.types.game_session_queue_destination_list
-
-        out["Destinations"] = (
-            capo_gamelift.types.game_session_queue_destination_list.serialize_aws_json_1_1(
-                value["destinations"]
-            )
-        )
-    if "filter_configuration" in value:
-        import capo_gamelift.types.filter_configuration
-
-        out["FilterConfiguration"] = (
-            capo_gamelift.types.filter_configuration.serialize_aws_json_1_1(
-                value["filter_configuration"]
-            )
-        )
-    if "priority_configuration" in value:
-        import capo_gamelift.types.priority_configuration
-
-        out["PriorityConfiguration"] = (
-            capo_gamelift.types.priority_configuration.serialize_aws_json_1_1(
-                value["priority_configuration"]
-            )
-        )
-    if "custom_event_data" in value:
-        out["CustomEventData"] = value["custom_event_data"]
-    if "notification_target" in value:
-        out["NotificationTarget"] = value["notification_target"]
-    if "log_configuration" in value:
-        import capo_gamelift.types.game_session_queue_log_configuration
-
-        out["LogConfiguration"] = (
-            capo_gamelift.types.game_session_queue_log_configuration.serialize_aws_json_1_1(
-                value["log_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GameSessionQueue:
     out: GameSessionQueue = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -170,61 +115,6 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionQueue:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameSessionQueue) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "game_session_queue_arn" in value:
-        out["GameSessionQueueArn"] = value["game_session_queue_arn"]
-    if "timeout_in_seconds" in value:
-        out["TimeoutInSeconds"] = value["timeout_in_seconds"]
-    if "player_latency_policies" in value:
-        import capo_gamelift.types.player_latency_policy_list
-
-        out["PlayerLatencyPolicies"] = (
-            capo_gamelift.types.player_latency_policy_list.serialize_cbor(
-                value["player_latency_policies"]
-            )
-        )
-    if "destinations" in value:
-        import capo_gamelift.types.game_session_queue_destination_list
-
-        out["Destinations"] = (
-            capo_gamelift.types.game_session_queue_destination_list.serialize_cbor(
-                value["destinations"]
-            )
-        )
-    if "filter_configuration" in value:
-        import capo_gamelift.types.filter_configuration
-
-        out["FilterConfiguration"] = (
-            capo_gamelift.types.filter_configuration.serialize_cbor(
-                value["filter_configuration"]
-            )
-        )
-    if "priority_configuration" in value:
-        import capo_gamelift.types.priority_configuration
-
-        out["PriorityConfiguration"] = (
-            capo_gamelift.types.priority_configuration.serialize_cbor(
-                value["priority_configuration"]
-            )
-        )
-    if "custom_event_data" in value:
-        out["CustomEventData"] = value["custom_event_data"]
-    if "notification_target" in value:
-        out["NotificationTarget"] = value["notification_target"]
-    if "log_configuration" in value:
-        import capo_gamelift.types.game_session_queue_log_configuration
-
-        out["LogConfiguration"] = (
-            capo_gamelift.types.game_session_queue_log_configuration.serialize_cbor(
-                value["log_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GameSessionQueue:
     out: GameSessionQueue = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

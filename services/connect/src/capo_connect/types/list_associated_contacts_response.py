@@ -19,21 +19,6 @@ class ListAssociatedContactsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssociatedContactsResponse) -> dict:
-    out: dict = {}
-    if "contact_summary_list" in value:
-        import capo_connect.types.associated_contact_summary_list
-
-        out["ContactSummaryList"] = (
-            capo_connect.types.associated_contact_summary_list.serialize_json(
-                value["contact_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAssociatedContactsResponse:
     out: ListAssociatedContactsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactSummaryList") is not None:

@@ -11,7 +11,3 @@ EnabledBaselineParentIdentifiers: TypeAlias = list["capo_controltower.types.arn.
 # --- restJson1 ser/de ---
 def serialize_json(value: EnabledBaselineParentIdentifiers) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> EnabledBaselineParentIdentifiers:
-    return [item for item in data if item is not None]

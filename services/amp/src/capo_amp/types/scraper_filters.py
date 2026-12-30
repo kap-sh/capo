@@ -19,14 +19,3 @@ def serialize_json(input_to_serialize: ScraperFilters) -> dict:
 
         out[key] = capo_amp.types.filter_values.serialize_json(value)
     return out
-
-
-def deserialize_json(data: dict) -> ScraperFilters:
-    out: ScraperFilters = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_amp.types.filter_values
-
-        out[key] = capo_amp.types.filter_values.deserialize_json(value)
-    return out

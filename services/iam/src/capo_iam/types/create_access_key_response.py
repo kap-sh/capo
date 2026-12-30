@@ -17,17 +17,6 @@ class CreateAccessKeyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateAccessKeyResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.access_key
-
-    capo_iam.types.access_key.serialize_query(
-        value["access_key"], pairs, f"{key_prefix}AccessKey"
-    )
-
-
 def deserialize_query(el: Element) -> CreateAccessKeyResponse:
     out: CreateAccessKeyResponse = {}  # type: ignore[typeddict-item]
     child_access_key = el.find("AccessKey")

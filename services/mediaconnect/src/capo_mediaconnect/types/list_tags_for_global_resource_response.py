@@ -14,17 +14,6 @@ class ListTagsForGlobalResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForGlobalResourceResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_mediaconnect.types.__map_of_string
-
-        out["tags"] = capo_mediaconnect.types.__map_of_string.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagsForGlobalResourceResponse:
     out: ListTagsForGlobalResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

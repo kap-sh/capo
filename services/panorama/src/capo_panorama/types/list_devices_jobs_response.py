@@ -17,19 +17,6 @@ class ListDevicesJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDevicesJobsResponse) -> dict:
-    out: dict = {}
-    if "device_jobs" in value:
-        import capo_panorama.types.device_job_list
-
-        out["DeviceJobs"] = capo_panorama.types.device_job_list.serialize_json(
-            value["device_jobs"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDevicesJobsResponse:
     out: ListDevicesJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceJobs") is not None:

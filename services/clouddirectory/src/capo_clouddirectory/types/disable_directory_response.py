@@ -14,12 +14,6 @@ class DisableDirectoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableDirectoryResponse) -> dict:
-    out: dict = {}
-    out["DirectoryArn"] = value["directory_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DisableDirectoryResponse:
     out: DisableDirectoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryArn") is not None:

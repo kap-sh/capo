@@ -8,11 +8,6 @@ class PutAccountSuppressionAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountSuppressionAttributesResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutAccountSuppressionAttributesResponse:
     out: PutAccountSuppressionAttributesResponse = {}  # type: ignore[typeddict-item]
     return out

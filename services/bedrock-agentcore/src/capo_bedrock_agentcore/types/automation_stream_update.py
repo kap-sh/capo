@@ -27,16 +27,3 @@ def serialize_json(value: AutomationStreamUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AutomationStreamUpdate:
-    out: AutomationStreamUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("streamStatus") is not None:
-        import capo_bedrock_agentcore.types.automation_stream_status
-
-        out["stream_status"] = (
-            capo_bedrock_agentcore.types.automation_stream_status.deserialize_json(
-                data["streamStatus"]
-            )
-        )
-    return out

@@ -22,29 +22,6 @@ class InAppMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InAppMessage) -> dict:
-    out: dict = {}
-    if "content" in value:
-        import capo_pinpoint.types.list_of_in_app_message_content
-
-        out["Content"] = (
-            capo_pinpoint.types.list_of_in_app_message_content.serialize_json(
-                value["content"]
-            )
-        )
-    if "custom_config" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["CustomConfig"] = capo_pinpoint.types.map_of__string.serialize_json(
-            value["custom_config"]
-        )
-    if "layout" in value:
-        import capo_pinpoint.types.layout
-
-        out["Layout"] = capo_pinpoint.types.layout.serialize_json(value["layout"])
-    return out
-
-
 def deserialize_json(data: dict) -> InAppMessage:
     out: InAppMessage = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:

@@ -17,13 +17,6 @@ class FailedGroupingRecommendationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedGroupingRecommendationEntry) -> dict:
-    out: dict = {}
-    out["groupingRecommendationId"] = value["grouping_recommendation_id"]
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedGroupingRecommendationEntry:
     out: FailedGroupingRecommendationEntry = {}  # type: ignore[typeddict-item]
     if data.get("groupingRecommendationId") is not None:

@@ -11,15 +11,6 @@ PrivateIpAddresses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateIpAddresses) -> list:
-    import capo_guardduty.types.private_ip_address_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.private_ip_address_details.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PrivateIpAddresses:
     import capo_guardduty.types.private_ip_address_details
 

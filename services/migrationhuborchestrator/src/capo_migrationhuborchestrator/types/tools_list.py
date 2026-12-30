@@ -9,15 +9,6 @@ ToolsList: TypeAlias = list["capo_migrationhuborchestrator.types.tool.Tool"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolsList) -> list:
-    import capo_migrationhuborchestrator.types.tool
-
-    out: list = []
-    for item in value:
-        out.append(capo_migrationhuborchestrator.types.tool.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ToolsList:
     import capo_migrationhuborchestrator.types.tool
 

@@ -20,16 +20,3 @@ def serialize_json(value: UpdateTagCollectionFilters) -> list:
             capo_devops_guru.types.update_tag_collection_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> UpdateTagCollectionFilters:
-    import capo_devops_guru.types.update_tag_collection_filter
-
-    out: UpdateTagCollectionFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_devops_guru.types.update_tag_collection_filter.deserialize_json(item)
-        )
-    return out

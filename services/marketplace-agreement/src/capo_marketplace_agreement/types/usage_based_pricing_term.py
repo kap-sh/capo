@@ -29,25 +29,6 @@ class UsageBasedPricingTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UsageBasedPricingTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "rate_cards" in value:
-        import capo_marketplace_agreement.types.usage_based_rate_card_list
-
-        out["rateCards"] = (
-            capo_marketplace_agreement.types.usage_based_rate_card_list.serialize_aws_json_1_0(
-                value["rate_cards"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UsageBasedPricingTerm:
     out: UsageBasedPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -68,25 +49,6 @@ def deserialize_aws_json_1_0(data: dict) -> UsageBasedPricingTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UsageBasedPricingTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "rate_cards" in value:
-        import capo_marketplace_agreement.types.usage_based_rate_card_list
-
-        out["rateCards"] = (
-            capo_marketplace_agreement.types.usage_based_rate_card_list.serialize_cbor(
-                value["rate_cards"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UsageBasedPricingTerm:
     out: UsageBasedPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

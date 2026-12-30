@@ -17,15 +17,6 @@ class CreateScriptResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateScriptResponse) -> dict:
-    out: dict = {}
-    if "python_script" in value:
-        out["PythonScript"] = value["python_script"]
-    if "scala_code" in value:
-        out["ScalaCode"] = value["scala_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateScriptResponse:
     out: CreateScriptResponse = {}  # type: ignore[typeddict-item]
     if data.get("PythonScript") is not None:

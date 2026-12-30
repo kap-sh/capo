@@ -21,20 +21,6 @@ class DescribeDBLogFilesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDBLogFilesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "describe_db_log_files" in value:
-        import capo_rds.types.describe_db_log_files_list
-
-        capo_rds.types.describe_db_log_files_list.serialize_query(
-            value["describe_db_log_files"], pairs, f"{key_prefix}DescribeDBLogFiles"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeDBLogFilesResponse:
     out: DescribeDBLogFilesResponse = {}  # type: ignore[typeddict-item]
     child_describe_db_log_files = el.find("DescribeDBLogFiles")

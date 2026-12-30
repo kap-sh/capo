@@ -16,23 +16,6 @@ class DictionariesInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DictionariesInfo) -> dict:
-    out: dict = {}
-    if "total" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["total"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["total"]
-        )
-    if "blobs" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["blobs"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["blobs"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DictionariesInfo:
     out: DictionariesInfo = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:

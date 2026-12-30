@@ -24,20 +24,6 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Certificate) -> dict:
-    out: dict = {}
-    import capo_amplify.types.certificate_type
-
-    out["type"] = capo_amplify.types.certificate_type.serialize_json(value["type"])
-    if "custom_certificate_arn" in value:
-        out["customCertificateArn"] = value["custom_certificate_arn"]
-    if "certificate_verification_dns_record" in value:
-        out["certificateVerificationDNSRecord"] = value[
-            "certificate_verification_dns_record"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

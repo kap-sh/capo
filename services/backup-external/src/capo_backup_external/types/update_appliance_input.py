@@ -56,34 +56,3 @@ def serialize_json(value: UpdateApplianceInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateApplianceInput:
-    out: UpdateApplianceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplianceArn") is not None:
-        out["appliance_arn"] = data["ApplianceArn"]
-    else:
-        out["appliance_arn"] = ""
-    if data.get("ApplianceName") is not None:
-        out["appliance_name"] = data["ApplianceName"]
-    if data.get("ApplianceIamRoleArn") is not None:
-        out["appliance_iam_role_arn"] = data["ApplianceIamRoleArn"]
-    if data.get("NodeFaultTolerance") is not None:
-        out["node_fault_tolerance"] = data["NodeFaultTolerance"]
-    if data.get("NetworkConfiguration") is not None:
-        import capo_backup_external.types.appliance_network_configuration_for_update
-
-        out["network_configuration"] = (
-            capo_backup_external.types.appliance_network_configuration_for_update.deserialize_json(
-                data["NetworkConfiguration"]
-            )
-        )
-    if data.get("ApplianceOperationMode") is not None:
-        import capo_backup_external.types.appliance_operation_mode_for_update
-
-        out["appliance_operation_mode"] = (
-            capo_backup_external.types.appliance_operation_mode_for_update.deserialize_json(
-                data["ApplianceOperationMode"]
-            )
-        )
-    return out

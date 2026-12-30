@@ -34,29 +34,6 @@ class Group(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Group) -> dict:
-    out: dict = {}
-    out["GroupArn"] = value["group_arn"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "criticality" in value:
-        out["Criticality"] = value["criticality"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "application_tag" in value:
-        import capo_resource_groups.types.application_tag
-
-        out["ApplicationTag"] = (
-            capo_resource_groups.types.application_tag.serialize_json(
-                value["application_tag"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("GroupArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_geo_routes.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_geo_routes.types.waypoint_optimization_rest_cycle_durations
 
@@ -34,33 +32,6 @@ def serialize_json(value: WaypointOptimizationRestCycles) -> dict:
             value["short_cycle"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> WaypointOptimizationRestCycles:
-    out: WaypointOptimizationRestCycles = {}  # type: ignore[typeddict-item]
-    if data.get("LongCycle") is not None:
-        import capo_geo_routes.types.waypoint_optimization_rest_cycle_durations
-
-        out["long_cycle"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_cycle_durations.deserialize_json(
-                data["LongCycle"]
-            )
-        )
-    else:
-        raise DeserializationError("WaypointOptimizationRestCycles.long_cycle required")
-    if data.get("ShortCycle") is not None:
-        import capo_geo_routes.types.waypoint_optimization_rest_cycle_durations
-
-        out["short_cycle"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_cycle_durations.deserialize_json(
-                data["ShortCycle"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "WaypointOptimizationRestCycles.short_cycle required"
-        )
     return out
 
 

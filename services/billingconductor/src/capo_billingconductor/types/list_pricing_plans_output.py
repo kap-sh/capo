@@ -24,23 +24,6 @@ class ListPricingPlansOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPricingPlansOutput) -> dict:
-    out: dict = {}
-    if "billing_period" in value:
-        out["BillingPeriod"] = value["billing_period"]
-    if "pricing_plans" in value:
-        import capo_billingconductor.types.pricing_plan_list
-
-        out["PricingPlans"] = (
-            capo_billingconductor.types.pricing_plan_list.serialize_json(
-                value["pricing_plans"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPricingPlansOutput:
     out: ListPricingPlansOutput = {}  # type: ignore[typeddict-item]
     if data.get("BillingPeriod") is not None:

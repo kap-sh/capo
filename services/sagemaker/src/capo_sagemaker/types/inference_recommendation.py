@@ -39,53 +39,6 @@ class InferenceRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceRecommendation) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "metrics" in value:
-        import capo_sagemaker.types.recommendation_metrics
-
-        out["Metrics"] = (
-            capo_sagemaker.types.recommendation_metrics.serialize_aws_json_1_1(
-                value["metrics"]
-            )
-        )
-    if "endpoint_configuration" in value:
-        import capo_sagemaker.types.endpoint_output_configuration
-
-        out["EndpointConfiguration"] = (
-            capo_sagemaker.types.endpoint_output_configuration.serialize_aws_json_1_1(
-                value["endpoint_configuration"]
-            )
-        )
-    if "model_configuration" in value:
-        import capo_sagemaker.types.model_configuration
-
-        out["ModelConfiguration"] = (
-            capo_sagemaker.types.model_configuration.serialize_aws_json_1_1(
-                value["model_configuration"]
-            )
-        )
-    if "invocation_end_time" in value:
-        import capo_sagemaker.types.invocation_end_time
-
-        out["InvocationEndTime"] = (
-            capo_sagemaker.types.invocation_end_time.serialize_aws_json_1_1(
-                value["invocation_end_time"]
-            )
-        )
-    if "invocation_start_time" in value:
-        import capo_sagemaker.types.invocation_start_time
-
-        out["InvocationStartTime"] = (
-            capo_sagemaker.types.invocation_start_time.serialize_aws_json_1_1(
-                value["invocation_start_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendation:
     out: InferenceRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:

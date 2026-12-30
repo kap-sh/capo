@@ -19,25 +19,6 @@ class SnapshotJobResultFileGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotJobResultFileGroup) -> dict:
-    out: dict = {}
-    if "files" in value:
-        import capo_quicksight.types.snapshot_file_list
-
-        out["Files"] = capo_quicksight.types.snapshot_file_list.serialize_json(
-            value["files"]
-        )
-    if "s3_results" in value:
-        import capo_quicksight.types.snapshot_job_s3_result_list
-
-        out["S3Results"] = (
-            capo_quicksight.types.snapshot_job_s3_result_list.serialize_json(
-                value["s3_results"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SnapshotJobResultFileGroup:
     out: SnapshotJobResultFileGroup = {}  # type: ignore[typeddict-item]
     if data.get("Files") is not None:

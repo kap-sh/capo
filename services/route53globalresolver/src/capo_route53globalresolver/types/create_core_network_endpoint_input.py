@@ -53,36 +53,3 @@ def serialize_json(value: CreateCoreNetworkEndpointInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateCoreNetworkEndpointInput:
-    out: CreateCoreNetworkEndpointInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("coreNetworkArn") is not None:
-        out["core_network_arn"] = data["coreNetworkArn"]
-    else:
-        out["core_network_arn"] = ""
-    if data.get("globalResolverId") is not None:
-        out["global_resolver_id"] = data["globalResolverId"]
-    else:
-        out["global_resolver_id"] = ""
-    if data.get("ipAddresses") is not None:
-        import capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_items
-
-        out["ip_addresses"] = (
-            capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_items.deserialize_json(
-                data["ipAddresses"]
-            )
-        )
-    else:
-        out["ip_addresses"] = []
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("tags") is not None:
-        import capo_route53globalresolver.types.tags
-
-        out["tags"] = capo_route53globalresolver.types.tags.deserialize_json(
-            data["tags"]
-        )
-    return out

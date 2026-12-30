@@ -11,8 +11,3 @@ class GetTaxExemptionTypesRequest(TypedDict, closed=True):
 def serialize_json(value: GetTaxExemptionTypesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTaxExemptionTypesRequest:
-    out: GetTaxExemptionTypesRequest = {}  # type: ignore[typeddict-item]
-    return out

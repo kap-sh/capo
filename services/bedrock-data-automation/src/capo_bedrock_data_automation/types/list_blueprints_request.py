@@ -66,38 +66,3 @@ def serialize_json(value: ListBlueprintsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListBlueprintsRequest:
-    out: ListBlueprintsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("blueprintArn") is not None:
-        out["blueprint_arn"] = data["blueprintArn"]
-    if data.get("resourceOwner") is not None:
-        import capo_bedrock_data_automation.types.resource_owner
-
-        out["resource_owner"] = (
-            capo_bedrock_data_automation.types.resource_owner.deserialize_json(
-                data["resourceOwner"]
-            )
-        )
-    if data.get("blueprintStageFilter") is not None:
-        import capo_bedrock_data_automation.types.blueprint_stage_filter
-
-        out["blueprint_stage_filter"] = (
-            capo_bedrock_data_automation.types.blueprint_stage_filter.deserialize_json(
-                data["blueprintStageFilter"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("projectFilter") is not None:
-        import capo_bedrock_data_automation.types.data_automation_project_filter
-
-        out["project_filter"] = (
-            capo_bedrock_data_automation.types.data_automation_project_filter.deserialize_json(
-                data["projectFilter"]
-            )
-        )
-    return out

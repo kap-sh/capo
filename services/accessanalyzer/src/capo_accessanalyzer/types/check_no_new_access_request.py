@@ -29,23 +29,6 @@ def serialize_json(value: CheckNoNewAccessRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CheckNoNewAccessRequest:
-    out: CheckNoNewAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("newPolicyDocument") is not None:
-        out["new_policy_document"] = data["newPolicyDocument"]
-    else:
-        out["new_policy_document"] = ""
-    if data.get("existingPolicyDocument") is not None:
-        out["existing_policy_document"] = data["existingPolicyDocument"]
-    else:
-        out["existing_policy_document"] = ""
-    if data.get("policyType") is not None:
-        out["policy_type"] = data["policyType"]
-    else:
-        out["policy_type"] = ""
-    return out
-
-
 def redact_sensitive(value: CheckNoNewAccessRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "new_policy_document" in value:

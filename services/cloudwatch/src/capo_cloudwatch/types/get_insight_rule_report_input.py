@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.insight_rule_metric_list
     import capo_cloudwatch.types.insight_rule_name
@@ -72,39 +70,6 @@ def serialize_aws_json_1_0(value: GetInsightRuleReportInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetInsightRuleReportInput:
-    out: GetInsightRuleReportInput = {}  # type: ignore[typeddict-item]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    if data.get("StartTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_time"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["end_time"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
-            data["EndTime"]
-        )
-    if data.get("Period") is not None:
-        out["period"] = data["Period"]
-    if data.get("MaxContributorCount") is not None:
-        out["max_contributor_count"] = data["MaxContributorCount"]
-    if data.get("Metrics") is not None:
-        import capo_cloudwatch.types.insight_rule_metric_list
-
-        out["metrics"] = (
-            capo_cloudwatch.types.insight_rule_metric_list.deserialize_aws_json_1_0(
-                data["Metrics"]
-            )
-        )
-    if data.get("OrderBy") is not None:
-        out["order_by"] = data["OrderBy"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: GetInsightRuleReportInput, pairs: list[tuple[str, str]], prefix: str
@@ -140,46 +105,6 @@ def serialize_query(
         pairs.append((f"{key_prefix}OrderBy", str(value["order_by"])))
 
 
-def deserialize_query(el: Element) -> GetInsightRuleReportInput:
-    out: GetInsightRuleReportInput = {}  # type: ignore[typeddict-item]
-    child_rule_name = el.find("RuleName")
-    if child_rule_name is not None:
-        out["rule_name"] = str(child_rule_name.text or "")
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_time"] = capo_cloudwatch.types.timestamp.deserialize_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["end_time"] = capo_cloudwatch.types.timestamp.deserialize_query(
-            child_end_time
-        )
-    child_period = el.find("Period")
-    if child_period is not None:
-        out["period"] = int(child_period.text or "")
-    child_max_contributor_count = el.find("MaxContributorCount")
-    if child_max_contributor_count is not None:
-        out["max_contributor_count"] = int(child_max_contributor_count.text or "")
-    child_metrics = el.find("Metrics")
-    if child_metrics is not None:
-        import capo_cloudwatch.types.insight_rule_metric_list
-
-        out["metrics"] = (
-            capo_cloudwatch.types.insight_rule_metric_list.deserialize_query(
-                child_metrics
-            )
-        )
-    child_order_by = el.find("OrderBy")
-    if child_order_by is not None:
-        out["order_by"] = str(child_order_by.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetInsightRuleReportInput) -> dict:
     out: dict = {}
@@ -209,37 +134,4 @@ def serialize_cbor(value: GetInsightRuleReportInput) -> dict:
         )
     if "order_by" in value:
         out["OrderBy"] = value["order_by"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetInsightRuleReportInput:
-    out: GetInsightRuleReportInput = {}  # type: ignore[typeddict-item]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    if data.get("StartTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["start_time"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_cloudwatch.types.timestamp
-
-        out["end_time"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
-            data["EndTime"]
-        )
-    if data.get("Period") is not None:
-        out["period"] = data["Period"]
-    if data.get("MaxContributorCount") is not None:
-        out["max_contributor_count"] = data["MaxContributorCount"]
-    if data.get("Metrics") is not None:
-        import capo_cloudwatch.types.insight_rule_metric_list
-
-        out["metrics"] = (
-            capo_cloudwatch.types.insight_rule_metric_list.deserialize_cbor(
-                data["Metrics"]
-            )
-        )
-    if data.get("OrderBy") is not None:
-        out["order_by"] = data["OrderBy"]
     return out

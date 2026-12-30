@@ -58,63 +58,6 @@ class SourceServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceServer) -> dict:
-    out: dict = {}
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "is_archived" in value:
-        out["isArchived"] = value["is_archived"]
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    if "launched_instance" in value:
-        import capo_mgn.types.launched_instance
-
-        out["launchedInstance"] = capo_mgn.types.launched_instance.serialize_json(
-            value["launched_instance"]
-        )
-    if "data_replication_info" in value:
-        import capo_mgn.types.data_replication_info
-
-        out["dataReplicationInfo"] = (
-            capo_mgn.types.data_replication_info.serialize_json(
-                value["data_replication_info"]
-            )
-        )
-    if "life_cycle" in value:
-        import capo_mgn.types.life_cycle
-
-        out["lifeCycle"] = capo_mgn.types.life_cycle.serialize_json(value["life_cycle"])
-    if "source_properties" in value:
-        import capo_mgn.types.source_properties
-
-        out["sourceProperties"] = capo_mgn.types.source_properties.serialize_json(
-            value["source_properties"]
-        )
-    if "replication_type" in value:
-        out["replicationType"] = value["replication_type"]
-    if "vcenter_client_id" in value:
-        out["vcenterClientID"] = value["vcenter_client_id"]
-    if "application_id" in value:
-        out["applicationID"] = value["application_id"]
-    if "user_provided_id" in value:
-        out["userProvidedID"] = value["user_provided_id"]
-    if "fqdn_for_action_framework" in value:
-        out["fqdnForActionFramework"] = value["fqdn_for_action_framework"]
-    if "connector_action" in value:
-        import capo_mgn.types.source_server_connector_action
-
-        out["connectorAction"] = (
-            capo_mgn.types.source_server_connector_action.serialize_json(
-                value["connector_action"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SourceServer:
     out: SourceServer = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:

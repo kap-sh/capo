@@ -14,18 +14,6 @@ class GetManagedThingStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedThingStateResponse) -> dict:
-    out: dict = {}
-    import capo_iot_managed_integrations.types.state_endpoints
-
-    out["Endpoints"] = (
-        capo_iot_managed_integrations.types.state_endpoints.serialize_json(
-            value["endpoints"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetManagedThingStateResponse:
     out: GetManagedThingStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Endpoints") is not None:

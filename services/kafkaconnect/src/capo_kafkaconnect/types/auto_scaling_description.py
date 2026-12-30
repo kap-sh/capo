@@ -30,31 +30,6 @@ class AutoScalingDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoScalingDescription) -> dict:
-    out: dict = {}
-    out["maxWorkerCount"] = value.get("max_worker_count", 0)
-    out["mcuCount"] = value.get("mcu_count", 0)
-    out["minWorkerCount"] = value.get("min_worker_count", 0)
-    if "scale_in_policy" in value:
-        import capo_kafkaconnect.types.scale_in_policy_description
-
-        out["scaleInPolicy"] = (
-            capo_kafkaconnect.types.scale_in_policy_description.serialize_json(
-                value["scale_in_policy"]
-            )
-        )
-    if "scale_out_policy" in value:
-        import capo_kafkaconnect.types.scale_out_policy_description
-
-        out["scaleOutPolicy"] = (
-            capo_kafkaconnect.types.scale_out_policy_description.serialize_json(
-                value["scale_out_policy"]
-            )
-        )
-    out["maxAutoscalingTaskCount"] = value.get("max_autoscaling_task_count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> AutoScalingDescription:
     out: AutoScalingDescription = {}  # type: ignore[typeddict-item]
     if data.get("maxWorkerCount") is not None:

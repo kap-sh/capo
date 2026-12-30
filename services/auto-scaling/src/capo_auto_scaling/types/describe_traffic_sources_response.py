@@ -21,20 +21,6 @@ class DescribeTrafficSourcesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeTrafficSourcesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "traffic_sources" in value:
-        import capo_auto_scaling.types.traffic_source_states
-
-        capo_auto_scaling.types.traffic_source_states.serialize_query(
-            value["traffic_sources"], pairs, f"{key_prefix}TrafficSources"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeTrafficSourcesResponse:
     out: DescribeTrafficSourcesResponse = {}  # type: ignore[typeddict-item]
     child_traffic_sources = el.find("TrafficSources")

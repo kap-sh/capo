@@ -17,15 +17,6 @@ class ShardConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShardConfiguration) -> dict:
-    out: dict = {}
-    if "slots" in value:
-        out["Slots"] = value["slots"]
-    if "replica_count" in value:
-        out["ReplicaCount"] = value["replica_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ShardConfiguration:
     out: ShardConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Slots") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> ShardConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ShardConfiguration) -> dict:
-    out: dict = {}
-    if "slots" in value:
-        out["Slots"] = value["slots"]
-    if "replica_count" in value:
-        out["ReplicaCount"] = value["replica_count"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ShardConfiguration:
     out: ShardConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Slots") is not None:

@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: UpdateDatabaseRequest) -> dict:
     out["DatabaseName"] = value["database_name"]
     out["KmsKeyId"] = value["kms_key_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateDatabaseRequest:
-    out: UpdateDatabaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    else:
-        out["kms_key_id"] = ""
-    return out

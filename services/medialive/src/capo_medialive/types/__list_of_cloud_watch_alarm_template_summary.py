@@ -11,17 +11,6 @@ __listOfCloudWatchAlarmTemplateSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCloudWatchAlarmTemplateSummary) -> list:
-    import capo_medialive.types.cloud_watch_alarm_template_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_medialive.types.cloud_watch_alarm_template_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfCloudWatchAlarmTemplateSummary:
     import capo_medialive.types.cloud_watch_alarm_template_summary
 

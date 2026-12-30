@@ -21,27 +21,6 @@ class GetAppInstanceRetentionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppInstanceRetentionSettingsResponse) -> dict:
-    out: dict = {}
-    if "app_instance_retention_settings" in value:
-        import capo_chime_sdk_identity.types.app_instance_retention_settings
-
-        out["AppInstanceRetentionSettings"] = (
-            capo_chime_sdk_identity.types.app_instance_retention_settings.serialize_json(
-                value["app_instance_retention_settings"]
-            )
-        )
-    if "initiate_deletion_timestamp" in value:
-        import capo_chime_sdk_identity.types.timestamp
-
-        out["InitiateDeletionTimestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.serialize_json(
-                value["initiate_deletion_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAppInstanceRetentionSettingsResponse:
     out: GetAppInstanceRetentionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceRetentionSettings") is not None:

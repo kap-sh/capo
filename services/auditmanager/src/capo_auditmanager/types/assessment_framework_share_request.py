@@ -63,57 +63,6 @@ class AssessmentFrameworkShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentFrameworkShareRequest) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "framework_id" in value:
-        out["frameworkId"] = value["framework_id"]
-    if "framework_name" in value:
-        out["frameworkName"] = value["framework_name"]
-    if "framework_description" in value:
-        out["frameworkDescription"] = value["framework_description"]
-    if "status" in value:
-        import capo_auditmanager.types.share_request_status
-
-        out["status"] = capo_auditmanager.types.share_request_status.serialize_json(
-            value["status"]
-        )
-    if "source_account" in value:
-        out["sourceAccount"] = value["source_account"]
-    if "destination_account" in value:
-        out["destinationAccount"] = value["destination_account"]
-    if "destination_region" in value:
-        out["destinationRegion"] = value["destination_region"]
-    if "expiration_time" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["expirationTime"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["expiration_time"]
-        )
-    if "creation_time" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["creationTime"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["lastUpdated"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["last_updated"]
-        )
-    if "comment" in value:
-        out["comment"] = value["comment"]
-    if "standard_controls_count" in value:
-        out["standardControlsCount"] = value["standard_controls_count"]
-    if "custom_controls_count" in value:
-        out["customControlsCount"] = value["custom_controls_count"]
-    if "compliance_type" in value:
-        out["complianceType"] = value["compliance_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentFrameworkShareRequest:
     out: AssessmentFrameworkShareRequest = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

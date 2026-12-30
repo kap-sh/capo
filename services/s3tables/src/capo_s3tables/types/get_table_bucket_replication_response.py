@@ -19,19 +19,6 @@ class GetTableBucketReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketReplicationResponse) -> dict:
-    out: dict = {}
-    out["versionToken"] = value["version_token"]
-    import capo_s3tables.types.table_bucket_replication_configuration
-
-    out["configuration"] = (
-        capo_s3tables.types.table_bucket_replication_configuration.serialize_json(
-            value["configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableBucketReplicationResponse:
     out: GetTableBucketReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("versionToken") is not None:

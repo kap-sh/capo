@@ -40,31 +40,6 @@ class ReferenceListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceListItem) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["referenceStoreId"] = value["reference_store_id"]
-    out["md5"] = value["md5"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_omics._protocol.serialize
-
-    out["creationTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    import capo_omics._protocol.serialize
-
-    out["updateTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ReferenceListItem:
     out: ReferenceListItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_xray.errors import DeserializationError, SerializationError
+from capo_xray.errors import DeserializationError
 from capo_xray.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,31 +34,6 @@ AnnotationValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnnotationValue) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AnnotationValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "NumberValue" in value:
-        return {
-            "NumberValue": (
-                "NaN"
-                if value["NumberValue"] != value["NumberValue"]
-                else "Infinity"
-                if value["NumberValue"] == float("inf")
-                else "-Infinity"
-                if value["NumberValue"] == float("-inf")
-                else value["NumberValue"]
-            )
-        }
-    elif "BooleanValue" in value:
-        return {"BooleanValue": value["BooleanValue"]}
-    elif "StringValue" in value:
-        return {"StringValue": value["StringValue"]}
-    else:
-        raise SerializationError("AnnotationValue: no variant present")
-
-
 def deserialize_json(data: dict) -> AnnotationValue:
     if data.get("NumberValue") is not None:
         return {"NumberValue": float(data["NumberValue"])}

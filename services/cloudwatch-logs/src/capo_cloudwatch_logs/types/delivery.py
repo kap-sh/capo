@@ -45,51 +45,6 @@ class Delivery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Delivery) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "delivery_source_name" in value:
-        out["deliverySourceName"] = value["delivery_source_name"]
-    if "delivery_destination_arn" in value:
-        out["deliveryDestinationArn"] = value["delivery_destination_arn"]
-    if "delivery_destination_type" in value:
-        import capo_cloudwatch_logs.types.delivery_destination_type
-
-        out["deliveryDestinationType"] = (
-            capo_cloudwatch_logs.types.delivery_destination_type.serialize_aws_json_1_1(
-                value["delivery_destination_type"]
-            )
-        )
-    if "record_fields" in value:
-        import capo_cloudwatch_logs.types.record_fields
-
-        out["recordFields"] = (
-            capo_cloudwatch_logs.types.record_fields.serialize_aws_json_1_1(
-                value["record_fields"]
-            )
-        )
-    if "field_delimiter" in value:
-        out["fieldDelimiter"] = value["field_delimiter"]
-    if "s3_delivery_configuration" in value:
-        import capo_cloudwatch_logs.types.s3_delivery_configuration
-
-        out["s3DeliveryConfiguration"] = (
-            capo_cloudwatch_logs.types.s3_delivery_configuration.serialize_aws_json_1_1(
-                value["s3_delivery_configuration"]
-            )
-        )
-    if "tags" in value:
-        import capo_cloudwatch_logs.types.tags
-
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Delivery:
     out: Delivery = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

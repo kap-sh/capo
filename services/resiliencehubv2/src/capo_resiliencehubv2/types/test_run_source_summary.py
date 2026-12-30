@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_resiliencehubv2.errors import DeserializationError, SerializationError
+from capo_resiliencehubv2.errors import DeserializationError
 from capo_resiliencehubv2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ TestRunSourceSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRunSourceSummary) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"TestRunSourceSummary: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "successCriteriaAlarm" in value:
-        import capo_resiliencehubv2.types.test_run_success_criteria_alarm_summary
-
-        return {
-            "successCriteriaAlarm": capo_resiliencehubv2.types.test_run_success_criteria_alarm_summary.serialize_json(
-                value["successCriteriaAlarm"]
-            )
-        }
-    elif "observabilityAlarm" in value:
-        import capo_resiliencehubv2.types.test_run_observability_alarm_summary
-
-        return {
-            "observabilityAlarm": capo_resiliencehubv2.types.test_run_observability_alarm_summary.serialize_json(
-                value["observabilityAlarm"]
-            )
-        }
-    else:
-        raise SerializationError("TestRunSourceSummary: no variant present")
-
-
 def deserialize_json(data: dict) -> TestRunSourceSummary:
     if data.get("successCriteriaAlarm") is not None:
         import capo_resiliencehubv2.types.test_run_success_criteria_alarm_summary

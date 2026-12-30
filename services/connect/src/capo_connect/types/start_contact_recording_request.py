@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.contact_id
     import capo_connect.types.instance_id
@@ -38,33 +36,4 @@ def serialize_json(value: StartContactRecordingRequest) -> dict:
             value["voice_recording_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartContactRecordingRequest:
-    out: StartContactRecordingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("InitialContactId") is not None:
-        out["initial_contact_id"] = data["InitialContactId"]
-    else:
-        out["initial_contact_id"] = ""
-    if data.get("VoiceRecordingConfiguration") is not None:
-        import capo_connect.types.voice_recording_configuration
-
-        out["voice_recording_configuration"] = (
-            capo_connect.types.voice_recording_configuration.deserialize_json(
-                data["VoiceRecordingConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartContactRecordingRequest.voice_recording_configuration required"
-        )
     return out

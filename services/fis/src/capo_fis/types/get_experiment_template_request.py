@@ -17,12 +17,3 @@ class GetExperimentTemplateRequest(TypedDict, closed=True):
 def serialize_json(value: GetExperimentTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetExperimentTemplateRequest:
-    out: GetExperimentTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

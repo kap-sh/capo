@@ -17,19 +17,6 @@ class DescribeUsersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUsersResponse) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_memorydb.types.user_list
-
-        out["Users"] = capo_memorydb.types.user_list.serialize_aws_json_1_1(
-            value["users"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeUsersResponse:
     out: DescribeUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUsersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeUsersResponse) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_memorydb.types.user_list
-
-        out["Users"] = capo_memorydb.types.user_list.serialize_cbor(value["users"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeUsersResponse:
     out: DescribeUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:

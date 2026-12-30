@@ -16,16 +16,6 @@ class DescribeDomainConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainConfigResponse) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.domain_config
-
-    out["DomainConfig"] = capo_opensearch.types.domain_config.serialize_json(
-        value["domain_config"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDomainConfigResponse:
     out: DescribeDomainConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainConfig") is not None:

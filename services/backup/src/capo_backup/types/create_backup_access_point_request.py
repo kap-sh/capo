@@ -51,33 +51,6 @@ def serialize_json(value: CreateBackupAccessPointRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateBackupAccessPointRequest:
-    out: CreateBackupAccessPointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessPointMetadata") is not None:
-        import capo_backup.types.access_point_metadata_map
-
-        out["access_point_metadata"] = (
-            capo_backup.types.access_point_metadata_map.deserialize_json(
-                data["AccessPointMetadata"]
-            )
-        )
-    if data.get("AccessPointPolicy") is not None:
-        out["access_point_policy"] = data["AccessPointPolicy"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RecoveryPointArn") is not None:
-        out["recovery_point_arn"] = data["RecoveryPointArn"]
-    else:
-        out["recovery_point_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_backup.types.tag_map
-
-        out["tags"] = capo_backup.types.tag_map.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateBackupAccessPointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_point_metadata" in value:

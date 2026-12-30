@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatchomni.errors import DeserializationError
-
 if TYPE_CHECKING:
     import datetime
 
@@ -94,73 +92,6 @@ def serialize_cbor(value: ReportedRunInfo) -> dict:
 
         out["startedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
             value["started_at"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ReportedRunInfo:
-    out: ReportedRunInfo = {}  # type: ignore[typeddict-item]
-    if data.get("producer") is not None:
-        import capo_cloudwatchomni.types.experiment_producer
-
-        out["producer"] = (
-            capo_cloudwatchomni.types.experiment_producer.deserialize_cbor(
-                data["producer"]
-            )
-        )
-    else:
-        raise DeserializationError("ReportedRunInfo.producer required")
-    if data.get("rule") is not None:
-        import capo_cloudwatchomni.types.experiment_rule
-
-        out["rule"] = capo_cloudwatchomni.types.experiment_rule.deserialize_cbor(
-            data["rule"]
-        )
-    if data.get("control") is not None:
-        import capo_cloudwatchomni.types.control_source
-
-        out["control"] = capo_cloudwatchomni.types.control_source.deserialize_cbor(
-            data["control"]
-        )
-    if data.get("evaluators") is not None:
-        import capo_cloudwatchomni.types.experiment_evaluator_list
-
-        out["evaluators"] = (
-            capo_cloudwatchomni.types.experiment_evaluator_list.deserialize_cbor(
-                data["evaluators"]
-            )
-        )
-    if data.get("target") is not None:
-        import capo_cloudwatchomni.types.target_config
-
-        out["target"] = capo_cloudwatchomni.types.target_config.deserialize_cbor(
-            data["target"]
-        )
-    if data.get("dataset") is not None:
-        import capo_cloudwatchomni.types.experiment_run_dataset
-
-        out["dataset"] = (
-            capo_cloudwatchomni.types.experiment_run_dataset.deserialize_cbor(
-                data["dataset"]
-            )
-        )
-    else:
-        raise DeserializationError("ReportedRunInfo.dataset required")
-    if data.get("metadata") is not None:
-        import capo_cloudwatchomni.types.run_metadata_map
-
-        out["metadata"] = capo_cloudwatchomni.types.run_metadata_map.deserialize_cbor(
-            data["metadata"]
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("startedAt") is not None:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["started_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
-                data["startedAt"]
-            )
         )
     return out
 

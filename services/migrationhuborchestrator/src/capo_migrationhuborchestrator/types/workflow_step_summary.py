@@ -43,47 +43,6 @@ class WorkflowStepSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowStepSummary) -> dict:
-    out: dict = {}
-    if "step_id" in value:
-        out["stepId"] = value["step_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "step_action_type" in value:
-        out["stepActionType"] = value["step_action_type"]
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "previous" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
-                value["previous"]
-            )
-        )
-    if "next" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["next"] = capo_migrationhuborchestrator.types.string_list.serialize_json(
-            value["next"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "no_of_srv_completed" in value:
-        out["noOfSrvCompleted"] = value["no_of_srv_completed"]
-    if "no_of_srv_failed" in value:
-        out["noOfSrvFailed"] = value["no_of_srv_failed"]
-    if "total_no_of_srv" in value:
-        out["totalNoOfSrv"] = value["total_no_of_srv"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "script_location" in value:
-        out["scriptLocation"] = value["script_location"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowStepSummary:
     out: WorkflowStepSummary = {}  # type: ignore[typeddict-item]
     if data.get("stepId") is not None:

@@ -16,19 +16,6 @@ class ResourceError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceError) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_iotsitewise.types.resource_error_code
-
-        out["code"] = capo_iotsitewise.types.resource_error_code.serialize_json(
-            value["code"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceError:
     out: ResourceError = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

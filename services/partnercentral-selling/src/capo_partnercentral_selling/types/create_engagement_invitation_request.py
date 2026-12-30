@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_selling.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_selling.types.catalog_identifier
     import capo_partnercentral_selling.types.client_token
@@ -39,35 +37,6 @@ def serialize_aws_json_1_0(value: CreateEngagementInvitationRequest) -> dict:
             value["invitation"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateEngagementInvitationRequest:
-    out: CreateEngagementInvitationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("EngagementIdentifier") is not None:
-        out["engagement_identifier"] = data["EngagementIdentifier"]
-    else:
-        out["engagement_identifier"] = ""
-    if data.get("Invitation") is not None:
-        import capo_partnercentral_selling.types.invitation
-
-        out["invitation"] = (
-            capo_partnercentral_selling.types.invitation.deserialize_aws_json_1_0(
-                data["Invitation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateEngagementInvitationRequest.invitation required"
-        )
     return out
 
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.customer_node_endpoint_list
     import capo_elasticache.types.source_authentication_configuration
@@ -63,40 +61,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}SourceTlsConfiguration",
         )
-
-
-def deserialize_query(el: Element) -> PrepareMigrationRequest:
-    out: PrepareMigrationRequest = {}  # type: ignore[typeddict-item]
-    child_serverless_cache_name = el.find("ServerlessCacheName")
-    if child_serverless_cache_name is not None:
-        out["serverless_cache_name"] = str(child_serverless_cache_name.text or "")
-    child_customer_node_endpoint_list = el.find("CustomerNodeEndpointList")
-    if child_customer_node_endpoint_list is not None:
-        import capo_elasticache.types.customer_node_endpoint_list
-
-        out["customer_node_endpoint_list"] = (
-            capo_elasticache.types.customer_node_endpoint_list.deserialize_query(
-                child_customer_node_endpoint_list
-            )
-        )
-    child_source_authentication_configuration = el.find(
-        "SourceAuthenticationConfiguration"
-    )
-    if child_source_authentication_configuration is not None:
-        import capo_elasticache.types.source_authentication_configuration
-
-        out["source_authentication_configuration"] = (
-            capo_elasticache.types.source_authentication_configuration.deserialize_query(
-                child_source_authentication_configuration
-            )
-        )
-    child_source_tls_configuration = el.find("SourceTlsConfiguration")
-    if child_source_tls_configuration is not None:
-        import capo_elasticache.types.source_tls_configuration
-
-        out["source_tls_configuration"] = (
-            capo_elasticache.types.source_tls_configuration.deserialize_query(
-                child_source_tls_configuration
-            )
-        )
-    return out

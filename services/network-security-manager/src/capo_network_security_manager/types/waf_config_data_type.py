@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.networksecuritymanager#WAFConfigDataType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 WAFConfigDataType: TypeAlias = Literal[
     "DefaultAction",
@@ -19,7 +19,3 @@ WAFConfigDataType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: WAFConfigDataType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> WAFConfigDataType:
-    return cast(WAFConfigDataType, data)

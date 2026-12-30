@@ -25,16 +25,3 @@ def serialize_aws_json_1_0(value: ProgramManagementAccountTypeFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountTypeFilters:
-    out: ProgramManagementAccountTypeFilters = {}  # type: ignore[typeddict-item]
-    if data.get("programs") is not None:
-        import capo_partnercentral_channel.types.program_list
-
-        out["programs"] = (
-            capo_partnercentral_channel.types.program_list.deserialize_aws_json_1_0(
-                data["programs"]
-            )
-        )
-    return out

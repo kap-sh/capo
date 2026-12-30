@@ -21,27 +21,6 @@ class BatchGetCodeReviewJobsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCodeReviewJobsOutput) -> dict:
-    out: dict = {}
-    if "code_review_jobs" in value:
-        import capo_securityagent.types.code_review_job_list
-
-        out["codeReviewJobs"] = (
-            capo_securityagent.types.code_review_job_list.serialize_json(
-                value["code_review_jobs"]
-            )
-        )
-    if "not_found" in value:
-        import capo_securityagent.types.code_review_job_id_list
-
-        out["notFound"] = (
-            capo_securityagent.types.code_review_job_id_list.serialize_json(
-                value["not_found"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetCodeReviewJobsOutput:
     out: BatchGetCodeReviewJobsOutput = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewJobs") is not None:

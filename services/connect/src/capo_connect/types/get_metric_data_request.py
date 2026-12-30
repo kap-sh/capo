@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.filters
     import capo_connect.types.groupings
@@ -62,57 +60,4 @@ def serialize_json(value: GetMetricDataRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_json(data: dict) -> GetMetricDataRequest:
-    out: GetMetricDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("StartTime") is not None:
-        import capo_connect.types.timestamp
-
-        out["start_time"] = capo_connect.types.timestamp.deserialize_json(
-            data["StartTime"]
-        )
-    else:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("EndTime") is not None:
-        import capo_connect.types.timestamp
-
-        out["end_time"] = capo_connect.types.timestamp.deserialize_json(data["EndTime"])
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("Filters") is not None:
-        import capo_connect.types.filters
-
-        out["filters"] = capo_connect.types.filters.deserialize_json(data["Filters"])
-    else:
-        raise DeserializationError("GetMetricDataRequest.filters required")
-    if data.get("Groupings") is not None:
-        import capo_connect.types.groupings
-
-        out["groupings"] = capo_connect.types.groupings.deserialize_json(
-            data["Groupings"]
-        )
-    if data.get("HistoricalMetrics") is not None:
-        import capo_connect.types.historical_metrics
-
-        out["historical_metrics"] = (
-            capo_connect.types.historical_metrics.deserialize_json(
-                data["HistoricalMetrics"]
-            )
-        )
-    else:
-        out["historical_metrics"] = []
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

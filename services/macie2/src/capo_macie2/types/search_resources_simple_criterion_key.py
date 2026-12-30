@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.macie2#SearchResourcesSimpleCriterionKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The property to use in a condition that filters the query results. Valid values are:</p>"""
 SearchResourcesSimpleCriterionKey: TypeAlias = Literal[
@@ -15,7 +15,3 @@ SearchResourcesSimpleCriterionKey: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchResourcesSimpleCriterionKey) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchResourcesSimpleCriterionKey:
-    return cast(SearchResourcesSimpleCriterionKey, data)

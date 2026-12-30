@@ -14,15 +14,6 @@ class GetJobRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobRunResponse) -> dict:
-    out: dict = {}
-    if "job_run" in value:
-        import capo_glue.types.job_run
-
-        out["JobRun"] = capo_glue.types.job_run.serialize_aws_json_1_1(value["job_run"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetJobRunResponse:
     out: GetJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobRun") is not None:

@@ -43,31 +43,6 @@ def serialize_aws_json_1_1(value: AdminRevokeUserSessionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminRevokeUserSessionRequest:
-    out: AdminRevokeUserSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("RevokeAssociatedSessions") is not None:
-        import capo_cognito_identity_provider.types.revoke_associated_sessions_type
-
-        out["revoke_associated_sessions"] = (
-            capo_cognito_identity_provider.types.revoke_associated_sessions_type.deserialize_aws_json_1_1(
-                data["RevokeAssociatedSessions"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AdminRevokeUserSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

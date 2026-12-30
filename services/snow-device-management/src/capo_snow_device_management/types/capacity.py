@@ -17,21 +17,6 @@ class Capacity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Capacity) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "unit" in value:
-        out["unit"] = value["unit"]
-    if "total" in value:
-        out["total"] = value["total"]
-    if "used" in value:
-        out["used"] = value["used"]
-    if "available" in value:
-        out["available"] = value["available"]
-    return out
-
-
 def deserialize_json(data: dict) -> Capacity:
     out: Capacity = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

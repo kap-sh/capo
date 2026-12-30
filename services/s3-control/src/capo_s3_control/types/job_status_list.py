@@ -19,27 +19,9 @@ def serialize_xml(value: JobStatusList, parent: Element, tag: str) -> None:
         capo_s3_control.types.job_status.serialize_xml(item, el, "member")
 
 
-def deserialize_xml(el: Element) -> JobStatusList:
-    import capo_s3_control.types.job_status
-
-    out: JobStatusList = []
-    for child in el.findall("member"):
-        out.append(capo_s3_control.types.job_status.deserialize_xml(child))
-    return out
-
-
 def serialize_xml_flat(value: JobStatusList, parent: Element, tag: str) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_s3_control.types.job_status
 
         capo_s3_control.types.job_status.serialize_xml(item, parent, tag)
-
-
-def deserialize_xml_flat(parent: Element, tag: str) -> JobStatusList:
-    import capo_s3_control.types.job_status
-
-    out: JobStatusList = []
-    for child in parent.findall(tag):
-        out.append(capo_s3_control.types.job_status.deserialize_xml(child))
-    return out

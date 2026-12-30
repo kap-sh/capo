@@ -20,21 +20,6 @@ class GetWebACLResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetWebACLResponse) -> dict:
-    out: dict = {}
-    if "web_acl" in value:
-        import capo_wafv2.types.web_acl
-
-        out["WebACL"] = capo_wafv2.types.web_acl.serialize_aws_json_1_1(
-            value["web_acl"]
-        )
-    if "lock_token" in value:
-        out["LockToken"] = value["lock_token"]
-    if "application_integration_url" in value:
-        out["ApplicationIntegrationURL"] = value["application_integration_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetWebACLResponse:
     out: GetWebACLResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebACL") is not None:

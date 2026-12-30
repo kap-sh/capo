@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.arn
     import capo_rds.types.data_filter
@@ -75,43 +73,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Description", str(value["description"])))
     if "data_rules" in value:
         pairs.append((f"{key_prefix}DataRules", str(value["data_rules"])))
-
-
-def deserialize_query(el: Element) -> CreateIntegrationMessage:
-    out: CreateIntegrationMessage = {}  # type: ignore[typeddict-item]
-    child_source_arn = el.find("SourceArn")
-    if child_source_arn is not None:
-        out["source_arn"] = str(child_source_arn.text or "")
-    child_target_arn = el.find("TargetArn")
-    if child_target_arn is not None:
-        out["target_arn"] = str(child_target_arn.text or "")
-    child_integration_name = el.find("IntegrationName")
-    if child_integration_name is not None:
-        out["integration_name"] = str(child_integration_name.text or "")
-    child_kms_key_id = el.find("KMSKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_additional_encryption_context = el.find("AdditionalEncryptionContext")
-    if child_additional_encryption_context is not None:
-        import capo_rds.types.encryption_context_map
-
-        out["additional_encryption_context"] = (
-            capo_rds.types.encryption_context_map.deserialize_query(
-                child_additional_encryption_context
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    child_data_filter = el.find("DataFilter")
-    if child_data_filter is not None:
-        out["data_filter"] = str(child_data_filter.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_data_rules = el.find("DataRules")
-    if child_data_rules is not None:
-        out["data_rules"] = str(child_data_rules.text or "")
-    return out

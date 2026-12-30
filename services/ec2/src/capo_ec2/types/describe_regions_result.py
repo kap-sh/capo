@@ -16,18 +16,6 @@ class DescribeRegionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeRegionsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "regions" in value:
-        import capo_ec2.types.region_list
-
-        capo_ec2.types.region_list.serialize_ec2_query(
-            value["regions"], pairs, f"{key_prefix}RegionInfo"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeRegionsResult:
     out: DescribeRegionsResult = {}  # type: ignore[typeddict-item]
     child_regions = el.find("regionInfo")

@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: UpdateContactChannelRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateContactChannelRequest:
-    out: UpdateContactChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactChannelId") is not None:
-        out["contact_channel_id"] = data["ContactChannelId"]
-    else:
-        out["contact_channel_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("DeliveryAddress") is not None:
-        import capo_ssm_contacts.types.contact_channel_address
-
-        out["delivery_address"] = (
-            capo_ssm_contacts.types.contact_channel_address.deserialize_aws_json_1_1(
-                data["DeliveryAddress"]
-            )
-        )
-    return out

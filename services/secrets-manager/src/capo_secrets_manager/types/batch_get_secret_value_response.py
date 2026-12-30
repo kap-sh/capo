@@ -24,29 +24,6 @@ class BatchGetSecretValueResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetSecretValueResponse) -> dict:
-    out: dict = {}
-    if "secret_values" in value:
-        import capo_secrets_manager.types.secret_values_type
-
-        out["SecretValues"] = (
-            capo_secrets_manager.types.secret_values_type.serialize_aws_json_1_1(
-                value["secret_values"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "errors" in value:
-        import capo_secrets_manager.types.api_error_list_type
-
-        out["Errors"] = (
-            capo_secrets_manager.types.api_error_list_type.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetSecretValueResponse:
     out: BatchGetSecretValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecretValues") is not None:

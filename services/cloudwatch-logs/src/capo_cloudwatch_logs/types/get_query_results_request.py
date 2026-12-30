@@ -32,16 +32,3 @@ def serialize_aws_json_1_1(value: GetQueryResultsRequest) -> dict:
     if "max_items" in value:
         out["maxItems"] = value["max_items"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetQueryResultsRequest:
-    out: GetQueryResultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    else:
-        out["query_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxItems") is not None:
-        out["max_items"] = data["maxItems"]
-    return out

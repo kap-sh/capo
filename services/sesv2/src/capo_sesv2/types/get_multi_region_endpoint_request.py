@@ -17,12 +17,3 @@ class GetMultiRegionEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: GetMultiRegionEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMultiRegionEndpointRequest:
-    out: GetMultiRegionEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointName") is not None:
-        out["endpoint_name"] = data["EndpointName"]
-    else:
-        out["endpoint_name"] = ""
-    return out

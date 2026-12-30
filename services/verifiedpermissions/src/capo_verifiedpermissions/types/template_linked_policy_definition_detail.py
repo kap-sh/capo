@@ -25,28 +25,6 @@ class TemplateLinkedPolicyDefinitionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TemplateLinkedPolicyDefinitionDetail) -> dict:
-    out: dict = {}
-    out["policyTemplateId"] = value["policy_template_id"]
-    if "principal" in value:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
-                value["principal"]
-            )
-        )
-    if "resource" in value:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
-                value["resource"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TemplateLinkedPolicyDefinitionDetail:
     out: TemplateLinkedPolicyDefinitionDetail = {}  # type: ignore[typeddict-item]
     if data.get("policyTemplateId") is not None:

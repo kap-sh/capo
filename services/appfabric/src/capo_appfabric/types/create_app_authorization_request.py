@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appfabric.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appfabric.types.auth_type
     import capo_appfabric.types.credential
@@ -54,49 +52,6 @@ def serialize_json(value: CreateAppAuthorizationRequest) -> dict:
         import capo_appfabric.types.tag_list
 
         out["tags"] = capo_appfabric.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAppAuthorizationRequest:
-    out: CreateAppAuthorizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appBundleIdentifier") is not None:
-        out["app_bundle_identifier"] = data["appBundleIdentifier"]
-    else:
-        out["app_bundle_identifier"] = ""
-    if data.get("app") is not None:
-        out["app"] = data["app"]
-    else:
-        out["app"] = ""
-    if data.get("credential") is not None:
-        import capo_appfabric.types.credential
-
-        out["credential"] = capo_appfabric.types.credential.deserialize_json(
-            data["credential"]
-        )
-    else:
-        out["credential"] = {"$unknown": {"name": ""}}
-    if data.get("tenant") is not None:
-        import capo_appfabric.types.tenant
-
-        out["tenant"] = capo_appfabric.types.tenant.deserialize_json(data["tenant"])
-    else:
-        raise DeserializationError("CreateAppAuthorizationRequest.tenant required")
-    if data.get("authType") is not None:
-        import capo_appfabric.types.auth_type
-
-        out["auth_type"] = capo_appfabric.types.auth_type.deserialize_json(
-            data["authType"]
-        )
-    else:
-        import typing
-
-        out["auth_type"] = typing.cast("capo_appfabric.types.auth_type.AuthType", "")
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_appfabric.types.tag_list
-
-        out["tags"] = capo_appfabric.types.tag_list.deserialize_json(data["tags"])
     return out
 
 

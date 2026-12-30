@@ -39,43 +39,6 @@ class S3Activity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Activity) -> dict:
-    out: dict = {}
-    if "api" in value:
-        out["api"] = value["api"]
-    if "affected_bucket" in value:
-        out["affectedBucket"] = value["affected_bucket"]
-    if "other_s3_activity" in value:
-        out["otherS3Activity"] = value["other_s3_activity"]
-    if "non_s3_activity" in value:
-        out["nonS3Activity"] = value["non_s3_activity"]
-    if "session_assessment" in value:
-        out["sessionAssessment"] = value["session_assessment"]
-    if "event_count" in value:
-        out["eventCount"] = value["event_count"]
-    if "actor" in value:
-        import capo_guardduty.types.investigation_actor
-
-        out["actor"] = capo_guardduty.types.investigation_actor.serialize_json(
-            value["actor"]
-        )
-    if "source_ip" in value:
-        out["sourceIp"] = value["source_ip"]
-    if "enrichment" in value:
-        import capo_guardduty.types.enrichment
-
-        out["enrichment"] = capo_guardduty.types.enrichment.serialize_json(
-            value["enrichment"]
-        )
-    if "activity_window" in value:
-        import capo_guardduty.types.activity_window
-
-        out["activityWindow"] = capo_guardduty.types.activity_window.serialize_json(
-            value["activity_window"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> S3Activity:
     out: S3Activity = {}  # type: ignore[typeddict-item]
     if data.get("api") is not None:

@@ -16,19 +16,6 @@ class ApiIntegrationProtocol(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiIntegrationProtocol) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.api_integration_protocol_type
-
-    out["integrationProtocolType"] = (
-        capo_marketplace_discovery.types.api_integration_protocol_type.serialize_json(
-            value["integration_protocol_type"]
-        )
-    )
-    out["usageInstructions"] = value["usage_instructions"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApiIntegrationProtocol:
     out: ApiIntegrationProtocol = {}  # type: ignore[typeddict-item]
     if data.get("integrationProtocolType") is not None:

@@ -9,15 +9,6 @@ DatasetList: TypeAlias = list["capo_databrew.types.dataset.Dataset"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetList) -> list:
-    import capo_databrew.types.dataset
-
-    out: list = []
-    for item in value:
-        out.append(capo_databrew.types.dataset.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DatasetList:
     import capo_databrew.types.dataset
 

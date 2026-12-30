@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.annotation_name
@@ -69,14 +69,6 @@ class PutObjectAnnotationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutObjectAnnotationOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "key" in value:
-        SubElement(el, "Key").text = str(value["key"])
-    if "annotation_name" in value:
-        SubElement(el, "AnnotationName").text = str(value["annotation_name"])
-
-
 def deserialize_xml(el: Element) -> PutObjectAnnotationOutput:
     out: PutObjectAnnotationOutput = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")

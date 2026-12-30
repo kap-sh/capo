@@ -60,57 +60,6 @@ class Device(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Device) -> dict:
-    out: dict = {}
-    if "device_id" in value:
-        out["DeviceId"] = value["device_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_time" in value:
-        import capo_panorama.types.created_time
-
-        out["CreatedTime"] = capo_panorama.types.created_time.serialize_json(
-            value["created_time"]
-        )
-    if "provisioning_status" in value:
-        out["ProvisioningStatus"] = value["provisioning_status"]
-    if "last_updated_time" in value:
-        import capo_panorama.types.last_updated_time
-
-        out["LastUpdatedTime"] = capo_panorama.types.last_updated_time.serialize_json(
-            value["last_updated_time"]
-        )
-    if "lease_expiration_time" in value:
-        import capo_panorama.types.lease_expiration_time
-
-        out["LeaseExpirationTime"] = (
-            capo_panorama.types.lease_expiration_time.serialize_json(
-                value["lease_expiration_time"]
-            )
-        )
-    if "brand" in value:
-        out["Brand"] = value["brand"]
-    if "current_software" in value:
-        out["CurrentSoftware"] = value["current_software"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_panorama.types.tag_map
-
-        out["Tags"] = capo_panorama.types.tag_map.serialize_json(value["tags"])
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "latest_device_job" in value:
-        import capo_panorama.types.latest_device_job
-
-        out["LatestDeviceJob"] = capo_panorama.types.latest_device_job.serialize_json(
-            value["latest_device_job"]
-        )
-    if "device_aggregated_status" in value:
-        out["DeviceAggregatedStatus"] = value["device_aggregated_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> Device:
     out: Device = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:

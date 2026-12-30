@@ -19,21 +19,6 @@ class DocumentMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentMetadata) -> dict:
-    out: dict = {}
-    if "pages" in value:
-        out["Pages"] = value["pages"]
-    if "extracted_characters" in value:
-        import capo_comprehend.types.list_of_extracted_characters
-
-        out["ExtractedCharacters"] = (
-            capo_comprehend.types.list_of_extracted_characters.serialize_aws_json_1_1(
-                value["extracted_characters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentMetadata:
     out: DocumentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Pages") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentMetadata) -> dict:
-    out: dict = {}
-    if "pages" in value:
-        out["Pages"] = value["pages"]
-    if "extracted_characters" in value:
-        import capo_comprehend.types.list_of_extracted_characters
-
-        out["ExtractedCharacters"] = (
-            capo_comprehend.types.list_of_extracted_characters.serialize_cbor(
-                value["extracted_characters"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DocumentMetadata:
     out: DocumentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Pages") is not None:

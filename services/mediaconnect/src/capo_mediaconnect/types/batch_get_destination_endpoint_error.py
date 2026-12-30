@@ -18,14 +18,6 @@ class BatchGetDestinationEndpointError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetDestinationEndpointError) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetDestinationEndpointError:
     out: BatchGetDestinationEndpointError = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -19,21 +19,6 @@ class ListApplicationSnapshotsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationSnapshotsResponse) -> dict:
-    out: dict = {}
-    if "snapshot_summaries" in value:
-        import capo_kinesis_analytics_v2.types.snapshot_summaries
-
-        out["SnapshotSummaries"] = (
-            capo_kinesis_analytics_v2.types.snapshot_summaries.serialize_aws_json_1_1(
-                value["snapshot_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListApplicationSnapshotsResponse:
     out: ListApplicationSnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotSummaries") is not None:

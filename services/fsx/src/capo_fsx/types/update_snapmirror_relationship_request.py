@@ -57,26 +57,3 @@ def serialize_aws_json_1_1(value: UpdateSnapmirrorRelationshipRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSnapmirrorRelationshipRequest:
-    out: UpdateSnapmirrorRelationshipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("SnapmirrorRelationshipId") is not None:
-        out["snapmirror_relationship_id"] = data["SnapmirrorRelationshipId"]
-    if data.get("PolicyId") is not None:
-        out["policy_id"] = data["PolicyId"]
-    if data.get("TransferSchedule") is not None:
-        out["transfer_schedule"] = data["TransferSchedule"]
-    if data.get("ThrottleInKbps") is not None:
-        out["throttle_in_kbps"] = data["ThrottleInKbps"]
-    if data.get("State") is not None:
-        import capo_fsx.types.updatable_snapmirror_relationship_state
-
-        out["state"] = (
-            capo_fsx.types.updatable_snapmirror_relationship_state.deserialize_aws_json_1_1(
-                data["State"]
-            )
-        )
-    return out

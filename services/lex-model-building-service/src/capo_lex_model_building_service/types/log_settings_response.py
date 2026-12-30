@@ -34,31 +34,6 @@ class LogSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogSettingsResponse) -> dict:
-    out: dict = {}
-    if "log_type" in value:
-        import capo_lex_model_building_service.types.log_type
-
-        out["logType"] = capo_lex_model_building_service.types.log_type.serialize_json(
-            value["log_type"]
-        )
-    if "destination" in value:
-        import capo_lex_model_building_service.types.destination
-
-        out["destination"] = (
-            capo_lex_model_building_service.types.destination.serialize_json(
-                value["destination"]
-            )
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "resource_prefix" in value:
-        out["resourcePrefix"] = value["resource_prefix"]
-    return out
-
-
 def deserialize_json(data: dict) -> LogSettingsResponse:
     out: LogSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("logType") is not None:

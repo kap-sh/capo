@@ -11,19 +11,6 @@ InfrastructureAndCodeRecommendationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfrastructureAndCodeRecommendationsList) -> list:
-    import capo_resiliencehubv2.types.infrastructure_and_code_recommendation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_resiliencehubv2.types.infrastructure_and_code_recommendation.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> InfrastructureAndCodeRecommendationsList:
     import capo_resiliencehubv2.types.infrastructure_and_code_recommendation
 

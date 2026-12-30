@@ -14,15 +14,6 @@ class GetIntrospectionSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntrospectionSchemaResponse) -> dict:
-    out: dict = {}
-    if "schema" in value:
-        import capo_appsync.types.blob
-
-        out["schema"] = capo_appsync.types.blob.serialize_json(value["schema"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetIntrospectionSchemaResponse:
     out: GetIntrospectionSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("schema") is not None:

@@ -29,16 +29,3 @@ def serialize_json(value: WorkerAmountCapability) -> dict:
         else value["value"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> WorkerAmountCapability:
-    out: WorkerAmountCapability = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("value") is not None:
-        out["value"] = float(data["value"])
-    else:
-        out["value"] = 0.0
-    return out

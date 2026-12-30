@@ -18,18 +18,6 @@ class GetIdNamespaceAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdNamespaceAssociationOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.id_namespace_association
-
-    out["idNamespaceAssociation"] = (
-        capo_cleanrooms.types.id_namespace_association.serialize_json(
-            value["id_namespace_association"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetIdNamespaceAssociationOutput:
     out: GetIdNamespaceAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("idNamespaceAssociation") is not None:

@@ -14,16 +14,6 @@ class CompleteAttachmentUploadResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompleteAttachmentUploadResponse) -> dict:
-    out: dict = {}
-    import capo_support.types.upload_status
-
-    out["uploadStatus"] = capo_support.types.upload_status.serialize_aws_json_1_1(
-        value["upload_status"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CompleteAttachmentUploadResponse:
     out: CompleteAttachmentUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("uploadStatus") is not None:

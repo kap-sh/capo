@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connectcases.errors import DeserializationError, SerializationError
+from capo_connectcases.errors import DeserializationError
 from capo_connectcases.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -42,41 +42,6 @@ AuditEventFieldValueUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditEventFieldValueUnion) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AuditEventFieldValueUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "stringValue" in value:
-        return {"stringValue": value["stringValue"]}
-    elif "doubleValue" in value:
-        return {
-            "doubleValue": (
-                "NaN"
-                if value["doubleValue"] != value["doubleValue"]
-                else "Infinity"
-                if value["doubleValue"] == float("inf")
-                else "-Infinity"
-                if value["doubleValue"] == float("-inf")
-                else value["doubleValue"]
-            )
-        }
-    elif "booleanValue" in value:
-        return {"booleanValue": value["booleanValue"]}
-    elif "emptyValue" in value:
-        import capo_connectcases.types.empty_field_value
-
-        return {
-            "emptyValue": capo_connectcases.types.empty_field_value.serialize_json(
-                value["emptyValue"]
-            )
-        }
-    elif "userArnValue" in value:
-        return {"userArnValue": value["userArnValue"]}
-    else:
-        raise SerializationError("AuditEventFieldValueUnion: no variant present")
-
-
 def deserialize_json(data: dict) -> AuditEventFieldValueUnion:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}

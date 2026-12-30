@@ -21,12 +21,3 @@ def serialize_json(value: GetTypedLinkFacetInformationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> GetTypedLinkFacetInformationRequest:
-    out: GetTypedLinkFacetInformationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

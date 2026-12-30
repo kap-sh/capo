@@ -20,19 +20,6 @@ class StageEndpoints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StageEndpoints) -> dict:
-    out: dict = {}
-    if "events" in value:
-        out["events"] = value["events"]
-    if "whip" in value:
-        out["whip"] = value["whip"]
-    if "rtmp" in value:
-        out["rtmp"] = value["rtmp"]
-    if "rtmps" in value:
-        out["rtmps"] = value["rtmps"]
-    return out
-
-
 def deserialize_json(data: dict) -> StageEndpoints:
     out: StageEndpoints = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:

@@ -16,16 +16,6 @@ class SlaContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlaContent) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.sla_configuration
-
-    out["slaConfiguration"] = capo_connectcases.types.sla_configuration.serialize_json(
-        value["sla_configuration"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SlaContent:
     out: SlaContent = {}  # type: ignore[typeddict-item]
     if data.get("slaConfiguration") is not None:

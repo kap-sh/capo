@@ -17,12 +17,3 @@ class DeleteCustomMetricRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCustomMetricRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCustomMetricRequest:
-    out: DeleteCustomMetricRequest = {}  # type: ignore[typeddict-item]
-    if data.get("metricName") is not None:
-        out["metric_name"] = data["metricName"]
-    else:
-        out["metric_name"] = ""
-    return out

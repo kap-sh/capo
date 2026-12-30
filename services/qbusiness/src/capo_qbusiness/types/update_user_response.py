@@ -18,29 +18,6 @@ class UpdateUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserResponse) -> dict:
-    out: dict = {}
-    if "user_aliases_added" in value:
-        import capo_qbusiness.types.user_aliases
-
-        out["userAliasesAdded"] = capo_qbusiness.types.user_aliases.serialize_json(
-            value["user_aliases_added"]
-        )
-    if "user_aliases_updated" in value:
-        import capo_qbusiness.types.user_aliases
-
-        out["userAliasesUpdated"] = capo_qbusiness.types.user_aliases.serialize_json(
-            value["user_aliases_updated"]
-        )
-    if "user_aliases_deleted" in value:
-        import capo_qbusiness.types.user_aliases
-
-        out["userAliasesDeleted"] = capo_qbusiness.types.user_aliases.serialize_json(
-            value["user_aliases_deleted"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateUserResponse:
     out: UpdateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userAliasesAdded") is not None:

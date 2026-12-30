@@ -23,14 +23,3 @@ def serialize_cbor(value: AnalysisConfiguration) -> dict:
             value["emit_trace"]
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> AnalysisConfiguration:
-    out: AnalysisConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("emitTrace") is not None:
-        import capo_context.types.emit_trace
-
-        out["emit_trace"] = capo_context.types.emit_trace.deserialize_cbor(
-            data["emitTrace"]
-        )
-    return out

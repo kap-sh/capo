@@ -17,18 +17,6 @@ class ListPublisherReportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPublisherReportsResponse) -> dict:
-    out: dict = {}
-    import capo_ecr_public.types.publisher_report_list
-
-    out["reports"] = capo_ecr_public.types.publisher_report_list.serialize_aws_json_1_1(
-        value["reports"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPublisherReportsResponse:
     out: ListPublisherReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("reports") is not None:

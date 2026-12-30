@@ -20,33 +20,6 @@ class VectorCapacity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VectorCapacity) -> dict:
-    out: dict = {}
-    if "vector_search_request_bytes" in value:
-        out["VectorSearchRequestBytes"] = (
-            "NaN"
-            if value["vector_search_request_bytes"]
-            != value["vector_search_request_bytes"]
-            else "Infinity"
-            if value["vector_search_request_bytes"] == float("inf")
-            else "-Infinity"
-            if value["vector_search_request_bytes"] == float("-inf")
-            else value["vector_search_request_bytes"]
-        )
-    if "vector_write_request_bytes" in value:
-        out["VectorWriteRequestBytes"] = (
-            "NaN"
-            if value["vector_write_request_bytes"]
-            != value["vector_write_request_bytes"]
-            else "Infinity"
-            if value["vector_write_request_bytes"] == float("inf")
-            else "-Infinity"
-            if value["vector_write_request_bytes"] == float("-inf")
-            else value["vector_write_request_bytes"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VectorCapacity:
     out: VectorCapacity = {}  # type: ignore[typeddict-item]
     if data.get("VectorSearchRequestBytes") is not None:

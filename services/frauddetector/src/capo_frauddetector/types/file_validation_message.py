@@ -18,17 +18,6 @@ class FileValidationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileValidationMessage) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["title"] = value["title"]
-    if "content" in value:
-        out["content"] = value["content"]
-    if "type" in value:
-        out["type"] = value["type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileValidationMessage:
     out: FileValidationMessage = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

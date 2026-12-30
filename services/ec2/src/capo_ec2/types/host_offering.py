@@ -32,34 +32,6 @@ class HostOffering(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: HostOffering, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "currency_code" in value:
-        import capo_ec2.types.currency_code_values
-
-        capo_ec2.types.currency_code_values.serialize_ec2_query(
-            value["currency_code"], pairs, f"{key_prefix}CurrencyCode"
-        )
-    if "duration" in value:
-        pairs.append((f"{key_prefix}Duration", str(value["duration"])))
-    if "hourly_price" in value:
-        pairs.append((f"{key_prefix}HourlyPrice", str(value["hourly_price"])))
-    if "instance_family" in value:
-        pairs.append((f"{key_prefix}InstanceFamily", str(value["instance_family"])))
-    if "offering_id" in value:
-        pairs.append((f"{key_prefix}OfferingId", str(value["offering_id"])))
-    if "payment_option" in value:
-        import capo_ec2.types.payment_option
-
-        capo_ec2.types.payment_option.serialize_ec2_query(
-            value["payment_option"], pairs, f"{key_prefix}PaymentOption"
-        )
-    if "upfront_price" in value:
-        pairs.append((f"{key_prefix}UpfrontPrice", str(value["upfront_price"])))
-
-
 def deserialize_ec2_query(el: Element) -> HostOffering:
     out: HostOffering = {}  # type: ignore[typeddict-item]
     child_currency_code = el.find("currencyCode")

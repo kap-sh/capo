@@ -22,16 +22,6 @@ class ProgressCounters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProgressCounters) -> dict:
-    out: dict = {}
-    out["TotalSteps"] = value.get("total_steps", 0)
-    out["SuccessSteps"] = value.get("success_steps", 0)
-    out["FailedSteps"] = value.get("failed_steps", 0)
-    out["CancelledSteps"] = value.get("cancelled_steps", 0)
-    out["TimedOutSteps"] = value.get("timed_out_steps", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProgressCounters:
     out: ProgressCounters = {}  # type: ignore[typeddict-item]
     if data.get("TotalSteps") is not None:

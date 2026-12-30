@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.generated_manifest_format
@@ -22,24 +22,6 @@ class S3GeneratedManifestDescriptor(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: S3GeneratedManifestDescriptor, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "format" in value:
-        import capo_s3_control.types.generated_manifest_format
-
-        capo_s3_control.types.generated_manifest_format.serialize_xml(
-            value["format"], el, "Format"
-        )
-    if "location" in value:
-        import capo_s3_control.types.job_manifest_location
-
-        capo_s3_control.types.job_manifest_location.serialize_xml(
-            value["location"], el, "Location"
-        )
-
-
 def deserialize_xml(el: Element) -> S3GeneratedManifestDescriptor:
     out: S3GeneratedManifestDescriptor = {}  # type: ignore[typeddict-item]
     child_format = el.find("Format")

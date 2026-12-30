@@ -42,27 +42,6 @@ def serialize_aws_json_1_0(value: ManagedServicesAttestationTypeFilters) -> dict
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ManagedServicesAttestationTypeFilters:
-    out: ManagedServicesAttestationTypeFilters = {}  # type: ignore[typeddict-item]
-    if data.get("relationshipIdentifiers") is not None:
-        import capo_partnercentral_channel.types.relationship_identifier_filter_list
-
-        out["relationship_identifiers"] = (
-            capo_partnercentral_channel.types.relationship_identifier_filter_list.deserialize_aws_json_1_0(
-                data["relationshipIdentifiers"]
-            )
-        )
-    if data.get("legalEntityNames") is not None:
-        import capo_partnercentral_channel.types.channel_contract_legal_entity_name_filter_list
-
-        out["legal_entity_names"] = (
-            capo_partnercentral_channel.types.channel_contract_legal_entity_name_filter_list.deserialize_aws_json_1_0(
-                data["legalEntityNames"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ManagedServicesAttestationTypeFilters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_entity_names" in value:

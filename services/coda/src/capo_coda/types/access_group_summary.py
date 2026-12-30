@@ -22,23 +22,6 @@ class AccessGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccessGroupSummary) -> dict:
-    out: dict = {}
-    out["AccessGroupArn"] = value["access_group_arn"]
-    out["Name"] = value["name"]
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccessGroupSummary:
     out: AccessGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("AccessGroupArn") is not None:

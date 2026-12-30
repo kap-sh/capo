@@ -19,21 +19,6 @@ class ListEdgeAgentConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEdgeAgentConfigurationsOutput) -> dict:
-    out: dict = {}
-    if "edge_configs" in value:
-        import capo_kinesis_video.types.list_edge_agent_configurations_edge_config_list
-
-        out["EdgeConfigs"] = (
-            capo_kinesis_video.types.list_edge_agent_configurations_edge_config_list.serialize_json(
-                value["edge_configs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEdgeAgentConfigurationsOutput:
     out: ListEdgeAgentConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EdgeConfigs") is not None:

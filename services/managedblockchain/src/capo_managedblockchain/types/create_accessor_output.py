@@ -26,23 +26,6 @@ class CreateAccessorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessorOutput) -> dict:
-    out: dict = {}
-    if "accessor_id" in value:
-        out["AccessorId"] = value["accessor_id"]
-    if "billing_token" in value:
-        out["BillingToken"] = value["billing_token"]
-    if "network_type" in value:
-        import capo_managedblockchain.types.accessor_network_type
-
-        out["NetworkType"] = (
-            capo_managedblockchain.types.accessor_network_type.serialize_json(
-                value["network_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAccessorOutput:
     out: CreateAccessorOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccessorId") is not None:

@@ -17,14 +17,6 @@ class Disk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Disk) -> dict:
-    out: dict = {}
-    if "device_name" in value:
-        out["deviceName"] = value["device_name"]
-    out["bytes"] = value.get("bytes", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> Disk:
     out: Disk = {}  # type: ignore[typeddict-item]
     if data.get("deviceName") is not None:

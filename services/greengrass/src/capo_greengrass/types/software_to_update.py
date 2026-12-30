@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.greengrass#SoftwareToUpdate``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """The piece of software on the Greengrass core that will be updated."""
 SoftwareToUpdate: TypeAlias = Literal[
@@ -12,7 +12,3 @@ SoftwareToUpdate: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SoftwareToUpdate) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SoftwareToUpdate:
-    return cast(SoftwareToUpdate, data)

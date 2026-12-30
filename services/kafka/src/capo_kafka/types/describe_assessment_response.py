@@ -45,59 +45,6 @@ class DescribeAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAssessmentResponse) -> dict:
-    out: dict = {}
-    if "assessment_arn" in value:
-        out["assessmentArn"] = value["assessment_arn"]
-    if "assessment_parameters" in value:
-        import capo_kafka.types.assessment_parameters
-
-        out["assessmentParameters"] = (
-            capo_kafka.types.assessment_parameters.serialize_json(
-                value["assessment_parameters"]
-            )
-        )
-    if "assessment_type" in value:
-        import capo_kafka.types.assessment_type
-
-        out["assessmentType"] = capo_kafka.types.assessment_type.serialize_json(
-            value["assessment_type"]
-        )
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "completion_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["completionTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["completion_time"]
-        )
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "status" in value:
-        import capo_kafka.types.assessment_status
-
-        out["status"] = capo_kafka.types.assessment_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "summary" in value:
-        import capo_kafka.types.assessment_summary
-
-        out["summary"] = capo_kafka.types.assessment_summary.serialize_json(
-            value["summary"]
-        )
-    if "tags" in value:
-        import capo_kafka.types.__map_of__string
-
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAssessmentResponse:
     out: DescribeAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentArn") is not None:

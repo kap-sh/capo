@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.policy_document_type
@@ -32,20 +30,3 @@ def serialize_query(
         )
     )
     pairs.append((f"{key_prefix}PolicyDocument", str(value["policy_document"])))
-
-
-def deserialize_query(el: Element) -> PutWorkloadIdentityProviderResourcePolicyRequest:
-    out: PutWorkloadIdentityProviderResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    child_workload_identity_provider_arn = el.find("WorkloadIdentityProviderArn")
-    if child_workload_identity_provider_arn is not None:
-        out["workload_identity_provider_arn"] = str(
-            child_workload_identity_provider_arn.text or ""
-        )
-    else:
-        out["workload_identity_provider_arn"] = ""
-    child_policy_document = el.find("PolicyDocument")
-    if child_policy_document is not None:
-        out["policy_document"] = str(child_policy_document.text or "")
-    else:
-        out["policy_document"] = ""
-    return out

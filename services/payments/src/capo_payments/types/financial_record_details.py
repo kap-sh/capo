@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_payments.errors import DeserializationError, SerializationError
+from capo_payments.errors import DeserializationError
 from capo_payments.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ FinancialRecordDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FinancialRecordDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"FinancialRecordDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "invoiceDetails" in value:
-        import capo_payments.types.invoice_details
-
-        return {
-            "invoiceDetails": capo_payments.types.invoice_details.serialize_aws_json_1_0(
-                value["invoiceDetails"]
-            )
-        }
-    elif "creditMemoDetails" in value:
-        import capo_payments.types.credit_memo_details
-
-        return {
-            "creditMemoDetails": capo_payments.types.credit_memo_details.serialize_aws_json_1_0(
-                value["creditMemoDetails"]
-            )
-        }
-    else:
-        raise SerializationError("FinancialRecordDetails: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> FinancialRecordDetails:
     if data.get("invoiceDetails") is not None:
         import capo_payments.types.invoice_details

@@ -33,41 +33,6 @@ class ListEffectivePolicyValidationErrorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEffectivePolicyValidationErrorsResponse) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "policy_type" in value:
-        import capo_organizations.types.effective_policy_type
-
-        out["PolicyType"] = (
-            capo_organizations.types.effective_policy_type.serialize_aws_json_1_1(
-                value["policy_type"]
-            )
-        )
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "evaluation_timestamp" in value:
-        import capo_organizations.types.timestamp
-
-        out["EvaluationTimestamp"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["evaluation_timestamp"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "effective_policy_validation_errors" in value:
-        import capo_organizations.types.effective_policy_validation_errors
-
-        out["EffectivePolicyValidationErrors"] = (
-            capo_organizations.types.effective_policy_validation_errors.serialize_aws_json_1_1(
-                value["effective_policy_validation_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEffectivePolicyValidationErrorsResponse:
     out: ListEffectivePolicyValidationErrorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

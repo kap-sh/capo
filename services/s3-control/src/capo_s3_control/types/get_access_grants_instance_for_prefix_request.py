@@ -23,13 +23,3 @@ def serialize_xml(
     value: GetAccessGrantsInstanceForPrefixRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetAccessGrantsInstanceForPrefixRequest:
-    out: GetAccessGrantsInstanceForPrefixRequest = {}  # type: ignore[typeddict-item]
-    child_s3_prefix = el.find("S3Prefix")
-    if child_s3_prefix is not None:
-        out["s3_prefix"] = str(child_s3_prefix.text or "")
-    else:
-        out["s3_prefix"] = ""
-    return out

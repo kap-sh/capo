@@ -25,27 +25,6 @@ class EstimatedCarbonEmissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EstimatedCarbonEmissions) -> dict:
-    out: dict = {}
-    import capo_sustainability.types.time_period
-
-    out["TimePeriod"] = capo_sustainability.types.time_period.serialize_json(
-        value["time_period"]
-    )
-    import capo_sustainability.types.dimensions_map
-
-    out["DimensionsValues"] = capo_sustainability.types.dimensions_map.serialize_json(
-        value["dimensions_values"]
-    )
-    out["ModelVersion"] = value["model_version"]
-    import capo_sustainability.types.emissions_map
-
-    out["EmissionsValues"] = capo_sustainability.types.emissions_map.serialize_json(
-        value["emissions_values"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EstimatedCarbonEmissions:
     out: EstimatedCarbonEmissions = {}  # type: ignore[typeddict-item]
     if data.get("TimePeriod") is not None:

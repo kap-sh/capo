@@ -50,35 +50,6 @@ def serialize_aws_json_1_0(value: OpenIdConnectConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectConfiguration:
-    out: OpenIdConnectConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("issuer") is not None:
-        out["issuer"] = data["issuer"]
-    else:
-        out["issuer"] = ""
-    if data.get("entityIdPrefix") is not None:
-        out["entity_id_prefix"] = data["entityIdPrefix"]
-    if data.get("groupConfiguration") is not None:
-        import capo_verifiedpermissions.types.open_id_connect_group_configuration
-
-        out["group_configuration"] = (
-            capo_verifiedpermissions.types.open_id_connect_group_configuration.deserialize_aws_json_1_0(
-                data["groupConfiguration"]
-            )
-        )
-    if data.get("tokenSelection") is not None:
-        import capo_verifiedpermissions.types.open_id_connect_token_selection
-
-        out["token_selection"] = (
-            capo_verifiedpermissions.types.open_id_connect_token_selection.deserialize_aws_json_1_0(
-                data["tokenSelection"]
-            )
-        )
-    else:
-        out["token_selection"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: OpenIdConnectConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entity_id_prefix" in value:

@@ -62,36 +62,3 @@ def serialize_aws_json_1_1(value: GetOpsSummaryRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetOpsSummaryRequest:
-    out: GetOpsSummaryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SyncName") is not None:
-        out["sync_name"] = data["SyncName"]
-    if data.get("Filters") is not None:
-        import capo_ssm.types.ops_filter_list
-
-        out["filters"] = capo_ssm.types.ops_filter_list.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    if data.get("Aggregators") is not None:
-        import capo_ssm.types.ops_aggregator_list
-
-        out["aggregators"] = (
-            capo_ssm.types.ops_aggregator_list.deserialize_aws_json_1_1(
-                data["Aggregators"]
-            )
-        )
-    if data.get("ResultAttributes") is not None:
-        import capo_ssm.types.ops_result_attribute_list
-
-        out["result_attributes"] = (
-            capo_ssm.types.ops_result_attribute_list.deserialize_aws_json_1_1(
-                data["ResultAttributes"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

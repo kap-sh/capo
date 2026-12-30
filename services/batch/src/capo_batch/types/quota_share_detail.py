@@ -39,51 +39,6 @@ class QuotaShareDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaShareDetail) -> dict:
-    out: dict = {}
-    if "quota_share_name" in value:
-        out["quotaShareName"] = value["quota_share_name"]
-    if "quota_share_arn" in value:
-        out["quotaShareArn"] = value["quota_share_arn"]
-    if "job_queue_arn" in value:
-        out["jobQueueArn"] = value["job_queue_arn"]
-    if "capacity_limits" in value:
-        import capo_batch.types.quota_share_capacity_limits
-
-        out["capacityLimits"] = (
-            capo_batch.types.quota_share_capacity_limits.serialize_json(
-                value["capacity_limits"]
-            )
-        )
-    if "resource_sharing_configuration" in value:
-        import capo_batch.types.quota_share_resource_sharing_configuration
-
-        out["resourceSharingConfiguration"] = (
-            capo_batch.types.quota_share_resource_sharing_configuration.serialize_json(
-                value["resource_sharing_configuration"]
-            )
-        )
-    if "preemption_configuration" in value:
-        import capo_batch.types.quota_share_preemption_configuration
-
-        out["preemptionConfiguration"] = (
-            capo_batch.types.quota_share_preemption_configuration.serialize_json(
-                value["preemption_configuration"]
-            )
-        )
-    if "state" in value:
-        import capo_batch.types.quota_share_state
-
-        out["state"] = capo_batch.types.quota_share_state.serialize_json(value["state"])
-    if "status" in value:
-        import capo_batch.types.quota_share_status
-
-        out["status"] = capo_batch.types.quota_share_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuotaShareDetail:
     out: QuotaShareDetail = {}  # type: ignore[typeddict-item]
     if data.get("quotaShareName") is not None:

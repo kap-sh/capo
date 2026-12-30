@@ -31,37 +31,6 @@ class ExchangedParticipantToken(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExchangedParticipantToken) -> dict:
-    out: dict = {}
-    if "capabilities" in value:
-        import capo_ivs_realtime.types.participant_token_capabilities
-
-        out["capabilities"] = (
-            capo_ivs_realtime.types.participant_token_capabilities.serialize_json(
-                value["capabilities"]
-            )
-        )
-    if "attributes" in value:
-        import capo_ivs_realtime.types.participant_token_attributes
-
-        out["attributes"] = (
-            capo_ivs_realtime.types.participant_token_attributes.serialize_json(
-                value["attributes"]
-            )
-        )
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "expiration_time" in value:
-        import capo_ivs_realtime.types.participant_token_expiration_time
-
-        out["expirationTime"] = (
-            capo_ivs_realtime.types.participant_token_expiration_time.serialize_json(
-                value["expiration_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExchangedParticipantToken:
     out: ExchangedParticipantToken = {}  # type: ignore[typeddict-item]
     if data.get("capabilities") is not None:

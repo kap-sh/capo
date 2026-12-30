@@ -17,20 +17,6 @@ class ListNetworkConnectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkConnectorsResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.network_connector_summary_list
-
-    out["NetworkConnectors"] = (
-        capo_amplifygen3.types.network_connector_summary_list.serialize_json(
-            value["network_connectors"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListNetworkConnectorsResponse:
     out: ListNetworkConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkConnectors") is not None:

@@ -32,19 +32,6 @@ def serialize_aws_json_1_0(value: GetAgreementRequestApprovalPlansInput) -> dict
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetAgreementRequestApprovalPlansInput:
-    out: GetAgreementRequestApprovalPlansInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementRequestId") is not None:
-        out["agreement_request_id"] = data["agreementRequestId"]
-    else:
-        out["agreement_request_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetAgreementRequestApprovalPlansInput) -> dict:
     out: dict = {}
@@ -53,17 +40,4 @@ def serialize_cbor(value: GetAgreementRequestApprovalPlansInput) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetAgreementRequestApprovalPlansInput:
-    out: GetAgreementRequestApprovalPlansInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementRequestId") is not None:
-        out["agreement_request_id"] = data["agreementRequestId"]
-    else:
-        out["agreement_request_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

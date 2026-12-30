@@ -34,49 +34,6 @@ class AvailabilityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AvailabilityConfiguration) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "provider_type" in value:
-        import capo_workmail.types.availability_provider_type
-
-        out["ProviderType"] = (
-            capo_workmail.types.availability_provider_type.serialize_aws_json_1_1(
-                value["provider_type"]
-            )
-        )
-    if "ews_provider" in value:
-        import capo_workmail.types.redacted_ews_availability_provider
-
-        out["EwsProvider"] = (
-            capo_workmail.types.redacted_ews_availability_provider.serialize_aws_json_1_1(
-                value["ews_provider"]
-            )
-        )
-    if "lambda_provider" in value:
-        import capo_workmail.types.lambda_availability_provider
-
-        out["LambdaProvider"] = (
-            capo_workmail.types.lambda_availability_provider.serialize_aws_json_1_1(
-                value["lambda_provider"]
-            )
-        )
-    if "date_created" in value:
-        import capo_workmail.types.timestamp
-
-        out["DateCreated"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["date_created"]
-        )
-    if "date_modified" in value:
-        import capo_workmail.types.timestamp
-
-        out["DateModified"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["date_modified"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AvailabilityConfiguration:
     out: AvailabilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

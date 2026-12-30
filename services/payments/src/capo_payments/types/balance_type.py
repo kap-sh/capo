@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.payments#BalanceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 BalanceType: TypeAlias = Literal[
     "INVOICES_DUE",
@@ -12,7 +12,3 @@ BalanceType: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: BalanceType) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> BalanceType:
-    return cast(BalanceType, data)

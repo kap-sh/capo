@@ -31,26 +31,3 @@ def serialize_aws_json_1_1(value: ChallengePreference) -> dict:
             value["versions"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ChallengePreference:
-    out: ChallengePreference = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_rekognition.types.challenge_type
-
-        out["type"] = capo_rekognition.types.challenge_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_rekognition.types.challenge_type.ChallengeType", ""
-        )
-    if data.get("Versions") is not None:
-        import capo_rekognition.types.versions
-
-        out["versions"] = capo_rekognition.types.versions.deserialize_aws_json_1_1(
-            data["Versions"]
-        )
-    return out

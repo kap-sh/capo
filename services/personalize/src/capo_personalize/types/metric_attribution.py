@@ -35,41 +35,6 @@ class MetricAttribution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricAttribution) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "metric_attribution_arn" in value:
-        out["metricAttributionArn"] = value["metric_attribution_arn"]
-    if "dataset_group_arn" in value:
-        out["datasetGroupArn"] = value["dataset_group_arn"]
-    if "metrics_output_config" in value:
-        import capo_personalize.types.metric_attribution_output
-
-        out["metricsOutputConfig"] = (
-            capo_personalize.types.metric_attribution_output.serialize_aws_json_1_1(
-                value["metrics_output_config"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetricAttribution:
     out: MetricAttribution = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

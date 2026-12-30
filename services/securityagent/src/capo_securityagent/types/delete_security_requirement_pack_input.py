@@ -18,12 +18,3 @@ def serialize_json(value: DeleteSecurityRequirementPackInput) -> dict:
     out: dict = {}
     out["packId"] = value["pack_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSecurityRequirementPackInput:
-    out: DeleteSecurityRequirementPackInput = {}  # type: ignore[typeddict-item]
-    if data.get("packId") is not None:
-        out["pack_id"] = data["packId"]
-    else:
-        out["pack_id"] = ""
-    return out

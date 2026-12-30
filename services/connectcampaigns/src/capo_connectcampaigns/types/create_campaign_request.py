@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connectcampaigns.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connectcampaigns.types.campaign_name
     import capo_connectcampaigns.types.dialer_config
@@ -45,43 +43,4 @@ def serialize_json(value: CreateCampaignRequest) -> dict:
         import capo_connectcampaigns.types.tag_map
 
         out["tags"] = capo_connectcampaigns.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCampaignRequest:
-    out: CreateCampaignRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("connectInstanceId") is not None:
-        out["connect_instance_id"] = data["connectInstanceId"]
-    else:
-        out["connect_instance_id"] = ""
-    if data.get("dialerConfig") is not None:
-        import capo_connectcampaigns.types.dialer_config
-
-        out["dialer_config"] = (
-            capo_connectcampaigns.types.dialer_config.deserialize_json(
-                data["dialerConfig"]
-            )
-        )
-    else:
-        out["dialer_config"] = {"$unknown": {"name": ""}}
-    if data.get("outboundCallConfig") is not None:
-        import capo_connectcampaigns.types.outbound_call_config
-
-        out["outbound_call_config"] = (
-            capo_connectcampaigns.types.outbound_call_config.deserialize_json(
-                data["outboundCallConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateCampaignRequest.outbound_call_config required"
-        )
-    if data.get("tags") is not None:
-        import capo_connectcampaigns.types.tag_map
-
-        out["tags"] = capo_connectcampaigns.types.tag_map.deserialize_json(data["tags"])
     return out

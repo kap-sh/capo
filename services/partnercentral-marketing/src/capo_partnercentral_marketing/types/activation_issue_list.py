@@ -11,17 +11,6 @@ ActivationIssueList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActivationIssueList) -> list:
-    import capo_partnercentral_marketing.types.activation_issue
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_marketing.types.activation_issue.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> ActivationIssueList:
     import capo_partnercentral_marketing.types.activation_issue
 

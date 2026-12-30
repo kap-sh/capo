@@ -11,15 +11,6 @@ class IamPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamPropertiesOutput) -> dict:
-    out: dict = {}
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "glue_lineage_sync_enabled" in value:
-        out["glueLineageSyncEnabled"] = value["glue_lineage_sync_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> IamPropertiesOutput:
     out: IamPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

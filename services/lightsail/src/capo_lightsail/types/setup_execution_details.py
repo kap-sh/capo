@@ -29,33 +29,6 @@ class SetupExecutionDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetupExecutionDetails) -> dict:
-    out: dict = {}
-    if "command" in value:
-        out["command"] = value["command"]
-    if "date_time" in value:
-        import capo_lightsail.types.iso_date
-
-        out["dateTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["date_time"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        import capo_lightsail.types.setup_status
-
-        out["status"] = capo_lightsail.types.setup_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "standard_error" in value:
-        out["standardError"] = value["standard_error"]
-    if "standard_output" in value:
-        out["standardOutput"] = value["standard_output"]
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetupExecutionDetails:
     out: SetupExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("command") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: RestoreDeadLetterQueueRecordsRequestEntry) -> 
     out: dict = {}
     out["ReceiptHandle"] = value["receipt_handle"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RestoreDeadLetterQueueRecordsRequestEntry:
-    out: RestoreDeadLetterQueueRecordsRequestEntry = {}  # type: ignore[typeddict-item]
-    if data.get("ReceiptHandle") is not None:
-        out["receipt_handle"] = data["ReceiptHandle"]
-    else:
-        out["receipt_handle"] = ""
-    return out

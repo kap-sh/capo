@@ -37,35 +37,6 @@ class OidcConfigForResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OidcConfigForResponse) -> dict:
-    out: dict = {}
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "issuer" in value:
-        out["Issuer"] = value["issuer"]
-    if "authorization_endpoint" in value:
-        out["AuthorizationEndpoint"] = value["authorization_endpoint"]
-    if "token_endpoint" in value:
-        out["TokenEndpoint"] = value["token_endpoint"]
-    if "user_info_endpoint" in value:
-        out["UserInfoEndpoint"] = value["user_info_endpoint"]
-    if "logout_endpoint" in value:
-        out["LogoutEndpoint"] = value["logout_endpoint"]
-    if "jwks_uri" in value:
-        out["JwksUri"] = value["jwks_uri"]
-    if "scope" in value:
-        out["Scope"] = value["scope"]
-    if "authentication_request_extra_params" in value:
-        import capo_sagemaker.types.authentication_request_extra_params
-
-        out["AuthenticationRequestExtraParams"] = (
-            capo_sagemaker.types.authentication_request_extra_params.serialize_aws_json_1_1(
-                value["authentication_request_extra_params"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OidcConfigForResponse:
     out: OidcConfigForResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:

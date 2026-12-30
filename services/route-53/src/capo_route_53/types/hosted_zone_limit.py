@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.hosted_zone_limit_type
@@ -19,14 +19,6 @@ class HostedZoneLimit(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HostedZoneLimit, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.hosted_zone_limit_type
-
-    capo_route_53.types.hosted_zone_limit_type.serialize_xml(value["type"], el, "Type")
-    SubElement(el, "Value").text = str(value["value"])
-
-
 def deserialize_xml(el: Element) -> HostedZoneLimit:
     out: HostedZoneLimit = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")

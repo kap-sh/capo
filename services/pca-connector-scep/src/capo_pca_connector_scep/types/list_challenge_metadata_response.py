@@ -19,21 +19,6 @@ class ListChallengeMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChallengeMetadataResponse) -> dict:
-    out: dict = {}
-    if "challenges" in value:
-        import capo_pca_connector_scep.types.challenge_metadata_list
-
-        out["Challenges"] = (
-            capo_pca_connector_scep.types.challenge_metadata_list.serialize_json(
-                value["challenges"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListChallengeMetadataResponse:
     out: ListChallengeMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Challenges") is not None:

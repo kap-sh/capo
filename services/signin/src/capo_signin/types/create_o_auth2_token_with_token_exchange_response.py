@@ -31,20 +31,6 @@ class CreateOAuth2TokenWithTokenExchangeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOAuth2TokenWithTokenExchangeResponse) -> dict:
-    out: dict = {}
-    out["access_token"] = value["access_token"]
-    if "issued_token_type" in value:
-        out["issued_token_type"] = value["issued_token_type"]
-    out["token_type"] = value["token_type"]
-    out["expires_in"] = value["expires_in"]
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "scope" in value:
-        out["scope"] = value["scope"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateOAuth2TokenWithTokenExchangeResponse:
     out: CreateOAuth2TokenWithTokenExchangeResponse = {}  # type: ignore[typeddict-item]
     if data.get("access_token") is not None:

@@ -31,39 +31,6 @@ class ChannelFlow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelFlow) -> dict:
-    out: dict = {}
-    if "channel_flow_arn" in value:
-        out["ChannelFlowArn"] = value["channel_flow_arn"]
-    if "processors" in value:
-        import capo_chime_sdk_messaging.types.processor_list
-
-        out["Processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.serialize_json(
-                value["processors"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_timestamp" in value:
-        import capo_chime_sdk_messaging.types.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_chime_sdk_messaging.types.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.serialize_json(
-                value["last_updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelFlow:
     out: ChannelFlow = {}  # type: ignore[typeddict-item]
     if data.get("ChannelFlowArn") is not None:

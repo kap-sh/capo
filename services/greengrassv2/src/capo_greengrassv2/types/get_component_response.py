@@ -22,25 +22,6 @@ class GetComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetComponentResponse) -> dict:
-    out: dict = {}
-    import capo_greengrassv2.types.recipe_output_format
-
-    out["recipeOutputFormat"] = (
-        capo_greengrassv2.types.recipe_output_format.serialize_json(
-            value["recipe_output_format"]
-        )
-    )
-    import capo_greengrassv2.types.recipe_blob
-
-    out["recipe"] = capo_greengrassv2.types.recipe_blob.serialize_json(value["recipe"])
-    if "tags" in value:
-        import capo_greengrassv2.types.tag_map
-
-        out["tags"] = capo_greengrassv2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetComponentResponse:
     out: GetComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("recipeOutputFormat") is not None:

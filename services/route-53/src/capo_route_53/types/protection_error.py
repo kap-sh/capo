@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.dns_name
@@ -25,16 +25,6 @@ class ProtectionError(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ProtectionError, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "RecordName").text = str(value["record_name"])
-    import capo_route_53.types.rr_type
-
-    capo_route_53.types.rr_type.serialize_xml(value["record_type"], el, "RecordType")
-    SubElement(el, "Code").text = str(value["code"])
-    SubElement(el, "Message").text = str(value["message"])
-
-
 def deserialize_xml(el: Element) -> ProtectionError:
     out: ProtectionError = {}  # type: ignore[typeddict-item]
     child_record_name = el.find("RecordName")

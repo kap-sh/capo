@@ -11,15 +11,6 @@ GetVectorsOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVectorsOutputList) -> list:
-    import capo_s3vectors.types.get_output_vector
-
-    out: list = []
-    for item in value:
-        out.append(capo_s3vectors.types.get_output_vector.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GetVectorsOutputList:
     import capo_s3vectors.types.get_output_vector
 

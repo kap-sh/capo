@@ -16,15 +16,6 @@ class InferenceMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceMetrics) -> dict:
-    out: dict = {}
-    if "max_invocations" in value:
-        out["MaxInvocations"] = value["max_invocations"]
-    if "model_latency" in value:
-        out["ModelLatency"] = value["model_latency"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InferenceMetrics:
     out: InferenceMetrics = {}  # type: ignore[typeddict-item]
     if data.get("MaxInvocations") is not None:

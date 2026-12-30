@@ -21,15 +21,6 @@ class SnapshotErrorInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotErrorInfo) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_string" in value:
-        out["ErrorString"] = value["error_string"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapshotErrorInfo:
     out: SnapshotErrorInfo = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

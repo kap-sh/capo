@@ -34,38 +34,6 @@ class ExportImageTask(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ExportImageTask, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "export_image_task_id" in value:
-        pairs.append(
-            (f"{key_prefix}ExportImageTaskId", str(value["export_image_task_id"]))
-        )
-    if "image_id" in value:
-        pairs.append((f"{key_prefix}ImageId", str(value["image_id"])))
-    if "progress" in value:
-        pairs.append((f"{key_prefix}Progress", str(value["progress"])))
-    if "s3_export_location" in value:
-        import capo_ec2.types.export_task_s3_location
-
-        capo_ec2.types.export_task_s3_location.serialize_ec2_query(
-            value["s3_export_location"], pairs, f"{key_prefix}S3ExportLocation"
-        )
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "status_message" in value:
-        pairs.append((f"{key_prefix}StatusMessage", str(value["status_message"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ExportImageTask:
     out: ExportImageTask = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")

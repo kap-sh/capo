@@ -20,27 +20,6 @@ class SearchResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchResponse) -> dict:
-    out: dict = {}
-    if "results" in value:
-        import capo_sagemaker.types.search_results_list
-
-        out["Results"] = (
-            capo_sagemaker.types.search_results_list.serialize_aws_json_1_1(
-                value["results"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "total_hits" in value:
-        import capo_sagemaker.types.total_hits
-
-        out["TotalHits"] = capo_sagemaker.types.total_hits.serialize_aws_json_1_1(
-            value["total_hits"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchResponse:
     out: SearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

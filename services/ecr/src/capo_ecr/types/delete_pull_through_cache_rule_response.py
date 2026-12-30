@@ -37,31 +37,6 @@ class DeletePullThroughCacheRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePullThroughCacheRuleResponse) -> dict:
-    out: dict = {}
-    if "ecr_repository_prefix" in value:
-        out["ecrRepositoryPrefix"] = value["ecr_repository_prefix"]
-    if "upstream_registry_url" in value:
-        out["upstreamRegistryUrl"] = value["upstream_registry_url"]
-    if "created_at" in value:
-        import capo_ecr.types.creation_timestamp
-
-        out["createdAt"] = capo_ecr.types.creation_timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "credential_arn" in value:
-        out["credentialArn"] = value["credential_arn"]
-    if "custom_role_arn" in value:
-        out["customRoleArn"] = value["custom_role_arn"]
-    if "upstream_role_arn" in value:
-        out["upstreamRoleArn"] = value["upstream_role_arn"]
-    if "upstream_repository_prefix" in value:
-        out["upstreamRepositoryPrefix"] = value["upstream_repository_prefix"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeletePullThroughCacheRuleResponse:
     out: DeletePullThroughCacheRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ecrRepositoryPrefix") is not None:

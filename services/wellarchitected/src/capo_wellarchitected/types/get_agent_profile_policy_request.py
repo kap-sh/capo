@@ -17,12 +17,3 @@ class GetAgentProfilePolicyRequest(TypedDict, closed=True):
 def serialize_json(value: GetAgentProfilePolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentProfilePolicyRequest:
-    out: GetAgentProfilePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    else:
-        out["profile_arn"] = ""
-    return out

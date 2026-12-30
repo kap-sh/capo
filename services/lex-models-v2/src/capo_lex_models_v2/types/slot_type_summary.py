@@ -33,33 +33,6 @@ class SlotTypeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotTypeSummary) -> dict:
-    out: dict = {}
-    if "slot_type_id" in value:
-        out["slotTypeId"] = value["slot_type_id"]
-    if "slot_type_name" in value:
-        out["slotTypeName"] = value["slot_type_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "parent_slot_type_signature" in value:
-        out["parentSlotTypeSignature"] = value["parent_slot_type_signature"]
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    if "slot_type_category" in value:
-        import capo_lex_models_v2.types.slot_type_category
-
-        out["slotTypeCategory"] = (
-            capo_lex_models_v2.types.slot_type_category.serialize_json(
-                value["slot_type_category"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SlotTypeSummary:
     out: SlotTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("slotTypeId") is not None:

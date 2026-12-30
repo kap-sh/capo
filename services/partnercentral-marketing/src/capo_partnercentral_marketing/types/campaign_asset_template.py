@@ -42,54 +42,6 @@ class CampaignAssetTemplate(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignAssetTemplate) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_partnercentral_marketing.types.campaign_asset_template_type
-
-    out["Type"] = (
-        capo_partnercentral_marketing.types.campaign_asset_template_type.serialize_cbor(
-            value["type"]
-        )
-    )
-    out["Label"] = value["label"]
-    if "display_order" in value:
-        out["DisplayOrder"] = value["display_order"]
-    if "fields" in value:
-        import capo_partnercentral_marketing.types.campaign_asset_template_field_list
-
-        out["Fields"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_field_list.serialize_cbor(
-                value["fields"]
-            )
-        )
-    if "layout_previews" in value:
-        import capo_partnercentral_marketing.types.layout_preview_list
-
-        out["LayoutPreviews"] = (
-            capo_partnercentral_marketing.types.layout_preview_list.serialize_cbor(
-                value["layout_previews"]
-            )
-        )
-    if "prerequisite_asset_template_ids" in value:
-        import capo_partnercentral_marketing.types.campaign_asset_template_id_list
-
-        out["PrerequisiteAssetTemplateIds"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_id_list.serialize_cbor(
-                value["prerequisite_asset_template_ids"]
-            )
-        )
-    if "social_platform" in value:
-        import capo_partnercentral_marketing.types.platform
-
-        out["SocialPlatform"] = (
-            capo_partnercentral_marketing.types.platform.serialize_cbor(
-                value["social_platform"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CampaignAssetTemplate:
     out: CampaignAssetTemplate = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

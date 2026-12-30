@@ -16,19 +16,6 @@ class QuadsIndexesInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuadsIndexesInfo) -> dict:
-    out: dict = {}
-    if "rdf" in value:
-        import capo_neptunedata.types.quads_info
-
-        out["RDF"] = capo_neptunedata.types.quads_info.serialize_json(value["rdf"])
-    if "pg" in value:
-        import capo_neptunedata.types.quads_info
-
-        out["PG"] = capo_neptunedata.types.quads_info.serialize_json(value["pg"])
-    return out
-
-
 def deserialize_json(data: dict) -> QuadsIndexesInfo:
     out: QuadsIndexesInfo = {}  # type: ignore[typeddict-item]
     if data.get("RDF") is not None:

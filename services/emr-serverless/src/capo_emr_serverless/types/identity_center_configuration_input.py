@@ -25,12 +25,3 @@ def serialize_json(value: IdentityCenterConfigurationInput) -> dict:
     if "user_background_sessions_enabled" in value:
         out["userBackgroundSessionsEnabled"] = value["user_background_sessions_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> IdentityCenterConfigurationInput:
-    out: IdentityCenterConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("identityCenterInstanceArn") is not None:
-        out["identity_center_instance_arn"] = data["identityCenterInstanceArn"]
-    if data.get("userBackgroundSessionsEnabled") is not None:
-        out["user_background_sessions_enabled"] = data["userBackgroundSessionsEnabled"]
-    return out

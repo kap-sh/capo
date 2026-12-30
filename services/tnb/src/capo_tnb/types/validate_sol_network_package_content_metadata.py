@@ -13,15 +13,6 @@ class ValidateSolNetworkPackageContentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateSolNetworkPackageContentMetadata) -> dict:
-    out: dict = {}
-    if "nsd" in value:
-        import capo_tnb.types.network_artifact_meta
-
-        out["nsd"] = capo_tnb.types.network_artifact_meta.serialize_json(value["nsd"])
-    return out
-
-
 def deserialize_json(data: dict) -> ValidateSolNetworkPackageContentMetadata:
     out: ValidateSolNetworkPackageContentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("nsd") is not None:

@@ -31,40 +31,6 @@ class JobListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobListEntry) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "job_state" in value:
-        import capo_snowball.types.job_state
-
-        out["JobState"] = capo_snowball.types.job_state.serialize_aws_json_1_1(
-            value["job_state"]
-        )
-    out["IsMaster"] = value.get("is_master", False)
-    if "job_type" in value:
-        import capo_snowball.types.job_type
-
-        out["JobType"] = capo_snowball.types.job_type.serialize_aws_json_1_1(
-            value["job_type"]
-        )
-    if "snowball_type" in value:
-        import capo_snowball.types.snowball_type
-
-        out["SnowballType"] = capo_snowball.types.snowball_type.serialize_aws_json_1_1(
-            value["snowball_type"]
-        )
-    if "creation_date" in value:
-        import capo_snowball.types.timestamp
-
-        out["CreationDate"] = capo_snowball.types.timestamp.serialize_aws_json_1_1(
-            value["creation_date"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> JobListEntry:
     out: JobListEntry = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
@@ -105,38 +71,6 @@ def deserialize_aws_json_1_1(data: dict) -> JobListEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JobListEntry) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "job_state" in value:
-        import capo_snowball.types.job_state
-
-        out["JobState"] = capo_snowball.types.job_state.serialize_cbor(
-            value["job_state"]
-        )
-    out["IsMaster"] = value.get("is_master", False)
-    if "job_type" in value:
-        import capo_snowball.types.job_type
-
-        out["JobType"] = capo_snowball.types.job_type.serialize_cbor(value["job_type"])
-    if "snowball_type" in value:
-        import capo_snowball.types.snowball_type
-
-        out["SnowballType"] = capo_snowball.types.snowball_type.serialize_cbor(
-            value["snowball_type"]
-        )
-    if "creation_date" in value:
-        import capo_snowball.types.timestamp
-
-        out["CreationDate"] = capo_snowball.types.timestamp.serialize_cbor(
-            value["creation_date"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> JobListEntry:
     out: JobListEntry = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

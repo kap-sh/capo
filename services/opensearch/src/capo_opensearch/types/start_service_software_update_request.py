@@ -32,20 +32,3 @@ def serialize_json(value: StartServiceSoftwareUpdateRequest) -> dict:
     if "desired_start_time" in value:
         out["DesiredStartTime"] = value["desired_start_time"]
     return out
-
-
-def deserialize_json(data: dict) -> StartServiceSoftwareUpdateRequest:
-    out: StartServiceSoftwareUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("ScheduleAt") is not None:
-        import capo_opensearch.types.schedule_at
-
-        out["schedule_at"] = capo_opensearch.types.schedule_at.deserialize_json(
-            data["ScheduleAt"]
-        )
-    if data.get("DesiredStartTime") is not None:
-        out["desired_start_time"] = data["DesiredStartTime"]
-    return out

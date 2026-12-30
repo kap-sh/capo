@@ -24,29 +24,6 @@ class AccountFreeTrialInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountFreeTrialInfo) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "data_sources" in value:
-        import capo_guardduty.types.data_sources_free_trial
-
-        out["dataSources"] = (
-            capo_guardduty.types.data_sources_free_trial.serialize_json(
-                value["data_sources"]
-            )
-        )
-    if "features" in value:
-        import capo_guardduty.types.free_trial_feature_configurations_results
-
-        out["features"] = (
-            capo_guardduty.types.free_trial_feature_configurations_results.serialize_json(
-                value["features"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountFreeTrialInfo:
     out: AccountFreeTrialInfo = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

@@ -47,26 +47,3 @@ def serialize_aws_json_1_0(value: UpdateAccountSettingsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateAccountSettingsRequest:
-    out: UpdateAccountSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxQueryTCU") is not None:
-        out["max_query_tcu"] = data["MaxQueryTCU"]
-    if data.get("QueryPricingModel") is not None:
-        import capo_timestream_query.types.query_pricing_model
-
-        out["query_pricing_model"] = (
-            capo_timestream_query.types.query_pricing_model.deserialize_aws_json_1_0(
-                data["QueryPricingModel"]
-            )
-        )
-    if data.get("QueryCompute") is not None:
-        import capo_timestream_query.types.query_compute_request
-
-        out["query_compute"] = (
-            capo_timestream_query.types.query_compute_request.deserialize_aws_json_1_0(
-                data["QueryCompute"]
-            )
-        )
-    return out

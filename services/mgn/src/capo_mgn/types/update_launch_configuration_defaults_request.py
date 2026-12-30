@@ -55,32 +55,3 @@ def serialize_json(value: UpdateLaunchConfigurationDefaultsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateLaunchConfigurationDefaultsRequest:
-    out: UpdateLaunchConfigurationDefaultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerID") is not None:
-        out["source_server_id"] = data["sourceServerID"]
-    else:
-        out["source_server_id"] = ""
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    if data.get("smallVolumeMaxSize") is not None:
-        out["small_volume_max_size"] = data["smallVolumeMaxSize"]
-    if data.get("smallVolumeConfiguration") is not None:
-        import capo_mgn.types.source_server_volume_configuration
-
-        out["small_volume_configuration"] = (
-            capo_mgn.types.source_server_volume_configuration.deserialize_json(
-                data["smallVolumeConfiguration"]
-            )
-        )
-    if data.get("largeVolumeConfiguration") is not None:
-        import capo_mgn.types.source_server_volume_configuration
-
-        out["large_volume_configuration"] = (
-            capo_mgn.types.source_server_volume_configuration.deserialize_json(
-                data["largeVolumeConfiguration"]
-            )
-        )
-    return out

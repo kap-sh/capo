@@ -31,26 +31,3 @@ def serialize_json(value: RegisterCapabilityRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> RegisterCapabilityRequest:
-    out: RegisterCapabilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("capabilityName") is not None:
-        out["capability_name"] = data["capabilityName"]
-    else:
-        out["capability_name"] = ""
-    if data.get("capabilityConfig") is not None:
-        import capo_opensearch.types.capability_base_request_config
-
-        out["capability_config"] = (
-            capo_opensearch.types.capability_base_request_config.deserialize_json(
-                data["capabilityConfig"]
-            )
-        )
-    else:
-        out["capability_config"] = {"$unknown": {"name": ""}}
-    return out

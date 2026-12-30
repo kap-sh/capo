@@ -49,49 +49,6 @@ class LicenseServerEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LicenseServerEndpoint) -> dict:
-    out: dict = {}
-    if "identity_provider_arn" in value:
-        out["IdentityProviderArn"] = value["identity_provider_arn"]
-    if "server_type" in value:
-        out["ServerType"] = value["server_type"]
-    if "server_endpoint" in value:
-        import capo_license_manager_user_subscriptions.types.server_endpoint
-
-        out["ServerEndpoint"] = (
-            capo_license_manager_user_subscriptions.types.server_endpoint.serialize_json(
-                value["server_endpoint"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "license_server_endpoint_id" in value:
-        out["LicenseServerEndpointId"] = value["license_server_endpoint_id"]
-    if "license_server_endpoint_arn" in value:
-        out["LicenseServerEndpointArn"] = value["license_server_endpoint_arn"]
-    if "license_server_endpoint_provisioning_status" in value:
-        out["LicenseServerEndpointProvisioningStatus"] = value[
-            "license_server_endpoint_provisioning_status"
-        ]
-    if "license_servers" in value:
-        import capo_license_manager_user_subscriptions.types.license_server_list
-
-        out["LicenseServers"] = (
-            capo_license_manager_user_subscriptions.types.license_server_list.serialize_json(
-                value["license_servers"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_license_manager_user_subscriptions.types._prelude.timestamp
-
-        out["CreationTime"] = (
-            capo_license_manager_user_subscriptions.types._prelude.timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LicenseServerEndpoint:
     out: LicenseServerEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProviderArn") is not None:

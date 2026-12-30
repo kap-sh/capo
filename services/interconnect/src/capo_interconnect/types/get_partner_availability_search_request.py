@@ -20,26 +20,8 @@ def serialize_aws_json_1_0(value: GetPartnerAvailabilitySearchRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetPartnerAvailabilitySearchRequest:
-    out: GetPartnerAvailabilitySearchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("searchIdentifier") is not None:
-        out["search_identifier"] = data["searchIdentifier"]
-    else:
-        out["search_identifier"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetPartnerAvailabilitySearchRequest) -> dict:
     out: dict = {}
     out["searchIdentifier"] = value["search_identifier"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetPartnerAvailabilitySearchRequest:
-    out: GetPartnerAvailabilitySearchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("searchIdentifier") is not None:
-        out["search_identifier"] = data["searchIdentifier"]
-    else:
-        out["search_identifier"] = ""
     return out

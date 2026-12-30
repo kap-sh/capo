@@ -57,67 +57,6 @@ class EnvironmentBlueprintConfigurationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentBlueprintConfigurationItem) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["environmentBlueprintId"] = value["environment_blueprint_id"]
-    if "provisioning_role_arn" in value:
-        out["provisioningRoleArn"] = value["provisioning_role_arn"]
-    if "environment_role_permission_boundary" in value:
-        out["environmentRolePermissionBoundary"] = value[
-            "environment_role_permission_boundary"
-        ]
-    if "manage_access_role_arn" in value:
-        out["manageAccessRoleArn"] = value["manage_access_role_arn"]
-    if "enabled_regions" in value:
-        import capo_datazone.types.enabled_region_list
-
-        out["enabledRegions"] = capo_datazone.types.enabled_region_list.serialize_json(
-            value["enabled_regions"]
-        )
-    if "regional_parameters" in value:
-        import capo_datazone.types.regional_parameter_map
-
-        out["regionalParameters"] = (
-            capo_datazone.types.regional_parameter_map.serialize_json(
-                value["regional_parameters"]
-            )
-        )
-    if "allow_user_provided_configurations" in value:
-        out["allowUserProvidedConfigurations"] = value[
-            "allow_user_provided_configurations"
-        ]
-    if "created_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["createdAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["updatedAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    if "resource_configurations" in value:
-        import capo_datazone.types.resource_configurations
-
-        out["resourceConfigurations"] = (
-            capo_datazone.types.resource_configurations.serialize_json(
-                value["resource_configurations"]
-            )
-        )
-    if "provisioning_configurations" in value:
-        import capo_datazone.types.provisioning_configuration_list
-
-        out["provisioningConfigurations"] = (
-            capo_datazone.types.provisioning_configuration_list.serialize_json(
-                value["provisioning_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentBlueprintConfigurationItem:
     out: EnvironmentBlueprintConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

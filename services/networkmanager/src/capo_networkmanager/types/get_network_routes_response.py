@@ -40,53 +40,6 @@ class GetNetworkRoutesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkRoutesResponse) -> dict:
-    out: dict = {}
-    if "route_table_arn" in value:
-        out["RouteTableArn"] = value["route_table_arn"]
-    if "core_network_segment_edge" in value:
-        import capo_networkmanager.types.core_network_segment_edge_identifier
-
-        out["CoreNetworkSegmentEdge"] = (
-            capo_networkmanager.types.core_network_segment_edge_identifier.serialize_json(
-                value["core_network_segment_edge"]
-            )
-        )
-    if "core_network_network_function_group" in value:
-        import capo_networkmanager.types.core_network_network_function_group_identifier
-
-        out["CoreNetworkNetworkFunctionGroup"] = (
-            capo_networkmanager.types.core_network_network_function_group_identifier.serialize_json(
-                value["core_network_network_function_group"]
-            )
-        )
-    if "route_table_type" in value:
-        import capo_networkmanager.types.route_table_type
-
-        out["RouteTableType"] = (
-            capo_networkmanager.types.route_table_type.serialize_json(
-                value["route_table_type"]
-            )
-        )
-    if "route_table_timestamp" in value:
-        import capo_networkmanager.types.date_time
-
-        out["RouteTableTimestamp"] = capo_networkmanager.types.date_time.serialize_json(
-            value["route_table_timestamp"]
-        )
-    if "network_routes" in value:
-        import capo_networkmanager.types.network_route_list
-
-        out["NetworkRoutes"] = (
-            capo_networkmanager.types.network_route_list.serialize_json(
-                value["network_routes"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetNetworkRoutesResponse:
     out: GetNetworkRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RouteTableArn") is not None:

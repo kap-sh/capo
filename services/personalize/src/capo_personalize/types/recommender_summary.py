@@ -34,41 +34,6 @@ class RecommenderSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommenderSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "recommender_arn" in value:
-        out["recommenderArn"] = value["recommender_arn"]
-    if "dataset_group_arn" in value:
-        out["datasetGroupArn"] = value["dataset_group_arn"]
-    if "recipe_arn" in value:
-        out["recipeArn"] = value["recipe_arn"]
-    if "recommender_config" in value:
-        import capo_personalize.types.recommender_config
-
-        out["recommenderConfig"] = (
-            capo_personalize.types.recommender_config.serialize_aws_json_1_1(
-                value["recommender_config"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecommenderSummary:
     out: RecommenderSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

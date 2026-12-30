@@ -17,12 +17,3 @@ class GetPromptRouterRequest(TypedDict, closed=True):
 def serialize_json(value: GetPromptRouterRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPromptRouterRequest:
-    out: GetPromptRouterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("promptRouterArn") is not None:
-        out["prompt_router_arn"] = data["promptRouterArn"]
-    else:
-        out["prompt_router_arn"] = ""
-    return out

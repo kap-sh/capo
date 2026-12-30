@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -94,103 +94,6 @@ class DistributionSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DistributionSummary, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "ARN").text = str(value["arn"])
-    if "e_tag" in value:
-        SubElement(el, "ETag").text = str(value["e_tag"])
-    SubElement(el, "Status").text = str(value["status"])
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["last_modified_time"], el, "LastModifiedTime"
-    )
-    SubElement(el, "DomainName").text = str(value["domain_name"])
-    import capo_cloudfront.types.aliases
-
-    capo_cloudfront.types.aliases.serialize_xml(value["aliases"], el, "Aliases")
-    import capo_cloudfront.types.origins
-
-    capo_cloudfront.types.origins.serialize_xml(value["origins"], el, "Origins")
-    if "origin_groups" in value:
-        import capo_cloudfront.types.origin_groups
-
-        capo_cloudfront.types.origin_groups.serialize_xml(
-            value["origin_groups"], el, "OriginGroups"
-        )
-    import capo_cloudfront.types.default_cache_behavior
-
-    capo_cloudfront.types.default_cache_behavior.serialize_xml(
-        value["default_cache_behavior"], el, "DefaultCacheBehavior"
-    )
-    import capo_cloudfront.types.cache_behaviors
-
-    capo_cloudfront.types.cache_behaviors.serialize_xml(
-        value["cache_behaviors"], el, "CacheBehaviors"
-    )
-    import capo_cloudfront.types.custom_error_responses
-
-    capo_cloudfront.types.custom_error_responses.serialize_xml(
-        value["custom_error_responses"], el, "CustomErrorResponses"
-    )
-    SubElement(el, "Comment").text = str(value["comment"])
-    import capo_cloudfront.types.price_class
-
-    capo_cloudfront.types.price_class.serialize_xml(
-        value["price_class"], el, "PriceClass"
-    )
-    SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
-    import capo_cloudfront.types.viewer_certificate
-
-    capo_cloudfront.types.viewer_certificate.serialize_xml(
-        value["viewer_certificate"], el, "ViewerCertificate"
-    )
-    import capo_cloudfront.types.restrictions
-
-    capo_cloudfront.types.restrictions.serialize_xml(
-        value["restrictions"], el, "Restrictions"
-    )
-    SubElement(el, "WebACLId").text = str(value["web_acl_id"])
-    import capo_cloudfront.types.http_version
-
-    capo_cloudfront.types.http_version.serialize_xml(
-        value["http_version"], el, "HttpVersion"
-    )
-    SubElement(el, "IsIPV6Enabled").text = (
-        "true" if value["is_ipv6_enabled"] else "false"
-    )
-    if "alias_icp_recordals" in value:
-        import capo_cloudfront.types.alias_icp_recordals
-
-        capo_cloudfront.types.alias_icp_recordals.serialize_xml(
-            value["alias_icp_recordals"], el, "AliasICPRecordals"
-        )
-    SubElement(el, "Staging").text = "true" if value["staging"] else "false"
-    if "connection_mode" in value:
-        import capo_cloudfront.types.connection_mode
-
-        capo_cloudfront.types.connection_mode.serialize_xml(
-            value["connection_mode"], el, "ConnectionMode"
-        )
-    if "anycast_ip_list_id" in value:
-        SubElement(el, "AnycastIpListId").text = str(value["anycast_ip_list_id"])
-    if "viewer_mtls_config" in value:
-        import capo_cloudfront.types.viewer_mtls_config
-
-        capo_cloudfront.types.viewer_mtls_config.serialize_xml(
-            value["viewer_mtls_config"], el, "ViewerMtlsConfig"
-        )
-    if "connection_function_association" in value:
-        import capo_cloudfront.types.connection_function_association
-
-        capo_cloudfront.types.connection_function_association.serialize_xml(
-            value["connection_function_association"],
-            el,
-            "ConnectionFunctionAssociation",
-        )
-
-
 def deserialize_xml(el: Element) -> DistributionSummary:
     out: DistributionSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

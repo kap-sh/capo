@@ -20,20 +20,6 @@ class VerifyMacResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VerifyMacResponse) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    out["MacValid"] = value.get("mac_valid", False)
-    if "mac_algorithm" in value:
-        import capo_kms.types.mac_algorithm_spec
-
-        out["MacAlgorithm"] = capo_kms.types.mac_algorithm_spec.serialize_aws_json_1_1(
-            value["mac_algorithm"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VerifyMacResponse:
     out: VerifyMacResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

@@ -16,17 +16,6 @@ class EndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointsResponse) -> dict:
-    out: dict = {}
-    if "item" in value:
-        import capo_pinpoint.types.list_of_endpoint_response
-
-        out["Item"] = capo_pinpoint.types.list_of_endpoint_response.serialize_json(
-            value["item"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EndpointsResponse:
     out: EndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:

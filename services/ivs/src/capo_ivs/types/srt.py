@@ -17,15 +17,6 @@ class Srt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Srt) -> dict:
-    out: dict = {}
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    if "passphrase" in value:
-        out["passphrase"] = value["passphrase"]
-    return out
-
-
 def deserialize_json(data: dict) -> Srt:
     out: Srt = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:

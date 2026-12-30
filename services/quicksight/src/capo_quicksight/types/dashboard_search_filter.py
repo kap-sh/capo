@@ -38,28 +38,3 @@ def serialize_json(value: DashboardSearchFilter) -> dict:
     if "value" in value:
         out["Value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> DashboardSearchFilter:
-    out: DashboardSearchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Operator") is not None:
-        import capo_quicksight.types.filter_operator
-
-        out["operator"] = capo_quicksight.types.filter_operator.deserialize_json(
-            data["Operator"]
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_quicksight.types.filter_operator.FilterOperator", ""
-        )
-    if data.get("Name") is not None:
-        import capo_quicksight.types.dashboard_filter_attribute
-
-        out["name"] = capo_quicksight.types.dashboard_filter_attribute.deserialize_json(
-            data["Name"]
-        )
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out

@@ -9,15 +9,6 @@ RevisionInfoList: TypeAlias = list["capo_codedeploy.types.revision_info.Revision
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevisionInfoList) -> list:
-    import capo_codedeploy.types.revision_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_codedeploy.types.revision_info.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> RevisionInfoList:
     import capo_codedeploy.types.revision_info
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> RevisionInfoList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevisionInfoList) -> list:
-    import capo_codedeploy.types.revision_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_codedeploy.types.revision_info.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> RevisionInfoList:
     import capo_codedeploy.types.revision_info
 

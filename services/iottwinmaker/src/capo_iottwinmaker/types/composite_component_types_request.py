@@ -24,18 +24,3 @@ def serialize_json(input_to_serialize: CompositeComponentTypesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CompositeComponentTypesRequest:
-    out: CompositeComponentTypesRequest = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_iottwinmaker.types.composite_component_type_request
-
-        out[key] = (
-            capo_iottwinmaker.types.composite_component_type_request.deserialize_json(
-                value
-            )
-        )
-    return out

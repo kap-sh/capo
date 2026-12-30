@@ -22,29 +22,6 @@ class ListWorkloadIdentityTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListWorkloadIdentityTemplatesResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.workload_identity_template_summary_list_type
-
-    capo_iam.types.workload_identity_template_summary_list_type.serialize_query(
-        value["workload_identity_templates"],
-        pairs,
-        f"{key_prefix}WorkloadIdentityTemplates",
-    )
-    pairs.append(
-        (
-            f"{key_prefix}IsTruncated",
-            "true" if value.get("is_truncated", False) else "false",
-        )
-    )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> ListWorkloadIdentityTemplatesResponse:
     out: ListWorkloadIdentityTemplatesResponse = {}  # type: ignore[typeddict-item]
     child_workload_identity_templates = el.find("WorkloadIdentityTemplates")

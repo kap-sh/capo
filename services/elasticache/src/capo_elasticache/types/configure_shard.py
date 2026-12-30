@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.allowed_node_group_id
     import capo_elasticache.types.integer
@@ -53,32 +51,3 @@ def serialize_query(
         capo_elasticache.types.preferred_outpost_arn_list.serialize_query(
             value["preferred_outpost_arns"], pairs, f"{key_prefix}PreferredOutpostArns"
         )
-
-
-def deserialize_query(el: Element) -> ConfigureShard:
-    out: ConfigureShard = {}  # type: ignore[typeddict-item]
-    child_node_group_id = el.find("NodeGroupId")
-    if child_node_group_id is not None:
-        out["node_group_id"] = str(child_node_group_id.text or "")
-    child_new_replica_count = el.find("NewReplicaCount")
-    if child_new_replica_count is not None:
-        out["new_replica_count"] = int(child_new_replica_count.text or "")
-    child_preferred_availability_zones = el.find("PreferredAvailabilityZones")
-    if child_preferred_availability_zones is not None:
-        import capo_elasticache.types.preferred_availability_zone_list
-
-        out["preferred_availability_zones"] = (
-            capo_elasticache.types.preferred_availability_zone_list.deserialize_query(
-                child_preferred_availability_zones
-            )
-        )
-    child_preferred_outpost_arns = el.find("PreferredOutpostArns")
-    if child_preferred_outpost_arns is not None:
-        import capo_elasticache.types.preferred_outpost_arn_list
-
-        out["preferred_outpost_arns"] = (
-            capo_elasticache.types.preferred_outpost_arn_list.deserialize_query(
-                child_preferred_outpost_arns
-            )
-        )
-    return out

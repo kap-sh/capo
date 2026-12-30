@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_b2bi.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_b2bi.types.s3_location
     import capo_b2bi.types.transformer_id
@@ -38,33 +36,4 @@ def serialize_aws_json_1_0(value: StartTransformerJobRequest) -> dict:
     out["transformerId"] = value["transformer_id"]
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartTransformerJobRequest:
-    out: StartTransformerJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inputFile") is not None:
-        import capo_b2bi.types.s3_location
-
-        out["input_file"] = capo_b2bi.types.s3_location.deserialize_aws_json_1_0(
-            data["inputFile"]
-        )
-    else:
-        raise DeserializationError("StartTransformerJobRequest.input_file required")
-    if data.get("outputLocation") is not None:
-        import capo_b2bi.types.s3_location
-
-        out["output_location"] = capo_b2bi.types.s3_location.deserialize_aws_json_1_0(
-            data["outputLocation"]
-        )
-    else:
-        raise DeserializationError(
-            "StartTransformerJobRequest.output_location required"
-        )
-    if data.get("transformerId") is not None:
-        out["transformer_id"] = data["transformerId"]
-    else:
-        out["transformer_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

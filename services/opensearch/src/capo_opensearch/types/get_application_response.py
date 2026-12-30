@@ -44,59 +44,6 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplicationResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    if "status" in value:
-        import capo_opensearch.types.application_status
-
-        out["status"] = capo_opensearch.types.application_status.serialize_json(
-            value["status"]
-        )
-    if "iam_identity_center_options" in value:
-        import capo_opensearch.types.iam_identity_center_options
-
-        out["iamIdentityCenterOptions"] = (
-            capo_opensearch.types.iam_identity_center_options.serialize_json(
-                value["iam_identity_center_options"]
-            )
-        )
-    if "data_sources" in value:
-        import capo_opensearch.types.data_sources
-
-        out["dataSources"] = capo_opensearch.types.data_sources.serialize_json(
-            value["data_sources"]
-        )
-    if "app_configs" in value:
-        import capo_opensearch.types.app_configs
-
-        out["appConfigs"] = capo_opensearch.types.app_configs.serialize_json(
-            value["app_configs"]
-        )
-    if "created_at" in value:
-        import capo_opensearch.types.timestamp
-
-        out["createdAt"] = capo_opensearch.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_opensearch.types.timestamp
-
-        out["lastUpdatedAt"] = capo_opensearch.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

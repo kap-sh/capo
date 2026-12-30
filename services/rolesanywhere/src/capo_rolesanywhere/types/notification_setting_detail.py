@@ -25,19 +25,6 @@ class NotificationSettingDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationSettingDetail) -> dict:
-    out: dict = {}
-    out["enabled"] = value["enabled"]
-    out["event"] = value["event"]
-    if "threshold" in value:
-        out["threshold"] = value["threshold"]
-    if "channel" in value:
-        out["channel"] = value["channel"]
-    if "configured_by" in value:
-        out["configuredBy"] = value["configured_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationSettingDetail:
     out: NotificationSettingDetail = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:

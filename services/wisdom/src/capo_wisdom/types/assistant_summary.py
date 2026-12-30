@@ -42,38 +42,6 @@ class AssistantSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssistantSummary) -> dict:
-    out: dict = {}
-    out["assistantId"] = value["assistant_id"]
-    out["assistantArn"] = value["assistant_arn"]
-    out["name"] = value["name"]
-    out["type"] = value["type"]
-    out["status"] = value["status"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_wisdom.types.tags
-
-        out["tags"] = capo_wisdom.types.tags.serialize_json(value["tags"])
-    if "server_side_encryption_configuration" in value:
-        import capo_wisdom.types.server_side_encryption_configuration
-
-        out["serverSideEncryptionConfiguration"] = (
-            capo_wisdom.types.server_side_encryption_configuration.serialize_json(
-                value["server_side_encryption_configuration"]
-            )
-        )
-    if "integration_configuration" in value:
-        import capo_wisdom.types.assistant_integration_configuration
-
-        out["integrationConfiguration"] = (
-            capo_wisdom.types.assistant_integration_configuration.serialize_json(
-                value["integration_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssistantSummary:
     out: AssistantSummary = {}  # type: ignore[typeddict-item]
     if data.get("assistantId") is not None:

@@ -34,43 +34,6 @@ class NdiMediaStreamInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NdiMediaStreamInfo) -> dict:
-    out: dict = {}
-    if "stream_type" in value:
-        out["streamType"] = value["stream_type"]
-    if "codec" in value:
-        out["codec"] = value["codec"]
-    if "stream_id" in value:
-        out["streamId"] = value["stream_id"]
-    if "scan_mode" in value:
-        import capo_mediaconnect.types.scan_mode
-
-        out["scanMode"] = capo_mediaconnect.types.scan_mode.serialize_json(
-            value["scan_mode"]
-        )
-    if "color" in value:
-        import capo_mediaconnect.types.color_information
-
-        out["color"] = capo_mediaconnect.types.color_information.serialize_json(
-            value["color"]
-        )
-    if "frame_resolution" in value:
-        import capo_mediaconnect.types.frame_resolution
-
-        out["frameResolution"] = (
-            capo_mediaconnect.types.frame_resolution.serialize_json(
-                value["frame_resolution"]
-            )
-        )
-    if "frame_rate" in value:
-        out["frameRate"] = value["frame_rate"]
-    if "channels" in value:
-        out["channels"] = value["channels"]
-    if "sample_rate" in value:
-        out["sampleRate"] = value["sample_rate"]
-    return out
-
-
 def deserialize_json(data: dict) -> NdiMediaStreamInfo:
     out: NdiMediaStreamInfo = {}  # type: ignore[typeddict-item]
     if data.get("streamType") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent.types.description
     import capo_bedrock_agent.types.id
@@ -91,69 +89,6 @@ def serialize_json(value: UpdateKnowledgeBaseRequest) -> dict:
         out["trustedIdentitySources"] = (
             capo_bedrock_agent.types.trusted_identity_sources.serialize_json(
                 value["trusted_identity_sources"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateKnowledgeBaseRequest:
-    out: UpdateKnowledgeBaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("knowledgeBaseConfiguration") is not None:
-        import capo_bedrock_agent.types.knowledge_base_configuration
-
-        out["knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.knowledge_base_configuration.deserialize_json(
-                data["knowledgeBaseConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateKnowledgeBaseRequest.knowledge_base_configuration required"
-        )
-    if data.get("storageConfiguration") is not None:
-        import capo_bedrock_agent.types.storage_configuration
-
-        out["storage_configuration"] = (
-            capo_bedrock_agent.types.storage_configuration.deserialize_json(
-                data["storageConfiguration"]
-            )
-        )
-    if data.get("metadataConfigurations") is not None:
-        import capo_bedrock_agent.types.metadata_configurations
-
-        out["metadata_configurations"] = (
-            capo_bedrock_agent.types.metadata_configurations.deserialize_json(
-                data["metadataConfigurations"]
-            )
-        )
-    if data.get("userContextModeForRetrieval") is not None:
-        import capo_bedrock_agent.types.user_context_mode_for_retrieval
-
-        out["user_context_mode_for_retrieval"] = (
-            capo_bedrock_agent.types.user_context_mode_for_retrieval.deserialize_json(
-                data["userContextModeForRetrieval"]
-            )
-        )
-    if data.get("trustedIdentitySources") is not None:
-        import capo_bedrock_agent.types.trusted_identity_sources
-
-        out["trusted_identity_sources"] = (
-            capo_bedrock_agent.types.trusted_identity_sources.deserialize_json(
-                data["trustedIdentitySources"]
             )
         )
     return out

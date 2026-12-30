@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_finspace_data.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_finspace_data.types.boolean
     import capo_finspace_data.types.client_token
@@ -69,47 +67,4 @@ def serialize_json(value: CreateDataViewRequest) -> dict:
             value["destination_type_params"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDataViewRequest:
-    out: CreateDataViewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("autoUpdate") is not None:
-        out["auto_update"] = data["autoUpdate"]
-    if data.get("sortColumns") is not None:
-        import capo_finspace_data.types.sort_column_list
-
-        out["sort_columns"] = (
-            capo_finspace_data.types.sort_column_list.deserialize_json(
-                data["sortColumns"]
-            )
-        )
-    if data.get("partitionColumns") is not None:
-        import capo_finspace_data.types.partition_column_list
-
-        out["partition_columns"] = (
-            capo_finspace_data.types.partition_column_list.deserialize_json(
-                data["partitionColumns"]
-            )
-        )
-    if data.get("asOfTimestamp") is not None:
-        out["as_of_timestamp"] = data["asOfTimestamp"]
-    if data.get("destinationTypeParams") is not None:
-        import capo_finspace_data.types.data_view_destination_type_params
-
-        out["destination_type_params"] = (
-            capo_finspace_data.types.data_view_destination_type_params.deserialize_json(
-                data["destinationTypeParams"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDataViewRequest.destination_type_params required"
-        )
     return out

@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 OperationName: TypeAlias = Literal[
     "LambdaInvoke",
@@ -20,16 +20,8 @@ OperationName: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: OperationName) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> OperationName:
     return cast(OperationName, text)
-
-
-def serialize_xml(value: OperationName, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> OperationName:

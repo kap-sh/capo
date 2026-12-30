@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeGlobalInferenceGatewayRequest) -> dict
     if "identifier" in value:
         out["Identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeGlobalInferenceGatewayRequest:
-    out: DescribeGlobalInferenceGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    return out

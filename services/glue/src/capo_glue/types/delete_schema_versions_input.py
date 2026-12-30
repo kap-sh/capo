@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.schema_id
     import capo_glue.types.versions_string
@@ -27,21 +25,4 @@ def serialize_aws_json_1_1(value: DeleteSchemaVersionsInput) -> dict:
         value["schema_id"]
     )
     out["Versions"] = value["versions"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteSchemaVersionsInput:
-    out: DeleteSchemaVersionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("SchemaId") is not None:
-        import capo_glue.types.schema_id
-
-        out["schema_id"] = capo_glue.types.schema_id.deserialize_aws_json_1_1(
-            data["SchemaId"]
-        )
-    else:
-        raise DeserializationError("DeleteSchemaVersionsInput.schema_id required")
-    if data.get("Versions") is not None:
-        out["versions"] = data["Versions"]
-    else:
-        out["versions"] = ""
     return out

@@ -31,35 +31,6 @@ class GroundStationReservationListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroundStationReservationListItem) -> dict:
-    out: dict = {}
-    import capo_groundstation.types.reservation_type
-
-    out["reservationType"] = capo_groundstation.types.reservation_type.serialize_json(
-        value["reservation_type"]
-    )
-    out["groundStationId"] = value["ground_station_id"]
-    out["antennaName"] = value["antenna_name"]
-    import capo_groundstation.types._prelude.timestamp
-
-    out["startTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
-        value["start_time"]
-    )
-    import capo_groundstation.types._prelude.timestamp
-
-    out["endTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
-        value["end_time"]
-    )
-    import capo_groundstation.types.reservation_details
-
-    out["reservationDetails"] = (
-        capo_groundstation.types.reservation_details.serialize_json(
-            value["reservation_details"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GroundStationReservationListItem:
     out: GroundStationReservationListItem = {}  # type: ignore[typeddict-item]
     if data.get("reservationType") is not None:

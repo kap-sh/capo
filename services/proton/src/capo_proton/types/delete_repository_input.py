@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: DeleteRepositoryInput) -> dict:
     out["provider"] = value["provider"]
     out["name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteRepositoryInput:
-    out: DeleteRepositoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("provider") is not None:
-        out["provider"] = data["provider"]
-    else:
-        out["provider"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

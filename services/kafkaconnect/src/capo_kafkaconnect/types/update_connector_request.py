@@ -78,53 +78,6 @@ def serialize_json(value: UpdateConnectorRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateConnectorRequest:
-    out: UpdateConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("capacity") is not None:
-        import capo_kafkaconnect.types.capacity_update
-
-        out["capacity"] = capo_kafkaconnect.types.capacity_update.deserialize_json(
-            data["capacity"]
-        )
-    if data.get("connectorConfiguration") is not None:
-        import capo_kafkaconnect.types.connector_configuration_update
-
-        out["connector_configuration"] = (
-            capo_kafkaconnect.types.connector_configuration_update.deserialize_json(
-                data["connectorConfiguration"]
-            )
-        )
-    if data.get("skipHealthValidation") is not None:
-        out["skip_health_validation"] = data["skipHealthValidation"]
-    if data.get("connectorArn") is not None:
-        out["connector_arn"] = data["connectorArn"]
-    else:
-        out["connector_arn"] = ""
-    if data.get("currentVersion") is not None:
-        out["current_version"] = data["currentVersion"]
-    else:
-        out["current_version"] = ""
-    if data.get("plugins") is not None:
-        import capo_kafkaconnect.types.__list_of_plugin_update
-
-        out["plugins"] = (
-            capo_kafkaconnect.types.__list_of_plugin_update.deserialize_json(
-                data["plugins"]
-            )
-        )
-    if data.get("workerConfiguration") is not None:
-        import capo_kafkaconnect.types.worker_configuration_update
-
-        out["worker_configuration"] = (
-            capo_kafkaconnect.types.worker_configuration_update.deserialize_json(
-                data["workerConfiguration"]
-            )
-        )
-    if data.get("useDefaultWorkerConfiguration") is not None:
-        out["use_default_worker_configuration"] = data["useDefaultWorkerConfiguration"]
-    return out
-
-
 def redact_sensitive(value: UpdateConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connector_configuration" in value:

@@ -23,32 +23,6 @@ class DefaultContinuousHyperParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DefaultContinuousHyperParameterRange) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    out["minValue"] = (
-        "NaN"
-        if value.get("min_value", 0) != value.get("min_value", 0)
-        else "Infinity"
-        if value.get("min_value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("min_value", 0) == float("-inf")
-        else value.get("min_value", 0)
-    )
-    out["maxValue"] = (
-        "NaN"
-        if value.get("max_value", 0) != value.get("max_value", 0)
-        else "Infinity"
-        if value.get("max_value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("max_value", 0) == float("-inf")
-        else value.get("max_value", 0)
-    )
-    out["isTunable"] = value.get("is_tunable", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DefaultContinuousHyperParameterRange:
     out: DefaultContinuousHyperParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

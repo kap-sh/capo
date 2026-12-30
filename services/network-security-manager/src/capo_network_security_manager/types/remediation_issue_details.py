@@ -13,17 +13,6 @@ class RemediationIssueDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationIssueDetails) -> dict:
-    out: dict = {}
-    if "issue_type" in value:
-        out["issueType"] = value["issue_type"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "corrective_action" in value:
-        out["correctiveAction"] = value["corrective_action"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationIssueDetails:
     out: RemediationIssueDetails = {}  # type: ignore[typeddict-item]
     if data.get("issueType") is not None:

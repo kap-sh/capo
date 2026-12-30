@@ -16,12 +16,6 @@ class ResourceShareInvitationAlreadyAcceptedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceShareInvitationAlreadyAcceptedException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceShareInvitationAlreadyAcceptedException_:
     out: ResourceShareInvitationAlreadyAcceptedException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

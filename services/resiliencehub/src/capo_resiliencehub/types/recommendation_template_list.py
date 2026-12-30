@@ -11,17 +11,6 @@ RecommendationTemplateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationTemplateList) -> list:
-    import capo_resiliencehub.types.recommendation_template
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_resiliencehub.types.recommendation_template.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RecommendationTemplateList:
     import capo_resiliencehub.types.recommendation_template
 

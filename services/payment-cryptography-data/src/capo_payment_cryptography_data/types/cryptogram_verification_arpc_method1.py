@@ -20,12 +20,3 @@ def serialize_json(value: CryptogramVerificationArpcMethod1) -> dict:
     out: dict = {}
     out["AuthResponseCode"] = value["auth_response_code"]
     return out
-
-
-def deserialize_json(data: dict) -> CryptogramVerificationArpcMethod1:
-    out: CryptogramVerificationArpcMethod1 = {}  # type: ignore[typeddict-item]
-    if data.get("AuthResponseCode") is not None:
-        out["auth_response_code"] = data["AuthResponseCode"]
-    else:
-        out["auth_response_code"] = ""
-    return out

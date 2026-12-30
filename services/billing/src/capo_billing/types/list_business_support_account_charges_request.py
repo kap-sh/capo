@@ -34,18 +34,3 @@ def serialize_aws_json_1_0(value: ListBusinessSupportAccountChargesRequest) -> d
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListBusinessSupportAccountChargesRequest:
-    out: ListBusinessSupportAccountChargesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("billingMonth") is not None:
-        out["billing_month"] = data["billingMonth"]
-    else:
-        out["billing_month"] = ""
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

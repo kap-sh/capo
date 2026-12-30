@@ -32,33 +32,6 @@ class IdentityProviderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProviderSummary) -> dict:
-    out: dict = {}
-    import capo_license_manager_user_subscriptions.types.identity_provider
-
-    out["IdentityProvider"] = (
-        capo_license_manager_user_subscriptions.types.identity_provider.serialize_json(
-            value["identity_provider"]
-        )
-    )
-    import capo_license_manager_user_subscriptions.types.settings
-
-    out["Settings"] = (
-        capo_license_manager_user_subscriptions.types.settings.serialize_json(
-            value["settings"]
-        )
-    )
-    out["Product"] = value["product"]
-    out["Status"] = value["status"]
-    if "identity_provider_arn" in value:
-        out["IdentityProviderArn"] = value["identity_provider_arn"]
-    if "failure_message" in value:
-        out["FailureMessage"] = value["failure_message"]
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityProviderSummary:
     out: IdentityProviderSummary = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProvider") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_mediastore.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mediastore.types.container_name
     import capo_mediastore.types.metric_policy
@@ -27,23 +25,4 @@ def serialize_aws_json_1_1(value: PutMetricPolicyInput) -> dict:
     out["MetricPolicy"] = capo_mediastore.types.metric_policy.serialize_aws_json_1_1(
         value["metric_policy"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutMetricPolicyInput:
-    out: PutMetricPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    else:
-        out["container_name"] = ""
-    if data.get("MetricPolicy") is not None:
-        import capo_mediastore.types.metric_policy
-
-        out["metric_policy"] = (
-            capo_mediastore.types.metric_policy.deserialize_aws_json_1_1(
-                data["MetricPolicy"]
-            )
-        )
-    else:
-        raise DeserializationError("PutMetricPolicyInput.metric_policy required")
     return out

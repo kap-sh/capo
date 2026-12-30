@@ -19,25 +19,6 @@ class PricingOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingOption) -> dict:
-    out: dict = {}
-    if "pricing_type" in value:
-        import capo_outposts.types.quote_pricing_type
-
-        out["PricingType"] = capo_outposts.types.quote_pricing_type.serialize_json(
-            value["pricing_type"]
-        )
-    if "subscription_pricing_details" in value:
-        import capo_outposts.types.subscription_pricing_details
-
-        out["SubscriptionPricingDetails"] = (
-            capo_outposts.types.subscription_pricing_details.serialize_json(
-                value["subscription_pricing_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PricingOption:
     out: PricingOption = {}  # type: ignore[typeddict-item]
     if data.get("PricingType") is not None:

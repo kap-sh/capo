@@ -20,17 +20,6 @@ class ExportCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportCertificateResponse) -> dict:
-    out: dict = {}
-    if "certificate" in value:
-        out["Certificate"] = value["certificate"]
-    if "certificate_chain" in value:
-        out["CertificateChain"] = value["certificate_chain"]
-    if "private_key" in value:
-        out["PrivateKey"] = value["private_key"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExportCertificateResponse:
     out: ExportCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:

@@ -17,20 +17,6 @@ class ListResourceSynchronizationStatusesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceSynchronizationStatusesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_network_security_manager.types.resource_synchronization_status_summary_list
-
-    out["resourceSynchronizationStatuses"] = (
-        capo_network_security_manager.types.resource_synchronization_status_summary_list.serialize_json(
-            value["resource_synchronization_statuses"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourceSynchronizationStatusesOutput:
     out: ListResourceSynchronizationStatusesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

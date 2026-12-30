@@ -11,19 +11,6 @@ TimeSeriesDataPointSummaryFormOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeSeriesDataPointSummaryFormOutputList) -> list:
-    import capo_datazone.types.time_series_data_point_summary_form_output
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_datazone.types.time_series_data_point_summary_form_output.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TimeSeriesDataPointSummaryFormOutputList:
     import capo_datazone.types.time_series_data_point_summary_form_output
 

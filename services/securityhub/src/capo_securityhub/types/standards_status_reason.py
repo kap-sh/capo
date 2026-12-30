@@ -16,19 +16,6 @@ class StandardsStatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsStatusReason) -> dict:
-    out: dict = {}
-    if "status_reason_code" in value:
-        import capo_securityhub.types.status_reason_code
-
-        out["StatusReasonCode"] = (
-            capo_securityhub.types.status_reason_code.serialize_json(
-                value["status_reason_code"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StandardsStatusReason:
     out: StandardsStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("StatusReasonCode") is not None:

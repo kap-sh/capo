@@ -19,29 +19,6 @@ class TrainingMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingMetrics) -> dict:
-    out: dict = {}
-    if "auc" in value:
-        out["auc"] = (
-            "NaN"
-            if value["auc"] != value["auc"]
-            else "Infinity"
-            if value["auc"] == float("inf")
-            else "-Infinity"
-            if value["auc"] == float("-inf")
-            else value["auc"]
-        )
-    if "metric_data_points" in value:
-        import capo_frauddetector.types.metric_data_points_list
-
-        out["metricDataPoints"] = (
-            capo_frauddetector.types.metric_data_points_list.serialize_aws_json_1_1(
-                value["metric_data_points"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingMetrics:
     out: TrainingMetrics = {}  # type: ignore[typeddict-item]
     if data.get("auc") is not None:

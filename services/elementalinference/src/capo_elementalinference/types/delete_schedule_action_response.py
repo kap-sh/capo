@@ -14,12 +14,6 @@ class DeleteScheduleActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteScheduleActionResponse) -> dict:
-    out: dict = {}
-    out["actionName"] = value["action_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteScheduleActionResponse:
     out: DeleteScheduleActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:

@@ -19,19 +19,6 @@ class ListLineageNodeHistoryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLineageNodeHistoryOutput) -> dict:
-    out: dict = {}
-    if "nodes" in value:
-        import capo_datazone.types.lineage_node_summaries
-
-        out["nodes"] = capo_datazone.types.lineage_node_summaries.serialize_json(
-            value["nodes"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLineageNodeHistoryOutput:
     out: ListLineageNodeHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("nodes") is not None:

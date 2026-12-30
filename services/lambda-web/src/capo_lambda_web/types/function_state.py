@@ -12,9 +12,5 @@ FunctionState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FunctionState:
     return cast(FunctionState, data)

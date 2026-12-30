@@ -23,25 +23,6 @@ class ContactLensRedactionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactLensRedactionConfiguration) -> dict:
-    out: dict = {}
-    if "behavior" in value:
-        out["Behavior"] = value["behavior"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    if "entities" in value:
-        import capo_connect.types.contact_lens_redaction_entities_list
-
-        out["Entities"] = (
-            capo_connect.types.contact_lens_redaction_entities_list.serialize_json(
-                value["entities"]
-            )
-        )
-    if "mask_mode" in value:
-        out["MaskMode"] = value["mask_mode"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactLensRedactionConfiguration:
     out: ContactLensRedactionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Behavior") is not None:

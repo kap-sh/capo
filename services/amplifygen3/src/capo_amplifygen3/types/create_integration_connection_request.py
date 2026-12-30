@@ -22,16 +22,3 @@ def serialize_json(value: CreateIntegrationConnectionRequest) -> dict:
     out["IntegrationArn"] = value["integration_arn"]
     out["EnvironmentArn"] = value["environment_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateIntegrationConnectionRequest:
-    out: CreateIntegrationConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IntegrationArn") is not None:
-        out["integration_arn"] = data["IntegrationArn"]
-    else:
-        out["integration_arn"] = ""
-    if data.get("EnvironmentArn") is not None:
-        out["environment_arn"] = data["EnvironmentArn"]
-    else:
-        out["environment_arn"] = ""
-    return out

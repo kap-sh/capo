@@ -29,25 +29,6 @@ class RightsizingRecommendationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RightsizingRecommendationMetadata) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "generation_timestamp" in value:
-        out["GenerationTimestamp"] = value["generation_timestamp"]
-    if "lookback_period_in_days" in value:
-        import capo_cost_explorer.types.lookback_period_in_days
-
-        out["LookbackPeriodInDays"] = (
-            capo_cost_explorer.types.lookback_period_in_days.serialize_aws_json_1_1(
-                value["lookback_period_in_days"]
-            )
-        )
-    if "additional_metadata" in value:
-        out["AdditionalMetadata"] = value["additional_metadata"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendationMetadata:
     out: RightsizingRecommendationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:

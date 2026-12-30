@@ -31,29 +31,6 @@ class GetEventIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEventIntegrationResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "event_integration_arn" in value:
-        out["EventIntegrationArn"] = value["event_integration_arn"]
-    if "event_bridge_bus" in value:
-        out["EventBridgeBus"] = value["event_bridge_bus"]
-    if "event_filter" in value:
-        import capo_appintegrations.types.event_filter
-
-        out["EventFilter"] = capo_appintegrations.types.event_filter.serialize_json(
-            value["event_filter"]
-        )
-    if "tags" in value:
-        import capo_appintegrations.types.tag_map
-
-        out["Tags"] = capo_appintegrations.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetEventIntegrationResponse:
     out: GetEventIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

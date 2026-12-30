@@ -11,15 +11,6 @@ NotificationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationList) -> list:
-    import capo_backup_external.types.notification
-
-    out: list = []
-    for item in value:
-        out.append(capo_backup_external.types.notification.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> NotificationList:
     import capo_backup_external.types.notification
 

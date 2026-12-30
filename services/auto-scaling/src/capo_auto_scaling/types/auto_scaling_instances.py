@@ -13,20 +13,6 @@ AutoScalingInstances: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AutoScalingInstances, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.auto_scaling_instance_details
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.auto_scaling_instance_details.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> AutoScalingInstances:
     import capo_auto_scaling.types.auto_scaling_instance_details
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> AutoScalingInstances:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: AutoScalingInstances, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.auto_scaling_instance_details
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.auto_scaling_instance_details.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> AutoScalingInstances:

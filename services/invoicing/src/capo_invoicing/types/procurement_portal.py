@@ -27,29 +27,6 @@ class ProcurementPortal(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProcurementPortal) -> dict:
-    out: dict = {}
-    out["PortalIdentifier"] = value["portal_identifier"]
-    import capo_invoicing.types.procurement_portal_name
-
-    out["PortalName"] = (
-        capo_invoicing.types.procurement_portal_name.serialize_aws_json_1_0(
-            value["portal_name"]
-        )
-    )
-    if "portal_display_name" in value:
-        out["PortalDisplayName"] = value["portal_display_name"]
-    if "default_feature_configurations" in value:
-        import capo_invoicing.types.feature_configurations
-
-        out["DefaultFeatureConfigurations"] = (
-            capo_invoicing.types.feature_configurations.serialize_aws_json_1_0(
-                value["default_feature_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProcurementPortal:
     out: ProcurementPortal = {}  # type: ignore[typeddict-item]
     if data.get("PortalIdentifier") is not None:

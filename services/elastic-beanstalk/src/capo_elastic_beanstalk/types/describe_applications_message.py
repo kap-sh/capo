@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.application_names_list
 
@@ -28,17 +26,3 @@ def serialize_query(
         capo_elastic_beanstalk.types.application_names_list.serialize_query(
             value["application_names"], pairs, f"{key_prefix}ApplicationNames"
         )
-
-
-def deserialize_query(el: Element) -> DescribeApplicationsMessage:
-    out: DescribeApplicationsMessage = {}  # type: ignore[typeddict-item]
-    child_application_names = el.find("ApplicationNames")
-    if child_application_names is not None:
-        import capo_elastic_beanstalk.types.application_names_list
-
-        out["application_names"] = (
-            capo_elastic_beanstalk.types.application_names_list.deserialize_query(
-                child_application_names
-            )
-        )
-    return out

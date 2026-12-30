@@ -85,59 +85,6 @@ def serialize_cbor(value: UpdateCampaignAssetRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateCampaignAssetRequest:
-    out: UpdateCampaignAssetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        import capo_partnercentral_marketing.types.catalog
-
-        out["catalog"] = capo_partnercentral_marketing.types.catalog.deserialize_cbor(
-            data["Catalog"]
-        )
-    else:
-        import typing
-
-        out["catalog"] = typing.cast(
-            "capo_partnercentral_marketing.types.catalog.Catalog", ""
-        )
-    if data.get("CampaignIdentifier") is not None:
-        out["campaign_identifier"] = data["CampaignIdentifier"]
-    else:
-        out["campaign_identifier"] = ""
-    if data.get("CampaignAssetIdentifier") is not None:
-        out["campaign_asset_identifier"] = data["CampaignAssetIdentifier"]
-    else:
-        out["campaign_asset_identifier"] = ""
-    if data.get("FieldValues") is not None:
-        import capo_partnercentral_marketing.types.field_value_input_list
-
-        out["field_values"] = (
-            capo_partnercentral_marketing.types.field_value_input_list.deserialize_cbor(
-                data["FieldValues"]
-            )
-        )
-    if data.get("Layout") is not None:
-        out["layout"] = data["Layout"]
-    if data.get("SendMode") is not None:
-        import capo_partnercentral_marketing.types.send_mode
-
-        out["send_mode"] = (
-            capo_partnercentral_marketing.types.send_mode.deserialize_cbor(
-                data["SendMode"]
-            )
-        )
-    if data.get("ScheduledSendAt") is not None:
-        import capo_partnercentral_marketing.types.timestamp
-
-        out["scheduled_send_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
-                data["ScheduledSendAt"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateCampaignAssetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_values" in value:

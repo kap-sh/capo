@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_observabilityadmin.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_observabilityadmin.types.telemetry_pipeline_configuration
     import capo_observabilityadmin.types.telemetry_pipeline_identifier
@@ -29,25 +27,4 @@ def serialize_json(value: UpdateTelemetryPipelineInput) -> dict:
             value["configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateTelemetryPipelineInput:
-    out: UpdateTelemetryPipelineInput = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineIdentifier") is not None:
-        out["pipeline_identifier"] = data["PipelineIdentifier"]
-    else:
-        out["pipeline_identifier"] = ""
-    if data.get("Configuration") is not None:
-        import capo_observabilityadmin.types.telemetry_pipeline_configuration
-
-        out["configuration"] = (
-            capo_observabilityadmin.types.telemetry_pipeline_configuration.deserialize_json(
-                data["Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateTelemetryPipelineInput.configuration required"
-        )
     return out

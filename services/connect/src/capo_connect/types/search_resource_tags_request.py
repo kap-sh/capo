@@ -52,30 +52,3 @@ def serialize_json(value: SearchResourceTagsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchResourceTagsRequest:
-    out: SearchResourceTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ResourceTypes") is not None:
-        import capo_connect.types.resource_type_list
-
-        out["resource_types"] = capo_connect.types.resource_type_list.deserialize_json(
-            data["ResourceTypes"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SearchCriteria") is not None:
-        import capo_connect.types.resource_tags_search_criteria
-
-        out["search_criteria"] = (
-            capo_connect.types.resource_tags_search_criteria.deserialize_json(
-                data["SearchCriteria"]
-            )
-        )
-    return out

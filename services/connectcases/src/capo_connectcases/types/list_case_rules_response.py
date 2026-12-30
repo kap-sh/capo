@@ -17,18 +17,6 @@ class ListCaseRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCaseRulesResponse) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.case_rule_summary_list
-
-    out["caseRules"] = capo_connectcases.types.case_rule_summary_list.serialize_json(
-        value["case_rules"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCaseRulesResponse:
     out: ListCaseRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseRules") is not None:

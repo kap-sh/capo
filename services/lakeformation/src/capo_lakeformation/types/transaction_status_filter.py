@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lakeformation#TransactionStatusFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TransactionStatusFilter: TypeAlias = Literal[
     "ALL",
@@ -14,7 +14,3 @@ TransactionStatusFilter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TransactionStatusFilter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TransactionStatusFilter:
-    return cast(TransactionStatusFilter, data)

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.external_id
     import capo_iotsitewise.types.id
@@ -52,41 +50,4 @@ def serialize_json(value: AssetModelPropertyDefinition) -> dict:
     import capo_iotsitewise.types.property_type
 
     out["type"] = capo_iotsitewise.types.property_type.serialize_json(value["type"])
-    return out
-
-
-def deserialize_json(data: dict) -> AssetModelPropertyDefinition:
-    out: AssetModelPropertyDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("externalId") is not None:
-        out["external_id"] = data["externalId"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("dataType") is not None:
-        import capo_iotsitewise.types.property_data_type
-
-        out["data_type"] = capo_iotsitewise.types.property_data_type.deserialize_json(
-            data["dataType"]
-        )
-    else:
-        import typing
-
-        out["data_type"] = typing.cast(
-            "capo_iotsitewise.types.property_data_type.PropertyDataType", ""
-        )
-    if data.get("dataTypeSpec") is not None:
-        out["data_type_spec"] = data["dataTypeSpec"]
-    if data.get("unit") is not None:
-        out["unit"] = data["unit"]
-    if data.get("type") is not None:
-        import capo_iotsitewise.types.property_type
-
-        out["type"] = capo_iotsitewise.types.property_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        raise DeserializationError("AssetModelPropertyDefinition.type required")
     return out

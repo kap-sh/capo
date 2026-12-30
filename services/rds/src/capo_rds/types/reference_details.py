@@ -18,20 +18,6 @@ class ReferenceDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReferenceDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "scalar_reference_details" in value:
-        import capo_rds.types.scalar_reference_details
-
-        capo_rds.types.scalar_reference_details.serialize_query(
-            value["scalar_reference_details"],
-            pairs,
-            f"{key_prefix}ScalarReferenceDetails",
-        )
-
-
 def deserialize_query(el: Element) -> ReferenceDetails:
     out: ReferenceDetails = {}  # type: ignore[typeddict-item]
     child_scalar_reference_details = el.find("ScalarReferenceDetails")

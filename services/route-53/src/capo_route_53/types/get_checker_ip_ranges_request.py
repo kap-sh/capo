@@ -12,8 +12,3 @@ class GetCheckerIpRangesRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: GetCheckerIpRangesRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetCheckerIpRangesRequest:
-    out: GetCheckerIpRangesRequest = {}  # type: ignore[typeddict-item]
-    return out

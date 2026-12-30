@@ -33,22 +33,3 @@ def serialize_json(value: InputVpcRequest) -> dict:
             value["subnet_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> InputVpcRequest:
-    out: InputVpcRequest = {}  # type: ignore[typeddict-item]
-    if data.get("securityGroupIds") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["security_group_ids"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    if data.get("subnetIds") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["subnet_ids"] = capo_medialive.types.__list_of__string.deserialize_json(
-            data["subnetIds"]
-        )
-    return out

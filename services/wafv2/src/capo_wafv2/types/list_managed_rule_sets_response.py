@@ -19,21 +19,6 @@ class ListManagedRuleSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListManagedRuleSetsResponse) -> dict:
-    out: dict = {}
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "managed_rule_sets" in value:
-        import capo_wafv2.types.managed_rule_set_summaries
-
-        out["ManagedRuleSets"] = (
-            capo_wafv2.types.managed_rule_set_summaries.serialize_aws_json_1_1(
-                value["managed_rule_sets"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListManagedRuleSetsResponse:
     out: ListManagedRuleSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:

@@ -30,27 +30,6 @@ class ListBotRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "bot_recommendation_summaries" in value:
-        import capo_lex_models_v2.types.bot_recommendation_summary_list
-
-        out["botRecommendationSummaries"] = (
-            capo_lex_models_v2.types.bot_recommendation_summary_list.serialize_json(
-                value["bot_recommendation_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBotRecommendationsResponse:
     out: ListBotRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

@@ -29,26 +29,6 @@ class GrantItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrantItem) -> dict:
-    out: dict = {}
-    out["dimensionKey"] = value["dimension_key"]
-    out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "dimension_labels" in value:
-        import capo_marketplace_discovery.types.dimension_label_list
-
-        out["dimensionLabels"] = (
-            capo_marketplace_discovery.types.dimension_label_list.serialize_json(
-                value["dimension_labels"]
-            )
-        )
-    out["unit"] = value["unit"]
-    if "max_quantity" in value:
-        out["maxQuantity"] = value["max_quantity"]
-    return out
-
-
 def deserialize_json(data: dict) -> GrantItem:
     out: GrantItem = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:

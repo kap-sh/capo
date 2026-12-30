@@ -43,24 +43,3 @@ def serialize_aws_json_1_1(value: UpdateWorkflowRequest) -> dict:
     if "max_concurrent_runs" in value:
         out["MaxConcurrentRuns"] = value["max_concurrent_runs"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateWorkflowRequest:
-    out: UpdateWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DefaultRunProperties") is not None:
-        import capo_glue.types.workflow_run_properties
-
-        out["default_run_properties"] = (
-            capo_glue.types.workflow_run_properties.deserialize_aws_json_1_1(
-                data["DefaultRunProperties"]
-            )
-        )
-    if data.get("MaxConcurrentRuns") is not None:
-        out["max_concurrent_runs"] = data["MaxConcurrentRuns"]
-    return out

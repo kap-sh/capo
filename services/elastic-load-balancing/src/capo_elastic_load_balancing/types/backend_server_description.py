@@ -23,20 +23,6 @@ class BackendServerDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BackendServerDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_port" in value:
-        pairs.append((f"{key_prefix}InstancePort", str(value["instance_port"])))
-    if "policy_names" in value:
-        import capo_elastic_load_balancing.types.policy_names
-
-        capo_elastic_load_balancing.types.policy_names.serialize_query(
-            value["policy_names"], pairs, f"{key_prefix}PolicyNames"
-        )
-
-
 def deserialize_query(el: Element) -> BackendServerDescription:
     out: BackendServerDescription = {}  # type: ignore[typeddict-item]
     child_instance_port = el.find("InstancePort")

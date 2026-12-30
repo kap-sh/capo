@@ -14,13 +14,6 @@ class CreateExportTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExportTaskResponse) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateExportTaskResponse:
     out: CreateExportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

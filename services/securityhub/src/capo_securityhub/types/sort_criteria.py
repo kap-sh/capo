@@ -16,14 +16,3 @@ def serialize_json(value: SortCriteria) -> list:
     for item in value:
         out.append(capo_securityhub.types.sort_criterion.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SortCriteria:
-    import capo_securityhub.types.sort_criterion
-
-    out: SortCriteria = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_securityhub.types.sort_criterion.deserialize_json(item))
-    return out

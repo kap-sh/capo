@@ -14,16 +14,6 @@ class GetMappingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMappingResponse) -> dict:
-    out: dict = {}
-    import capo_glue.types.mapping_list
-
-    out["Mapping"] = capo_glue.types.mapping_list.serialize_aws_json_1_1(
-        value["mapping"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMappingResponse:
     out: GetMappingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Mapping") is not None:

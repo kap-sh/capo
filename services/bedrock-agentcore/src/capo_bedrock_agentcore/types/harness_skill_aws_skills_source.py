@@ -27,16 +27,3 @@ def serialize_json(value: HarnessSkillAwsSkillsSource) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> HarnessSkillAwsSkillsSource:
-    out: HarnessSkillAwsSkillsSource = {}  # type: ignore[typeddict-item]
-    if data.get("paths") is not None:
-        import capo_bedrock_agentcore.types.harness_aws_skill_paths
-
-        out["paths"] = (
-            capo_bedrock_agentcore.types.harness_aws_skill_paths.deserialize_json(
-                data["paths"]
-            )
-        )
-    return out

@@ -11,7 +11,3 @@ VersionList: TypeAlias = list["capo_omics.types.version_name.VersionName"]
 # --- restJson1 ser/de ---
 def serialize_json(value: VersionList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> VersionList:
-    return [item for item in data if item is not None]

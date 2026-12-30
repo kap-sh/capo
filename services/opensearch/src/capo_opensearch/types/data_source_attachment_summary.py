@@ -21,23 +21,6 @@ class DataSourceAttachmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceAttachmentSummary) -> dict:
-    out: dict = {}
-    if "attachment_id" in value:
-        out["attachmentId"] = value["attachment_id"]
-    if "data_source_arn" in value:
-        out["dataSourceArn"] = value["data_source_arn"]
-    if "status" in value:
-        import capo_opensearch.types.data_source_attachment_status
-
-        out["status"] = (
-            capo_opensearch.types.data_source_attachment_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceAttachmentSummary:
     out: DataSourceAttachmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("attachmentId") is not None:

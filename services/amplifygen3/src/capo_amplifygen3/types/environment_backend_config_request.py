@@ -30,18 +30,3 @@ def serialize_json(value: EnvironmentBackendConfigRequest) -> dict:
             value["database"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EnvironmentBackendConfigRequest:
-    out: EnvironmentBackendConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Auth") is not None:
-        out["auth"] = data["Auth"]
-    if data.get("Database") is not None:
-        import capo_amplifygen3.types.database_config_request
-
-        out["database"] = (
-            capo_amplifygen3.types.database_config_request.deserialize_json(
-                data["Database"]
-            )
-        )
-    return out

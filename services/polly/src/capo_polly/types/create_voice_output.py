@@ -14,15 +14,6 @@ class CreateVoiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVoiceOutput) -> dict:
-    out: dict = {}
-    if "voice" in value:
-        import capo_polly.types.voice
-
-        out["Voice"] = capo_polly.types.voice.serialize_json(value["voice"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateVoiceOutput:
     out: CreateVoiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Voice") is not None:

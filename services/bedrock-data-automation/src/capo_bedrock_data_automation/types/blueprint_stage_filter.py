@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockdataautomation#BlueprintStageFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Blueprint Stage filter"""
 BlueprintStageFilter: TypeAlias = Literal[
@@ -13,7 +13,3 @@ BlueprintStageFilter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: BlueprintStageFilter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> BlueprintStageFilter:
-    return cast(BlueprintStageFilter, data)

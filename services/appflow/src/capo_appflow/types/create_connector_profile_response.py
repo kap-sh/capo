@@ -16,13 +16,6 @@ class CreateConnectorProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorProfileResponse) -> dict:
-    out: dict = {}
-    if "connector_profile_arn" in value:
-        out["connectorProfileArn"] = value["connector_profile_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConnectorProfileResponse:
     out: CreateConnectorProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorProfileArn") is not None:

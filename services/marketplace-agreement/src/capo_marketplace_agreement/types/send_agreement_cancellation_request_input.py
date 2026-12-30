@@ -44,34 +44,6 @@ def serialize_aws_json_1_0(value: SendAgreementCancellationRequestInput) -> dict
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SendAgreementCancellationRequestInput:
-    out: SendAgreementCancellationRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementId") is not None:
-        out["agreement_id"] = data["agreementId"]
-    else:
-        out["agreement_id"] = ""
-    if data.get("reasonCode") is not None:
-        import capo_marketplace_agreement.types.agreement_cancellation_request_reason_code
-
-        out["reason_code"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.deserialize_aws_json_1_0(
-                data["reasonCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["reason_code"] = typing.cast(
-            "capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.AgreementCancellationRequestReasonCode",
-            "",
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SendAgreementCancellationRequestInput) -> dict:
     out: dict = {}
@@ -87,34 +59,6 @@ def serialize_cbor(value: SendAgreementCancellationRequestInput) -> dict:
         out["clientToken"] = value["client_token"]
     if "description" in value:
         out["description"] = value["description"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> SendAgreementCancellationRequestInput:
-    out: SendAgreementCancellationRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementId") is not None:
-        out["agreement_id"] = data["agreementId"]
-    else:
-        out["agreement_id"] = ""
-    if data.get("reasonCode") is not None:
-        import capo_marketplace_agreement.types.agreement_cancellation_request_reason_code
-
-        out["reason_code"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.deserialize_cbor(
-                data["reasonCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["reason_code"] = typing.cast(
-            "capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.AgreementCancellationRequestReasonCode",
-            "",
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
     return out
 
 

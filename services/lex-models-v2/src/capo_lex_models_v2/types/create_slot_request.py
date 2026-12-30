@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_models_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lex_models_v2.types.built_in_or_custom_slot_type_id
     import capo_lex_models_v2.types.description
@@ -89,71 +87,6 @@ def serialize_json(value: CreateSlotRequest) -> dict:
         out["subSlotSetting"] = (
             capo_lex_models_v2.types.sub_slot_setting.serialize_json(
                 value["sub_slot_setting"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateSlotRequest:
-    out: CreateSlotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("slotName") is not None:
-        out["slot_name"] = data["slotName"]
-    else:
-        out["slot_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("slotTypeId") is not None:
-        out["slot_type_id"] = data["slotTypeId"]
-    if data.get("valueElicitationSetting") is not None:
-        import capo_lex_models_v2.types.slot_value_elicitation_setting
-
-        out["value_elicitation_setting"] = (
-            capo_lex_models_v2.types.slot_value_elicitation_setting.deserialize_json(
-                data["valueElicitationSetting"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateSlotRequest.value_elicitation_setting required"
-        )
-    if data.get("obfuscationSetting") is not None:
-        import capo_lex_models_v2.types.obfuscation_setting
-
-        out["obfuscation_setting"] = (
-            capo_lex_models_v2.types.obfuscation_setting.deserialize_json(
-                data["obfuscationSetting"]
-            )
-        )
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("botVersion") is not None:
-        out["bot_version"] = data["botVersion"]
-    else:
-        out["bot_version"] = ""
-    if data.get("localeId") is not None:
-        out["locale_id"] = data["localeId"]
-    else:
-        out["locale_id"] = ""
-    if data.get("intentId") is not None:
-        out["intent_id"] = data["intentId"]
-    else:
-        out["intent_id"] = ""
-    if data.get("multipleValuesSetting") is not None:
-        import capo_lex_models_v2.types.multiple_values_setting
-
-        out["multiple_values_setting"] = (
-            capo_lex_models_v2.types.multiple_values_setting.deserialize_json(
-                data["multipleValuesSetting"]
-            )
-        )
-    if data.get("subSlotSetting") is not None:
-        import capo_lex_models_v2.types.sub_slot_setting
-
-        out["sub_slot_setting"] = (
-            capo_lex_models_v2.types.sub_slot_setting.deserialize_json(
-                data["subSlotSetting"]
             )
         )
     return out

@@ -36,55 +36,6 @@ class AIRecommendationTargetEvaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationTargetEvaluation) -> dict:
-    out: dict = {}
-    if "metric" in value:
-        import capo_sagemaker.types.ai_recommendation_target_evaluation_metric
-
-        out["Metric"] = (
-            capo_sagemaker.types.ai_recommendation_target_evaluation_metric.serialize_aws_json_1_1(
-                value["metric"]
-            )
-        )
-    if "stat" in value:
-        import capo_sagemaker.types.ai_recommendation_stat
-
-        out["Stat"] = (
-            capo_sagemaker.types.ai_recommendation_stat.serialize_aws_json_1_1(
-                value["stat"]
-            )
-        )
-    if "target" in value:
-        out["Target"] = (
-            "NaN"
-            if value["target"] != value["target"]
-            else "Infinity"
-            if value["target"] == float("inf")
-            else "-Infinity"
-            if value["target"] == float("-inf")
-            else value["target"]
-        )
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    if "result" in value:
-        import capo_sagemaker.types.ai_recommendation_target_result
-
-        out["Result"] = (
-            capo_sagemaker.types.ai_recommendation_target_result.serialize_aws_json_1_1(
-                value["result"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationTargetEvaluation:
     out: AIRecommendationTargetEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:

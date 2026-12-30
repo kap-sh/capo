@@ -33,24 +33,3 @@ def serialize_aws_json_1_1(value: PutApplicationAccessScopeRequest) -> dict:
         )
     out["ApplicationArn"] = value["application_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutApplicationAccessScopeRequest:
-    out: PutApplicationAccessScopeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        out["scope"] = data["Scope"]
-    else:
-        out["scope"] = ""
-    if data.get("AuthorizedTargets") is not None:
-        import capo_sso_admin.types.scope_targets
-
-        out["authorized_targets"] = (
-            capo_sso_admin.types.scope_targets.deserialize_aws_json_1_1(
-                data["AuthorizedTargets"]
-            )
-        )
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    else:
-        out["application_arn"] = ""
-    return out

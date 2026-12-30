@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideoarchivedmedia#ClipFragmentSelectorType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ClipFragmentSelectorType: TypeAlias = Literal[
     "PRODUCER_TIMESTAMP",
@@ -11,7 +11,3 @@ ClipFragmentSelectorType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ClipFragmentSelectorType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ClipFragmentSelectorType:
-    return cast(ClipFragmentSelectorType, data)

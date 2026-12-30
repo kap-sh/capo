@@ -11,15 +11,6 @@ class FindingSourceDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingSourceDetail) -> dict:
-    out: dict = {}
-    if "access_point_arn" in value:
-        out["accessPointArn"] = value["access_point_arn"]
-    if "access_point_account" in value:
-        out["accessPointAccount"] = value["access_point_account"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingSourceDetail:
     out: FindingSourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("accessPointArn") is not None:

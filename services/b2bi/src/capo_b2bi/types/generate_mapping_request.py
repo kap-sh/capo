@@ -30,28 +30,3 @@ def serialize_aws_json_1_0(value: GenerateMappingRequest) -> dict:
         value["mapping_type"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GenerateMappingRequest:
-    out: GenerateMappingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inputFileContent") is not None:
-        out["input_file_content"] = data["inputFileContent"]
-    else:
-        out["input_file_content"] = ""
-    if data.get("outputFileContent") is not None:
-        out["output_file_content"] = data["outputFileContent"]
-    else:
-        out["output_file_content"] = ""
-    if data.get("mappingType") is not None:
-        import capo_b2bi.types.mapping_type
-
-        out["mapping_type"] = capo_b2bi.types.mapping_type.deserialize_aws_json_1_0(
-            data["mappingType"]
-        )
-    else:
-        import typing
-
-        out["mapping_type"] = typing.cast(
-            "capo_b2bi.types.mapping_type.MappingType", ""
-        )
-    return out

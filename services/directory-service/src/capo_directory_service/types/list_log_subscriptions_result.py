@@ -19,21 +19,6 @@ class ListLogSubscriptionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLogSubscriptionsResult) -> dict:
-    out: dict = {}
-    if "log_subscriptions" in value:
-        import capo_directory_service.types.log_subscriptions
-
-        out["LogSubscriptions"] = (
-            capo_directory_service.types.log_subscriptions.serialize_aws_json_1_1(
-                value["log_subscriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListLogSubscriptionsResult:
     out: ListLogSubscriptionsResult = {}  # type: ignore[typeddict-item]
     if data.get("LogSubscriptions") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListLogSubscriptionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLogSubscriptionsResult) -> dict:
-    out: dict = {}
-    if "log_subscriptions" in value:
-        import capo_directory_service.types.log_subscriptions
-
-        out["LogSubscriptions"] = (
-            capo_directory_service.types.log_subscriptions.serialize_cbor(
-                value["log_subscriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListLogSubscriptionsResult:
     out: ListLogSubscriptionsResult = {}  # type: ignore[typeddict-item]
     if data.get("LogSubscriptions") is not None:

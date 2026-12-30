@@ -35,33 +35,6 @@ class ResourceDataSyncSourceWithState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDataSyncSourceWithState) -> dict:
-    out: dict = {}
-    if "source_type" in value:
-        out["SourceType"] = value["source_type"]
-    if "aws_organizations_source" in value:
-        import capo_ssm.types.resource_data_sync_aws_organizations_source
-
-        out["AwsOrganizationsSource"] = (
-            capo_ssm.types.resource_data_sync_aws_organizations_source.serialize_aws_json_1_1(
-                value["aws_organizations_source"]
-            )
-        )
-    if "source_regions" in value:
-        import capo_ssm.types.resource_data_sync_source_region_list
-
-        out["SourceRegions"] = (
-            capo_ssm.types.resource_data_sync_source_region_list.serialize_aws_json_1_1(
-                value["source_regions"]
-            )
-        )
-    out["IncludeFutureRegions"] = value.get("include_future_regions", False)
-    if "state" in value:
-        out["State"] = value["state"]
-    out["EnableAllOpsDataSources"] = value.get("enable_all_ops_data_sources", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncSourceWithState:
     out: ResourceDataSyncSourceWithState = {}  # type: ignore[typeddict-item]
     if data.get("SourceType") is not None:

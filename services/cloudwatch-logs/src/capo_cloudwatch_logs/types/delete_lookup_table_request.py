@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteLookupTableRequest) -> dict:
     out: dict = {}
     out["lookupTableArn"] = value["lookup_table_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteLookupTableRequest:
-    out: DeleteLookupTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lookupTableArn") is not None:
-        out["lookup_table_arn"] = data["lookupTableArn"]
-    else:
-        out["lookup_table_arn"] = ""
-    return out

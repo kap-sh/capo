@@ -11,9 +11,5 @@ AnalyticsModality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsModality) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AnalyticsModality:
     return cast(AnalyticsModality, data)

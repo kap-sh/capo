@@ -13,7 +13,3 @@ ValidationTestTypes: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: ValidationTestTypes) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ValidationTestTypes:
-    return [item for item in data if item is not None]

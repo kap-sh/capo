@@ -13,20 +13,6 @@ AvailableSolutionStackDetailsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AvailableSolutionStackDetailsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.solution_stack_description
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.solution_stack_description.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> AvailableSolutionStackDetailsList:
     import capo_elastic_beanstalk.types.solution_stack_description
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> AvailableSolutionStackDetailsList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: AvailableSolutionStackDetailsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.solution_stack_description
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.solution_stack_description.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

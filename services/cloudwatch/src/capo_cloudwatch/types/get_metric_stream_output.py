@@ -59,67 +59,6 @@ class GetMetricStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMetricStreamOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "include_filters" in value:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["IncludeFilters"] = (
-            capo_cloudwatch.types.metric_stream_filters.serialize_aws_json_1_0(
-                value["include_filters"]
-            )
-        )
-    if "exclude_filters" in value:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["ExcludeFilters"] = (
-            capo_cloudwatch.types.metric_stream_filters.serialize_aws_json_1_0(
-                value["exclude_filters"]
-            )
-        )
-    if "firehose_arn" in value:
-        out["FirehoseArn"] = value["firehose_arn"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "creation_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreationDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["creation_date"]
-        )
-    if "last_update_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["LastUpdateDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["last_update_date"]
-        )
-    if "output_format" in value:
-        import capo_cloudwatch.types.metric_stream_output_format
-
-        out["OutputFormat"] = (
-            capo_cloudwatch.types.metric_stream_output_format.serialize_aws_json_1_0(
-                value["output_format"]
-            )
-        )
-    if "statistics_configurations" in value:
-        import capo_cloudwatch.types.metric_stream_statistics_configurations
-
-        out["StatisticsConfigurations"] = (
-            capo_cloudwatch.types.metric_stream_statistics_configurations.serialize_aws_json_1_0(
-                value["statistics_configurations"]
-            )
-        )
-    if "include_linked_accounts_metrics" in value:
-        out["IncludeLinkedAccountsMetrics"] = value["include_linked_accounts_metrics"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetMetricStreamOutput:
     out: GetMetricStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
@@ -184,67 +123,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetMetricStreamOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetMetricStreamOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "arn" in value:
-        pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "include_filters" in value:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        capo_cloudwatch.types.metric_stream_filters.serialize_query(
-            value["include_filters"], pairs, f"{key_prefix}IncludeFilters"
-        )
-    if "exclude_filters" in value:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        capo_cloudwatch.types.metric_stream_filters.serialize_query(
-            value["exclude_filters"], pairs, f"{key_prefix}ExcludeFilters"
-        )
-    if "firehose_arn" in value:
-        pairs.append((f"{key_prefix}FirehoseArn", str(value["firehose_arn"])))
-    if "role_arn" in value:
-        pairs.append((f"{key_prefix}RoleArn", str(value["role_arn"])))
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-    if "creation_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["creation_date"], pairs, f"{key_prefix}CreationDate"
-        )
-    if "last_update_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["last_update_date"], pairs, f"{key_prefix}LastUpdateDate"
-        )
-    if "output_format" in value:
-        import capo_cloudwatch.types.metric_stream_output_format
-
-        capo_cloudwatch.types.metric_stream_output_format.serialize_query(
-            value["output_format"], pairs, f"{key_prefix}OutputFormat"
-        )
-    if "statistics_configurations" in value:
-        import capo_cloudwatch.types.metric_stream_statistics_configurations
-
-        capo_cloudwatch.types.metric_stream_statistics_configurations.serialize_query(
-            value["statistics_configurations"],
-            pairs,
-            f"{key_prefix}StatisticsConfigurations",
-        )
-    if "include_linked_accounts_metrics" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IncludeLinkedAccountsMetrics",
-                "true" if value["include_linked_accounts_metrics"] else "false",
-            )
-        )
-
-
 def deserialize_query(el: Element) -> GetMetricStreamOutput:
     out: GetMetricStreamOutput = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
@@ -321,67 +199,6 @@ def deserialize_query(el: Element) -> GetMetricStreamOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetMetricStreamOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "include_filters" in value:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["IncludeFilters"] = (
-            capo_cloudwatch.types.metric_stream_filters.serialize_cbor(
-                value["include_filters"]
-            )
-        )
-    if "exclude_filters" in value:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["ExcludeFilters"] = (
-            capo_cloudwatch.types.metric_stream_filters.serialize_cbor(
-                value["exclude_filters"]
-            )
-        )
-    if "firehose_arn" in value:
-        out["FirehoseArn"] = value["firehose_arn"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "creation_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreationDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["creation_date"]
-        )
-    if "last_update_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["LastUpdateDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["last_update_date"]
-        )
-    if "output_format" in value:
-        import capo_cloudwatch.types.metric_stream_output_format
-
-        out["OutputFormat"] = (
-            capo_cloudwatch.types.metric_stream_output_format.serialize_cbor(
-                value["output_format"]
-            )
-        )
-    if "statistics_configurations" in value:
-        import capo_cloudwatch.types.metric_stream_statistics_configurations
-
-        out["StatisticsConfigurations"] = (
-            capo_cloudwatch.types.metric_stream_statistics_configurations.serialize_cbor(
-                value["statistics_configurations"]
-            )
-        )
-    if "include_linked_accounts_metrics" in value:
-        out["IncludeLinkedAccountsMetrics"] = value["include_linked_accounts_metrics"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetMetricStreamOutput:
     out: GetMetricStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

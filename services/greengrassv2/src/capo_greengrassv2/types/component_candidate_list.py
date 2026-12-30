@@ -18,14 +18,3 @@ def serialize_json(value: ComponentCandidateList) -> list:
     for item in value:
         out.append(capo_greengrassv2.types.component_candidate.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ComponentCandidateList:
-    import capo_greengrassv2.types.component_candidate
-
-    out: ComponentCandidateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_greengrassv2.types.component_candidate.deserialize_json(item))
-    return out

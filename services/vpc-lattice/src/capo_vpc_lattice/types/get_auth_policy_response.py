@@ -22,27 +22,6 @@ class GetAuthPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAuthPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        out["policy"] = value["policy"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAuthPolicyResponse:
     out: GetAuthPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_swf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_swf.types.domain_name
     import capo_swf.types.page_size
@@ -42,29 +40,4 @@ def serialize_aws_json_1_0(value: GetWorkflowExecutionHistoryInput) -> dict:
         out["maximumPageSize"] = value["maximum_page_size"]
     if "reverse_order" in value:
         out["reverseOrder"] = value["reverse_order"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetWorkflowExecutionHistoryInput:
-    out: GetWorkflowExecutionHistoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("execution") is not None:
-        import capo_swf.types.workflow_execution
-
-        out["execution"] = capo_swf.types.workflow_execution.deserialize_aws_json_1_0(
-            data["execution"]
-        )
-    else:
-        raise DeserializationError(
-            "GetWorkflowExecutionHistoryInput.execution required"
-        )
-    if data.get("nextPageToken") is not None:
-        out["next_page_token"] = data["nextPageToken"]
-    if data.get("maximumPageSize") is not None:
-        out["maximum_page_size"] = data["maximumPageSize"]
-    if data.get("reverseOrder") is not None:
-        out["reverse_order"] = data["reverseOrder"]
     return out

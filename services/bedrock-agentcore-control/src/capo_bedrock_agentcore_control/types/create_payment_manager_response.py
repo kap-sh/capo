@@ -52,60 +52,6 @@ class CreatePaymentManagerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePaymentManagerResponse) -> dict:
-    out: dict = {}
-    out["paymentManagerArn"] = value["payment_manager_arn"]
-    out["paymentManagerId"] = value["payment_manager_id"]
-    out["name"] = value["name"]
-    import capo_bedrock_agentcore_control.types.payments_authorizer_type
-
-    out["authorizerType"] = (
-        capo_bedrock_agentcore_control.types.payments_authorizer_type.serialize_json(
-            value["authorizer_type"]
-        )
-    )
-    if "authorizer_configuration" in value:
-        import capo_bedrock_agentcore_control.types.authorizer_configuration
-
-        out["authorizerConfiguration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.serialize_json(
-                value["authorizer_configuration"]
-            )
-        )
-    out["roleArn"] = value["role_arn"]
-    if "workload_identity_details" in value:
-        import capo_bedrock_agentcore_control.types.workload_identity_details
-
-        out["workloadIdentityDetails"] = (
-            capo_bedrock_agentcore_control.types.workload_identity_details.serialize_json(
-                value["workload_identity_details"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.payment_manager_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.payment_manager_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "tags" in value:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
-            value["tags"]
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePaymentManagerResponse:
     out: CreatePaymentManagerResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentManagerArn") is not None:

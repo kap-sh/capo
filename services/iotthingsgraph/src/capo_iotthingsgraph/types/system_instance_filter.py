@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: SystemInstanceFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SystemInstanceFilter:
-    out: SystemInstanceFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_iotthingsgraph.types.system_instance_filter_name
-
-        out["name"] = (
-            capo_iotthingsgraph.types.system_instance_filter_name.deserialize_aws_json_1_1(
-                data["name"]
-            )
-        )
-    if data.get("value") is not None:
-        import capo_iotthingsgraph.types.system_instance_filter_values
-
-        out["value"] = (
-            capo_iotthingsgraph.types.system_instance_filter_values.deserialize_aws_json_1_1(
-                data["value"]
-            )
-        )
-    return out

@@ -34,38 +34,6 @@ class IdNamespaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdNamespaceSummary) -> dict:
-    out: dict = {}
-    out["idNamespaceName"] = value["id_namespace_name"]
-    out["idNamespaceArn"] = value["id_namespace_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "id_mapping_workflow_properties" in value:
-        import capo_entityresolution.types.id_namespace_id_mapping_workflow_metadata_list
-
-        out["idMappingWorkflowProperties"] = (
-            capo_entityresolution.types.id_namespace_id_mapping_workflow_metadata_list.serialize_json(
-                value["id_mapping_workflow_properties"]
-            )
-        )
-    import capo_entityresolution.types.id_namespace_type
-
-    out["type"] = capo_entityresolution.types.id_namespace_type.serialize_json(
-        value["type"]
-    )
-    import capo_entityresolution.types._prelude.timestamp
-
-    out["createdAt"] = capo_entityresolution.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_entityresolution.types._prelude.timestamp
-
-    out["updatedAt"] = capo_entityresolution.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IdNamespaceSummary:
     out: IdNamespaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("idNamespaceName") is not None:

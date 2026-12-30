@@ -19,20 +19,6 @@ class CheckpointDurableExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckpointDurableExecutionResponse) -> dict:
-    out: dict = {}
-    if "checkpoint_token" in value:
-        out["CheckpointToken"] = value["checkpoint_token"]
-    import capo_lambda.types.checkpoint_updated_execution_state
-
-    out["NewExecutionState"] = (
-        capo_lambda.types.checkpoint_updated_execution_state.serialize_json(
-            value["new_execution_state"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CheckpointDurableExecutionResponse:
     out: CheckpointDurableExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CheckpointToken") is not None:

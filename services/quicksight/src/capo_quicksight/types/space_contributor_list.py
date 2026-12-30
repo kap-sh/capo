@@ -11,15 +11,6 @@ SpaceContributorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceContributorList) -> list:
-    import capo_quicksight.types.space_contributor
-
-    out: list = []
-    for item in value:
-        out.append(capo_quicksight.types.space_contributor.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SpaceContributorList:
     import capo_quicksight.types.space_contributor
 

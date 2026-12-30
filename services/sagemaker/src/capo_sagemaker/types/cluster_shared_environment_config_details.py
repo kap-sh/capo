@@ -29,43 +29,6 @@ class ClusterSharedEnvironmentConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterSharedEnvironmentConfigDetails) -> dict:
-    out: dict = {}
-    if "current_f_sx_lustre_config" in value:
-        import capo_sagemaker.types.f_sx_lustre_config
-
-        out["CurrentFSxLustreConfig"] = (
-            capo_sagemaker.types.f_sx_lustre_config.serialize_aws_json_1_1(
-                value["current_f_sx_lustre_config"]
-            )
-        )
-    if "desired_f_sx_lustre_config" in value:
-        import capo_sagemaker.types.f_sx_lustre_config
-
-        out["DesiredFSxLustreConfig"] = (
-            capo_sagemaker.types.f_sx_lustre_config.serialize_aws_json_1_1(
-                value["desired_f_sx_lustre_config"]
-            )
-        )
-    if "current_f_sx_lustre_deletion_policy" in value:
-        import capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy
-
-        out["CurrentFSxLustreDeletionPolicy"] = (
-            capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy.serialize_aws_json_1_1(
-                value["current_f_sx_lustre_deletion_policy"]
-            )
-        )
-    if "desired_f_sx_lustre_deletion_policy" in value:
-        import capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy
-
-        out["DesiredFSxLustreDeletionPolicy"] = (
-            capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy.serialize_aws_json_1_1(
-                value["desired_f_sx_lustre_deletion_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterSharedEnvironmentConfigDetails:
     out: ClusterSharedEnvironmentConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentFSxLustreConfig") is not None:

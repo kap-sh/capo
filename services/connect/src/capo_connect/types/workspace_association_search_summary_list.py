@@ -11,17 +11,6 @@ WorkspaceAssociationSearchSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceAssociationSearchSummaryList) -> list:
-    import capo_connect.types.workspace_association_search_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.workspace_association_search_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> WorkspaceAssociationSearchSummaryList:
     import capo_connect.types.workspace_association_search_summary
 

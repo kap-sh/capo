@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workdocs#PrincipalRoleType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PrincipalRoleType: TypeAlias = Literal[
     "VIEWER",
@@ -13,7 +13,3 @@ PrincipalRoleType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PrincipalRoleType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PrincipalRoleType:
-    return cast(PrincipalRoleType, data)

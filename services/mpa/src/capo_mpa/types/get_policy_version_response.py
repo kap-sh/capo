@@ -16,16 +16,6 @@ class GetPolicyVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPolicyVersionResponse) -> dict:
-    out: dict = {}
-    import capo_mpa.types.policy_version
-
-    out["PolicyVersion"] = capo_mpa.types.policy_version.serialize_json(
-        value["policy_version"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPolicyVersionResponse:
     out: GetPolicyVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyVersion") is not None:

@@ -30,37 +30,6 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Event) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["eventId"] = value["event_id"]
-    if "event_type_name" in value:
-        out["eventTypeName"] = value["event_type_name"]
-    if "event_timestamp" in value:
-        out["eventTimestamp"] = value["event_timestamp"]
-    if "event_variables" in value:
-        import capo_frauddetector.types.event_attribute_map
-
-        out["eventVariables"] = (
-            capo_frauddetector.types.event_attribute_map.serialize_aws_json_1_1(
-                value["event_variables"]
-            )
-        )
-    if "current_label" in value:
-        out["currentLabel"] = value["current_label"]
-    if "label_timestamp" in value:
-        out["labelTimestamp"] = value["label_timestamp"]
-    if "entities" in value:
-        import capo_frauddetector.types.list_of_entities
-
-        out["entities"] = (
-            capo_frauddetector.types.list_of_entities.serialize_aws_json_1_1(
-                value["entities"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

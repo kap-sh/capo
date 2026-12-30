@@ -19,19 +19,6 @@ class ExternalWorkflowExecutionCancelRequestedEventAttributes(TypedDict, closed=
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: ExternalWorkflowExecutionCancelRequestedEventAttributes,
-) -> dict:
-    out: dict = {}
-    import capo_swf.types.workflow_execution
-
-    out["workflowExecution"] = capo_swf.types.workflow_execution.serialize_aws_json_1_0(
-        value["workflow_execution"]
-    )
-    out["initiatedEventId"] = value.get("initiated_event_id", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ExternalWorkflowExecutionCancelRequestedEventAttributes:

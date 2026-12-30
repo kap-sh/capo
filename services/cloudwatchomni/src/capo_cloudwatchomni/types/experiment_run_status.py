@@ -12,9 +12,5 @@ ExperimentRunStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentRunStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> ExperimentRunStatus:
     return cast(ExperimentRunStatus, data)

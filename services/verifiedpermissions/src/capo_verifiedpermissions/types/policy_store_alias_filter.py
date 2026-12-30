@@ -21,10 +21,3 @@ def serialize_aws_json_1_0(value: PolicyStoreAliasFilter) -> dict:
     if "policy_store_id" in value:
         out["policyStoreId"] = value["policy_store_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PolicyStoreAliasFilter:
-    out: PolicyStoreAliasFilter = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    return out

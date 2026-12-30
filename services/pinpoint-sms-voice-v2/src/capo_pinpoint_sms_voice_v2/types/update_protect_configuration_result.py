@@ -25,22 +25,6 @@ class UpdateProtectConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateProtectConfigurationResult) -> dict:
-    out: dict = {}
-    out["ProtectConfigurationArn"] = value["protect_configuration_arn"]
-    out["ProtectConfigurationId"] = value["protect_configuration_id"]
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    out["AccountDefault"] = value.get("account_default", False)
-    out["DeletionProtectionEnabled"] = value.get("deletion_protection_enabled", False)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateProtectConfigurationResult:
     out: UpdateProtectConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("ProtectConfigurationArn") is not None:

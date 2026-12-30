@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotfleetwise#SignalNodeType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SignalNodeType: TypeAlias = Literal[
     "SENSOR",
@@ -15,7 +15,3 @@ SignalNodeType: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: SignalNodeType) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> SignalNodeType:
-    return cast(SignalNodeType, data)

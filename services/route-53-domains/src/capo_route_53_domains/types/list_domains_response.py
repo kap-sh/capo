@@ -19,21 +19,6 @@ class ListDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDomainsResponse) -> dict:
-    out: dict = {}
-    if "domains" in value:
-        import capo_route_53_domains.types.domain_summary_list
-
-        out["Domains"] = (
-            capo_route_53_domains.types.domain_summary_list.serialize_aws_json_1_1(
-                value["domains"]
-            )
-        )
-    if "next_page_marker" in value:
-        out["NextPageMarker"] = value["next_page_marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListDomainsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDomainsResponse) -> dict:
-    out: dict = {}
-    if "domains" in value:
-        import capo_route_53_domains.types.domain_summary_list
-
-        out["Domains"] = capo_route_53_domains.types.domain_summary_list.serialize_cbor(
-            value["domains"]
-        )
-    if "next_page_marker" in value:
-        out["NextPageMarker"] = value["next_page_marker"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:

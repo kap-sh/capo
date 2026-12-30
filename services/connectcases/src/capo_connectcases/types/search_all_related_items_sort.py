@@ -22,16 +22,3 @@ def serialize_json(value: SearchAllRelatedItemsSort) -> dict:
     out["sortProperty"] = value["sort_property"]
     out["sortOrder"] = value["sort_order"]
     return out
-
-
-def deserialize_json(data: dict) -> SearchAllRelatedItemsSort:
-    out: SearchAllRelatedItemsSort = {}  # type: ignore[typeddict-item]
-    if data.get("sortProperty") is not None:
-        out["sort_property"] = data["sortProperty"]
-    else:
-        out["sort_property"] = ""
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    else:
-        out["sort_order"] = ""
-    return out

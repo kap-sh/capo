@@ -58,30 +58,3 @@ def serialize_aws_json_1_1(value: UpdateStorageVirtualMachinePeerRequest) -> dic
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateStorageVirtualMachinePeerRequest:
-    out: UpdateStorageVirtualMachinePeerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("StorageVirtualMachinePeerId") is not None:
-        out["storage_virtual_machine_peer_id"] = data["StorageVirtualMachinePeerId"]
-    if data.get("Applications") is not None:
-        import capo_fsx.types.storage_virtual_machine_peer_applications
-
-        out["applications"] = (
-            capo_fsx.types.storage_virtual_machine_peer_applications.deserialize_aws_json_1_1(
-                data["Applications"]
-            )
-        )
-    if data.get("PeerSvmAlias") is not None:
-        out["peer_svm_alias"] = data["PeerSvmAlias"]
-    if data.get("State") is not None:
-        import capo_fsx.types.storage_virtual_machine_peer_update_state
-
-        out["state"] = (
-            capo_fsx.types.storage_virtual_machine_peer_update_state.deserialize_aws_json_1_1(
-                data["State"]
-            )
-        )
-    return out

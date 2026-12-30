@@ -14,17 +14,6 @@ class DescribeSecurityProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSecurityProfileResponse) -> dict:
-    out: dict = {}
-    if "security_profile" in value:
-        import capo_connect.types.security_profile
-
-        out["SecurityProfile"] = capo_connect.types.security_profile.serialize_json(
-            value["security_profile"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeSecurityProfileResponse:
     out: DescribeSecurityProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityProfile") is not None:

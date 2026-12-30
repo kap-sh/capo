@@ -8,22 +8,12 @@ class AssociateVolumeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateVolumeResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AssociateVolumeResponse:
     out: AssociateVolumeResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateVolumeResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssociateVolumeResponse:
     out: AssociateVolumeResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -26,29 +26,6 @@ class LifeCycleLastTest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifeCycleLastTest) -> dict:
-    out: dict = {}
-    if "initiated" in value:
-        import capo_mgn.types.life_cycle_last_test_initiated
-
-        out["initiated"] = capo_mgn.types.life_cycle_last_test_initiated.serialize_json(
-            value["initiated"]
-        )
-    if "reverted" in value:
-        import capo_mgn.types.life_cycle_last_test_reverted
-
-        out["reverted"] = capo_mgn.types.life_cycle_last_test_reverted.serialize_json(
-            value["reverted"]
-        )
-    if "finalized" in value:
-        import capo_mgn.types.life_cycle_last_test_finalized
-
-        out["finalized"] = capo_mgn.types.life_cycle_last_test_finalized.serialize_json(
-            value["finalized"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LifeCycleLastTest:
     out: LifeCycleLastTest = {}  # type: ignore[typeddict-item]
     if data.get("initiated") is not None:

@@ -14,17 +14,6 @@ class DescribeCodeReviewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCodeReviewResponse) -> dict:
-    out: dict = {}
-    if "code_review" in value:
-        import capo_codeguru_reviewer.types.code_review
-
-        out["CodeReview"] = capo_codeguru_reviewer.types.code_review.serialize_json(
-            value["code_review"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeCodeReviewResponse:
     out: DescribeCodeReviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeReview") is not None:

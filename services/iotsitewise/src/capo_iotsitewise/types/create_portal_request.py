@@ -96,65 +96,6 @@ def serialize_json(value: CreatePortalRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePortalRequest:
-    out: CreatePortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("portalName") is not None:
-        out["portal_name"] = data["portalName"]
-    else:
-        out["portal_name"] = ""
-    if data.get("portalDescription") is not None:
-        out["portal_description"] = data["portalDescription"]
-    if data.get("portalContactEmail") is not None:
-        out["portal_contact_email"] = data["portalContactEmail"]
-    else:
-        out["portal_contact_email"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("portalLogoImageFile") is not None:
-        import capo_iotsitewise.types.image_file
-
-        out["portal_logo_image_file"] = (
-            capo_iotsitewise.types.image_file.deserialize_json(
-                data["portalLogoImageFile"]
-            )
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_iotsitewise.types.tag_map
-
-        out["tags"] = capo_iotsitewise.types.tag_map.deserialize_json(data["tags"])
-    if data.get("portalAuthMode") is not None:
-        import capo_iotsitewise.types.auth_mode
-
-        out["portal_auth_mode"] = capo_iotsitewise.types.auth_mode.deserialize_json(
-            data["portalAuthMode"]
-        )
-    if data.get("notificationSenderEmail") is not None:
-        out["notification_sender_email"] = data["notificationSenderEmail"]
-    if data.get("alarms") is not None:
-        import capo_iotsitewise.types.alarms
-
-        out["alarms"] = capo_iotsitewise.types.alarms.deserialize_json(data["alarms"])
-    if data.get("portalType") is not None:
-        import capo_iotsitewise.types.portal_type
-
-        out["portal_type"] = capo_iotsitewise.types.portal_type.deserialize_json(
-            data["portalType"]
-        )
-    if data.get("portalTypeConfiguration") is not None:
-        import capo_iotsitewise.types.portal_type_configuration
-
-        out["portal_type_configuration"] = (
-            capo_iotsitewise.types.portal_type_configuration.deserialize_json(
-                data["portalTypeConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreatePortalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "portal_contact_email" in value:

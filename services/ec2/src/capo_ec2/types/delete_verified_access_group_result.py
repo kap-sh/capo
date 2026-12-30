@@ -18,18 +18,6 @@ class DeleteVerifiedAccessGroupResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteVerifiedAccessGroupResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "verified_access_group" in value:
-        import capo_ec2.types.verified_access_group
-
-        capo_ec2.types.verified_access_group.serialize_ec2_query(
-            value["verified_access_group"], pairs, f"{key_prefix}VerifiedAccessGroup"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteVerifiedAccessGroupResult:
     out: DeleteVerifiedAccessGroupResult = {}  # type: ignore[typeddict-item]
     child_verified_access_group = el.find("verifiedAccessGroup")

@@ -26,23 +26,6 @@ def serialize_json(value: AttributeInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AttributeInput:
-    out: AttributeInput = {}  # type: ignore[typeddict-item]
-    if data.get("attributeIdentifier") is not None:
-        out["attribute_identifier"] = data["attributeIdentifier"]
-    else:
-        out["attribute_identifier"] = ""
-    if data.get("forms") is not None:
-        import capo_datazone.types.form_input_list
-
-        out["forms"] = capo_datazone.types.form_input_list.deserialize_json(
-            data["forms"]
-        )
-    else:
-        out["forms"] = []
-    return out
-
-
 def redact_sensitive(value: AttributeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forms" in value:

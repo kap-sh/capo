@@ -19,21 +19,6 @@ class ListApplicationRevisionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationRevisionsOutput) -> dict:
-    out: dict = {}
-    if "revisions" in value:
-        import capo_codedeploy.types.revision_location_list
-
-        out["revisions"] = (
-            capo_codedeploy.types.revision_location_list.serialize_aws_json_1_1(
-                value["revisions"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListApplicationRevisionsOutput:
     out: ListApplicationRevisionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("revisions") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListApplicationRevisionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListApplicationRevisionsOutput) -> dict:
-    out: dict = {}
-    if "revisions" in value:
-        import capo_codedeploy.types.revision_location_list
-
-        out["revisions"] = capo_codedeploy.types.revision_location_list.serialize_cbor(
-            value["revisions"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListApplicationRevisionsOutput:
     out: ListApplicationRevisionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("revisions") is not None:

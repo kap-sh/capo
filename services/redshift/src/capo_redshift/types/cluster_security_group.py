@@ -29,39 +29,6 @@ class ClusterSecurityGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterSecurityGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cluster_security_group_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ClusterSecurityGroupName",
-                str(value["cluster_security_group_name"]),
-            )
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "ec2_security_groups" in value:
-        import capo_redshift.types.ec2_security_group_list
-
-        capo_redshift.types.ec2_security_group_list.serialize_query(
-            value["ec2_security_groups"], pairs, f"{key_prefix}EC2SecurityGroups"
-        )
-    if "ip_ranges" in value:
-        import capo_redshift.types.ip_range_list
-
-        capo_redshift.types.ip_range_list.serialize_query(
-            value["ip_ranges"], pairs, f"{key_prefix}IPRanges"
-        )
-    if "tags" in value:
-        import capo_redshift.types.tag_list
-
-        capo_redshift.types.tag_list.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> ClusterSecurityGroup:
     out: ClusterSecurityGroup = {}  # type: ignore[typeddict-item]
     child_cluster_security_group_name = el.find("ClusterSecurityGroupName")

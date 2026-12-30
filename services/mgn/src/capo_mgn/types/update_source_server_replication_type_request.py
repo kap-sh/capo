@@ -27,18 +27,3 @@ def serialize_json(value: UpdateSourceServerReplicationTypeRequest) -> dict:
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSourceServerReplicationTypeRequest:
-    out: UpdateSourceServerReplicationTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerID") is not None:
-        out["source_server_id"] = data["sourceServerID"]
-    else:
-        out["source_server_id"] = ""
-    if data.get("replicationType") is not None:
-        out["replication_type"] = data["replicationType"]
-    else:
-        out["replication_type"] = ""
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out

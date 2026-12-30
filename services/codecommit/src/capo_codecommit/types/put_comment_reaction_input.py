@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: PutCommentReactionInput) -> dict:
     out["commentId"] = value["comment_id"]
     out["reactionValue"] = value["reaction_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutCommentReactionInput:
-    out: PutCommentReactionInput = {}  # type: ignore[typeddict-item]
-    if data.get("commentId") is not None:
-        out["comment_id"] = data["commentId"]
-    else:
-        out["comment_id"] = ""
-    if data.get("reactionValue") is not None:
-        out["reaction_value"] = data["reactionValue"]
-    else:
-        out["reaction_value"] = ""
-    return out

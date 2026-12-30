@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: TableToReload) -> dict:
     out["SchemaName"] = value["schema_name"]
     out["TableName"] = value["table_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TableToReload:
-    out: TableToReload = {}  # type: ignore[typeddict-item]
-    if data.get("SchemaName") is not None:
-        out["schema_name"] = data["SchemaName"]
-    else:
-        out["schema_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    return out

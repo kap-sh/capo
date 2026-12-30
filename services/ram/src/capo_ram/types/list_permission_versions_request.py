@@ -27,16 +27,3 @@ def serialize_json(value: ListPermissionVersionsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListPermissionVersionsRequest:
-    out: ListPermissionVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("permissionArn") is not None:
-        out["permission_arn"] = data["permissionArn"]
-    else:
-        out["permission_arn"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

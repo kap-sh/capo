@@ -27,33 +27,6 @@ class BridgeNetworkSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BridgeNetworkSource) -> dict:
-    out: dict = {}
-    if "multicast_ip" in value:
-        out["multicastIp"] = value["multicast_ip"]
-    if "multicast_source_settings" in value:
-        import capo_mediaconnect.types.multicast_source_settings
-
-        out["multicastSourceSettings"] = (
-            capo_mediaconnect.types.multicast_source_settings.serialize_json(
-                value["multicast_source_settings"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "network_name" in value:
-        out["networkName"] = value["network_name"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "protocol" in value:
-        import capo_mediaconnect.types.protocol
-
-        out["protocol"] = capo_mediaconnect.types.protocol.serialize_json(
-            value["protocol"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BridgeNetworkSource:
     out: BridgeNetworkSource = {}  # type: ignore[typeddict-item]
     if data.get("multicastIp") is not None:

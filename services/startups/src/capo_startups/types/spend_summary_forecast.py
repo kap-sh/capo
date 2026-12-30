@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_startups.errors import DeserializationError, SerializationError
+from capo_startups.errors import DeserializationError
 from capo_startups.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ SpendSummaryForecast: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpendSummaryForecast) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SpendSummaryForecast: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "result" in value:
-        import capo_startups.types.spend_summary_forecast_result
-
-        return {
-            "result": capo_startups.types.spend_summary_forecast_result.serialize_cbor(
-                value["result"]
-            )
-        }
-    elif "error" in value:
-        import capo_startups.types.spend_summary_error
-
-        return {
-            "error": capo_startups.types.spend_summary_error.serialize_cbor(
-                value["error"]
-            )
-        }
-    else:
-        raise SerializationError("SpendSummaryForecast: no variant present")
-
-
 def deserialize_cbor(data: dict) -> SpendSummaryForecast:
     if data.get("result") is not None:
         import capo_startups.types.spend_summary_forecast_result

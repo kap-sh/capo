@@ -51,40 +51,6 @@ class UpdateMountTargetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMountTargetResponse) -> dict:
-    out: dict = {}
-    if "availability_zone_id" in value:
-        out["availabilityZoneId"] = value["availability_zone_id"]
-    out["ownerId"] = value["owner_id"]
-    out["mountTargetId"] = value["mount_target_id"]
-    if "file_system_id" in value:
-        out["fileSystemId"] = value["file_system_id"]
-    out["subnetId"] = value["subnet_id"]
-    if "ipv4_address" in value:
-        out["ipv4Address"] = value["ipv4_address"]
-    if "ipv6_address" in value:
-        out["ipv6Address"] = value["ipv6_address"]
-    if "network_interface_id" in value:
-        out["networkInterfaceId"] = value["network_interface_id"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "security_groups" in value:
-        import capo_s3files.types.security_groups
-
-        out["securityGroups"] = capo_s3files.types.security_groups.serialize_json(
-            value["security_groups"]
-        )
-    if "status" in value:
-        import capo_s3files.types.life_cycle_state
-
-        out["status"] = capo_s3files.types.life_cycle_state.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateMountTargetResponse:
     out: UpdateMountTargetResponse = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZoneId") is not None:

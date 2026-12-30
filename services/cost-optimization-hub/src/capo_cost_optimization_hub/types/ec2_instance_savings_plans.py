@@ -21,27 +21,6 @@ class Ec2InstanceSavingsPlans(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ec2InstanceSavingsPlans) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_cost_optimization_hub.types.ec2_instance_savings_plans_configuration
-
-        out["configuration"] = (
-            capo_cost_optimization_hub.types.ec2_instance_savings_plans_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    if "cost_calculation" in value:
-        import capo_cost_optimization_hub.types.savings_plans_cost_calculation
-
-        out["costCalculation"] = (
-            capo_cost_optimization_hub.types.savings_plans_cost_calculation.serialize_aws_json_1_0(
-                value["cost_calculation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Ec2InstanceSavingsPlans:
     out: Ec2InstanceSavingsPlans = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

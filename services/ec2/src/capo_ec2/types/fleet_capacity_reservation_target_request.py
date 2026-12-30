@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.capacity_reservation_id_set
     import capo_ec2.types.capacity_reservation_resource_group_arn_set
@@ -45,28 +43,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}CapacityReservationResourceGroupArn",
         )
-
-
-def deserialize_ec2_query(el: Element) -> FleetCapacityReservationTargetRequest:
-    out: FleetCapacityReservationTargetRequest = {}  # type: ignore[typeddict-item]
-    child_capacity_reservation_ids = el.find("CapacityReservationId")
-    if child_capacity_reservation_ids is not None:
-        import capo_ec2.types.capacity_reservation_id_set
-
-        out["capacity_reservation_ids"] = (
-            capo_ec2.types.capacity_reservation_id_set.deserialize_ec2_query(
-                child_capacity_reservation_ids
-            )
-        )
-    child_capacity_reservation_resource_group_arns = el.find(
-        "CapacityReservationResourceGroupArn"
-    )
-    if child_capacity_reservation_resource_group_arns is not None:
-        import capo_ec2.types.capacity_reservation_resource_group_arn_set
-
-        out["capacity_reservation_resource_group_arns"] = (
-            capo_ec2.types.capacity_reservation_resource_group_arn_set.deserialize_ec2_query(
-                child_capacity_reservation_resource_group_arns
-            )
-        )
-    return out

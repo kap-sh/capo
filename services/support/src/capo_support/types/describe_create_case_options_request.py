@@ -35,26 +35,3 @@ def serialize_aws_json_1_1(value: DescribeCreateCaseOptionsRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeCreateCaseOptionsRequest:
-    out: DescribeCreateCaseOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("issueType") is not None:
-        out["issue_type"] = data["issueType"]
-    else:
-        out["issue_type"] = ""
-    if data.get("serviceCode") is not None:
-        out["service_code"] = data["serviceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("language") is not None:
-        out["language"] = data["language"]
-    else:
-        out["language"] = ""
-    if data.get("categoryCode") is not None:
-        out["category_code"] = data["categoryCode"]
-    else:
-        out["category_code"] = ""
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

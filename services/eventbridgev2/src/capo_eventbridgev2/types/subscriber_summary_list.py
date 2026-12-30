@@ -11,15 +11,6 @@ SubscriberSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubscriberSummaryList) -> list:
-    import capo_eventbridgev2.types.subscriber_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_eventbridgev2.types.subscriber_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SubscriberSummaryList:
     import capo_eventbridgev2.types.subscriber_summary
 

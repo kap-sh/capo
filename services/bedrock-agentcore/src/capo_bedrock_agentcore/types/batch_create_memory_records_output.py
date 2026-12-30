@@ -16,25 +16,6 @@ class BatchCreateMemoryRecordsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateMemoryRecordsOutput) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.memory_records_output_list
-
-    out["successfulRecords"] = (
-        capo_bedrock_agentcore.types.memory_records_output_list.serialize_json(
-            value["successful_records"]
-        )
-    )
-    import capo_bedrock_agentcore.types.memory_records_output_list
-
-    out["failedRecords"] = (
-        capo_bedrock_agentcore.types.memory_records_output_list.serialize_json(
-            value["failed_records"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateMemoryRecordsOutput:
     out: BatchCreateMemoryRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("successfulRecords") is not None:

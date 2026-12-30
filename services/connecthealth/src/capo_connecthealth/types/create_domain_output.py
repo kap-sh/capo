@@ -43,44 +43,6 @@ class CreateDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "encryption_context" in value:
-        import capo_connecthealth.types.encryption_context
-
-        out["encryptionContext"] = (
-            capo_connecthealth.types.encryption_context.serialize_json(
-                value["encryption_context"]
-            )
-        )
-    import capo_connecthealth.types.domain_status
-
-    out["status"] = capo_connecthealth.types.domain_status.serialize_json(
-        value["status"]
-    )
-    if "web_app_url" in value:
-        out["webAppUrl"] = value["web_app_url"]
-    if "web_app_configuration" in value:
-        import capo_connecthealth.types.web_app_configuration
-
-        out["webAppConfiguration"] = (
-            capo_connecthealth.types.web_app_configuration.serialize_json(
-                value["web_app_configuration"]
-            )
-        )
-    import capo_connecthealth.types._prelude.timestamp
-
-    out["createdAt"] = capo_connecthealth.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDomainOutput:
     out: CreateDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

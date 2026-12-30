@@ -31,38 +31,6 @@ class GetInvitationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetInvitationOutput) -> dict:
-    out: dict = {}
-    if "environment_arn" in value:
-        out["environmentArn"] = value["environment_arn"]
-    out["inviteeAccountId"] = value["invitee_account_id"]
-    import capo_assurance.types.invitation_status
-
-    out["status"] = capo_assurance.types.invitation_status.serialize_cbor(
-        value["status"]
-    )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    import capo_assurance.types._prelude.timestamp
-
-    out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    if "expires_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["expiresAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["expires_at"]
-        )
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetInvitationOutput:
     out: GetInvitationOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentArn") is not None:

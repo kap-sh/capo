@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteTokenRequest) -> dict:
     out: dict = {}
     out["TokenId"] = value["token_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteTokenRequest:
-    out: DeleteTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TokenId") is not None:
-        out["token_id"] = data["TokenId"]
-    else:
-        out["token_id"] = ""
-    return out

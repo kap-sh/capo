@@ -16,19 +16,6 @@ class PutReplicationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutReplicationConfigurationResponse) -> dict:
-    out: dict = {}
-    if "replication_configuration" in value:
-        import capo_ecr.types.replication_configuration
-
-        out["replicationConfiguration"] = (
-            capo_ecr.types.replication_configuration.serialize_aws_json_1_1(
-                value["replication_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutReplicationConfigurationResponse:
     out: PutReplicationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("replicationConfiguration") is not None:

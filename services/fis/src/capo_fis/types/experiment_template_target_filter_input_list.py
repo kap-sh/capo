@@ -20,18 +20,3 @@ def serialize_json(value: ExperimentTemplateTargetFilterInputList) -> list:
             capo_fis.types.experiment_template_target_input_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ExperimentTemplateTargetFilterInputList:
-    import capo_fis.types.experiment_template_target_input_filter
-
-    out: ExperimentTemplateTargetFilterInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_fis.types.experiment_template_target_input_filter.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -11,19 +11,6 @@ ResourceTagMappingList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceTagMappingList) -> list:
-    import capo_resource_groups_tagging_api.types.resource_tag_mapping
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_resource_groups_tagging_api.types.resource_tag_mapping.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ResourceTagMappingList:
     import capo_resource_groups_tagging_api.types.resource_tag_mapping
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> ResourceTagMappingList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceTagMappingList) -> list:
-    import capo_resource_groups_tagging_api.types.resource_tag_mapping
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_resource_groups_tagging_api.types.resource_tag_mapping.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> ResourceTagMappingList:
     import capo_resource_groups_tagging_api.types.resource_tag_mapping
 

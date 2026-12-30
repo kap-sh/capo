@@ -20,21 +20,6 @@ class DescribeQAppPermissionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeQAppPermissionsOutput) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    if "permissions" in value:
-        import capo_qapps.types.permissions_output_list
-
-        out["permissions"] = capo_qapps.types.permissions_output_list.serialize_json(
-            value["permissions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeQAppPermissionsOutput:
     out: DescribeQAppPermissionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

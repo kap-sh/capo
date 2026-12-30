@@ -11,7 +11,3 @@ StringValueList: TypeAlias = list["capo_lakeformation.types.string_value.StringV
 # --- restJson1 ser/de ---
 def serialize_json(value: StringValueList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> StringValueList:
-    return [item for item in data if item is not None]

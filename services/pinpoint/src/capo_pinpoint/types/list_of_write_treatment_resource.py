@@ -18,14 +18,3 @@ def serialize_json(value: ListOfWriteTreatmentResource) -> list:
     for item in value:
         out.append(capo_pinpoint.types.write_treatment_resource.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ListOfWriteTreatmentResource:
-    import capo_pinpoint.types.write_treatment_resource
-
-    out: ListOfWriteTreatmentResource = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_pinpoint.types.write_treatment_resource.deserialize_json(item))
-    return out

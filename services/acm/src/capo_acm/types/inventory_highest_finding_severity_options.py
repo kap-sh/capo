@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: InventoryHighestFindingSeverityOptions) -> dic
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InventoryHighestFindingSeverityOptions:
-    out: InventoryHighestFindingSeverityOptions = {}  # type: ignore[typeddict-item]
-    if data.get("GroupBy") is not None:
-        import capo_acm.types.inventory_highest_finding_severity_group_by
-
-        out["group_by"] = (
-            capo_acm.types.inventory_highest_finding_severity_group_by.deserialize_aws_json_1_1(
-                data["GroupBy"]
-            )
-        )
-    return out

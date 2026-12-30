@@ -11,9 +11,5 @@ AssetOwnershipTransferStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetOwnershipTransferStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AssetOwnershipTransferStatus:
     return cast(AssetOwnershipTransferStatus, data)

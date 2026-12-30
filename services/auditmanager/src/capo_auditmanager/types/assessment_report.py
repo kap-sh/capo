@@ -45,37 +45,6 @@ class AssessmentReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentReport) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "aws_account_id" in value:
-        out["awsAccountId"] = value["aws_account_id"]
-    if "assessment_id" in value:
-        out["assessmentId"] = value["assessment_id"]
-    if "assessment_name" in value:
-        out["assessmentName"] = value["assessment_name"]
-    if "author" in value:
-        out["author"] = value["author"]
-    if "status" in value:
-        import capo_auditmanager.types.assessment_report_status
-
-        out["status"] = capo_auditmanager.types.assessment_report_status.serialize_json(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["creationTime"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentReport:
     out: AssessmentReport = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

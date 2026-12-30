@@ -21,26 +21,6 @@ class ApplicationCodeConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationCodeConfigurationDescription) -> dict:
-    out: dict = {}
-    import capo_kinesis_analytics_v2.types.code_content_type
-
-    out["CodeContentType"] = (
-        capo_kinesis_analytics_v2.types.code_content_type.serialize_aws_json_1_1(
-            value["code_content_type"]
-        )
-    )
-    if "code_content_description" in value:
-        import capo_kinesis_analytics_v2.types.code_content_description
-
-        out["CodeContentDescription"] = (
-            capo_kinesis_analytics_v2.types.code_content_description.serialize_aws_json_1_1(
-                value["code_content_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApplicationCodeConfigurationDescription:
     out: ApplicationCodeConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("CodeContentType") is not None:

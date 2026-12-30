@@ -31,37 +31,6 @@ class ShaderCacheSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShaderCacheSummary) -> dict:
-    out: dict = {}
-    out["Identifier"] = value["identifier"]
-    out["ApplicationArn"] = value["application_arn"]
-    if "status" in value:
-        import capo_gameliftstreams.types.shader_cache_status
-
-        out["Status"] = capo_gameliftstreams.types.shader_cache_status.serialize_json(
-            value["status"]
-        )
-    if "last_updated_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["LastUpdatedAt"] = (
-            capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    if "storage_bytes" in value:
-        out["StorageBytes"] = value["storage_bytes"]
-    if "associated_stream_groups" in value:
-        import capo_gameliftstreams.types.arn_list
-
-        out["AssociatedStreamGroups"] = (
-            capo_gameliftstreams.types.arn_list.serialize_json(
-                value["associated_stream_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ShaderCacheSummary:
     out: ShaderCacheSummary = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

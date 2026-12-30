@@ -20,14 +20,3 @@ def serialize_json(value: InputPredefinedAttributeConfiguration) -> dict:
         "enable_value_validation_on_association", False
     )
     return out
-
-
-def deserialize_json(data: dict) -> InputPredefinedAttributeConfiguration:
-    out: InputPredefinedAttributeConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("EnableValueValidationOnAssociation") is not None:
-        out["enable_value_validation_on_association"] = data[
-            "EnableValueValidationOnAssociation"
-        ]
-    else:
-        out["enable_value_validation_on_association"] = False
-    return out

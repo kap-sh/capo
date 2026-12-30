@@ -15,17 +15,6 @@ class CreateInputSecurityGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInputSecurityGroupResponse) -> dict:
-    out: dict = {}
-    if "security_group" in value:
-        import capo_medialive.types.input_security_group
-
-        out["securityGroup"] = capo_medialive.types.input_security_group.serialize_json(
-            value["security_group"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateInputSecurityGroupResponse:
     out: CreateInputSecurityGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityGroup") is not None:

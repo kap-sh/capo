@@ -61,48 +61,6 @@ def serialize_json(value: CreateDestinationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateDestinationRequest:
-    out: CreateDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryDestinationArn") is not None:
-        out["delivery_destination_arn"] = data["DeliveryDestinationArn"]
-    else:
-        out["delivery_destination_arn"] = ""
-    if data.get("DeliveryDestinationType") is not None:
-        import capo_iot_managed_integrations.types.delivery_destination_type
-
-        out["delivery_destination_type"] = (
-            capo_iot_managed_integrations.types.delivery_destination_type.deserialize_json(
-                data["DeliveryDestinationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["delivery_destination_type"] = typing.cast(
-            "capo_iot_managed_integrations.types.delivery_destination_type.DeliveryDestinationType",
-            "",
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateDestinationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

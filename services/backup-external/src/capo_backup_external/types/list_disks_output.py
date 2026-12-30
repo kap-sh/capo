@@ -16,18 +16,6 @@ class ListDisksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDisksOutput) -> dict:
-    out: dict = {}
-    import capo_backup_external.types.disk_summary_list
-
-    out["Disks"] = capo_backup_external.types.disk_summary_list.serialize_json(
-        value["disks"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDisksOutput:
     out: ListDisksOutput = {}  # type: ignore[typeddict-item]
     if data.get("Disks") is not None:

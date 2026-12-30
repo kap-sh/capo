@@ -11,15 +11,6 @@ TestSetTurnRecordList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetTurnRecordList) -> list:
-    import capo_lex_models_v2.types.test_set_turn_record
-
-    out: list = []
-    for item in value:
-        out.append(capo_lex_models_v2.types.test_set_turn_record.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TestSetTurnRecordList:
     import capo_lex_models_v2.types.test_set_turn_record
 

@@ -17,12 +17,3 @@ class GetLoggerDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: GetLoggerDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLoggerDefinitionRequest:
-    out: GetLoggerDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LoggerDefinitionId") is not None:
-        out["logger_definition_id"] = data["LoggerDefinitionId"]
-    else:
-        out["logger_definition_id"] = ""
-    return out

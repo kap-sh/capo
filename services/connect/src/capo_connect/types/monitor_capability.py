@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#MonitorCapability``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MonitorCapability: TypeAlias = Literal[
     "SILENT_MONITOR",
@@ -11,7 +11,3 @@ MonitorCapability: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MonitorCapability) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MonitorCapability:
-    return cast(MonitorCapability, data)

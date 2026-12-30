@@ -35,27 +35,6 @@ def serialize_json(value: IsolineSideOfStreetOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IsolineSideOfStreetOptions:
-    out: IsolineSideOfStreetOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Position") is not None:
-        import capo_geo_routes.types.position
-
-        out["position"] = capo_geo_routes.types.position.deserialize_json(
-            data["Position"]
-        )
-    else:
-        out["position"] = []
-    if data.get("UseWith") is not None:
-        import capo_geo_routes.types.side_of_street_matching_strategy
-
-        out["use_with"] = (
-            capo_geo_routes.types.side_of_street_matching_strategy.deserialize_json(
-                data["UseWith"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: IsolineSideOfStreetOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "position" in value:

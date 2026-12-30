@@ -24,9 +24,5 @@ SampleType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SampleType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> SampleType:
     return cast(SampleType, data)

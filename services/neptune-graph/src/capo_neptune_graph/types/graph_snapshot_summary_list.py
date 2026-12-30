@@ -11,15 +11,6 @@ GraphSnapshotSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphSnapshotSummaryList) -> list:
-    import capo_neptune_graph.types.graph_snapshot_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_neptune_graph.types.graph_snapshot_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GraphSnapshotSummaryList:
     import capo_neptune_graph.types.graph_snapshot_summary
 

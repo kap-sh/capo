@@ -11,9 +11,5 @@ SpecializationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpecializationType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SpecializationType:
     return cast(SpecializationType, data)

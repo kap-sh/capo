@@ -42,37 +42,6 @@ class GetPortalProductResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPortalProductResponse) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "display_order" in value:
-        import capo_apigatewayv2.types.display_order
-
-        out["displayOrder"] = capo_apigatewayv2.types.display_order.serialize_json(
-            value["display_order"]
-        )
-    if "last_modified" in value:
-        import capo_apigatewayv2.types.__timestamp_iso8601
-
-        out["lastModified"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.serialize_json(
-                value["last_modified"]
-            )
-        )
-    if "portal_product_arn" in value:
-        out["portalProductArn"] = value["portal_product_arn"]
-    if "portal_product_id" in value:
-        out["portalProductId"] = value["portal_product_id"]
-    if "tags" in value:
-        import capo_apigatewayv2.types.tags
-
-        out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetPortalProductResponse:
     out: GetPortalProductResponse = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

@@ -23,25 +23,6 @@ class Datum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Datum) -> dict:
-    out: dict = {}
-    if "scalar_value" in value:
-        out["scalarValue"] = value["scalar_value"]
-    if "array_value" in value:
-        import capo_iotsitewise.types.datum_list
-
-        out["arrayValue"] = capo_iotsitewise.types.datum_list.serialize_json(
-            value["array_value"]
-        )
-    if "row_value" in value:
-        import capo_iotsitewise.types.row
-
-        out["rowValue"] = capo_iotsitewise.types.row.serialize_json(value["row_value"])
-    if "null_value" in value:
-        out["nullValue"] = value["null_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> Datum:
     out: Datum = {}  # type: ignore[typeddict-item]
     if data.get("scalarValue") is not None:

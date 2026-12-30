@@ -17,12 +17,3 @@ class DeleteBridgeRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteBridgeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBridgeRequest:
-    out: DeleteBridgeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BridgeArn") is not None:
-        out["bridge_arn"] = data["BridgeArn"]
-    else:
-        out["bridge_arn"] = ""
-    return out

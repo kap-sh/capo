@@ -20,14 +20,6 @@ class GetGroupIdResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGroupIdResponse) -> dict:
-    out: dict = {}
-    out["IdentityStoreId"] = value["identity_store_id"]
-    out["GroupId"] = value["group_id"]
-    out["GroupArn"] = value["group_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetGroupIdResponse:
     out: GetGroupIdResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:

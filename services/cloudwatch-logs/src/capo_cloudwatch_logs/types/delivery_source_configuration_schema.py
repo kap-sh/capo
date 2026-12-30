@@ -33,48 +33,6 @@ class DeliverySourceConfigurationSchema(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliverySourceConfigurationSchema) -> dict:
-    out: dict = {}
-    out["keyName"] = value["key_name"]
-    import capo_cloudwatch_logs.types.delivery_source_configuration_schema_value_type
-
-    out["valueType"] = (
-        capo_cloudwatch_logs.types.delivery_source_configuration_schema_value_type.serialize_aws_json_1_1(
-            value["value_type"]
-        )
-    )
-    out["defaultValue"] = value["default_value"]
-    if "supported_values" in value:
-        import capo_cloudwatch_logs.types.delivery_source_configuration_supported_values
-
-        out["supportedValues"] = (
-            capo_cloudwatch_logs.types.delivery_source_configuration_supported_values.serialize_aws_json_1_1(
-                value["supported_values"]
-            )
-        )
-    if "min_value" in value:
-        out["minValue"] = (
-            "NaN"
-            if value["min_value"] != value["min_value"]
-            else "Infinity"
-            if value["min_value"] == float("inf")
-            else "-Infinity"
-            if value["min_value"] == float("-inf")
-            else value["min_value"]
-        )
-    if "max_value" in value:
-        out["maxValue"] = (
-            "NaN"
-            if value["max_value"] != value["max_value"]
-            else "Infinity"
-            if value["max_value"] == float("inf")
-            else "-Infinity"
-            if value["max_value"] == float("-inf")
-            else value["max_value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeliverySourceConfigurationSchema:
     out: DeliverySourceConfigurationSchema = {}  # type: ignore[typeddict-item]
     if data.get("keyName") is not None:

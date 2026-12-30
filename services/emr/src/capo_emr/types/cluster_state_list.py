@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: ClusterStateList) -> list:
     for item in value:
         out.append(capo_emr.types.cluster_state.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ClusterStateList:
-    import capo_emr.types.cluster_state
-
-    out: ClusterStateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_emr.types.cluster_state.deserialize_aws_json_1_1(item))
-    return out

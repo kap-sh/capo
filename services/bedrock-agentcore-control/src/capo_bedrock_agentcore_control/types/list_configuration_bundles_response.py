@@ -16,20 +16,6 @@ class ListConfigurationBundlesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationBundlesResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.configuration_bundle_summary_list
-
-    out["bundles"] = (
-        capo_bedrock_agentcore_control.types.configuration_bundle_summary_list.serialize_json(
-            value["bundles"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConfigurationBundlesResponse:
     out: ListConfigurationBundlesResponse = {}  # type: ignore[typeddict-item]
     if data.get("bundles") is not None:

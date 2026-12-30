@@ -33,32 +33,6 @@ class FormInputCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormInputCard) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["title"] = value["title"]
-    import capo_qapps.types.dependency_list
-
-    out["dependencies"] = capo_qapps.types.dependency_list.serialize_json(
-        value["dependencies"]
-    )
-    import capo_qapps.types.card_type
-
-    out["type"] = capo_qapps.types.card_type.serialize_json(value["type"])
-    import capo_qapps.types.form_input_card_metadata
-
-    out["metadata"] = capo_qapps.types.form_input_card_metadata.serialize_json(
-        value["metadata"]
-    )
-    if "compute_mode" in value:
-        import capo_qapps.types.input_card_compute_mode
-
-        out["computeMode"] = capo_qapps.types.input_card_compute_mode.serialize_json(
-            value["compute_mode"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FormInputCard:
     out: FormInputCard = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -75,43 +75,6 @@ def serialize_aws_json_1_1(value: ListConfigurationHistoryRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListConfigurationHistoryRequest:
-    out: ListConfigurationHistoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceGroupName") is not None:
-        out["resource_group_name"] = data["ResourceGroupName"]
-    if data.get("StartTime") is not None:
-        import capo_application_insights.types.start_time
-
-        out["start_time"] = (
-            capo_application_insights.types.start_time.deserialize_aws_json_1_1(
-                data["StartTime"]
-            )
-        )
-    if data.get("EndTime") is not None:
-        import capo_application_insights.types.end_time
-
-        out["end_time"] = (
-            capo_application_insights.types.end_time.deserialize_aws_json_1_1(
-                data["EndTime"]
-            )
-        )
-    if data.get("EventStatus") is not None:
-        import capo_application_insights.types.configuration_event_status
-
-        out["event_status"] = (
-            capo_application_insights.types.configuration_event_status.deserialize_aws_json_1_1(
-                data["EventStatus"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListConfigurationHistoryRequest) -> dict:
     out: dict = {}
@@ -143,37 +106,4 @@ def serialize_cbor(value: ListConfigurationHistoryRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListConfigurationHistoryRequest:
-    out: ListConfigurationHistoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceGroupName") is not None:
-        out["resource_group_name"] = data["ResourceGroupName"]
-    if data.get("StartTime") is not None:
-        import capo_application_insights.types.start_time
-
-        out["start_time"] = capo_application_insights.types.start_time.deserialize_cbor(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_application_insights.types.end_time
-
-        out["end_time"] = capo_application_insights.types.end_time.deserialize_cbor(
-            data["EndTime"]
-        )
-    if data.get("EventStatus") is not None:
-        import capo_application_insights.types.configuration_event_status
-
-        out["event_status"] = (
-            capo_application_insights.types.configuration_event_status.deserialize_cbor(
-                data["EventStatus"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
     return out

@@ -53,32 +53,3 @@ def serialize_json(value: UpdateRegionSettingsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRegionSettingsInput:
-    out: UpdateRegionSettingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceTypeOptInPreference") is not None:
-        import capo_backup.types.resource_type_opt_in_preference
-
-        out["resource_type_opt_in_preference"] = (
-            capo_backup.types.resource_type_opt_in_preference.deserialize_json(
-                data["ResourceTypeOptInPreference"]
-            )
-        )
-    if data.get("ResourceTypeManagementPreference") is not None:
-        import capo_backup.types.resource_type_management_preference
-
-        out["resource_type_management_preference"] = (
-            capo_backup.types.resource_type_management_preference.deserialize_json(
-                data["ResourceTypeManagementPreference"]
-            )
-        )
-    if data.get("ResourceTypeOptInIncremental") is not None:
-        import capo_backup.types.resource_type_opt_in_incremental
-
-        out["resource_type_opt_in_incremental"] = (
-            capo_backup.types.resource_type_opt_in_incremental.deserialize_json(
-                data["ResourceTypeOptInIncremental"]
-            )
-        )
-    return out

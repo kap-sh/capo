@@ -23,19 +23,3 @@ class ListInvalidationsRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: ListInvalidationsRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> ListInvalidationsRequest:
-    out: ListInvalidationsRequest = {}  # type: ignore[typeddict-item]
-    child_distribution_id = el.find("DistributionId")
-    if child_distribution_id is not None:
-        out["distribution_id"] = str(child_distribution_id.text or "")
-    else:
-        out["distribution_id"] = ""
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    return out

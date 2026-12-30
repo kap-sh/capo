@@ -43,38 +43,3 @@ def serialize_aws_json_1_1(value: CreateRateBasedRuleRequest) -> dict:
 
         out["Tags"] = capo_waf.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateRateBasedRuleRequest:
-    out: CreateRateBasedRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    else:
-        out["metric_name"] = ""
-    if data.get("RateKey") is not None:
-        import capo_waf.types.rate_key
-
-        out["rate_key"] = capo_waf.types.rate_key.deserialize_aws_json_1_1(
-            data["RateKey"]
-        )
-    else:
-        import typing
-
-        out["rate_key"] = typing.cast("capo_waf.types.rate_key.RateKey", "")
-    if data.get("RateLimit") is not None:
-        out["rate_limit"] = data["RateLimit"]
-    else:
-        out["rate_limit"] = 0
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_waf.types.tag_list
-
-        out["tags"] = capo_waf.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    return out

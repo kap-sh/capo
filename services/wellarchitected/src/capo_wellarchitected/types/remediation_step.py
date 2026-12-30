@@ -16,14 +16,6 @@ class RemediationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationStep) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["title"] = value["title"]
-    out["content"] = value["content"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationStep:
     out: RemediationStep = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

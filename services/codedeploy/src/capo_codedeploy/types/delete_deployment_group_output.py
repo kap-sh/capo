@@ -16,19 +16,6 @@ class DeleteDeploymentGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDeploymentGroupOutput) -> dict:
-    out: dict = {}
-    if "hooks_not_cleaned_up" in value:
-        import capo_codedeploy.types.auto_scaling_group_list
-
-        out["hooksNotCleanedUp"] = (
-            capo_codedeploy.types.auto_scaling_group_list.serialize_aws_json_1_1(
-                value["hooks_not_cleaned_up"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteDeploymentGroupOutput:
     out: DeleteDeploymentGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("hooksNotCleanedUp") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteDeploymentGroupOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDeploymentGroupOutput) -> dict:
-    out: dict = {}
-    if "hooks_not_cleaned_up" in value:
-        import capo_codedeploy.types.auto_scaling_group_list
-
-        out["hooksNotCleanedUp"] = (
-            capo_codedeploy.types.auto_scaling_group_list.serialize_cbor(
-                value["hooks_not_cleaned_up"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteDeploymentGroupOutput:
     out: DeleteDeploymentGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("hooksNotCleanedUp") is not None:

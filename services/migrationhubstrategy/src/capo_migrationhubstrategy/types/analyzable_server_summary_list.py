@@ -11,19 +11,6 @@ AnalyzableServerSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyzableServerSummaryList) -> list:
-    import capo_migrationhubstrategy.types.analyzable_server_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_migrationhubstrategy.types.analyzable_server_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AnalyzableServerSummaryList:
     import capo_migrationhubstrategy.types.analyzable_server_summary
 

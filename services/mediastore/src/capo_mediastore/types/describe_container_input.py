@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DescribeContainerInput) -> dict:
     if "container_name" in value:
         out["ContainerName"] = value["container_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeContainerInput:
-    out: DescribeContainerInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    return out

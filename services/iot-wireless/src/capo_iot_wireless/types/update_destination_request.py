@@ -43,26 +43,3 @@ def serialize_json(value: UpdateDestinationRequest) -> dict:
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDestinationRequest:
-    out: UpdateDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ExpressionType") is not None:
-        import capo_iot_wireless.types.expression_type
-
-        out["expression_type"] = (
-            capo_iot_wireless.types.expression_type.deserialize_json(
-                data["ExpressionType"]
-            )
-        )
-    if data.get("Expression") is not None:
-        out["expression"] = data["Expression"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    return out

@@ -23,20 +23,3 @@ def serialize_json(value: CreateUsagePlanKeyRequest) -> dict:
     out["keyId"] = value["key_id"]
     out["keyType"] = value["key_type"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateUsagePlanKeyRequest:
-    out: CreateUsagePlanKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("usagePlanId") is not None:
-        out["usage_plan_id"] = data["usagePlanId"]
-    else:
-        out["usage_plan_id"] = ""
-    if data.get("keyId") is not None:
-        out["key_id"] = data["keyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("keyType") is not None:
-        out["key_type"] = data["keyType"]
-    else:
-        out["key_type"] = ""
-    return out

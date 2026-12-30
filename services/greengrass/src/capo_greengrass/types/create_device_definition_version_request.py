@@ -28,18 +28,3 @@ def serialize_json(value: CreateDeviceDefinitionVersionRequest) -> dict:
             value["devices"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateDeviceDefinitionVersionRequest:
-    out: CreateDeviceDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceDefinitionId") is not None:
-        out["device_definition_id"] = data["DeviceDefinitionId"]
-    else:
-        out["device_definition_id"] = ""
-    if data.get("Devices") is not None:
-        import capo_greengrass.types.__list_of_device
-
-        out["devices"] = capo_greengrass.types.__list_of_device.deserialize_json(
-            data["Devices"]
-        )
-    return out

@@ -40,20 +40,3 @@ def serialize_aws_json_1_1(value: ListPipelineExecutionStepsRequest) -> dict:
             value["sort_order"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListPipelineExecutionStepsRequest:
-    out: ListPipelineExecutionStepsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineExecutionArn") is not None:
-        out["pipeline_execution_arn"] = data["PipelineExecutionArn"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("SortOrder") is not None:
-        import capo_sagemaker.types.sort_order
-
-        out["sort_order"] = capo_sagemaker.types.sort_order.deserialize_aws_json_1_1(
-            data["SortOrder"]
-        )
-    return out

@@ -17,25 +17,6 @@ class AvailableLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailableLimits) -> dict:
-    out: dict = {}
-    if "available_spend_amount" in value:
-        import capo_bedrock_agentcore.types.amount
-
-        out["availableSpendAmount"] = (
-            capo_bedrock_agentcore.types.amount.serialize_json(
-                value["available_spend_amount"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_bedrock_agentcore.types.date_timestamp
-
-        out["updatedAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AvailableLimits:
     out: AvailableLimits = {}  # type: ignore[typeddict-item]
     if data.get("availableSpendAmount") is not None:

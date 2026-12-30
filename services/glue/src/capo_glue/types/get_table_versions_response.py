@@ -19,21 +19,6 @@ class GetTableVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTableVersionsResponse) -> dict:
-    out: dict = {}
-    if "table_versions" in value:
-        import capo_glue.types.get_table_versions_list
-
-        out["TableVersions"] = (
-            capo_glue.types.get_table_versions_list.serialize_aws_json_1_1(
-                value["table_versions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTableVersionsResponse:
     out: GetTableVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TableVersions") is not None:

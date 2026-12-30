@@ -21,23 +21,6 @@ class ServiceResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceResource) -> dict:
-    out: dict = {}
-    out["resourceIdentifier"] = value["resource_identifier"]
-    if "input_source" in value:
-        import capo_resiliencehubv2.types.input_source
-
-        out["inputSource"] = capo_resiliencehubv2.types.input_source.serialize_json(
-            value["input_source"]
-        )
-    import capo_resiliencehubv2.types.resource
-
-    out["resource"] = capo_resiliencehubv2.types.resource.serialize_json(
-        value["resource"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceResource:
     out: ServiceResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceIdentifier") is not None:

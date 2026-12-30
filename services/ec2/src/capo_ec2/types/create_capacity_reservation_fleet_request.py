@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.availability_zone_id
     import capo_ec2.types.availability_zone_name
@@ -126,78 +124,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CreateCapacityReservationFleetRequest:
-    out: CreateCapacityReservationFleetRequest = {}  # type: ignore[typeddict-item]
-    child_allocation_strategy = el.find("AllocationStrategy")
-    if child_allocation_strategy is not None:
-        out["allocation_strategy"] = str(child_allocation_strategy.text or "")
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_instance_type_specifications = el.find("InstanceTypeSpecification")
-    if child_instance_type_specifications is not None:
-        import capo_ec2.types.reservation_fleet_instance_specification_list
-
-        out["instance_type_specifications"] = (
-            capo_ec2.types.reservation_fleet_instance_specification_list.deserialize_ec2_query(
-                child_instance_type_specifications
-            )
-        )
-    child_instance_requirements = el.find("InstanceRequirements")
-    if child_instance_requirements is not None:
-        import capo_ec2.types.instance_requirements_request
-
-        out["instance_requirements"] = (
-            capo_ec2.types.instance_requirements_request.deserialize_ec2_query(
-                child_instance_requirements
-            )
-        )
-    child_availability_zone = el.find("AvailabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_availability_zone_id = el.find("AvailabilityZoneId")
-    if child_availability_zone_id is not None:
-        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
-    child_tenancy = el.find("Tenancy")
-    if child_tenancy is not None:
-        import capo_ec2.types.fleet_capacity_reservation_tenancy
-
-        out["tenancy"] = (
-            capo_ec2.types.fleet_capacity_reservation_tenancy.deserialize_ec2_query(
-                child_tenancy
-            )
-        )
-    child_total_target_capacity = el.find("TotalTargetCapacity")
-    if child_total_target_capacity is not None:
-        out["total_target_capacity"] = int(child_total_target_capacity.text or "")
-    child_end_date = el.find("EndDate")
-    if child_end_date is not None:
-        import capo_ec2.types.millisecond_date_time
-
-        out["end_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_end_date
-        )
-    child_instance_match_criteria = el.find("InstanceMatchCriteria")
-    if child_instance_match_criteria is not None:
-        import capo_ec2.types.fleet_instance_match_criteria
-
-        out["instance_match_criteria"] = (
-            capo_ec2.types.fleet_instance_match_criteria.deserialize_ec2_query(
-                child_instance_match_criteria
-            )
-        )
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

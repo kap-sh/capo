@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.non_empty_max_length64_string
@@ -15,14 +15,6 @@ Endpoints: TypeAlias = dict[
 
 
 # --- restXml ser/de ---
-def serialize_xml(input_to_serialize: Endpoints, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    for key, value in input_to_serialize.items():
-        entry = SubElement(el, "entry")
-        SubElement(entry, "key").text = str(key)
-        SubElement(entry, "value").text = str(value)
-
-
 def deserialize_xml(el: Element) -> Endpoints:
     out: Endpoints = {}
     for entry in el.findall("entry"):
@@ -34,15 +26,6 @@ def deserialize_xml(el: Element) -> Endpoints:
         value = str(value_element.text or "")
         out[key] = value
     return out
-
-
-def serialize_xml_flat(
-    input_to_serialize: Endpoints, parent: Element, tag: str
-) -> None:
-    for key, value in input_to_serialize.items():
-        entry = SubElement(parent, tag)
-        SubElement(entry, "key").text = str(key)
-        SubElement(entry, "value").text = str(value)
 
 
 def deserialize_xml_flat(parent: Element, tag: str) -> Endpoints:

@@ -19,21 +19,6 @@ class ListCreateAccountStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCreateAccountStatusResponse) -> dict:
-    out: dict = {}
-    if "create_account_statuses" in value:
-        import capo_organizations.types.create_account_statuses
-
-        out["CreateAccountStatuses"] = (
-            capo_organizations.types.create_account_statuses.serialize_aws_json_1_1(
-                value["create_account_statuses"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCreateAccountStatusResponse:
     out: ListCreateAccountStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreateAccountStatuses") is not None:

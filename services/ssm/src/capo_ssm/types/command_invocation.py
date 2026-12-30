@@ -66,69 +66,6 @@ class CommandInvocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommandInvocation) -> dict:
-    out: dict = {}
-    if "command_id" in value:
-        out["CommandId"] = value["command_id"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "instance_name" in value:
-        out["InstanceName"] = value["instance_name"]
-    if "comment" in value:
-        out["Comment"] = value["comment"]
-    if "document_name" in value:
-        out["DocumentName"] = value["document_name"]
-    if "document_version" in value:
-        out["DocumentVersion"] = value["document_version"]
-    if "requested_date_time" in value:
-        import capo_ssm.types.date_time
-
-        out["RequestedDateTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["requested_date_time"]
-        )
-    if "status" in value:
-        import capo_ssm.types.command_invocation_status
-
-        out["Status"] = capo_ssm.types.command_invocation_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_details" in value:
-        out["StatusDetails"] = value["status_details"]
-    if "trace_output" in value:
-        out["TraceOutput"] = value["trace_output"]
-    if "standard_output_url" in value:
-        out["StandardOutputUrl"] = value["standard_output_url"]
-    if "standard_error_url" in value:
-        out["StandardErrorUrl"] = value["standard_error_url"]
-    if "command_plugins" in value:
-        import capo_ssm.types.command_plugin_list
-
-        out["CommandPlugins"] = (
-            capo_ssm.types.command_plugin_list.serialize_aws_json_1_1(
-                value["command_plugins"]
-            )
-        )
-    if "service_role" in value:
-        out["ServiceRole"] = value["service_role"]
-    if "notification_config" in value:
-        import capo_ssm.types.notification_config
-
-        out["NotificationConfig"] = (
-            capo_ssm.types.notification_config.serialize_aws_json_1_1(
-                value["notification_config"]
-            )
-        )
-    if "cloud_watch_output_config" in value:
-        import capo_ssm.types.cloud_watch_output_config
-
-        out["CloudWatchOutputConfig"] = (
-            capo_ssm.types.cloud_watch_output_config.serialize_aws_json_1_1(
-                value["cloud_watch_output_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CommandInvocation:
     out: CommandInvocation = {}  # type: ignore[typeddict-item]
     if data.get("CommandId") is not None:

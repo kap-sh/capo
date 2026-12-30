@@ -16,18 +16,6 @@ class GetAgenticContextResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAgenticContextResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_context
-
-    out["AgenticContext"] = (
-        capo_workspaces.types.agentic_context.serialize_aws_json_1_1(
-            value["agentic_context"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAgenticContextResult:
     out: GetAgenticContextResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContext") is not None:
@@ -44,16 +32,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetAgenticContextResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAgenticContextResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_context
-
-    out["AgenticContext"] = capo_workspaces.types.agentic_context.serialize_cbor(
-        value["agentic_context"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAgenticContextResult:
     out: GetAgenticContextResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContext") is not None:

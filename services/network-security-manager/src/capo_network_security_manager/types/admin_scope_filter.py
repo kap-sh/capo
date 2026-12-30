@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_network_security_manager.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_network_security_manager.types._unknown import UnknownUnionMember
 
@@ -39,33 +38,6 @@ AdminScopeFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminScopeFilter) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AdminScopeFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "includeAll" in value:
-        return {"includeAll": {}}
-    elif "includeOnly" in value:
-        import capo_network_security_manager.types.admin_scope_selection
-
-        return {
-            "includeOnly": capo_network_security_manager.types.admin_scope_selection.serialize_json(
-                value["includeOnly"]
-            )
-        }
-    elif "excludeOnly" in value:
-        import capo_network_security_manager.types.admin_scope_selection
-
-        return {
-            "excludeOnly": capo_network_security_manager.types.admin_scope_selection.serialize_json(
-                value["excludeOnly"]
-            )
-        }
-    else:
-        raise SerializationError("AdminScopeFilter: no variant present")
-
-
 def deserialize_json(data: dict) -> AdminScopeFilter:
     if data.get("includeAll") is not None:
         return {"includeAll": None}

@@ -32,45 +32,6 @@ class PracticeRunConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PracticeRunConfiguration) -> dict:
-    out: dict = {}
-    if "blocking_alarms" in value:
-        import capo_arc_zonal_shift.types.blocking_alarms
-
-        out["blockingAlarms"] = (
-            capo_arc_zonal_shift.types.blocking_alarms.serialize_json(
-                value["blocking_alarms"]
-            )
-        )
-    import capo_arc_zonal_shift.types.outcome_alarms
-
-    out["outcomeAlarms"] = capo_arc_zonal_shift.types.outcome_alarms.serialize_json(
-        value["outcome_alarms"]
-    )
-    if "blocked_windows" in value:
-        import capo_arc_zonal_shift.types.blocked_windows
-
-        out["blockedWindows"] = (
-            capo_arc_zonal_shift.types.blocked_windows.serialize_json(
-                value["blocked_windows"]
-            )
-        )
-    if "allowed_windows" in value:
-        import capo_arc_zonal_shift.types.allowed_windows
-
-        out["allowedWindows"] = (
-            capo_arc_zonal_shift.types.allowed_windows.serialize_json(
-                value["allowed_windows"]
-            )
-        )
-    import capo_arc_zonal_shift.types.blocked_dates
-
-    out["blockedDates"] = capo_arc_zonal_shift.types.blocked_dates.serialize_json(
-        value.get("blocked_dates", [])
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PracticeRunConfiguration:
     out: PracticeRunConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("blockingAlarms") is not None:

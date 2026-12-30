@@ -16,19 +16,6 @@ class DescribeStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeStreamOutput) -> dict:
-    out: dict = {}
-    if "stream_description" in value:
-        import capo_dynamodb_streams.types.stream_description
-
-        out["StreamDescription"] = (
-            capo_dynamodb_streams.types.stream_description.serialize_aws_json_1_0(
-                value["stream_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeStreamOutput:
     out: DescribeStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamDescription") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeDaemonRequest) -> dict:
     out: dict = {}
     out["daemonArn"] = value["daemon_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDaemonRequest:
-    out: DescribeDaemonRequest = {}  # type: ignore[typeddict-item]
-    if data.get("daemonArn") is not None:
-        out["daemon_arn"] = data["daemonArn"]
-    else:
-        out["daemon_arn"] = ""
-    return out

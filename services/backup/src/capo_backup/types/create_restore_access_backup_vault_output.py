@@ -25,27 +25,6 @@ class CreateRestoreAccessBackupVaultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRestoreAccessBackupVaultOutput) -> dict:
-    out: dict = {}
-    if "restore_access_backup_vault_arn" in value:
-        out["RestoreAccessBackupVaultArn"] = value["restore_access_backup_vault_arn"]
-    if "vault_state" in value:
-        import capo_backup.types.vault_state
-
-        out["VaultState"] = capo_backup.types.vault_state.serialize_json(
-            value["vault_state"]
-        )
-    if "restore_access_backup_vault_name" in value:
-        out["RestoreAccessBackupVaultName"] = value["restore_access_backup_vault_name"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRestoreAccessBackupVaultOutput:
     out: CreateRestoreAccessBackupVaultOutput = {}  # type: ignore[typeddict-item]
     if data.get("RestoreAccessBackupVaultArn") is not None:

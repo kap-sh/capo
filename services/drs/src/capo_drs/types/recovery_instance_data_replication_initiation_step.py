@@ -21,15 +21,6 @@ class RecoveryInstanceDataReplicationInitiationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryInstanceDataReplicationInitiationStep) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryInstanceDataReplicationInitiationStep:
     out: RecoveryInstanceDataReplicationInitiationStep = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -45,57 +45,6 @@ class DescribeExperienceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeExperienceResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "index_id" in value:
-        out["IndexId"] = value["index_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "endpoints" in value:
-        import capo_kendra.types.experience_endpoints
-
-        out["Endpoints"] = (
-            capo_kendra.types.experience_endpoints.serialize_aws_json_1_1(
-                value["endpoints"]
-            )
-        )
-    if "configuration" in value:
-        import capo_kendra.types.experience_configuration
-
-        out["Configuration"] = (
-            capo_kendra.types.experience_configuration.serialize_aws_json_1_1(
-                value["configuration"]
-            )
-        )
-    if "created_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["CreatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["UpdatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_kendra.types.experience_status
-
-        out["Status"] = capo_kendra.types.experience_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeExperienceResponse:
     out: DescribeExperienceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

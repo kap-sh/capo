@@ -31,26 +31,6 @@ class StartDatasetGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDatasetGenerationResponse) -> dict:
-    out: dict = {}
-    out["generationId"] = value["generation_id"]
-    out["name"] = value["name"]
-    out["datasetId"] = value["dataset_id"]
-    import capo_bedrock_agentcore.types.dataset_generation_status
-
-    out["status"] = (
-        capo_bedrock_agentcore.types.dataset_generation_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore._protocol.serialize
-
-    out["createdAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartDatasetGenerationResponse:
     out: StartDatasetGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("generationId") is not None:

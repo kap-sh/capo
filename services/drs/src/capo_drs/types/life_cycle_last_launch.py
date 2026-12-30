@@ -19,21 +19,6 @@ class LifeCycleLastLaunch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifeCycleLastLaunch) -> dict:
-    out: dict = {}
-    if "initiated" in value:
-        import capo_drs.types.life_cycle_last_launch_initiated
-
-        out["initiated"] = (
-            capo_drs.types.life_cycle_last_launch_initiated.serialize_json(
-                value["initiated"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> LifeCycleLastLaunch:
     out: LifeCycleLastLaunch = {}  # type: ignore[typeddict-item]
     if data.get("initiated") is not None:

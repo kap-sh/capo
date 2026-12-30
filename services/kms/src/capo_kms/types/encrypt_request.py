@@ -68,47 +68,6 @@ def serialize_aws_json_1_1(value: EncryptRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EncryptRequest:
-    out: EncryptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("Plaintext") is not None:
-        import capo_kms.types.plaintext_type
-
-        out["plaintext"] = capo_kms.types.plaintext_type.deserialize_aws_json_1_1(
-            data["Plaintext"]
-        )
-    else:
-        out["plaintext"] = b""
-    if data.get("EncryptionContext") is not None:
-        import capo_kms.types.encryption_context_type
-
-        out["encryption_context"] = (
-            capo_kms.types.encryption_context_type.deserialize_aws_json_1_1(
-                data["EncryptionContext"]
-            )
-        )
-    if data.get("GrantTokens") is not None:
-        import capo_kms.types.grant_token_list
-
-        out["grant_tokens"] = capo_kms.types.grant_token_list.deserialize_aws_json_1_1(
-            data["GrantTokens"]
-        )
-    if data.get("EncryptionAlgorithm") is not None:
-        import capo_kms.types.encryption_algorithm_spec
-
-        out["encryption_algorithm"] = (
-            capo_kms.types.encryption_algorithm_spec.deserialize_aws_json_1_1(
-                data["EncryptionAlgorithm"]
-            )
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out
-
-
 def redact_sensitive(value: EncryptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plaintext" in value:

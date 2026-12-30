@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_imagebuilder.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_imagebuilder.types.client_token
     import capo_imagebuilder.types.date_time_timestamp
@@ -73,49 +71,4 @@ def serialize_json(value: StartResourceStateUpdateRequest) -> dict:
             value["update_at"]
         )
     out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartResourceStateUpdateRequest:
-    out: StartResourceStateUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("state") is not None:
-        import capo_imagebuilder.types.resource_state
-
-        out["state"] = capo_imagebuilder.types.resource_state.deserialize_json(
-            data["state"]
-        )
-    else:
-        raise DeserializationError("StartResourceStateUpdateRequest.state required")
-    if data.get("executionRole") is not None:
-        out["execution_role"] = data["executionRole"]
-    if data.get("includeResources") is not None:
-        import capo_imagebuilder.types.resource_state_update_include_resources
-
-        out["include_resources"] = (
-            capo_imagebuilder.types.resource_state_update_include_resources.deserialize_json(
-                data["includeResources"]
-            )
-        )
-    if data.get("exclusionRules") is not None:
-        import capo_imagebuilder.types.resource_state_update_exclusion_rules
-
-        out["exclusion_rules"] = (
-            capo_imagebuilder.types.resource_state_update_exclusion_rules.deserialize_json(
-                data["exclusionRules"]
-            )
-        )
-    if data.get("updateAt") is not None:
-        import capo_imagebuilder.types.date_time_timestamp
-
-        out["update_at"] = capo_imagebuilder.types.date_time_timestamp.deserialize_json(
-            data["updateAt"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
     return out

@@ -31,16 +31,3 @@ def serialize_json(value: UpdateOtaTaskRequest) -> dict:
     if "task_configuration_id" in value:
         out["TaskConfigurationId"] = value["task_configuration_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateOtaTaskRequest:
-    out: UpdateOtaTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("TaskConfigurationId") is not None:
-        out["task_configuration_id"] = data["TaskConfigurationId"]
-    return out

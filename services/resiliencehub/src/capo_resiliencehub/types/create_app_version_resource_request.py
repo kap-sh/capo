@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_resiliencehub.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_resiliencehub.types.additional_info_map
     import capo_resiliencehub.types.app_component_name_list
@@ -84,59 +82,4 @@ def serialize_json(value: CreateAppVersionResourceRequest) -> dict:
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAppVersionResourceRequest:
-    out: CreateAppVersionResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    if data.get("logicalResourceId") is not None:
-        import capo_resiliencehub.types.logical_resource_id
-
-        out["logical_resource_id"] = (
-            capo_resiliencehub.types.logical_resource_id.deserialize_json(
-                data["logicalResourceId"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAppVersionResourceRequest.logical_resource_id required"
-        )
-    if data.get("physicalResourceId") is not None:
-        out["physical_resource_id"] = data["physicalResourceId"]
-    else:
-        out["physical_resource_id"] = ""
-    if data.get("awsRegion") is not None:
-        out["aws_region"] = data["awsRegion"]
-    if data.get("awsAccountId") is not None:
-        out["aws_account_id"] = data["awsAccountId"]
-    if data.get("resourceType") is not None:
-        out["resource_type"] = data["resourceType"]
-    else:
-        out["resource_type"] = ""
-    if data.get("appComponents") is not None:
-        import capo_resiliencehub.types.app_component_name_list
-
-        out["app_components"] = (
-            capo_resiliencehub.types.app_component_name_list.deserialize_json(
-                data["appComponents"]
-            )
-        )
-    else:
-        out["app_components"] = []
-    if data.get("additionalInfo") is not None:
-        import capo_resiliencehub.types.additional_info_map
-
-        out["additional_info"] = (
-            capo_resiliencehub.types.additional_info_map.deserialize_json(
-                data["additionalInfo"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

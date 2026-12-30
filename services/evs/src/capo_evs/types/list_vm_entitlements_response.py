@@ -17,19 +17,6 @@ class ListVmEntitlementsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVmEntitlementsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "entitlements" in value:
-        import capo_evs.types.vm_entitlement_list
-
-        out["entitlements"] = capo_evs.types.vm_entitlement_list.serialize_aws_json_1_0(
-            value["entitlements"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListVmEntitlementsResponse:
     out: ListVmEntitlementsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

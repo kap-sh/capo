@@ -54,61 +54,6 @@ class ServerlessFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerlessFunction) -> dict:
-    out: dict = {}
-    if "serverless_function_name" in value:
-        out["serverlessFunctionName"] = value["serverless_function_name"]
-    if "runtime" in value:
-        out["runtime"] = value["runtime"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "code_digest" in value:
-        out["codeDigest"] = value["code_digest"]
-    if "last_modified_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["lastModifiedAt"] = (
-            capo_inspector2.types.date_time_timestamp.serialize_json(
-                value["last_modified_at"]
-            )
-        )
-    if "network_id" in value:
-        out["networkId"] = value["network_id"]
-    if "subnet_ids" in value:
-        import capo_inspector2.types.cloud_subnet_id_list
-
-        out["subnetIds"] = capo_inspector2.types.cloud_subnet_id_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_inspector2.types.cloud_security_group_id_list
-
-        out["securityGroupIds"] = (
-            capo_inspector2.types.cloud_security_group_id_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "execution_role" in value:
-        out["executionRole"] = value["execution_role"]
-    if "package_type" in value:
-        out["packageType"] = value["package_type"]
-    if "architectures" in value:
-        import capo_inspector2.types.architecture_list
-
-        out["architectures"] = capo_inspector2.types.architecture_list.serialize_json(
-            value["architectures"]
-        )
-    if "layers" in value:
-        import capo_inspector2.types.serverless_function_layer_list
-
-        out["layers"] = (
-            capo_inspector2.types.serverless_function_layer_list.serialize_json(
-                value["layers"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServerlessFunction:
     out: ServerlessFunction = {}  # type: ignore[typeddict-item]
     if data.get("serverlessFunctionName") is not None:

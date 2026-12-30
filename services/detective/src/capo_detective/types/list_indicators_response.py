@@ -27,23 +27,6 @@ class ListIndicatorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIndicatorsResponse) -> dict:
-    out: dict = {}
-    if "graph_arn" in value:
-        out["GraphArn"] = value["graph_arn"]
-    if "investigation_id" in value:
-        out["InvestigationId"] = value["investigation_id"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "indicators" in value:
-        import capo_detective.types.indicators
-
-        out["Indicators"] = capo_detective.types.indicators.serialize_json(
-            value["indicators"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListIndicatorsResponse:
     out: ListIndicatorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("GraphArn") is not None:

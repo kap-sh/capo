@@ -8,11 +8,6 @@ class DeleteCalculatedAttributeDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCalculatedAttributeDefinitionResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCalculatedAttributeDefinitionResponse:
     out: DeleteCalculatedAttributeDefinitionResponse = {}  # type: ignore[typeddict-item]
     return out

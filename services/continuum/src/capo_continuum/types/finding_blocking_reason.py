@@ -15,9 +15,5 @@ FindingBlockingReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingBlockingReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FindingBlockingReason:
     return cast(FindingBlockingReason, data)

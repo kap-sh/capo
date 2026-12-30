@@ -11,15 +11,6 @@ GuardrailTopicList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTopicList) -> list:
-    import capo_bedrock_runtime.types.guardrail_topic
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock_runtime.types.guardrail_topic.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GuardrailTopicList:
     import capo_bedrock_runtime.types.guardrail_topic
 

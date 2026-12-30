@@ -14,13 +14,6 @@ class CreateCertificateAuthorityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCertificateAuthorityResponse) -> dict:
-    out: dict = {}
-    if "certificate_authority_arn" in value:
-        out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCertificateAuthorityResponse:
     out: CreateCertificateAuthorityResponse = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityArn") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateCertificateAuthorityResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCertificateAuthorityResponse) -> dict:
-    out: dict = {}
-    if "certificate_authority_arn" in value:
-        out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateCertificateAuthorityResponse:
     out: CreateCertificateAuthorityResponse = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityArn") is not None:

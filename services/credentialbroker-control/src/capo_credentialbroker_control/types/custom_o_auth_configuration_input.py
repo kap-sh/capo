@@ -51,37 +51,6 @@ def serialize_json(value: CustomOAuthConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomOAuthConfigurationInput:
-    out: CustomOAuthConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientAuthenticationConfiguration") is not None:
-        import capo_credentialbroker_control.types.client_authentication_configuration_input
-
-        out["client_authentication_configuration"] = (
-            capo_credentialbroker_control.types.client_authentication_configuration_input.deserialize_json(
-                data["clientAuthenticationConfiguration"]
-            )
-        )
-    if data.get("oauthDiscovery") is not None:
-        import capo_credentialbroker_control.types.o_auth_discovery
-
-        out["oauth_discovery"] = (
-            capo_credentialbroker_control.types.o_auth_discovery.deserialize_json(
-                data["oauthDiscovery"]
-            )
-        )
-    else:
-        out["oauth_discovery"] = {"$unknown": {"name": ""}}
-    if data.get("onBehalfOfTokenExchangeConfiguration") is not None:
-        import capo_credentialbroker_control.types.on_behalf_of_token_exchange_configuration_input
-
-        out["on_behalf_of_token_exchange_configuration"] = (
-            capo_credentialbroker_control.types.on_behalf_of_token_exchange_configuration_input.deserialize_json(
-                data["onBehalfOfTokenExchangeConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CustomOAuthConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_authentication_configuration" in value:

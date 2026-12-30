@@ -18,14 +18,3 @@ def serialize_json(value: TableAttributesList) -> list:
     for item in value:
         out.append(capo_athena.types.table_attributes.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TableAttributesList:
-    import capo_athena.types.table_attributes
-
-    out: TableAttributesList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_athena.types.table_attributes.deserialize_json(item))
-    return out

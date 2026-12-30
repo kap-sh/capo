@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.ascii_string_max_len255
 
@@ -30,14 +28,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Name", str(value["name"])))
     if "value" in value:
         pairs.append((f"{key_prefix}Value", str(value["value"])))
-
-
-def deserialize_query(el: Element) -> PutAccountSettingType:
-    out: PutAccountSettingType = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_value = el.find("Value")
-    if child_value is not None:
-        out["value"] = str(child_value.text or "")
-    return out

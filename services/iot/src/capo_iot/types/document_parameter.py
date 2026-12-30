@@ -26,20 +26,6 @@ class DocumentParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentParameter) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "regex" in value:
-        out["regex"] = value["regex"]
-    if "example" in value:
-        out["example"] = value["example"]
-    out["optional"] = value.get("optional", False)
-    return out
-
-
 def deserialize_json(data: dict) -> DocumentParameter:
     out: DocumentParameter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

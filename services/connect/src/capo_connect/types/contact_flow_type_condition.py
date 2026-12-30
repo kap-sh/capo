@@ -25,16 +25,3 @@ def serialize_json(value: ContactFlowTypeCondition) -> dict:
             value["contact_flow_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ContactFlowTypeCondition:
-    out: ContactFlowTypeCondition = {}  # type: ignore[typeddict-item]
-    if data.get("ContactFlowType") is not None:
-        import capo_connect.types.contact_flow_type
-
-        out["contact_flow_type"] = (
-            capo_connect.types.contact_flow_type.deserialize_json(
-                data["ContactFlowType"]
-            )
-        )
-    return out

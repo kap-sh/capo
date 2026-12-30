@@ -21,23 +21,6 @@ class GetHubConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHubConfigurationResponse) -> dict:
-    out: dict = {}
-    if "hub_token_timer_expiry_setting_in_seconds" in value:
-        out["HubTokenTimerExpirySettingInSeconds"] = value[
-            "hub_token_timer_expiry_setting_in_seconds"
-        ]
-    if "updated_at" in value:
-        import capo_iot_managed_integrations.types.hub_configuration_updated_at
-
-        out["UpdatedAt"] = (
-            capo_iot_managed_integrations.types.hub_configuration_updated_at.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetHubConfigurationResponse:
     out: GetHubConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubTokenTimerExpirySettingInSeconds") is not None:

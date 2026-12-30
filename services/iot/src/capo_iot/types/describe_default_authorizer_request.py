@@ -11,8 +11,3 @@ class DescribeDefaultAuthorizerRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeDefaultAuthorizerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeDefaultAuthorizerRequest:
-    out: DescribeDefaultAuthorizerRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.description_string
     import capo_glue.types.glue_tables
@@ -103,69 +101,6 @@ def serialize_aws_json_1_1(value: CreateMLTransformRequest) -> dict:
         out["TransformEncryption"] = (
             capo_glue.types.transform_encryption.serialize_aws_json_1_1(
                 value["transform_encryption"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateMLTransformRequest:
-    out: CreateMLTransformRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("InputRecordTables") is not None:
-        import capo_glue.types.glue_tables
-
-        out["input_record_tables"] = (
-            capo_glue.types.glue_tables.deserialize_aws_json_1_1(
-                data["InputRecordTables"]
-            )
-        )
-    else:
-        out["input_record_tables"] = []
-    if data.get("Parameters") is not None:
-        import capo_glue.types.transform_parameters
-
-        out["parameters"] = (
-            capo_glue.types.transform_parameters.deserialize_aws_json_1_1(
-                data["Parameters"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateMLTransformRequest.parameters required")
-    if data.get("Role") is not None:
-        out["role"] = data["Role"]
-    else:
-        out["role"] = ""
-    if data.get("GlueVersion") is not None:
-        out["glue_version"] = data["GlueVersion"]
-    if data.get("MaxCapacity") is not None:
-        out["max_capacity"] = float(data["MaxCapacity"])
-    if data.get("WorkerType") is not None:
-        import capo_glue.types.worker_type
-
-        out["worker_type"] = capo_glue.types.worker_type.deserialize_aws_json_1_1(
-            data["WorkerType"]
-        )
-    if data.get("NumberOfWorkers") is not None:
-        out["number_of_workers"] = data["NumberOfWorkers"]
-    if data.get("Timeout") is not None:
-        out["timeout"] = data["Timeout"]
-    if data.get("MaxRetries") is not None:
-        out["max_retries"] = data["MaxRetries"]
-    if data.get("Tags") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("TransformEncryption") is not None:
-        import capo_glue.types.transform_encryption
-
-        out["transform_encryption"] = (
-            capo_glue.types.transform_encryption.deserialize_aws_json_1_1(
-                data["TransformEncryption"]
             )
         )
     return out

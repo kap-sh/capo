@@ -17,13 +17,6 @@ class RouteTransitOverviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitOverviewSummary) -> dict:
-    out: dict = {}
-    out["Distance"] = value["distance"]
-    out["Duration"] = value["duration"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTransitOverviewSummary:
     out: RouteTransitOverviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Distance") is not None:

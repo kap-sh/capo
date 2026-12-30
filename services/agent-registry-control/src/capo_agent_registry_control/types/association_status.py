@@ -12,9 +12,5 @@ AssociationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AssociationStatus:
     return cast(AssociationStatus, data)

@@ -32,26 +32,6 @@ class EngagementResourceAssociationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementResourceAssociationSummary) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    if "engagement_id" in value:
-        out["EngagementId"] = value["engagement_id"]
-    if "resource_type" in value:
-        import capo_partnercentral_selling.types.resource_type
-
-        out["ResourceType"] = (
-            capo_partnercentral_selling.types.resource_type.serialize_aws_json_1_0(
-                value["resource_type"]
-            )
-        )
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EngagementResourceAssociationSummary:
     out: EngagementResourceAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

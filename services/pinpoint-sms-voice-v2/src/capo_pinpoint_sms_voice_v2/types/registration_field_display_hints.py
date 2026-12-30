@@ -30,31 +30,6 @@ class RegistrationFieldDisplayHints(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationFieldDisplayHints) -> dict:
-    out: dict = {}
-    out["Title"] = value["title"]
-    out["ShortDescription"] = value["short_description"]
-    if "long_description" in value:
-        out["LongDescription"] = value["long_description"]
-    if "documentation_title" in value:
-        out["DocumentationTitle"] = value["documentation_title"]
-    if "documentation_link" in value:
-        out["DocumentationLink"] = value["documentation_link"]
-    if "select_option_descriptions" in value:
-        import capo_pinpoint_sms_voice_v2.types.select_option_descriptions_list
-
-        out["SelectOptionDescriptions"] = (
-            capo_pinpoint_sms_voice_v2.types.select_option_descriptions_list.serialize_aws_json_1_0(
-                value["select_option_descriptions"]
-            )
-        )
-    if "text_validation_description" in value:
-        out["TextValidationDescription"] = value["text_validation_description"]
-    if "example_text_value" in value:
-        out["ExampleTextValue"] = value["example_text_value"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldDisplayHints:
     out: RegistrationFieldDisplayHints = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:

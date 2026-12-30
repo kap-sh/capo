@@ -16,19 +16,6 @@ class RecommendationPillarSpecificAggregates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationPillarSpecificAggregates) -> dict:
-    out: dict = {}
-    if "cost_optimizing" in value:
-        import capo_trustedadvisor.types.recommendation_cost_optimizing_aggregates
-
-        out["costOptimizing"] = (
-            capo_trustedadvisor.types.recommendation_cost_optimizing_aggregates.serialize_json(
-                value["cost_optimizing"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationPillarSpecificAggregates:
     out: RecommendationPillarSpecificAggregates = {}  # type: ignore[typeddict-item]
     if data.get("costOptimizing") is not None:

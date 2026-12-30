@@ -42,35 +42,6 @@ class InvestigationThreatAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationThreatAssessment) -> dict:
-    out: dict = {}
-    if "reputation" in value:
-        import capo_guardduty.types.reputation
-
-        out["reputation"] = capo_guardduty.types.reputation.serialize_json(
-            value["reputation"]
-        )
-    if "threat_confidence" in value:
-        import capo_guardduty.types.threat_confidence
-
-        out["threatConfidence"] = capo_guardduty.types.threat_confidence.serialize_json(
-            value["threat_confidence"]
-        )
-    if "classification" in value:
-        out["classification"] = value["classification"]
-    if "assessment" in value:
-        out["assessment"] = value["assessment"]
-    if "authentication_context" in value:
-        out["authenticationContext"] = value["authentication_context"]
-    if "rds_control_plane_activity" in value:
-        out["rdsControlPlaneActivity"] = value["rds_control_plane_activity"]
-    if "ip_account_activity" in value:
-        out["ipAccountActivity"] = value["ip_account_activity"]
-    if "credential_compromise" in value:
-        out["credentialCompromise"] = value["credential_compromise"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationThreatAssessment:
     out: InvestigationThreatAssessment = {}  # type: ignore[typeddict-item]
     if data.get("reputation") is not None:

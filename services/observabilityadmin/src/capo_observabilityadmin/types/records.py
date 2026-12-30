@@ -16,14 +16,3 @@ def serialize_json(value: Records) -> list:
     for item in value:
         out.append(capo_observabilityadmin.types.record.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> Records:
-    import capo_observabilityadmin.types.record
-
-    out: Records = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_observabilityadmin.types.record.deserialize_json(item))
-    return out

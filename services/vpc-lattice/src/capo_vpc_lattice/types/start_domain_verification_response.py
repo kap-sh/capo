@@ -28,23 +28,6 @@ class StartDomainVerificationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDomainVerificationResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["domainName"] = value["domain_name"]
-    out["status"] = value["status"]
-    if "txt_method_config" in value:
-        import capo_vpc_lattice.types.txt_method_config
-
-        out["txtMethodConfig"] = (
-            capo_vpc_lattice.types.txt_method_config.serialize_json(
-                value["txt_method_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartDomainVerificationResponse:
     out: StartDomainVerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

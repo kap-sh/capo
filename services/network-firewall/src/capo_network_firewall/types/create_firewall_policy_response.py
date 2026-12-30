@@ -21,19 +21,6 @@ class CreateFirewallPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateFirewallPolicyResponse) -> dict:
-    out: dict = {}
-    out["UpdateToken"] = value["update_token"]
-    import capo_network_firewall.types.firewall_policy_response
-
-    out["FirewallPolicyResponse"] = (
-        capo_network_firewall.types.firewall_policy_response.serialize_aws_json_1_0(
-            value["firewall_policy_response"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateFirewallPolicyResponse:
     out: CreateFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
@@ -56,19 +43,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateFirewallPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateFirewallPolicyResponse) -> dict:
-    out: dict = {}
-    out["UpdateToken"] = value["update_token"]
-    import capo_network_firewall.types.firewall_policy_response
-
-    out["FirewallPolicyResponse"] = (
-        capo_network_firewall.types.firewall_policy_response.serialize_cbor(
-            value["firewall_policy_response"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateFirewallPolicyResponse:
     out: CreateFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:

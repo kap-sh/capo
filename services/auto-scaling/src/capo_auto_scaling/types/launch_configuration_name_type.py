@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.xml_string_max_len255
 
@@ -29,13 +27,3 @@ def serialize_query(
                 str(value["launch_configuration_name"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> LaunchConfigurationNameType:
-    out: LaunchConfigurationNameType = {}  # type: ignore[typeddict-item]
-    child_launch_configuration_name = el.find("LaunchConfigurationName")
-    if child_launch_configuration_name is not None:
-        out["launch_configuration_name"] = str(
-            child_launch_configuration_name.text or ""
-        )
-    return out

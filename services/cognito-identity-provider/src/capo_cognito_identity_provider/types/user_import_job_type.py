@@ -69,66 +69,6 @@ class UserImportJobType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserImportJobType) -> dict:
-    out: dict = {}
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    if "pre_signed_url" in value:
-        out["PreSignedUrl"] = value["pre_signed_url"]
-    if "creation_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CreationDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "start_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["StartDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["start_date"]
-            )
-        )
-    if "completion_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CompletionDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["completion_date"]
-            )
-        )
-    if "status" in value:
-        import capo_cognito_identity_provider.types.user_import_job_status_type
-
-        out["Status"] = (
-            capo_cognito_identity_provider.types.user_import_job_status_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "cloud_watch_logs_role_arn" in value:
-        out["CloudWatchLogsRoleArn"] = value["cloud_watch_logs_role_arn"]
-    out["ImportedUsers"] = value.get("imported_users", 0)
-    out["SkippedUsers"] = value.get("skipped_users", 0)
-    out["FailedUsers"] = value.get("failed_users", 0)
-    if "completion_message" in value:
-        out["CompletionMessage"] = value["completion_message"]
-    if "password_hashing_algorithm" in value:
-        import capo_cognito_identity_provider.types.password_hashing_algorithm_type
-
-        out["PasswordHashingAlgorithm"] = (
-            capo_cognito_identity_provider.types.password_hashing_algorithm_type.serialize_aws_json_1_1(
-                value["password_hashing_algorithm"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserImportJobType:
     out: UserImportJobType = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:

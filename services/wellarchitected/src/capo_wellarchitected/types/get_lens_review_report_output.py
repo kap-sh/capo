@@ -21,23 +21,6 @@ class GetLensReviewReportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLensReviewReportOutput) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "milestone_number" in value:
-        out["MilestoneNumber"] = value["milestone_number"]
-    if "lens_review_report" in value:
-        import capo_wellarchitected.types.lens_review_report
-
-        out["LensReviewReport"] = (
-            capo_wellarchitected.types.lens_review_report.serialize_json(
-                value["lens_review_report"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLensReviewReportOutput:
     out: GetLensReviewReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:

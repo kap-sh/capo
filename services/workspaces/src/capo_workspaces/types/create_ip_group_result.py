@@ -14,13 +14,6 @@ class CreateIpGroupResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIpGroupResult) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["GroupId"] = value["group_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateIpGroupResult:
     out: CreateIpGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("GroupId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateIpGroupResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateIpGroupResult) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["GroupId"] = value["group_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateIpGroupResult:
     out: CreateIpGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("GroupId") is not None:

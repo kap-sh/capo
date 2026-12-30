@@ -100,55 +100,6 @@ def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateUserRequest:
-    out: UpdateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("Role") is not None:
-        import capo_workmail.types.user_role
-
-        out["role"] = capo_workmail.types.user_role.deserialize_aws_json_1_1(
-            data["Role"]
-        )
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("FirstName") is not None:
-        out["first_name"] = data["FirstName"]
-    if data.get("LastName") is not None:
-        out["last_name"] = data["LastName"]
-    if data.get("HiddenFromGlobalAddressList") is not None:
-        out["hidden_from_global_address_list"] = data["HiddenFromGlobalAddressList"]
-    if data.get("Initials") is not None:
-        out["initials"] = data["Initials"]
-    if data.get("Telephone") is not None:
-        out["telephone"] = data["Telephone"]
-    if data.get("Street") is not None:
-        out["street"] = data["Street"]
-    if data.get("JobTitle") is not None:
-        out["job_title"] = data["JobTitle"]
-    if data.get("City") is not None:
-        out["city"] = data["City"]
-    if data.get("Company") is not None:
-        out["company"] = data["Company"]
-    if data.get("ZipCode") is not None:
-        out["zip_code"] = data["ZipCode"]
-    if data.get("Department") is not None:
-        out["department"] = data["Department"]
-    if data.get("Country") is not None:
-        out["country"] = data["Country"]
-    if data.get("Office") is not None:
-        out["office"] = data["Office"]
-    if data.get("IdentityProviderUserId") is not None:
-        out["identity_provider_user_id"] = data["IdentityProviderUserId"]
-    return out
-
-
 def redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

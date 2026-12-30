@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: ListRoleAssociationsRequest) -> dict:
     if "role_type" in value:
         out["roleType"] = value["role_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListRoleAssociationsRequest:
-    out: ListRoleAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("targetArn") is not None:
-        out["target_arn"] = data["targetArn"]
-    else:
-        out["target_arn"] = ""
-    if data.get("roleType") is not None:
-        out["role_type"] = data["roleType"]
-    return out

@@ -23,17 +23,6 @@ class SetDefaultMessageTypeResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SetDefaultMessageTypeResult) -> dict:
-    out: dict = {}
-    if "configuration_set_arn" in value:
-        out["ConfigurationSetArn"] = value["configuration_set_arn"]
-    if "configuration_set_name" in value:
-        out["ConfigurationSetName"] = value["configuration_set_name"]
-    if "message_type" in value:
-        out["MessageType"] = value["message_type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SetDefaultMessageTypeResult:
     out: SetDefaultMessageTypeResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetArn") is not None:

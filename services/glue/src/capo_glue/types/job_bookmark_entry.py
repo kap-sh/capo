@@ -29,22 +29,6 @@ class JobBookmarkEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobBookmarkEntry) -> dict:
-    out: dict = {}
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    out["Version"] = value.get("version", 0)
-    out["Run"] = value.get("run", 0)
-    out["Attempt"] = value.get("attempt", 0)
-    if "previous_run_id" in value:
-        out["PreviousRunId"] = value["previous_run_id"]
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "job_bookmark" in value:
-        out["JobBookmark"] = value["job_bookmark"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> JobBookmarkEntry:
     out: JobBookmarkEntry = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:

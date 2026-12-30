@@ -60,41 +60,6 @@ def serialize_json(value: UpdateCaseRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateCaseRequest:
-    out: UpdateCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("fields") is not None:
-        import capo_connectcases.types.field_value_list
-
-        out["fields"] = capo_connectcases.types.field_value_list.deserialize_json(
-            data["fields"]
-        )
-    else:
-        out["fields"] = []
-    if data.get("performedBy") is not None:
-        import capo_connectcases.types.user_union
-
-        out["performed_by"] = capo_connectcases.types.user_union.deserialize_json(
-            data["performedBy"]
-        )
-    if data.get("customerId") is not None:
-        out["customer_id"] = data["customerId"]
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("identifierType") is not None:
-        out["identifier_type"] = data["identifierType"]
-    return out
-
-
 def redact_sensitive(value: UpdateCaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "performed_by" in value:

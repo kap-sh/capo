@@ -30,16 +30,3 @@ def serialize_json(value: TemplateAttributes) -> dict:
     if "customer_profile_attributes" in value:
         out["CustomerProfileAttributes"] = value["customer_profile_attributes"]
     return out
-
-
-def deserialize_json(data: dict) -> TemplateAttributes:
-    out: TemplateAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("CustomAttributes") is not None:
-        import capo_connect.types.attributes
-
-        out["custom_attributes"] = capo_connect.types.attributes.deserialize_json(
-            data["CustomAttributes"]
-        )
-    if data.get("CustomerProfileAttributes") is not None:
-        out["customer_profile_attributes"] = data["CustomerProfileAttributes"]
-    return out

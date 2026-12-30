@@ -27,33 +27,6 @@ class BotVersionReplicaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotVersionReplicaSummary) -> dict:
-    out: dict = {}
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "bot_version_replication_status" in value:
-        import capo_lex_models_v2.types.bot_version_replication_status
-
-        out["botVersionReplicationStatus"] = (
-            capo_lex_models_v2.types.bot_version_replication_status.serialize_json(
-                value["bot_version_replication_status"]
-            )
-        )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "failure_reasons" in value:
-        import capo_lex_models_v2.types.failure_reasons
-
-        out["failureReasons"] = capo_lex_models_v2.types.failure_reasons.serialize_json(
-            value["failure_reasons"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BotVersionReplicaSummary:
     out: BotVersionReplicaSummary = {}  # type: ignore[typeddict-item]
     if data.get("botVersion") is not None:

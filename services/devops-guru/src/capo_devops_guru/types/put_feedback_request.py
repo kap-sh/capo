@@ -25,16 +25,3 @@ def serialize_json(value: PutFeedbackRequest) -> dict:
             value["insight_feedback"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutFeedbackRequest:
-    out: PutFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InsightFeedback") is not None:
-        import capo_devops_guru.types.insight_feedback
-
-        out["insight_feedback"] = (
-            capo_devops_guru.types.insight_feedback.deserialize_json(
-                data["InsightFeedback"]
-            )
-        )
-    return out

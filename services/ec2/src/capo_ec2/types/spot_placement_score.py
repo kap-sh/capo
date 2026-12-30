@@ -21,20 +21,6 @@ class SpotPlacementScore(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SpotPlacementScore, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "region" in value:
-        pairs.append((f"{key_prefix}Region", str(value["region"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "score" in value:
-        pairs.append((f"{key_prefix}Score", str(value["score"])))
-
-
 def deserialize_ec2_query(el: Element) -> SpotPlacementScore:
     out: SpotPlacementScore = {}  # type: ignore[typeddict-item]
     child_region = el.find("region")

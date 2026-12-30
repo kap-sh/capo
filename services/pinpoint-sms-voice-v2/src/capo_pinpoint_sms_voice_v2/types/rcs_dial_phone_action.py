@@ -26,20 +26,3 @@ def serialize_aws_json_1_0(value: RcsDialPhoneAction) -> dict:
     out["PostbackData"] = value["postback_data"]
     out["PhoneNumber"] = value["phone_number"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsDialPhoneAction:
-    out: RcsDialPhoneAction = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("PostbackData") is not None:
-        out["postback_data"] = data["PostbackData"]
-    else:
-        out["postback_data"] = ""
-    if data.get("PhoneNumber") is not None:
-        out["phone_number"] = data["PhoneNumber"]
-    else:
-        out["phone_number"] = ""
-    return out

@@ -22,16 +22,3 @@ def serialize_json(value: CustomPlugin) -> dict:
     out["customPluginArn"] = value["custom_plugin_arn"]
     out["revision"] = value.get("revision", 0)
     return out
-
-
-def deserialize_json(data: dict) -> CustomPlugin:
-    out: CustomPlugin = {}  # type: ignore[typeddict-item]
-    if data.get("customPluginArn") is not None:
-        out["custom_plugin_arn"] = data["customPluginArn"]
-    else:
-        out["custom_plugin_arn"] = ""
-    if data.get("revision") is not None:
-        out["revision"] = data["revision"]
-    else:
-        out["revision"] = 0
-    return out

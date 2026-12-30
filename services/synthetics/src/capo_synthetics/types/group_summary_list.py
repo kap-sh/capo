@@ -9,15 +9,6 @@ GroupSummaryList: TypeAlias = list["capo_synthetics.types.group_summary.GroupSum
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupSummaryList) -> list:
-    import capo_synthetics.types.group_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_synthetics.types.group_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GroupSummaryList:
     import capo_synthetics.types.group_summary
 

@@ -48,30 +48,3 @@ def serialize_aws_json_1_1(value: GetMLTaskRunsRequest) -> dict:
             value["sort"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMLTaskRunsRequest:
-    out: GetMLTaskRunsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TransformId") is not None:
-        out["transform_id"] = data["TransformId"]
-    else:
-        out["transform_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filter") is not None:
-        import capo_glue.types.task_run_filter_criteria
-
-        out["filter"] = (
-            capo_glue.types.task_run_filter_criteria.deserialize_aws_json_1_1(
-                data["Filter"]
-            )
-        )
-    if data.get("Sort") is not None:
-        import capo_glue.types.task_run_sort_criteria
-
-        out["sort"] = capo_glue.types.task_run_sort_criteria.deserialize_aws_json_1_1(
-            data["Sort"]
-        )
-    return out

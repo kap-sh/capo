@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.hosted_zone_count
@@ -16,11 +16,6 @@ class GetHostedZoneCountResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetHostedZoneCountResponse, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "HostedZoneCount").text = str(value["hosted_zone_count"])
-
-
 def deserialize_xml(el: Element) -> GetHostedZoneCountResponse:
     out: GetHostedZoneCountResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zone_count = el.find("HostedZoneCount")

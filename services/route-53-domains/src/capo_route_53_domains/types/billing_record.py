@@ -26,38 +26,6 @@ class BillingRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BillingRecord) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "operation" in value:
-        import capo_route_53_domains.types.operation_type
-
-        out["Operation"] = (
-            capo_route_53_domains.types.operation_type.serialize_aws_json_1_1(
-                value["operation"]
-            )
-        )
-    if "invoice_id" in value:
-        out["InvoiceId"] = value["invoice_id"]
-    if "bill_date" in value:
-        import capo_route_53_domains.types.timestamp
-
-        out["BillDate"] = capo_route_53_domains.types.timestamp.serialize_aws_json_1_1(
-            value["bill_date"]
-        )
-    out["Price"] = (
-        "NaN"
-        if value.get("price", 0) != value.get("price", 0)
-        else "Infinity"
-        if value.get("price", 0) == float("inf")
-        else "-Infinity"
-        if value.get("price", 0) == float("-inf")
-        else value.get("price", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BillingRecord:
     out: BillingRecord = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
@@ -88,28 +56,6 @@ def deserialize_aws_json_1_1(data: dict) -> BillingRecord:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BillingRecord) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "operation" in value:
-        import capo_route_53_domains.types.operation_type
-
-        out["Operation"] = capo_route_53_domains.types.operation_type.serialize_cbor(
-            value["operation"]
-        )
-    if "invoice_id" in value:
-        out["InvoiceId"] = value["invoice_id"]
-    if "bill_date" in value:
-        import capo_route_53_domains.types.timestamp
-
-        out["BillDate"] = capo_route_53_domains.types.timestamp.serialize_cbor(
-            value["bill_date"]
-        )
-    out["Price"] = value.get("price", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> BillingRecord:
     out: BillingRecord = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

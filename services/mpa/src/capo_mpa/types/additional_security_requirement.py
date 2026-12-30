@@ -7,9 +7,5 @@ AdditionalSecurityRequirement: TypeAlias = Literal["APPROVER_VERIFICATION_REQUIR
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalSecurityRequirement) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AdditionalSecurityRequirement:
     return cast(AdditionalSecurityRequirement, data)

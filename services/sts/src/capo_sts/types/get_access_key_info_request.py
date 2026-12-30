@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.access_key_id_type
 
@@ -21,13 +19,3 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}AccessKeyId", str(value["access_key_id"])))
-
-
-def deserialize_query(el: Element) -> GetAccessKeyInfoRequest:
-    out: GetAccessKeyInfoRequest = {}  # type: ignore[typeddict-item]
-    child_access_key_id = el.find("AccessKeyId")
-    if child_access_key_id is not None:
-        out["access_key_id"] = str(child_access_key_id.text or "")
-    else:
-        out["access_key_id"] = ""
-    return out

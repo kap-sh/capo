@@ -19,20 +19,6 @@ class DescribeLocalGatewaysResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeLocalGatewaysResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "local_gateways" in value:
-        import capo_ec2.types.local_gateway_set
-
-        capo_ec2.types.local_gateway_set.serialize_ec2_query(
-            value["local_gateways"], pairs, f"{key_prefix}LocalGatewaySet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeLocalGatewaysResult:
     out: DescribeLocalGatewaysResult = {}  # type: ignore[typeddict-item]
     child_local_gateways = el.find("localGatewaySet")

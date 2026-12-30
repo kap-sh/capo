@@ -16,16 +16,3 @@ def serialize_cbor(value: StartTelemetryQueryRequest) -> dict:
     out["queryString"] = value["query_string"]
     out["sessionId"] = value["session_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> StartTelemetryQueryRequest:
-    out: StartTelemetryQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("queryString") is not None:
-        out["query_string"] = data["queryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    return out

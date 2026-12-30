@@ -16,19 +16,6 @@ class ProbeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProbeResponse) -> dict:
-    out: dict = {}
-    if "probe_results" in value:
-        import capo_mediaconvert.types.__list_of_probe_result
-
-        out["probeResults"] = (
-            capo_mediaconvert.types.__list_of_probe_result.serialize_json(
-                value["probe_results"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProbeResponse:
     out: ProbeResponse = {}  # type: ignore[typeddict-item]
     if data.get("probeResults") is not None:

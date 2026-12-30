@@ -14,15 +14,6 @@ class GetAccountBalanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAccountBalanceResponse) -> dict:
-    out: dict = {}
-    if "available_balance" in value:
-        out["AvailableBalance"] = value["available_balance"]
-    if "on_hold_balance" in value:
-        out["OnHoldBalance"] = value["on_hold_balance"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAccountBalanceResponse:
     out: GetAccountBalanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("AvailableBalance") is not None:

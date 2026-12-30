@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_securityagent.errors import DeserializationError, SerializationError
+from capo_securityagent.errors import SerializationError
 from capo_securityagent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -123,72 +123,6 @@ def serialize_json(value: ProviderInput) -> dict:
         }
     else:
         raise SerializationError("ProviderInput: no variant present")
-
-
-def deserialize_json(data: dict) -> ProviderInput:
-    if data.get("github") is not None:
-        import capo_securityagent.types.git_hub_integration_input
-
-        return {
-            "github": capo_securityagent.types.git_hub_integration_input.deserialize_json(
-                data["github"]
-            )
-        }
-    elif data.get("gitlab") is not None:
-        import capo_securityagent.types.git_lab_integration_input
-
-        return {
-            "gitlab": capo_securityagent.types.git_lab_integration_input.deserialize_json(
-                data["gitlab"]
-            )
-        }
-    elif data.get("bitbucket") is not None:
-        import capo_securityagent.types.bitbucket_integration_input
-
-        return {
-            "bitbucket": capo_securityagent.types.bitbucket_integration_input.deserialize_json(
-                data["bitbucket"]
-            )
-        }
-    elif data.get("confluence") is not None:
-        import capo_securityagent.types.confluence_integration_input
-
-        return {
-            "confluence": capo_securityagent.types.confluence_integration_input.deserialize_json(
-                data["confluence"]
-            )
-        }
-    elif data.get("azureDevOps") is not None:
-        import capo_securityagent.types.azure_dev_ops_integration_input
-
-        return {
-            "azureDevOps": capo_securityagent.types.azure_dev_ops_integration_input.deserialize_json(
-                data["azureDevOps"]
-            )
-        }
-    elif data.get("bitbucketDataCenter") is not None:
-        import capo_securityagent.types.bitbucket_data_center_integration_input
-
-        return {
-            "bitbucketDataCenter": capo_securityagent.types.bitbucket_data_center_integration_input.deserialize_json(
-                data["bitbucketDataCenter"]
-            )
-        }
-    elif data.get("jira") is not None:
-        import capo_securityagent.types.jira_integration_input
-
-        return {
-            "jira": capo_securityagent.types.jira_integration_input.deserialize_json(
-                data["jira"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ProviderInput: no recognized variant key")
 
 
 def redact_sensitive(value: ProviderInput) -> dict[str, Any]:

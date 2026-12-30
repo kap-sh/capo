@@ -22,21 +22,6 @@ class DescribeResourcePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeResourcePermissionsResponse) -> dict:
-    out: dict = {}
-    if "role_type" in value:
-        import capo_quicksight.types.service_role_type
-
-        out["RoleType"] = capo_quicksight.types.service_role_type.serialize_json(
-            value["role_type"]
-        )
-    if "customer_managed_role_arn" in value:
-        out["CustomerManagedRoleArn"] = value["customer_managed_role_arn"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeResourcePermissionsResponse:
     out: DescribeResourcePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoleType") is not None:

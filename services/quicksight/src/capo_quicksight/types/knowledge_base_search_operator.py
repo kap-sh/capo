@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#KnowledgeBaseSearchOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 KnowledgeBaseSearchOperator: TypeAlias = Literal[
     "STRING_EQUALS",
@@ -13,7 +13,3 @@ KnowledgeBaseSearchOperator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: KnowledgeBaseSearchOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> KnowledgeBaseSearchOperator:
-    return cast(KnowledgeBaseSearchOperator, data)

@@ -43,27 +43,6 @@ def serialize_aws_json_1_0(value: UpdateBillingViewRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateBillingViewRequest:
-    out: UpdateBillingViewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("dataFilterExpression") is not None:
-        import capo_billing.types.expression
-
-        out["data_filter_expression"] = (
-            capo_billing.types.expression.deserialize_aws_json_1_0(
-                data["dataFilterExpression"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateBillingViewRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

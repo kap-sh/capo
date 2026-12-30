@@ -2,14 +2,9 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-import zapros
 from typing_extensions import TypedDict
 
 from capo_qbusiness._iter import AnyIterator
-from capo_qbusiness._protocol.eventstream import Message
-from capo_qbusiness.errors import (
-    UnknownServiceError,
-)
 from capo_qbusiness.types._unknown import UnknownEvent
 
 if TYPE_CHECKING:
@@ -103,77 +98,3 @@ def serialize_event_json(value: _ChatInputStream) -> bytes:
             )
         case _:
             raise ValueError(f"ChatInputStream: unrecognized variant {value!r}")
-
-
-def deserialize_event_json(
-    message: Message, *, response: zapros.Response
-) -> _ChatInputStream:
-    headers = message.headers
-    message_type = headers.get(":message-type", "event")
-    if message_type == "exception":
-        exception_type = headers.get(":exception-type")
-        raise UnknownServiceError(
-            code=str(exception_type), message=None, response=response
-        )
-    if message_type == "error":
-        error_code = headers.get(":error-code")
-        error_message = headers.get(":error-message")
-        raise UnknownServiceError(
-            code=None if error_code is None else str(error_code),
-            message=None if error_message is None else str(error_message),
-            response=response,
-        )
-    event_type = headers.get(":event-type")
-    match event_type:
-        case "configurationEvent":
-            import capo_qbusiness.types.configuration_event
-
-            return {
-                "configurationEvent": capo_qbusiness.types.configuration_event.deserialize_event_json(
-                    message
-                )
-            }
-        case "textEvent":
-            import capo_qbusiness.types.text_input_event
-
-            return {
-                "textEvent": capo_qbusiness.types.text_input_event.deserialize_event_json(
-                    message
-                )
-            }
-        case "attachmentEvent":
-            import capo_qbusiness.types.attachment_input_event
-
-            return {
-                "attachmentEvent": capo_qbusiness.types.attachment_input_event.deserialize_event_json(
-                    message
-                )
-            }
-        case "actionExecutionEvent":
-            import capo_qbusiness.types.action_execution_event
-
-            return {
-                "actionExecutionEvent": capo_qbusiness.types.action_execution_event.deserialize_event_json(
-                    message
-                )
-            }
-        case "endOfInputEvent":
-            import capo_qbusiness.types.end_of_input_event
-
-            return {
-                "endOfInputEvent": capo_qbusiness.types.end_of_input_event.deserialize_event_json(
-                    message
-                )
-            }
-        case "authChallengeResponseEvent":
-            import capo_qbusiness.types.auth_challenge_response_event
-
-            return {
-                "authChallengeResponseEvent": capo_qbusiness.types.auth_challenge_response_event.deserialize_event_json(
-                    message
-                )
-            }
-        case str():
-            return {"$unknown": {"name": event_type, "message": message}}
-        case _:
-            raise ValueError(f"ChatInputStream: unrecognized event-type {event_type!r}")

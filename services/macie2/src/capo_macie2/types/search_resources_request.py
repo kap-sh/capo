@@ -50,28 +50,3 @@ def serialize_json(value: SearchResourcesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchResourcesRequest:
-    out: SearchResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("bucketCriteria") is not None:
-        import capo_macie2.types.search_resources_bucket_criteria
-
-        out["bucket_criteria"] = (
-            capo_macie2.types.search_resources_bucket_criteria.deserialize_json(
-                data["bucketCriteria"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("sortCriteria") is not None:
-        import capo_macie2.types.search_resources_sort_criteria
-
-        out["sort_criteria"] = (
-            capo_macie2.types.search_resources_sort_criteria.deserialize_json(
-                data["sortCriteria"]
-            )
-        )
-    return out

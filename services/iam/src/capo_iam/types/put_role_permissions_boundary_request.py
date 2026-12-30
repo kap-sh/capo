@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.role_name_type
@@ -27,18 +25,3 @@ def serialize_query(
     pairs.append(
         (f"{key_prefix}PermissionsBoundary", str(value["permissions_boundary"]))
     )
-
-
-def deserialize_query(el: Element) -> PutRolePermissionsBoundaryRequest:
-    out: PutRolePermissionsBoundaryRequest = {}  # type: ignore[typeddict-item]
-    child_role_name = el.find("RoleName")
-    if child_role_name is not None:
-        out["role_name"] = str(child_role_name.text or "")
-    else:
-        out["role_name"] = ""
-    child_permissions_boundary = el.find("PermissionsBoundary")
-    if child_permissions_boundary is not None:
-        out["permissions_boundary"] = str(child_permissions_boundary.text or "")
-    else:
-        out["permissions_boundary"] = ""
-    return out

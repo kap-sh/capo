@@ -25,18 +25,3 @@ def serialize_json(value: PromotePermissionCreatedFromPolicyRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> PromotePermissionCreatedFromPolicyRequest:
-    out: PromotePermissionCreatedFromPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("permissionArn") is not None:
-        out["permission_arn"] = data["permissionArn"]
-    else:
-        out["permission_arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

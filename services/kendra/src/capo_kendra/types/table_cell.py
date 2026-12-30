@@ -21,16 +21,6 @@ class TableCell(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableCell) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["Value"] = value["value"]
-    out["TopAnswer"] = value.get("top_answer", False)
-    out["Highlighted"] = value.get("highlighted", False)
-    out["Header"] = value.get("header", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TableCell:
     out: TableCell = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

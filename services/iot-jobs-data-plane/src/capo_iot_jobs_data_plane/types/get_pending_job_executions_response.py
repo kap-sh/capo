@@ -20,27 +20,6 @@ class GetPendingJobExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPendingJobExecutionsResponse) -> dict:
-    out: dict = {}
-    if "in_progress_jobs" in value:
-        import capo_iot_jobs_data_plane.types.job_execution_summary_list
-
-        out["inProgressJobs"] = (
-            capo_iot_jobs_data_plane.types.job_execution_summary_list.serialize_json(
-                value["in_progress_jobs"]
-            )
-        )
-    if "queued_jobs" in value:
-        import capo_iot_jobs_data_plane.types.job_execution_summary_list
-
-        out["queuedJobs"] = (
-            capo_iot_jobs_data_plane.types.job_execution_summary_list.serialize_json(
-                value["queued_jobs"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPendingJobExecutionsResponse:
     out: GetPendingJobExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("inProgressJobs") is not None:

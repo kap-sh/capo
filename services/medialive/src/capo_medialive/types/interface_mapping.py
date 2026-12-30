@@ -16,15 +16,6 @@ class InterfaceMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterfaceMapping) -> dict:
-    out: dict = {}
-    if "logical_interface_name" in value:
-        out["logicalInterfaceName"] = value["logical_interface_name"]
-    if "network_id" in value:
-        out["networkId"] = value["network_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> InterfaceMapping:
     out: InterfaceMapping = {}  # type: ignore[typeddict-item]
     if data.get("logicalInterfaceName") is not None:

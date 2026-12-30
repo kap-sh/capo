@@ -11,15 +11,6 @@ SoftwareResourceResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareResourceResultList) -> list:
-    import capo_securityhub.types.software_resource_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityhub.types.software_resource_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SoftwareResourceResultList:
     import capo_securityhub.types.software_resource_result
 

@@ -16,13 +16,6 @@ class CreateMlflowTrackingServerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMlflowTrackingServerResponse) -> dict:
-    out: dict = {}
-    if "tracking_server_arn" in value:
-        out["TrackingServerArn"] = value["tracking_server_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateMlflowTrackingServerResponse:
     out: CreateMlflowTrackingServerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrackingServerArn") is not None:

@@ -20,15 +20,6 @@ class CreateNetworkAnalyzerConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkAnalyzerConfigurationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNetworkAnalyzerConfigurationResponse:
     out: CreateNetworkAnalyzerConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

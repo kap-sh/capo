@@ -49,38 +49,6 @@ class ProfileEntrySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileEntrySummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    out["profileId"] = value["profile_id"]
-    out["profileName"] = value["profile_name"]
-    out["extensionId"] = value["extension_id"]
-    out["extensionDisplayName"] = value["extension_display_name"]
-    if "version_policy" in value:
-        import capo_cloudextensions.types.version_policy
-
-        out["versionPolicy"] = capo_cloudextensions.types.version_policy.serialize_json(
-            value["version_policy"]
-        )
-    if "resolved_version" in value:
-        out["resolvedVersion"] = value["resolved_version"]
-    if "latest_version" in value:
-        out["latestVersion"] = value["latest_version"]
-    import capo_cloudextensions.types.iso_timestamp
-
-    out["createdAt"] = capo_cloudextensions.types.iso_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_cloudextensions.types.iso_timestamp
-
-    out["updatedAt"] = capo_cloudextensions.types.iso_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileEntrySummary:
     out: ProfileEntrySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

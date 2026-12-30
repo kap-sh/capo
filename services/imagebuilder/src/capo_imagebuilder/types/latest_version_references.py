@@ -28,19 +28,6 @@ class LatestVersionReferences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LatestVersionReferences) -> dict:
-    out: dict = {}
-    if "latest_version_arn" in value:
-        out["latestVersionArn"] = value["latest_version_arn"]
-    if "latest_major_version_arn" in value:
-        out["latestMajorVersionArn"] = value["latest_major_version_arn"]
-    if "latest_minor_version_arn" in value:
-        out["latestMinorVersionArn"] = value["latest_minor_version_arn"]
-    if "latest_patch_version_arn" in value:
-        out["latestPatchVersionArn"] = value["latest_patch_version_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> LatestVersionReferences:
     out: LatestVersionReferences = {}  # type: ignore[typeddict-item]
     if data.get("latestVersionArn") is not None:

@@ -20,16 +20,6 @@ class ApiPageDisplayContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiPageDisplayContentResponse) -> dict:
-    out: dict = {}
-    if "operation_name" in value:
-        out["operationName"] = value["operation_name"]
-    out["apiUrl"] = value["api_url"]
-    if "body" in value:
-        out["body"] = value["body"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApiPageDisplayContentResponse:
     out: ApiPageDisplayContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("operationName") is not None:

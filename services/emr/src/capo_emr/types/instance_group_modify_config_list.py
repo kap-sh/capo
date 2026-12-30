@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: InstanceGroupModifyConfigList) -> list:
             capo_emr.types.instance_group_modify_config.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> InstanceGroupModifyConfigList:
-    import capo_emr.types.instance_group_modify_config
-
-    out: InstanceGroupModifyConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_emr.types.instance_group_modify_config.deserialize_aws_json_1_1(item)
-        )
-    return out

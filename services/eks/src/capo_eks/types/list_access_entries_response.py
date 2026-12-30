@@ -17,19 +17,6 @@ class ListAccessEntriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessEntriesResponse) -> dict:
-    out: dict = {}
-    if "access_entries" in value:
-        import capo_eks.types.string_list
-
-        out["accessEntries"] = capo_eks.types.string_list.serialize_json(
-            value["access_entries"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccessEntriesResponse:
     out: ListAccessEntriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessEntries") is not None:

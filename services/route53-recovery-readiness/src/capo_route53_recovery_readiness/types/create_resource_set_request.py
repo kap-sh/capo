@@ -50,26 +50,3 @@ def serialize_json(value: CreateResourceSetRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateResourceSetRequest:
-    out: CreateResourceSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceSetName") is not None:
-        out["resource_set_name"] = data["resourceSetName"]
-    if data.get("resourceSetType") is not None:
-        out["resource_set_type"] = data["resourceSetType"]
-    if data.get("resources") is not None:
-        import capo_route53_recovery_readiness.types.__list_of_resource
-
-        out["resources"] = (
-            capo_route53_recovery_readiness.types.__list_of_resource.deserialize_json(
-                data["resources"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_route53_recovery_readiness.types.tags
-
-        out["tags"] = capo_route53_recovery_readiness.types.tags.deserialize_json(
-            data["tags"]
-        )
-    return out

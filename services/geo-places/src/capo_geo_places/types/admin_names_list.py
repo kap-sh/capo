@@ -9,15 +9,6 @@ AdminNamesList: TypeAlias = list["capo_geo_places.types.admin_names.AdminNames"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminNamesList) -> list:
-    import capo_geo_places.types.admin_names
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_places.types.admin_names.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AdminNamesList:
     import capo_geo_places.types.admin_names
 

@@ -14,17 +14,6 @@ class CampaignState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignState) -> dict:
-    out: dict = {}
-    if "campaign_status" in value:
-        import capo_pinpoint.types.campaign_status
-
-        out["CampaignStatus"] = capo_pinpoint.types.campaign_status.serialize_json(
-            value["campaign_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CampaignState:
     out: CampaignState = {}  # type: ignore[typeddict-item]
     if data.get("CampaignStatus") is not None:

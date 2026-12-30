@@ -39,35 +39,6 @@ class DataSetEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetEntry) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["AssetType"] = value["asset_type"]
-    import capo_dataexchange.types.timestamp
-
-    out["CreatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["Description"] = value["description"]
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    out["Origin"] = value["origin"]
-    if "origin_details" in value:
-        import capo_dataexchange.types.origin_details
-
-        out["OriginDetails"] = capo_dataexchange.types.origin_details.serialize_json(
-            value["origin_details"]
-        )
-    if "source_id" in value:
-        out["SourceId"] = value["source_id"]
-    import capo_dataexchange.types.timestamp
-
-    out["UpdatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSetEntry:
     out: DataSetEntry = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

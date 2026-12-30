@@ -17,26 +17,6 @@ class SearchResultItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchResultItem) -> dict:
-    out: dict = {}
-    if "item" in value:
-        import capo_dynamodb.types.attribute_map
-
-        out["Item"] = capo_dynamodb.types.attribute_map.serialize_aws_json_1_0(
-            value["item"]
-        )
-    out["Score"] = (
-        "NaN"
-        if value.get("score", 0) != value.get("score", 0)
-        else "Infinity"
-        if value.get("score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("score", 0) == float("-inf")
-        else value.get("score", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SearchResultItem:
     out: SearchResultItem = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:

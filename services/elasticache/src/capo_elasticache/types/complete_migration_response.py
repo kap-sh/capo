@@ -22,24 +22,6 @@ class CompleteMigrationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CompleteMigrationResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "replication_group" in value:
-        import capo_elasticache.types.replication_group
-
-        capo_elasticache.types.replication_group.serialize_query(
-            value["replication_group"], pairs, f"{key_prefix}ReplicationGroup"
-        )
-    if "serverless_cache" in value:
-        import capo_elasticache.types.serverless_cache
-
-        capo_elasticache.types.serverless_cache.serialize_query(
-            value["serverless_cache"], pairs, f"{key_prefix}ServerlessCache"
-        )
-
-
 def deserialize_query(el: Element) -> CompleteMigrationResponse:
     out: CompleteMigrationResponse = {}  # type: ignore[typeddict-item]
     child_replication_group = el.find("ReplicationGroup")

@@ -29,22 +29,3 @@ def serialize_aws_json_1_1(value: CreateEvaluationInput) -> dict:
     out["MLModelId"] = value["ml_model_id"]
     out["EvaluationDataSourceId"] = value["evaluation_data_source_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateEvaluationInput:
-    out: CreateEvaluationInput = {}  # type: ignore[typeddict-item]
-    if data.get("EvaluationId") is not None:
-        out["evaluation_id"] = data["EvaluationId"]
-    else:
-        out["evaluation_id"] = ""
-    if data.get("EvaluationName") is not None:
-        out["evaluation_name"] = data["EvaluationName"]
-    if data.get("MLModelId") is not None:
-        out["ml_model_id"] = data["MLModelId"]
-    else:
-        out["ml_model_id"] = ""
-    if data.get("EvaluationDataSourceId") is not None:
-        out["evaluation_data_source_id"] = data["EvaluationDataSourceId"]
-    else:
-        out["evaluation_data_source_id"] = ""
-    return out

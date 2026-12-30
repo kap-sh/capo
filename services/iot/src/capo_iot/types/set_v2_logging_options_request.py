@@ -46,26 +46,3 @@ def serialize_json(value: SetV2LoggingOptionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SetV2LoggingOptionsRequest:
-    out: SetV2LoggingOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("defaultLogLevel") is not None:
-        import capo_iot.types.log_level
-
-        out["default_log_level"] = capo_iot.types.log_level.deserialize_json(
-            data["defaultLogLevel"]
-        )
-    if data.get("disableAllLogs") is not None:
-        out["disable_all_logs"] = data["disableAllLogs"]
-    if data.get("eventConfigurations") is not None:
-        import capo_iot.types.log_event_configurations
-
-        out["event_configurations"] = (
-            capo_iot.types.log_event_configurations.deserialize_json(
-                data["eventConfigurations"]
-            )
-        )
-    return out

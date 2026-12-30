@@ -23,14 +23,3 @@ def serialize_json(value: DescribeResourceGroupingRecommendationTaskRequest) -> 
     if "grouping_id" in value:
         out["groupingId"] = value["grouping_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeResourceGroupingRecommendationTaskRequest:
-    out: DescribeResourceGroupingRecommendationTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("groupingId") is not None:
-        out["grouping_id"] = data["groupingId"]
-    return out

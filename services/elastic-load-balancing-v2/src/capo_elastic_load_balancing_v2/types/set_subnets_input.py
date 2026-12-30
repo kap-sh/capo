@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum
     import capo_elastic_load_balancing_v2.types.ip_address_type
@@ -68,45 +66,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}EnablePrefixForIpv6SourceNat",
         )
-
-
-def deserialize_query(el: Element) -> SetSubnetsInput:
-    out: SetSubnetsInput = {}  # type: ignore[typeddict-item]
-    child_load_balancer_arn = el.find("LoadBalancerArn")
-    if child_load_balancer_arn is not None:
-        out["load_balancer_arn"] = str(child_load_balancer_arn.text or "")
-    child_subnets = el.find("Subnets")
-    if child_subnets is not None:
-        import capo_elastic_load_balancing_v2.types.subnets
-
-        out["subnets"] = capo_elastic_load_balancing_v2.types.subnets.deserialize_query(
-            child_subnets
-        )
-    child_subnet_mappings = el.find("SubnetMappings")
-    if child_subnet_mappings is not None:
-        import capo_elastic_load_balancing_v2.types.subnet_mappings
-
-        out["subnet_mappings"] = (
-            capo_elastic_load_balancing_v2.types.subnet_mappings.deserialize_query(
-                child_subnet_mappings
-            )
-        )
-    child_ip_address_type = el.find("IpAddressType")
-    if child_ip_address_type is not None:
-        import capo_elastic_load_balancing_v2.types.ip_address_type
-
-        out["ip_address_type"] = (
-            capo_elastic_load_balancing_v2.types.ip_address_type.deserialize_query(
-                child_ip_address_type
-            )
-        )
-    child_enable_prefix_for_ipv6_source_nat = el.find("EnablePrefixForIpv6SourceNat")
-    if child_enable_prefix_for_ipv6_source_nat is not None:
-        import capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum
-
-        out["enable_prefix_for_ipv6_source_nat"] = (
-            capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum.deserialize_query(
-                child_enable_prefix_for_ipv6_source_nat
-            )
-        )
-    return out

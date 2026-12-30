@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: DeleteScalingPlanRequest) -> dict:
     out["ScalingPlanName"] = value["scaling_plan_name"]
     out["ScalingPlanVersion"] = value["scaling_plan_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteScalingPlanRequest:
-    out: DeleteScalingPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ScalingPlanName") is not None:
-        out["scaling_plan_name"] = data["ScalingPlanName"]
-    else:
-        out["scaling_plan_name"] = ""
-    if data.get("ScalingPlanVersion") is not None:
-        out["scaling_plan_version"] = data["ScalingPlanVersion"]
-    else:
-        out["scaling_plan_version"] = 0
-    return out

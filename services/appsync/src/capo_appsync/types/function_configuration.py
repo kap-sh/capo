@@ -44,42 +44,6 @@ class FunctionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionConfiguration) -> dict:
-    out: dict = {}
-    if "function_id" in value:
-        out["functionId"] = value["function_id"]
-    if "function_arn" in value:
-        out["functionArn"] = value["function_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "data_source_name" in value:
-        out["dataSourceName"] = value["data_source_name"]
-    if "request_mapping_template" in value:
-        out["requestMappingTemplate"] = value["request_mapping_template"]
-    if "response_mapping_template" in value:
-        out["responseMappingTemplate"] = value["response_mapping_template"]
-    if "function_version" in value:
-        out["functionVersion"] = value["function_version"]
-    if "sync_config" in value:
-        import capo_appsync.types.sync_config
-
-        out["syncConfig"] = capo_appsync.types.sync_config.serialize_json(
-            value["sync_config"]
-        )
-    out["maxBatchSize"] = value.get("max_batch_size", 0)
-    if "runtime" in value:
-        import capo_appsync.types.app_sync_runtime
-
-        out["runtime"] = capo_appsync.types.app_sync_runtime.serialize_json(
-            value["runtime"]
-        )
-    if "code" in value:
-        out["code"] = value["code"]
-    return out
-
-
 def deserialize_json(data: dict) -> FunctionConfiguration:
     out: FunctionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("functionId") is not None:

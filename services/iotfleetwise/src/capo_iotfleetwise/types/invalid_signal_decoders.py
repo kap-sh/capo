@@ -11,17 +11,6 @@ InvalidSignalDecoders: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvalidSignalDecoders) -> list:
-    import capo_iotfleetwise.types.invalid_signal_decoder
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iotfleetwise.types.invalid_signal_decoder.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> InvalidSignalDecoders:
     import capo_iotfleetwise.types.invalid_signal_decoder
 

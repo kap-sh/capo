@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.modify_availability_zone_opt_in_status
@@ -38,23 +36,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyAvailabilityZoneGroupRequest:
-    out: ModifyAvailabilityZoneGroupRequest = {}  # type: ignore[typeddict-item]
-    child_group_name = el.find("GroupName")
-    if child_group_name is not None:
-        out["group_name"] = str(child_group_name.text or "")
-    child_opt_in_status = el.find("OptInStatus")
-    if child_opt_in_status is not None:
-        import capo_ec2.types.modify_availability_zone_opt_in_status
-
-        out["opt_in_status"] = (
-            capo_ec2.types.modify_availability_zone_opt_in_status.deserialize_ec2_query(
-                child_opt_in_status
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

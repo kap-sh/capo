@@ -16,14 +16,3 @@ def serialize_aws_json_1_0(value: NonEmptyTagList) -> list:
     for item in value:
         out.append(capo_pinpoint_sms_voice_v2.types.tag.serialize_aws_json_1_0(item))
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> NonEmptyTagList:
-    import capo_pinpoint_sms_voice_v2.types.tag
-
-    out: NonEmptyTagList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_pinpoint_sms_voice_v2.types.tag.deserialize_aws_json_1_0(item))
-    return out

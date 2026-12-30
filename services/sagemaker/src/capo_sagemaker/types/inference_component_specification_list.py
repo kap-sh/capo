@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: InferenceComponentSpecificationList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> InferenceComponentSpecificationList:
-    import capo_sagemaker.types.inference_component_specification
-
-    out: InferenceComponentSpecificationList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker.types.inference_component_specification.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

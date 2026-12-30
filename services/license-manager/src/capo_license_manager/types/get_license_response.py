@@ -14,17 +14,6 @@ class GetLicenseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLicenseResponse) -> dict:
-    out: dict = {}
-    if "license" in value:
-        import capo_license_manager.types.license
-
-        out["License"] = capo_license_manager.types.license.serialize_aws_json_1_1(
-            value["license"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLicenseResponse:
     out: GetLicenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("License") is not None:

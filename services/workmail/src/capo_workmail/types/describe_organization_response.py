@@ -42,36 +42,6 @@ class DescribeOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeOrganizationResponse) -> dict:
-    out: dict = {}
-    if "organization_id" in value:
-        out["OrganizationId"] = value["organization_id"]
-    if "alias" in value:
-        out["Alias"] = value["alias"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "directory_type" in value:
-        out["DirectoryType"] = value["directory_type"]
-    if "default_mail_domain" in value:
-        out["DefaultMailDomain"] = value["default_mail_domain"]
-    if "completed_date" in value:
-        import capo_workmail.types.timestamp
-
-        out["CompletedDate"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["completed_date"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "migration_admin" in value:
-        out["MigrationAdmin"] = value["migration_admin"]
-    out["InteroperabilityEnabled"] = value.get("interoperability_enabled", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeOrganizationResponse:
     out: DescribeOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:

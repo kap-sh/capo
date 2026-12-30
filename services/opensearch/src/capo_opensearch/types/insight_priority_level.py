@@ -12,9 +12,5 @@ InsightPriorityLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightPriorityLevel) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InsightPriorityLevel:
     return cast(InsightPriorityLevel, data)

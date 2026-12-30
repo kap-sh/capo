@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeCollectionRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeCollectionRequest:
-    out: DescribeCollectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionId") is not None:
-        out["collection_id"] = data["CollectionId"]
-    else:
-        out["collection_id"] = ""
-    return out

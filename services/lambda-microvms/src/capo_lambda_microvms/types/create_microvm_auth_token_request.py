@@ -35,26 +35,3 @@ def serialize_json(value: CreateMicrovmAuthTokenRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateMicrovmAuthTokenRequest:
-    out: CreateMicrovmAuthTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("microvmIdentifier") is not None:
-        out["microvm_identifier"] = data["microvmIdentifier"]
-    else:
-        out["microvm_identifier"] = ""
-    if data.get("expirationInMinutes") is not None:
-        out["expiration_in_minutes"] = data["expirationInMinutes"]
-    else:
-        out["expiration_in_minutes"] = 0
-    if data.get("allowedPorts") is not None:
-        import capo_lambda_microvms.types.list_of_port_specification
-
-        out["allowed_ports"] = (
-            capo_lambda_microvms.types.list_of_port_specification.deserialize_json(
-                data["allowedPorts"]
-            )
-        )
-    else:
-        out["allowed_ports"] = []
-    return out

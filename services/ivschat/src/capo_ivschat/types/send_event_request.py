@@ -31,22 +31,3 @@ def serialize_json(value: SendEventRequest) -> dict:
             value["attributes"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SendEventRequest:
-    out: SendEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roomIdentifier") is not None:
-        out["room_identifier"] = data["roomIdentifier"]
-    else:
-        out["room_identifier"] = ""
-    if data.get("eventName") is not None:
-        out["event_name"] = data["eventName"]
-    else:
-        out["event_name"] = ""
-    if data.get("attributes") is not None:
-        import capo_ivschat.types.event_attributes
-
-        out["attributes"] = capo_ivschat.types.event_attributes.deserialize_json(
-            data["attributes"]
-        )
-    return out

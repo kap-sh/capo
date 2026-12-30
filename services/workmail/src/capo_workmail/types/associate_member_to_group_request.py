@@ -25,20 +25,3 @@ def serialize_aws_json_1_1(value: AssociateMemberToGroupRequest) -> dict:
     out["GroupId"] = value["group_id"]
     out["MemberId"] = value["member_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateMemberToGroupRequest:
-    out: AssociateMemberToGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("MemberId") is not None:
-        out["member_id"] = data["MemberId"]
-    else:
-        out["member_id"] = ""
-    return out

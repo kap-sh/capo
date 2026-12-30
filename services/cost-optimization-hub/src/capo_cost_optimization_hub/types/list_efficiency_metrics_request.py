@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cost_optimization_hub.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cost_optimization_hub.types.granularity_type
     import capo_cost_optimization_hub.types.max_results
@@ -59,47 +57,4 @@ def serialize_aws_json_1_0(value: ListEfficiencyMetricsRequest) -> dict:
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListEfficiencyMetricsRequest:
-    out: ListEfficiencyMetricsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("groupBy") is not None:
-        out["group_by"] = data["groupBy"]
-    if data.get("granularity") is not None:
-        import capo_cost_optimization_hub.types.granularity_type
-
-        out["granularity"] = (
-            capo_cost_optimization_hub.types.granularity_type.deserialize_aws_json_1_0(
-                data["granularity"]
-            )
-        )
-    else:
-        import typing
-
-        out["granularity"] = typing.cast(
-            "capo_cost_optimization_hub.types.granularity_type.GranularityType", ""
-        )
-    if data.get("timePeriod") is not None:
-        import capo_cost_optimization_hub.types.time_period
-
-        out["time_period"] = (
-            capo_cost_optimization_hub.types.time_period.deserialize_aws_json_1_0(
-                data["timePeriod"]
-            )
-        )
-    else:
-        raise DeserializationError("ListEfficiencyMetricsRequest.time_period required")
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("orderBy") is not None:
-        import capo_cost_optimization_hub.types.order_by
-
-        out["order_by"] = (
-            capo_cost_optimization_hub.types.order_by.deserialize_aws_json_1_0(
-                data["orderBy"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

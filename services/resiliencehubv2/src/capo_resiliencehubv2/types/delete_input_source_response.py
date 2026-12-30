@@ -16,13 +16,6 @@ class DeleteInputSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInputSourceResponse) -> dict:
-    out: dict = {}
-    out["serviceArn"] = value["service_arn"]
-    out["inputSourceId"] = value["input_source_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteInputSourceResponse:
     out: DeleteInputSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:

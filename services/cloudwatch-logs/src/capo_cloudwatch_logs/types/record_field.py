@@ -17,15 +17,6 @@ class RecordField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordField) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "mandatory" in value:
-        out["mandatory"] = value["mandatory"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecordField:
     out: RecordField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

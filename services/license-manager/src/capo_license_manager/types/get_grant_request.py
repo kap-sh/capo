@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetGrantRequest) -> dict:
     if "version" in value:
         out["Version"] = value["version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetGrantRequest:
-    out: GetGrantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GrantArn") is not None:
-        out["grant_arn"] = data["GrantArn"]
-    else:
-        out["grant_arn"] = ""
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    return out

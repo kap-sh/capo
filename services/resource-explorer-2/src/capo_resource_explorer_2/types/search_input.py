@@ -32,21 +32,6 @@ def serialize_json(value: SearchInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchInput:
-    out: SearchInput = {}  # type: ignore[typeddict-item]
-    if data.get("QueryString") is not None:
-        out["query_string"] = data["QueryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ViewArn") is not None:
-        out["view_arn"] = data["ViewArn"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 def redact_sensitive(value: SearchInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:

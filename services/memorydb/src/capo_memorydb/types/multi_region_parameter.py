@@ -26,25 +26,6 @@ class MultiRegionParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MultiRegionParameter) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "source" in value:
-        out["Source"] = value["source"]
-    if "data_type" in value:
-        out["DataType"] = value["data_type"]
-    if "allowed_values" in value:
-        out["AllowedValues"] = value["allowed_values"]
-    if "minimum_engine_version" in value:
-        out["MinimumEngineVersion"] = value["minimum_engine_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MultiRegionParameter:
     out: MultiRegionParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -65,25 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> MultiRegionParameter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MultiRegionParameter) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "source" in value:
-        out["Source"] = value["source"]
-    if "data_type" in value:
-        out["DataType"] = value["data_type"]
-    if "allowed_values" in value:
-        out["AllowedValues"] = value["allowed_values"]
-    if "minimum_engine_version" in value:
-        out["MinimumEngineVersion"] = value["minimum_engine_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MultiRegionParameter:
     out: MultiRegionParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

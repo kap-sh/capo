@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.purchase_request_set
@@ -38,23 +36,3 @@ def serialize_ec2_query(
         capo_ec2.types.purchase_request_set.serialize_ec2_query(
             value["purchase_requests"], pairs, f"{key_prefix}PurchaseRequest"
         )
-
-
-def deserialize_ec2_query(el: Element) -> PurchaseScheduledInstancesRequest:
-    out: PurchaseScheduledInstancesRequest = {}  # type: ignore[typeddict-item]
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_purchase_requests = el.find("PurchaseRequest")
-    if child_purchase_requests is not None:
-        import capo_ec2.types.purchase_request_set
-
-        out["purchase_requests"] = (
-            capo_ec2.types.purchase_request_set.deserialize_ec2_query(
-                child_purchase_requests
-            )
-        )
-    return out

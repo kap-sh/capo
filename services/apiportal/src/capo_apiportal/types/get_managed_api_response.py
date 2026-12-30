@@ -35,38 +35,6 @@ class GetManagedApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedApiResponse) -> dict:
-    out: dict = {}
-    out["managedApiId"] = value["managed_api_id"]
-    out["managedApiArn"] = value["managed_api_arn"]
-    import capo_apiportal.types.api_signature
-
-    out["apiSignature"] = capo_apiportal.types.api_signature.serialize_json(
-        value["api_signature"]
-    )
-    import capo_apiportal.types._prelude.timestamp
-
-    out["createdAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_apiportal.types._prelude.timestamp
-
-    out["updatedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "findings" in value:
-        import capo_apiportal.types.managed_api_finding_list
-
-        out["findings"] = capo_apiportal.types.managed_api_finding_list.serialize_json(
-            value["findings"]
-        )
-    if "tags" in value:
-        import capo_apiportal.types.tags
-
-        out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetManagedApiResponse:
     out: GetManagedApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("managedApiId") is not None:

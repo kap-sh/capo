@@ -48,37 +48,3 @@ def serialize_aws_json_1_0(value: UpdateContributorInsightsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateContributorInsightsInput:
-    out: UpdateContributorInsightsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    if data.get("ContributorInsightsAction") is not None:
-        import capo_dynamodb.types.contributor_insights_action
-
-        out["contributor_insights_action"] = (
-            capo_dynamodb.types.contributor_insights_action.deserialize_aws_json_1_0(
-                data["ContributorInsightsAction"]
-            )
-        )
-    else:
-        import typing
-
-        out["contributor_insights_action"] = typing.cast(
-            "capo_dynamodb.types.contributor_insights_action.ContributorInsightsAction",
-            "",
-        )
-    if data.get("ContributorInsightsMode") is not None:
-        import capo_dynamodb.types.contributor_insights_mode
-
-        out["contributor_insights_mode"] = (
-            capo_dynamodb.types.contributor_insights_mode.deserialize_aws_json_1_0(
-                data["ContributorInsightsMode"]
-            )
-        )
-    return out

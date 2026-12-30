@@ -20,19 +20,6 @@ class StagingSourceServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StagingSourceServer) -> dict:
-    out: dict = {}
-    if "hostname" in value:
-        out["hostname"] = value["hostname"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> StagingSourceServer:
     out: StagingSourceServer = {}  # type: ignore[typeddict-item]
     if data.get("hostname") is not None:

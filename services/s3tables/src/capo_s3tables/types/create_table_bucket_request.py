@@ -51,32 +51,3 @@ def serialize_json(value: CreateTableBucketRequest) -> dict:
 
         out["tags"] = capo_s3tables.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateTableBucketRequest:
-    out: CreateTableBucketRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("encryptionConfiguration") is not None:
-        import capo_s3tables.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_s3tables.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("storageClassConfiguration") is not None:
-        import capo_s3tables.types.storage_class_configuration
-
-        out["storage_class_configuration"] = (
-            capo_s3tables.types.storage_class_configuration.deserialize_json(
-                data["storageClassConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_s3tables.types.tags
-
-        out["tags"] = capo_s3tables.types.tags.deserialize_json(data["tags"])
-    return out

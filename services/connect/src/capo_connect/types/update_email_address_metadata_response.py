@@ -19,15 +19,6 @@ class UpdateEmailAddressMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEmailAddressMetadataResponse) -> dict:
-    out: dict = {}
-    if "email_address_id" in value:
-        out["EmailAddressId"] = value["email_address_id"]
-    if "email_address_arn" in value:
-        out["EmailAddressArn"] = value["email_address_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateEmailAddressMetadataResponse:
     out: UpdateEmailAddressMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddressId") is not None:

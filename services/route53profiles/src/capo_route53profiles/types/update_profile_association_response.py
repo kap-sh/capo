@@ -18,18 +18,6 @@ class UpdateProfileAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfileAssociationResponse) -> dict:
-    out: dict = {}
-    import capo_route53profiles.types.profile_association
-
-    out["ProfileAssociation"] = (
-        capo_route53profiles.types.profile_association.serialize_json(
-            value["profile_association"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateProfileAssociationResponse:
     out: UpdateProfileAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileAssociation") is not None:

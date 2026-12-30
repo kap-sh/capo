@@ -38,20 +38,3 @@ def serialize_json(value: ListRegisteredSubscriptionProvidersRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListRegisteredSubscriptionProvidersRequest:
-    out: ListRegisteredSubscriptionProvidersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubscriptionProviderSources") is not None:
-        import capo_license_manager_linux_subscriptions.types.subscription_provider_source_list
-
-        out["subscription_provider_sources"] = (
-            capo_license_manager_linux_subscriptions.types.subscription_provider_source_list.deserialize_json(
-                data["SubscriptionProviderSources"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

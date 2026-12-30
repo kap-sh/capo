@@ -19,21 +19,6 @@ class InsightResourceDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightResourceDetail) -> dict:
-    out: dict = {}
-    if "insight_status" in value:
-        import capo_eks.types.insight_status
-
-        out["insightStatus"] = capo_eks.types.insight_status.serialize_json(
-            value["insight_status"]
-        )
-    if "kubernetes_resource_uri" in value:
-        out["kubernetesResourceUri"] = value["kubernetes_resource_uri"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> InsightResourceDetail:
     out: InsightResourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("insightStatus") is not None:

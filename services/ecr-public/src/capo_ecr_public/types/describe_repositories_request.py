@@ -42,22 +42,3 @@ def serialize_aws_json_1_1(value: DescribeRepositoriesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeRepositoriesRequest:
-    out: DescribeRepositoriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryNames") is not None:
-        import capo_ecr_public.types.repository_name_list
-
-        out["repository_names"] = (
-            capo_ecr_public.types.repository_name_list.deserialize_aws_json_1_1(
-                data["repositoryNames"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

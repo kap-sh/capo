@@ -30,37 +30,6 @@ class Commit(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Commit) -> dict:
-    out: dict = {}
-    if "commit_id" in value:
-        out["commitId"] = value["commit_id"]
-    if "tree_id" in value:
-        out["treeId"] = value["tree_id"]
-    if "parents" in value:
-        import capo_codecommit.types.parent_list
-
-        out["parents"] = capo_codecommit.types.parent_list.serialize_aws_json_1_1(
-            value["parents"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "author" in value:
-        import capo_codecommit.types.user_info
-
-        out["author"] = capo_codecommit.types.user_info.serialize_aws_json_1_1(
-            value["author"]
-        )
-    if "committer" in value:
-        import capo_codecommit.types.user_info
-
-        out["committer"] = capo_codecommit.types.user_info.serialize_aws_json_1_1(
-            value["committer"]
-        )
-    if "additional_data" in value:
-        out["additionalData"] = value["additional_data"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Commit:
     out: Commit = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:

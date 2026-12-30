@@ -17,12 +17,3 @@ class GetUpgradeStatusRequest(TypedDict, closed=True):
 def serialize_json(value: GetUpgradeStatusRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetUpgradeStatusRequest:
-    out: GetUpgradeStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

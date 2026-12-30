@@ -17,19 +17,6 @@ class DeleteExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteExportResponse) -> dict:
-    out: dict = {}
-    if "export_id" in value:
-        out["exportId"] = value["export_id"]
-    if "export_status" in value:
-        import capo_lex_models_v2.types.export_status
-
-        out["exportStatus"] = capo_lex_models_v2.types.export_status.serialize_json(
-            value["export_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteExportResponse:
     out: DeleteExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:

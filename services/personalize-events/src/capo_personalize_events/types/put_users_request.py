@@ -28,23 +28,6 @@ def serialize_json(value: PutUsersRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutUsersRequest:
-    out: PutUsersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetArn") is not None:
-        out["dataset_arn"] = data["datasetArn"]
-    else:
-        out["dataset_arn"] = ""
-    if data.get("users") is not None:
-        import capo_personalize_events.types.user_list
-
-        out["users"] = capo_personalize_events.types.user_list.deserialize_json(
-            data["users"]
-        )
-    else:
-        out["users"] = []
-    return out
-
-
 def redact_sensitive(value: PutUsersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:

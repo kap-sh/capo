@@ -22,17 +22,6 @@ class VpcDNSTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcDNSTarget) -> dict:
-    out: dict = {}
-    if "vpc_ingress_connection_arn" in value:
-        out["VpcIngressConnectionArn"] = value["vpc_ingress_connection_arn"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VpcDNSTarget:
     out: VpcDNSTarget = {}  # type: ignore[typeddict-item]
     if data.get("VpcIngressConnectionArn") is not None:

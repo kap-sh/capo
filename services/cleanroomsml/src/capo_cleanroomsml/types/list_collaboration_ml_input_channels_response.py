@@ -17,20 +17,6 @@ class ListCollaborationMLInputChannelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCollaborationMLInputChannelsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_cleanroomsml.types.collaboration_ml_input_channels_list
-
-    out["collaborationMLInputChannelsList"] = (
-        capo_cleanroomsml.types.collaboration_ml_input_channels_list.serialize_json(
-            value["collaboration_ml_input_channels_list"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCollaborationMLInputChannelsResponse:
     out: ListCollaborationMLInputChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

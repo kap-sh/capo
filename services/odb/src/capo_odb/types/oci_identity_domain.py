@@ -24,29 +24,6 @@ class OciIdentityDomain(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OciIdentityDomain) -> dict:
-    out: dict = {}
-    if "oci_identity_domain_id" in value:
-        out["ociIdentityDomainId"] = value["oci_identity_domain_id"]
-    if "oci_identity_domain_resource_url" in value:
-        out["ociIdentityDomainResourceUrl"] = value["oci_identity_domain_resource_url"]
-    if "oci_identity_domain_url" in value:
-        out["ociIdentityDomainUrl"] = value["oci_identity_domain_url"]
-    if "status" in value:
-        import capo_odb.types.resource_status
-
-        out["status"] = capo_odb.types.resource_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "account_setup_cloud_formation_url" in value:
-        out["accountSetupCloudFormationUrl"] = value[
-            "account_setup_cloud_formation_url"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OciIdentityDomain:
     out: OciIdentityDomain = {}  # type: ignore[typeddict-item]
     if data.get("ociIdentityDomainId") is not None:

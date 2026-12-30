@@ -21,20 +21,6 @@ class CoreNetworkPolicyException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkPolicyException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    if "errors" in value:
-        import capo_networkmanager.types.core_network_policy_error_list
-
-        out["Errors"] = (
-            capo_networkmanager.types.core_network_policy_error_list.serialize_json(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoreNetworkPolicyException_:
     out: CoreNetworkPolicyException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

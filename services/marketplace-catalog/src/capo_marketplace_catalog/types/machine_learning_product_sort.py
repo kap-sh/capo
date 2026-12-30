@@ -36,22 +36,3 @@ def serialize_json(value: MachineLearningProductSort) -> dict:
             value["sort_order"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> MachineLearningProductSort:
-    out: MachineLearningProductSort = {}  # type: ignore[typeddict-item]
-    if data.get("SortBy") is not None:
-        import capo_marketplace_catalog.types.machine_learning_product_sort_by
-
-        out["sort_by"] = (
-            capo_marketplace_catalog.types.machine_learning_product_sort_by.deserialize_json(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_marketplace_catalog.types.sort_order
-
-        out["sort_order"] = capo_marketplace_catalog.types.sort_order.deserialize_json(
-            data["SortOrder"]
-        )
-    return out

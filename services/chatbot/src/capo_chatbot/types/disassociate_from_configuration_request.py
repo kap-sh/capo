@@ -22,16 +22,3 @@ def serialize_json(value: DisassociateFromConfigurationRequest) -> dict:
     out["Resource"] = value["resource"]
     out["ChatConfiguration"] = value["chat_configuration"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateFromConfigurationRequest:
-    out: DisassociateFromConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Resource") is not None:
-        out["resource"] = data["Resource"]
-    else:
-        out["resource"] = ""
-    if data.get("ChatConfiguration") is not None:
-        out["chat_configuration"] = data["ChatConfiguration"]
-    else:
-        out["chat_configuration"] = ""
-    return out

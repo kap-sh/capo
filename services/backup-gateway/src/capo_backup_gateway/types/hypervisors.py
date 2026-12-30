@@ -9,15 +9,6 @@ Hypervisors: TypeAlias = list["capo_backup_gateway.types.hypervisor.Hypervisor"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Hypervisors) -> list:
-    import capo_backup_gateway.types.hypervisor
-
-    out: list = []
-    for item in value:
-        out.append(capo_backup_gateway.types.hypervisor.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> Hypervisors:
     import capo_backup_gateway.types.hypervisor
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_0(data: list) -> Hypervisors:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Hypervisors) -> list:
-    import capo_backup_gateway.types.hypervisor
-
-    out: list = []
-    for item in value:
-        out.append(capo_backup_gateway.types.hypervisor.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> Hypervisors:
     import capo_backup_gateway.types.hypervisor
 

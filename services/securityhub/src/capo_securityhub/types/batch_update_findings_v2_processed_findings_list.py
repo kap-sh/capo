@@ -11,19 +11,6 @@ BatchUpdateFindingsV2ProcessedFindingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateFindingsV2ProcessedFindingsList) -> list:
-    import capo_securityhub.types.batch_update_findings_v2_processed_finding
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_securityhub.types.batch_update_findings_v2_processed_finding.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchUpdateFindingsV2ProcessedFindingsList:
     import capo_securityhub.types.batch_update_findings_v2_processed_finding
 

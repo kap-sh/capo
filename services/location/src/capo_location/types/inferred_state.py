@@ -21,32 +21,6 @@ class InferredState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferredState) -> dict:
-    out: dict = {}
-    if "position" in value:
-        import capo_location.types.position
-
-        out["Position"] = capo_location.types.position.serialize_json(value["position"])
-    if "accuracy" in value:
-        import capo_location.types.positional_accuracy
-
-        out["Accuracy"] = capo_location.types.positional_accuracy.serialize_json(
-            value["accuracy"]
-        )
-    if "deviation_distance" in value:
-        out["DeviationDistance"] = (
-            "NaN"
-            if value["deviation_distance"] != value["deviation_distance"]
-            else "Infinity"
-            if value["deviation_distance"] == float("inf")
-            else "-Infinity"
-            if value["deviation_distance"] == float("-inf")
-            else value["deviation_distance"]
-        )
-    out["ProxyDetected"] = value["proxy_detected"]
-    return out
-
-
 def deserialize_json(data: dict) -> InferredState:
     out: InferredState = {}  # type: ignore[typeddict-item]
     if data.get("Position") is not None:

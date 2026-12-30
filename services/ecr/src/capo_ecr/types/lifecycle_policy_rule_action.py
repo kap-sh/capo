@@ -19,25 +19,6 @@ class LifecyclePolicyRuleAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LifecyclePolicyRuleAction) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_ecr.types.image_action_type
-
-        out["type"] = capo_ecr.types.image_action_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "target_storage_class" in value:
-        import capo_ecr.types.lifecycle_policy_target_storage_class
-
-        out["targetStorageClass"] = (
-            capo_ecr.types.lifecycle_policy_target_storage_class.serialize_aws_json_1_1(
-                value["target_storage_class"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LifecyclePolicyRuleAction:
     out: LifecyclePolicyRuleAction = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

@@ -20,13 +20,3 @@ def serialize_xml(
     value: GetManagedCertificateDetailsRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetManagedCertificateDetailsRequest:
-    out: GetManagedCertificateDetailsRequest = {}  # type: ignore[typeddict-item]
-    child_identifier = el.find("Identifier")
-    if child_identifier is not None:
-        out["identifier"] = str(child_identifier.text or "")
-    else:
-        out["identifier"] = ""
-    return out

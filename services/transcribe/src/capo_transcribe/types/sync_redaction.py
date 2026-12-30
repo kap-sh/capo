@@ -14,17 +14,6 @@ class SyncRedaction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SyncRedaction) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_transcribe.types.pii_entity_type
-
-        out["Type"] = capo_transcribe.types.pii_entity_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SyncRedaction:
     out: SyncRedaction = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> SyncRedaction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SyncRedaction) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_transcribe.types.pii_entity_type
-
-        out["Type"] = capo_transcribe.types.pii_entity_type.serialize_cbor(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SyncRedaction:
     out: SyncRedaction = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

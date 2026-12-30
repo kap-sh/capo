@@ -41,29 +41,6 @@ class RDSInstanceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RDSInstanceDetails) -> dict:
-    out: dict = {}
-    if "family" in value:
-        out["Family"] = value["family"]
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "database_engine" in value:
-        out["DatabaseEngine"] = value["database_engine"]
-    if "database_edition" in value:
-        out["DatabaseEdition"] = value["database_edition"]
-    if "deployment_option" in value:
-        out["DeploymentOption"] = value["deployment_option"]
-    if "license_model" in value:
-        out["LicenseModel"] = value["license_model"]
-    out["CurrentGeneration"] = value.get("current_generation", False)
-    out["SizeFlexEligible"] = value.get("size_flex_eligible", False)
-    if "deployment_model" in value:
-        out["DeploymentModel"] = value["deployment_model"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RDSInstanceDetails:
     out: RDSInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Family") is not None:

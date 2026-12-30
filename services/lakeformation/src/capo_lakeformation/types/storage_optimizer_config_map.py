@@ -23,18 +23,3 @@ def serialize_json(input_to_serialize: StorageOptimizerConfigMap) -> dict:
             capo_lakeformation.types.storage_optimizer_config.serialize_json(value)
         )
     return out
-
-
-def deserialize_json(data: dict) -> StorageOptimizerConfigMap:
-    out: StorageOptimizerConfigMap = {}
-    for key, value in data.items():
-        import capo_lakeformation.types.optimizer_type
-
-        if value is None:
-            continue
-        import capo_lakeformation.types.storage_optimizer_config
-
-        out[capo_lakeformation.types.optimizer_type.deserialize_json(key)] = (
-            capo_lakeformation.types.storage_optimizer_config.deserialize_json(value)
-        )
-    return out

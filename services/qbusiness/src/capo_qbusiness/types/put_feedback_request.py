@@ -48,36 +48,3 @@ def serialize_json(value: PutFeedbackRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutFeedbackRequest:
-    out: PutFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    if data.get("conversationId") is not None:
-        out["conversation_id"] = data["conversationId"]
-    else:
-        out["conversation_id"] = ""
-    if data.get("messageId") is not None:
-        out["message_id"] = data["messageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("messageCopiedAt") is not None:
-        import capo_qbusiness.types.timestamp
-
-        out["message_copied_at"] = capo_qbusiness.types.timestamp.deserialize_json(
-            data["messageCopiedAt"]
-        )
-    if data.get("messageUsefulness") is not None:
-        import capo_qbusiness.types.message_usefulness_feedback
-
-        out["message_usefulness"] = (
-            capo_qbusiness.types.message_usefulness_feedback.deserialize_json(
-                data["messageUsefulness"]
-            )
-        )
-    return out

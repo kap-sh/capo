@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.string
 
@@ -34,17 +32,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}ApplyAction", str(value["apply_action"])))
     if "opt_in_type" in value:
         pairs.append((f"{key_prefix}OptInType", str(value["opt_in_type"])))
-
-
-def deserialize_query(el: Element) -> ApplyPendingMaintenanceActionMessage:
-    out: ApplyPendingMaintenanceActionMessage = {}  # type: ignore[typeddict-item]
-    child_resource_identifier = el.find("ResourceIdentifier")
-    if child_resource_identifier is not None:
-        out["resource_identifier"] = str(child_resource_identifier.text or "")
-    child_apply_action = el.find("ApplyAction")
-    if child_apply_action is not None:
-        out["apply_action"] = str(child_apply_action.text or "")
-    child_opt_in_type = el.find("OptInType")
-    if child_opt_in_type is not None:
-        out["opt_in_type"] = str(child_opt_in_type.text or "")
-    return out

@@ -22,21 +22,6 @@ def serialize_aws_json_1_1(value: VocabularySettingsList) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> VocabularySettingsList:
-    import capo_transcribe.types.vocabulary_settings_entry
-
-    out: VocabularySettingsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_transcribe.types.vocabulary_settings_entry.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: VocabularySettingsList) -> list:
     import capo_transcribe.types.vocabulary_settings_entry
@@ -44,17 +29,4 @@ def serialize_cbor(value: VocabularySettingsList) -> list:
     out: list = []
     for item in value:
         out.append(capo_transcribe.types.vocabulary_settings_entry.serialize_cbor(item))
-    return out
-
-
-def deserialize_cbor(data: list) -> VocabularySettingsList:
-    import capo_transcribe.types.vocabulary_settings_entry
-
-    out: VocabularySettingsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_transcribe.types.vocabulary_settings_entry.deserialize_cbor(item)
-        )
     return out

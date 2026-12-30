@@ -14,13 +14,6 @@ class UpdateSecurityHubV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityHubV2Response) -> dict:
-    out: dict = {}
-    if "hub_v2_arn" in value:
-        out["HubV2Arn"] = value["hub_v2_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSecurityHubV2Response:
     out: UpdateSecurityHubV2Response = {}  # type: ignore[typeddict-item]
     if data.get("HubV2Arn") is not None:

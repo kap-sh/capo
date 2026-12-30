@@ -29,16 +29,3 @@ class ListEnvironmentVpcsRequest(TypedDict, closed=True):
 def serialize_json(value: ListEnvironmentVpcsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListEnvironmentVpcsRequest:
-    out: ListEnvironmentVpcsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EnvironmentIdentifier") is not None:
-        out["environment_identifier"] = data["EnvironmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

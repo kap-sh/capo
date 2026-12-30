@@ -21,26 +21,6 @@ class OfferAssociatedEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferAssociatedEntity) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.product_information
-
-    out["product"] = (
-        capo_marketplace_discovery.types.product_information.serialize_json(
-            value["product"]
-        )
-    )
-    if "offer_set" in value:
-        import capo_marketplace_discovery.types.offer_set_information
-
-        out["offerSet"] = (
-            capo_marketplace_discovery.types.offer_set_information.serialize_json(
-                value["offer_set"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OfferAssociatedEntity:
     out: OfferAssociatedEntity = {}  # type: ignore[typeddict-item]
     if data.get("product") is not None:

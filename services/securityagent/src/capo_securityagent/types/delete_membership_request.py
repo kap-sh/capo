@@ -35,26 +35,3 @@ def serialize_json(value: DeleteMembershipRequest) -> dict:
             value["member_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMembershipRequest:
-    out: DeleteMembershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("membershipId") is not None:
-        out["membership_id"] = data["membershipId"]
-    else:
-        out["membership_id"] = ""
-    if data.get("memberType") is not None:
-        import capo_securityagent.types.membership_type
-
-        out["member_type"] = capo_securityagent.types.membership_type.deserialize_json(
-            data["memberType"]
-        )
-    return out

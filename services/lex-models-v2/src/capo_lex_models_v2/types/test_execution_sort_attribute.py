@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lexmodelsv2#TestExecutionSortAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TestExecutionSortAttribute: TypeAlias = Literal[
     "TestSetName",
@@ -11,7 +11,3 @@ TestExecutionSortAttribute: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TestExecutionSortAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TestExecutionSortAttribute:
-    return cast(TestExecutionSortAttribute, data)

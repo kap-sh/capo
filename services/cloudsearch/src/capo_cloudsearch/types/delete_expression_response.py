@@ -17,17 +17,6 @@ class DeleteExpressionResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteExpressionResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.expression_status
-
-    capo_cloudsearch.types.expression_status.serialize_query(
-        value["expression"], pairs, f"{key_prefix}Expression"
-    )
-
-
 def deserialize_query(el: Element) -> DeleteExpressionResponse:
     out: DeleteExpressionResponse = {}  # type: ignore[typeddict-item]
     child_expression = el.find("Expression")

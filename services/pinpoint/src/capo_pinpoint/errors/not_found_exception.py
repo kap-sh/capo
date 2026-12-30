@@ -19,15 +19,6 @@ class NotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestID"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotFoundException_:
     out: NotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

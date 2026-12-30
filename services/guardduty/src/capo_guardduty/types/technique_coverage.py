@@ -22,25 +22,6 @@ class TechniqueCoverage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TechniqueCoverage) -> dict:
-    out: dict = {}
-    if "technique" in value:
-        import capo_guardduty.types.threat_reference
-
-        out["technique"] = capo_guardduty.types.threat_reference.serialize_json(
-            value["technique"]
-        )
-    if "finding_count" in value:
-        out["findingCount"] = value["finding_count"]
-    if "finding_types" in value:
-        import capo_guardduty.types.finding_type_names
-
-        out["findingTypes"] = capo_guardduty.types.finding_type_names.serialize_json(
-            value["finding_types"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TechniqueCoverage:
     out: TechniqueCoverage = {}  # type: ignore[typeddict-item]
     if data.get("technique") is not None:

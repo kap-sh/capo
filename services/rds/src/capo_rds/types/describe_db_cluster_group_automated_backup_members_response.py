@@ -21,24 +21,6 @@ class DescribeDBClusterGroupAutomatedBackupMembersResponse(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDBClusterGroupAutomatedBackupMembersResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_group_automated_backup_members" in value:
-        import capo_rds.types.db_cluster_group_automated_backup_member_list
-
-        capo_rds.types.db_cluster_group_automated_backup_member_list.serialize_query(
-            value["db_cluster_group_automated_backup_members"],
-            pairs,
-            f"{key_prefix}DBClusterGroupAutomatedBackupMembers",
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(
     el: Element,
 ) -> DescribeDBClusterGroupAutomatedBackupMembersResponse:

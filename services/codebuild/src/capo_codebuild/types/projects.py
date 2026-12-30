@@ -9,15 +9,6 @@ Projects: TypeAlias = list["capo_codebuild.types.project.Project"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Projects) -> list:
-    import capo_codebuild.types.project
-
-    out: list = []
-    for item in value:
-        out.append(capo_codebuild.types.project.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> Projects:
     import capo_codebuild.types.project
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> Projects:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Projects) -> list:
-    import capo_codebuild.types.project
-
-    out: list = []
-    for item in value:
-        out.append(capo_codebuild.types.project.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> Projects:
     import capo_codebuild.types.project
 

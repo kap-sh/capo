@@ -11,19 +11,6 @@ BatchCreateFirewallRuleErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchCreateFirewallRuleErrors) -> list:
-    import capo_route53resolver.types.batch_create_firewall_rule_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53resolver.types.batch_create_firewall_rule_error.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> BatchCreateFirewallRuleErrors:
     import capo_route53resolver.types.batch_create_firewall_rule_error
 

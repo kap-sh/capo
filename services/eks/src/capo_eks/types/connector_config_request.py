@@ -26,24 +26,3 @@ def serialize_json(value: ConnectorConfigRequest) -> dict:
         value["provider"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ConnectorConfigRequest:
-    out: ConnectorConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("provider") is not None:
-        import capo_eks.types.connector_config_provider
-
-        out["provider"] = capo_eks.types.connector_config_provider.deserialize_json(
-            data["provider"]
-        )
-    else:
-        import typing
-
-        out["provider"] = typing.cast(
-            "capo_eks.types.connector_config_provider.ConnectorConfigProvider", ""
-        )
-    return out

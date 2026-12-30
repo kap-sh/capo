@@ -20,15 +20,6 @@ class CloudWatchLoggingOptionDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchLoggingOptionDescription) -> dict:
-    out: dict = {}
-    if "cloud_watch_logging_option_id" in value:
-        out["CloudWatchLoggingOptionId"] = value["cloud_watch_logging_option_id"]
-    out["LogStreamARN"] = value["log_stream_arn"]
-    out["RoleARN"] = value["role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CloudWatchLoggingOptionDescription:
     out: CloudWatchLoggingOptionDescription = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLoggingOptionId") is not None:

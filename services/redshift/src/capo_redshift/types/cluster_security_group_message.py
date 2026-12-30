@@ -21,22 +21,6 @@ class ClusterSecurityGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterSecurityGroupMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "cluster_security_groups" in value:
-        import capo_redshift.types.cluster_security_groups
-
-        capo_redshift.types.cluster_security_groups.serialize_query(
-            value["cluster_security_groups"],
-            pairs,
-            f"{key_prefix}ClusterSecurityGroups",
-        )
-
-
 def deserialize_query(el: Element) -> ClusterSecurityGroupMessage:
     out: ClusterSecurityGroupMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

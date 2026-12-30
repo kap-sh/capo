@@ -25,26 +25,6 @@ class ReportStatusListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportStatusListItem) -> dict:
-    out: dict = {}
-    out["reportId"] = value["report_id"]
-    if "correlation_id" in value:
-        out["correlationId"] = value["correlation_id"]
-    import capo_abuse_signal.types.report_submission_status
-
-    out["status"] = capo_abuse_signal.types.report_submission_status.serialize_json(
-        value["status"]
-    )
-    out["description"] = value["description"]
-    if "reason_code" in value:
-        import capo_abuse_signal.types.reason_code
-
-        out["reasonCode"] = capo_abuse_signal.types.reason_code.serialize_json(
-            value["reason_code"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReportStatusListItem:
     out: ReportStatusListItem = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

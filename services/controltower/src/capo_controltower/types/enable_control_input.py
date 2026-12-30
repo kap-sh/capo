@@ -42,28 +42,3 @@ def serialize_json(value: EnableControlInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EnableControlInput:
-    out: EnableControlInput = {}  # type: ignore[typeddict-item]
-    if data.get("controlIdentifier") is not None:
-        out["control_identifier"] = data["controlIdentifier"]
-    else:
-        out["control_identifier"] = ""
-    if data.get("targetIdentifier") is not None:
-        out["target_identifier"] = data["targetIdentifier"]
-    else:
-        out["target_identifier"] = ""
-    if data.get("tags") is not None:
-        import capo_controltower.types.tag_map
-
-        out["tags"] = capo_controltower.types.tag_map.deserialize_json(data["tags"])
-    if data.get("parameters") is not None:
-        import capo_controltower.types.enabled_control_parameters
-
-        out["parameters"] = (
-            capo_controltower.types.enabled_control_parameters.deserialize_json(
-                data["parameters"]
-            )
-        )
-    return out

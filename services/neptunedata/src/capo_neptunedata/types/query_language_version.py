@@ -9,12 +9,6 @@ class QueryLanguageVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryLanguageVersion) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryLanguageVersion:
     out: QueryLanguageVersion = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

@@ -17,19 +17,6 @@ class ListTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTasksResponse) -> dict:
-    out: dict = {}
-    if "tasks" in value:
-        import capo_datasync.types.task_list
-
-        out["Tasks"] = capo_datasync.types.task_list.serialize_aws_json_1_1(
-            value["tasks"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTasksResponse:
     out: ListTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tasks") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListTasksResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTasksResponse) -> dict:
-    out: dict = {}
-    if "tasks" in value:
-        import capo_datasync.types.task_list
-
-        out["Tasks"] = capo_datasync.types.task_list.serialize_cbor(value["tasks"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTasksResponse:
     out: ListTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tasks") is not None:

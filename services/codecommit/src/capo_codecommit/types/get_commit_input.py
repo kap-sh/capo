@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetCommitInput) -> dict:
     out["repositoryName"] = value["repository_name"]
     out["commitId"] = value["commit_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCommitInput:
-    out: GetCommitInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("commitId") is not None:
-        out["commit_id"] = data["commitId"]
-    else:
-        out["commit_id"] = ""
-    return out

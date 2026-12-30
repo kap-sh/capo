@@ -11,9 +11,5 @@ UpgradeStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradeStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> UpgradeStatus:
     return cast(UpgradeStatus, data)

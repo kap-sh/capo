@@ -11,15 +11,6 @@ EntitySummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntitySummaries) -> list:
-    import capo_iottwinmaker.types.entity_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_iottwinmaker.types.entity_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EntitySummaries:
     import capo_iottwinmaker.types.entity_summary
 

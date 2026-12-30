@@ -16,13 +16,6 @@ class CreateWorkspaceInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateWorkspaceInstanceResponse) -> dict:
-    out: dict = {}
-    if "workspace_instance_id" in value:
-        out["WorkspaceInstanceId"] = value["workspace_instance_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateWorkspaceInstanceResponse:
     out: CreateWorkspaceInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceInstanceId") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateWorkspaceInstanceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateWorkspaceInstanceResponse) -> dict:
-    out: dict = {}
-    if "workspace_instance_id" in value:
-        out["WorkspaceInstanceId"] = value["workspace_instance_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateWorkspaceInstanceResponse:
     out: CreateWorkspaceInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceInstanceId") is not None:

@@ -16,19 +16,6 @@ class GetProxyAttributesResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetProxyAttributesResponse) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_elb_proxy.types.proxy_attribute_details_list
-
-        out["attributes"] = (
-            capo_elb_proxy.types.proxy_attribute_details_list.serialize_cbor(
-                value["attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetProxyAttributesResponse:
     out: GetProxyAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:

@@ -19,23 +19,6 @@ class GetSiteAddressOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSiteAddressOutput) -> dict:
-    out: dict = {}
-    if "site_id" in value:
-        out["SiteId"] = value["site_id"]
-    if "address_type" in value:
-        import capo_outposts.types.address_type
-
-        out["AddressType"] = capo_outposts.types.address_type.serialize_json(
-            value["address_type"]
-        )
-    if "address" in value:
-        import capo_outposts.types.address
-
-        out["Address"] = capo_outposts.types.address.serialize_json(value["address"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSiteAddressOutput:
     out: GetSiteAddressOutput = {}  # type: ignore[typeddict-item]
     if data.get("SiteId") is not None:

@@ -11,17 +11,6 @@ LanguageIdentification: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LanguageIdentification) -> list:
-    import capo_transcribe_streaming.types.language_with_score
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_transcribe_streaming.types.language_with_score.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> LanguageIdentification:
     import capo_transcribe_streaming.types.language_with_score
 

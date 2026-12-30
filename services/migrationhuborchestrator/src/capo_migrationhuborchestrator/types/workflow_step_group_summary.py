@@ -28,33 +28,6 @@ class WorkflowStepGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowStepGroupSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "previous" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
-                value["previous"]
-            )
-        )
-    if "next" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["next"] = capo_migrationhuborchestrator.types.string_list.serialize_json(
-            value["next"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowStepGroupSummary:
     out: WorkflowStepGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

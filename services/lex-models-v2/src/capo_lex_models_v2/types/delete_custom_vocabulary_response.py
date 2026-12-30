@@ -27,25 +27,6 @@ class DeleteCustomVocabularyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCustomVocabularyResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "custom_vocabulary_status" in value:
-        import capo_lex_models_v2.types.custom_vocabulary_status
-
-        out["customVocabularyStatus"] = (
-            capo_lex_models_v2.types.custom_vocabulary_status.serialize_json(
-                value["custom_vocabulary_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCustomVocabularyResponse:
     out: DeleteCustomVocabularyResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

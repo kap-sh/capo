@@ -50,34 +50,3 @@ def serialize_json(value: RedshiftRunConfigurationInput) -> dict:
             value["redshift_storage"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RedshiftRunConfigurationInput:
-    out: RedshiftRunConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("dataAccessRole") is not None:
-        out["data_access_role"] = data["dataAccessRole"]
-    if data.get("relationalFilterConfigurations") is not None:
-        import capo_datazone.types.relational_filter_configurations
-
-        out["relational_filter_configurations"] = (
-            capo_datazone.types.relational_filter_configurations.deserialize_json(
-                data["relationalFilterConfigurations"]
-            )
-        )
-    else:
-        out["relational_filter_configurations"] = []
-    if data.get("redshiftCredentialConfiguration") is not None:
-        import capo_datazone.types.redshift_credential_configuration
-
-        out["redshift_credential_configuration"] = (
-            capo_datazone.types.redshift_credential_configuration.deserialize_json(
-                data["redshiftCredentialConfiguration"]
-            )
-        )
-    if data.get("redshiftStorage") is not None:
-        import capo_datazone.types.redshift_storage
-
-        out["redshift_storage"] = capo_datazone.types.redshift_storage.deserialize_json(
-            data["redshiftStorage"]
-        )
-    return out

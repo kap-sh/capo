@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeEnvironmentStatusRequest) -> dict:
     out: dict = {}
     out["environmentId"] = value["environment_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeEnvironmentStatusRequest:
-    out: DescribeEnvironmentStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    return out

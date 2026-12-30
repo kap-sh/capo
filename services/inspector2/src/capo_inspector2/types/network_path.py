@@ -14,15 +14,6 @@ class NetworkPath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkPath) -> dict:
-    out: dict = {}
-    if "steps" in value:
-        import capo_inspector2.types.step_list
-
-        out["steps"] = capo_inspector2.types.step_list.serialize_json(value["steps"])
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkPath:
     out: NetworkPath = {}  # type: ignore[typeddict-item]
     if data.get("steps") is not None:

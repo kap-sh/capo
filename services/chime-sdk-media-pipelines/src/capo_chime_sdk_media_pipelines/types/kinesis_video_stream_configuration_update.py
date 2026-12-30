@@ -21,10 +21,3 @@ def serialize_json(value: KinesisVideoStreamConfigurationUpdate) -> dict:
     if "data_retention_in_hours" in value:
         out["DataRetentionInHours"] = value["data_retention_in_hours"]
     return out
-
-
-def deserialize_json(data: dict) -> KinesisVideoStreamConfigurationUpdate:
-    out: KinesisVideoStreamConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("DataRetentionInHours") is not None:
-        out["data_retention_in_hours"] = data["DataRetentionInHours"]
-    return out

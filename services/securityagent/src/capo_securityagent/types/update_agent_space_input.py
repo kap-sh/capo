@@ -62,38 +62,3 @@ def serialize_json(value: UpdateAgentSpaceInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAgentSpaceInput:
-    out: UpdateAgentSpaceInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("awsResources") is not None:
-        import capo_securityagent.types.aws_resources
-
-        out["aws_resources"] = capo_securityagent.types.aws_resources.deserialize_json(
-            data["awsResources"]
-        )
-    if data.get("targetDomainIds") is not None:
-        import capo_securityagent.types.target_domain_id_list
-
-        out["target_domain_ids"] = (
-            capo_securityagent.types.target_domain_id_list.deserialize_json(
-                data["targetDomainIds"]
-            )
-        )
-    if data.get("codeReviewSettings") is not None:
-        import capo_securityagent.types.code_review_settings
-
-        out["code_review_settings"] = (
-            capo_securityagent.types.code_review_settings.deserialize_json(
-                data["codeReviewSettings"]
-            )
-        )
-    return out

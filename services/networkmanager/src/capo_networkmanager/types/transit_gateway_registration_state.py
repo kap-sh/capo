@@ -12,9 +12,5 @@ TransitGatewayRegistrationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitGatewayRegistrationState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TransitGatewayRegistrationState:
     return cast(TransitGatewayRegistrationState, data)

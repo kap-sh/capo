@@ -39,37 +39,6 @@ class DevOpsAgentConfigurationView(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevOpsAgentConfigurationView) -> dict:
-    out: dict = {}
-    if "agent_space_arn" in value:
-        out["agentSpaceArn"] = value["agent_space_arn"]
-    if "agent_space_id" in value:
-        out["agentSpaceId"] = value["agent_space_id"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "status" in value:
-        import capo_resiliencehubv2.types.dev_ops_agent_connection_status
-
-        out["status"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_connection_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "operator_app_url" in value:
-        out["operatorAppUrl"] = value["operator_app_url"]
-    if "connected_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["connectedAt"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-                value["connected_at"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> DevOpsAgentConfigurationView:
     out: DevOpsAgentConfigurationView = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceArn") is not None:

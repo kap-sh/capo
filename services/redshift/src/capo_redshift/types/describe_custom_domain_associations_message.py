@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.custom_domain_certificate_arn_string
     import capo_redshift.types.custom_domain_name_string
@@ -50,22 +48,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeCustomDomainAssociationsMessage:
-    out: DescribeCustomDomainAssociationsMessage = {}  # type: ignore[typeddict-item]
-    child_custom_domain_name = el.find("CustomDomainName")
-    if child_custom_domain_name is not None:
-        out["custom_domain_name"] = str(child_custom_domain_name.text or "")
-    child_custom_domain_certificate_arn = el.find("CustomDomainCertificateArn")
-    if child_custom_domain_certificate_arn is not None:
-        out["custom_domain_certificate_arn"] = str(
-            child_custom_domain_certificate_arn.text or ""
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

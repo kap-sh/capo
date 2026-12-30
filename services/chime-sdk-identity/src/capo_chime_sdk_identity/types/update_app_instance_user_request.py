@@ -27,23 +27,6 @@ def serialize_json(value: UpdateAppInstanceUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAppInstanceUserRequest:
-    out: UpdateAppInstanceUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceUserArn") is not None:
-        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
-    else:
-        out["app_instance_user_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Metadata") is not None:
-        out["metadata"] = data["Metadata"]
-    else:
-        out["metadata"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdateAppInstanceUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

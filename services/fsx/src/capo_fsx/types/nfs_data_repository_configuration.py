@@ -22,31 +22,6 @@ class NFSDataRepositoryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NFSDataRepositoryConfiguration) -> dict:
-    out: dict = {}
-    if "version" in value:
-        import capo_fsx.types.nfs_version
-
-        out["Version"] = capo_fsx.types.nfs_version.serialize_aws_json_1_1(
-            value["version"]
-        )
-    if "dns_ips" in value:
-        import capo_fsx.types.repository_dns_ips
-
-        out["DnsIps"] = capo_fsx.types.repository_dns_ips.serialize_aws_json_1_1(
-            value["dns_ips"]
-        )
-    if "auto_export_policy" in value:
-        import capo_fsx.types.auto_export_policy
-
-        out["AutoExportPolicy"] = (
-            capo_fsx.types.auto_export_policy.serialize_aws_json_1_1(
-                value["auto_export_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NFSDataRepositoryConfiguration:
     out: NFSDataRepositoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:

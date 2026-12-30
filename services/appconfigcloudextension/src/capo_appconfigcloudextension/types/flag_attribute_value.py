@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_appconfigcloudextension.errors import DeserializationError, SerializationError
+from capo_appconfigcloudextension.errors import DeserializationError
 from capo_appconfigcloudextension.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -43,47 +43,6 @@ FlagAttributeValue: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlagAttributeValue) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"FlagAttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "string" in value:
-        return {"string": value["string"]}
-    elif "number" in value:
-        return {
-            "number": (
-                "NaN"
-                if value["number"] != value["number"]
-                else "Infinity"
-                if value["number"] == float("inf")
-                else "-Infinity"
-                if value["number"] == float("-inf")
-                else value["number"]
-            )
-        }
-    elif "boolean" in value:
-        return {"boolean": value["boolean"]}
-    elif "stringList" in value:
-        import capo_appconfigcloudextension.types.flag_attribute_string_list
-
-        return {
-            "stringList": capo_appconfigcloudextension.types.flag_attribute_string_list.serialize_aws_json_1_1(
-                value["stringList"]
-            )
-        }
-    elif "numberList" in value:
-        import capo_appconfigcloudextension.types.flag_attribute_number_list
-
-        return {
-            "numberList": capo_appconfigcloudextension.types.flag_attribute_number_list.serialize_aws_json_1_1(
-                value["numberList"]
-            )
-        }
-    else:
-        raise SerializationError("FlagAttributeValue: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlagAttributeValue:
     if data.get("string") is not None:
         return {"string": data["string"]}

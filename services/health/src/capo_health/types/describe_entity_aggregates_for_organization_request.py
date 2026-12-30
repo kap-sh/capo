@@ -56,39 +56,6 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeEntityAggregatesForOrganizationRequest:
-    out: DescribeEntityAggregatesForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventArns") is not None:
-        import capo_health.types.organization_event_arns_list
-
-        out["event_arns"] = (
-            capo_health.types.organization_event_arns_list.deserialize_aws_json_1_1(
-                data["eventArns"]
-            )
-        )
-    else:
-        out["event_arns"] = []
-    if data.get("awsAccountIds") is not None:
-        import capo_health.types.organization_account_ids_list
-
-        out["aws_account_ids"] = (
-            capo_health.types.organization_account_ids_list.deserialize_aws_json_1_1(
-                data["awsAccountIds"]
-            )
-        )
-    if data.get("filter") is not None:
-        import capo_health.types.organization_entity_aggregate_filter
-
-        out["filter"] = (
-            capo_health.types.organization_entity_aggregate_filter.deserialize_aws_json_1_1(
-                data["filter"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeEntityAggregatesForOrganizationRequest) -> dict:
     out: dict = {}
@@ -111,37 +78,6 @@ def serialize_cbor(value: DescribeEntityAggregatesForOrganizationRequest) -> dic
         out["filter"] = (
             capo_health.types.organization_entity_aggregate_filter.serialize_cbor(
                 value["filter"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeEntityAggregatesForOrganizationRequest:
-    out: DescribeEntityAggregatesForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventArns") is not None:
-        import capo_health.types.organization_event_arns_list
-
-        out["event_arns"] = (
-            capo_health.types.organization_event_arns_list.deserialize_cbor(
-                data["eventArns"]
-            )
-        )
-    else:
-        out["event_arns"] = []
-    if data.get("awsAccountIds") is not None:
-        import capo_health.types.organization_account_ids_list
-
-        out["aws_account_ids"] = (
-            capo_health.types.organization_account_ids_list.deserialize_cbor(
-                data["awsAccountIds"]
-            )
-        )
-    if data.get("filter") is not None:
-        import capo_health.types.organization_entity_aggregate_filter
-
-        out["filter"] = (
-            capo_health.types.organization_entity_aggregate_filter.deserialize_cbor(
-                data["filter"]
             )
         )
     return out

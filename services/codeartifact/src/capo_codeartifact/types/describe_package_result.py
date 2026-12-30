@@ -16,16 +16,6 @@ class DescribePackageResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePackageResult) -> dict:
-    out: dict = {}
-    import capo_codeartifact.types.package_description
-
-    out["package"] = capo_codeartifact.types.package_description.serialize_json(
-        value["package"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePackageResult:
     out: DescribePackageResult = {}  # type: ignore[typeddict-item]
     if data.get("package") is not None:

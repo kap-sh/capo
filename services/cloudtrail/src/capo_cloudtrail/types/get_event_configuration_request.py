@@ -23,12 +23,3 @@ def serialize_aws_json_1_1(value: GetEventConfigurationRequest) -> dict:
     if "event_data_store" in value:
         out["EventDataStore"] = value["event_data_store"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetEventConfigurationRequest:
-    out: GetEventConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrailName") is not None:
-        out["trail_name"] = data["TrailName"]
-    if data.get("EventDataStore") is not None:
-        out["event_data_store"] = data["EventDataStore"]
-    return out

@@ -16,18 +16,6 @@ class TranslatedDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranslatedDocument) -> dict:
-    out: dict = {}
-    import capo_translate.types.translated_document_content
-
-    out["Content"] = (
-        capo_translate.types.translated_document_content.serialize_aws_json_1_1(
-            value["content"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TranslatedDocument:
     out: TranslatedDocument = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
@@ -44,16 +32,6 @@ def deserialize_aws_json_1_1(data: dict) -> TranslatedDocument:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranslatedDocument) -> dict:
-    out: dict = {}
-    import capo_translate.types.translated_document_content
-
-    out["Content"] = capo_translate.types.translated_document_content.serialize_cbor(
-        value["content"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TranslatedDocument:
     out: TranslatedDocument = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:

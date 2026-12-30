@@ -10,9 +10,5 @@ GranularityField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GranularityField) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GranularityField:
     return cast(GranularityField, data)

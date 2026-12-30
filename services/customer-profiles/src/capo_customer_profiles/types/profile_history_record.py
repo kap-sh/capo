@@ -32,33 +32,6 @@ class ProfileHistoryRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileHistoryRecord) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["ObjectTypeName"] = value["object_type_name"]
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    import capo_customer_profiles.types.action_type
-
-    out["ActionType"] = capo_customer_profiles.types.action_type.serialize_json(
-        value["action_type"]
-    )
-    if "profile_object_unique_key" in value:
-        out["ProfileObjectUniqueKey"] = value["profile_object_unique_key"]
-    if "performed_by" in value:
-        out["PerformedBy"] = value["performed_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileHistoryRecord:
     out: ProfileHistoryRecord = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

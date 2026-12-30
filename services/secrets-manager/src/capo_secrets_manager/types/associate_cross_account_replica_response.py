@@ -21,23 +21,6 @@ class AssociateCrossAccountReplicaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateCrossAccountReplicaResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "cross_account_replica_arn" in value:
-        out["CrossAccountReplicaARN"] = value["cross_account_replica_arn"]
-    if "replication_status" in value:
-        import capo_secrets_manager.types.status_type
-
-        out["ReplicationStatus"] = (
-            capo_secrets_manager.types.status_type.serialize_aws_json_1_1(
-                value["replication_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociateCrossAccountReplicaResponse:
     out: AssociateCrossAccountReplicaResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:

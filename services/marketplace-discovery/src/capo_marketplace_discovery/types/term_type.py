@@ -22,9 +22,5 @@ TermType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TermType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TermType:
     return cast(TermType, data)

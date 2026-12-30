@@ -40,24 +40,3 @@ def serialize_json(value: SoftwareFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SoftwareFilters:
-    out: SoftwareFilters = {}  # type: ignore[typeddict-item]
-    if data.get("CompositeFilters") is not None:
-        import capo_securityhub.types.software_composite_filter_list
-
-        out["composite_filters"] = (
-            capo_securityhub.types.software_composite_filter_list.deserialize_json(
-                data["CompositeFilters"]
-            )
-        )
-    if data.get("CompositeOperator") is not None:
-        import capo_securityhub.types.allowed_operators
-
-        out["composite_operator"] = (
-            capo_securityhub.types.allowed_operators.deserialize_json(
-                data["CompositeOperator"]
-            )
-        )
-    return out

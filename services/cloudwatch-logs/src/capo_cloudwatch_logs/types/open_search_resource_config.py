@@ -42,30 +42,3 @@ def serialize_aws_json_1_1(value: OpenSearchResourceConfig) -> dict:
         out["applicationArn"] = value["application_arn"]
     out["retentionDays"] = value["retention_days"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OpenSearchResourceConfig:
-    out: OpenSearchResourceConfig = {}  # type: ignore[typeddict-item]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("dataSourceRoleArn") is not None:
-        out["data_source_role_arn"] = data["dataSourceRoleArn"]
-    else:
-        out["data_source_role_arn"] = ""
-    if data.get("dashboardViewerPrincipals") is not None:
-        import capo_cloudwatch_logs.types.dashboard_viewer_principals
-
-        out["dashboard_viewer_principals"] = (
-            capo_cloudwatch_logs.types.dashboard_viewer_principals.deserialize_aws_json_1_1(
-                data["dashboardViewerPrincipals"]
-            )
-        )
-    else:
-        out["dashboard_viewer_principals"] = []
-    if data.get("applicationArn") is not None:
-        out["application_arn"] = data["applicationArn"]
-    if data.get("retentionDays") is not None:
-        out["retention_days"] = data["retentionDays"]
-    else:
-        out["retention_days"] = 0
-    return out

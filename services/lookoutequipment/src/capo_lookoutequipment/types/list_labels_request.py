@@ -59,36 +59,3 @@ def serialize_aws_json_1_0(value: ListLabelsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListLabelsRequest:
-    out: ListLabelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LabelGroupName") is not None:
-        out["label_group_name"] = data["LabelGroupName"]
-    else:
-        out["label_group_name"] = ""
-    if data.get("IntervalStartTime") is not None:
-        import capo_lookoutequipment.types.timestamp
-
-        out["interval_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
-                data["IntervalStartTime"]
-            )
-        )
-    if data.get("IntervalEndTime") is not None:
-        import capo_lookoutequipment.types.timestamp
-
-        out["interval_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
-                data["IntervalEndTime"]
-            )
-        )
-    if data.get("FaultCode") is not None:
-        out["fault_code"] = data["FaultCode"]
-    if data.get("Equipment") is not None:
-        out["equipment"] = data["Equipment"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

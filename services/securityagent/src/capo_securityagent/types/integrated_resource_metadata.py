@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_securityagent.errors import DeserializationError, SerializationError
+from capo_securityagent.errors import DeserializationError
 from capo_securityagent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -56,63 +56,6 @@ IntegratedResourceMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegratedResourceMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"IntegratedResourceMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "githubRepository" in value:
-        import capo_securityagent.types.git_hub_repository_metadata
-
-        return {
-            "githubRepository": capo_securityagent.types.git_hub_repository_metadata.serialize_json(
-                value["githubRepository"]
-            )
-        }
-    elif "gitlabRepository" in value:
-        import capo_securityagent.types.git_lab_repository_metadata
-
-        return {
-            "gitlabRepository": capo_securityagent.types.git_lab_repository_metadata.serialize_json(
-                value["gitlabRepository"]
-            )
-        }
-    elif "bitbucketRepository" in value:
-        import capo_securityagent.types.bitbucket_repository_metadata
-
-        return {
-            "bitbucketRepository": capo_securityagent.types.bitbucket_repository_metadata.serialize_json(
-                value["bitbucketRepository"]
-            )
-        }
-    elif "confluenceDocument" in value:
-        import capo_securityagent.types.confluence_document_metadata
-
-        return {
-            "confluenceDocument": capo_securityagent.types.confluence_document_metadata.serialize_json(
-                value["confluenceDocument"]
-            )
-        }
-    elif "azureDevOpsRepository" in value:
-        import capo_securityagent.types.azure_dev_ops_repository_metadata
-
-        return {
-            "azureDevOpsRepository": capo_securityagent.types.azure_dev_ops_repository_metadata.serialize_json(
-                value["azureDevOpsRepository"]
-            )
-        }
-    elif "jiraProject" in value:
-        import capo_securityagent.types.jira_project_metadata
-
-        return {
-            "jiraProject": capo_securityagent.types.jira_project_metadata.serialize_json(
-                value["jiraProject"]
-            )
-        }
-    else:
-        raise SerializationError("IntegratedResourceMetadata: no variant present")
-
-
 def deserialize_json(data: dict) -> IntegratedResourceMetadata:
     if data.get("githubRepository") is not None:
         import capo_securityagent.types.git_hub_repository_metadata

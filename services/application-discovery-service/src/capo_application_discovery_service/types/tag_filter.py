@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: TagFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TagFilter:
-    out: TagFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("values") is not None:
-        import capo_application_discovery_service.types.filter_values
-
-        out["values"] = (
-            capo_application_discovery_service.types.filter_values.deserialize_aws_json_1_1(
-                data["values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

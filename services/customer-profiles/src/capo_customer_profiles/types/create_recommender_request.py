@@ -64,52 +64,6 @@ def serialize_json(value: CreateRecommenderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRecommenderRequest:
-    out: CreateRecommenderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("RecommenderName") is not None:
-        out["recommender_name"] = data["RecommenderName"]
-    else:
-        out["recommender_name"] = ""
-    if data.get("RecommenderRecipeName") is not None:
-        import capo_customer_profiles.types.recommender_recipe_name
-
-        out["recommender_recipe_name"] = (
-            capo_customer_profiles.types.recommender_recipe_name.deserialize_json(
-                data["RecommenderRecipeName"]
-            )
-        )
-    else:
-        import typing
-
-        out["recommender_recipe_name"] = typing.cast(
-            "capo_customer_profiles.types.recommender_recipe_name.RecommenderRecipeName",
-            "",
-        )
-    if data.get("RecommenderConfig") is not None:
-        import capo_customer_profiles.types.recommender_config
-
-        out["recommender_config"] = (
-            capo_customer_profiles.types.recommender_config.deserialize_json(
-                data["RecommenderConfig"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RecommenderSchemaName") is not None:
-        out["recommender_schema_name"] = data["RecommenderSchemaName"]
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateRecommenderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

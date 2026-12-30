@@ -19,31 +19,6 @@ class ShippingDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShippingDetails) -> dict:
-    out: dict = {}
-    if "shipping_option" in value:
-        import capo_snowball.types.shipping_option
-
-        out["ShippingOption"] = (
-            capo_snowball.types.shipping_option.serialize_aws_json_1_1(
-                value["shipping_option"]
-            )
-        )
-    if "inbound_shipment" in value:
-        import capo_snowball.types.shipment
-
-        out["InboundShipment"] = capo_snowball.types.shipment.serialize_aws_json_1_1(
-            value["inbound_shipment"]
-        )
-    if "outbound_shipment" in value:
-        import capo_snowball.types.shipment
-
-        out["OutboundShipment"] = capo_snowball.types.shipment.serialize_aws_json_1_1(
-            value["outbound_shipment"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ShippingDetails:
     out: ShippingDetails = {}  # type: ignore[typeddict-item]
     if data.get("ShippingOption") is not None:
@@ -72,29 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> ShippingDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ShippingDetails) -> dict:
-    out: dict = {}
-    if "shipping_option" in value:
-        import capo_snowball.types.shipping_option
-
-        out["ShippingOption"] = capo_snowball.types.shipping_option.serialize_cbor(
-            value["shipping_option"]
-        )
-    if "inbound_shipment" in value:
-        import capo_snowball.types.shipment
-
-        out["InboundShipment"] = capo_snowball.types.shipment.serialize_cbor(
-            value["inbound_shipment"]
-        )
-    if "outbound_shipment" in value:
-        import capo_snowball.types.shipment
-
-        out["OutboundShipment"] = capo_snowball.types.shipment.serialize_cbor(
-            value["outbound_shipment"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ShippingDetails:
     out: ShippingDetails = {}  # type: ignore[typeddict-item]
     if data.get("ShippingOption") is not None:

@@ -36,39 +36,6 @@ class RecommendationReportDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationReportDetails) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "start_time" in value:
-        import capo_migrationhubstrategy.types.recommendation_report_time_stamp
-
-        out["startTime"] = (
-            capo_migrationhubstrategy.types.recommendation_report_time_stamp.serialize_json(
-                value["start_time"]
-            )
-        )
-    if "completion_time" in value:
-        import capo_migrationhubstrategy.types.recommendation_report_time_stamp
-
-        out["completionTime"] = (
-            capo_migrationhubstrategy.types.recommendation_report_time_stamp.serialize_json(
-                value["completion_time"]
-            )
-        )
-    if "s3_bucket" in value:
-        out["s3Bucket"] = value["s3_bucket"]
-    if "s3_keys" in value:
-        import capo_migrationhubstrategy.types.s3_keys
-
-        out["s3Keys"] = capo_migrationhubstrategy.types.s3_keys.serialize_json(
-            value["s3_keys"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationReportDetails:
     out: RecommendationReportDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

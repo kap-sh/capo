@@ -17,16 +17,6 @@ class GetBucketsAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBucketsAggregationResponse) -> dict:
-    out: dict = {}
-    out["totalCount"] = value.get("total_count", 0)
-    if "buckets" in value:
-        import capo_iot.types.buckets
-
-        out["buckets"] = capo_iot.types.buckets.serialize_json(value["buckets"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetBucketsAggregationResponse:
     out: GetBucketsAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("totalCount") is not None:

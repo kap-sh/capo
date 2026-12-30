@@ -31,18 +31,3 @@ def serialize_aws_json_1_1(value: DeleteRelationalDatabaseRequest) -> dict:
             "final_relational_database_snapshot_name"
         ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteRelationalDatabaseRequest:
-    out: DeleteRelationalDatabaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("relationalDatabaseName") is not None:
-        out["relational_database_name"] = data["relationalDatabaseName"]
-    else:
-        out["relational_database_name"] = ""
-    if data.get("skipFinalSnapshot") is not None:
-        out["skip_final_snapshot"] = data["skipFinalSnapshot"]
-    if data.get("finalRelationalDatabaseSnapshotName") is not None:
-        out["final_relational_database_snapshot_name"] = data[
-            "finalRelationalDatabaseSnapshotName"
-        ]
-    return out

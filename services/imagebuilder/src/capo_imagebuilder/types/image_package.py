@@ -18,15 +18,6 @@ class ImagePackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImagePackage) -> dict:
-    out: dict = {}
-    if "package_name" in value:
-        out["packageName"] = value["package_name"]
-    if "package_version" in value:
-        out["packageVersion"] = value["package_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImagePackage:
     out: ImagePackage = {}  # type: ignore[typeddict-item]
     if data.get("packageName") is not None:

@@ -18,17 +18,6 @@ class ErrorStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorStatistics) -> dict:
-    out: dict = {}
-    if "throttle_count" in value:
-        out["ThrottleCount"] = value["throttle_count"]
-    if "other_count" in value:
-        out["OtherCount"] = value["other_count"]
-    if "total_count" in value:
-        out["TotalCount"] = value["total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> ErrorStatistics:
     out: ErrorStatistics = {}  # type: ignore[typeddict-item]
     if data.get("ThrottleCount") is not None:

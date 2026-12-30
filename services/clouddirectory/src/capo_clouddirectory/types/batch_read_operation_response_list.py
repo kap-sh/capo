@@ -11,17 +11,6 @@ BatchReadOperationResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchReadOperationResponseList) -> list:
-    import capo_clouddirectory.types.batch_read_operation_response
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_clouddirectory.types.batch_read_operation_response.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchReadOperationResponseList:
     import capo_clouddirectory.types.batch_read_operation_response
 

@@ -17,12 +17,3 @@ class CancelMembershipRequest(TypedDict, closed=True):
 def serialize_json(value: CancelMembershipRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelMembershipRequest:
-    out: CancelMembershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("membershipId") is not None:
-        out["membership_id"] = data["membershipId"]
-    else:
-        out["membership_id"] = ""
-    return out

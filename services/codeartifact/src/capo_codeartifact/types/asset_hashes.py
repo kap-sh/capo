@@ -13,15 +13,6 @@ AssetHashes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AssetHashes) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_codeartifact.types.hash_algorithm
-
-        out[capo_codeartifact.types.hash_algorithm.serialize_json(key)] = value
-    return out
-
-
 def deserialize_json(data: dict) -> AssetHashes:
     out: AssetHashes = {}
     for key, value in data.items():

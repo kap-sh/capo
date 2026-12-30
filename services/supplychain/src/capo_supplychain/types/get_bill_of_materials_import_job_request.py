@@ -19,16 +19,3 @@ class GetBillOfMaterialsImportJobRequest(TypedDict, closed=True):
 def serialize_json(value: GetBillOfMaterialsImportJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBillOfMaterialsImportJobRequest:
-    out: GetBillOfMaterialsImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    return out

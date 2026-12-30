@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.pricing#FilterType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FilterType: TypeAlias = Literal[
     "TERM_MATCH",
@@ -14,7 +14,3 @@ FilterType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: FilterType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> FilterType:
-    return cast(FilterType, data)

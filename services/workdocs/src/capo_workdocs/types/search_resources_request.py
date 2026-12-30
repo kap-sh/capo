@@ -87,45 +87,6 @@ def serialize_json(value: SearchResourcesRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchResourcesRequest:
-    out: SearchResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryText") is not None:
-        out["query_text"] = data["QueryText"]
-    if data.get("QueryScopes") is not None:
-        import capo_workdocs.types.search_query_scope_type_list
-
-        out["query_scopes"] = (
-            capo_workdocs.types.search_query_scope_type_list.deserialize_json(
-                data["QueryScopes"]
-            )
-        )
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    if data.get("AdditionalResponseFields") is not None:
-        import capo_workdocs.types.additional_response_fields_list
-
-        out["additional_response_fields"] = (
-            capo_workdocs.types.additional_response_fields_list.deserialize_json(
-                data["AdditionalResponseFields"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_workdocs.types.filters
-
-        out["filters"] = capo_workdocs.types.filters.deserialize_json(data["Filters"])
-    if data.get("OrderBy") is not None:
-        import capo_workdocs.types.search_result_sort_list
-
-        out["order_by"] = capo_workdocs.types.search_result_sort_list.deserialize_json(
-            data["OrderBy"]
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out
-
-
 def redact_sensitive(value: SearchResourcesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

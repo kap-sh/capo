@@ -21,21 +21,6 @@ class ListSessionLoggersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionLoggersResponse) -> dict:
-    out: dict = {}
-    if "session_loggers" in value:
-        import capo_workspaces_web.types.session_logger_list
-
-        out["sessionLoggers"] = (
-            capo_workspaces_web.types.session_logger_list.serialize_json(
-                value["session_loggers"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSessionLoggersResponse:
     out: ListSessionLoggersResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionLoggers") is not None:

@@ -28,22 +28,3 @@ def serialize_json(value: DisassociatePricingRulesInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> DisassociatePricingRulesInput:
-    out: DisassociatePricingRulesInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("PricingRuleArns") is not None:
-        import capo_billingconductor.types.pricing_rule_arns_non_empty_input
-
-        out["pricing_rule_arns"] = (
-            capo_billingconductor.types.pricing_rule_arns_non_empty_input.deserialize_json(
-                data["PricingRuleArns"]
-            )
-        )
-    else:
-        out["pricing_rule_arns"] = []
-    return out

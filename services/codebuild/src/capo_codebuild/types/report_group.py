@@ -38,55 +38,6 @@ class ReportGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportGroup) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_codebuild.types.report_type
-
-        out["type"] = capo_codebuild.types.report_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "export_config" in value:
-        import capo_codebuild.types.report_export_config
-
-        out["exportConfig"] = (
-            capo_codebuild.types.report_export_config.serialize_aws_json_1_1(
-                value["export_config"]
-            )
-        )
-    if "created" in value:
-        import capo_codebuild.types.timestamp
-
-        out["created"] = capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "last_modified" in value:
-        import capo_codebuild.types.timestamp
-
-        out["lastModified"] = capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified"]
-        )
-    if "tags" in value:
-        import capo_codebuild.types.tag_list
-
-        out["tags"] = capo_codebuild.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "status" in value:
-        import capo_codebuild.types.report_group_status_type
-
-        out["status"] = (
-            capo_codebuild.types.report_group_status_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReportGroup:
     out: ReportGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
@@ -137,45 +88,6 @@ def deserialize_aws_json_1_1(data: dict) -> ReportGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReportGroup) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_codebuild.types.report_type
-
-        out["type"] = capo_codebuild.types.report_type.serialize_cbor(value["type"])
-    if "export_config" in value:
-        import capo_codebuild.types.report_export_config
-
-        out["exportConfig"] = capo_codebuild.types.report_export_config.serialize_cbor(
-            value["export_config"]
-        )
-    if "created" in value:
-        import capo_codebuild.types.timestamp
-
-        out["created"] = capo_codebuild.types.timestamp.serialize_cbor(value["created"])
-    if "last_modified" in value:
-        import capo_codebuild.types.timestamp
-
-        out["lastModified"] = capo_codebuild.types.timestamp.serialize_cbor(
-            value["last_modified"]
-        )
-    if "tags" in value:
-        import capo_codebuild.types.tag_list
-
-        out["tags"] = capo_codebuild.types.tag_list.serialize_cbor(value["tags"])
-    if "status" in value:
-        import capo_codebuild.types.report_group_status_type
-
-        out["status"] = capo_codebuild.types.report_group_status_type.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ReportGroup:
     out: ReportGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

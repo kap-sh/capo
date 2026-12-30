@@ -21,20 +21,6 @@ class ListRepositoryLinksOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRepositoryLinksOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.repository_link_list
-
-    out["RepositoryLinks"] = (
-        capo_codeconnections.types.repository_link_list.serialize_aws_json_1_0(
-            value["repository_links"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRepositoryLinksOutput:
     out: ListRepositoryLinksOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinks") is not None:
@@ -53,20 +39,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListRepositoryLinksOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRepositoryLinksOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.repository_link_list
-
-    out["RepositoryLinks"] = (
-        capo_codeconnections.types.repository_link_list.serialize_cbor(
-            value["repository_links"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListRepositoryLinksOutput:
     out: ListRepositoryLinksOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinks") is not None:

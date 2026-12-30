@@ -11,15 +11,6 @@ EC2CapacityListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EC2CapacityListDefinition) -> list:
-    import capo_outposts.types.ec2_capacity
-
-    out: list = []
-    for item in value:
-        out.append(capo_outposts.types.ec2_capacity.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EC2CapacityListDefinition:
     import capo_outposts.types.ec2_capacity
 

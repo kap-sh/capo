@@ -42,40 +42,6 @@ class ABTestSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ABTestSummary) -> dict:
-    out: dict = {}
-    out["abTestId"] = value["ab_test_id"]
-    out["abTestArn"] = value["ab_test_arn"]
-    out["name"] = value["name"]
-    import capo_bedrock_agentcore.types.ab_test_status
-
-    out["status"] = capo_bedrock_agentcore.types.ab_test_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore.types.ab_test_execution_status
-
-    out["executionStatus"] = (
-        capo_bedrock_agentcore.types.ab_test_execution_status.serialize_json(
-            value["execution_status"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "gateway_arn" in value:
-        out["gatewayArn"] = value["gateway_arn"]
-    import capo_bedrock_agentcore.types._prelude.timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agentcore.types._prelude.timestamp
-
-    out["updatedAt"] = capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ABTestSummary:
     out: ABTestSummary = {}  # type: ignore[typeddict-item]
     if data.get("abTestId") is not None:

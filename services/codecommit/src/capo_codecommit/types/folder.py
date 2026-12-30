@@ -19,17 +19,6 @@ class Folder(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Folder) -> dict:
-    out: dict = {}
-    if "tree_id" in value:
-        out["treeId"] = value["tree_id"]
-    if "absolute_path" in value:
-        out["absolutePath"] = value["absolute_path"]
-    if "relative_path" in value:
-        out["relativePath"] = value["relative_path"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Folder:
     out: Folder = {}  # type: ignore[typeddict-item]
     if data.get("treeId") is not None:

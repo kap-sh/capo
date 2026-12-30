@@ -48,26 +48,3 @@ def serialize_aws_json_1_1(value: DescribeReplicationBackfillResultsRequest) -> 
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationBackfillResultsRequest:
-    out: DescribeReplicationBackfillResultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("replicationBackfillId") is not None:
-        out["replication_backfill_id"] = data["replicationBackfillId"]
-    else:
-        out["replication_backfill_id"] = ""
-    if data.get("resultStatusFilter") is not None:
-        import capo_ecr.types.replication_backfill_result_status
-
-        out["result_status_filter"] = (
-            capo_ecr.types.replication_backfill_result_status.deserialize_aws_json_1_1(
-                data["resultStatusFilter"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

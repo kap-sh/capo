@@ -19,21 +19,6 @@ class SigningJobRevocationRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigningJobRevocationRecord) -> dict:
-    out: dict = {}
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "revoked_at" in value:
-        import capo_signer.types.timestamp
-
-        out["revokedAt"] = capo_signer.types.timestamp.serialize_json(
-            value["revoked_at"]
-        )
-    if "revoked_by" in value:
-        out["revokedBy"] = value["revoked_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> SigningJobRevocationRecord:
     out: SigningJobRevocationRecord = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:

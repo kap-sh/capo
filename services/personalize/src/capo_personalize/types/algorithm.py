@@ -49,63 +49,6 @@ class Algorithm(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Algorithm) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "algorithm_arn" in value:
-        out["algorithmArn"] = value["algorithm_arn"]
-    if "algorithm_image" in value:
-        import capo_personalize.types.algorithm_image
-
-        out["algorithmImage"] = (
-            capo_personalize.types.algorithm_image.serialize_aws_json_1_1(
-                value["algorithm_image"]
-            )
-        )
-    if "default_hyper_parameters" in value:
-        import capo_personalize.types.hyper_parameters
-
-        out["defaultHyperParameters"] = (
-            capo_personalize.types.hyper_parameters.serialize_aws_json_1_1(
-                value["default_hyper_parameters"]
-            )
-        )
-    if "default_hyper_parameter_ranges" in value:
-        import capo_personalize.types.default_hyper_parameter_ranges
-
-        out["defaultHyperParameterRanges"] = (
-            capo_personalize.types.default_hyper_parameter_ranges.serialize_aws_json_1_1(
-                value["default_hyper_parameter_ranges"]
-            )
-        )
-    if "default_resource_config" in value:
-        import capo_personalize.types.resource_config
-
-        out["defaultResourceConfig"] = (
-            capo_personalize.types.resource_config.serialize_aws_json_1_1(
-                value["default_resource_config"]
-            )
-        )
-    if "training_input_mode" in value:
-        out["trainingInputMode"] = value["training_input_mode"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Algorithm:
     out: Algorithm = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

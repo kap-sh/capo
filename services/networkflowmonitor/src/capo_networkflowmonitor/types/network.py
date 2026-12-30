@@ -11,15 +11,6 @@ class Network(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Network) -> dict:
-    out: dict = {}
-    if "as_name" in value:
-        out["asName"] = value["as_name"]
-    if "as_number" in value:
-        out["asNumber"] = value["as_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> Network:
     out: Network = {}  # type: ignore[typeddict-item]
     if data.get("asName") is not None:

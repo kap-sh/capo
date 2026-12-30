@@ -31,18 +31,3 @@ def serialize_json(value: SetGatewayBridgeSourceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SetGatewayBridgeSourceRequest:
-    out: SetGatewayBridgeSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("bridgeArn") is not None:
-        out["bridge_arn"] = data["bridgeArn"]
-    if data.get("vpcInterfaceAttachment") is not None:
-        import capo_mediaconnect.types.vpc_interface_attachment
-
-        out["vpc_interface_attachment"] = (
-            capo_mediaconnect.types.vpc_interface_attachment.deserialize_json(
-                data["vpcInterfaceAttachment"]
-            )
-        )
-    return out

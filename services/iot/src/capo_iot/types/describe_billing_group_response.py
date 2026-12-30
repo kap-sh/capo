@@ -35,34 +35,6 @@ class DescribeBillingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBillingGroupResponse) -> dict:
-    out: dict = {}
-    if "billing_group_name" in value:
-        out["billingGroupName"] = value["billing_group_name"]
-    if "billing_group_id" in value:
-        out["billingGroupId"] = value["billing_group_id"]
-    if "billing_group_arn" in value:
-        out["billingGroupArn"] = value["billing_group_arn"]
-    out["version"] = value.get("version", 0)
-    if "billing_group_properties" in value:
-        import capo_iot.types.billing_group_properties
-
-        out["billingGroupProperties"] = (
-            capo_iot.types.billing_group_properties.serialize_json(
-                value["billing_group_properties"]
-            )
-        )
-    if "billing_group_metadata" in value:
-        import capo_iot.types.billing_group_metadata
-
-        out["billingGroupMetadata"] = (
-            capo_iot.types.billing_group_metadata.serialize_json(
-                value["billing_group_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeBillingGroupResponse:
     out: DescribeBillingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingGroupName") is not None:

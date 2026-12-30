@@ -29,36 +29,6 @@ class S3TablePublishStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: S3TablePublishStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "s3_tables" in value:
-        import capo_redshift.types.log_type_list
-
-        capo_redshift.types.log_type_list.serialize_query(
-            value["s3_tables"], pairs, f"{key_prefix}S3Tables"
-        )
-    if "s3_table_namespace" in value:
-        pairs.append(
-            (f"{key_prefix}S3TableNamespace", str(value["s3_table_namespace"]))
-        )
-    if "s3_table_granularity" in value:
-        pairs.append(
-            (f"{key_prefix}S3TableGranularity", str(value["s3_table_granularity"]))
-        )
-    if "enabled_all" in value:
-        pairs.append(
-            (f"{key_prefix}EnabledAll", "true" if value["enabled_all"] else "false")
-        )
-    if "last_ingestion_times" in value:
-        import capo_redshift.types.s3_table_last_ingestion_time_map
-
-        capo_redshift.types.s3_table_last_ingestion_time_map.serialize_query(
-            value["last_ingestion_times"], pairs, f"{key_prefix}LastIngestionTimes"
-        )
-
-
 def deserialize_query(el: Element) -> S3TablePublishStatus:
     out: S3TablePublishStatus = {}  # type: ignore[typeddict-item]
     child_s3_tables = el.find("S3Tables")

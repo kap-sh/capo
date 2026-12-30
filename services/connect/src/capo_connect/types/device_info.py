@@ -20,17 +20,6 @@ class DeviceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceInfo) -> dict:
-    out: dict = {}
-    if "platform_name" in value:
-        out["PlatformName"] = value["platform_name"]
-    if "platform_version" in value:
-        out["PlatformVersion"] = value["platform_version"]
-    if "operating_system" in value:
-        out["OperatingSystem"] = value["operating_system"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeviceInfo:
     out: DeviceInfo = {}  # type: ignore[typeddict-item]
     if data.get("PlatformName") is not None:

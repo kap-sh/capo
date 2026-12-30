@@ -11,15 +11,6 @@ EventDestinations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventDestinations) -> list:
-    import capo_pinpoint_email.types.event_destination
-
-    out: list = []
-    for item in value:
-        out.append(capo_pinpoint_email.types.event_destination.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EventDestinations:
     import capo_pinpoint_email.types.event_destination
 

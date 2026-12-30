@@ -28,16 +28,3 @@ def serialize_json(value: ListSopRecommendationsRequest) -> dict:
         out["maxResults"] = value["max_results"]
     out["assessmentArn"] = value["assessment_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ListSopRecommendationsRequest:
-    out: ListSopRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("assessmentArn") is not None:
-        out["assessment_arn"] = data["assessmentArn"]
-    else:
-        out["assessment_arn"] = ""
-    return out

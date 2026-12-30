@@ -32,39 +32,6 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "owning_account_id" in value:
-        out["OwningAccountId"] = value["owning_account_id"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "service" in value:
-        out["Service"] = value["service"]
-    if "cfn_resource_type" in value:
-        out["CfnResourceType"] = value["cfn_resource_type"]
-    if "last_reported_at" in value:
-        import capo_resource_explorer_2._protocol.serialize
-
-        out["LastReportedAt"] = (
-            capo_resource_explorer_2._protocol.serialize.fmt_date_time(
-                value["last_reported_at"]
-            )
-        )
-    if "properties" in value:
-        import capo_resource_explorer_2.types.resource_property_list
-
-        out["Properties"] = (
-            capo_resource_explorer_2.types.resource_property_list.serialize_json(
-                value["properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

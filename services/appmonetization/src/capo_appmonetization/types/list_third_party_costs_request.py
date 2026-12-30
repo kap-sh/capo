@@ -23,16 +23,3 @@ class ListThirdPartyCostsRequest(TypedDict, closed=True):
 def serialize_json(value: ListThirdPartyCostsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListThirdPartyCostsRequest:
-    out: ListThirdPartyCostsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

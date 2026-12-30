@@ -20,16 +20,3 @@ class AssumeFleetRoleForReadRequest(TypedDict, closed=True):
 def serialize_json(value: AssumeFleetRoleForReadRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> AssumeFleetRoleForReadRequest:
-    out: AssumeFleetRoleForReadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("fleetId") is not None:
-        out["fleet_id"] = data["fleetId"]
-    else:
-        out["fleet_id"] = ""
-    return out

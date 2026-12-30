@@ -48,32 +48,3 @@ def serialize_aws_json_1_1(value: CreateOutpostResolverRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateOutpostResolverRequest:
-    out: CreateOutpostResolverRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CreatorRequestId") is not None:
-        out["creator_request_id"] = data["CreatorRequestId"]
-    else:
-        out["creator_request_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("InstanceCount") is not None:
-        out["instance_count"] = data["InstanceCount"]
-    if data.get("PreferredInstanceType") is not None:
-        out["preferred_instance_type"] = data["PreferredInstanceType"]
-    else:
-        out["preferred_instance_type"] = ""
-    if data.get("OutpostArn") is not None:
-        out["outpost_arn"] = data["OutpostArn"]
-    else:
-        out["outpost_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_route53resolver.types.tag_list
-
-        out["tags"] = capo_route53resolver.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

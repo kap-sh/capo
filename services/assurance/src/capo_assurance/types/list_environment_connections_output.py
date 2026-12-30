@@ -17,16 +17,6 @@ class ListEnvironmentConnectionsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEnvironmentConnectionsOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.connection_list
-
-    out["items"] = capo_assurance.types.connection_list.serialize_cbor(value["items"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListEnvironmentConnectionsOutput:
     out: ListEnvironmentConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

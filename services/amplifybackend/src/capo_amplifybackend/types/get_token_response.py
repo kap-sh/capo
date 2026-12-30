@@ -20,19 +20,6 @@ class GetTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTokenResponse) -> dict:
-    out: dict = {}
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    if "challenge_code" in value:
-        out["challengeCode"] = value["challenge_code"]
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "ttl" in value:
-        out["ttl"] = value["ttl"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTokenResponse:
     out: GetTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

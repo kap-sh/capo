@@ -34,16 +34,3 @@ def serialize_json(value: TargetNetworkUpdate) -> dict:
     if "inspection_cidr" in value:
         out["inspectionCidr"] = value["inspection_cidr"]
     return out
-
-
-def deserialize_json(data: dict) -> TargetNetworkUpdate:
-    out: TargetNetworkUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("topology") is not None:
-        out["topology"] = data["topology"]
-    if data.get("inboundCidr") is not None:
-        out["inbound_cidr"] = data["inboundCidr"]
-    if data.get("outboundCidr") is not None:
-        out["outbound_cidr"] = data["outboundCidr"]
-    if data.get("inspectionCidr") is not None:
-        out["inspection_cidr"] = data["inspectionCidr"]
-    return out

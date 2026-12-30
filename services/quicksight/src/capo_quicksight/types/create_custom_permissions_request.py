@@ -48,32 +48,3 @@ def serialize_json(value: CreateCustomPermissionsRequest) -> dict:
 
         out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateCustomPermissionsRequest:
-    out: CreateCustomPermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("CustomPermissionsName") is not None:
-        out["custom_permissions_name"] = data["CustomPermissionsName"]
-    else:
-        out["custom_permissions_name"] = ""
-    if data.get("Capabilities") is not None:
-        import capo_quicksight.types.capabilities
-
-        out["capabilities"] = capo_quicksight.types.capabilities.deserialize_json(
-            data["Capabilities"]
-        )
-    if data.get("Governance") is not None:
-        import capo_quicksight.types.governance
-
-        out["governance"] = capo_quicksight.types.governance.deserialize_json(
-            data["Governance"]
-        )
-    if data.get("Tags") is not None:
-        import capo_quicksight.types.tag_list
-
-        out["tags"] = capo_quicksight.types.tag_list.deserialize_json(data["Tags"])
-    return out

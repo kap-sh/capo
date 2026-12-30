@@ -17,19 +17,6 @@ class Volume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Volume) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "host_path" in value:
-        import capo_guardduty.types.host_path
-
-        out["hostPath"] = capo_guardduty.types.host_path.serialize_json(
-            value["host_path"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Volume:
     out: Volume = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

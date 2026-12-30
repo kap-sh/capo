@@ -28,33 +28,6 @@ class HttpInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpInstanceSummary) -> dict:
-    out: dict = {}
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "namespace_name" in value:
-        out["NamespaceName"] = value["namespace_name"]
-    if "service_name" in value:
-        out["ServiceName"] = value["service_name"]
-    if "health_status" in value:
-        import capo_servicediscovery.types.health_status
-
-        out["HealthStatus"] = (
-            capo_servicediscovery.types.health_status.serialize_aws_json_1_1(
-                value["health_status"]
-            )
-        )
-    if "attributes" in value:
-        import capo_servicediscovery.types.attributes
-
-        out["Attributes"] = (
-            capo_servicediscovery.types.attributes.serialize_aws_json_1_1(
-                value["attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> HttpInstanceSummary:
     out: HttpInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
@@ -83,29 +56,6 @@ def deserialize_aws_json_1_1(data: dict) -> HttpInstanceSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HttpInstanceSummary) -> dict:
-    out: dict = {}
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "namespace_name" in value:
-        out["NamespaceName"] = value["namespace_name"]
-    if "service_name" in value:
-        out["ServiceName"] = value["service_name"]
-    if "health_status" in value:
-        import capo_servicediscovery.types.health_status
-
-        out["HealthStatus"] = capo_servicediscovery.types.health_status.serialize_cbor(
-            value["health_status"]
-        )
-    if "attributes" in value:
-        import capo_servicediscovery.types.attributes
-
-        out["Attributes"] = capo_servicediscovery.types.attributes.serialize_cbor(
-            value["attributes"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> HttpInstanceSummary:
     out: HttpInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:

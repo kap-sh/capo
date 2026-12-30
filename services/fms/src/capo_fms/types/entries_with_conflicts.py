@@ -11,15 +11,6 @@ EntriesWithConflicts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntriesWithConflicts) -> list:
-    import capo_fms.types.entry_description
-
-    out: list = []
-    for item in value:
-        out.append(capo_fms.types.entry_description.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EntriesWithConflicts:
     import capo_fms.types.entry_description
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> EntriesWithConflicts:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntriesWithConflicts) -> list:
-    import capo_fms.types.entry_description
-
-    out: list = []
-    for item in value:
-        out.append(capo_fms.types.entry_description.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> EntriesWithConflicts:
     import capo_fms.types.entry_description
 

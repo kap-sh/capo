@@ -21,19 +21,6 @@ class EffectiveHoursOfOperations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EffectiveHoursOfOperations) -> dict:
-    out: dict = {}
-    if "date" in value:
-        out["Date"] = value["date"]
-    if "operational_hours" in value:
-        import capo_connect.types.operational_hours
-
-        out["OperationalHours"] = capo_connect.types.operational_hours.serialize_json(
-            value["operational_hours"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EffectiveHoursOfOperations:
     out: EffectiveHoursOfOperations = {}  # type: ignore[typeddict-item]
     if data.get("Date") is not None:

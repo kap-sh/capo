@@ -18,12 +18,3 @@ def serialize_json(value: CreateClusterVersionEntry) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateClusterVersionEntry:
-    out: CreateClusterVersionEntry = {}  # type: ignore[typeddict-item]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    return out

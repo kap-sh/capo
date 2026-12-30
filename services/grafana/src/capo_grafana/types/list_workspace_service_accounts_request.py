@@ -22,16 +22,3 @@ class ListWorkspaceServiceAccountsRequest(TypedDict, closed=True):
 def serialize_json(value: ListWorkspaceServiceAccountsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListWorkspaceServiceAccountsRequest:
-    out: ListWorkspaceServiceAccountsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    return out

@@ -21,23 +21,6 @@ class IntegerListConfigurationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerListConfigurationOptions) -> dict:
-    out: dict = {}
-    if "default_value" in value:
-        import capo_securityhub.types.integer_list
-
-        out["DefaultValue"] = capo_securityhub.types.integer_list.serialize_json(
-            value["default_value"]
-        )
-    if "min" in value:
-        out["Min"] = value["min"]
-    if "max" in value:
-        out["Max"] = value["max"]
-    if "max_items" in value:
-        out["MaxItems"] = value["max_items"]
-    return out
-
-
 def deserialize_json(data: dict) -> IntegerListConfigurationOptions:
     out: IntegerListConfigurationOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:

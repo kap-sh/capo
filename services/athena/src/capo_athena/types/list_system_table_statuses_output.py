@@ -17,18 +17,6 @@ class ListSystemTableStatusesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSystemTableStatusesOutput) -> dict:
-    out: dict = {}
-    import capo_athena.types.system_table_status_list
-
-    out["Items"] = capo_athena.types.system_table_status_list.serialize_json(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSystemTableStatusesOutput:
     out: ListSystemTableStatusesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

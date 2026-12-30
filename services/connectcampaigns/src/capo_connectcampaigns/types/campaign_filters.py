@@ -26,16 +26,3 @@ def serialize_json(value: CampaignFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CampaignFilters:
-    out: CampaignFilters = {}  # type: ignore[typeddict-item]
-    if data.get("instanceIdFilter") is not None:
-        import capo_connectcampaigns.types.instance_id_filter
-
-        out["instance_id_filter"] = (
-            capo_connectcampaigns.types.instance_id_filter.deserialize_json(
-                data["instanceIdFilter"]
-            )
-        )
-    return out

@@ -53,32 +53,3 @@ def serialize_json(value: DeleteAppInputSourceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAppInputSourceRequest:
-    out: DeleteAppInputSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("sourceArn") is not None:
-        out["source_arn"] = data["sourceArn"]
-    if data.get("terraformSource") is not None:
-        import capo_resiliencehub.types.terraform_source
-
-        out["terraform_source"] = (
-            capo_resiliencehub.types.terraform_source.deserialize_json(
-                data["terraformSource"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("eksSourceClusterNamespace") is not None:
-        import capo_resiliencehub.types.eks_source_cluster_namespace
-
-        out["eks_source_cluster_namespace"] = (
-            capo_resiliencehub.types.eks_source_cluster_namespace.deserialize_json(
-                data["eksSourceClusterNamespace"]
-            )
-        )
-    return out

@@ -24,23 +24,6 @@ class ReplicationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationConfiguration) -> dict:
-    out: dict = {}
-    if "replication_status_summary_list" in value:
-        import capo_connect.types.replication_status_summary_list
-
-        out["ReplicationStatusSummaryList"] = (
-            capo_connect.types.replication_status_summary_list.serialize_json(
-                value["replication_status_summary_list"]
-            )
-        )
-    if "source_region" in value:
-        out["SourceRegion"] = value["source_region"]
-    if "global_sign_in_endpoint" in value:
-        out["GlobalSignInEndpoint"] = value["global_sign_in_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationConfiguration:
     out: ReplicationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationStatusSummaryList") is not None:

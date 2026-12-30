@@ -11,15 +11,6 @@ IndexedRecoveryPointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexedRecoveryPointList) -> list:
-    import capo_backup.types.indexed_recovery_point
-
-    out: list = []
-    for item in value:
-        out.append(capo_backup.types.indexed_recovery_point.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IndexedRecoveryPointList:
     import capo_backup.types.indexed_recovery_point
 

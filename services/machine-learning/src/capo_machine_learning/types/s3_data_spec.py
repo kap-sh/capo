@@ -34,18 +34,3 @@ def serialize_aws_json_1_1(value: S3DataSpec) -> dict:
     if "data_schema_location_s3" in value:
         out["DataSchemaLocationS3"] = value["data_schema_location_s3"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> S3DataSpec:
-    out: S3DataSpec = {}  # type: ignore[typeddict-item]
-    if data.get("DataLocationS3") is not None:
-        out["data_location_s3"] = data["DataLocationS3"]
-    else:
-        out["data_location_s3"] = ""
-    if data.get("DataRearrangement") is not None:
-        out["data_rearrangement"] = data["DataRearrangement"]
-    if data.get("DataSchema") is not None:
-        out["data_schema"] = data["DataSchema"]
-    if data.get("DataSchemaLocationS3") is not None:
-        out["data_schema_location_s3"] = data["DataSchemaLocationS3"]
-    return out

@@ -11,8 +11,3 @@ class GetUseCaseForModelAccessRequest(TypedDict, closed=True):
 def serialize_json(value: GetUseCaseForModelAccessRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetUseCaseForModelAccessRequest:
-    out: GetUseCaseForModelAccessRequest = {}  # type: ignore[typeddict-item]
-    return out

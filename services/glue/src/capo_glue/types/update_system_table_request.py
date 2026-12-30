@@ -48,32 +48,3 @@ def serialize_aws_json_1_1(value: UpdateSystemTableRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSystemTableRequest:
-    out: UpdateSystemTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SystemTableType") is not None:
-        out["system_table_type"] = data["SystemTableType"]
-    else:
-        out["system_table_type"] = ""
-    if data.get("Action") is not None:
-        out["action"] = data["Action"]
-    else:
-        out["action"] = ""
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_glue.types.system_table_encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_glue.types.system_table_encryption_configuration.deserialize_aws_json_1_1(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("AdditionalConfiguration") is not None:
-        import capo_glue.types.system_tables_configuration_map
-
-        out["additional_configuration"] = (
-            capo_glue.types.system_tables_configuration_map.deserialize_aws_json_1_1(
-                data["AdditionalConfiguration"]
-            )
-        )
-    return out

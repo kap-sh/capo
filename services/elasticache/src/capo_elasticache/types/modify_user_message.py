@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.access_string
     import capo_elasticache.types.authentication_mode
@@ -74,41 +72,3 @@ def serialize_query(
         )
     if "engine" in value:
         pairs.append((f"{key_prefix}Engine", str(value["engine"])))
-
-
-def deserialize_query(el: Element) -> ModifyUserMessage:
-    out: ModifyUserMessage = {}  # type: ignore[typeddict-item]
-    child_user_id = el.find("UserId")
-    if child_user_id is not None:
-        out["user_id"] = str(child_user_id.text or "")
-    child_access_string = el.find("AccessString")
-    if child_access_string is not None:
-        out["access_string"] = str(child_access_string.text or "")
-    child_append_access_string = el.find("AppendAccessString")
-    if child_append_access_string is not None:
-        out["append_access_string"] = str(child_append_access_string.text or "")
-    child_passwords = el.find("Passwords")
-    if child_passwords is not None:
-        import capo_elasticache.types.password_list_input
-
-        out["passwords"] = capo_elasticache.types.password_list_input.deserialize_query(
-            child_passwords
-        )
-    child_no_password_required = el.find("NoPasswordRequired")
-    if child_no_password_required is not None:
-        out["no_password_required"] = (
-            child_no_password_required.text or ""
-        ).lower() == "true"
-    child_authentication_mode = el.find("AuthenticationMode")
-    if child_authentication_mode is not None:
-        import capo_elasticache.types.authentication_mode
-
-        out["authentication_mode"] = (
-            capo_elasticache.types.authentication_mode.deserialize_query(
-                child_authentication_mode
-            )
-        )
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    return out

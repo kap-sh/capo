@@ -24,19 +24,6 @@ def serialize_json(value: DeploymentParameterInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentParameterInput:
-    out: DeploymentParameterInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("secretString") is not None:
-        out["secret_string"] = data["secretString"]
-    else:
-        out["secret_string"] = ""
-    return out
-
-
 def redact_sensitive(value: DeploymentParameterInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_string" in value:

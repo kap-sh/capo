@@ -45,43 +45,6 @@ class ScopeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeSummary) -> dict:
-    out: dict = {}
-    out["scopeId"] = value["scope_id"]
-    out["scopeArn"] = value["scope_arn"]
-    if "scope_name" in value:
-        out["scopeName"] = value["scope_name"]
-    if "specialized_scope_type" in value:
-        import capo_network_security_manager.types.specialized_scope_type
-
-        out["specializedScopeType"] = (
-            capo_network_security_manager.types.specialized_scope_type.serialize_json(
-                value["specialized_scope_type"]
-            )
-        )
-    if "status" in value:
-        import capo_network_security_manager.types.entity_status
-
-        out["status"] = (
-            capo_network_security_manager.types.entity_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    if "has_published_version" in value:
-        out["hasPublishedVersion"] = value["has_published_version"]
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScopeSummary:
     out: ScopeSummary = {}  # type: ignore[typeddict-item]
     if data.get("scopeId") is not None:

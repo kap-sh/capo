@@ -14,13 +14,6 @@ class ThreatsDetectedItemCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatsDetectedItemCount) -> dict:
-    out: dict = {}
-    if "files" in value:
-        out["files"] = value["files"]
-    return out
-
-
 def deserialize_json(data: dict) -> ThreatsDetectedItemCount:
     out: ThreatsDetectedItemCount = {}  # type: ignore[typeddict-item]
     if data.get("files") is not None:

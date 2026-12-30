@@ -19,21 +19,6 @@ class ListProvisionedConcurrencyConfigsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProvisionedConcurrencyConfigsResponse) -> dict:
-    out: dict = {}
-    if "provisioned_concurrency_configs" in value:
-        import capo_lambda.types.provisioned_concurrency_config_list
-
-        out["ProvisionedConcurrencyConfigs"] = (
-            capo_lambda.types.provisioned_concurrency_config_list.serialize_json(
-                value["provisioned_concurrency_configs"]
-            )
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProvisionedConcurrencyConfigsResponse:
     out: ListProvisionedConcurrencyConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedConcurrencyConfigs") is not None:

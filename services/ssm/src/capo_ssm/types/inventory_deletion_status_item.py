@@ -44,49 +44,6 @@ class InventoryDeletionStatusItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryDeletionStatusItem) -> dict:
-    out: dict = {}
-    if "deletion_id" in value:
-        out["DeletionId"] = value["deletion_id"]
-    if "type_name" in value:
-        out["TypeName"] = value["type_name"]
-    if "deletion_start_time" in value:
-        import capo_ssm.types.inventory_deletion_start_time
-
-        out["DeletionStartTime"] = (
-            capo_ssm.types.inventory_deletion_start_time.serialize_aws_json_1_1(
-                value["deletion_start_time"]
-            )
-        )
-    if "last_status" in value:
-        import capo_ssm.types.inventory_deletion_status
-
-        out["LastStatus"] = (
-            capo_ssm.types.inventory_deletion_status.serialize_aws_json_1_1(
-                value["last_status"]
-            )
-        )
-    if "last_status_message" in value:
-        out["LastStatusMessage"] = value["last_status_message"]
-    if "deletion_summary" in value:
-        import capo_ssm.types.inventory_deletion_summary
-
-        out["DeletionSummary"] = (
-            capo_ssm.types.inventory_deletion_summary.serialize_aws_json_1_1(
-                value["deletion_summary"]
-            )
-        )
-    if "last_status_update_time" in value:
-        import capo_ssm.types.inventory_deletion_last_status_update_time
-
-        out["LastStatusUpdateTime"] = (
-            capo_ssm.types.inventory_deletion_last_status_update_time.serialize_aws_json_1_1(
-                value["last_status_update_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryDeletionStatusItem:
     out: InventoryDeletionStatusItem = {}  # type: ignore[typeddict-item]
     if data.get("DeletionId") is not None:

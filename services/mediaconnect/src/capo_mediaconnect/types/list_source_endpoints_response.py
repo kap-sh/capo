@@ -18,20 +18,6 @@ class ListSourceEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSourceEndpointsResponse) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.listed_source_endpoint_list
-
-    out["sourceEndpoints"] = (
-        capo_mediaconnect.types.listed_source_endpoint_list.serialize_json(
-            value["source_endpoints"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSourceEndpointsResponse:
     out: ListSourceEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceEndpoints") is not None:

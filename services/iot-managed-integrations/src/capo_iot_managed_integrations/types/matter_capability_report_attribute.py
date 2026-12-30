@@ -33,14 +33,3 @@ def serialize_json(value: MatterCapabilityReportAttribute) -> dict:
     if "value" in value:
         out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> MatterCapabilityReportAttribute:
-    out: MatterCapabilityReportAttribute = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.health_check_enabled
     import capo_elastic_load_balancing_v2.types.health_check_interval_seconds
@@ -115,56 +113,3 @@ def serialize_query(
         capo_elastic_load_balancing_v2.types.matcher.serialize_query(
             value["matcher"], pairs, f"{key_prefix}Matcher"
         )
-
-
-def deserialize_query(el: Element) -> ModifyTargetGroupInput:
-    out: ModifyTargetGroupInput = {}  # type: ignore[typeddict-item]
-    child_target_group_arn = el.find("TargetGroupArn")
-    if child_target_group_arn is not None:
-        out["target_group_arn"] = str(child_target_group_arn.text or "")
-    child_health_check_protocol = el.find("HealthCheckProtocol")
-    if child_health_check_protocol is not None:
-        import capo_elastic_load_balancing_v2.types.protocol_enum
-
-        out["health_check_protocol"] = (
-            capo_elastic_load_balancing_v2.types.protocol_enum.deserialize_query(
-                child_health_check_protocol
-            )
-        )
-    child_health_check_port = el.find("HealthCheckPort")
-    if child_health_check_port is not None:
-        out["health_check_port"] = str(child_health_check_port.text or "")
-    child_health_check_path = el.find("HealthCheckPath")
-    if child_health_check_path is not None:
-        out["health_check_path"] = str(child_health_check_path.text or "")
-    child_health_check_enabled = el.find("HealthCheckEnabled")
-    if child_health_check_enabled is not None:
-        out["health_check_enabled"] = (
-            child_health_check_enabled.text or ""
-        ).lower() == "true"
-    child_health_check_interval_seconds = el.find("HealthCheckIntervalSeconds")
-    if child_health_check_interval_seconds is not None:
-        out["health_check_interval_seconds"] = int(
-            child_health_check_interval_seconds.text or ""
-        )
-    child_health_check_timeout_seconds = el.find("HealthCheckTimeoutSeconds")
-    if child_health_check_timeout_seconds is not None:
-        out["health_check_timeout_seconds"] = int(
-            child_health_check_timeout_seconds.text or ""
-        )
-    child_healthy_threshold_count = el.find("HealthyThresholdCount")
-    if child_healthy_threshold_count is not None:
-        out["healthy_threshold_count"] = int(child_healthy_threshold_count.text or "")
-    child_unhealthy_threshold_count = el.find("UnhealthyThresholdCount")
-    if child_unhealthy_threshold_count is not None:
-        out["unhealthy_threshold_count"] = int(
-            child_unhealthy_threshold_count.text or ""
-        )
-    child_matcher = el.find("Matcher")
-    if child_matcher is not None:
-        import capo_elastic_load_balancing_v2.types.matcher
-
-        out["matcher"] = capo_elastic_load_balancing_v2.types.matcher.deserialize_query(
-            child_matcher
-        )
-    return out

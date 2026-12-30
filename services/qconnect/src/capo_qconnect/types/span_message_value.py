@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_qconnect.errors import DeserializationError, SerializationError
+from capo_qconnect.errors import DeserializationError
 from capo_qconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,45 +40,6 @@ SpanMessageValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanMessageValue) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SpanMessageValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "text" in value:
-        import capo_qconnect.types.span_text_value
-
-        return {
-            "text": capo_qconnect.types.span_text_value.serialize_json(value["text"])
-        }
-    elif "toolUse" in value:
-        import capo_qconnect.types.span_tool_use_value
-
-        return {
-            "toolUse": capo_qconnect.types.span_tool_use_value.serialize_json(
-                value["toolUse"]
-            )
-        }
-    elif "toolResult" in value:
-        import capo_qconnect.types.span_tool_result_value
-
-        return {
-            "toolResult": capo_qconnect.types.span_tool_result_value.serialize_json(
-                value["toolResult"]
-            )
-        }
-    elif "reasoning" in value:
-        import capo_qconnect.types.span_reasoning_value
-
-        return {
-            "reasoning": capo_qconnect.types.span_reasoning_value.serialize_json(
-                value["reasoning"]
-            )
-        }
-    else:
-        raise SerializationError("SpanMessageValue: no variant present")
-
-
 def deserialize_json(data: dict) -> SpanMessageValue:
     if data.get("text") is not None:
         import capo_qconnect.types.span_text_value

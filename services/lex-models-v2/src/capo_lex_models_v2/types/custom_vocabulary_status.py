@@ -12,9 +12,5 @@ CustomVocabularyStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomVocabularyStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CustomVocabularyStatus:
     return cast(CustomVocabularyStatus, data)

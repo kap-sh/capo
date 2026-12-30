@@ -44,44 +44,6 @@ class AssetModelPropertySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetModelPropertySummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "external_id" in value:
-        out["externalId"] = value["external_id"]
-    out["name"] = value["name"]
-    import capo_iotsitewise.types.property_data_type
-
-    out["dataType"] = capo_iotsitewise.types.property_data_type.serialize_json(
-        value["data_type"]
-    )
-    if "data_type_spec" in value:
-        out["dataTypeSpec"] = value["data_type_spec"]
-    if "unit" in value:
-        out["unit"] = value["unit"]
-    import capo_iotsitewise.types.property_type
-
-    out["type"] = capo_iotsitewise.types.property_type.serialize_json(value["type"])
-    if "asset_model_composite_model_id" in value:
-        out["assetModelCompositeModelId"] = value["asset_model_composite_model_id"]
-    if "path" in value:
-        import capo_iotsitewise.types.asset_model_property_path
-
-        out["path"] = capo_iotsitewise.types.asset_model_property_path.serialize_json(
-            value["path"]
-        )
-    if "interface_summaries" in value:
-        import capo_iotsitewise.types.interface_summaries
-
-        out["interfaceSummaries"] = (
-            capo_iotsitewise.types.interface_summaries.serialize_json(
-                value["interface_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetModelPropertySummary:
     out: AssetModelPropertySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

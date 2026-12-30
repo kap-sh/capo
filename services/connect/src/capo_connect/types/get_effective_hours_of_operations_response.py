@@ -24,29 +24,6 @@ class GetEffectiveHoursOfOperationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEffectiveHoursOfOperationsResponse) -> dict:
-    out: dict = {}
-    if "effective_hours_of_operation_list" in value:
-        import capo_connect.types.effective_hours_of_operation_list
-
-        out["EffectiveHoursOfOperationList"] = (
-            capo_connect.types.effective_hours_of_operation_list.serialize_json(
-                value["effective_hours_of_operation_list"]
-            )
-        )
-    if "effective_override_hours_list" in value:
-        import capo_connect.types.effective_override_hours_list
-
-        out["EffectiveOverrideHoursList"] = (
-            capo_connect.types.effective_override_hours_list.serialize_json(
-                value["effective_override_hours_list"]
-            )
-        )
-    if "time_zone" in value:
-        out["TimeZone"] = value["time_zone"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetEffectiveHoursOfOperationsResponse:
     out: GetEffectiveHoursOfOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EffectiveHoursOfOperationList") is not None:

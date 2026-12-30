@@ -15,19 +15,6 @@ class AutoTuneDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneDetails) -> dict:
-    out: dict = {}
-    if "scheduled_auto_tune_details" in value:
-        import capo_elasticsearch_service.types.scheduled_auto_tune_details
-
-        out["ScheduledAutoTuneDetails"] = (
-            capo_elasticsearch_service.types.scheduled_auto_tune_details.serialize_json(
-                value["scheduled_auto_tune_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutoTuneDetails:
     out: AutoTuneDetails = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledAutoTuneDetails") is not None:

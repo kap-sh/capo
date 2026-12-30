@@ -15,18 +15,6 @@ class CreateDomainResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateDomainResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "domain_status" in value:
-        import capo_cloudsearch.types.domain_status
-
-        capo_cloudsearch.types.domain_status.serialize_query(
-            value["domain_status"], pairs, f"{key_prefix}DomainStatus"
-        )
-
-
 def deserialize_query(el: Element) -> CreateDomainResponse:
     out: CreateDomainResponse = {}  # type: ignore[typeddict-item]
     child_domain_status = el.find("DomainStatus")

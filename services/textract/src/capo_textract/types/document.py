@@ -34,23 +34,6 @@ def serialize_aws_json_1_1(value: Document) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Document:
-    out: Document = {}  # type: ignore[typeddict-item]
-    if data.get("Bytes") is not None:
-        import capo_textract.types.image_blob
-
-        out["bytes"] = capo_textract.types.image_blob.deserialize_aws_json_1_1(
-            data["Bytes"]
-        )
-    if data.get("S3Object") is not None:
-        import capo_textract.types.s3_object
-
-        out["s3_object"] = capo_textract.types.s3_object.deserialize_aws_json_1_1(
-            data["S3Object"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: Document) -> dict:
     out: dict = {}
@@ -63,20 +46,5 @@ def serialize_cbor(value: Document) -> dict:
 
         out["S3Object"] = capo_textract.types.s3_object.serialize_cbor(
             value["s3_object"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> Document:
-    out: Document = {}  # type: ignore[typeddict-item]
-    if data.get("Bytes") is not None:
-        import capo_textract.types.image_blob
-
-        out["bytes"] = capo_textract.types.image_blob.deserialize_cbor(data["Bytes"])
-    if data.get("S3Object") is not None:
-        import capo_textract.types.s3_object
-
-        out["s3_object"] = capo_textract.types.s3_object.deserialize_cbor(
-            data["S3Object"]
         )
     return out

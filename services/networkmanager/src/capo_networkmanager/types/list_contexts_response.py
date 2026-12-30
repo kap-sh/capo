@@ -22,21 +22,6 @@ class ListContextsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContextsResponse) -> dict:
-    out: dict = {}
-    if "contexts" in value:
-        import capo_networkmanager.types.context_list
-
-        out["Contexts"] = capo_networkmanager.types.context_list.serialize_json(
-            value["contexts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListContextsResponse:
     out: ListContextsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Contexts") is not None:

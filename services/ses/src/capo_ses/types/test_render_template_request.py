@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.template_data
     import capo_ses.types.template_name
@@ -25,18 +23,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}TemplateName", str(value["template_name"])))
     pairs.append((f"{key_prefix}TemplateData", str(value["template_data"])))
-
-
-def deserialize_query(el: Element) -> TestRenderTemplateRequest:
-    out: TestRenderTemplateRequest = {}  # type: ignore[typeddict-item]
-    child_template_name = el.find("TemplateName")
-    if child_template_name is not None:
-        out["template_name"] = str(child_template_name.text or "")
-    else:
-        out["template_name"] = ""
-    child_template_data = el.find("TemplateData")
-    if child_template_data is not None:
-        out["template_data"] = str(child_template_data.text or "")
-    else:
-        out["template_data"] = ""
-    return out

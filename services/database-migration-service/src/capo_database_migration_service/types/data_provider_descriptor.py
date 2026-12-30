@@ -28,19 +28,6 @@ class DataProviderDescriptor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataProviderDescriptor) -> dict:
-    out: dict = {}
-    if "secrets_manager_secret_id" in value:
-        out["SecretsManagerSecretId"] = value["secrets_manager_secret_id"]
-    if "secrets_manager_access_role_arn" in value:
-        out["SecretsManagerAccessRoleArn"] = value["secrets_manager_access_role_arn"]
-    if "data_provider_name" in value:
-        out["DataProviderName"] = value["data_provider_name"]
-    if "data_provider_arn" in value:
-        out["DataProviderArn"] = value["data_provider_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataProviderDescriptor:
     out: DataProviderDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("SecretsManagerSecretId") is not None:

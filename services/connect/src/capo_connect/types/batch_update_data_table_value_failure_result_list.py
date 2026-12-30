@@ -11,19 +11,6 @@ BatchUpdateDataTableValueFailureResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateDataTableValueFailureResultList) -> list:
-    import capo_connect.types.batch_update_data_table_value_failure_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.batch_update_data_table_value_failure_result.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchUpdateDataTableValueFailureResultList:
     import capo_connect.types.batch_update_data_table_value_failure_result
 

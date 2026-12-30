@@ -17,17 +17,6 @@ class ListJobsByPipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobsByPipelineResponse) -> dict:
-    out: dict = {}
-    if "jobs" in value:
-        import capo_elastic_transcoder.types.jobs
-
-        out["Jobs"] = capo_elastic_transcoder.types.jobs.serialize_json(value["jobs"])
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListJobsByPipelineResponse:
     out: ListJobsByPipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("Jobs") is not None:

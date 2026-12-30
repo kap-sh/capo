@@ -39,39 +39,6 @@ class ReplicationBackfillSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationBackfillSummary) -> dict:
-    out: dict = {}
-    out["replicationBackfillId"] = value["replication_backfill_id"]
-    import capo_ecr.types.replication_destination
-
-    out["destination"] = capo_ecr.types.replication_destination.serialize_aws_json_1_1(
-        value["destination"]
-    )
-    import capo_ecr.types.replication_backfill_status
-
-    out["status"] = capo_ecr.types.replication_backfill_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "progress" in value:
-        import capo_ecr.types.replication_backfill_progress
-
-        out["progress"] = (
-            capo_ecr.types.replication_backfill_progress.serialize_aws_json_1_1(
-                value["progress"]
-            )
-        )
-    import capo_ecr.types.date
-
-    out["startedAt"] = capo_ecr.types.date.serialize_aws_json_1_1(value["started_at"])
-    if "ended_at" in value:
-        import capo_ecr.types.date
-
-        out["endedAt"] = capo_ecr.types.date.serialize_aws_json_1_1(value["ended_at"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationBackfillSummary:
     out: ReplicationBackfillSummary = {}  # type: ignore[typeddict-item]
     if data.get("replicationBackfillId") is not None:

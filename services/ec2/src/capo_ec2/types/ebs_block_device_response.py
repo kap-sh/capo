@@ -39,47 +39,6 @@ class EbsBlockDeviceResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EbsBlockDeviceResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "encrypted" in value:
-        pairs.append(
-            (f"{key_prefix}Encrypted", "true" if value["encrypted"] else "false")
-        )
-    if "delete_on_termination" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DeleteOnTermination",
-                "true" if value["delete_on_termination"] else "false",
-            )
-        )
-    if "iops" in value:
-        pairs.append((f"{key_prefix}Iops", str(value["iops"])))
-    if "throughput" in value:
-        pairs.append((f"{key_prefix}Throughput", str(value["throughput"])))
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-    if "snapshot_id" in value:
-        pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
-    if "volume_size" in value:
-        pairs.append((f"{key_prefix}VolumeSize", str(value["volume_size"])))
-    if "volume_type" in value:
-        import capo_ec2.types.volume_type
-
-        capo_ec2.types.volume_type.serialize_ec2_query(
-            value["volume_type"], pairs, f"{key_prefix}VolumeType"
-        )
-    if "multi_availability_zone_configuration" in value:
-        import capo_ec2.types.multi_availability_zone_volume_configuration
-
-        capo_ec2.types.multi_availability_zone_volume_configuration.serialize_ec2_query(
-            value["multi_availability_zone_configuration"],
-            pairs,
-            f"{key_prefix}MultiAvailabilityZoneConfiguration",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> EbsBlockDeviceResponse:
     out: EbsBlockDeviceResponse = {}  # type: ignore[typeddict-item]
     child_encrypted = el.find("encrypted")

@@ -17,12 +17,3 @@ class GetBackupVaultAccessPolicyInput(TypedDict, closed=True):
 def serialize_json(value: GetBackupVaultAccessPolicyInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBackupVaultAccessPolicyInput:
-    out: GetBackupVaultAccessPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    return out

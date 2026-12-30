@@ -23,25 +23,6 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "parent_id" in value:
-        out["parentId"] = value["parent_id"]
-    if "path_part" in value:
-        out["pathPart"] = value["path_part"]
-    if "path" in value:
-        out["path"] = value["path"]
-    if "resource_methods" in value:
-        import capo_api_gateway.types.map_of_method
-
-        out["resourceMethods"] = capo_api_gateway.types.map_of_method.serialize_json(
-            value["resource_methods"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -20,27 +20,6 @@ class FleetStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetStatus) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        import capo_codebuild.types.fleet_status_code
-
-        out["statusCode"] = (
-            capo_codebuild.types.fleet_status_code.serialize_aws_json_1_1(
-                value["status_code"]
-            )
-        )
-    if "context" in value:
-        import capo_codebuild.types.fleet_context_code
-
-        out["context"] = capo_codebuild.types.fleet_context_code.serialize_aws_json_1_1(
-            value["context"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FleetStatus:
     out: FleetStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
@@ -65,25 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> FleetStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetStatus) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        import capo_codebuild.types.fleet_status_code
-
-        out["statusCode"] = capo_codebuild.types.fleet_status_code.serialize_cbor(
-            value["status_code"]
-        )
-    if "context" in value:
-        import capo_codebuild.types.fleet_context_code
-
-        out["context"] = capo_codebuild.types.fleet_context_code.serialize_cbor(
-            value["context"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FleetStatus:
     out: FleetStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

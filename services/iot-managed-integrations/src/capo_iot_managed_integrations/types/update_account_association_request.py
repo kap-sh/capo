@@ -31,16 +31,3 @@ def serialize_json(value: UpdateAccountAssociationRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAccountAssociationRequest:
-    out: UpdateAccountAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountAssociationId") is not None:
-        out["account_association_id"] = data["AccountAssociationId"]
-    else:
-        out["account_association_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

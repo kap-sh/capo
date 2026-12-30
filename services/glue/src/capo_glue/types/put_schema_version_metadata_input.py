@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.metadata_key_value_pair
     import capo_glue.types.schema_id
@@ -54,37 +52,4 @@ def serialize_aws_json_1_1(value: PutSchemaVersionMetadataInput) -> dict:
             value["metadata_key_value"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutSchemaVersionMetadataInput:
-    out: PutSchemaVersionMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("SchemaId") is not None:
-        import capo_glue.types.schema_id
-
-        out["schema_id"] = capo_glue.types.schema_id.deserialize_aws_json_1_1(
-            data["SchemaId"]
-        )
-    if data.get("SchemaVersionNumber") is not None:
-        import capo_glue.types.schema_version_number
-
-        out["schema_version_number"] = (
-            capo_glue.types.schema_version_number.deserialize_aws_json_1_1(
-                data["SchemaVersionNumber"]
-            )
-        )
-    if data.get("SchemaVersionId") is not None:
-        out["schema_version_id"] = data["SchemaVersionId"]
-    if data.get("MetadataKeyValue") is not None:
-        import capo_glue.types.metadata_key_value_pair
-
-        out["metadata_key_value"] = (
-            capo_glue.types.metadata_key_value_pair.deserialize_aws_json_1_1(
-                data["MetadataKeyValue"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutSchemaVersionMetadataInput.metadata_key_value required"
-        )
     return out

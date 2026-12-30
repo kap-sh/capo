@@ -11,17 +11,6 @@ TunnelOptionsList: TypeAlias = list["capo_ec2.types.tunnel_option.TunnelOption"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TunnelOptionsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.tunnel_option
-
-        capo_ec2.types.tunnel_option.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> TunnelOptionsList:
     import capo_ec2.types.tunnel_option
 

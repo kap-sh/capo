@@ -16,19 +16,6 @@ class AgentSkillsAdditionalData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSkillsAdditionalData) -> dict:
-    out: dict = {}
-    if "skill_md" in value:
-        import capo_agent_registry.types.agent_skills_md_descriptor
-
-        out["skillMd"] = (
-            capo_agent_registry.types.agent_skills_md_descriptor.serialize_json(
-                value["skill_md"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentSkillsAdditionalData:
     out: AgentSkillsAdditionalData = {}  # type: ignore[typeddict-item]
     if data.get("skillMd") is not None:

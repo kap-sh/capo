@@ -36,22 +36,3 @@ def serialize_json(value: DeleteObjectInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteObjectInput:
-    out: DeleteObjectInput = {}  # type: ignore[typeddict-item]
-    if data.get("Uri") is not None:
-        out["uri"] = data["Uri"]
-    else:
-        out["uri"] = ""
-    if data.get("ETag") is not None:
-        out["e_tag"] = data["ETag"]
-    if data.get("PartitionValues") is not None:
-        import capo_lakeformation.types.partition_values_list
-
-        out["partition_values"] = (
-            capo_lakeformation.types.partition_values_list.deserialize_json(
-                data["PartitionValues"]
-            )
-        )
-    return out

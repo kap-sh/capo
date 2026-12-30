@@ -39,22 +39,3 @@ def serialize_json(value: SearchTablesByLFTagsRequest) -> dict:
         value["expression"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchTablesByLFTagsRequest:
-    out: SearchTablesByLFTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("Expression") is not None:
-        import capo_lakeformation.types.expression
-
-        out["expression"] = capo_lakeformation.types.expression.deserialize_json(
-            data["Expression"]
-        )
-    else:
-        out["expression"] = []
-    return out

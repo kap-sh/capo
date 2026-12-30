@@ -20,18 +20,6 @@ class DisassociateCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateCertificateResponse) -> dict:
-    out: dict = {}
-    out["gatewayId"] = value["gateway_id"]
-    out["acmCertificateArn"] = value["acm_certificate_arn"]
-    import capo_rtbfabric.types.certificate_association_status
-
-    out["status"] = capo_rtbfabric.types.certificate_association_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateCertificateResponse:
     out: DisassociateCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:

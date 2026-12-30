@@ -41,51 +41,6 @@ class NetworkInterfaceAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NetworkInterfaceAttachment, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "attach_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["attach_time"], pairs, f"{key_prefix}AttachTime"
-        )
-    if "attachment_id" in value:
-        pairs.append((f"{key_prefix}AttachmentId", str(value["attachment_id"])))
-    if "delete_on_termination" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DeleteOnTermination",
-                "true" if value["delete_on_termination"] else "false",
-            )
-        )
-    if "device_index" in value:
-        pairs.append((f"{key_prefix}DeviceIndex", str(value["device_index"])))
-    if "network_card_index" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkCardIndex", str(value["network_card_index"]))
-        )
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "instance_owner_id" in value:
-        pairs.append((f"{key_prefix}InstanceOwnerId", str(value["instance_owner_id"])))
-    if "status" in value:
-        import capo_ec2.types.attachment_status
-
-        capo_ec2.types.attachment_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "ena_srd_specification" in value:
-        import capo_ec2.types.attachment_ena_srd_specification
-
-        capo_ec2.types.attachment_ena_srd_specification.serialize_ec2_query(
-            value["ena_srd_specification"], pairs, f"{key_prefix}EnaSrdSpecification"
-        )
-    if "ena_queue_count" in value:
-        pairs.append((f"{key_prefix}EnaQueueCount", str(value["ena_queue_count"])))
-
-
 def deserialize_ec2_query(el: Element) -> NetworkInterfaceAttachment:
     out: NetworkInterfaceAttachment = {}  # type: ignore[typeddict-item]
     child_attach_time = el.find("attachTime")

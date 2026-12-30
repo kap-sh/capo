@@ -29,21 +29,6 @@ class BatchGetRecordError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetRecordError) -> dict:
-    out: dict = {}
-    if "feature_group_name" in value:
-        out["FeatureGroupName"] = value["feature_group_name"]
-    if "record_identifier_value_as_string" in value:
-        out["RecordIdentifierValueAsString"] = value[
-            "record_identifier_value_as_string"
-        ]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetRecordError:
     out: BatchGetRecordError = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupName") is not None:

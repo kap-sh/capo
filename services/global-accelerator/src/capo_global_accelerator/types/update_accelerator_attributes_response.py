@@ -16,19 +16,6 @@ class UpdateAcceleratorAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAcceleratorAttributesResponse) -> dict:
-    out: dict = {}
-    if "accelerator_attributes" in value:
-        import capo_global_accelerator.types.accelerator_attributes
-
-        out["AcceleratorAttributes"] = (
-            capo_global_accelerator.types.accelerator_attributes.serialize_aws_json_1_1(
-                value["accelerator_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateAcceleratorAttributesResponse:
     out: UpdateAcceleratorAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorAttributes") is not None:

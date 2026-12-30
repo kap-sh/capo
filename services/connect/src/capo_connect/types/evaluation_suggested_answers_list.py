@@ -11,15 +11,6 @@ EvaluationSuggestedAnswersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationSuggestedAnswersList) -> list:
-    import capo_connect.types.evaluation_suggested_answer
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.evaluation_suggested_answer.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EvaluationSuggestedAnswersList:
     import capo_connect.types.evaluation_suggested_answer
 

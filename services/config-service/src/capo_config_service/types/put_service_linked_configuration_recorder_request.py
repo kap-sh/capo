@@ -27,20 +27,3 @@ def serialize_aws_json_1_1(value: PutServiceLinkedConfigurationRecorderRequest) 
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> PutServiceLinkedConfigurationRecorderRequest:
-    out: PutServiceLinkedConfigurationRecorderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServicePrincipal") is not None:
-        out["service_principal"] = data["ServicePrincipal"]
-    else:
-        out["service_principal"] = ""
-    if data.get("Tags") is not None:
-        import capo_config_service.types.tags_list
-
-        out["tags"] = capo_config_service.types.tags_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

@@ -16,15 +16,6 @@ class FaultStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FaultStatistics) -> dict:
-    out: dict = {}
-    if "other_count" in value:
-        out["OtherCount"] = value["other_count"]
-    if "total_count" in value:
-        out["TotalCount"] = value["total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> FaultStatistics:
     out: FaultStatistics = {}  # type: ignore[typeddict-item]
     if data.get("OtherCount") is not None:

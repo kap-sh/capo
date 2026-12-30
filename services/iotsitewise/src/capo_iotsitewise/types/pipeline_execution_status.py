@@ -19,24 +19,6 @@ class PipelineExecutionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineExecutionStatus) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.pipeline_execution_state
-
-    out["state"] = capo_iotsitewise.types.pipeline_execution_state.serialize_json(
-        value["state"]
-    )
-    if "state_details" in value:
-        import capo_iotsitewise.types.pipeline_execution_state_details
-
-        out["stateDetails"] = (
-            capo_iotsitewise.types.pipeline_execution_state_details.serialize_json(
-                value["state_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PipelineExecutionStatus:
     out: PipelineExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

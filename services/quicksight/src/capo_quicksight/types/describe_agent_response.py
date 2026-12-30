@@ -18,16 +18,6 @@ class DescribeAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAgentResponse) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.agent
-
-    out["Agent"] = capo_quicksight.types.agent.serialize_json(value["agent"])
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAgentResponse:
     out: DescribeAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Agent") is not None:

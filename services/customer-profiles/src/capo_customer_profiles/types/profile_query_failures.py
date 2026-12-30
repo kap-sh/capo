@@ -22,15 +22,6 @@ class ProfileQueryFailures(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileQueryFailures) -> dict:
-    out: dict = {}
-    out["ProfileId"] = value["profile_id"]
-    out["Message"] = value["message"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileQueryFailures:
     out: ProfileQueryFailures = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:

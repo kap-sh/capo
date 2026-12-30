@@ -25,33 +25,6 @@ class AccountLevelBpaSync(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountLevelBpaSync) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_lightsail.types.account_level_bpa_sync_status
-
-        out["status"] = (
-            capo_lightsail.types.account_level_bpa_sync_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "last_synced_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["lastSyncedAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["last_synced_at"]
-        )
-    if "message" in value:
-        import capo_lightsail.types.bpa_status_message
-
-        out["message"] = capo_lightsail.types.bpa_status_message.serialize_aws_json_1_1(
-            value["message"]
-        )
-    if "bpa_impacts_lightsail" in value:
-        out["bpaImpactsLightsail"] = value["bpa_impacts_lightsail"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccountLevelBpaSync:
     out: AccountLevelBpaSync = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

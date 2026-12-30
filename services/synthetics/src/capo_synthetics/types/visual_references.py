@@ -18,14 +18,3 @@ def serialize_json(value: VisualReferences) -> list:
     for item in value:
         out.append(capo_synthetics.types.visual_reference_input.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> VisualReferences:
-    import capo_synthetics.types.visual_reference_input
-
-    out: VisualReferences = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_synthetics.types.visual_reference_input.deserialize_json(item))
-    return out

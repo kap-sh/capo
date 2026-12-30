@@ -43,24 +43,6 @@ class ReplicationFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationFinding) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    out["ResourceType"] = value["resource_type"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "operation" in value:
-        out["Operation"] = value["operation"]
-    if "reference_code" in value:
-        out["ReferenceCode"] = value["reference_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationFinding:
     out: ReplicationFinding = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

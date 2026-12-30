@@ -37,30 +37,6 @@ class DescribeThingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeThingResponse) -> dict:
-    out: dict = {}
-    if "default_client_id" in value:
-        out["defaultClientId"] = value["default_client_id"]
-    if "thing_name" in value:
-        out["thingName"] = value["thing_name"]
-    if "thing_id" in value:
-        out["thingId"] = value["thing_id"]
-    if "thing_arn" in value:
-        out["thingArn"] = value["thing_arn"]
-    if "thing_type_name" in value:
-        out["thingTypeName"] = value["thing_type_name"]
-    if "attributes" in value:
-        import capo_iot.types.attributes
-
-        out["attributes"] = capo_iot.types.attributes.serialize_json(
-            value["attributes"]
-        )
-    out["version"] = value.get("version", 0)
-    if "billing_group_name" in value:
-        out["billingGroupName"] = value["billing_group_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeThingResponse:
     out: DescribeThingResponse = {}  # type: ignore[typeddict-item]
     if data.get("defaultClientId") is not None:

@@ -11,7 +11,3 @@ UpdateTargets: TypeAlias = list["capo_greengrass.types.__string.__string"]
 # --- restJson1 ser/de ---
 def serialize_json(value: UpdateTargets) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> UpdateTargets:
-    return [item for item in data if item is not None]

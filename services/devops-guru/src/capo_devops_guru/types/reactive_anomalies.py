@@ -11,15 +11,6 @@ ReactiveAnomalies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReactiveAnomalies) -> list:
-    import capo_devops_guru.types.reactive_anomaly_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_devops_guru.types.reactive_anomaly_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ReactiveAnomalies:
     import capo_devops_guru.types.reactive_anomaly_summary
 

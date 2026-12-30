@@ -6,21 +6,6 @@ MetricsMap: TypeAlias = dict["str", "float"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MetricsMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        out[key] = (
-            "NaN"
-            if value != value
-            else "Infinity"
-            if value == float("inf")
-            else "-Infinity"
-            if value == float("-inf")
-            else value
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MetricsMap:
     out: MetricsMap = {}
     for key, value in data.items():

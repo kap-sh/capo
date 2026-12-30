@@ -49,40 +49,6 @@ def serialize_json(value: PutAgentRecommendationFeedbackRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutAgentRecommendationFeedbackRequest:
-    out: PutAgentRecommendationFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recommendationArn") is not None:
-        out["recommendation_arn"] = data["recommendationArn"]
-    else:
-        out["recommendation_arn"] = ""
-    if data.get("type") is not None:
-        import capo_wellarchitected.types.recommendation_feedback_type
-
-        out["type"] = (
-            capo_wellarchitected.types.recommendation_feedback_type.deserialize_json(
-                data["type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_wellarchitected.types.recommendation_feedback_type.RecommendationFeedbackType",
-            "",
-        )
-    if data.get("feedbackCategory") is not None:
-        import capo_wellarchitected.types.feedback_category
-
-        out["feedback_category"] = (
-            capo_wellarchitected.types.feedback_category.deserialize_json(
-                data["feedbackCategory"]
-            )
-        )
-    if data.get("comments") is not None:
-        out["comments"] = data["comments"]
-    return out
-
-
 def redact_sensitive(value: PutAgentRecommendationFeedbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comments" in value:

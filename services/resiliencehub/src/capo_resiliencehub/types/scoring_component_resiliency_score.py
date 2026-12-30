@@ -21,31 +21,6 @@ class ScoringComponentResiliencyScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoringComponentResiliencyScore) -> dict:
-    out: dict = {}
-    out["score"] = (
-        "NaN"
-        if value.get("score", 0) != value.get("score", 0)
-        else "Infinity"
-        if value.get("score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("score", 0) == float("-inf")
-        else value.get("score", 0)
-    )
-    out["possibleScore"] = (
-        "NaN"
-        if value.get("possible_score", 0) != value.get("possible_score", 0)
-        else "Infinity"
-        if value.get("possible_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("possible_score", 0) == float("-inf")
-        else value.get("possible_score", 0)
-    )
-    out["outstandingCount"] = value.get("outstanding_count", 0)
-    out["excludedCount"] = value.get("excluded_count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> ScoringComponentResiliencyScore:
     out: ScoringComponentResiliencyScore = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:

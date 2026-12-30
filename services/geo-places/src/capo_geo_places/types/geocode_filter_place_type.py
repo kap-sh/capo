@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geoplaces#GeocodeFilterPlaceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 GeocodeFilterPlaceType: TypeAlias = Literal[
     "Locality",
@@ -19,7 +19,3 @@ GeocodeFilterPlaceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GeocodeFilterPlaceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GeocodeFilterPlaceType:
-    return cast(GeocodeFilterPlaceType, data)

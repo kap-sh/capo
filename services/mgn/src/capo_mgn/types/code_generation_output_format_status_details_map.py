@@ -13,21 +13,6 @@ CodeGenerationOutputFormatStatusDetailsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    input_to_serialize: CodeGenerationOutputFormatStatusDetailsMap,
-) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_mgn.types.code_generation_output_format_status_details
-
-        out[key] = (
-            capo_mgn.types.code_generation_output_format_status_details.serialize_json(
-                value
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeGenerationOutputFormatStatusDetailsMap:
     out: CodeGenerationOutputFormatStatusDetailsMap = {}
     for key, value in data.items():

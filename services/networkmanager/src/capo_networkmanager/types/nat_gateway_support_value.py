@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.networkmanager#NatGatewaySupportValue``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 NatGatewaySupportValue: TypeAlias = Literal[
     "ENABLE",
@@ -11,7 +11,3 @@ NatGatewaySupportValue: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: NatGatewaySupportValue) -> str:
     return value
-
-
-def deserialize_json(data: str) -> NatGatewaySupportValue:
-    return cast(NatGatewaySupportValue, data)

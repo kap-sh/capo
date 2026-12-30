@@ -24,29 +24,6 @@ class UserStackAssociationError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserStackAssociationError) -> dict:
-    out: dict = {}
-    if "user_stack_association" in value:
-        import capo_appstream.types.user_stack_association
-
-        out["UserStackAssociation"] = (
-            capo_appstream.types.user_stack_association.serialize_aws_json_1_1(
-                value["user_stack_association"]
-            )
-        )
-    if "error_code" in value:
-        import capo_appstream.types.user_stack_association_error_code
-
-        out["ErrorCode"] = (
-            capo_appstream.types.user_stack_association_error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserStackAssociationError:
     out: UserStackAssociationError = {}  # type: ignore[typeddict-item]
     if data.get("UserStackAssociation") is not None:
@@ -71,29 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> UserStackAssociationError:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UserStackAssociationError) -> dict:
-    out: dict = {}
-    if "user_stack_association" in value:
-        import capo_appstream.types.user_stack_association
-
-        out["UserStackAssociation"] = (
-            capo_appstream.types.user_stack_association.serialize_cbor(
-                value["user_stack_association"]
-            )
-        )
-    if "error_code" in value:
-        import capo_appstream.types.user_stack_association_error_code
-
-        out["ErrorCode"] = (
-            capo_appstream.types.user_stack_association_error_code.serialize_cbor(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UserStackAssociationError:
     out: UserStackAssociationError = {}  # type: ignore[typeddict-item]
     if data.get("UserStackAssociation") is not None:

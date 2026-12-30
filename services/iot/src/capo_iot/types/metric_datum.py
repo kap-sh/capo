@@ -17,19 +17,6 @@ class MetricDatum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDatum) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_iot.types.timestamp
-
-        out["timestamp"] = capo_iot.types.timestamp.serialize_json(value["timestamp"])
-    if "value" in value:
-        import capo_iot.types.metric_value
-
-        out["value"] = capo_iot.types.metric_value.serialize_json(value["value"])
-    return out
-
-
 def deserialize_json(data: dict) -> MetricDatum:
     out: MetricDatum = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:

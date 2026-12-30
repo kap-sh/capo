@@ -17,15 +17,6 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Recommendation) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["url"] = value["url"]
-    if "text" in value:
-        out["text"] = value["text"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:

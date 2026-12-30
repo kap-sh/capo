@@ -23,37 +23,6 @@ class Prediction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Prediction) -> dict:
-    out: dict = {}
-    if "predicted_label" in value:
-        out["predictedLabel"] = value["predicted_label"]
-    if "predicted_value" in value:
-        out["predictedValue"] = (
-            "NaN"
-            if value["predicted_value"] != value["predicted_value"]
-            else "Infinity"
-            if value["predicted_value"] == float("inf")
-            else "-Infinity"
-            if value["predicted_value"] == float("-inf")
-            else value["predicted_value"]
-        )
-    if "predicted_scores" in value:
-        import capo_machine_learning.types.score_value_per_label_map
-
-        out["predictedScores"] = (
-            capo_machine_learning.types.score_value_per_label_map.serialize_aws_json_1_1(
-                value["predicted_scores"]
-            )
-        )
-    if "details" in value:
-        import capo_machine_learning.types.details_map
-
-        out["details"] = capo_machine_learning.types.details_map.serialize_aws_json_1_1(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Prediction:
     out: Prediction = {}  # type: ignore[typeddict-item]
     if data.get("predictedLabel") is not None:

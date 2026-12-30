@@ -26,29 +26,6 @@ class GetSessionResponseApproverResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionResponseApproverResponse) -> dict:
-    out: dict = {}
-    if "approver_id" in value:
-        out["ApproverId"] = value["approver_id"]
-    if "identity_source_arn" in value:
-        out["IdentitySourceArn"] = value["identity_source_arn"]
-    if "identity_id" in value:
-        out["IdentityId"] = value["identity_id"]
-    if "response" in value:
-        import capo_mpa.types.session_response
-
-        out["Response"] = capo_mpa.types.session_response.serialize_json(
-            value["response"]
-        )
-    if "response_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["ResponseTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["response_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionResponseApproverResponse:
     out: GetSessionResponseApproverResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApproverId") is not None:

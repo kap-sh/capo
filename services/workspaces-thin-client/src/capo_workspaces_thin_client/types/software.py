@@ -11,15 +11,6 @@ class Software(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Software) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> Software:
     out: Software = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

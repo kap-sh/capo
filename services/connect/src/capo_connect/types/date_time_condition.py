@@ -41,22 +41,3 @@ def serialize_json(value: DateTimeCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DateTimeCondition:
-    out: DateTimeCondition = {}  # type: ignore[typeddict-item]
-    if data.get("FieldName") is not None:
-        out["field_name"] = data["FieldName"]
-    if data.get("MinValue") is not None:
-        out["min_value"] = data["MinValue"]
-    if data.get("MaxValue") is not None:
-        out["max_value"] = data["MaxValue"]
-    if data.get("ComparisonType") is not None:
-        import capo_connect.types.date_time_comparison_type
-
-        out["comparison_type"] = (
-            capo_connect.types.date_time_comparison_type.deserialize_json(
-                data["ComparisonType"]
-            )
-        )
-    return out

@@ -16,28 +16,6 @@ class BackendDatabaseUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendDatabaseUsage) -> dict:
-    out: dict = {}
-    if "last_used_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["LastUsedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["last_used_at"]
-        )
-    if "monthly_backend_capacity_unit_hours" in value:
-        out["MonthlyBackendCapacityUnitHours"] = (
-            "NaN"
-            if value["monthly_backend_capacity_unit_hours"]
-            != value["monthly_backend_capacity_unit_hours"]
-            else "Infinity"
-            if value["monthly_backend_capacity_unit_hours"] == float("inf")
-            else "-Infinity"
-            if value["monthly_backend_capacity_unit_hours"] == float("-inf")
-            else value["monthly_backend_capacity_unit_hours"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BackendDatabaseUsage:
     out: BackendDatabaseUsage = {}  # type: ignore[typeddict-item]
     if data.get("LastUsedAt") is not None:

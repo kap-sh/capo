@@ -28,31 +28,6 @@ class GetScheduleGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetScheduleGroupOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "creation_date" in value:
-        import capo_scheduler.types.creation_date
-
-        out["CreationDate"] = capo_scheduler.types.creation_date.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modification_date" in value:
-        import capo_scheduler.types.last_modification_date
-
-        out["LastModificationDate"] = (
-            capo_scheduler.types.last_modification_date.serialize_json(
-                value["last_modification_date"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetScheduleGroupOutput:
     out: GetScheduleGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

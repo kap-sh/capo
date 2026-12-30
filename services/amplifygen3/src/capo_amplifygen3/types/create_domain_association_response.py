@@ -24,24 +24,6 @@ class CreateDomainAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainAssociationResponse) -> dict:
-    out: dict = {}
-    out["DomainAssociationArn"] = value["domain_association_arn"]
-    import capo_amplifygen3.types.domain_association_status
-
-    out["DomainStatus"] = (
-        capo_amplifygen3.types.domain_association_status.serialize_json(
-            value["domain_status"]
-        )
-    )
-    import capo_amplifygen3.types.dns_record_list
-
-    out["DnsRecords"] = capo_amplifygen3.types.dns_record_list.serialize_json(
-        value["dns_records"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDomainAssociationResponse:
     out: CreateDomainAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainAssociationArn") is not None:

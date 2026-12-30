@@ -22,16 +22,3 @@ def serialize_json(value: DescribeDomainsRequest) -> dict:
         value["domain_names"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DescribeDomainsRequest:
-    out: DescribeDomainsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainNames") is not None:
-        import capo_opensearch.types.domain_name_list
-
-        out["domain_names"] = capo_opensearch.types.domain_name_list.deserialize_json(
-            data["DomainNames"]
-        )
-    else:
-        out["domain_names"] = []
-    return out

@@ -25,14 +25,3 @@ def serialize_json(value: GetLFTagExpressionRequest) -> dict:
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetLFTagExpressionRequest:
-    out: GetLFTagExpressionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    return out

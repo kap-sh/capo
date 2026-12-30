@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: CreateGlobalTableWitnessGroupMemberAction) -> 
     out: dict = {}
     out["RegionName"] = value["region_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateGlobalTableWitnessGroupMemberAction:
-    out: CreateGlobalTableWitnessGroupMemberAction = {}  # type: ignore[typeddict-item]
-    if data.get("RegionName") is not None:
-        out["region_name"] = data["RegionName"]
-    else:
-        out["region_name"] = ""
-    return out

@@ -30,30 +30,3 @@ def serialize_json(value: ImportWorkspaceMediaRequest) -> dict:
     out["MediaType"] = capo_connect.types.media_type.serialize_json(value["media_type"])
     out["MediaSource"] = value["media_source"]
     return out
-
-
-def deserialize_json(data: dict) -> ImportWorkspaceMediaRequest:
-    out: ImportWorkspaceMediaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("WorkspaceId") is not None:
-        out["workspace_id"] = data["WorkspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("MediaType") is not None:
-        import capo_connect.types.media_type
-
-        out["media_type"] = capo_connect.types.media_type.deserialize_json(
-            data["MediaType"]
-        )
-    else:
-        import typing
-
-        out["media_type"] = typing.cast("capo_connect.types.media_type.MediaType", "")
-    if data.get("MediaSource") is not None:
-        out["media_source"] = data["MediaSource"]
-    else:
-        out["media_source"] = ""
-    return out

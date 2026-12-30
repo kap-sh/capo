@@ -16,20 +16,6 @@ class AmazonMachineImageEbsVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonMachineImageEbsVolume) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.amazon_machine_image_ebs_volume_type_list
-
-    out["volumeTypes"] = (
-        capo_marketplace_discovery.types.amazon_machine_image_ebs_volume_type_list.serialize_json(
-            value["volume_types"]
-        )
-    )
-    if "iops" in value:
-        out["iops"] = value["iops"]
-    return out
-
-
 def deserialize_json(data: dict) -> AmazonMachineImageEbsVolume:
     out: AmazonMachineImageEbsVolume = {}  # type: ignore[typeddict-item]
     if data.get("volumeTypes") is not None:

@@ -69,68 +69,6 @@ class ConformancePackDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackDetail) -> dict:
-    out: dict = {}
-    out["ConformancePackName"] = value["conformance_pack_name"]
-    out["ConformancePackArn"] = value["conformance_pack_arn"]
-    out["ConformancePackId"] = value["conformance_pack_id"]
-    if "delivery_s3_bucket" in value:
-        out["DeliveryS3Bucket"] = value["delivery_s3_bucket"]
-    if "delivery_s3_key_prefix" in value:
-        out["DeliveryS3KeyPrefix"] = value["delivery_s3_key_prefix"]
-    if "conformance_pack_input_parameters" in value:
-        import capo_config_service.types.conformance_pack_input_parameters
-
-        out["ConformancePackInputParameters"] = (
-            capo_config_service.types.conformance_pack_input_parameters.serialize_aws_json_1_1(
-                value["conformance_pack_input_parameters"]
-            )
-        )
-    if "last_update_requested_time" in value:
-        import capo_config_service.types.date
-
-        out["LastUpdateRequestedTime"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["last_update_requested_time"]
-            )
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "template_ssm_document_details" in value:
-        import capo_config_service.types.template_ssm_document_details
-
-        out["TemplateSSMDocumentDetails"] = (
-            capo_config_service.types.template_ssm_document_details.serialize_aws_json_1_1(
-                value["template_ssm_document_details"]
-            )
-        )
-    if "type" in value:
-        import capo_config_service.types.conformance_pack_type
-
-        out["Type"] = (
-            capo_config_service.types.conformance_pack_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "source" in value:
-        import capo_config_service.types.conformance_pack_source
-
-        out["Source"] = (
-            capo_config_service.types.conformance_pack_source.serialize_aws_json_1_1(
-                value["source"]
-            )
-        )
-    if "scope" in value:
-        import capo_config_service.types.conformance_pack_scope
-
-        out["Scope"] = (
-            capo_config_service.types.conformance_pack_scope.serialize_aws_json_1_1(
-                value["scope"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConformancePackDetail:
     out: ConformancePackDetail = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackName") is not None:

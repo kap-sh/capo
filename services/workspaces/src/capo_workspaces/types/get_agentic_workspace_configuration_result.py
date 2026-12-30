@@ -16,18 +16,6 @@ class GetAgenticWorkspaceConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAgenticWorkspaceConfigurationResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_workspace_configuration
-
-    out["AgenticWorkspaceConfiguration"] = (
-        capo_workspaces.types.agentic_workspace_configuration.serialize_aws_json_1_1(
-            value["agentic_workspace_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAgenticWorkspaceConfigurationResult:
     out: GetAgenticWorkspaceConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticWorkspaceConfiguration") is not None:
@@ -46,18 +34,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetAgenticWorkspaceConfigurationResu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAgenticWorkspaceConfigurationResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_workspace_configuration
-
-    out["AgenticWorkspaceConfiguration"] = (
-        capo_workspaces.types.agentic_workspace_configuration.serialize_cbor(
-            value["agentic_workspace_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAgenticWorkspaceConfigurationResult:
     out: GetAgenticWorkspaceConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticWorkspaceConfiguration") is not None:

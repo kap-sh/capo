@@ -20,17 +20,6 @@ class FeaturedDocumentWithMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeaturedDocumentWithMetadata) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "uri" in value:
-        out["URI"] = value["uri"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FeaturedDocumentWithMetadata:
     out: FeaturedDocumentWithMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

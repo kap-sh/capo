@@ -51,30 +51,3 @@ def serialize_json(value: DataSourceConfigurations) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DataSourceConfigurations:
-    out: DataSourceConfigurations = {}  # type: ignore[typeddict-item]
-    if data.get("s3Logs") is not None:
-        import capo_guardduty.types.s3_logs_configuration
-
-        out["s3_logs"] = capo_guardduty.types.s3_logs_configuration.deserialize_json(
-            data["s3Logs"]
-        )
-    if data.get("kubernetes") is not None:
-        import capo_guardduty.types.kubernetes_configuration
-
-        out["kubernetes"] = (
-            capo_guardduty.types.kubernetes_configuration.deserialize_json(
-                data["kubernetes"]
-            )
-        )
-    if data.get("malwareProtection") is not None:
-        import capo_guardduty.types.malware_protection_configuration
-
-        out["malware_protection"] = (
-            capo_guardduty.types.malware_protection_configuration.deserialize_json(
-                data["malwareProtection"]
-            )
-        )
-    return out

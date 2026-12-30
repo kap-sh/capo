@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.arn
     import capo_clouddirectory.types.typed_link_specifier
@@ -30,21 +28,4 @@ def serialize_json(value: DetachTypedLinkRequest) -> dict:
             value["typed_link_specifier"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> DetachTypedLinkRequest:
-    out: DetachTypedLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TypedLinkSpecifier") is not None:
-        import capo_clouddirectory.types.typed_link_specifier
-
-        out["typed_link_specifier"] = (
-            capo_clouddirectory.types.typed_link_specifier.deserialize_json(
-                data["TypedLinkSpecifier"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "DetachTypedLinkRequest.typed_link_specifier required"
-        )
     return out

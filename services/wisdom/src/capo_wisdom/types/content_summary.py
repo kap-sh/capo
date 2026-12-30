@@ -42,29 +42,6 @@ class ContentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentSummary) -> dict:
-    out: dict = {}
-    out["contentArn"] = value["content_arn"]
-    out["contentId"] = value["content_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["name"] = value["name"]
-    out["revisionId"] = value["revision_id"]
-    out["title"] = value["title"]
-    out["contentType"] = value["content_type"]
-    out["status"] = value["status"]
-    import capo_wisdom.types.content_metadata
-
-    out["metadata"] = capo_wisdom.types.content_metadata.serialize_json(
-        value["metadata"]
-    )
-    if "tags" in value:
-        import capo_wisdom.types.tags
-
-        out["tags"] = capo_wisdom.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ContentSummary:
     out: ContentSummary = {}  # type: ignore[typeddict-item]
     if data.get("contentArn") is not None:

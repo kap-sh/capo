@@ -40,48 +40,6 @@ class QuerySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuerySummary) -> dict:
-    out: dict = {}
-    out["queryIdentifier"] = value["query_identifier"]
-    out["query"] = value["query"]
-    if "response" in value:
-        out["response"] = value["response"]
-    if "review_type" in value:
-        import capo_artifact.types.review_type
-
-        out["reviewType"] = capo_artifact.types.review_type.serialize_json(
-            value["review_type"]
-        )
-    if "citations" in value:
-        import capo_artifact.types.citation_list
-
-        out["citations"] = capo_artifact.types.citation_list.serialize_json(
-            value["citations"]
-        )
-    import capo_artifact.types.query_status
-
-    out["status"] = capo_artifact.types.query_status.serialize_json(value["status"])
-    import capo_artifact.types.query_status_message
-
-    out["statusMessage"] = capo_artifact.types.query_status_message.serialize_json(
-        value["status_message"]
-    )
-    import capo_artifact.types.timestamp_attribute
-
-    out["createdAt"] = capo_artifact.types.timestamp_attribute.serialize_json(
-        value["created_at"]
-    )
-    if "updated_response_versions" in value:
-        import capo_artifact.types.response_version_list
-
-        out["updatedResponseVersions"] = (
-            capo_artifact.types.response_version_list.serialize_json(
-                value["updated_response_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuerySummary:
     out: QuerySummary = {}  # type: ignore[typeddict-item]
     if data.get("queryIdentifier") is not None:

@@ -13,13 +13,6 @@ DimensionsV2Map: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DimensionsV2Map) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        out[key] = value
-    return out
-
-
 def deserialize_json(data: dict) -> DimensionsV2Map:
     out: DimensionsV2Map = {}
     for key, value in data.items():

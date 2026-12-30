@@ -38,24 +38,3 @@ def serialize_json(value: SrtSettingsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SrtSettingsRequest:
-    out: SrtSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("srtCallerSources") is not None:
-        import capo_medialive.types.__list_of_srt_caller_source_request
-
-        out["srt_caller_sources"] = (
-            capo_medialive.types.__list_of_srt_caller_source_request.deserialize_json(
-                data["srtCallerSources"]
-            )
-        )
-    if data.get("srtListenerSettings") is not None:
-        import capo_medialive.types.srt_listener_settings_request
-
-        out["srt_listener_settings"] = (
-            capo_medialive.types.srt_listener_settings_request.deserialize_json(
-                data["srtListenerSettings"]
-            )
-        )
-    return out

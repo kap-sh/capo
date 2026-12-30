@@ -17,29 +17,6 @@ class Trait(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Trait) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_comprehendmedical.types.attribute_name
-
-        out["Name"] = (
-            capo_comprehendmedical.types.attribute_name.serialize_aws_json_1_1(
-                value["name"]
-            )
-        )
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Trait:
     out: Trait = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -56,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> Trait:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Trait) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_comprehendmedical.types.attribute_name
-
-        out["Name"] = capo_comprehendmedical.types.attribute_name.serialize_cbor(
-            value["name"]
-        )
-    if "score" in value:
-        out["Score"] = value["score"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Trait:
     out: Trait = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

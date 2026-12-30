@@ -19,16 +19,3 @@ class GetAgentTaskResponseUrlRequest(TypedDict, closed=True):
 def serialize_json(value: GetAgentTaskResponseUrlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentTaskResponseUrlRequest:
-    out: GetAgentTaskResponseUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    else:
-        out["task_id"] = ""
-    return out

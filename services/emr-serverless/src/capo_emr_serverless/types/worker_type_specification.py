@@ -16,19 +16,6 @@ class WorkerTypeSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerTypeSpecification) -> dict:
-    out: dict = {}
-    if "image_configuration" in value:
-        import capo_emr_serverless.types.image_configuration
-
-        out["imageConfiguration"] = (
-            capo_emr_serverless.types.image_configuration.serialize_json(
-                value["image_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkerTypeSpecification:
     out: WorkerTypeSpecification = {}  # type: ignore[typeddict-item]
     if data.get("imageConfiguration") is not None:

@@ -21,26 +21,6 @@ class ReplaceNetworkAclAssociationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplaceNetworkAclAssociationAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "association_id" in value:
-        import capo_fms.types.action_target
-
-        out["AssociationId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-            value["association_id"]
-        )
-    if "network_acl_id" in value:
-        import capo_fms.types.action_target
-
-        out["NetworkAclId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-            value["network_acl_id"]
-        )
-    out["FMSCanRemediate"] = value.get("fms_can_remediate", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplaceNetworkAclAssociationAction:
     out: ReplaceNetworkAclAssociationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -65,26 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> ReplaceNetworkAclAssociationAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplaceNetworkAclAssociationAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "association_id" in value:
-        import capo_fms.types.action_target
-
-        out["AssociationId"] = capo_fms.types.action_target.serialize_cbor(
-            value["association_id"]
-        )
-    if "network_acl_id" in value:
-        import capo_fms.types.action_target
-
-        out["NetworkAclId"] = capo_fms.types.action_target.serialize_cbor(
-            value["network_acl_id"]
-        )
-    out["FMSCanRemediate"] = value.get("fms_can_remediate", False)
-    return out
-
-
 def deserialize_cbor(data: dict) -> ReplaceNetworkAclAssociationAction:
     out: ReplaceNetworkAclAssociationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

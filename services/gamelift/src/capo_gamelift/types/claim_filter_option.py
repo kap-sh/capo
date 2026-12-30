@@ -29,19 +29,6 @@ def serialize_aws_json_1_1(value: ClaimFilterOption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClaimFilterOption:
-    out: ClaimFilterOption = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceStatuses") is not None:
-        import capo_gamelift.types.filter_instance_statuses
-
-        out["instance_statuses"] = (
-            capo_gamelift.types.filter_instance_statuses.deserialize_aws_json_1_1(
-                data["InstanceStatuses"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ClaimFilterOption) -> dict:
     out: dict = {}
@@ -51,19 +38,6 @@ def serialize_cbor(value: ClaimFilterOption) -> dict:
         out["InstanceStatuses"] = (
             capo_gamelift.types.filter_instance_statuses.serialize_cbor(
                 value["instance_statuses"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ClaimFilterOption:
-    out: ClaimFilterOption = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceStatuses") is not None:
-        import capo_gamelift.types.filter_instance_statuses
-
-        out["instance_statuses"] = (
-            capo_gamelift.types.filter_instance_statuses.deserialize_cbor(
-                data["InstanceStatuses"]
             )
         )
     return out

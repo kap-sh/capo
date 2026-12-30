@@ -16,20 +16,6 @@ class ListVerifiedEmailAddressesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListVerifiedEmailAddressesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "verified_email_addresses" in value:
-        import capo_ses.types.address_list
-
-        capo_ses.types.address_list.serialize_query(
-            value["verified_email_addresses"],
-            pairs,
-            f"{key_prefix}VerifiedEmailAddresses",
-        )
-
-
 def deserialize_query(el: Element) -> ListVerifiedEmailAddressesResponse:
     out: ListVerifiedEmailAddressesResponse = {}  # type: ignore[typeddict-item]
     child_verified_email_addresses = el.find("VerifiedEmailAddresses")

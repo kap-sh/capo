@@ -34,43 +34,6 @@ class SavingsPlansUtilizationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansUtilizationDetail) -> dict:
-    out: dict = {}
-    if "savings_plan_arn" in value:
-        out["SavingsPlanArn"] = value["savings_plan_arn"]
-    if "attributes" in value:
-        import capo_cost_explorer.types.attributes
-
-        out["Attributes"] = capo_cost_explorer.types.attributes.serialize_aws_json_1_1(
-            value["attributes"]
-        )
-    if "utilization" in value:
-        import capo_cost_explorer.types.savings_plans_utilization
-
-        out["Utilization"] = (
-            capo_cost_explorer.types.savings_plans_utilization.serialize_aws_json_1_1(
-                value["utilization"]
-            )
-        )
-    if "savings" in value:
-        import capo_cost_explorer.types.savings_plans_savings
-
-        out["Savings"] = (
-            capo_cost_explorer.types.savings_plans_savings.serialize_aws_json_1_1(
-                value["savings"]
-            )
-        )
-    if "amortized_commitment" in value:
-        import capo_cost_explorer.types.savings_plans_amortized_commitment
-
-        out["AmortizedCommitment"] = (
-            capo_cost_explorer.types.savings_plans_amortized_commitment.serialize_aws_json_1_1(
-                value["amortized_commitment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansUtilizationDetail:
     out: SavingsPlansUtilizationDetail = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlanArn") is not None:

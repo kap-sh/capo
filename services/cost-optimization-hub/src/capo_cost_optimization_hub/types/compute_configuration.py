@@ -15,27 +15,6 @@ class ComputeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ComputeConfiguration) -> dict:
-    out: dict = {}
-    if "v_cpu" in value:
-        out["vCpu"] = (
-            "NaN"
-            if value["v_cpu"] != value["v_cpu"]
-            else "Infinity"
-            if value["v_cpu"] == float("inf")
-            else "-Infinity"
-            if value["v_cpu"] == float("-inf")
-            else value["v_cpu"]
-        )
-    if "memory_size_in_mb" in value:
-        out["memorySizeInMB"] = value["memory_size_in_mb"]
-    if "architecture" in value:
-        out["architecture"] = value["architecture"]
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ComputeConfiguration:
     out: ComputeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vCpu") is not None:

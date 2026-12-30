@@ -48,35 +48,6 @@ def serialize_json(value: StartAsyncInvokeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartAsyncInvokeRequest:
-    out: StartAsyncInvokeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("modelInput") is not None:
-        out["model_input"] = data["modelInput"]
-    else:
-        out["model_input"] = None
-    if data.get("outputDataConfig") is not None:
-        import capo_bedrock_runtime.types.async_invoke_output_data_config
-
-        out["output_data_config"] = (
-            capo_bedrock_runtime.types.async_invoke_output_data_config.deserialize_json(
-                data["outputDataConfig"]
-            )
-        )
-    else:
-        out["output_data_config"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_bedrock_runtime.types.tag_list
-
-        out["tags"] = capo_bedrock_runtime.types.tag_list.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: StartAsyncInvokeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "model_input" in value:

@@ -31,35 +31,6 @@ class WhatIfForecastSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WhatIfForecastSummary) -> dict:
-    out: dict = {}
-    if "what_if_forecast_arn" in value:
-        out["WhatIfForecastArn"] = value["what_if_forecast_arn"]
-    if "what_if_forecast_name" in value:
-        out["WhatIfForecastName"] = value["what_if_forecast_name"]
-    if "what_if_analysis_arn" in value:
-        out["WhatIfAnalysisArn"] = value["what_if_analysis_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WhatIfForecastSummary:
     out: WhatIfForecastSummary = {}  # type: ignore[typeddict-item]
     if data.get("WhatIfForecastArn") is not None:

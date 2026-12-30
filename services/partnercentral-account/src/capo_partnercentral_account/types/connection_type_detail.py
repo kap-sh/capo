@@ -35,44 +35,6 @@ class ConnectionTypeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectionTypeDetail) -> dict:
-    out: dict = {}
-    import capo_partnercentral_account.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    out["InviterEmail"] = value["inviter_email"]
-    out["InviterName"] = value["inviter_name"]
-    import capo_partnercentral_account.types.connection_type_status
-
-    out["Status"] = (
-        capo_partnercentral_account.types.connection_type_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "canceled_at" in value:
-        import capo_partnercentral_account.types.date_time
-
-        out["CanceledAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-                value["canceled_at"]
-            )
-        )
-    if "canceled_by" in value:
-        out["CanceledBy"] = value["canceled_by"]
-    import capo_partnercentral_account.types.participant
-
-    out["OtherParticipant"] = (
-        capo_partnercentral_account.types.participant.serialize_aws_json_1_0(
-            value["other_participant"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConnectionTypeDetail:
     out: ConnectionTypeDetail = {}  # type: ignore[typeddict-item]
     if data.get("CreatedAt") is not None:

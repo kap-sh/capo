@@ -17,19 +17,6 @@ class ListChildrenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListChildrenResponse) -> dict:
-    out: dict = {}
-    if "children" in value:
-        import capo_organizations.types.children
-
-        out["Children"] = capo_organizations.types.children.serialize_aws_json_1_1(
-            value["children"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListChildrenResponse:
     out: ListChildrenResponse = {}  # type: ignore[typeddict-item]
     if data.get("Children") is not None:

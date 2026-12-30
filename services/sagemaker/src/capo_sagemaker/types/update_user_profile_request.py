@@ -35,20 +35,3 @@ def serialize_aws_json_1_1(value: UpdateUserProfileRequest) -> dict:
             value["user_settings"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateUserProfileRequest:
-    out: UpdateUserProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    if data.get("UserProfileName") is not None:
-        out["user_profile_name"] = data["UserProfileName"]
-    if data.get("UserSettings") is not None:
-        import capo_sagemaker.types.user_settings
-
-        out["user_settings"] = (
-            capo_sagemaker.types.user_settings.deserialize_aws_json_1_1(
-                data["UserSettings"]
-            )
-        )
-    return out

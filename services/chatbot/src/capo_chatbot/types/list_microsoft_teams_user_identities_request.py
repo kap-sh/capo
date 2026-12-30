@@ -31,14 +31,3 @@ def serialize_json(value: ListMicrosoftTeamsUserIdentitiesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListMicrosoftTeamsUserIdentitiesRequest:
-    out: ListMicrosoftTeamsUserIdentitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChatConfigurationArn") is not None:
-        out["chat_configuration_arn"] = data["ChatConfigurationArn"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

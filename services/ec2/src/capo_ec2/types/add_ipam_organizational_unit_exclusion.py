@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.string
 
@@ -27,13 +25,3 @@ def serialize_ec2_query(
                 str(value["organizations_entity_path"]),
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> AddIpamOrganizationalUnitExclusion:
-    out: AddIpamOrganizationalUnitExclusion = {}  # type: ignore[typeddict-item]
-    child_organizations_entity_path = el.find("OrganizationsEntityPath")
-    if child_organizations_entity_path is not None:
-        out["organizations_entity_path"] = str(
-            child_organizations_entity_path.text or ""
-        )
-    return out

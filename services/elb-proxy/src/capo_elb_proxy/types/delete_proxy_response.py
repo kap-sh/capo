@@ -20,19 +20,6 @@ class DeleteProxyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteProxyResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "status" in value:
-        import capo_elb_proxy.types.proxy_status
-
-        out["status"] = capo_elb_proxy.types.proxy_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteProxyResponse:
     out: DeleteProxyResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

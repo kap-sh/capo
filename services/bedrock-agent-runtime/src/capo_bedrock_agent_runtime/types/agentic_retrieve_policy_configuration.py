@@ -27,16 +27,3 @@ def serialize_json(value: AgenticRetrievePolicyConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AgenticRetrievePolicyConfiguration:
-    out: AgenticRetrievePolicyConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("bedrockGuardrailConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_bedrock_guardrail_configuration
-
-        out["bedrock_guardrail_configuration"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_bedrock_guardrail_configuration.deserialize_json(
-                data["bedrockGuardrailConfiguration"]
-            )
-        )
-    return out

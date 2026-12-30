@@ -17,21 +17,6 @@ class Relationship(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Relationship) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_textract.types.relationship_type
-
-        out["Type"] = capo_textract.types.relationship_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "ids" in value:
-        import capo_textract.types.id_list
-
-        out["Ids"] = capo_textract.types.id_list.serialize_aws_json_1_1(value["ids"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Relationship:
     out: Relationship = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -48,21 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> Relationship:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Relationship) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_textract.types.relationship_type
-
-        out["Type"] = capo_textract.types.relationship_type.serialize_cbor(
-            value["type"]
-        )
-    if "ids" in value:
-        import capo_textract.types.id_list
-
-        out["Ids"] = capo_textract.types.id_list.serialize_cbor(value["ids"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> Relationship:
     out: Relationship = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

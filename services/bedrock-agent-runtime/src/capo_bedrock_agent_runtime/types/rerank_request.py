@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.next_token
     import capo_bedrock_agent_runtime.types.rerank_queries_list
@@ -50,43 +48,6 @@ def serialize_json(value: RerankRequest) -> dict:
     )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> RerankRequest:
-    out: RerankRequest = {}  # type: ignore[typeddict-item]
-    if data.get("queries") is not None:
-        import capo_bedrock_agent_runtime.types.rerank_queries_list
-
-        out["queries"] = (
-            capo_bedrock_agent_runtime.types.rerank_queries_list.deserialize_json(
-                data["queries"]
-            )
-        )
-    else:
-        out["queries"] = []
-    if data.get("sources") is not None:
-        import capo_bedrock_agent_runtime.types.rerank_sources_list
-
-        out["sources"] = (
-            capo_bedrock_agent_runtime.types.rerank_sources_list.deserialize_json(
-                data["sources"]
-            )
-        )
-    else:
-        out["sources"] = []
-    if data.get("rerankingConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.reranking_configuration
-
-        out["reranking_configuration"] = (
-            capo_bedrock_agent_runtime.types.reranking_configuration.deserialize_json(
-                data["rerankingConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("RerankRequest.reranking_configuration required")
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out
 
 

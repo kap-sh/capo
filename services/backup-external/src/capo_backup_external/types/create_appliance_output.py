@@ -29,31 +29,6 @@ class CreateApplianceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplianceOutput) -> dict:
-    out: dict = {}
-    out["ApplianceArn"] = value["appliance_arn"]
-    import capo_backup_external.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_backup_external.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "image" in value:
-        out["Image"] = value["image"]
-    if "aws_ova_image_root_certificate_download_url" in value:
-        out["AwsOvaImageRootCertificateDownloadUrl"] = value[
-            "aws_ova_image_root_certificate_download_url"
-        ]
-    out["ActivationToken"] = value["activation_token"]
-    import capo_backup_external.types._prelude.timestamp
-
-    out["ActivationTokenExpiresAt"] = (
-        capo_backup_external.types._prelude.timestamp.serialize_json(
-            value["activation_token_expires_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateApplianceOutput:
     out: CreateApplianceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:

@@ -58,62 +58,6 @@ class GetMicrovmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMicrovmResponse) -> dict:
-    out: dict = {}
-    out["microvmId"] = value["microvm_id"]
-    import capo_lambda_microvms.types.microvm_state
-
-    out["state"] = capo_lambda_microvms.types.microvm_state.serialize_json(
-        value["state"]
-    )
-    out["endpoint"] = value["endpoint"]
-    out["imageArn"] = value["image_arn"]
-    out["imageVersion"] = value["image_version"]
-    if "execution_role_arn" in value:
-        out["executionRoleArn"] = value["execution_role_arn"]
-    if "idle_policy" in value:
-        import capo_lambda_microvms.types.idle_policy
-
-        out["idlePolicy"] = capo_lambda_microvms.types.idle_policy.serialize_json(
-            value["idle_policy"]
-        )
-    out["maximumDurationInSeconds"] = value["maximum_duration_in_seconds"]
-    import capo_lambda_microvms.types._prelude.timestamp
-
-    out["startedAt"] = capo_lambda_microvms.types._prelude.timestamp.serialize_json(
-        value["started_at"]
-    )
-    if "terminated_at" in value:
-        import capo_lambda_microvms.types._prelude.timestamp
-
-        out["terminatedAt"] = (
-            capo_lambda_microvms.types._prelude.timestamp.serialize_json(
-                value["terminated_at"]
-            )
-        )
-    if "state_reason" in value:
-        out["stateReason"] = value["state_reason"]
-    if "kms_key_identifier" in value:
-        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
-    if "ingress_network_connectors" in value:
-        import capo_lambda_microvms.types.network_connector_list
-
-        out["ingressNetworkConnectors"] = (
-            capo_lambda_microvms.types.network_connector_list.serialize_json(
-                value["ingress_network_connectors"]
-            )
-        )
-    if "egress_network_connectors" in value:
-        import capo_lambda_microvms.types.network_connector_list
-
-        out["egressNetworkConnectors"] = (
-            capo_lambda_microvms.types.network_connector_list.serialize_json(
-                value["egress_network_connectors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMicrovmResponse:
     out: GetMicrovmResponse = {}  # type: ignore[typeddict-item]
     if data.get("microvmId") is not None:

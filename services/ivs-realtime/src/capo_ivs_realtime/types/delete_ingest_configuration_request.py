@@ -23,14 +23,3 @@ def serialize_json(value: DeleteIngestConfigurationRequest) -> dict:
     if "force" in value:
         out["force"] = value["force"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteIngestConfigurationRequest:
-    out: DeleteIngestConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    return out

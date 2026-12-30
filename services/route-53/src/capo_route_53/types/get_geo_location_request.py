@@ -30,17 +30,3 @@ class GetGeoLocationRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: GetGeoLocationRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetGeoLocationRequest:
-    out: GetGeoLocationRequest = {}  # type: ignore[typeddict-item]
-    child_continent_code = el.find("ContinentCode")
-    if child_continent_code is not None:
-        out["continent_code"] = str(child_continent_code.text or "")
-    child_country_code = el.find("CountryCode")
-    if child_country_code is not None:
-        out["country_code"] = str(child_country_code.text or "")
-    child_subdivision_code = el.find("SubdivisionCode")
-    if child_subdivision_code is not None:
-        out["subdivision_code"] = str(child_subdivision_code.text or "")
-    return out

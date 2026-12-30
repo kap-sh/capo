@@ -44,26 +44,3 @@ def serialize_json(value: CreateProductRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateProductRequest:
-    out: CreateProductRequest = {}  # type: ignore[typeddict-item]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_apiportal.types.tags
-
-        out["tags"] = capo_apiportal.types.tags.deserialize_json(data["tags"])
-    if data.get("apiSelectionConfiguration") is not None:
-        import capo_apiportal.types.api_selection_configuration
-
-        out["api_selection_configuration"] = (
-            capo_apiportal.types.api_selection_configuration.deserialize_json(
-                data["apiSelectionConfiguration"]
-            )
-        )
-    return out

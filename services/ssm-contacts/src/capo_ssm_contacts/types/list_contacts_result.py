@@ -17,19 +17,6 @@ class ListContactsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListContactsResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "contacts" in value:
-        import capo_ssm_contacts.types.contacts_list
-
-        out["Contacts"] = capo_ssm_contacts.types.contacts_list.serialize_aws_json_1_1(
-            value["contacts"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListContactsResult:
     out: ListContactsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

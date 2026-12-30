@@ -40,34 +40,6 @@ class GetQueueEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueueEnvironmentResponse) -> dict:
-    out: dict = {}
-    out["queueEnvironmentId"] = value["queue_environment_id"]
-    out["name"] = value["name"]
-    out["priority"] = value["priority"]
-    import capo_deadline.types.environment_template_type
-
-    out["templateType"] = capo_deadline.types.environment_template_type.serialize_json(
-        value["template_type"]
-    )
-    out["template"] = value["template"]
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetQueueEnvironmentResponse:
     out: GetQueueEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("queueEnvironmentId") is not None:

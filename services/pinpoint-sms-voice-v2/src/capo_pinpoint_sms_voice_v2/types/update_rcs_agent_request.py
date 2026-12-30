@@ -85,38 +85,3 @@ def serialize_aws_json_1_0(value: UpdateRcsAgentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateRcsAgentRequest:
-    out: UpdateRcsAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RcsAgentId") is not None:
-        out["rcs_agent_id"] = data["RcsAgentId"]
-    else:
-        out["rcs_agent_id"] = ""
-    if data.get("DeletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["DeletionProtectionEnabled"]
-    if data.get("OptOutListName") is not None:
-        out["opt_out_list_name"] = data["OptOutListName"]
-    if data.get("SelfManagedOptOutsEnabled") is not None:
-        out["self_managed_opt_outs_enabled"] = data["SelfManagedOptOutsEnabled"]
-    if data.get("TwoWayChannelArn") is not None:
-        out["two_way_channel_arn"] = data["TwoWayChannelArn"]
-    if data.get("TwoWayChannelRole") is not None:
-        out["two_way_channel_role"] = data["TwoWayChannelRole"]
-    if data.get("TwoWayEnabled") is not None:
-        out["two_way_enabled"] = data["TwoWayEnabled"]
-    if data.get("TwoWayMediaS3BucketName") is not None:
-        out["two_way_media_s3_bucket_name"] = data["TwoWayMediaS3BucketName"]
-    if data.get("TwoWayMediaS3KeyPrefix") is not None:
-        out["two_way_media_s3_key_prefix"] = data["TwoWayMediaS3KeyPrefix"]
-    if data.get("TwoWayMediaS3Role") is not None:
-        out["two_way_media_s3_role"] = data["TwoWayMediaS3Role"]
-    if data.get("TwoWayRcsEventsEnabled") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_event_type_list
-
-        out["two_way_rcs_events_enabled"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_event_type_list.deserialize_aws_json_1_0(
-                data["TwoWayRcsEventsEnabled"]
-            )
-        )
-    return out

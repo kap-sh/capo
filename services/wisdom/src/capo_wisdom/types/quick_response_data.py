@@ -68,52 +68,6 @@ class QuickResponseData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickResponseData) -> dict:
-    out: dict = {}
-    out["quickResponseArn"] = value["quick_response_arn"]
-    out["quickResponseId"] = value["quick_response_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["name"] = value["name"]
-    out["contentType"] = value["content_type"]
-    out["status"] = value["status"]
-    out["createdTime"] = value["created_time"].timestamp()
-    out["lastModifiedTime"] = value["last_modified_time"].timestamp()
-    if "contents" in value:
-        import capo_wisdom.types.quick_response_contents
-
-        out["contents"] = capo_wisdom.types.quick_response_contents.serialize_json(
-            value["contents"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "grouping_configuration" in value:
-        import capo_wisdom.types.grouping_configuration
-
-        out["groupingConfiguration"] = (
-            capo_wisdom.types.grouping_configuration.serialize_json(
-                value["grouping_configuration"]
-            )
-        )
-    if "shortcut_key" in value:
-        out["shortcutKey"] = value["shortcut_key"]
-    if "last_modified_by" in value:
-        out["lastModifiedBy"] = value["last_modified_by"]
-    if "is_active" in value:
-        out["isActive"] = value["is_active"]
-    if "channels" in value:
-        import capo_wisdom.types.channels
-
-        out["channels"] = capo_wisdom.types.channels.serialize_json(value["channels"])
-    if "language" in value:
-        out["language"] = value["language"]
-    if "tags" in value:
-        import capo_wisdom.types.tags
-
-        out["tags"] = capo_wisdom.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> QuickResponseData:
     out: QuickResponseData = {}  # type: ignore[typeddict-item]
     if data.get("quickResponseArn") is not None:

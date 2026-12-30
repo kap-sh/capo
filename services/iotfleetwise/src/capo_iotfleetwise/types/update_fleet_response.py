@@ -17,15 +17,6 @@ class UpdateFleetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateFleetResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateFleetResponse:
     out: UpdateFleetResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

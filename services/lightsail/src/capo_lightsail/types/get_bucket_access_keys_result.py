@@ -14,17 +14,6 @@ class GetBucketAccessKeysResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBucketAccessKeysResult) -> dict:
-    out: dict = {}
-    if "access_keys" in value:
-        import capo_lightsail.types.access_key_list
-
-        out["accessKeys"] = capo_lightsail.types.access_key_list.serialize_aws_json_1_1(
-            value["access_keys"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBucketAccessKeysResult:
     out: GetBucketAccessKeysResult = {}  # type: ignore[typeddict-item]
     if data.get("accessKeys") is not None:

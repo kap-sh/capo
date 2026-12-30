@@ -25,16 +25,3 @@ def serialize_json(value: TopicFilter) -> dict:
         "use_default_if_preference_unavailable", False
     )
     return out
-
-
-def deserialize_json(data: dict) -> TopicFilter:
-    out: TopicFilter = {}  # type: ignore[typeddict-item]
-    if data.get("TopicName") is not None:
-        out["topic_name"] = data["TopicName"]
-    if data.get("UseDefaultIfPreferenceUnavailable") is not None:
-        out["use_default_if_preference_unavailable"] = data[
-            "UseDefaultIfPreferenceUnavailable"
-        ]
-    else:
-        out["use_default_if_preference_unavailable"] = False
-    return out

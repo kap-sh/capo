@@ -12,9 +12,5 @@ tgwStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: tgwStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> tgwStatus:
     return cast(tgwStatus, data)

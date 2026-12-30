@@ -27,32 +27,10 @@ def serialize_aws_json_1_1(value: CreateBlueprintVersionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateBlueprintVersionRequest:
-    out: CreateBlueprintVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BlueprintArn") is not None:
-        out["blueprint_arn"] = data["BlueprintArn"]
-    else:
-        out["blueprint_arn"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateBlueprintVersionRequest) -> dict:
     out: dict = {}
     out["BlueprintArn"] = value["blueprint_arn"]
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateBlueprintVersionRequest:
-    out: CreateBlueprintVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BlueprintArn") is not None:
-        out["blueprint_arn"] = data["BlueprintArn"]
-    else:
-        out["blueprint_arn"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
     return out

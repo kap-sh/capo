@@ -40,24 +40,3 @@ def serialize_json(value: CreateTieringInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateTieringInput:
-    out: CreateTieringInput = {}  # type: ignore[typeddict-item]
-    if data.get("FreeTier") is not None:
-        import capo_billingconductor.types.create_free_tier_config
-
-        out["free_tier"] = (
-            capo_billingconductor.types.create_free_tier_config.deserialize_json(
-                data["FreeTier"]
-            )
-        )
-    if data.get("CustomTiers") is not None:
-        import capo_billingconductor.types.custom_tiers_list
-
-        out["custom_tiers"] = (
-            capo_billingconductor.types.custom_tiers_list.deserialize_json(
-                data["CustomTiers"]
-            )
-        )
-    return out

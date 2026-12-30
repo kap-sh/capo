@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: ReleaseFileSystemNfsV3LocksRequest) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReleaseFileSystemNfsV3LocksRequest:
-    out: ReleaseFileSystemNfsV3LocksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

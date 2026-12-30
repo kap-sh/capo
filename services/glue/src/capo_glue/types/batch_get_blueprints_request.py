@@ -33,22 +33,3 @@ def serialize_aws_json_1_1(value: BatchGetBlueprintsRequest) -> dict:
     if "include_parameter_spec" in value:
         out["IncludeParameterSpec"] = value["include_parameter_spec"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetBlueprintsRequest:
-    out: BatchGetBlueprintsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_glue.types.batch_get_blueprint_names
-
-        out["names"] = (
-            capo_glue.types.batch_get_blueprint_names.deserialize_aws_json_1_1(
-                data["Names"]
-            )
-        )
-    else:
-        out["names"] = []
-    if data.get("IncludeBlueprint") is not None:
-        out["include_blueprint"] = data["IncludeBlueprint"]
-    if data.get("IncludeParameterSpec") is not None:
-        out["include_parameter_spec"] = data["IncludeParameterSpec"]
-    return out

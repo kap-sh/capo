@@ -26,9 +26,5 @@ AttachmentErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AttachmentErrorCode:
     return cast(AttachmentErrorCode, data)

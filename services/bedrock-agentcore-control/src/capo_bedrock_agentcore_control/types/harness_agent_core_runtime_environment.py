@@ -30,36 +30,6 @@ class HarnessAgentCoreRuntimeEnvironment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessAgentCoreRuntimeEnvironment) -> dict:
-    out: dict = {}
-    out["agentRuntimeArn"] = value["agent_runtime_arn"]
-    out["agentRuntimeName"] = value["agent_runtime_name"]
-    out["agentRuntimeId"] = value["agent_runtime_id"]
-    import capo_bedrock_agentcore_control.types.lifecycle_configuration
-
-    out["lifecycleConfiguration"] = (
-        capo_bedrock_agentcore_control.types.lifecycle_configuration.serialize_json(
-            value["lifecycle_configuration"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.network_configuration
-
-    out["networkConfiguration"] = (
-        capo_bedrock_agentcore_control.types.network_configuration.serialize_json(
-            value["network_configuration"]
-        )
-    )
-    if "filesystem_configurations" in value:
-        import capo_bedrock_agentcore_control.types.filesystem_configurations
-
-        out["filesystemConfigurations"] = (
-            capo_bedrock_agentcore_control.types.filesystem_configurations.serialize_json(
-                value["filesystem_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessAgentCoreRuntimeEnvironment:
     out: HarnessAgentCoreRuntimeEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("agentRuntimeArn") is not None:

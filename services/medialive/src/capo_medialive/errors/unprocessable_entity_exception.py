@@ -22,21 +22,6 @@ class UnprocessableEntityException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessableEntityException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "validation_errors" in value:
-        import capo_medialive.types.__list_of_validation_error
-
-        out["validationErrors"] = (
-            capo_medialive.types.__list_of_validation_error.serialize_json(
-                value["validation_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessableEntityException_:
     out: UnprocessableEntityException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

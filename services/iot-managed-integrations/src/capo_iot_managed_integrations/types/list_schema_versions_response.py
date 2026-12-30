@@ -19,21 +19,6 @@ class ListSchemaVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSchemaVersionsResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_iot_managed_integrations.types.schema_version_list
-
-        out["Items"] = (
-            capo_iot_managed_integrations.types.schema_version_list.serialize_json(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSchemaVersionsResponse:
     out: ListSchemaVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

@@ -16,19 +16,6 @@ class DescribeDeviceEc2Output(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDeviceEc2Output) -> dict:
-    out: dict = {}
-    if "instances" in value:
-        import capo_snow_device_management.types.instance_summary_list
-
-        out["instances"] = (
-            capo_snow_device_management.types.instance_summary_list.serialize_json(
-                value["instances"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDeviceEc2Output:
     out: DescribeDeviceEc2Output = {}  # type: ignore[typeddict-item]
     if data.get("instances") is not None:

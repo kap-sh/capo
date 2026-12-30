@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(value: SpellCorrectionConfiguration) -> dict:
         "include_query_spell_check_suggestions", False
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SpellCorrectionConfiguration:
-    out: SpellCorrectionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("IncludeQuerySpellCheckSuggestions") is not None:
-        out["include_query_spell_check_suggestions"] = data[
-            "IncludeQuerySpellCheckSuggestions"
-        ]
-    else:
-        out["include_query_spell_check_suggestions"] = False
-    return out

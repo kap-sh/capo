@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetParameterRequest) -> dict:
     if "with_decryption" in value:
         out["WithDecryption"] = value["with_decryption"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetParameterRequest:
-    out: GetParameterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("WithDecryption") is not None:
-        out["with_decryption"] = data["WithDecryption"]
-    return out

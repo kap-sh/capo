@@ -11,15 +11,6 @@ class MetricSignalOnset(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricSignalOnset) -> dict:
-    out: dict = {}
-    if "first_value" in value:
-        out["firstValue"] = value["first_value"]
-    if "absent_minutes" in value:
-        out["absentMinutes"] = value["absent_minutes"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MetricSignalOnset:
     out: MetricSignalOnset = {}  # type: ignore[typeddict-item]
     if data.get("firstValue") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cloudwatchomni#TruncatedField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """A turn field that was truncated."""
 TruncatedField: TypeAlias = Literal[
@@ -12,7 +12,3 @@ TruncatedField: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TruncatedField) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> TruncatedField:
-    return cast(TruncatedField, data)

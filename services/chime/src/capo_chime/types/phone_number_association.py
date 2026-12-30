@@ -24,25 +24,6 @@ class PhoneNumberAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberAssociation) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "name" in value:
-        import capo_chime.types.phone_number_association_name
-
-        out["Name"] = capo_chime.types.phone_number_association_name.serialize_json(
-            value["name"]
-        )
-    if "associated_timestamp" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["AssociatedTimestamp"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["associated_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PhoneNumberAssociation:
     out: PhoneNumberAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

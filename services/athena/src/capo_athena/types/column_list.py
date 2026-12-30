@@ -9,15 +9,6 @@ ColumnList: TypeAlias = list["capo_athena.types.column.Column"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnList) -> list:
-    import capo_athena.types.column
-
-    out: list = []
-    for item in value:
-        out.append(capo_athena.types.column.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ColumnList:
     import capo_athena.types.column
 

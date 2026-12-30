@@ -17,15 +17,6 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
-    out: dict = {}
-    if "logging_role" in value:
-        out["LoggingRole"] = value["logging_role"]
-    if "log_group_name" in value:
-        out["LogGroupName"] = value["log_group_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LoggingRole") is not None:

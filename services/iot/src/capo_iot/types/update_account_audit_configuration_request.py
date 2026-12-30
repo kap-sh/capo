@@ -45,26 +45,3 @@ def serialize_json(value: UpdateAccountAuditConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAccountAuditConfigurationRequest:
-    out: UpdateAccountAuditConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("auditNotificationTargetConfigurations") is not None:
-        import capo_iot.types.audit_notification_target_configurations
-
-        out["audit_notification_target_configurations"] = (
-            capo_iot.types.audit_notification_target_configurations.deserialize_json(
-                data["auditNotificationTargetConfigurations"]
-            )
-        )
-    if data.get("auditCheckConfigurations") is not None:
-        import capo_iot.types.audit_check_configurations
-
-        out["audit_check_configurations"] = (
-            capo_iot.types.audit_check_configurations.deserialize_json(
-                data["auditCheckConfigurations"]
-            )
-        )
-    return out

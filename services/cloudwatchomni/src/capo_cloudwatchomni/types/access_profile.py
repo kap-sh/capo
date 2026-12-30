@@ -38,41 +38,6 @@ class AccessProfile(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessProfile) -> dict:
-    out: dict = {}
-    out["profileId"] = value["profile_id"]
-    out["spaceId"] = value["space_id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "assume_status" in value:
-        import capo_cloudwatchomni.types.assume_status
-
-        out["assumeStatus"] = capo_cloudwatchomni.types.assume_status.serialize_cbor(
-            value["assume_status"]
-        )
-    if "profile_type" in value:
-        import capo_cloudwatchomni.types.access_profile_type
-
-        out["profileType"] = (
-            capo_cloudwatchomni.types.access_profile_type.serialize_cbor(
-                value["profile_type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccessProfile:
     out: AccessProfile = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:

@@ -11,7 +11,3 @@ TargetTagsFilterList: TypeAlias = list["capo_dlm.types.tag_filter.TagFilter"]
 # --- restJson1 ser/de ---
 def serialize_json(value: TargetTagsFilterList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> TargetTagsFilterList:
-    return [item for item in data if item is not None]

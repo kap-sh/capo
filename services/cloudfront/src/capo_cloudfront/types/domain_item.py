@@ -26,18 +26,3 @@ def serialize_xml(value: DomainItem, parent: Element, tag: str) -> None:
         import capo_cloudfront.types.serve_on
 
         capo_cloudfront.types.serve_on.serialize_xml(value["serve_on"], el, "ServeOn")
-
-
-def deserialize_xml(el: Element) -> DomainItem:
-    out: DomainItem = {}  # type: ignore[typeddict-item]
-    child_domain = el.find("Domain")
-    if child_domain is not None:
-        out["domain"] = str(child_domain.text or "")
-    else:
-        out["domain"] = ""
-    child_serve_on = el.find("ServeOn")
-    if child_serve_on is not None:
-        import capo_cloudfront.types.serve_on
-
-        out["serve_on"] = capo_cloudfront.types.serve_on.deserialize_xml(child_serve_on)
-    return out

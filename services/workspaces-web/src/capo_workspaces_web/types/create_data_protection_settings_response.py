@@ -14,12 +14,6 @@ class CreateDataProtectionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataProtectionSettingsResponse) -> dict:
-    out: dict = {}
-    out["dataProtectionSettingsArn"] = value["data_protection_settings_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDataProtectionSettingsResponse:
     out: CreateDataProtectionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataProtectionSettingsArn") is not None:

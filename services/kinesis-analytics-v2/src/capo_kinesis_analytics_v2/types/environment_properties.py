@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: EnvironmentProperties) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EnvironmentProperties:
-    out: EnvironmentProperties = {}  # type: ignore[typeddict-item]
-    if data.get("PropertyGroups") is not None:
-        import capo_kinesis_analytics_v2.types.property_groups
-
-        out["property_groups"] = (
-            capo_kinesis_analytics_v2.types.property_groups.deserialize_aws_json_1_1(
-                data["PropertyGroups"]
-            )
-        )
-    else:
-        out["property_groups"] = []
-    return out

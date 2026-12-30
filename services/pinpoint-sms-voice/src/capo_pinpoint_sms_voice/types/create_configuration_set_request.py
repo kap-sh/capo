@@ -21,10 +21,3 @@ def serialize_json(value: CreateConfigurationSetRequest) -> dict:
     if "configuration_set_name" in value:
         out["ConfigurationSetName"] = value["configuration_set_name"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateConfigurationSetRequest:
-    out: CreateConfigurationSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    return out

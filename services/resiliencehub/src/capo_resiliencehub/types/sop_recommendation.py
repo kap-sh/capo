@@ -41,40 +41,6 @@ class SopRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SopRecommendation) -> dict:
-    out: dict = {}
-    import capo_resiliencehub.types.sop_service_type
-
-    out["serviceType"] = capo_resiliencehub.types.sop_service_type.serialize_json(
-        value["service_type"]
-    )
-    if "app_component_name" in value:
-        out["appComponentName"] = value["app_component_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["recommendationId"] = value["recommendation_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "items" in value:
-        import capo_resiliencehub.types.recommendation_item_list
-
-        out["items"] = capo_resiliencehub.types.recommendation_item_list.serialize_json(
-            value["items"]
-        )
-    out["referenceId"] = value["reference_id"]
-    if "prerequisite" in value:
-        out["prerequisite"] = value["prerequisite"]
-    if "recommendation_status" in value:
-        import capo_resiliencehub.types.recommendation_status
-
-        out["recommendationStatus"] = (
-            capo_resiliencehub.types.recommendation_status.serialize_json(
-                value["recommendation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SopRecommendation:
     out: SopRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("serviceType") is not None:

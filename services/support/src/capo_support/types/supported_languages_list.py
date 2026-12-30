@@ -11,15 +11,6 @@ SupportedLanguagesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SupportedLanguagesList) -> list:
-    import capo_support.types.supported_language
-
-    out: list = []
-    for item in value:
-        out.append(capo_support.types.supported_language.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SupportedLanguagesList:
     import capo_support.types.supported_language
 

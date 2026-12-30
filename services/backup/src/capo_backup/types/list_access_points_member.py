@@ -45,38 +45,6 @@ class ListAccessPointsMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessPointsMember) -> dict:
-    out: dict = {}
-    out["AccessPointArn"] = value["access_point_arn"]
-    import capo_backup.types.access_point_metadata_map
-
-    out["AccessPointMetadata"] = (
-        capo_backup.types.access_point_metadata_map.serialize_json(
-            value["access_point_metadata"]
-        )
-    )
-    if "backup_vault_arn" in value:
-        out["BackupVaultArn"] = value["backup_vault_arn"]
-    out["BackupVaultName"] = value["backup_vault_name"]
-    import capo_backup.types._prelude.timestamp
-
-    out["CreationTime"] = capo_backup.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    out["Name"] = value["name"]
-    out["RecoveryPointArn"] = value["recovery_point_arn"]
-    out["ResourceArn"] = value["resource_arn"]
-    out["ResourceType"] = value["resource_type"]
-    import capo_backup.types.access_point_status
-
-    out["Status"] = capo_backup.types.access_point_status.serialize_json(
-        value["status"]
-    )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccessPointsMember:
     out: ListAccessPointsMember = {}  # type: ignore[typeddict-item]
     if data.get("AccessPointArn") is not None:

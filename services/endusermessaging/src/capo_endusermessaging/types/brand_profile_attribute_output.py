@@ -22,21 +22,6 @@ class BrandProfileAttributeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandProfileAttributeOutput) -> dict:
-    out: dict = {}
-    out["attributeName"] = value["attribute_name"]
-    import capo_endusermessaging.types.brand_profile_attribute_type
-
-    out["attributeType"] = (
-        capo_endusermessaging.types.brand_profile_attribute_type.serialize_json(
-            value["attribute_type"]
-        )
-    )
-    if "media_download_url" in value:
-        out["mediaDownloadUrl"] = value["media_download_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> BrandProfileAttributeOutput:
     out: BrandProfileAttributeOutput = {}  # type: ignore[typeddict-item]
     if data.get("attributeName") is not None:

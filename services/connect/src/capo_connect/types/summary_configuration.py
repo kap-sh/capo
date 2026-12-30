@@ -22,16 +22,3 @@ def serialize_json(value: SummaryConfiguration) -> dict:
         value["summary_modes"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SummaryConfiguration:
-    out: SummaryConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SummaryModes") is not None:
-        import capo_connect.types.summary_modes
-
-        out["summary_modes"] = capo_connect.types.summary_modes.deserialize_json(
-            data["SummaryModes"]
-        )
-    else:
-        out["summary_modes"] = []
-    return out

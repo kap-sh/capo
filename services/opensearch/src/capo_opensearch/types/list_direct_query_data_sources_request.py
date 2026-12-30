@@ -16,10 +16,3 @@ class ListDirectQueryDataSourcesRequest(TypedDict, closed=True):
 def serialize_json(value: ListDirectQueryDataSourcesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDirectQueryDataSourcesRequest:
-    out: ListDirectQueryDataSourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

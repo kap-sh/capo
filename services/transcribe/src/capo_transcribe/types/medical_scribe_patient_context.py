@@ -25,17 +25,6 @@ def serialize_aws_json_1_1(value: MedicalScribePatientContext) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MedicalScribePatientContext:
-    out: MedicalScribePatientContext = {}  # type: ignore[typeddict-item]
-    if data.get("Pronouns") is not None:
-        import capo_transcribe.types.pronouns
-
-        out["pronouns"] = capo_transcribe.types.pronouns.deserialize_aws_json_1_1(
-            data["Pronouns"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: MedicalScribePatientContext) -> dict:
     out: dict = {}
@@ -44,17 +33,6 @@ def serialize_cbor(value: MedicalScribePatientContext) -> dict:
 
         out["Pronouns"] = capo_transcribe.types.pronouns.serialize_cbor(
             value["pronouns"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> MedicalScribePatientContext:
-    out: MedicalScribePatientContext = {}  # type: ignore[typeddict-item]
-    if data.get("Pronouns") is not None:
-        import capo_transcribe.types.pronouns
-
-        out["pronouns"] = capo_transcribe.types.pronouns.deserialize_cbor(
-            data["Pronouns"]
         )
     return out
 

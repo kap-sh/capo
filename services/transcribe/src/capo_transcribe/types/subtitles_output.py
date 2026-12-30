@@ -24,27 +24,6 @@ class SubtitlesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubtitlesOutput) -> dict:
-    out: dict = {}
-    if "formats" in value:
-        import capo_transcribe.types.subtitle_formats
-
-        out["Formats"] = capo_transcribe.types.subtitle_formats.serialize_aws_json_1_1(
-            value["formats"]
-        )
-    if "subtitle_file_uris" in value:
-        import capo_transcribe.types.subtitle_file_uris
-
-        out["SubtitleFileUris"] = (
-            capo_transcribe.types.subtitle_file_uris.serialize_aws_json_1_1(
-                value["subtitle_file_uris"]
-            )
-        )
-    if "output_start_index" in value:
-        out["OutputStartIndex"] = value["output_start_index"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubtitlesOutput:
     out: SubtitlesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Formats") is not None:
@@ -69,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> SubtitlesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubtitlesOutput) -> dict:
-    out: dict = {}
-    if "formats" in value:
-        import capo_transcribe.types.subtitle_formats
-
-        out["Formats"] = capo_transcribe.types.subtitle_formats.serialize_cbor(
-            value["formats"]
-        )
-    if "subtitle_file_uris" in value:
-        import capo_transcribe.types.subtitle_file_uris
-
-        out["SubtitleFileUris"] = (
-            capo_transcribe.types.subtitle_file_uris.serialize_cbor(
-                value["subtitle_file_uris"]
-            )
-        )
-    if "output_start_index" in value:
-        out["OutputStartIndex"] = value["output_start_index"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SubtitlesOutput:
     out: SubtitlesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Formats") is not None:

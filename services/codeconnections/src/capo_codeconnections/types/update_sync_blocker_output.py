@@ -23,19 +23,6 @@ class UpdateSyncBlockerOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSyncBlockerOutput) -> dict:
-    out: dict = {}
-    out["ResourceName"] = value["resource_name"]
-    if "parent_resource_name" in value:
-        out["ParentResourceName"] = value["parent_resource_name"]
-    import capo_codeconnections.types.sync_blocker
-
-    out["SyncBlocker"] = capo_codeconnections.types.sync_blocker.serialize_aws_json_1_0(
-        value["sync_blocker"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateSyncBlockerOutput:
     out: UpdateSyncBlockerOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceName") is not None:
@@ -58,19 +45,6 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateSyncBlockerOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSyncBlockerOutput) -> dict:
-    out: dict = {}
-    out["ResourceName"] = value["resource_name"]
-    if "parent_resource_name" in value:
-        out["ParentResourceName"] = value["parent_resource_name"]
-    import capo_codeconnections.types.sync_blocker
-
-    out["SyncBlocker"] = capo_codeconnections.types.sync_blocker.serialize_cbor(
-        value["sync_blocker"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateSyncBlockerOutput:
     out: UpdateSyncBlockerOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceName") is not None:

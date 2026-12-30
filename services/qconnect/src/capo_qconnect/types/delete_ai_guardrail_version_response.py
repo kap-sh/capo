@@ -8,11 +8,6 @@ class DeleteAIGuardrailVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAIGuardrailVersionResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAIGuardrailVersionResponse:
     out: DeleteAIGuardrailVersionResponse = {}  # type: ignore[typeddict-item]
     return out

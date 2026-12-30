@@ -11,15 +11,6 @@ MetricMetadataList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricMetadataList) -> list:
-    import capo_cloudwatchomni.types.metric_metadata
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.metric_metadata.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> MetricMetadataList:
     import capo_cloudwatchomni.types.metric_metadata
 

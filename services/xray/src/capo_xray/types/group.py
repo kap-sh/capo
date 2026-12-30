@@ -23,25 +23,6 @@ class Group(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Group) -> dict:
-    out: dict = {}
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    if "group_arn" in value:
-        out["GroupARN"] = value["group_arn"]
-    if "filter_expression" in value:
-        out["FilterExpression"] = value["filter_expression"]
-    if "insights_configuration" in value:
-        import capo_xray.types.insights_configuration
-
-        out["InsightsConfiguration"] = (
-            capo_xray.types.insights_configuration.serialize_json(
-                value["insights_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:

@@ -21,15 +21,6 @@ class SubChannelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubChannelSummary) -> dict:
-    out: dict = {}
-    if "sub_channel_id" in value:
-        out["SubChannelId"] = value["sub_channel_id"]
-    if "membership_count" in value:
-        out["MembershipCount"] = value["membership_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SubChannelSummary:
     out: SubChannelSummary = {}  # type: ignore[typeddict-item]
     if data.get("SubChannelId") is not None:

@@ -14,15 +14,6 @@ class GetVoiceConnectorProxyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVoiceConnectorProxyResponse) -> dict:
-    out: dict = {}
-    if "proxy" in value:
-        import capo_chime_sdk_voice.types.proxy
-
-        out["Proxy"] = capo_chime_sdk_voice.types.proxy.serialize_json(value["proxy"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetVoiceConnectorProxyResponse:
     out: GetVoiceConnectorProxyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Proxy") is not None:

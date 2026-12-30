@@ -17,13 +17,6 @@ class ImageLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageLocation) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImageLocation:
     out: ImageLocation = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -19,20 +19,6 @@ class DescribeBranchesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeBranchesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "branches" in value:
-        import capo_rds.types.branch_list
-
-        capo_rds.types.branch_list.serialize_query(
-            value["branches"], pairs, f"{key_prefix}Branches"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeBranchesResponse:
     out: DescribeBranchesResponse = {}  # type: ignore[typeddict-item]
     child_branches = el.find("Branches")

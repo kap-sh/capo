@@ -36,21 +36,6 @@ def serialize_aws_json_1_0(value: StartVerificationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StartVerificationRequest:
-    out: StartVerificationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("VerificationDetails") is not None:
-        import capo_partnercentral_account.types.verification_details
-
-        out["verification_details"] = (
-            capo_partnercentral_account.types.verification_details.deserialize_aws_json_1_0(
-                data["VerificationDetails"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StartVerificationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "verification_details" in value:

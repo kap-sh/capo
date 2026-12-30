@@ -31,31 +31,6 @@ class ImportTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportTaskSummary) -> dict:
-    out: dict = {}
-    if "graph_id" in value:
-        out["graphId"] = value["graph_id"]
-    out["taskId"] = value["task_id"]
-    out["source"] = value["source"]
-    if "format" in value:
-        import capo_neptune_graph.types.format
-
-        out["format"] = capo_neptune_graph.types.format.serialize_json(value["format"])
-    if "parquet_type" in value:
-        import capo_neptune_graph.types.parquet_type
-
-        out["parquetType"] = capo_neptune_graph.types.parquet_type.serialize_json(
-            value["parquet_type"]
-        )
-    out["roleArn"] = value["role_arn"]
-    import capo_neptune_graph.types.import_task_status
-
-    out["status"] = capo_neptune_graph.types.import_task_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportTaskSummary:
     out: ImportTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("graphId") is not None:

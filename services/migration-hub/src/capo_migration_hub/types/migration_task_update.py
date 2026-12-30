@@ -21,33 +21,6 @@ class MigrationTaskUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MigrationTaskUpdate) -> dict:
-    out: dict = {}
-    if "update_date_time" in value:
-        import capo_migration_hub.types.update_date_time
-
-        out["UpdateDateTime"] = (
-            capo_migration_hub.types.update_date_time.serialize_aws_json_1_1(
-                value["update_date_time"]
-            )
-        )
-    if "update_type" in value:
-        import capo_migration_hub.types.update_type
-
-        out["UpdateType"] = capo_migration_hub.types.update_type.serialize_aws_json_1_1(
-            value["update_type"]
-        )
-    if "migration_task_state" in value:
-        import capo_migration_hub.types.task
-
-        out["MigrationTaskState"] = (
-            capo_migration_hub.types.task.serialize_aws_json_1_1(
-                value["migration_task_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MigrationTaskUpdate:
     out: MigrationTaskUpdate = {}  # type: ignore[typeddict-item]
     if data.get("UpdateDateTime") is not None:

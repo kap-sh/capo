@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#BooleanComparisonType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 BooleanComparisonType: TypeAlias = Literal[
     "IS_TRUE",
@@ -11,7 +11,3 @@ BooleanComparisonType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: BooleanComparisonType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> BooleanComparisonType:
-    return cast(BooleanComparisonType, data)

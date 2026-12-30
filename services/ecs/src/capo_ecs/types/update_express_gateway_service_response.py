@@ -16,19 +16,6 @@ class UpdateExpressGatewayServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateExpressGatewayServiceResponse) -> dict:
-    out: dict = {}
-    if "service" in value:
-        import capo_ecs.types.updated_express_gateway_service
-
-        out["service"] = (
-            capo_ecs.types.updated_express_gateway_service.serialize_aws_json_1_1(
-                value["service"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateExpressGatewayServiceResponse:
     out: UpdateExpressGatewayServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

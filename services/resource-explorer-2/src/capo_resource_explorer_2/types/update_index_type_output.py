@@ -23,25 +23,6 @@ class UpdateIndexTypeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIndexTypeOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "last_updated_at" in value:
-        import capo_resource_explorer_2._protocol.serialize
-
-        out["LastUpdatedAt"] = (
-            capo_resource_explorer_2._protocol.serialize.fmt_date_time(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateIndexTypeOutput:
     out: UpdateIndexTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

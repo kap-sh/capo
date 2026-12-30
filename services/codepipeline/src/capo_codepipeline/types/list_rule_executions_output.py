@@ -19,21 +19,6 @@ class ListRuleExecutionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRuleExecutionsOutput) -> dict:
-    out: dict = {}
-    if "rule_execution_details" in value:
-        import capo_codepipeline.types.rule_execution_detail_list
-
-        out["ruleExecutionDetails"] = (
-            capo_codepipeline.types.rule_execution_detail_list.serialize_aws_json_1_1(
-                value["rule_execution_details"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListRuleExecutionsOutput:
     out: ListRuleExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ruleExecutionDetails") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListRuleExecutionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRuleExecutionsOutput) -> dict:
-    out: dict = {}
-    if "rule_execution_details" in value:
-        import capo_codepipeline.types.rule_execution_detail_list
-
-        out["ruleExecutionDetails"] = (
-            capo_codepipeline.types.rule_execution_detail_list.serialize_cbor(
-                value["rule_execution_details"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListRuleExecutionsOutput:
     out: ListRuleExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ruleExecutionDetails") is not None:

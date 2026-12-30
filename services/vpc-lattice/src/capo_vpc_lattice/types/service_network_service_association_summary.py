@@ -64,45 +64,6 @@ class ServiceNetworkServiceAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNetworkServiceAssociationSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "service_id" in value:
-        out["serviceId"] = value["service_id"]
-    if "service_name" in value:
-        out["serviceName"] = value["service_name"]
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "service_network_id" in value:
-        out["serviceNetworkId"] = value["service_network_id"]
-    if "service_network_name" in value:
-        out["serviceNetworkName"] = value["service_network_name"]
-    if "service_network_arn" in value:
-        out["serviceNetworkArn"] = value["service_network_arn"]
-    if "dns_entry" in value:
-        import capo_vpc_lattice.types.dns_entry
-
-        out["dnsEntry"] = capo_vpc_lattice.types.dns_entry.serialize_json(
-            value["dns_entry"]
-        )
-    if "custom_domain_name" in value:
-        out["customDomainName"] = value["custom_domain_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceNetworkServiceAssociationSummary:
     out: ServiceNetworkServiceAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

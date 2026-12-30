@@ -16,19 +16,6 @@ class DescribeEntityAggregatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEntityAggregatesResponse) -> dict:
-    out: dict = {}
-    if "entity_aggregates" in value:
-        import capo_health.types.entity_aggregate_list
-
-        out["entityAggregates"] = (
-            capo_health.types.entity_aggregate_list.serialize_aws_json_1_1(
-                value["entity_aggregates"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEntityAggregatesResponse:
     out: DescribeEntityAggregatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entityAggregates") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEntityAggregatesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEntityAggregatesResponse) -> dict:
-    out: dict = {}
-    if "entity_aggregates" in value:
-        import capo_health.types.entity_aggregate_list
-
-        out["entityAggregates"] = (
-            capo_health.types.entity_aggregate_list.serialize_cbor(
-                value["entity_aggregates"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeEntityAggregatesResponse:
     out: DescribeEntityAggregatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entityAggregates") is not None:

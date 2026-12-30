@@ -18,17 +18,6 @@ class DnsRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsRecord) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "hostname" in value:
-        out["Hostname"] = value["hostname"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DnsRecord:
     out: DnsRecord = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

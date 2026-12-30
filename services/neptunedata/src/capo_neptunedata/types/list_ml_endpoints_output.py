@@ -14,15 +14,6 @@ class ListMLEndpointsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMLEndpointsOutput) -> dict:
-    out: dict = {}
-    if "ids" in value:
-        import capo_neptunedata.types.string_list
-
-        out["ids"] = capo_neptunedata.types.string_list.serialize_json(value["ids"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListMLEndpointsOutput:
     out: ListMLEndpointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:

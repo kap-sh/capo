@@ -28,24 +28,6 @@ class CapacitySpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapacitySpecificationSummary) -> dict:
-    out: dict = {}
-    out["throughputMode"] = value["throughput_mode"]
-    if "read_capacity_units" in value:
-        out["readCapacityUnits"] = value["read_capacity_units"]
-    if "write_capacity_units" in value:
-        out["writeCapacityUnits"] = value["write_capacity_units"]
-    if "last_update_to_pay_per_request_timestamp" in value:
-        import capo_keyspaces.types.timestamp
-
-        out["lastUpdateToPayPerRequestTimestamp"] = (
-            capo_keyspaces.types.timestamp.serialize_aws_json_1_0(
-                value["last_update_to_pay_per_request_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CapacitySpecificationSummary:
     out: CapacitySpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("throughputMode") is not None:
@@ -68,24 +50,6 @@ def deserialize_aws_json_1_0(data: dict) -> CapacitySpecificationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CapacitySpecificationSummary) -> dict:
-    out: dict = {}
-    out["throughputMode"] = value["throughput_mode"]
-    if "read_capacity_units" in value:
-        out["readCapacityUnits"] = value["read_capacity_units"]
-    if "write_capacity_units" in value:
-        out["writeCapacityUnits"] = value["write_capacity_units"]
-    if "last_update_to_pay_per_request_timestamp" in value:
-        import capo_keyspaces.types.timestamp
-
-        out["lastUpdateToPayPerRequestTimestamp"] = (
-            capo_keyspaces.types.timestamp.serialize_cbor(
-                value["last_update_to_pay_per_request_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CapacitySpecificationSummary:
     out: CapacitySpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("throughputMode") is not None:

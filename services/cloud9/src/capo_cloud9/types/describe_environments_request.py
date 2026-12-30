@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(value: DescribeEnvironmentsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeEnvironmentsRequest:
-    out: DescribeEnvironmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentIds") is not None:
-        import capo_cloud9.types.bounded_environment_id_list
-
-        out["environment_ids"] = (
-            capo_cloud9.types.bounded_environment_id_list.deserialize_aws_json_1_1(
-                data["environmentIds"]
-            )
-        )
-    else:
-        out["environment_ids"] = []
-    return out

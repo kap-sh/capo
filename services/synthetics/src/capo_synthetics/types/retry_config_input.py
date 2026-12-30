@@ -18,12 +18,3 @@ def serialize_json(value: RetryConfigInput) -> dict:
     out: dict = {}
     out["MaxRetries"] = value["max_retries"]
     return out
-
-
-def deserialize_json(data: dict) -> RetryConfigInput:
-    out: RetryConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxRetries") is not None:
-        out["max_retries"] = data["MaxRetries"]
-    else:
-        out["max_retries"] = 0
-    return out

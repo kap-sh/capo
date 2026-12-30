@@ -29,31 +29,6 @@ class Permission(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Permission) -> dict:
-    out: dict = {}
-    if "certificate_authority_arn" in value:
-        out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
-    if "created_at" in value:
-        import capo_acm_pca.types.t_stamp
-
-        out["CreatedAt"] = capo_acm_pca.types.t_stamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "principal" in value:
-        out["Principal"] = value["principal"]
-    if "source_account" in value:
-        out["SourceAccount"] = value["source_account"]
-    if "actions" in value:
-        import capo_acm_pca.types.action_list
-
-        out["Actions"] = capo_acm_pca.types.action_list.serialize_aws_json_1_1(
-            value["actions"]
-        )
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Permission:
     out: Permission = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityArn") is not None:
@@ -80,29 +55,6 @@ def deserialize_aws_json_1_1(data: dict) -> Permission:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Permission) -> dict:
-    out: dict = {}
-    if "certificate_authority_arn" in value:
-        out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
-    if "created_at" in value:
-        import capo_acm_pca.types.t_stamp
-
-        out["CreatedAt"] = capo_acm_pca.types.t_stamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "principal" in value:
-        out["Principal"] = value["principal"]
-    if "source_account" in value:
-        out["SourceAccount"] = value["source_account"]
-    if "actions" in value:
-        import capo_acm_pca.types.action_list
-
-        out["Actions"] = capo_acm_pca.types.action_list.serialize_cbor(value["actions"])
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Permission:
     out: Permission = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityArn") is not None:

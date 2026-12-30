@@ -11,7 +11,3 @@ GrantTypes: TypeAlias = list["capo_sso_oidc.types.grant_type.GrantType"]
 # --- restJson1 ser/de ---
 def serialize_json(value: GrantTypes) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> GrantTypes:
-    return [item for item in data if item is not None]

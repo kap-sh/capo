@@ -17,18 +17,6 @@ class PutParameterResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutParameterResult) -> dict:
-    out: dict = {}
-    out["Version"] = value.get("version", 0)
-    if "tier" in value:
-        import capo_ssm.types.parameter_tier
-
-        out["Tier"] = capo_ssm.types.parameter_tier.serialize_aws_json_1_1(
-            value["tier"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutParameterResult:
     out: PutParameterResult = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:

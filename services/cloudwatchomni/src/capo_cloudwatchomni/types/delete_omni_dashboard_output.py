@@ -8,11 +8,6 @@ class DeleteOmniDashboardOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteOmniDashboardOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteOmniDashboardOutput:
     out: DeleteOmniDashboardOutput = {}  # type: ignore[typeddict-item]
     return out

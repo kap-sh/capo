@@ -41,41 +41,6 @@ class RemediationGuidanceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationGuidanceMetadata) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "exposure_type" in value:
-        out["ExposureType"] = value["exposure_type"]
-    if "trait_titles" in value:
-        import capo_securityhub.types.remediation_string_list
-
-        out["TraitTitles"] = (
-            capo_securityhub.types.remediation_string_list.serialize_json(
-                value["trait_titles"]
-            )
-        )
-    if "reversibility" in value:
-        out["Reversibility"] = value["reversibility"]
-    if "fix_effect" in value:
-        out["FixEffect"] = value["fix_effect"]
-    if "risk_level" in value:
-        out["RiskLevel"] = value["risk_level"]
-    if "automation_level" in value:
-        out["AutomationLevel"] = value["automation_level"]
-    if "human_review_required" in value:
-        out["HumanReviewRequired"] = value["human_review_required"]
-    if "generated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["GeneratedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["generated_at"]
-        )
-    if "verification_status" in value:
-        out["VerificationStatus"] = value["verification_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationGuidanceMetadata:
     out: RemediationGuidanceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

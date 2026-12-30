@@ -22,14 +22,3 @@ def serialize_json(value: ListManagedViewsInput) -> dict:
     if "service_principal" in value:
         out["ServicePrincipal"] = value["service_principal"]
     return out
-
-
-def deserialize_json(data: dict) -> ListManagedViewsInput:
-    out: ListManagedViewsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ServicePrincipal") is not None:
-        out["service_principal"] = data["ServicePrincipal"]
-    return out

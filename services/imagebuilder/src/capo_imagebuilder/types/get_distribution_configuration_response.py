@@ -19,21 +19,6 @@ class GetDistributionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDistributionConfigurationResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "distribution_configuration" in value:
-        import capo_imagebuilder.types.distribution_configuration
-
-        out["distributionConfiguration"] = (
-            capo_imagebuilder.types.distribution_configuration.serialize_json(
-                value["distribution_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDistributionConfigurationResponse:
     out: GetDistributionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

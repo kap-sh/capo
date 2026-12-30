@@ -22,19 +22,6 @@ def serialize_json(value: CapabilityActions) -> list:
     return out
 
 
-def deserialize_json(data: list) -> CapabilityActions:
-    import capo_iot_managed_integrations.types.capability_action
-
-    out: CapabilityActions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iot_managed_integrations.types.capability_action.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: CapabilityActions) -> list[Any]:
     import capo_iot_managed_integrations.types.capability_action
 

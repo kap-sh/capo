@@ -21,27 +21,6 @@ class BatchGetPreparedStatementOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetPreparedStatementOutput) -> dict:
-    out: dict = {}
-    if "prepared_statements" in value:
-        import capo_athena.types.prepared_statement_details_list
-
-        out["PreparedStatements"] = (
-            capo_athena.types.prepared_statement_details_list.serialize_json(
-                value["prepared_statements"]
-            )
-        )
-    if "unprocessed_prepared_statement_names" in value:
-        import capo_athena.types.unprocessed_prepared_statement_name_list
-
-        out["UnprocessedPreparedStatementNames"] = (
-            capo_athena.types.unprocessed_prepared_statement_name_list.serialize_json(
-                value["unprocessed_prepared_statement_names"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetPreparedStatementOutput:
     out: BatchGetPreparedStatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("PreparedStatements") is not None:

@@ -11,19 +11,6 @@ DifferentialPrivacyPreviewAggregationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DifferentialPrivacyPreviewAggregationList) -> list:
-    import capo_cleanrooms.types.differential_privacy_preview_aggregation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanrooms.types.differential_privacy_preview_aggregation.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DifferentialPrivacyPreviewAggregationList:
     import capo_cleanrooms.types.differential_privacy_preview_aggregation
 

@@ -11,15 +11,6 @@ ProposalVoteList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProposalVoteList) -> list:
-    import capo_managedblockchain.types.vote_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_managedblockchain.types.vote_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ProposalVoteList:
     import capo_managedblockchain.types.vote_summary
 

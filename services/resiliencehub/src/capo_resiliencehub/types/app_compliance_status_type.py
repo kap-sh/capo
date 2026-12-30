@@ -13,9 +13,5 @@ AppComplianceStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppComplianceStatusType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AppComplianceStatusType:
     return cast(AppComplianceStatusType, data)

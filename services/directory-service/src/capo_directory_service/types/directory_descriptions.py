@@ -11,19 +11,6 @@ DirectoryDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryDescriptions) -> list:
-    import capo_directory_service.types.directory_description
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_directory_service.types.directory_description.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DirectoryDescriptions:
     import capo_directory_service.types.directory_description
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> DirectoryDescriptions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryDescriptions) -> list:
-    import capo_directory_service.types.directory_description
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_directory_service.types.directory_description.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> DirectoryDescriptions:
     import capo_directory_service.types.directory_description
 

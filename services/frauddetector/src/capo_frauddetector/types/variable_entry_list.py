@@ -18,16 +18,3 @@ def serialize_aws_json_1_1(value: VariableEntryList) -> list:
     for item in value:
         out.append(capo_frauddetector.types.variable_entry.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> VariableEntryList:
-    import capo_frauddetector.types.variable_entry
-
-    out: VariableEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_frauddetector.types.variable_entry.deserialize_aws_json_1_1(item)
-        )
-    return out

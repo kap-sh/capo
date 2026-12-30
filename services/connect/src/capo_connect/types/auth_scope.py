@@ -47,32 +47,3 @@ def serialize_json(value: AuthScope) -> dict:
     if "domain_name" in value:
         out["DomainName"] = value["domain_name"]
     return out
-
-
-def deserialize_json(data: dict) -> AuthScope:
-    out: AuthScope = {}  # type: ignore[typeddict-item]
-    if data.get("SecurityProfileIds") is not None:
-        import capo_connect.types.security_profile_ids
-
-        out["security_profile_ids"] = (
-            capo_connect.types.security_profile_ids.deserialize_json(
-                data["SecurityProfileIds"]
-            )
-        )
-    if data.get("EntityType") is not None:
-        import capo_connect.types.auth_code_entity_type
-
-        out["entity_type"] = capo_connect.types.auth_code_entity_type.deserialize_json(
-            data["EntityType"]
-        )
-    else:
-        import typing
-
-        out["entity_type"] = typing.cast(
-            "capo_connect.types.auth_code_entity_type.AuthCodeEntityType", ""
-        )
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    return out

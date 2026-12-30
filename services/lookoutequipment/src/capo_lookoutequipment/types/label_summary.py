@@ -40,45 +40,6 @@ class LabelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LabelSummary) -> dict:
-    out: dict = {}
-    if "label_group_name" in value:
-        out["LabelGroupName"] = value["label_group_name"]
-    if "label_id" in value:
-        out["LabelId"] = value["label_id"]
-    if "label_group_arn" in value:
-        out["LabelGroupArn"] = value["label_group_arn"]
-    if "start_time" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["StartTime"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["EndTime"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-            value["end_time"]
-        )
-    if "rating" in value:
-        import capo_lookoutequipment.types.label_rating
-
-        out["Rating"] = capo_lookoutequipment.types.label_rating.serialize_aws_json_1_0(
-            value["rating"]
-        )
-    if "fault_code" in value:
-        out["FaultCode"] = value["fault_code"]
-    if "equipment" in value:
-        out["Equipment"] = value["equipment"]
-    if "created_at" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["CreatedAt"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LabelSummary:
     out: LabelSummary = {}  # type: ignore[typeddict-item]
     if data.get("LabelGroupName") is not None:

@@ -22,14 +22,3 @@ def serialize_json(value: DnsSetupBimi) -> dict:
     if "certificate_url" in value:
         out["CertificateUrl"] = value["certificate_url"]
     return out
-
-
-def deserialize_json(data: dict) -> DnsSetupBimi:
-    out: DnsSetupBimi = {}  # type: ignore[typeddict-item]
-    if data.get("LogoUrl") is not None:
-        out["logo_url"] = data["LogoUrl"]
-    else:
-        out["logo_url"] = ""
-    if data.get("CertificateUrl") is not None:
-        out["certificate_url"] = data["CertificateUrl"]
-    return out

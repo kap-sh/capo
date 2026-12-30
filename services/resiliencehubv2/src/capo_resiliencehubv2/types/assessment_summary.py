@@ -51,69 +51,6 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentSummary) -> dict:
-    out: dict = {}
-    out["assessmentId"] = value["assessment_id"]
-    out["serviceArn"] = value["service_arn"]
-    if "assessment_status" in value:
-        import capo_resiliencehubv2.types.assessment_status
-
-        out["assessmentStatus"] = (
-            capo_resiliencehubv2.types.assessment_status.serialize_json(
-                value["assessment_status"]
-            )
-        )
-    if "assessment_step" in value:
-        import capo_resiliencehubv2.types.assessment_step
-
-        out["assessmentStep"] = (
-            capo_resiliencehubv2.types.assessment_step.serialize_json(
-                value["assessment_step"]
-            )
-        )
-    if "total_findings" in value:
-        out["totalFindings"] = value["total_findings"]
-    if "started_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["startedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["endedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "error_code" in value:
-        import capo_resiliencehubv2.types.assessment_error_code
-
-        out["errorCode"] = (
-            capo_resiliencehubv2.types.assessment_error_code.serialize_json(
-                value["error_code"]
-            )
-        )
-    if "assessment_cost" in value:
-        import capo_resiliencehubv2.types.assessment_cost
-
-        out["assessmentCost"] = (
-            capo_resiliencehubv2.types.assessment_cost.serialize_json(
-                value["assessment_cost"]
-            )
-        )
-    if "billable_assessment_unit_count" in value:
-        out["billableAssessmentUnitCount"] = value["billable_assessment_unit_count"]
-    if "achievability" in value:
-        import capo_resiliencehubv2.types.achievability
-
-        out["achievability"] = capo_resiliencehubv2.types.achievability.serialize_json(
-            value["achievability"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:

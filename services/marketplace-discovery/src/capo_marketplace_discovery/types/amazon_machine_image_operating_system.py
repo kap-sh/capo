@@ -13,15 +13,6 @@ class AmazonMachineImageOperatingSystem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonMachineImageOperatingSystem) -> dict:
-    out: dict = {}
-    out["operatingSystemFamilyName"] = value["operating_system_family_name"]
-    out["operatingSystemName"] = value["operating_system_name"]
-    if "operating_system_version" in value:
-        out["operatingSystemVersion"] = value["operating_system_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> AmazonMachineImageOperatingSystem:
     out: AmazonMachineImageOperatingSystem = {}  # type: ignore[typeddict-item]
     if data.get("operatingSystemFamilyName") is not None:

@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: PutEndpointPolicyRequest) -> dict:
     if "resource_policy" in value:
         out["ResourcePolicy"] = value["resource_policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutEndpointPolicyRequest:
-    out: PutEndpointPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointName") is not None:
-        out["endpoint_name"] = data["EndpointName"]
-    if data.get("ResourcePolicy") is not None:
-        out["resource_policy"] = data["ResourcePolicy"]
-    return out

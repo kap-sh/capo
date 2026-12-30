@@ -11,15 +11,6 @@ SizingProjectionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SizingProjectionList) -> list:
-    import capo_backup_external.types.sizing_projection
-
-    out: list = []
-    for item in value:
-        out.append(capo_backup_external.types.sizing_projection.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SizingProjectionList:
     import capo_backup_external.types.sizing_projection
 

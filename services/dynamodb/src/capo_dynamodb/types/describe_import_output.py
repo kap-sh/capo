@@ -18,18 +18,6 @@ class DescribeImportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeImportOutput) -> dict:
-    out: dict = {}
-    import capo_dynamodb.types.import_table_description
-
-    out["ImportTableDescription"] = (
-        capo_dynamodb.types.import_table_description.serialize_aws_json_1_0(
-            value["import_table_description"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeImportOutput:
     out: DescribeImportOutput = {}  # type: ignore[typeddict-item]
     if data.get("ImportTableDescription") is not None:

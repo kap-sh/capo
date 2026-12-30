@@ -9,15 +9,6 @@ ModelSummaryList: TypeAlias = list["capo_workspaces.types.model_summary.ModelSum
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelSummaryList) -> list:
-    import capo_workspaces.types.model_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces.types.model_summary.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ModelSummaryList:
     import capo_workspaces.types.model_summary
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> ModelSummaryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModelSummaryList) -> list:
-    import capo_workspaces.types.model_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces.types.model_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ModelSummaryList:
     import capo_workspaces.types.model_summary
 

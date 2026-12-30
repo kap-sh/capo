@@ -29,24 +29,6 @@ class IdentityProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProvider) -> dict:
-    out: dict = {}
-    out["identityProviderArn"] = value["identity_provider_arn"]
-    if "identity_provider_name" in value:
-        out["identityProviderName"] = value["identity_provider_name"]
-    if "identity_provider_type" in value:
-        out["identityProviderType"] = value["identity_provider_type"]
-    if "identity_provider_details" in value:
-        import capo_workspaces_web.types.identity_provider_details
-
-        out["identityProviderDetails"] = (
-            capo_workspaces_web.types.identity_provider_details.serialize_json(
-                value["identity_provider_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityProvider:
     out: IdentityProvider = {}  # type: ignore[typeddict-item]
     if data.get("identityProviderArn") is not None:

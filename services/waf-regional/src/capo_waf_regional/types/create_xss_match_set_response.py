@@ -17,21 +17,6 @@ class CreateXssMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateXssMatchSetResponse) -> dict:
-    out: dict = {}
-    if "xss_match_set" in value:
-        import capo_waf_regional.types.xss_match_set
-
-        out["XssMatchSet"] = (
-            capo_waf_regional.types.xss_match_set.serialize_aws_json_1_1(
-                value["xss_match_set"]
-            )
-        )
-    if "change_token" in value:
-        out["ChangeToken"] = value["change_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateXssMatchSetResponse:
     out: CreateXssMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("XssMatchSet") is not None:

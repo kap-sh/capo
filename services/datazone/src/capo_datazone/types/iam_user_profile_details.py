@@ -15,19 +15,6 @@ class IamUserProfileDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamUserProfileDetails) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "principal_id" in value:
-        out["principalId"] = value["principal_id"]
-    if "session_name" in value:
-        out["sessionName"] = value["session_name"]
-    if "group_profile_id" in value:
-        out["groupProfileId"] = value["group_profile_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> IamUserProfileDetails:
     out: IamUserProfileDetails = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

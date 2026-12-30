@@ -11,13 +11,6 @@ class SummarizationDimensionDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SummarizationDimensionDetail) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> SummarizationDimensionDetail:
     out: SummarizationDimensionDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

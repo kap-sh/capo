@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: CreateBackupInput) -> dict:
     out["TableName"] = value["table_name"]
     out["BackupName"] = value["backup_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateBackupInput:
-    out: CreateBackupInput = {}  # type: ignore[typeddict-item]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("BackupName") is not None:
-        out["backup_name"] = data["BackupName"]
-    else:
-        out["backup_name"] = ""
-    return out

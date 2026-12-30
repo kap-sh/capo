@@ -23,33 +23,6 @@ class TransferData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransferData) -> dict:
-    out: dict = {}
-    if "transfer_message" in value:
-        out["transferMessage"] = value["transfer_message"]
-    if "reject_reason" in value:
-        out["rejectReason"] = value["reject_reason"]
-    if "transfer_date" in value:
-        import capo_iot.types.date_type
-
-        out["transferDate"] = capo_iot.types.date_type.serialize_json(
-            value["transfer_date"]
-        )
-    if "accept_date" in value:
-        import capo_iot.types.date_type
-
-        out["acceptDate"] = capo_iot.types.date_type.serialize_json(
-            value["accept_date"]
-        )
-    if "reject_date" in value:
-        import capo_iot.types.date_type
-
-        out["rejectDate"] = capo_iot.types.date_type.serialize_json(
-            value["reject_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TransferData:
     out: TransferData = {}  # type: ignore[typeddict-item]
     if data.get("transferMessage") is not None:

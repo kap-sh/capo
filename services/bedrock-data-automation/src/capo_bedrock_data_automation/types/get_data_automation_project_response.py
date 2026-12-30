@@ -15,18 +15,6 @@ class GetDataAutomationProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataAutomationProjectResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_data_automation.types.data_automation_project
-
-    out["project"] = (
-        capo_bedrock_data_automation.types.data_automation_project.serialize_json(
-            value["project"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataAutomationProjectResponse:
     out: GetDataAutomationProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("project") is not None:

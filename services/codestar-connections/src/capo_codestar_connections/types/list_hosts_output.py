@@ -17,19 +17,6 @@ class ListHostsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListHostsOutput) -> dict:
-    out: dict = {}
-    if "hosts" in value:
-        import capo_codestar_connections.types.host_list
-
-        out["Hosts"] = capo_codestar_connections.types.host_list.serialize_aws_json_1_0(
-            value["hosts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListHostsOutput:
     out: ListHostsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hosts") is not None:

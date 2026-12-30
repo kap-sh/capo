@@ -37,22 +37,3 @@ def serialize_aws_json_1_1(value: ListDaemonsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDaemonsRequest:
-    out: ListDaemonsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterArn") is not None:
-        out["cluster_arn"] = data["clusterArn"]
-    if data.get("capacityProviderArns") is not None:
-        import capo_ecs.types.string_list
-
-        out["capacity_provider_arns"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
-                data["capacityProviderArns"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

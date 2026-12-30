@@ -22,23 +22,6 @@ class ListDistributionConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDistributionConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "distribution_configuration_summary_list" in value:
-        import capo_imagebuilder.types.distribution_configuration_summary_list
-
-        out["distributionConfigurationSummaryList"] = (
-            capo_imagebuilder.types.distribution_configuration_summary_list.serialize_json(
-                value["distribution_configuration_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDistributionConfigurationsResponse:
     out: ListDistributionConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

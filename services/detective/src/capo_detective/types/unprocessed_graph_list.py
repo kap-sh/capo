@@ -11,15 +11,6 @@ UnprocessedGraphList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedGraphList) -> list:
-    import capo_detective.types.unprocessed_graph
-
-    out: list = []
-    for item in value:
-        out.append(capo_detective.types.unprocessed_graph.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UnprocessedGraphList:
     import capo_detective.types.unprocessed_graph
 

@@ -19,20 +19,6 @@ class ListRegistriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRegistriesResponse) -> dict:
-    out: dict = {}
-    import capo_agent_registry_control.types.registry_summary_list
-
-    out["registries"] = (
-        capo_agent_registry_control.types.registry_summary_list.serialize_json(
-            value["registries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRegistriesResponse:
     out: ListRegistriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("registries") is not None:

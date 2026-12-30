@@ -45,26 +45,3 @@ def serialize_json(value: UpdateGraphInput) -> dict:
     if "deletion_protection" in value:
         out["deletionProtection"] = value["deletion_protection"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGraphInput:
-    out: UpdateGraphInput = {}  # type: ignore[typeddict-item]
-    if data.get("graphIdentifier") is not None:
-        out["graph_identifier"] = data["graphIdentifier"]
-    else:
-        out["graph_identifier"] = ""
-    if data.get("publicConnectivity") is not None:
-        out["public_connectivity"] = data["publicConnectivity"]
-    if data.get("provisionedMemory") is not None:
-        out["provisioned_memory"] = data["provisionedMemory"]
-    if data.get("computeConfiguration") is not None:
-        import capo_neptune_graph.types.compute_configuration
-
-        out["compute_configuration"] = (
-            capo_neptune_graph.types.compute_configuration.deserialize_json(
-                data["computeConfiguration"]
-            )
-        )
-    if data.get("deletionProtection") is not None:
-        out["deletion_protection"] = data["deletionProtection"]
-    return out

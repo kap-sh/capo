@@ -18,22 +18,6 @@ class RetrievalContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalContent) -> dict:
-    out: dict = {}
-    if "byte_content" in value:
-        import capo_bedrock_agent_runtime.types._prelude.blob
-
-        out["byteContent"] = (
-            capo_bedrock_agent_runtime.types._prelude.blob.serialize_json(
-                value["byte_content"]
-            )
-        )
-    if "text" in value:
-        out["text"] = value["text"]
-    out["mimeType"] = value["mime_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetrievalContent:
     out: RetrievalContent = {}  # type: ignore[typeddict-item]
     if data.get("byteContent") is not None:

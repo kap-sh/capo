@@ -22,31 +22,6 @@ class PersonasSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PersonasSummary) -> dict:
-    out: dict = {}
-    if "entity_id" in value:
-        out["EntityId"] = value["entity_id"]
-    if "persona" in value:
-        import capo_kendra.types.persona
-
-        out["Persona"] = capo_kendra.types.persona.serialize_aws_json_1_1(
-            value["persona"]
-        )
-    if "created_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["CreatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["UpdatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PersonasSummary:
     out: PersonasSummary = {}  # type: ignore[typeddict-item]
     if data.get("EntityId") is not None:

@@ -20,16 +20,3 @@ def serialize_json(value: GroupByAttributesList) -> list:
             capo_billingconductor.types.group_by_attribute_name.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> GroupByAttributesList:
-    import capo_billingconductor.types.group_by_attribute_name
-
-    out: GroupByAttributesList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_billingconductor.types.group_by_attribute_name.deserialize_json(item)
-        )
-    return out

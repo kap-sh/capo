@@ -16,19 +16,6 @@ class PerformanceInsightsReferenceMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceInsightsReferenceMetric) -> dict:
-    out: dict = {}
-    if "metric_query" in value:
-        import capo_devops_guru.types.performance_insights_metric_query
-
-        out["MetricQuery"] = (
-            capo_devops_guru.types.performance_insights_metric_query.serialize_json(
-                value["metric_query"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PerformanceInsightsReferenceMetric:
     out: PerformanceInsightsReferenceMetric = {}  # type: ignore[typeddict-item]
     if data.get("MetricQuery") is not None:

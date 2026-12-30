@@ -23,22 +23,6 @@ class SyncBlockerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SyncBlockerSummary) -> dict:
-    out: dict = {}
-    out["ResourceName"] = value["resource_name"]
-    if "parent_resource_name" in value:
-        out["ParentResourceName"] = value["parent_resource_name"]
-    if "latest_blockers" in value:
-        import capo_codestar_connections.types.latest_sync_blocker_list
-
-        out["LatestBlockers"] = (
-            capo_codestar_connections.types.latest_sync_blocker_list.serialize_aws_json_1_0(
-                value["latest_blockers"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SyncBlockerSummary:
     out: SyncBlockerSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceName") is not None:

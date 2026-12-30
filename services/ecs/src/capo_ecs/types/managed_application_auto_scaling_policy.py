@@ -29,36 +29,6 @@ class ManagedApplicationAutoScalingPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedApplicationAutoScalingPolicy) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    import capo_ecs.types.managed_resource_status
-
-    out["status"] = capo_ecs.types.managed_resource_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_ecs.types.timestamp
-
-    out["updatedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-        value["updated_at"]
-    )
-    out["policyType"] = value["policy_type"]
-    out["targetValue"] = (
-        "NaN"
-        if value.get("target_value", 0) != value.get("target_value", 0)
-        else "Infinity"
-        if value.get("target_value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("target_value", 0) == float("-inf")
-        else value.get("target_value", 0)
-    )
-    out["metric"] = value["metric"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedApplicationAutoScalingPolicy:
     out: ManagedApplicationAutoScalingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

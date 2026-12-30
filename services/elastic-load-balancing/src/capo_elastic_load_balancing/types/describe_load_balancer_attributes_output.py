@@ -18,22 +18,6 @@ class DescribeLoadBalancerAttributesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeLoadBalancerAttributesOutput,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "load_balancer_attributes" in value:
-        import capo_elastic_load_balancing.types.load_balancer_attributes
-
-        capo_elastic_load_balancing.types.load_balancer_attributes.serialize_query(
-            value["load_balancer_attributes"],
-            pairs,
-            f"{key_prefix}LoadBalancerAttributes",
-        )
-
-
 def deserialize_query(el: Element) -> DescribeLoadBalancerAttributesOutput:
     out: DescribeLoadBalancerAttributesOutput = {}  # type: ignore[typeddict-item]
     child_load_balancer_attributes = el.find("LoadBalancerAttributes")

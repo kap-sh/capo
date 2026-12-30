@@ -28,16 +28,3 @@ def serialize_json(value: ListDataAutomationLibraryIngestionJobsRequest) -> dict
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListDataAutomationLibraryIngestionJobsRequest:
-    out: ListDataAutomationLibraryIngestionJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("libraryArn") is not None:
-        out["library_arn"] = data["libraryArn"]
-    else:
-        out["library_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

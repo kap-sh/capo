@@ -59,69 +59,6 @@ class RepositoryAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoryAssociation) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    if "association_arn" in value:
-        out["AssociationArn"] = value["association_arn"]
-    if "connection_arn" in value:
-        out["ConnectionArn"] = value["connection_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "provider_type" in value:
-        import capo_codeguru_reviewer.types.provider_type
-
-        out["ProviderType"] = capo_codeguru_reviewer.types.provider_type.serialize_json(
-            value["provider_type"]
-        )
-    if "state" in value:
-        import capo_codeguru_reviewer.types.repository_association_state
-
-        out["State"] = (
-            capo_codeguru_reviewer.types.repository_association_state.serialize_json(
-                value["state"]
-            )
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "last_updated_time_stamp" in value:
-        import capo_codeguru_reviewer.types.time_stamp
-
-        out["LastUpdatedTimeStamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.serialize_json(
-                value["last_updated_time_stamp"]
-            )
-        )
-    if "created_time_stamp" in value:
-        import capo_codeguru_reviewer.types.time_stamp
-
-        out["CreatedTimeStamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.serialize_json(
-                value["created_time_stamp"]
-            )
-        )
-    if "kms_key_details" in value:
-        import capo_codeguru_reviewer.types.kms_key_details
-
-        out["KMSKeyDetails"] = (
-            capo_codeguru_reviewer.types.kms_key_details.serialize_json(
-                value["kms_key_details"]
-            )
-        )
-    if "s3_repository_details" in value:
-        import capo_codeguru_reviewer.types.s3_repository_details
-
-        out["S3RepositoryDetails"] = (
-            capo_codeguru_reviewer.types.s3_repository_details.serialize_json(
-                value["s3_repository_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RepositoryAssociation:
     out: RepositoryAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:

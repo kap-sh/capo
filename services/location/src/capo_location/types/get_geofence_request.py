@@ -20,16 +20,3 @@ class GetGeofenceRequest(TypedDict, closed=True):
 def serialize_json(value: GetGeofenceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetGeofenceRequest:
-    out: GetGeofenceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionName") is not None:
-        out["collection_name"] = data["CollectionName"]
-    else:
-        out["collection_name"] = ""
-    if data.get("GeofenceId") is not None:
-        out["geofence_id"] = data["GeofenceId"]
-    else:
-        out["geofence_id"] = ""
-    return out

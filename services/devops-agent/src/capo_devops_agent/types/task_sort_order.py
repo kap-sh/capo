@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.devopsagent#TaskSortOrder``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Sort order options</p>"""
 TaskSortOrder: TypeAlias = Literal[
@@ -12,7 +12,3 @@ TaskSortOrder: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TaskSortOrder) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TaskSortOrder:
-    return cast(TaskSortOrder, data)

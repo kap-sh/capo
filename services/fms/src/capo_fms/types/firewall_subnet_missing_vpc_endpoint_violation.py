@@ -25,19 +25,6 @@ class FirewallSubnetMissingVPCEndpointViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallSubnetMissingVPCEndpointViolation) -> dict:
-    out: dict = {}
-    if "firewall_subnet_id" in value:
-        out["FirewallSubnetId"] = value["firewall_subnet_id"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_availability_zone" in value:
-        out["SubnetAvailabilityZone"] = value["subnet_availability_zone"]
-    if "subnet_availability_zone_id" in value:
-        out["SubnetAvailabilityZoneId"] = value["subnet_availability_zone_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FirewallSubnetMissingVPCEndpointViolation:
     out: FirewallSubnetMissingVPCEndpointViolation = {}  # type: ignore[typeddict-item]
     if data.get("FirewallSubnetId") is not None:
@@ -52,19 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallSubnetMissingVPCEndpointViol
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallSubnetMissingVPCEndpointViolation) -> dict:
-    out: dict = {}
-    if "firewall_subnet_id" in value:
-        out["FirewallSubnetId"] = value["firewall_subnet_id"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_availability_zone" in value:
-        out["SubnetAvailabilityZone"] = value["subnet_availability_zone"]
-    if "subnet_availability_zone_id" in value:
-        out["SubnetAvailabilityZoneId"] = value["subnet_availability_zone_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FirewallSubnetMissingVPCEndpointViolation:
     out: FirewallSubnetMissingVPCEndpointViolation = {}  # type: ignore[typeddict-item]
     if data.get("FirewallSubnetId") is not None:

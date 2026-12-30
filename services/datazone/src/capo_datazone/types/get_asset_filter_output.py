@@ -46,48 +46,6 @@ class GetAssetFilterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssetFilterOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["domainId"] = value["domain_id"]
-    out["assetId"] = value["asset_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_datazone.types.filter_status
-
-        out["status"] = capo_datazone.types.filter_status.serialize_json(
-            value["status"]
-        )
-    import capo_datazone.types.asset_filter_configuration
-
-    out["configuration"] = (
-        capo_datazone.types.asset_filter_configuration.serialize_json(
-            value["configuration"]
-        )
-    )
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "effective_column_names" in value:
-        import capo_datazone.types.column_name_list
-
-        out["effectiveColumnNames"] = (
-            capo_datazone.types.column_name_list.serialize_json(
-                value["effective_column_names"]
-            )
-        )
-    if "effective_row_filter" in value:
-        out["effectiveRowFilter"] = value["effective_row_filter"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssetFilterOutput:
     out: GetAssetFilterOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

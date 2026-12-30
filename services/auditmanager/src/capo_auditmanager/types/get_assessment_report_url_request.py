@@ -19,16 +19,3 @@ class GetAssessmentReportUrlRequest(TypedDict, closed=True):
 def serialize_json(value: GetAssessmentReportUrlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAssessmentReportUrlRequest:
-    out: GetAssessmentReportUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentReportId") is not None:
-        out["assessment_report_id"] = data["assessmentReportId"]
-    else:
-        out["assessment_report_id"] = ""
-    if data.get("assessmentId") is not None:
-        out["assessment_id"] = data["assessmentId"]
-    else:
-        out["assessment_id"] = ""
-    return out

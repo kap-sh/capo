@@ -17,19 +17,6 @@ class RegistrationSectionDisplayHints(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationSectionDisplayHints) -> dict:
-    out: dict = {}
-    out["Title"] = value["title"]
-    out["ShortDescription"] = value["short_description"]
-    if "long_description" in value:
-        out["LongDescription"] = value["long_description"]
-    if "documentation_title" in value:
-        out["DocumentationTitle"] = value["documentation_title"]
-    if "documentation_link" in value:
-        out["DocumentationLink"] = value["documentation_link"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegistrationSectionDisplayHints:
     out: RegistrationSectionDisplayHints = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:

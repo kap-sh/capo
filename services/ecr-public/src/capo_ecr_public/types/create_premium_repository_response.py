@@ -21,27 +21,6 @@ class CreatePremiumRepositoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePremiumRepositoryResponse) -> dict:
-    out: dict = {}
-    if "premium_repository" in value:
-        import capo_ecr_public.types.premium_repository
-
-        out["premiumRepository"] = (
-            capo_ecr_public.types.premium_repository.serialize_aws_json_1_1(
-                value["premium_repository"]
-            )
-        )
-    if "catalog_data" in value:
-        import capo_ecr_public.types.repository_catalog_data
-
-        out["catalogData"] = (
-            capo_ecr_public.types.repository_catalog_data.serialize_aws_json_1_1(
-                value["catalog_data"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePremiumRepositoryResponse:
     out: CreatePremiumRepositoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("premiumRepository") is not None:

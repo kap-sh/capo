@@ -34,21 +34,6 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("values") is not None:
-        import capo_marketplace_agreement.types.filter_value_list
-
-        out["values"] = (
-            capo_marketplace_agreement.types.filter_value_list.deserialize_aws_json_1_0(
-                data["values"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: Filter) -> dict:
     out: dict = {}
@@ -60,21 +45,6 @@ def serialize_cbor(value: Filter) -> dict:
         out["values"] = (
             capo_marketplace_agreement.types.filter_value_list.serialize_cbor(
                 value["values"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("values") is not None:
-        import capo_marketplace_agreement.types.filter_value_list
-
-        out["values"] = (
-            capo_marketplace_agreement.types.filter_value_list.deserialize_cbor(
-                data["values"]
             )
         )
     return out

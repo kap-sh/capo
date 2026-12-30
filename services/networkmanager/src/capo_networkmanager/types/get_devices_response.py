@@ -17,19 +17,6 @@ class GetDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDevicesResponse) -> dict:
-    out: dict = {}
-    if "devices" in value:
-        import capo_networkmanager.types.device_list
-
-        out["Devices"] = capo_networkmanager.types.device_list.serialize_json(
-            value["devices"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDevicesResponse:
     out: GetDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Devices") is not None:

@@ -27,18 +27,3 @@ def serialize_json(value: RegisterThingRequest) -> dict:
             value["parameters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RegisterThingRequest:
-    out: RegisterThingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("templateBody") is not None:
-        out["template_body"] = data["templateBody"]
-    else:
-        out["template_body"] = ""
-    if data.get("parameters") is not None:
-        import capo_iot.types.parameters
-
-        out["parameters"] = capo_iot.types.parameters.deserialize_json(
-            data["parameters"]
-        )
-    return out

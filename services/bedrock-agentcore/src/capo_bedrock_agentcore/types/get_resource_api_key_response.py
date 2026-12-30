@@ -14,12 +14,6 @@ class GetResourceApiKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceApiKeyResponse) -> dict:
-    out: dict = {}
-    out["apiKey"] = value["api_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourceApiKeyResponse:
     out: GetResourceApiKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiKey") is not None:

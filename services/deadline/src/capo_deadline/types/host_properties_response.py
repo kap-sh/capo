@@ -26,25 +26,6 @@ class HostPropertiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HostPropertiesResponse) -> dict:
-    out: dict = {}
-    if "ip_addresses" in value:
-        import capo_deadline.types.ip_addresses
-
-        out["ipAddresses"] = capo_deadline.types.ip_addresses.serialize_json(
-            value["ip_addresses"]
-        )
-    if "host_name" in value:
-        out["hostName"] = value["host_name"]
-    if "ec2_instance_arn" in value:
-        out["ec2InstanceArn"] = value["ec2_instance_arn"]
-    if "ec2_instance_type" in value:
-        out["ec2InstanceType"] = value["ec2_instance_type"]
-    if "region" in value:
-        out["region"] = value["region"]
-    return out
-
-
 def deserialize_json(data: dict) -> HostPropertiesResponse:
     out: HostPropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ipAddresses") is not None:

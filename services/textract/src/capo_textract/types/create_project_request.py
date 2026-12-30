@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_textract.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_textract.types.client_request_token
     import capo_textract.types.custom_configuration
@@ -120,75 +118,6 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateProjectRequest:
-    out: CreateProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("ProjectName") is not None:
-        out["project_name"] = data["ProjectName"]
-    else:
-        out["project_name"] = ""
-    if data.get("ProjectDescription") is not None:
-        out["project_description"] = data["ProjectDescription"]
-    if data.get("ExtractionConfiguration") is not None:
-        import capo_textract.types.extraction_configuration
-
-        out["extraction_configuration"] = (
-            capo_textract.types.extraction_configuration.deserialize_aws_json_1_1(
-                data["ExtractionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateProjectRequest.extraction_configuration required"
-        )
-    if data.get("GenerativeConfiguration") is not None:
-        import capo_textract.types.generative_configuration
-
-        out["generative_configuration"] = (
-            capo_textract.types.generative_configuration.deserialize_aws_json_1_1(
-                data["GenerativeConfiguration"]
-            )
-        )
-    if data.get("CustomConfiguration") is not None:
-        import capo_textract.types.custom_configuration
-
-        out["custom_configuration"] = (
-            capo_textract.types.custom_configuration.deserialize_aws_json_1_1(
-                data["CustomConfiguration"]
-            )
-        )
-    if data.get("SplitterConfiguration") is not None:
-        import capo_textract.types.splitter_configuration
-
-        out["splitter_configuration"] = (
-            capo_textract.types.splitter_configuration.deserialize_aws_json_1_1(
-                data["SplitterConfiguration"]
-            )
-        )
-    if data.get("SensitiveDataConfiguration") is not None:
-        import capo_textract.types.sensitive_data_configuration
-
-        out["sensitive_data_configuration"] = (
-            capo_textract.types.sensitive_data_configuration.deserialize_aws_json_1_1(
-                data["SensitiveDataConfiguration"]
-            )
-        )
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_textract.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_aws_json_1_1(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_textract.types.tag_map
-
-        out["tags"] = capo_textract.types.tag_map.deserialize_aws_json_1_1(data["Tags"])
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateProjectRequest) -> dict:
     out: dict = {}
@@ -248,73 +177,4 @@ def serialize_cbor(value: CreateProjectRequest) -> dict:
         import capo_textract.types.tag_map
 
         out["Tags"] = capo_textract.types.tag_map.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateProjectRequest:
-    out: CreateProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("ProjectName") is not None:
-        out["project_name"] = data["ProjectName"]
-    else:
-        out["project_name"] = ""
-    if data.get("ProjectDescription") is not None:
-        out["project_description"] = data["ProjectDescription"]
-    if data.get("ExtractionConfiguration") is not None:
-        import capo_textract.types.extraction_configuration
-
-        out["extraction_configuration"] = (
-            capo_textract.types.extraction_configuration.deserialize_cbor(
-                data["ExtractionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateProjectRequest.extraction_configuration required"
-        )
-    if data.get("GenerativeConfiguration") is not None:
-        import capo_textract.types.generative_configuration
-
-        out["generative_configuration"] = (
-            capo_textract.types.generative_configuration.deserialize_cbor(
-                data["GenerativeConfiguration"]
-            )
-        )
-    if data.get("CustomConfiguration") is not None:
-        import capo_textract.types.custom_configuration
-
-        out["custom_configuration"] = (
-            capo_textract.types.custom_configuration.deserialize_cbor(
-                data["CustomConfiguration"]
-            )
-        )
-    if data.get("SplitterConfiguration") is not None:
-        import capo_textract.types.splitter_configuration
-
-        out["splitter_configuration"] = (
-            capo_textract.types.splitter_configuration.deserialize_cbor(
-                data["SplitterConfiguration"]
-            )
-        )
-    if data.get("SensitiveDataConfiguration") is not None:
-        import capo_textract.types.sensitive_data_configuration
-
-        out["sensitive_data_configuration"] = (
-            capo_textract.types.sensitive_data_configuration.deserialize_cbor(
-                data["SensitiveDataConfiguration"]
-            )
-        )
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_textract.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_cbor(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_textract.types.tag_map
-
-        out["tags"] = capo_textract.types.tag_map.deserialize_cbor(data["Tags"])
     return out

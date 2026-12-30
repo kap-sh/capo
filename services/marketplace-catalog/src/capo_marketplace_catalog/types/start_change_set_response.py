@@ -17,15 +17,6 @@ class StartChangeSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartChangeSetResponse) -> dict:
-    out: dict = {}
-    if "change_set_id" in value:
-        out["ChangeSetId"] = value["change_set_id"]
-    if "change_set_arn" in value:
-        out["ChangeSetArn"] = value["change_set_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartChangeSetResponse:
     out: StartChangeSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeSetId") is not None:

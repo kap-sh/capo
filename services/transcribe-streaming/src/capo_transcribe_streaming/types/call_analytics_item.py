@@ -31,36 +31,6 @@ class CallAnalyticsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallAnalyticsItem) -> dict:
-    out: dict = {}
-    if "begin_offset_millis" in value:
-        out["BeginOffsetMillis"] = value["begin_offset_millis"]
-    if "end_offset_millis" in value:
-        out["EndOffsetMillis"] = value["end_offset_millis"]
-    if "type" in value:
-        import capo_transcribe_streaming.types.item_type
-
-        out["Type"] = capo_transcribe_streaming.types.item_type.serialize_json(
-            value["type"]
-        )
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    out["VocabularyFilterMatch"] = value.get("vocabulary_filter_match", False)
-    if "stable" in value:
-        out["Stable"] = value["stable"]
-    return out
-
-
 def deserialize_json(data: dict) -> CallAnalyticsItem:
     out: CallAnalyticsItem = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffsetMillis") is not None:

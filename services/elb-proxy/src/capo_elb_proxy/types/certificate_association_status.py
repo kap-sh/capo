@@ -17,25 +17,6 @@ class CertificateAssociationStatus(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CertificateAssociationStatus) -> dict:
-    out: dict = {}
-    import capo_elb_proxy.types.certificate_association_status_code
-
-    out["code"] = (
-        capo_elb_proxy.types.certificate_association_status_code.serialize_cbor(
-            value["code"]
-        )
-    )
-    import capo_elb_proxy.types.certificate_association_status_reason_list
-
-    out["reasons"] = (
-        capo_elb_proxy.types.certificate_association_status_reason_list.serialize_cbor(
-            value["reasons"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CertificateAssociationStatus:
     out: CertificateAssociationStatus = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

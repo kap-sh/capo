@@ -21,27 +21,6 @@ class BatchUpdateVehicleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchUpdateVehicleResponse) -> dict:
-    out: dict = {}
-    if "vehicles" in value:
-        import capo_iotfleetwise.types.update_vehicle_response_items
-
-        out["vehicles"] = (
-            capo_iotfleetwise.types.update_vehicle_response_items.serialize_aws_json_1_0(
-                value["vehicles"]
-            )
-        )
-    if "errors" in value:
-        import capo_iotfleetwise.types.update_vehicle_errors
-
-        out["errors"] = (
-            capo_iotfleetwise.types.update_vehicle_errors.serialize_aws_json_1_0(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchUpdateVehicleResponse:
     out: BatchUpdateVehicleResponse = {}  # type: ignore[typeddict-item]
     if data.get("vehicles") is not None:

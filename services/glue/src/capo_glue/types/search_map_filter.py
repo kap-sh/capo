@@ -30,24 +30,3 @@ def serialize_aws_json_1_1(value: SearchMapFilter) -> dict:
         value["value"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchMapFilter:
-    out: SearchMapFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Attribute") is not None:
-        out["attribute"] = data["Attribute"]
-    else:
-        out["attribute"] = ""
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Value") is not None:
-        import capo_glue.types.search_map_filter_value
-
-        out["value"] = capo_glue.types.search_map_filter_value.deserialize_aws_json_1_1(
-            data["Value"]
-        )
-    else:
-        out["value"] = {"$unknown": {"name": ""}}
-    return out

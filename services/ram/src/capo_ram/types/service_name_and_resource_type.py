@@ -21,23 +21,6 @@ class ServiceNameAndResourceType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNameAndResourceType) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "service_name" in value:
-        out["serviceName"] = value["service_name"]
-    if "resource_region_scope" in value:
-        import capo_ram.types.resource_region_scope
-
-        out["resourceRegionScope"] = (
-            capo_ram.types.resource_region_scope.serialize_json(
-                value["resource_region_scope"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceNameAndResourceType:
     out: ServiceNameAndResourceType = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

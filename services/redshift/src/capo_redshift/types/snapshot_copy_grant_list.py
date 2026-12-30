@@ -13,20 +13,6 @@ SnapshotCopyGrantList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SnapshotCopyGrantList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.snapshot_copy_grant
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.snapshot_copy_grant.serialize_query(
-            item, pairs, f"{prefix}.SnapshotCopyGrant.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> SnapshotCopyGrantList:
     import capo_redshift.types.snapshot_copy_grant
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> SnapshotCopyGrantList:
     for child in el.findall("SnapshotCopyGrant"):
         out.append(capo_redshift.types.snapshot_copy_grant.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: SnapshotCopyGrantList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.snapshot_copy_grant
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.snapshot_copy_grant.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> SnapshotCopyGrantList:

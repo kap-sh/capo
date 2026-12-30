@@ -11,15 +11,6 @@ ActionGroupSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionGroupSummaries) -> list:
-    import capo_bedrock_agent.types.action_group_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock_agent.types.action_group_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ActionGroupSummaries:
     import capo_bedrock_agent.types.action_group_summary
 

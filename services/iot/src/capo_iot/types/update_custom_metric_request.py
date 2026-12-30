@@ -21,16 +21,3 @@ def serialize_json(value: UpdateCustomMetricRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCustomMetricRequest:
-    out: UpdateCustomMetricRequest = {}  # type: ignore[typeddict-item]
-    if data.get("metricName") is not None:
-        out["metric_name"] = data["metricName"]
-    else:
-        out["metric_name"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    return out

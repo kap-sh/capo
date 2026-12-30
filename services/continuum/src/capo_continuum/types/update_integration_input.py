@@ -31,25 +31,6 @@ def serialize_json(value: UpdateIntegrationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateIntegrationInput:
-    out: UpdateIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("integrationId") is not None:
-        out["integration_id"] = data["integrationId"]
-    else:
-        out["integration_id"] = ""
-    if data.get("providerConfiguration") is not None:
-        import capo_continuum.types.update_provider_configuration
-
-        out["provider_configuration"] = (
-            capo_continuum.types.update_provider_configuration.deserialize_json(
-                data["providerConfiguration"]
-            )
-        )
-    else:
-        out["provider_configuration"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: UpdateIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provider_configuration" in value:

@@ -22,25 +22,6 @@ class ExecuteQueryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteQueryResponse) -> dict:
-    out: dict = {}
-    if "column_descriptions" in value:
-        import capo_iottwinmaker.types.column_descriptions
-
-        out["columnDescriptions"] = (
-            capo_iottwinmaker.types.column_descriptions.serialize_json(
-                value["column_descriptions"]
-            )
-        )
-    if "rows" in value:
-        import capo_iottwinmaker.types.rows
-
-        out["rows"] = capo_iottwinmaker.types.rows.serialize_json(value["rows"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecuteQueryResponse:
     out: ExecuteQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("columnDescriptions") is not None:

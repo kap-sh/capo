@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: AssociateWebACLRequest) -> dict:
     out["WebACLArn"] = value["web_acl_arn"]
     out["ResourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateWebACLRequest:
-    out: AssociateWebACLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebACLArn") is not None:
-        out["web_acl_arn"] = data["WebACLArn"]
-    else:
-        out["web_acl_arn"] = ""
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    return out

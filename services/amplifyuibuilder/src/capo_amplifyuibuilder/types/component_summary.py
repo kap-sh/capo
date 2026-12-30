@@ -24,16 +24,6 @@ class ComponentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentSummary) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["environmentName"] = value["environment_name"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["componentType"] = value["component_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentSummary:
     out: ComponentSummary = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

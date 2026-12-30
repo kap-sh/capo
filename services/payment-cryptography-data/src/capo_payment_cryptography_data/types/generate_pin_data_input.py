@@ -69,56 +69,6 @@ def serialize_json(value: GeneratePinDataInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeneratePinDataInput:
-    out: GeneratePinDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("GenerationKeyIdentifier") is not None:
-        out["generation_key_identifier"] = data["GenerationKeyIdentifier"]
-    else:
-        out["generation_key_identifier"] = ""
-    if data.get("EncryptionKeyIdentifier") is not None:
-        out["encryption_key_identifier"] = data["EncryptionKeyIdentifier"]
-    else:
-        out["encryption_key_identifier"] = ""
-    if data.get("GenerationAttributes") is not None:
-        import capo_payment_cryptography_data.types.pin_generation_attributes
-
-        out["generation_attributes"] = (
-            capo_payment_cryptography_data.types.pin_generation_attributes.deserialize_json(
-                data["GenerationAttributes"]
-            )
-        )
-    else:
-        out["generation_attributes"] = {"$unknown": {"name": ""}}
-    if data.get("PinDataLength") is not None:
-        out["pin_data_length"] = data["PinDataLength"]
-    if data.get("PrimaryAccountNumber") is not None:
-        out["primary_account_number"] = data["PrimaryAccountNumber"]
-    if data.get("PinBlockFormat") is not None:
-        import capo_payment_cryptography_data.types.pin_block_format_for_pin_data
-
-        out["pin_block_format"] = (
-            capo_payment_cryptography_data.types.pin_block_format_for_pin_data.deserialize_json(
-                data["PinBlockFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["pin_block_format"] = typing.cast(
-            "capo_payment_cryptography_data.types.pin_block_format_for_pin_data.PinBlockFormatForPinData",
-            "",
-        )
-    if data.get("EncryptionWrappedKey") is not None:
-        import capo_payment_cryptography_data.types.wrapped_key
-
-        out["encryption_wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.deserialize_json(
-                data["EncryptionWrappedKey"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GeneratePinDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "generation_attributes" in value:

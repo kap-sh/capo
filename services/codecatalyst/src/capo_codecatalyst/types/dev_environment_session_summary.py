@@ -24,20 +24,6 @@ class DevEnvironmentSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevEnvironmentSessionSummary) -> dict:
-    out: dict = {}
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["devEnvironmentId"] = value["dev_environment_id"]
-    import capo_codecatalyst._protocol.serialize
-
-    out["startedTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-        value["started_time"]
-    )
-    out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DevEnvironmentSessionSummary:
     out: DevEnvironmentSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:

@@ -17,12 +17,3 @@ class GetImagePipelineRequest(TypedDict, closed=True):
 def serialize_json(value: GetImagePipelineRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetImagePipelineRequest:
-    out: GetImagePipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("imagePipelineArn") is not None:
-        out["image_pipeline_arn"] = data["imagePipelineArn"]
-    else:
-        out["image_pipeline_arn"] = ""
-    return out

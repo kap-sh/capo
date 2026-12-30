@@ -19,20 +19,6 @@ class UserTurnIntentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserTurnIntentOutput) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "slots" in value:
-        import capo_lex_models_v2.types.user_turn_slot_output_map
-
-        out["slots"] = (
-            capo_lex_models_v2.types.user_turn_slot_output_map.serialize_json(
-                value["slots"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UserTurnIntentOutput:
     out: UserTurnIntentOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

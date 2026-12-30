@@ -9,9 +9,5 @@ ListOfLong: TypeAlias = list["capo_api_gateway.types.long.Long"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfLong) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ListOfLong:
     return [item for item in data if item is not None]

@@ -29,41 +29,6 @@ class CoverageResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageResourceDetails) -> dict:
-    out: dict = {}
-    if "eks_cluster_details" in value:
-        import capo_guardduty.types.coverage_eks_cluster_details
-
-        out["eksClusterDetails"] = (
-            capo_guardduty.types.coverage_eks_cluster_details.serialize_json(
-                value["eks_cluster_details"]
-            )
-        )
-    if "ecs_cluster_details" in value:
-        import capo_guardduty.types.coverage_ecs_cluster_details
-
-        out["ecsClusterDetails"] = (
-            capo_guardduty.types.coverage_ecs_cluster_details.serialize_json(
-                value["ecs_cluster_details"]
-            )
-        )
-    if "ec2_instance_details" in value:
-        import capo_guardduty.types.coverage_ec2_instance_details
-
-        out["ec2InstanceDetails"] = (
-            capo_guardduty.types.coverage_ec2_instance_details.serialize_json(
-                value["ec2_instance_details"]
-            )
-        )
-    if "resource_type" in value:
-        import capo_guardduty.types.resource_type
-
-        out["resourceType"] = capo_guardduty.types.resource_type.serialize_json(
-            value["resource_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoverageResourceDetails:
     out: CoverageResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("eksClusterDetails") is not None:

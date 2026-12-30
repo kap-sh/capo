@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 TrustStoreStatus: TypeAlias = Literal[
     "pending",
@@ -12,16 +12,8 @@ TrustStoreStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: TrustStoreStatus) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> TrustStoreStatus:
     return cast(TrustStoreStatus, text)
-
-
-def serialize_xml(value: TrustStoreStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> TrustStoreStatus:

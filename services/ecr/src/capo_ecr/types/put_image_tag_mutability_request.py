@@ -46,36 +46,3 @@ def serialize_aws_json_1_1(value: PutImageTagMutabilityRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutImageTagMutabilityRequest:
-    out: PutImageTagMutabilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("imageTagMutability") is not None:
-        import capo_ecr.types.image_tag_mutability
-
-        out["image_tag_mutability"] = (
-            capo_ecr.types.image_tag_mutability.deserialize_aws_json_1_1(
-                data["imageTagMutability"]
-            )
-        )
-    else:
-        import typing
-
-        out["image_tag_mutability"] = typing.cast(
-            "capo_ecr.types.image_tag_mutability.ImageTagMutability", ""
-        )
-    if data.get("imageTagMutabilityExclusionFilters") is not None:
-        import capo_ecr.types.image_tag_mutability_exclusion_filters
-
-        out["image_tag_mutability_exclusion_filters"] = (
-            capo_ecr.types.image_tag_mutability_exclusion_filters.deserialize_aws_json_1_1(
-                data["imageTagMutabilityExclusionFilters"]
-            )
-        )
-    return out

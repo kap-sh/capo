@@ -11,17 +11,6 @@ RegistrySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistrySummaryList) -> list:
-    import capo_agent_registry_control.types.registry_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_agent_registry_control.types.registry_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RegistrySummaryList:
     import capo_agent_registry_control.types.registry_summary
 

@@ -36,29 +36,6 @@ class LibraryTemplateButtonList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LibraryTemplateButtonList) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "text" in value:
-        out["text"] = value["text"]
-    if "phone_number" in value:
-        out["phoneNumber"] = value["phone_number"]
-    if "url" in value:
-        out["url"] = value["url"]
-    if "otp_type" in value:
-        out["otpType"] = value["otp_type"]
-    if "zero_tap_terms_accepted" in value:
-        out["zeroTapTermsAccepted"] = value["zero_tap_terms_accepted"]
-    if "supported_apps" in value:
-        import capo_socialmessaging.types.supported_apps
-
-        out["supportedApps"] = capo_socialmessaging.types.supported_apps.serialize_json(
-            value["supported_apps"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LibraryTemplateButtonList:
     out: LibraryTemplateButtonList = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

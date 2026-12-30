@@ -22,25 +22,6 @@ class SymbolicLink(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SymbolicLink) -> dict:
-    out: dict = {}
-    if "blob_id" in value:
-        out["blobId"] = value["blob_id"]
-    if "absolute_path" in value:
-        out["absolutePath"] = value["absolute_path"]
-    if "relative_path" in value:
-        out["relativePath"] = value["relative_path"]
-    if "file_mode" in value:
-        import capo_codecommit.types.file_mode_type_enum
-
-        out["fileMode"] = (
-            capo_codecommit.types.file_mode_type_enum.serialize_aws_json_1_1(
-                value["file_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SymbolicLink:
     out: SymbolicLink = {}  # type: ignore[typeddict-item]
     if data.get("blobId") is not None:

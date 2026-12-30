@@ -32,30 +32,3 @@ def serialize_aws_json_1_1(value: PutApplicationGrantRequest) -> dict:
 
     out["Grant"] = capo_sso_admin.types.grant.serialize_aws_json_1_1(value["grant"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutApplicationGrantRequest:
-    out: PutApplicationGrantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("GrantType") is not None:
-        import capo_sso_admin.types.grant_type
-
-        out["grant_type"] = capo_sso_admin.types.grant_type.deserialize_aws_json_1_1(
-            data["GrantType"]
-        )
-    else:
-        import typing
-
-        out["grant_type"] = typing.cast("capo_sso_admin.types.grant_type.GrantType", "")
-    if data.get("Grant") is not None:
-        import capo_sso_admin.types.grant
-
-        out["grant"] = capo_sso_admin.types.grant.deserialize_aws_json_1_1(
-            data["Grant"]
-        )
-    else:
-        out["grant"] = {"$unknown": {"name": ""}}
-    return out

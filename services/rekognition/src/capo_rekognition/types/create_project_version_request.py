@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.customization_feature_config
     import capo_rekognition.types.kms_key_id
@@ -83,63 +81,6 @@ def serialize_aws_json_1_1(value: CreateProjectVersionRequest) -> dict:
         out["FeatureConfig"] = (
             capo_rekognition.types.customization_feature_config.serialize_aws_json_1_1(
                 value["feature_config"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateProjectVersionRequest:
-    out: CreateProjectVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectArn") is not None:
-        out["project_arn"] = data["ProjectArn"]
-    else:
-        out["project_arn"] = ""
-    if data.get("VersionName") is not None:
-        out["version_name"] = data["VersionName"]
-    else:
-        out["version_name"] = ""
-    if data.get("OutputConfig") is not None:
-        import capo_rekognition.types.output_config
-
-        out["output_config"] = (
-            capo_rekognition.types.output_config.deserialize_aws_json_1_1(
-                data["OutputConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateProjectVersionRequest.output_config required")
-    if data.get("TrainingData") is not None:
-        import capo_rekognition.types.training_data
-
-        out["training_data"] = (
-            capo_rekognition.types.training_data.deserialize_aws_json_1_1(
-                data["TrainingData"]
-            )
-        )
-    if data.get("TestingData") is not None:
-        import capo_rekognition.types.testing_data
-
-        out["testing_data"] = (
-            capo_rekognition.types.testing_data.deserialize_aws_json_1_1(
-                data["TestingData"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_rekognition.types.tag_map
-
-        out["tags"] = capo_rekognition.types.tag_map.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("VersionDescription") is not None:
-        out["version_description"] = data["VersionDescription"]
-    if data.get("FeatureConfig") is not None:
-        import capo_rekognition.types.customization_feature_config
-
-        out["feature_config"] = (
-            capo_rekognition.types.customization_feature_config.deserialize_aws_json_1_1(
-                data["FeatureConfig"]
             )
         )
     return out

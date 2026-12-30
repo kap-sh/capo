@@ -18,20 +18,6 @@ class ModifyVerifiedAccessEndpointResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyVerifiedAccessEndpointResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "verified_access_endpoint" in value:
-        import capo_ec2.types.verified_access_endpoint
-
-        capo_ec2.types.verified_access_endpoint.serialize_ec2_query(
-            value["verified_access_endpoint"],
-            pairs,
-            f"{key_prefix}VerifiedAccessEndpoint",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyVerifiedAccessEndpointResult:
     out: ModifyVerifiedAccessEndpointResult = {}  # type: ignore[typeddict-item]
     child_verified_access_endpoint = el.find("verifiedAccessEndpoint")

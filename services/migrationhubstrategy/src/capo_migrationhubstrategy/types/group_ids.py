@@ -16,14 +16,3 @@ def serialize_json(value: GroupIds) -> list:
     for item in value:
         out.append(capo_migrationhubstrategy.types.group.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> GroupIds:
-    import capo_migrationhubstrategy.types.group
-
-    out: GroupIds = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_migrationhubstrategy.types.group.deserialize_json(item))
-    return out

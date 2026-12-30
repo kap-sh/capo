@@ -9,15 +9,6 @@ JobResults: TypeAlias = list["capo_endusermessaging.types.job_result.JobResult"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobResults) -> list:
-    import capo_endusermessaging.types.job_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_endusermessaging.types.job_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> JobResults:
     import capo_endusermessaging.types.job_result
 

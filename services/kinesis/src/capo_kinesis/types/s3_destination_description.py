@@ -26,26 +26,6 @@ class S3DestinationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DestinationDescription) -> dict:
-    out: dict = {}
-    out["DataFreshnessInSeconds"] = value["data_freshness_in_seconds"]
-    import capo_kinesis.types.dead_letter_queue_s3_configuration
-
-    out["DeadLetterQueueS3Configuration"] = (
-        capo_kinesis.types.dead_letter_queue_s3_configuration.serialize_aws_json_1_1(
-            value["dead_letter_queue_s3_configuration"]
-        )
-    )
-    import capo_kinesis.types.s3_storage_configuration
-
-    out["StorageConfiguration"] = (
-        capo_kinesis.types.s3_storage_configuration.serialize_aws_json_1_1(
-            value["storage_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3DestinationDescription:
     out: S3DestinationDescription = {}  # type: ignore[typeddict-item]
     if data.get("DataFreshnessInSeconds") is not None:

@@ -17,15 +17,6 @@ class SnapmirrorDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapmirrorDestination) -> dict:
-    out: dict = {}
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapmirrorDestination:
     out: SnapmirrorDestination = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:

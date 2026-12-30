@@ -21,29 +21,6 @@ class BatchGetRepositoryScanningConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: BatchGetRepositoryScanningConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "scanning_configurations" in value:
-        import capo_ecr.types.repository_scanning_configuration_list
-
-        out["scanningConfigurations"] = (
-            capo_ecr.types.repository_scanning_configuration_list.serialize_aws_json_1_1(
-                value["scanning_configurations"]
-            )
-        )
-    if "failures" in value:
-        import capo_ecr.types.repository_scanning_configuration_failure_list
-
-        out["failures"] = (
-            capo_ecr.types.repository_scanning_configuration_failure_list.serialize_aws_json_1_1(
-                value["failures"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> BatchGetRepositoryScanningConfigurationResponse:

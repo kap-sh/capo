@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: GetPrincipalTagAttributeMapInput) -> dict:
     out["IdentityPoolId"] = value["identity_pool_id"]
     out["IdentityProviderName"] = value["identity_provider_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetPrincipalTagAttributeMapInput:
-    out: GetPrincipalTagAttributeMapInput = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    if data.get("IdentityProviderName") is not None:
-        out["identity_provider_name"] = data["IdentityProviderName"]
-    else:
-        out["identity_provider_name"] = ""
-    return out

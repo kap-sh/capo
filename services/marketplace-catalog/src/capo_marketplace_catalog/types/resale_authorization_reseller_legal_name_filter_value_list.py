@@ -13,7 +13,3 @@ ResaleAuthorizationResellerLegalNameFilterValueList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResaleAuthorizationResellerLegalNameFilterValueList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ResaleAuthorizationResellerLegalNameFilterValueList:
-    return [item for item in data if item is not None]

@@ -24,17 +24,6 @@ class DeploymentOverview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentOverview) -> dict:
-    out: dict = {}
-    out["Pending"] = value.get("pending", 0)
-    out["InProgress"] = value.get("in_progress", 0)
-    out["Succeeded"] = value.get("succeeded", 0)
-    out["Failed"] = value.get("failed", 0)
-    out["Skipped"] = value.get("skipped", 0)
-    out["Ready"] = value.get("ready", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeploymentOverview:
     out: DeploymentOverview = {}  # type: ignore[typeddict-item]
     if data.get("Pending") is not None:
@@ -65,17 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentOverview:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentOverview) -> dict:
-    out: dict = {}
-    out["Pending"] = value.get("pending", 0)
-    out["InProgress"] = value.get("in_progress", 0)
-    out["Succeeded"] = value.get("succeeded", 0)
-    out["Failed"] = value.get("failed", 0)
-    out["Skipped"] = value.get("skipped", 0)
-    out["Ready"] = value.get("ready", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeploymentOverview:
     out: DeploymentOverview = {}  # type: ignore[typeddict-item]
     if data.get("Pending") is not None:

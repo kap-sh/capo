@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore_control.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.browser_enterprise_policies
     import capo_bedrock_agentcore_control.types.browser_network_configuration
@@ -123,79 +121,6 @@ def serialize_json(value: CreateBrowserRequest) -> dict:
 
         out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateBrowserRequest:
-    out: CreateBrowserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    if data.get("networkConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.browser_network_configuration
-
-        out["network_configuration"] = (
-            capo_bedrock_agentcore_control.types.browser_network_configuration.deserialize_json(
-                data["networkConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateBrowserRequest.network_configuration required"
-        )
-    if data.get("recording") is not None:
-        import capo_bedrock_agentcore_control.types.recording_config
-
-        out["recording"] = (
-            capo_bedrock_agentcore_control.types.recording_config.deserialize_json(
-                data["recording"]
-            )
-        )
-    if data.get("browserSigning") is not None:
-        import capo_bedrock_agentcore_control.types.browser_signing_config_input
-
-        out["browser_signing"] = (
-            capo_bedrock_agentcore_control.types.browser_signing_config_input.deserialize_json(
-                data["browserSigning"]
-            )
-        )
-    if data.get("enterprisePolicies") is not None:
-        import capo_bedrock_agentcore_control.types.browser_enterprise_policies
-
-        out["enterprise_policies"] = (
-            capo_bedrock_agentcore_control.types.browser_enterprise_policies.deserialize_json(
-                data["enterprisePolicies"]
-            )
-        )
-    if data.get("certificates") is not None:
-        import capo_bedrock_agentcore_control.types.certificates
-
-        out["certificates"] = (
-            capo_bedrock_agentcore_control.types.certificates.deserialize_json(
-                data["certificates"]
-            )
-        )
-    if data.get("filesystemConfigurations") is not None:
-        import capo_bedrock_agentcore_control.types.tools_file_system_configurations
-
-        out["filesystem_configurations"] = (
-            capo_bedrock_agentcore_control.types.tools_file_system_configurations.deserialize_json(
-                data["filesystemConfigurations"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
         )
     return out
 

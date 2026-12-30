@@ -20,16 +20,3 @@ def serialize_json(value: DataTableDeleteValueIdentifierList) -> list:
             capo_connect.types.data_table_delete_value_identifier.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> DataTableDeleteValueIdentifierList:
-    import capo_connect.types.data_table_delete_value_identifier
-
-    out: DataTableDeleteValueIdentifierList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.data_table_delete_value_identifier.deserialize_json(item)
-        )
-    return out

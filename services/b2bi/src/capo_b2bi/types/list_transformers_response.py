@@ -17,18 +17,6 @@ class ListTransformersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTransformersResponse) -> dict:
-    out: dict = {}
-    import capo_b2bi.types.transformer_list
-
-    out["transformers"] = capo_b2bi.types.transformer_list.serialize_aws_json_1_0(
-        value["transformers"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTransformersResponse:
     out: ListTransformersResponse = {}  # type: ignore[typeddict-item]
     if data.get("transformers") is not None:

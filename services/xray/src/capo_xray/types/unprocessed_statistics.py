@@ -18,17 +18,6 @@ class UnprocessedStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedStatistics) -> dict:
-    out: dict = {}
-    if "rule_name" in value:
-        out["RuleName"] = value["rule_name"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedStatistics:
     out: UnprocessedStatistics = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:

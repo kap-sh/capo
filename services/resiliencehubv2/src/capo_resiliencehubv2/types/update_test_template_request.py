@@ -29,16 +29,3 @@ def serialize_json(value: UpdateTestTemplateRequest) -> dict:
     if "sharing_enabled" in value:
         out["sharingEnabled"] = value["sharing_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTestTemplateRequest:
-    out: UpdateTestTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("testTemplateArn") is not None:
-        out["test_template_arn"] = data["testTemplateArn"]
-    else:
-        out["test_template_arn"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("sharingEnabled") is not None:
-        out["sharing_enabled"] = data["sharingEnabled"]
-    return out

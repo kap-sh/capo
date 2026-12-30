@@ -35,20 +35,3 @@ def serialize_aws_json_1_1(value: UpdateBandwidthRateLimitInput) -> dict:
             "average_download_rate_limit_in_bits_per_sec"
         ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateBandwidthRateLimitInput:
-    out: UpdateBandwidthRateLimitInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("AverageUploadRateLimitInBitsPerSec") is not None:
-        out["average_upload_rate_limit_in_bits_per_sec"] = data[
-            "AverageUploadRateLimitInBitsPerSec"
-        ]
-    if data.get("AverageDownloadRateLimitInBitsPerSec") is not None:
-        out["average_download_rate_limit_in_bits_per_sec"] = data[
-            "AverageDownloadRateLimitInBitsPerSec"
-        ]
-    return out

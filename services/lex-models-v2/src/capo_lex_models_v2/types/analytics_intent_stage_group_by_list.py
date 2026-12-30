@@ -22,18 +22,3 @@ def serialize_json(value: AnalyticsIntentStageGroupByList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> AnalyticsIntentStageGroupByList:
-    import capo_lex_models_v2.types.analytics_intent_stage_group_by_specification
-
-    out: AnalyticsIntentStageGroupByList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lex_models_v2.types.analytics_intent_stage_group_by_specification.deserialize_json(
-                item
-            )
-        )
-    return out

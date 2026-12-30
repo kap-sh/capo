@@ -24,23 +24,6 @@ class SearchQuickConnectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchQuickConnectsResponse) -> dict:
-    out: dict = {}
-    if "quick_connects" in value:
-        import capo_connect.types.quick_connect_search_summary_list
-
-        out["QuickConnects"] = (
-            capo_connect.types.quick_connect_search_summary_list.serialize_json(
-                value["quick_connects"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchQuickConnectsResponse:
     out: SearchQuickConnectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("QuickConnects") is not None:

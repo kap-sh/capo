@@ -11,15 +11,6 @@ AnalysisResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisResults) -> list:
-    import capo_iot_events.types.analysis_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot_events.types.analysis_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AnalysisResults:
     import capo_iot_events.types.analysis_result
 

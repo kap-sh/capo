@@ -11,9 +11,5 @@ IntermediateTableVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableVersionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IntermediateTableVersionStatus:
     return cast(IntermediateTableVersionStatus, data)

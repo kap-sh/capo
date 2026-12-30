@@ -14,13 +14,6 @@ class RegisterDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterDeviceResponse) -> dict:
-    out: dict = {}
-    if "device_id" in value:
-        out["DeviceId"] = value["device_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterDeviceResponse:
     out: RegisterDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:

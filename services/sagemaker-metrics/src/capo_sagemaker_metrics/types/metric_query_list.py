@@ -18,14 +18,3 @@ def serialize_json(value: MetricQueryList) -> list:
     for item in value:
         out.append(capo_sagemaker_metrics.types.metric_query.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> MetricQueryList:
-    import capo_sagemaker_metrics.types.metric_query
-
-    out: MetricQueryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sagemaker_metrics.types.metric_query.deserialize_json(item))
-    return out

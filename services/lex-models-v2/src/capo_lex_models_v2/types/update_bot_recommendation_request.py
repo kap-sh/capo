@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_lex_models_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lex_models_v2.types.draft_bot_version
     import capo_lex_models_v2.types.encryption_setting
@@ -36,39 +34,6 @@ def serialize_json(value: UpdateBotRecommendationRequest) -> dict:
             value["encryption_setting"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateBotRecommendationRequest:
-    out: UpdateBotRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("botVersion") is not None:
-        out["bot_version"] = data["botVersion"]
-    else:
-        out["bot_version"] = ""
-    if data.get("localeId") is not None:
-        out["locale_id"] = data["localeId"]
-    else:
-        out["locale_id"] = ""
-    if data.get("botRecommendationId") is not None:
-        out["bot_recommendation_id"] = data["botRecommendationId"]
-    else:
-        out["bot_recommendation_id"] = ""
-    if data.get("encryptionSetting") is not None:
-        import capo_lex_models_v2.types.encryption_setting
-
-        out["encryption_setting"] = (
-            capo_lex_models_v2.types.encryption_setting.deserialize_json(
-                data["encryptionSetting"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateBotRecommendationRequest.encryption_setting required"
-        )
     return out
 
 

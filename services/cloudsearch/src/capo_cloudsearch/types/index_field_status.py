@@ -18,22 +18,6 @@ class IndexFieldStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IndexFieldStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.index_field
-
-    capo_cloudsearch.types.index_field.serialize_query(
-        value["options"], pairs, f"{key_prefix}Options"
-    )
-    import capo_cloudsearch.types.option_status
-
-    capo_cloudsearch.types.option_status.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-
-
 def deserialize_query(el: Element) -> IndexFieldStatus:
     out: IndexFieldStatus = {}  # type: ignore[typeddict-item]
     child_options = el.find("Options")

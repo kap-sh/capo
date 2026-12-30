@@ -55,33 +55,6 @@ def serialize_json(value: UpdateUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateUserRequest:
-    out: UpdateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("type") is not None:
-        import capo_finspace_data.types.user_type
-
-        out["type"] = capo_finspace_data.types.user_type.deserialize_json(data["type"])
-    if data.get("firstName") is not None:
-        out["first_name"] = data["firstName"]
-    if data.get("lastName") is not None:
-        out["last_name"] = data["lastName"]
-    if data.get("apiAccess") is not None:
-        import capo_finspace_data.types.api_access
-
-        out["api_access"] = capo_finspace_data.types.api_access.deserialize_json(
-            data["apiAccess"]
-        )
-    if data.get("apiAccessPrincipalArn") is not None:
-        out["api_access_principal_arn"] = data["apiAccessPrincipalArn"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:

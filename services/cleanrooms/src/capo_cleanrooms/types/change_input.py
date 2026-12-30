@@ -34,33 +34,3 @@ def serialize_json(value: ChangeInput) -> dict:
         value["specification"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ChangeInput:
-    out: ChangeInput = {}  # type: ignore[typeddict-item]
-    if data.get("specificationType") is not None:
-        import capo_cleanrooms.types.change_specification_type
-
-        out["specification_type"] = (
-            capo_cleanrooms.types.change_specification_type.deserialize_json(
-                data["specificationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["specification_type"] = typing.cast(
-            "capo_cleanrooms.types.change_specification_type.ChangeSpecificationType",
-            "",
-        )
-    if data.get("specification") is not None:
-        import capo_cleanrooms.types.change_specification
-
-        out["specification"] = (
-            capo_cleanrooms.types.change_specification.deserialize_json(
-                data["specification"]
-            )
-        )
-    else:
-        out["specification"] = {"$unknown": {"name": ""}}
-    return out

@@ -18,15 +18,6 @@ class ActionHistoryDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionHistoryDetails) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    import capo_budgets.types.action
-
-    out["Action"] = capo_budgets.types.action.serialize_aws_json_1_1(value["action"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionHistoryDetails:
     out: ActionHistoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

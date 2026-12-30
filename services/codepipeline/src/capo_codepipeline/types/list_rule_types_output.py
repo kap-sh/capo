@@ -14,16 +14,6 @@ class ListRuleTypesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRuleTypesOutput) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.rule_type_list
-
-    out["ruleTypes"] = capo_codepipeline.types.rule_type_list.serialize_aws_json_1_1(
-        value["rule_types"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListRuleTypesOutput:
     out: ListRuleTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ruleTypes") is not None:
@@ -40,16 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListRuleTypesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRuleTypesOutput) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.rule_type_list
-
-    out["ruleTypes"] = capo_codepipeline.types.rule_type_list.serialize_cbor(
-        value["rule_types"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListRuleTypesOutput:
     out: ListRuleTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ruleTypes") is not None:

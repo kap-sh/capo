@@ -8,11 +8,6 @@ class UpdateNotificationConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNotificationConfigurationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateNotificationConfigurationOutput:
     out: UpdateNotificationConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

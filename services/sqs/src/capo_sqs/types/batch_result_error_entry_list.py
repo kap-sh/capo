@@ -11,15 +11,6 @@ BatchResultErrorEntryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchResultErrorEntryList) -> list:
-    import capo_sqs.types.batch_result_error_entry
-
-    out: list = []
-    for item in value:
-        out.append(capo_sqs.types.batch_result_error_entry.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> BatchResultErrorEntryList:
     import capo_sqs.types.batch_result_error_entry
 

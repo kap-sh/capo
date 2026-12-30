@@ -45,54 +45,6 @@ class DescribedUser(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribedUser) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "home_directory" in value:
-        out["HomeDirectory"] = value["home_directory"]
-    if "home_directory_mappings" in value:
-        import capo_transfer.types.home_directory_mappings
-
-        out["HomeDirectoryMappings"] = (
-            capo_transfer.types.home_directory_mappings.serialize_aws_json_1_1(
-                value["home_directory_mappings"]
-            )
-        )
-    if "home_directory_type" in value:
-        import capo_transfer.types.home_directory_type
-
-        out["HomeDirectoryType"] = (
-            capo_transfer.types.home_directory_type.serialize_aws_json_1_1(
-                value["home_directory_type"]
-            )
-        )
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    if "posix_profile" in value:
-        import capo_transfer.types.posix_profile
-
-        out["PosixProfile"] = capo_transfer.types.posix_profile.serialize_aws_json_1_1(
-            value["posix_profile"]
-        )
-    if "role" in value:
-        out["Role"] = value["role"]
-    if "ssh_public_keys" in value:
-        import capo_transfer.types.ssh_public_keys
-
-        out["SshPublicKeys"] = (
-            capo_transfer.types.ssh_public_keys.serialize_aws_json_1_1(
-                value["ssh_public_keys"]
-            )
-        )
-    if "tags" in value:
-        import capo_transfer.types.tags
-
-        out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribedUser:
     out: DescribedUser = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

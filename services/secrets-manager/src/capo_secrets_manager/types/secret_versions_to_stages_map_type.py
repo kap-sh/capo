@@ -13,19 +13,6 @@ SecretVersionsToStagesMapType: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: SecretVersionsToStagesMapType) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_secrets_manager.types.secret_version_stages_type
-
-        out[key] = (
-            capo_secrets_manager.types.secret_version_stages_type.serialize_aws_json_1_1(
-                value
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SecretVersionsToStagesMapType:
     out: SecretVersionsToStagesMapType = {}
     for key, value in data.items():

@@ -29,20 +29,3 @@ def serialize_json(value: UpdateAnalyzerRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAnalyzerRequest:
-    out: UpdateAnalyzerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerName") is not None:
-        out["analyzer_name"] = data["analyzerName"]
-    else:
-        out["analyzer_name"] = ""
-    if data.get("configuration") is not None:
-        import capo_accessanalyzer.types.analyzer_configuration
-
-        out["configuration"] = (
-            capo_accessanalyzer.types.analyzer_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    return out

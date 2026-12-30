@@ -16,19 +16,6 @@ class LogDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogDestination) -> dict:
-    out: dict = {}
-    if "cloud_watch_logs_log_group" in value:
-        import capo_simspaceweaver.types.cloud_watch_logs_log_group
-
-        out["CloudWatchLogsLogGroup"] = (
-            capo_simspaceweaver.types.cloud_watch_logs_log_group.serialize_json(
-                value["cloud_watch_logs_log_group"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LogDestination:
     out: LogDestination = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogsLogGroup") is not None:

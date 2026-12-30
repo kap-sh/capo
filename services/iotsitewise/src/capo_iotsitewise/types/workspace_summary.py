@@ -27,28 +27,6 @@ class WorkspaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_iotsitewise.types.workspace_status
-
-    out["status"] = capo_iotsitewise.types.workspace_status.serialize_json(
-        value["status"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["createdAt"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["updatedAt"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkspaceSummary:
     out: WorkspaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

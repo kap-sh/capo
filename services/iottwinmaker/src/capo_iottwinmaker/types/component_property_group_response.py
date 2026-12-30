@@ -20,18 +20,6 @@ class ComponentPropertyGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentPropertyGroupResponse) -> dict:
-    out: dict = {}
-    out["groupType"] = value["group_type"]
-    import capo_iottwinmaker.types.property_names
-
-    out["propertyNames"] = capo_iottwinmaker.types.property_names.serialize_json(
-        value["property_names"]
-    )
-    out["isInherited"] = value["is_inherited"]
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentPropertyGroupResponse:
     out: ComponentPropertyGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("groupType") is not None:

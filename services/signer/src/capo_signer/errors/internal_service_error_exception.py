@@ -18,15 +18,6 @@ class InternalServiceErrorException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalServiceErrorException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "code" in value:
-        out["code"] = value["code"]
-    return out
-
-
 def deserialize_json(data: dict) -> InternalServiceErrorException_:
     out: InternalServiceErrorException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

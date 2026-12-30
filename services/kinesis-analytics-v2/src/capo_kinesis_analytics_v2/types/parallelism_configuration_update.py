@@ -48,22 +48,3 @@ def serialize_aws_json_1_1(value: ParallelismConfigurationUpdate) -> dict:
     if "auto_scaling_enabled_update" in value:
         out["AutoScalingEnabledUpdate"] = value["auto_scaling_enabled_update"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ParallelismConfigurationUpdate:
-    out: ParallelismConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationTypeUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.configuration_type
-
-        out["configuration_type_update"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.deserialize_aws_json_1_1(
-                data["ConfigurationTypeUpdate"]
-            )
-        )
-    if data.get("ParallelismUpdate") is not None:
-        out["parallelism_update"] = data["ParallelismUpdate"]
-    if data.get("ParallelismPerKPUUpdate") is not None:
-        out["parallelism_per_kpu_update"] = data["ParallelismPerKPUUpdate"]
-    if data.get("AutoScalingEnabledUpdate") is not None:
-        out["auto_scaling_enabled_update"] = data["AutoScalingEnabledUpdate"]
-    return out

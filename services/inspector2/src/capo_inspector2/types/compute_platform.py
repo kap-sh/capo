@@ -29,14 +29,3 @@ def serialize_json(value: ComputePlatform) -> dict:
     if "version" in value:
         out["version"] = value["version"]
     return out
-
-
-def deserialize_json(data: dict) -> ComputePlatform:
-    out: ComputePlatform = {}  # type: ignore[typeddict-item]
-    if data.get("vendor") is not None:
-        out["vendor"] = data["vendor"]
-    if data.get("product") is not None:
-        out["product"] = data["product"]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    return out

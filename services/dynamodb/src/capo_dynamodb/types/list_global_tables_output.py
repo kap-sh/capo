@@ -19,21 +19,6 @@ class ListGlobalTablesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListGlobalTablesOutput) -> dict:
-    out: dict = {}
-    if "global_tables" in value:
-        import capo_dynamodb.types.global_table_list
-
-        out["GlobalTables"] = (
-            capo_dynamodb.types.global_table_list.serialize_aws_json_1_0(
-                value["global_tables"]
-            )
-        )
-    if "last_evaluated_global_table_name" in value:
-        out["LastEvaluatedGlobalTableName"] = value["last_evaluated_global_table_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListGlobalTablesOutput:
     out: ListGlobalTablesOutput = {}  # type: ignore[typeddict-item]
     if data.get("GlobalTables") is not None:

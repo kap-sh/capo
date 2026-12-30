@@ -8,11 +8,6 @@ class AssociatePhoneNumberWithUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatePhoneNumberWithUserResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatePhoneNumberWithUserResponse:
     out: AssociatePhoneNumberWithUserResponse = {}  # type: ignore[typeddict-item]
     return out

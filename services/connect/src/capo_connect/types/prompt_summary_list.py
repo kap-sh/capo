@@ -9,15 +9,6 @@ PromptSummaryList: TypeAlias = list["capo_connect.types.prompt_summary.PromptSum
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptSummaryList) -> list:
-    import capo_connect.types.prompt_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.prompt_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PromptSummaryList:
     import capo_connect.types.prompt_summary
 

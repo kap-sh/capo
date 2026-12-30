@@ -42,53 +42,6 @@ class DescribeClusterOperationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClusterOperationResponse) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "type" in value:
-        import capo_sagemaker.types.cluster_operation_type
-
-        out["Type"] = (
-            capo_sagemaker.types.cluster_operation_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "status" in value:
-        import capo_sagemaker.types.cluster_operation_status
-
-        out["Status"] = (
-            capo_sagemaker.types.cluster_operation_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "scaling_details" in value:
-        import capo_sagemaker.types.cluster_operation_scaling_details_list
-
-        out["ScalingDetails"] = (
-            capo_sagemaker.types.cluster_operation_scaling_details_list.serialize_aws_json_1_1(
-                value["scaling_details"]
-            )
-        )
-    if "deep_health_check_details" in value:
-        import capo_sagemaker.types.deep_health_check_configurations
-
-        out["DeepHealthCheckDetails"] = (
-            capo_sagemaker.types.deep_health_check_configurations.serialize_aws_json_1_1(
-                value["deep_health_check_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeClusterOperationResponse:
     out: DescribeClusterOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:

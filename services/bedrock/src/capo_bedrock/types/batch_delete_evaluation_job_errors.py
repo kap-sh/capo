@@ -11,17 +11,6 @@ BatchDeleteEvaluationJobErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteEvaluationJobErrors) -> list:
-    import capo_bedrock.types.batch_delete_evaluation_job_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock.types.batch_delete_evaluation_job_error.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchDeleteEvaluationJobErrors:
     import capo_bedrock.types.batch_delete_evaluation_job_error
 

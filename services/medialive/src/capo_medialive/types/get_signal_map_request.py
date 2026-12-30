@@ -17,12 +17,3 @@ class GetSignalMapRequest(TypedDict, closed=True):
 def serialize_json(value: GetSignalMapRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSignalMapRequest:
-    out: GetSignalMapRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

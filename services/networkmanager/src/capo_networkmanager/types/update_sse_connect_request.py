@@ -42,24 +42,3 @@ def serialize_json(value: UpdateSseConnectRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSseConnectRequest:
-    out: UpdateSseConnectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SseConnectId") is not None:
-        out["sse_connect_id"] = data["SseConnectId"]
-    else:
-        out["sse_connect_id"] = ""
-    if data.get("SseRegions") is not None:
-        import capo_networkmanager.types.sse_region_name_list
-
-        out["sse_regions"] = (
-            capo_networkmanager.types.sse_region_name_list.deserialize_json(
-                data["SseRegions"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

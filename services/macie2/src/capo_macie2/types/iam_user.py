@@ -20,19 +20,6 @@ class IamUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamUser) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "principal_id" in value:
-        out["principalId"] = value["principal_id"]
-    if "user_name" in value:
-        out["userName"] = value["user_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> IamUser:
     out: IamUser = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

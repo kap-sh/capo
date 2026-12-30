@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: KinesisStreamsInputUpdate) -> dict:
     if "role_arn_update" in value:
         out["RoleARNUpdate"] = value["role_arn_update"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> KinesisStreamsInputUpdate:
-    out: KinesisStreamsInputUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARNUpdate") is not None:
-        out["resource_arn_update"] = data["ResourceARNUpdate"]
-    if data.get("RoleARNUpdate") is not None:
-        out["role_arn_update"] = data["RoleARNUpdate"]
-    return out

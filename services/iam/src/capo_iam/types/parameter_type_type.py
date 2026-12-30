@@ -15,18 +15,8 @@ parameterTypeType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: parameterTypeType) -> str:
-    return value
-
-
 def from_query_text(text: str) -> parameterTypeType:
     return cast(parameterTypeType, text)
-
-
-def serialize_query(
-    value: parameterTypeType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pairs.append((prefix, to_query_text(value)))
 
 
 def deserialize_query(el: Element) -> parameterTypeType:

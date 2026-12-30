@@ -22,14 +22,3 @@ class DescribeNodeRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeNodeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeNodeRequest:
-    out: DescribeNodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NodeId") is not None:
-        out["node_id"] = data["NodeId"]
-    else:
-        out["node_id"] = ""
-    if data.get("OwnerAccount") is not None:
-        out["owner_account"] = data["OwnerAccount"]
-    return out

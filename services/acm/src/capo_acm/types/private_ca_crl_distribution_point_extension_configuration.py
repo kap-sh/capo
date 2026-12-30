@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(
     out: dict = {}
     out["OmitExtension"] = value["omit_extension"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> PrivateCaCrlDistributionPointExtensionConfiguration:
-    out: PrivateCaCrlDistributionPointExtensionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("OmitExtension") is not None:
-        out["omit_extension"] = data["OmitExtension"]
-    else:
-        out["omit_extension"] = False
-    return out

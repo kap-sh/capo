@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.arn
     import capo_clouddirectory.types.attribute_name_and_value_list
@@ -61,53 +59,4 @@ def serialize_json(value: AttachTypedLinkRequest) -> dict:
             value["attributes"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> AttachTypedLinkRequest:
-    out: AttachTypedLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceObjectReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["source_object_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["SourceObjectReference"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AttachTypedLinkRequest.source_object_reference required"
-        )
-    if data.get("TargetObjectReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["target_object_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["TargetObjectReference"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AttachTypedLinkRequest.target_object_reference required"
-        )
-    if data.get("TypedLinkFacet") is not None:
-        import capo_clouddirectory.types.typed_link_schema_and_facet_name
-
-        out["typed_link_facet"] = (
-            capo_clouddirectory.types.typed_link_schema_and_facet_name.deserialize_json(
-                data["TypedLinkFacet"]
-            )
-        )
-    else:
-        raise DeserializationError("AttachTypedLinkRequest.typed_link_facet required")
-    if data.get("Attributes") is not None:
-        import capo_clouddirectory.types.attribute_name_and_value_list
-
-        out["attributes"] = (
-            capo_clouddirectory.types.attribute_name_and_value_list.deserialize_json(
-                data["Attributes"]
-            )
-        )
-    else:
-        out["attributes"] = []
     return out

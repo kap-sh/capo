@@ -23,23 +23,6 @@ class RevenuePathStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevenuePathStatistics) -> dict:
-    out: dict = {}
-    out["Path"] = value["path"]
-    out["Percentage"] = (
-        "NaN"
-        if value.get("percentage", 0) != value.get("percentage", 0)
-        else "Infinity"
-        if value.get("percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("percentage", 0) == float("-inf")
-        else value.get("percentage", 0)
-    )
-    out["Amount"] = value["amount"]
-    out["RequestCount"] = value.get("request_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RevenuePathStatistics:
     out: RevenuePathStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:

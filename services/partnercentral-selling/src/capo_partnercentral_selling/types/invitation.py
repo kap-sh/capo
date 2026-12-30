@@ -36,35 +36,6 @@ def serialize_aws_json_1_0(value: Invitation) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Invitation:
-    out: Invitation = {}  # type: ignore[typeddict-item]
-    if data.get("Message") is not None:
-        out["message"] = data["Message"]
-    else:
-        out["message"] = ""
-    if data.get("Receiver") is not None:
-        import capo_partnercentral_selling.types.receiver
-
-        out["receiver"] = (
-            capo_partnercentral_selling.types.receiver.deserialize_aws_json_1_0(
-                data["Receiver"]
-            )
-        )
-    else:
-        out["receiver"] = {"$unknown": {"name": ""}}
-    if data.get("Payload") is not None:
-        import capo_partnercentral_selling.types.payload
-
-        out["payload"] = (
-            capo_partnercentral_selling.types.payload.deserialize_aws_json_1_0(
-                data["Payload"]
-            )
-        )
-    else:
-        out["payload"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: Invitation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:

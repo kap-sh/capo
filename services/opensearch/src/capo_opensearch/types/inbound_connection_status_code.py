@@ -15,9 +15,5 @@ InboundConnectionStatusCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundConnectionStatusCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InboundConnectionStatusCode:
     return cast(InboundConnectionStatusCode, data)

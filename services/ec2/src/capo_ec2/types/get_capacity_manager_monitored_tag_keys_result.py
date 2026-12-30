@@ -21,24 +21,6 @@ class GetCapacityManagerMonitoredTagKeysResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetCapacityManagerMonitoredTagKeysResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_manager_tag_keys" in value:
-        import capo_ec2.types.capacity_manager_monitored_tag_key_list
-
-        capo_ec2.types.capacity_manager_monitored_tag_key_list.serialize_ec2_query(
-            value["capacity_manager_tag_keys"],
-            pairs,
-            f"{key_prefix}CapacityManagerTagKeySet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetCapacityManagerMonitoredTagKeysResult:
     out: GetCapacityManagerMonitoredTagKeysResult = {}  # type: ignore[typeddict-item]
     child_capacity_manager_tag_keys = el.find("capacityManagerTagKeySet")

@@ -16,16 +16,6 @@ class UpdateProtectedJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProtectedJobOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.protected_job
-
-    out["protectedJob"] = capo_cleanrooms.types.protected_job.serialize_json(
-        value["protected_job"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateProtectedJobOutput:
     out: UpdateProtectedJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("protectedJob") is not None:

@@ -19,21 +19,6 @@ class GetAgreementTermsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAgreementTermsOutput) -> dict:
-    out: dict = {}
-    if "accepted_terms" in value:
-        import capo_marketplace_agreement.types.accepted_term_list
-
-        out["acceptedTerms"] = (
-            capo_marketplace_agreement.types.accepted_term_list.serialize_aws_json_1_0(
-                value["accepted_terms"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAgreementTermsOutput:
     out: GetAgreementTermsOutput = {}  # type: ignore[typeddict-item]
     if data.get("acceptedTerms") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetAgreementTermsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAgreementTermsOutput) -> dict:
-    out: dict = {}
-    if "accepted_terms" in value:
-        import capo_marketplace_agreement.types.accepted_term_list
-
-        out["acceptedTerms"] = (
-            capo_marketplace_agreement.types.accepted_term_list.serialize_cbor(
-                value["accepted_terms"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAgreementTermsOutput:
     out: GetAgreementTermsOutput = {}  # type: ignore[typeddict-item]
     if data.get("acceptedTerms") is not None:

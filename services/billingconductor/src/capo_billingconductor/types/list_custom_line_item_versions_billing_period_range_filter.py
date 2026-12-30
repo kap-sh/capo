@@ -27,12 +27,3 @@ def serialize_json(value: ListCustomLineItemVersionsBillingPeriodRangeFilter) ->
     if "end_billing_period" in value:
         out["EndBillingPeriod"] = value["end_billing_period"]
     return out
-
-
-def deserialize_json(data: dict) -> ListCustomLineItemVersionsBillingPeriodRangeFilter:
-    out: ListCustomLineItemVersionsBillingPeriodRangeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("StartBillingPeriod") is not None:
-        out["start_billing_period"] = data["StartBillingPeriod"]
-    if data.get("EndBillingPeriod") is not None:
-        out["end_billing_period"] = data["EndBillingPeriod"]
-    return out

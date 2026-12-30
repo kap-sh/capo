@@ -17,19 +17,6 @@ class ListVersionsByFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVersionsByFunctionResponse) -> dict:
-    out: dict = {}
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "versions" in value:
-        import capo_lambda.types.function_list
-
-        out["Versions"] = capo_lambda.types.function_list.serialize_json(
-            value["versions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListVersionsByFunctionResponse:
     out: ListVersionsByFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:

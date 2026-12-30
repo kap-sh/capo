@@ -43,47 +43,6 @@ class AlarmHistoryItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AlarmHistoryItem) -> dict:
-    out: dict = {}
-    if "alarm_name" in value:
-        out["AlarmName"] = value["alarm_name"]
-    if "alarm_contributor_id" in value:
-        out["AlarmContributorId"] = value["alarm_contributor_id"]
-    if "alarm_type" in value:
-        import capo_cloudwatch.types.alarm_type
-
-        out["AlarmType"] = capo_cloudwatch.types.alarm_type.serialize_aws_json_1_0(
-            value["alarm_type"]
-        )
-    if "timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["Timestamp"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["timestamp"]
-        )
-    if "history_item_type" in value:
-        import capo_cloudwatch.types.history_item_type
-
-        out["HistoryItemType"] = (
-            capo_cloudwatch.types.history_item_type.serialize_aws_json_1_0(
-                value["history_item_type"]
-            )
-        )
-    if "history_summary" in value:
-        out["HistorySummary"] = value["history_summary"]
-    if "history_data" in value:
-        out["HistoryData"] = value["history_data"]
-    if "alarm_contributor_attributes" in value:
-        import capo_cloudwatch.types.contributor_attributes
-
-        out["AlarmContributorAttributes"] = (
-            capo_cloudwatch.types.contributor_attributes.serialize_aws_json_1_0(
-                value["alarm_contributor_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AlarmHistoryItem:
     out: AlarmHistoryItem = {}  # type: ignore[typeddict-item]
     if data.get("AlarmName") is not None:
@@ -126,48 +85,6 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmHistoryItem:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AlarmHistoryItem, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "alarm_name" in value:
-        pairs.append((f"{key_prefix}AlarmName", str(value["alarm_name"])))
-    if "alarm_contributor_id" in value:
-        pairs.append(
-            (f"{key_prefix}AlarmContributorId", str(value["alarm_contributor_id"]))
-        )
-    if "alarm_type" in value:
-        import capo_cloudwatch.types.alarm_type
-
-        capo_cloudwatch.types.alarm_type.serialize_query(
-            value["alarm_type"], pairs, f"{key_prefix}AlarmType"
-        )
-    if "timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["timestamp"], pairs, f"{key_prefix}Timestamp"
-        )
-    if "history_item_type" in value:
-        import capo_cloudwatch.types.history_item_type
-
-        capo_cloudwatch.types.history_item_type.serialize_query(
-            value["history_item_type"], pairs, f"{key_prefix}HistoryItemType"
-        )
-    if "history_summary" in value:
-        pairs.append((f"{key_prefix}HistorySummary", str(value["history_summary"])))
-    if "history_data" in value:
-        pairs.append((f"{key_prefix}HistoryData", str(value["history_data"])))
-    if "alarm_contributor_attributes" in value:
-        import capo_cloudwatch.types.contributor_attributes
-
-        capo_cloudwatch.types.contributor_attributes.serialize_query(
-            value["alarm_contributor_attributes"],
-            pairs,
-            f"{key_prefix}AlarmContributorAttributes",
-        )
-
-
 def deserialize_query(el: Element) -> AlarmHistoryItem:
     out: AlarmHistoryItem = {}  # type: ignore[typeddict-item]
     child_alarm_name = el.find("AlarmName")
@@ -218,45 +135,6 @@ def deserialize_query(el: Element) -> AlarmHistoryItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlarmHistoryItem) -> dict:
-    out: dict = {}
-    if "alarm_name" in value:
-        out["AlarmName"] = value["alarm_name"]
-    if "alarm_contributor_id" in value:
-        out["AlarmContributorId"] = value["alarm_contributor_id"]
-    if "alarm_type" in value:
-        import capo_cloudwatch.types.alarm_type
-
-        out["AlarmType"] = capo_cloudwatch.types.alarm_type.serialize_cbor(
-            value["alarm_type"]
-        )
-    if "timestamp" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["Timestamp"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["timestamp"]
-        )
-    if "history_item_type" in value:
-        import capo_cloudwatch.types.history_item_type
-
-        out["HistoryItemType"] = capo_cloudwatch.types.history_item_type.serialize_cbor(
-            value["history_item_type"]
-        )
-    if "history_summary" in value:
-        out["HistorySummary"] = value["history_summary"]
-    if "history_data" in value:
-        out["HistoryData"] = value["history_data"]
-    if "alarm_contributor_attributes" in value:
-        import capo_cloudwatch.types.contributor_attributes
-
-        out["AlarmContributorAttributes"] = (
-            capo_cloudwatch.types.contributor_attributes.serialize_cbor(
-                value["alarm_contributor_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AlarmHistoryItem:
     out: AlarmHistoryItem = {}  # type: ignore[typeddict-item]
     if data.get("AlarmName") is not None:

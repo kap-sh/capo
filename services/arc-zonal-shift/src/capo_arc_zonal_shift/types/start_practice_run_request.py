@@ -28,20 +28,3 @@ def serialize_json(value: StartPracticeRunRequest) -> dict:
     out["awayFrom"] = value["away_from"]
     out["comment"] = value["comment"]
     return out
-
-
-def deserialize_json(data: dict) -> StartPracticeRunRequest:
-    out: StartPracticeRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceIdentifier") is not None:
-        out["resource_identifier"] = data["resourceIdentifier"]
-    else:
-        out["resource_identifier"] = ""
-    if data.get("awayFrom") is not None:
-        out["away_from"] = data["awayFrom"]
-    else:
-        out["away_from"] = ""
-    if data.get("comment") is not None:
-        out["comment"] = data["comment"]
-    else:
-        out["comment"] = ""
-    return out

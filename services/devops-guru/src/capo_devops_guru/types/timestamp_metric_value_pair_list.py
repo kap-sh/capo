@@ -11,17 +11,6 @@ TimestampMetricValuePairList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimestampMetricValuePairList) -> list:
-    import capo_devops_guru.types.timestamp_metric_value_pair
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_devops_guru.types.timestamp_metric_value_pair.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TimestampMetricValuePairList:
     import capo_devops_guru.types.timestamp_metric_value_pair
 

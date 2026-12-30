@@ -22,27 +22,6 @@ class MessageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageMetadata) -> dict:
-    out: dict = {}
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    if "receipts" in value:
-        import capo_connectparticipant.types.receipts
-
-        out["Receipts"] = capo_connectparticipant.types.receipts.serialize_json(
-            value["receipts"]
-        )
-    if "message_processing_status" in value:
-        import capo_connectparticipant.types.message_processing_status
-
-        out["MessageProcessingStatus"] = (
-            capo_connectparticipant.types.message_processing_status.serialize_json(
-                value["message_processing_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MessageMetadata:
     out: MessageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:

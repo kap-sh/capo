@@ -11,19 +11,6 @@ ServiceNetworkVpcEndpointAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNetworkVpcEndpointAssociationList) -> list:
-    import capo_vpc_lattice.types.service_network_endpoint_association
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_vpc_lattice.types.service_network_endpoint_association.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ServiceNetworkVpcEndpointAssociationList:
     import capo_vpc_lattice.types.service_network_endpoint_association
 

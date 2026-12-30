@@ -20,16 +20,6 @@ class CreateListingChangeSetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateListingChangeSetOutput) -> dict:
-    out: dict = {}
-    out["listingId"] = value["listing_id"]
-    out["listingRevision"] = value["listing_revision"]
-    import capo_datazone.types.listing_status
-
-    out["status"] = capo_datazone.types.listing_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateListingChangeSetOutput:
     out: CreateListingChangeSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("listingId") is not None:

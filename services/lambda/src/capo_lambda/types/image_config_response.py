@@ -17,23 +17,6 @@ class ImageConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageConfigResponse) -> dict:
-    out: dict = {}
-    if "image_config" in value:
-        import capo_lambda.types.image_config
-
-        out["ImageConfig"] = capo_lambda.types.image_config.serialize_json(
-            value["image_config"]
-        )
-    if "error" in value:
-        import capo_lambda.types.image_config_error
-
-        out["Error"] = capo_lambda.types.image_config_error.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImageConfigResponse:
     out: ImageConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImageConfig") is not None:

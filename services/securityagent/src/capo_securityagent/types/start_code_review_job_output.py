@@ -28,35 +28,6 @@ class StartCodeReviewJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCodeReviewJobOutput) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["title"] = value["title"]
-    if "status" in value:
-        import capo_securityagent.types.job_status
-
-        out["status"] = capo_securityagent.types.job_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    out["codeReviewId"] = value["code_review_id"]
-    out["codeReviewJobId"] = value["code_review_job_id"]
-    if "agent_space_id" in value:
-        out["agentSpaceId"] = value["agent_space_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartCodeReviewJobOutput:
     out: StartCodeReviewJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

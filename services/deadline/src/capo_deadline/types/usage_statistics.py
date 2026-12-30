@@ -16,14 +16,3 @@ def serialize_json(value: UsageStatistics) -> list:
     for item in value:
         out.append(capo_deadline.types.usage_statistic.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> UsageStatistics:
-    import capo_deadline.types.usage_statistic
-
-    out: UsageStatistics = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_deadline.types.usage_statistic.deserialize_json(item))
-    return out

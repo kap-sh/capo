@@ -19,16 +19,3 @@ class LogoutUserRequest(TypedDict, closed=True):
 def serialize_json(value: LogoutUserRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> LogoutUserRequest:
-    out: LogoutUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    return out

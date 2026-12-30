@@ -11,15 +11,6 @@ class DeleteThreatModelFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteThreatModelFailure) -> dict:
-    out: dict = {}
-    if "threat_model_id" in value:
-        out["threatModelId"] = value["threat_model_id"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteThreatModelFailure:
     out: DeleteThreatModelFailure = {}  # type: ignore[typeddict-item]
     if data.get("threatModelId") is not None:

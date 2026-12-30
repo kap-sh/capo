@@ -11,19 +11,6 @@ BatchDeleteTaxRegistrationErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteTaxRegistrationErrors) -> list:
-    import capo_taxsettings.types.batch_delete_tax_registration_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_taxsettings.types.batch_delete_tax_registration_error.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchDeleteTaxRegistrationErrors:
     import capo_taxsettings.types.batch_delete_tax_registration_error
 

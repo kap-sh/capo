@@ -41,36 +41,3 @@ def serialize_json(value: UpdateUserProfileInput) -> dict:
     if "session_name" in value:
         out["sessionName"] = value["session_name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateUserProfileInput:
-    out: UpdateUserProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("userIdentifier") is not None:
-        out["user_identifier"] = data["userIdentifier"]
-    else:
-        out["user_identifier"] = ""
-    if data.get("type") is not None:
-        import capo_datazone.types.user_profile_type
-
-        out["type"] = capo_datazone.types.user_profile_type.deserialize_json(
-            data["type"]
-        )
-    if data.get("status") is not None:
-        import capo_datazone.types.user_profile_status
-
-        out["status"] = capo_datazone.types.user_profile_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_datazone.types.user_profile_status.UserProfileStatus", ""
-        )
-    if data.get("sessionName") is not None:
-        out["session_name"] = data["sessionName"]
-    return out

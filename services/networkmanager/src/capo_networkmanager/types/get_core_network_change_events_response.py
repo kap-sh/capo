@@ -19,21 +19,6 @@ class GetCoreNetworkChangeEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCoreNetworkChangeEventsResponse) -> dict:
-    out: dict = {}
-    if "core_network_change_events" in value:
-        import capo_networkmanager.types.core_network_change_event_list
-
-        out["CoreNetworkChangeEvents"] = (
-            capo_networkmanager.types.core_network_change_event_list.serialize_json(
-                value["core_network_change_events"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetCoreNetworkChangeEventsResponse:
     out: GetCoreNetworkChangeEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkChangeEvents") is not None:

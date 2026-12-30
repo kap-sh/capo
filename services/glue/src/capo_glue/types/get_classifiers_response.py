@@ -17,19 +17,6 @@ class GetClassifiersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetClassifiersResponse) -> dict:
-    out: dict = {}
-    if "classifiers" in value:
-        import capo_glue.types.classifier_list
-
-        out["Classifiers"] = capo_glue.types.classifier_list.serialize_aws_json_1_1(
-            value["classifiers"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetClassifiersResponse:
     out: GetClassifiersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Classifiers") is not None:

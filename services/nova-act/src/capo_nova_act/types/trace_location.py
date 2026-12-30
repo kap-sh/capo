@@ -17,17 +17,6 @@ class TraceLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceLocation) -> dict:
-    out: dict = {}
-    import capo_nova_act.types.trace_location_type
-
-    out["locationType"] = capo_nova_act.types.trace_location_type.serialize_json(
-        value["location_type"]
-    )
-    out["location"] = value["location"]
-    return out
-
-
 def deserialize_json(data: dict) -> TraceLocation:
     out: TraceLocation = {}  # type: ignore[typeddict-item]
     if data.get("locationType") is not None:

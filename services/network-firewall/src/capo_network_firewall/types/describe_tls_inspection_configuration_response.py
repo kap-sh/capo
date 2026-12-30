@@ -24,27 +24,6 @@ class DescribeTLSInspectionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeTLSInspectionConfigurationResponse) -> dict:
-    out: dict = {}
-    out["UpdateToken"] = value["update_token"]
-    if "tls_inspection_configuration" in value:
-        import capo_network_firewall.types.tls_inspection_configuration
-
-        out["TLSInspectionConfiguration"] = (
-            capo_network_firewall.types.tls_inspection_configuration.serialize_aws_json_1_0(
-                value["tls_inspection_configuration"]
-            )
-        )
-    import capo_network_firewall.types.tls_inspection_configuration_response
-
-    out["TLSInspectionConfigurationResponse"] = (
-        capo_network_firewall.types.tls_inspection_configuration_response.serialize_aws_json_1_0(
-            value["tls_inspection_configuration_response"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeTLSInspectionConfigurationResponse:
     out: DescribeTLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
@@ -75,27 +54,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeTLSInspectionConfigurationRe
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTLSInspectionConfigurationResponse) -> dict:
-    out: dict = {}
-    out["UpdateToken"] = value["update_token"]
-    if "tls_inspection_configuration" in value:
-        import capo_network_firewall.types.tls_inspection_configuration
-
-        out["TLSInspectionConfiguration"] = (
-            capo_network_firewall.types.tls_inspection_configuration.serialize_cbor(
-                value["tls_inspection_configuration"]
-            )
-        )
-    import capo_network_firewall.types.tls_inspection_configuration_response
-
-    out["TLSInspectionConfigurationResponse"] = (
-        capo_network_firewall.types.tls_inspection_configuration_response.serialize_cbor(
-            value["tls_inspection_configuration_response"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeTLSInspectionConfigurationResponse:
     out: DescribeTLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:

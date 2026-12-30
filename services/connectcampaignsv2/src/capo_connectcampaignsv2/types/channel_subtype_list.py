@@ -11,9 +11,5 @@ ChannelSubtypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelSubtypeList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ChannelSubtypeList:
     return [item for item in data if item is not None]

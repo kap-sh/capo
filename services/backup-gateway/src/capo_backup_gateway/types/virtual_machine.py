@@ -28,27 +28,6 @@ class VirtualMachine(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VirtualMachine) -> dict:
-    out: dict = {}
-    if "host_name" in value:
-        out["HostName"] = value["host_name"]
-    if "hypervisor_id" in value:
-        out["HypervisorId"] = value["hypervisor_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "last_backup_date" in value:
-        import capo_backup_gateway.types.time
-
-        out["LastBackupDate"] = capo_backup_gateway.types.time.serialize_aws_json_1_0(
-            value["last_backup_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VirtualMachine:
     out: VirtualMachine = {}  # type: ignore[typeddict-item]
     if data.get("HostName") is not None:
@@ -73,27 +52,6 @@ def deserialize_aws_json_1_0(data: dict) -> VirtualMachine:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VirtualMachine) -> dict:
-    out: dict = {}
-    if "host_name" in value:
-        out["HostName"] = value["host_name"]
-    if "hypervisor_id" in value:
-        out["HypervisorId"] = value["hypervisor_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "last_backup_date" in value:
-        import capo_backup_gateway.types.time
-
-        out["LastBackupDate"] = capo_backup_gateway.types.time.serialize_cbor(
-            value["last_backup_date"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> VirtualMachine:
     out: VirtualMachine = {}  # type: ignore[typeddict-item]
     if data.get("HostName") is not None:

@@ -36,49 +36,6 @@ class DirectoryConnectSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryConnectSettingsDescription) -> dict:
-    out: dict = {}
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_ids" in value:
-        import capo_directory_service.types.subnet_ids
-
-        out["SubnetIds"] = (
-            capo_directory_service.types.subnet_ids.serialize_aws_json_1_1(
-                value["subnet_ids"]
-            )
-        )
-    if "customer_user_name" in value:
-        out["CustomerUserName"] = value["customer_user_name"]
-    if "security_group_id" in value:
-        out["SecurityGroupId"] = value["security_group_id"]
-    if "availability_zones" in value:
-        import capo_directory_service.types.availability_zones
-
-        out["AvailabilityZones"] = (
-            capo_directory_service.types.availability_zones.serialize_aws_json_1_1(
-                value["availability_zones"]
-            )
-        )
-    if "connect_ips" in value:
-        import capo_directory_service.types.ip_addrs
-
-        out["ConnectIps"] = (
-            capo_directory_service.types.ip_addrs.serialize_aws_json_1_1(
-                value["connect_ips"]
-            )
-        )
-    if "connect_ips_v6" in value:
-        import capo_directory_service.types.ip_v6_addrs
-
-        out["ConnectIpsV6"] = (
-            capo_directory_service.types.ip_v6_addrs.serialize_aws_json_1_1(
-                value["connect_ips_v6"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DirectoryConnectSettingsDescription:
     out: DirectoryConnectSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
@@ -123,43 +80,6 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConnectSettingsDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryConnectSettingsDescription) -> dict:
-    out: dict = {}
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_ids" in value:
-        import capo_directory_service.types.subnet_ids
-
-        out["SubnetIds"] = capo_directory_service.types.subnet_ids.serialize_cbor(
-            value["subnet_ids"]
-        )
-    if "customer_user_name" in value:
-        out["CustomerUserName"] = value["customer_user_name"]
-    if "security_group_id" in value:
-        out["SecurityGroupId"] = value["security_group_id"]
-    if "availability_zones" in value:
-        import capo_directory_service.types.availability_zones
-
-        out["AvailabilityZones"] = (
-            capo_directory_service.types.availability_zones.serialize_cbor(
-                value["availability_zones"]
-            )
-        )
-    if "connect_ips" in value:
-        import capo_directory_service.types.ip_addrs
-
-        out["ConnectIps"] = capo_directory_service.types.ip_addrs.serialize_cbor(
-            value["connect_ips"]
-        )
-    if "connect_ips_v6" in value:
-        import capo_directory_service.types.ip_v6_addrs
-
-        out["ConnectIpsV6"] = capo_directory_service.types.ip_v6_addrs.serialize_cbor(
-            value["connect_ips_v6"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DirectoryConnectSettingsDescription:
     out: DirectoryConnectSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:

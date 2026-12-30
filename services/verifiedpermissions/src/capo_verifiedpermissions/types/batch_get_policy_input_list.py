@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: BatchGetPolicyInputList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> BatchGetPolicyInputList:
-    import capo_verifiedpermissions.types.batch_get_policy_input_item
-
-    out: BatchGetPolicyInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_verifiedpermissions.types.batch_get_policy_input_item.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

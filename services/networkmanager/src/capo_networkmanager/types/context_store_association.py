@@ -29,29 +29,6 @@ class ContextStoreAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextStoreAssociation) -> dict:
-    out: dict = {}
-    if "context_store_id" in value:
-        out["ContextStoreId"] = value["context_store_id"]
-    if "transit_gateway_arn" in value:
-        out["TransitGatewayArn"] = value["transit_gateway_arn"]
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "state" in value:
-        import capo_networkmanager.types.context_store_association_state
-
-        out["State"] = (
-            capo_networkmanager.types.context_store_association_state.serialize_json(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContextStoreAssociation:
     out: ContextStoreAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ContextStoreId") is not None:

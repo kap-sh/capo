@@ -21,25 +21,6 @@ class PayerResponsibilityEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PayerResponsibilityEntry) -> dict:
-    out: dict = {}
-    if "scope" in value:
-        import capo_vpc_lattice.types.payer_responsibility_scope
-
-        out["scope"] = capo_vpc_lattice.types.payer_responsibility_scope.serialize_json(
-            value["scope"]
-        )
-    if "payer_responsibility_type" in value:
-        import capo_vpc_lattice.types.payer_responsibility_payer
-
-        out["payerResponsibilityType"] = (
-            capo_vpc_lattice.types.payer_responsibility_payer.serialize_json(
-                value["payer_responsibility_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PayerResponsibilityEntry:
     out: PayerResponsibilityEntry = {}  # type: ignore[typeddict-item]
     if data.get("scope") is not None:

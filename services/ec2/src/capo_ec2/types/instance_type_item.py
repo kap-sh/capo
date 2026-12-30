@@ -16,14 +16,6 @@ class InstanceTypeItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceTypeItem, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_type" in value:
-        pairs.append((f"{key_prefix}InstanceType", str(value["instance_type"])))
-
-
 def deserialize_ec2_query(el: Element) -> InstanceTypeItem:
     out: InstanceTypeItem = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")

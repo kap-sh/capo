@@ -59,39 +59,6 @@ def serialize_json(value: RestoreTestingSelectionForUpdate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RestoreTestingSelectionForUpdate:
-    out: RestoreTestingSelectionForUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    if data.get("ProtectedResourceArns") is not None:
-        import capo_backup.types.string_list
-
-        out["protected_resource_arns"] = capo_backup.types.string_list.deserialize_json(
-            data["ProtectedResourceArns"]
-        )
-    if data.get("ProtectedResourceConditions") is not None:
-        import capo_backup.types.protected_resource_conditions
-
-        out["protected_resource_conditions"] = (
-            capo_backup.types.protected_resource_conditions.deserialize_json(
-                data["ProtectedResourceConditions"]
-            )
-        )
-    if data.get("RestoreMetadataOverrides") is not None:
-        import capo_backup.types.sensitive_string_map
-
-        out["restore_metadata_overrides"] = (
-            capo_backup.types.sensitive_string_map.deserialize_json(
-                data["RestoreMetadataOverrides"]
-            )
-        )
-    if data.get("ValidationWindowHours") is not None:
-        out["validation_window_hours"] = data["ValidationWindowHours"]
-    else:
-        out["validation_window_hours"] = 0
-    return out
-
-
 def redact_sensitive(value: RestoreTestingSelectionForUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restore_metadata_overrides" in value:

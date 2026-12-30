@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DescribeRegionRequest) -> dict:
     out["InstanceArn"] = value["instance_arn"]
     out["RegionName"] = value["region_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeRegionRequest:
-    out: DescribeRegionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("RegionName") is not None:
-        out["region_name"] = data["RegionName"]
-    else:
-        out["region_name"] = ""
-    return out

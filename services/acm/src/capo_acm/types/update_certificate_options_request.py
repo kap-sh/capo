@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_acm.types.arn
     import capo_acm.types.certificate_options
@@ -27,21 +25,4 @@ def serialize_aws_json_1_1(value: UpdateCertificateOptionsRequest) -> dict:
     out["Options"] = capo_acm.types.certificate_options.serialize_aws_json_1_1(
         value["options"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCertificateOptionsRequest:
-    out: UpdateCertificateOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateArn") is not None:
-        out["certificate_arn"] = data["CertificateArn"]
-    else:
-        out["certificate_arn"] = ""
-    if data.get("Options") is not None:
-        import capo_acm.types.certificate_options
-
-        out["options"] = capo_acm.types.certificate_options.deserialize_aws_json_1_1(
-            data["Options"]
-        )
-    else:
-        raise DeserializationError("UpdateCertificateOptionsRequest.options required")
     return out

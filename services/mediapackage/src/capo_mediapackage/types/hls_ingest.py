@@ -16,19 +16,6 @@ class HlsIngest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsIngest) -> dict:
-    out: dict = {}
-    if "ingest_endpoints" in value:
-        import capo_mediapackage.types.__list_of_ingest_endpoint
-
-        out["ingestEndpoints"] = (
-            capo_mediapackage.types.__list_of_ingest_endpoint.serialize_json(
-                value["ingest_endpoints"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HlsIngest:
     out: HlsIngest = {}  # type: ignore[typeddict-item]
     if data.get("ingestEndpoints") is not None:

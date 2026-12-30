@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: StreamProcessingStopSelector) -> dict:
     if "max_duration_in_seconds" in value:
         out["MaxDurationInSeconds"] = value["max_duration_in_seconds"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StreamProcessingStopSelector:
-    out: StreamProcessingStopSelector = {}  # type: ignore[typeddict-item]
-    if data.get("MaxDurationInSeconds") is not None:
-        out["max_duration_in_seconds"] = data["MaxDurationInSeconds"]
-    return out

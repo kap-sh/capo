@@ -40,24 +40,3 @@ def serialize_json(value: SearchResourcesTagCriterion) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchResourcesTagCriterion:
-    out: SearchResourcesTagCriterion = {}  # type: ignore[typeddict-item]
-    if data.get("comparator") is not None:
-        import capo_macie2.types.search_resources_comparator
-
-        out["comparator"] = (
-            capo_macie2.types.search_resources_comparator.deserialize_json(
-                data["comparator"]
-            )
-        )
-    if data.get("tagValues") is not None:
-        import capo_macie2.types.__list_of_search_resources_tag_criterion_pair
-
-        out["tag_values"] = (
-            capo_macie2.types.__list_of_search_resources_tag_criterion_pair.deserialize_json(
-                data["tagValues"]
-            )
-        )
-    return out

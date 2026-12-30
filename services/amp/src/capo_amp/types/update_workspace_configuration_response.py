@@ -16,16 +16,6 @@ class UpdateWorkspaceConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspaceConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_amp.types.workspace_configuration_status
-
-    out["status"] = capo_amp.types.workspace_configuration_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateWorkspaceConfigurationResponse:
     out: UpdateWorkspaceConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

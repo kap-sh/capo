@@ -47,34 +47,3 @@ def serialize_cbor(value: ListCurationProposalsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListCurationProposalsRequest:
-    out: ListCurationProposalsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("status") is not None:
-        import capo_context.types.curation_proposal_status
-
-        out["status"] = capo_context.types.curation_proposal_status.deserialize_cbor(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_context.types.curation_proposal_status.CurationProposalStatus", ""
-        )
-    if data.get("accessControl") is not None:
-        import capo_context.types.access_control
-
-        out["access_control"] = capo_context.types.access_control.deserialize_cbor(
-            data["accessControl"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

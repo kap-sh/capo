@@ -19,19 +19,6 @@ class ListAggregatorsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAggregatorsV2Response) -> dict:
-    out: dict = {}
-    if "aggregators_v2" in value:
-        import capo_securityhub.types.aggregator_v2_list
-
-        out["AggregatorsV2"] = capo_securityhub.types.aggregator_v2_list.serialize_json(
-            value["aggregators_v2"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAggregatorsV2Response:
     out: ListAggregatorsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("AggregatorsV2") is not None:

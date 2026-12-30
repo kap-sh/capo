@@ -44,9 +44,5 @@ LastUpdateStatusReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LastUpdateStatusReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LastUpdateStatusReasonCode:
     return cast(LastUpdateStatusReasonCode, data)

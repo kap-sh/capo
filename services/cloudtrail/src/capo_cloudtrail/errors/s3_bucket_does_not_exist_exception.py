@@ -17,13 +17,6 @@ class S3BucketDoesNotExistException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3BucketDoesNotExistException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3BucketDoesNotExistException_:
     out: S3BucketDoesNotExistException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

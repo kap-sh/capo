@@ -22,16 +22,3 @@ def serialize_json(value: QueryText) -> dict:
     out["text"] = value["text"]
     out["metadataKey"] = value["metadata_key"]
     return out
-
-
-def deserialize_json(data: dict) -> QueryText:
-    out: QueryText = {}  # type: ignore[typeddict-item]
-    if data.get("text") is not None:
-        out["text"] = data["text"]
-    else:
-        out["text"] = ""
-    if data.get("metadataKey") is not None:
-        out["metadata_key"] = data["metadataKey"]
-    else:
-        out["metadata_key"] = ""
-    return out

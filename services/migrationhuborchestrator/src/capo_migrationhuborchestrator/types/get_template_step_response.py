@@ -50,55 +50,6 @@ class GetTemplateStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemplateStepResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "step_group_id" in value:
-        out["stepGroupId"] = value["step_group_id"]
-    if "template_id" in value:
-        out["templateId"] = value["template_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "step_action_type" in value:
-        out["stepActionType"] = value["step_action_type"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "previous" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
-                value["previous"]
-            )
-        )
-    if "next" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["next"] = capo_migrationhuborchestrator.types.string_list.serialize_json(
-            value["next"]
-        )
-    if "outputs" in value:
-        import capo_migrationhuborchestrator.types.step_output_list
-
-        out["outputs"] = (
-            capo_migrationhuborchestrator.types.step_output_list.serialize_json(
-                value["outputs"]
-            )
-        )
-    if "step_automation_configuration" in value:
-        import capo_migrationhuborchestrator.types.step_automation_configuration
-
-        out["stepAutomationConfiguration"] = (
-            capo_migrationhuborchestrator.types.step_automation_configuration.serialize_json(
-                value["step_automation_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTemplateStepResponse:
     out: GetTemplateStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

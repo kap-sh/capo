@@ -25,18 +25,3 @@ class ListRoomsRequest(TypedDict, closed=True):
 def serialize_json(value: ListRoomsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRoomsRequest:
-    out: ListRoomsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("MemberId") is not None:
-        out["member_id"] = data["MemberId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

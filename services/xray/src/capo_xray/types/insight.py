@@ -50,67 +50,6 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Insight) -> dict:
-    out: dict = {}
-    if "insight_id" in value:
-        out["InsightId"] = value["insight_id"]
-    if "group_arn" in value:
-        out["GroupARN"] = value["group_arn"]
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    if "root_cause_service_id" in value:
-        import capo_xray.types.service_id
-
-        out["RootCauseServiceId"] = capo_xray.types.service_id.serialize_json(
-            value["root_cause_service_id"]
-        )
-    if "categories" in value:
-        import capo_xray.types.insight_category_list
-
-        out["Categories"] = capo_xray.types.insight_category_list.serialize_json(
-            value["categories"]
-        )
-    if "state" in value:
-        import capo_xray.types.insight_state
-
-        out["State"] = capo_xray.types.insight_state.serialize_json(value["state"])
-    if "start_time" in value:
-        import capo_xray.types.timestamp
-
-        out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_xray.types.timestamp
-
-        out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
-    if "summary" in value:
-        out["Summary"] = value["summary"]
-    if "client_request_impact_statistics" in value:
-        import capo_xray.types.request_impact_statistics
-
-        out["ClientRequestImpactStatistics"] = (
-            capo_xray.types.request_impact_statistics.serialize_json(
-                value["client_request_impact_statistics"]
-            )
-        )
-    if "root_cause_service_request_impact_statistics" in value:
-        import capo_xray.types.request_impact_statistics
-
-        out["RootCauseServiceRequestImpactStatistics"] = (
-            capo_xray.types.request_impact_statistics.serialize_json(
-                value["root_cause_service_request_impact_statistics"]
-            )
-        )
-    if "top_anomalous_services" in value:
-        import capo_xray.types.anomalous_service_list
-
-        out["TopAnomalousServices"] = (
-            capo_xray.types.anomalous_service_list.serialize_json(
-                value["top_anomalous_services"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:

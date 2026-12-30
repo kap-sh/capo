@@ -20,16 +20,3 @@ def serialize_json(value: DeleteDetectorRequests) -> list:
             capo_iot_events_data.types.delete_detector_request.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> DeleteDetectorRequests:
-    import capo_iot_events_data.types.delete_detector_request
-
-    out: DeleteDetectorRequests = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iot_events_data.types.delete_detector_request.deserialize_json(item)
-        )
-    return out

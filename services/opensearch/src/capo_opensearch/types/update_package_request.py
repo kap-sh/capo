@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_opensearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_opensearch.types.commit_message
     import capo_opensearch.types.package_configuration
@@ -63,43 +61,6 @@ def serialize_json(value: UpdatePackageRequest) -> dict:
         out["PackageEncryptionOptions"] = (
             capo_opensearch.types.package_encryption_options.serialize_json(
                 value["package_encryption_options"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdatePackageRequest:
-    out: UpdatePackageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PackageID") is not None:
-        out["package_id"] = data["PackageID"]
-    else:
-        out["package_id"] = ""
-    if data.get("PackageSource") is not None:
-        import capo_opensearch.types.package_source
-
-        out["package_source"] = capo_opensearch.types.package_source.deserialize_json(
-            data["PackageSource"]
-        )
-    else:
-        raise DeserializationError("UpdatePackageRequest.package_source required")
-    if data.get("PackageDescription") is not None:
-        out["package_description"] = data["PackageDescription"]
-    if data.get("CommitMessage") is not None:
-        out["commit_message"] = data["CommitMessage"]
-    if data.get("PackageConfiguration") is not None:
-        import capo_opensearch.types.package_configuration
-
-        out["package_configuration"] = (
-            capo_opensearch.types.package_configuration.deserialize_json(
-                data["PackageConfiguration"]
-            )
-        )
-    if data.get("PackageEncryptionOptions") is not None:
-        import capo_opensearch.types.package_encryption_options
-
-        out["package_encryption_options"] = (
-            capo_opensearch.types.package_encryption_options.deserialize_json(
-                data["PackageEncryptionOptions"]
             )
         )
     return out

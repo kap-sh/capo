@@ -40,24 +40,3 @@ def serialize_json(value: UpdateGlobalSettingsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGlobalSettingsRequest:
-    out: UpdateGlobalSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BusinessCalling") is not None:
-        import capo_chime.types.business_calling_settings
-
-        out["business_calling"] = (
-            capo_chime.types.business_calling_settings.deserialize_json(
-                data["BusinessCalling"]
-            )
-        )
-    if data.get("VoiceConnector") is not None:
-        import capo_chime.types.voice_connector_settings
-
-        out["voice_connector"] = (
-            capo_chime.types.voice_connector_settings.deserialize_json(
-                data["VoiceConnector"]
-            )
-        )
-    return out

@@ -40,40 +40,6 @@ def serialize_json(value: SecurityRequirementArtifact) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SecurityRequirementArtifact:
-    out: SecurityRequirementArtifact = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("format") is not None:
-        import capo_securityagent.types.security_requirement_artifact_format
-
-        out["format"] = (
-            capo_securityagent.types.security_requirement_artifact_format.deserialize_json(
-                data["format"]
-            )
-        )
-    else:
-        import typing
-
-        out["format"] = typing.cast(
-            "capo_securityagent.types.security_requirement_artifact_format.SecurityRequirementArtifactFormat",
-            "",
-        )
-    if data.get("content") is not None:
-        import capo_securityagent.types.security_requirement_document_content
-
-        out["content"] = (
-            capo_securityagent.types.security_requirement_document_content.deserialize_json(
-                data["content"]
-            )
-        )
-    else:
-        out["content"] = b""
-    return out
-
-
 def redact_sensitive(value: SecurityRequirementArtifact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

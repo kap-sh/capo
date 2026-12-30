@@ -18,14 +18,3 @@ def serialize_json(value: CaseRuleIdentifierList) -> list:
     for item in value:
         out.append(capo_connectcases.types.case_rule_identifier.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> CaseRuleIdentifierList:
-    import capo_connectcases.types.case_rule_identifier
-
-    out: CaseRuleIdentifierList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connectcases.types.case_rule_identifier.deserialize_json(item))
-    return out

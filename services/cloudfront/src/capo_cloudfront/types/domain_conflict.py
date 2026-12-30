@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.distribution_resource_type
@@ -25,18 +25,6 @@ class DomainConflict(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DomainConflict, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Domain").text = str(value["domain"])
-    import capo_cloudfront.types.distribution_resource_type
-
-    capo_cloudfront.types.distribution_resource_type.serialize_xml(
-        value["resource_type"], el, "ResourceType"
-    )
-    SubElement(el, "ResourceId").text = str(value["resource_id"])
-    SubElement(el, "AccountId").text = str(value["account_id"])
-
-
 def deserialize_xml(el: Element) -> DomainConflict:
     out: DomainConflict = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")

@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: CatalogEntry) -> dict:
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CatalogEntry:
-    out: CatalogEntry = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    return out

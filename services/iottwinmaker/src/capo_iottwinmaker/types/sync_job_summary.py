@@ -28,35 +28,6 @@ class SyncJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyncJobSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "workspace_id" in value:
-        out["workspaceId"] = value["workspace_id"]
-    if "sync_source" in value:
-        out["syncSource"] = value["sync_source"]
-    if "status" in value:
-        import capo_iottwinmaker.types.sync_job_status
-
-        out["status"] = capo_iottwinmaker.types.sync_job_status.serialize_json(
-            value["status"]
-        )
-    if "creation_date_time" in value:
-        import capo_iottwinmaker.types.timestamp
-
-        out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "update_date_time" in value:
-        import capo_iottwinmaker.types.timestamp
-
-        out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-            value["update_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SyncJobSummary:
     out: SyncJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

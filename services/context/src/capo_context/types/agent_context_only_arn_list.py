@@ -13,7 +13,3 @@ AgentContextOnlyArnList: TypeAlias = list[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AgentContextOnlyArnList) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> AgentContextOnlyArnList:
-    return [item for item in data if item is not None]

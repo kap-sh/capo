@@ -50,42 +50,6 @@ class DescribeThingRegistrationTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeThingRegistrationTaskResponse) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "creation_date" in value:
-        import capo_iot.types.creation_date
-
-        out["creationDate"] = capo_iot.types.creation_date.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.last_modified_date
-
-        out["lastModifiedDate"] = capo_iot.types.last_modified_date.serialize_json(
-            value["last_modified_date"]
-        )
-    if "template_body" in value:
-        out["templateBody"] = value["template_body"]
-    if "input_file_bucket" in value:
-        out["inputFileBucket"] = value["input_file_bucket"]
-    if "input_file_key" in value:
-        out["inputFileKey"] = value["input_file_key"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "status" in value:
-        import capo_iot.types.status
-
-        out["status"] = capo_iot.types.status.serialize_json(value["status"])
-    if "message" in value:
-        out["message"] = value["message"]
-    out["successCount"] = value.get("success_count", 0)
-    out["failureCount"] = value.get("failure_count", 0)
-    out["percentageProgress"] = value.get("percentage_progress", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeThingRegistrationTaskResponse:
     out: DescribeThingRegistrationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

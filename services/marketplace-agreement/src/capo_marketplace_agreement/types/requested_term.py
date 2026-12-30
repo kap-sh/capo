@@ -33,23 +33,6 @@ def serialize_aws_json_1_0(value: RequestedTerm) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RequestedTerm:
-    out: RequestedTerm = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("configuration") is not None:
-        import capo_marketplace_agreement.types.requested_term_configuration
-
-        out["configuration"] = (
-            capo_marketplace_agreement.types.requested_term_configuration.deserialize_aws_json_1_0(
-                data["configuration"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RequestedTerm) -> dict:
     out: dict = {}
@@ -60,23 +43,6 @@ def serialize_cbor(value: RequestedTerm) -> dict:
         out["configuration"] = (
             capo_marketplace_agreement.types.requested_term_configuration.serialize_cbor(
                 value["configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> RequestedTerm:
-    out: RequestedTerm = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("configuration") is not None:
-        import capo_marketplace_agreement.types.requested_term_configuration
-
-        out["configuration"] = (
-            capo_marketplace_agreement.types.requested_term_configuration.deserialize_cbor(
-                data["configuration"]
             )
         )
     return out

@@ -34,29 +34,6 @@ class ResourceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceMetadata) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_workdocs.types.resource_type
-
-        out["Type"] = capo_workdocs.types.resource_type.serialize_json(value["type"])
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "original_name" in value:
-        out["OriginalName"] = value["original_name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    if "owner" in value:
-        import capo_workdocs.types.user_metadata
-
-        out["Owner"] = capo_workdocs.types.user_metadata.serialize_json(value["owner"])
-    if "parent_id" in value:
-        out["ParentId"] = value["parent_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceMetadata:
     out: ResourceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

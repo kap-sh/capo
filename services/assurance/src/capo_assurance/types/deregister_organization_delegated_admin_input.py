@@ -18,12 +18,3 @@ def serialize_cbor(value: DeregisterOrganizationDelegatedAdminInput) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeregisterOrganizationDelegatedAdminInput:
-    out: DeregisterOrganizationDelegatedAdminInput = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    return out

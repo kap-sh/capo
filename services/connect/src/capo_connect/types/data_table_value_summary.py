@@ -43,45 +43,6 @@ class DataTableValueSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableValueSummary) -> dict:
-    out: dict = {}
-    if "record_id" in value:
-        out["RecordId"] = value["record_id"]
-    if "attribute_id" in value:
-        out["AttributeId"] = value["attribute_id"]
-    import capo_connect.types.primary_values_response_set
-
-    out["PrimaryValues"] = (
-        capo_connect.types.primary_values_response_set.serialize_json(
-            value["primary_values"]
-        )
-    )
-    out["AttributeName"] = value["attribute_name"]
-    import capo_connect.types.data_table_attribute_value_type
-
-    out["ValueType"] = (
-        capo_connect.types.data_table_attribute_value_type.serialize_json(
-            value["value_type"]
-        )
-    )
-    out["Value"] = value["value"]
-    if "lock_version" in value:
-        import capo_connect.types.data_table_lock_version
-
-        out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
-            value["lock_version"]
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataTableValueSummary:
     out: DataTableValueSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: CancelBulkOperationInput) -> dict:
     out: dict = {}
     out["BulkOperationArn"] = value["bulk_operation_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CancelBulkOperationInput:
-    out: CancelBulkOperationInput = {}  # type: ignore[typeddict-item]
-    if data.get("BulkOperationArn") is not None:
-        out["bulk_operation_arn"] = data["BulkOperationArn"]
-    else:
-        out["bulk_operation_arn"] = ""
-    return out

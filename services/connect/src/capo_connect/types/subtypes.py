@@ -11,7 +11,3 @@ Subtypes: TypeAlias = list["capo_connect.types.subtype.Subtype"]
 # --- restJson1 ser/de ---
 def serialize_json(value: Subtypes) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> Subtypes:
-    return [item for item in data if item is not None]

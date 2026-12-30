@@ -29,21 +29,6 @@ def serialize_json(value: DisconnectUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DisconnectUserRequest:
-    out: DisconnectUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roomIdentifier") is not None:
-        out["room_identifier"] = data["roomIdentifier"]
-    else:
-        out["room_identifier"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    return out
-
-
 def redact_sensitive(value: DisconnectUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_id" in value:

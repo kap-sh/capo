@@ -38,41 +38,6 @@ class AgentRecommendationItemSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentRecommendationItemSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["recommendationArn"] = value["recommendation_arn"]
-    import capo_wellarchitected.types.recommendation_item_type
-
-    out["type"] = capo_wellarchitected.types.recommendation_item_type.serialize_json(
-        value["type"]
-    )
-    out["metadata"] = value["metadata"]
-    out["createdBy"] = value["created_by"]
-    import capo_wellarchitected._protocol.serialize
-
-    out["createdAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "last_modified_by" in value:
-        out["lastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_at" in value:
-        import capo_wellarchitected._protocol.serialize
-
-        out["lastModifiedAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-            value["last_modified_at"]
-        )
-    if "auto_remediation" in value:
-        import capo_wellarchitected.types.auto_remediation
-
-        out["autoRemediation"] = (
-            capo_wellarchitected.types.auto_remediation.serialize_json(
-                value["auto_remediation"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentRecommendationItemSummary:
     out: AgentRecommendationItemSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

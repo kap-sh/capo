@@ -11,13 +11,6 @@ class MessageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageMetadata) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    out["messageIndex"] = value["message_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> MessageMetadata:
     out: MessageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

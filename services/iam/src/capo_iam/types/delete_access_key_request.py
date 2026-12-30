@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.access_key_id_type
     import capo_iam.types.existing_user_name_type
@@ -28,16 +26,3 @@ def serialize_query(
     if "user_name" in value:
         pairs.append((f"{key_prefix}UserName", str(value["user_name"])))
     pairs.append((f"{key_prefix}AccessKeyId", str(value["access_key_id"])))
-
-
-def deserialize_query(el: Element) -> DeleteAccessKeyRequest:
-    out: DeleteAccessKeyRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    child_access_key_id = el.find("AccessKeyId")
-    if child_access_key_id is not None:
-        out["access_key_id"] = str(child_access_key_id.text or "")
-    else:
-        out["access_key_id"] = ""
-    return out

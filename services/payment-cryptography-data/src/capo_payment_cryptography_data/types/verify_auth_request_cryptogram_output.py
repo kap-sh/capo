@@ -24,15 +24,6 @@ class VerifyAuthRequestCryptogramOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyAuthRequestCryptogramOutput) -> dict:
-    out: dict = {}
-    out["KeyArn"] = value["key_arn"]
-    out["KeyCheckValue"] = value["key_check_value"]
-    if "auth_response_value" in value:
-        out["AuthResponseValue"] = value["auth_response_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> VerifyAuthRequestCryptogramOutput:
     out: VerifyAuthRequestCryptogramOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:

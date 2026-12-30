@@ -11,9 +11,5 @@ PreferenceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreferenceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PreferenceStatus:
     return cast(PreferenceStatus, data)

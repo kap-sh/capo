@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.launch_template_id
     import capo_ec2.types.string
@@ -37,17 +35,3 @@ def serialize_ec2_query(
         )
     if "version" in value:
         pairs.append((f"{key_prefix}Version", str(value["version"])))
-
-
-def deserialize_ec2_query(el: Element) -> LaunchTemplateSpecification:
-    out: LaunchTemplateSpecification = {}  # type: ignore[typeddict-item]
-    child_launch_template_id = el.find("LaunchTemplateId")
-    if child_launch_template_id is not None:
-        out["launch_template_id"] = str(child_launch_template_id.text or "")
-    child_launch_template_name = el.find("LaunchTemplateName")
-    if child_launch_template_name is not None:
-        out["launch_template_name"] = str(child_launch_template_name.text or "")
-    child_version = el.find("Version")
-    if child_version is not None:
-        out["version"] = str(child_version.text or "")
-    return out

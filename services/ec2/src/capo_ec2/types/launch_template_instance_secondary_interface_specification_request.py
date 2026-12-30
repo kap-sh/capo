@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -114,69 +112,3 @@ def serialize_ec2_query(
         capo_ec2.types.secondary_interface_vlan_mode.serialize_ec2_query(
             value["vlan_mode"], pairs, f"{key_prefix}VlanMode"
         )
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest:
-    out: LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest = {}  # type: ignore[typeddict-item]
-    child_delete_on_termination = el.find("DeleteOnTermination")
-    if child_delete_on_termination is not None:
-        out["delete_on_termination"] = (
-            child_delete_on_termination.text or ""
-        ).lower() == "true"
-    child_device_index = el.find("DeviceIndex")
-    if child_device_index is not None:
-        out["device_index"] = int(child_device_index.text or "")
-    child_private_ip_addresses = el.find("PrivateIpAddress")
-    if child_private_ip_addresses is not None:
-        import capo_ec2.types.secondary_interface_private_ip_address_specification_list_request
-
-        out["private_ip_addresses"] = (
-            capo_ec2.types.secondary_interface_private_ip_address_specification_list_request.deserialize_ec2_query(
-                child_private_ip_addresses
-            )
-        )
-    child_private_ip_address_count = el.find("PrivateIpAddressCount")
-    if child_private_ip_address_count is not None:
-        out["private_ip_address_count"] = int(child_private_ip_address_count.text or "")
-    child_secondary_subnet_id = el.find("SecondarySubnetId")
-    if child_secondary_subnet_id is not None:
-        out["secondary_subnet_id"] = str(child_secondary_subnet_id.text or "")
-    child_interface_type = el.find("InterfaceType")
-    if child_interface_type is not None:
-        import capo_ec2.types.secondary_interface_type
-
-        out["interface_type"] = (
-            capo_ec2.types.secondary_interface_type.deserialize_ec2_query(
-                child_interface_type
-            )
-        )
-    child_network_card_index = el.find("NetworkCardIndex")
-    if child_network_card_index is not None:
-        out["network_card_index"] = int(child_network_card_index.text or "")
-    child_ipv6_addresses = el.find("Ipv6Address")
-    if child_ipv6_addresses is not None:
-        import capo_ec2.types.launch_template_secondary_interface_ipv6_address_list_request
-
-        out["ipv6_addresses"] = (
-            capo_ec2.types.launch_template_secondary_interface_ipv6_address_list_request.deserialize_ec2_query(
-                child_ipv6_addresses
-            )
-        )
-    child_ipv6_address_count = el.find("Ipv6AddressCount")
-    if child_ipv6_address_count is not None:
-        out["ipv6_address_count"] = int(child_ipv6_address_count.text or "")
-    child_ena_queue_count = el.find("EnaQueueCount")
-    if child_ena_queue_count is not None:
-        out["ena_queue_count"] = int(child_ena_queue_count.text or "")
-    child_vlan_mode = el.find("VlanMode")
-    if child_vlan_mode is not None:
-        import capo_ec2.types.secondary_interface_vlan_mode
-
-        out["vlan_mode"] = (
-            capo_ec2.types.secondary_interface_vlan_mode.deserialize_ec2_query(
-                child_vlan_mode
-            )
-        )
-    return out

@@ -17,18 +17,6 @@ class ListDatasetDataSegmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasetDataSegmentsResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.data_segment_summaries
-
-    out["dataSegments"] = capo_iotsitewise.types.data_segment_summaries.serialize_json(
-        value["data_segments"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDatasetDataSegmentsResponse:
     out: ListDatasetDataSegmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSegments") is not None:

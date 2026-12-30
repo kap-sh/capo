@@ -54,51 +54,6 @@ class DetectorModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorModelConfiguration) -> dict:
-    out: dict = {}
-    if "detector_model_name" in value:
-        out["detectorModelName"] = value["detector_model_name"]
-    if "detector_model_version" in value:
-        out["detectorModelVersion"] = value["detector_model_version"]
-    if "detector_model_description" in value:
-        out["detectorModelDescription"] = value["detector_model_description"]
-    if "detector_model_arn" in value:
-        out["detectorModelArn"] = value["detector_model_arn"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "creation_time" in value:
-        import capo_iot_events.types.timestamp
-
-        out["creationTime"] = capo_iot_events.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_update_time" in value:
-        import capo_iot_events.types.timestamp
-
-        out["lastUpdateTime"] = capo_iot_events.types.timestamp.serialize_json(
-            value["last_update_time"]
-        )
-    if "status" in value:
-        import capo_iot_events.types.detector_model_version_status
-
-        out["status"] = (
-            capo_iot_events.types.detector_model_version_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "key" in value:
-        out["key"] = value["key"]
-    if "evaluation_method" in value:
-        import capo_iot_events.types.evaluation_method
-
-        out["evaluationMethod"] = (
-            capo_iot_events.types.evaluation_method.serialize_json(
-                value["evaluation_method"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DetectorModelConfiguration:
     out: DetectorModelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("detectorModelName") is not None:

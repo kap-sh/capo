@@ -19,16 +19,3 @@ class DescribeVodSourceRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeVodSourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeVodSourceRequest:
-    out: DescribeVodSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceLocationName") is not None:
-        out["source_location_name"] = data["SourceLocationName"]
-    else:
-        out["source_location_name"] = ""
-    if data.get("VodSourceName") is not None:
-        out["vod_source_name"] = data["VodSourceName"]
-    else:
-        out["vod_source_name"] = ""
-    return out

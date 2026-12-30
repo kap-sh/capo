@@ -25,31 +25,6 @@ class LifecycleEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LifecycleEvent) -> dict:
-    out: dict = {}
-    if "lifecycle_event_type" in value:
-        out["lifecycleEventType"] = value["lifecycle_event_type"]
-    if "date" in value:
-        import capo_health.types.timestamp
-
-        out["date"] = capo_health.types.timestamp.serialize_aws_json_1_1(value["date"])
-    if "regions" in value:
-        import capo_health.types.region_list
-
-        out["regions"] = capo_health.types.region_list.serialize_aws_json_1_1(
-            value["regions"]
-        )
-    if "impact_risks" in value:
-        import capo_health.types.impact_risk_list
-
-        out["impactRisks"] = capo_health.types.impact_risk_list.serialize_aws_json_1_1(
-            value["impact_risks"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LifecycleEvent:
     out: LifecycleEvent = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleEventType") is not None:
@@ -78,29 +53,6 @@ def deserialize_aws_json_1_1(data: dict) -> LifecycleEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LifecycleEvent) -> dict:
-    out: dict = {}
-    if "lifecycle_event_type" in value:
-        out["lifecycleEventType"] = value["lifecycle_event_type"]
-    if "date" in value:
-        import capo_health.types.timestamp
-
-        out["date"] = capo_health.types.timestamp.serialize_cbor(value["date"])
-    if "regions" in value:
-        import capo_health.types.region_list
-
-        out["regions"] = capo_health.types.region_list.serialize_cbor(value["regions"])
-    if "impact_risks" in value:
-        import capo_health.types.impact_risk_list
-
-        out["impactRisks"] = capo_health.types.impact_risk_list.serialize_cbor(
-            value["impact_risks"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> LifecycleEvent:
     out: LifecycleEvent = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleEventType") is not None:

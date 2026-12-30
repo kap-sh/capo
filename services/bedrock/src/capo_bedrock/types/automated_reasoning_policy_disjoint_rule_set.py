@@ -17,25 +17,6 @@ class AutomatedReasoningPolicyDisjointRuleSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDisjointRuleSet) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list
-
-    out["variables"] = (
-        capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list.serialize_json(
-            value["variables"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_disjointed_rule_id_list
-
-    out["rules"] = (
-        capo_bedrock.types.automated_reasoning_policy_disjointed_rule_id_list.serialize_json(
-            value["rules"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyDisjointRuleSet:
     out: AutomatedReasoningPolicyDisjointRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("variables") is not None:

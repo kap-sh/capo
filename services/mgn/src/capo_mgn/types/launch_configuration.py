@@ -52,45 +52,6 @@ class LaunchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchConfiguration) -> dict:
-    out: dict = {}
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "ec2_launch_template_id" in value:
-        out["ec2LaunchTemplateID"] = value["ec2_launch_template_id"]
-    if "launch_disposition" in value:
-        out["launchDisposition"] = value["launch_disposition"]
-    if "target_instance_type_right_sizing_method" in value:
-        out["targetInstanceTypeRightSizingMethod"] = value[
-            "target_instance_type_right_sizing_method"
-        ]
-    if "copy_private_ip" in value:
-        out["copyPrivateIp"] = value["copy_private_ip"]
-    if "copy_tags" in value:
-        out["copyTags"] = value["copy_tags"]
-    if "licensing" in value:
-        import capo_mgn.types.licensing
-
-        out["licensing"] = capo_mgn.types.licensing.serialize_json(value["licensing"])
-    if "boot_mode" in value:
-        out["bootMode"] = value["boot_mode"]
-    if "post_launch_actions" in value:
-        import capo_mgn.types.post_launch_actions
-
-        out["postLaunchActions"] = capo_mgn.types.post_launch_actions.serialize_json(
-            value["post_launch_actions"]
-        )
-    if "enable_map_auto_tagging" in value:
-        out["enableMapAutoTagging"] = value["enable_map_auto_tagging"]
-    if "map_auto_tagging_mpe_id" in value:
-        out["mapAutoTaggingMpeID"] = value["map_auto_tagging_mpe_id"]
-    if "map_auto_tagging_key" in value:
-        out["mapAutoTaggingKey"] = value["map_auto_tagging_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> LaunchConfiguration:
     out: LaunchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:

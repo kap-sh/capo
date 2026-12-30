@@ -40,36 +40,3 @@ def serialize_json(value: SamplingStatisticsDocument) -> dict:
     out["SampledCount"] = value.get("sampled_count", 0)
     out["BorrowCount"] = value.get("borrow_count", 0)
     return out
-
-
-def deserialize_json(data: dict) -> SamplingStatisticsDocument:
-    out: SamplingStatisticsDocument = {}  # type: ignore[typeddict-item]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    else:
-        out["rule_name"] = ""
-    if data.get("ClientID") is not None:
-        out["client_id"] = data["ClientID"]
-    else:
-        out["client_id"] = ""
-    if data.get("Timestamp") is not None:
-        import capo_xray.types.timestamp
-
-        out["timestamp"] = capo_xray.types.timestamp.deserialize_json(data["Timestamp"])
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("RequestCount") is not None:
-        out["request_count"] = data["RequestCount"]
-    else:
-        out["request_count"] = 0
-    if data.get("SampledCount") is not None:
-        out["sampled_count"] = data["SampledCount"]
-    else:
-        out["sampled_count"] = 0
-    if data.get("BorrowCount") is not None:
-        out["borrow_count"] = data["BorrowCount"]
-    else:
-        out["borrow_count"] = 0
-    return out

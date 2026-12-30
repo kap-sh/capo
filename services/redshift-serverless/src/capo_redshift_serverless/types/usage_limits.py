@@ -9,17 +9,6 @@ UsageLimits: TypeAlias = list["capo_redshift_serverless.types.usage_limit.UsageL
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageLimits) -> list:
-    import capo_redshift_serverless.types.usage_limit
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_redshift_serverless.types.usage_limit.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> UsageLimits:
     import capo_redshift_serverless.types.usage_limit
 

@@ -40,39 +40,6 @@ class ListWebhookItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListWebhookItem) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.webhook_definition
-
-    out["definition"] = (
-        capo_codepipeline.types.webhook_definition.serialize_aws_json_1_1(
-            value["definition"]
-        )
-    )
-    out["url"] = value["url"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "last_triggered" in value:
-        import capo_codepipeline.types.webhook_last_triggered
-
-        out["lastTriggered"] = (
-            capo_codepipeline.types.webhook_last_triggered.serialize_aws_json_1_1(
-                value["last_triggered"]
-            )
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_codepipeline.types.tag_list
-
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListWebhookItem:
     out: ListWebhookItem = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:
@@ -113,35 +80,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListWebhookItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListWebhookItem) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.webhook_definition
-
-    out["definition"] = capo_codepipeline.types.webhook_definition.serialize_cbor(
-        value["definition"]
-    )
-    out["url"] = value["url"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "last_triggered" in value:
-        import capo_codepipeline.types.webhook_last_triggered
-
-        out["lastTriggered"] = (
-            capo_codepipeline.types.webhook_last_triggered.serialize_cbor(
-                value["last_triggered"]
-            )
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_codepipeline.types.tag_list
-
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListWebhookItem:
     out: ListWebhookItem = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:

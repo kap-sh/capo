@@ -17,19 +17,6 @@ class ListMetricValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMetricValuesResponse) -> dict:
-    out: dict = {}
-    if "metric_datum_list" in value:
-        import capo_iot.types.metric_datum_list
-
-        out["metricDatumList"] = capo_iot.types.metric_datum_list.serialize_json(
-            value["metric_datum_list"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListMetricValuesResponse:
     out: ListMetricValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricDatumList") is not None:

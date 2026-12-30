@@ -33,24 +33,3 @@ def serialize_json(value: MouseClickArguments) -> dict:
     if "click_count" in value:
         out["clickCount"] = value["click_count"]
     return out
-
-
-def deserialize_json(data: dict) -> MouseClickArguments:
-    out: MouseClickArguments = {}  # type: ignore[typeddict-item]
-    if data.get("x") is not None:
-        out["x"] = data["x"]
-    else:
-        out["x"] = 0
-    if data.get("y") is not None:
-        out["y"] = data["y"]
-    else:
-        out["y"] = 0
-    if data.get("button") is not None:
-        import capo_bedrock_agentcore.types.mouse_button
-
-        out["button"] = capo_bedrock_agentcore.types.mouse_button.deserialize_json(
-            data["button"]
-        )
-    if data.get("clickCount") is not None:
-        out["click_count"] = data["clickCount"]
-    return out

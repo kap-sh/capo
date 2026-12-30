@@ -20,22 +20,6 @@ class DomainEndpointOptionsStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DomainEndpointOptionsStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.domain_endpoint_options
-
-    capo_cloudsearch.types.domain_endpoint_options.serialize_query(
-        value["options"], pairs, f"{key_prefix}Options"
-    )
-    import capo_cloudsearch.types.option_status
-
-    capo_cloudsearch.types.option_status.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-
-
 def deserialize_query(el: Element) -> DomainEndpointOptionsStatus:
     out: DomainEndpointOptionsStatus = {}  # type: ignore[typeddict-item]
     child_options = el.find("Options")

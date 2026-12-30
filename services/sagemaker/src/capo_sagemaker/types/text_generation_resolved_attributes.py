@@ -14,13 +14,6 @@ class TextGenerationResolvedAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TextGenerationResolvedAttributes) -> dict:
-    out: dict = {}
-    if "base_model_name" in value:
-        out["BaseModelName"] = value["base_model_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TextGenerationResolvedAttributes:
     out: TextGenerationResolvedAttributes = {}  # type: ignore[typeddict-item]
     if data.get("BaseModelName") is not None:

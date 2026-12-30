@@ -39,24 +39,3 @@ def serialize_json(value: GeneralAuthorizationUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GeneralAuthorizationUpdate:
-    out: GeneralAuthorizationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("AuthMaterialsToAdd") is not None:
-        import capo_iot_managed_integrations.types.auth_materials
-
-        out["auth_materials_to_add"] = (
-            capo_iot_managed_integrations.types.auth_materials.deserialize_json(
-                data["AuthMaterialsToAdd"]
-            )
-        )
-    if data.get("AuthMaterialsToUpdate") is not None:
-        import capo_iot_managed_integrations.types.auth_materials
-
-        out["auth_materials_to_update"] = (
-            capo_iot_managed_integrations.types.auth_materials.deserialize_json(
-                data["AuthMaterialsToUpdate"]
-            )
-        )
-    return out

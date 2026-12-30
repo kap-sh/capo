@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_codeguru_reviewer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_codeguru_reviewer.types.analysis_types
     import capo_codeguru_reviewer.types.repository_analysis
@@ -38,29 +36,6 @@ def serialize_json(value: CodeReviewType) -> dict:
         out["AnalysisTypes"] = (
             capo_codeguru_reviewer.types.analysis_types.serialize_json(
                 value["analysis_types"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CodeReviewType:
-    out: CodeReviewType = {}  # type: ignore[typeddict-item]
-    if data.get("RepositoryAnalysis") is not None:
-        import capo_codeguru_reviewer.types.repository_analysis
-
-        out["repository_analysis"] = (
-            capo_codeguru_reviewer.types.repository_analysis.deserialize_json(
-                data["RepositoryAnalysis"]
-            )
-        )
-    else:
-        raise DeserializationError("CodeReviewType.repository_analysis required")
-    if data.get("AnalysisTypes") is not None:
-        import capo_codeguru_reviewer.types.analysis_types
-
-        out["analysis_types"] = (
-            capo_codeguru_reviewer.types.analysis_types.deserialize_json(
-                data["AnalysisTypes"]
             )
         )
     return out

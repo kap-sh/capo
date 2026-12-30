@@ -45,65 +45,6 @@ class PredictorMonitorEvaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictorMonitorEvaluation) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "monitor_arn" in value:
-        out["MonitorArn"] = value["monitor_arn"]
-    if "evaluation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["EvaluationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["evaluation_time"]
-        )
-    if "evaluation_state" in value:
-        out["EvaluationState"] = value["evaluation_state"]
-    if "window_start_datetime" in value:
-        import capo_forecast.types.timestamp
-
-        out["WindowStartDatetime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["window_start_datetime"]
-            )
-        )
-    if "window_end_datetime" in value:
-        import capo_forecast.types.timestamp
-
-        out["WindowEndDatetime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["window_end_datetime"]
-        )
-    if "predictor_event" in value:
-        import capo_forecast.types.predictor_event
-
-        out["PredictorEvent"] = (
-            capo_forecast.types.predictor_event.serialize_aws_json_1_1(
-                value["predictor_event"]
-            )
-        )
-    if "monitor_data_source" in value:
-        import capo_forecast.types.monitor_data_source
-
-        out["MonitorDataSource"] = (
-            capo_forecast.types.monitor_data_source.serialize_aws_json_1_1(
-                value["monitor_data_source"]
-            )
-        )
-    if "metric_results" in value:
-        import capo_forecast.types.metric_results
-
-        out["MetricResults"] = (
-            capo_forecast.types.metric_results.serialize_aws_json_1_1(
-                value["metric_results"]
-            )
-        )
-    if "num_items_evaluated" in value:
-        out["NumItemsEvaluated"] = value["num_items_evaluated"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PredictorMonitorEvaluation:
     out: PredictorMonitorEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

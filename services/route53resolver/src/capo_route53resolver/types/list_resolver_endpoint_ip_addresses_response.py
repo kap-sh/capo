@@ -22,23 +22,6 @@ class ListResolverEndpointIpAddressesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResolverEndpointIpAddressesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
-    if "ip_addresses" in value:
-        import capo_route53resolver.types.ip_addresses_response
-
-        out["IpAddresses"] = (
-            capo_route53resolver.types.ip_addresses_response.serialize_aws_json_1_1(
-                value["ip_addresses"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResolverEndpointIpAddressesResponse:
     out: ListResolverEndpointIpAddressesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -25,19 +25,6 @@ class GetDeployablePatchSnapshotForInstanceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeployablePatchSnapshotForInstanceResult) -> dict:
-    out: dict = {}
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    if "snapshot_download_url" in value:
-        out["SnapshotDownloadUrl"] = value["snapshot_download_url"]
-    if "product" in value:
-        out["Product"] = value["product"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDeployablePatchSnapshotForInstanceResult:
     out: GetDeployablePatchSnapshotForInstanceResult = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:

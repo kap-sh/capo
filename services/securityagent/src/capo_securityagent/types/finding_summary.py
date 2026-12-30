@@ -47,63 +47,6 @@ class FindingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingSummary) -> dict:
-    out: dict = {}
-    out["findingId"] = value["finding_id"]
-    out["agentSpaceId"] = value["agent_space_id"]
-    if "pentest_id" in value:
-        out["pentestId"] = value["pentest_id"]
-    if "pentest_job_id" in value:
-        out["pentestJobId"] = value["pentest_job_id"]
-    if "code_review_id" in value:
-        out["codeReviewId"] = value["code_review_id"]
-    if "code_review_job_id" in value:
-        out["codeReviewJobId"] = value["code_review_job_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        import capo_securityagent.types.finding_status
-
-        out["status"] = capo_securityagent.types.finding_status.serialize_json(
-            value["status"]
-        )
-    if "risk_type" in value:
-        out["riskType"] = value["risk_type"]
-    if "risk_level" in value:
-        import capo_securityagent.types.risk_level
-
-        out["riskLevel"] = capo_securityagent.types.risk_level.serialize_json(
-            value["risk_level"]
-        )
-    if "confidence" in value:
-        import capo_securityagent.types.confidence_level
-
-        out["confidence"] = capo_securityagent.types.confidence_level.serialize_json(
-            value["confidence"]
-        )
-    if "validation_status" in value:
-        import capo_securityagent.types.validation_status
-
-        out["validationStatus"] = (
-            capo_securityagent.types.validation_status.serialize_json(
-                value["validation_status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingSummary:
     out: FindingSummary = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:

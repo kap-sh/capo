@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdateDataSourceInput) -> dict:
     out["DataSourceId"] = value["data_source_id"]
     out["DataSourceName"] = value["data_source_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDataSourceInput:
-    out: UpdateDataSourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    else:
-        out["data_source_id"] = ""
-    if data.get("DataSourceName") is not None:
-        out["data_source_name"] = data["DataSourceName"]
-    else:
-        out["data_source_name"] = ""
-    return out

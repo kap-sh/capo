@@ -46,26 +46,3 @@ def serialize_json(value: DescribeCanariesLastRunRequest) -> dict:
             value["browser_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DescribeCanariesLastRunRequest:
-    out: DescribeCanariesLastRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Names") is not None:
-        import capo_synthetics.types.describe_canaries_last_run_name_filter
-
-        out["names"] = (
-            capo_synthetics.types.describe_canaries_last_run_name_filter.deserialize_json(
-                data["Names"]
-            )
-        )
-    if data.get("BrowserType") is not None:
-        import capo_synthetics.types.browser_type
-
-        out["browser_type"] = capo_synthetics.types.browser_type.deserialize_json(
-            data["BrowserType"]
-        )
-    return out

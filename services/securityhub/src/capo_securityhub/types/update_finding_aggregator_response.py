@@ -27,23 +27,6 @@ class UpdateFindingAggregatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFindingAggregatorResponse) -> dict:
-    out: dict = {}
-    if "finding_aggregator_arn" in value:
-        out["FindingAggregatorArn"] = value["finding_aggregator_arn"]
-    if "finding_aggregation_region" in value:
-        out["FindingAggregationRegion"] = value["finding_aggregation_region"]
-    if "region_linking_mode" in value:
-        out["RegionLinkingMode"] = value["region_linking_mode"]
-    if "regions" in value:
-        import capo_securityhub.types.string_list
-
-        out["Regions"] = capo_securityhub.types.string_list.serialize_json(
-            value["regions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateFindingAggregatorResponse:
     out: UpdateFindingAggregatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("FindingAggregatorArn") is not None:

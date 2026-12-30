@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.blue_green_deployment_identifier
     import capo_rds.types.switchover_timeout
@@ -40,16 +38,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}SwitchoverTimeout", str(value["switchover_timeout"]))
         )
-
-
-def deserialize_query(el: Element) -> SwitchoverBlueGreenDeploymentRequest:
-    out: SwitchoverBlueGreenDeploymentRequest = {}  # type: ignore[typeddict-item]
-    child_blue_green_deployment_identifier = el.find("BlueGreenDeploymentIdentifier")
-    if child_blue_green_deployment_identifier is not None:
-        out["blue_green_deployment_identifier"] = str(
-            child_blue_green_deployment_identifier.text or ""
-        )
-    child_switchover_timeout = el.find("SwitchoverTimeout")
-    if child_switchover_timeout is not None:
-        out["switchover_timeout"] = int(child_switchover_timeout.text or "")
-    return out

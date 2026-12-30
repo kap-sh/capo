@@ -16,18 +16,6 @@ class ListFirewallDomainsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFirewallDomainsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_route53globalresolver.types.domains
-
-    out["domains"] = capo_route53globalresolver.types.domains.serialize_json(
-        value["domains"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListFirewallDomainsOutput:
     out: ListFirewallDomainsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

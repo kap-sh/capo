@@ -14,12 +14,6 @@ class GetLookupDataResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetLookupDataResponse) -> dict:
-    out: dict = {}
-    out["rows"] = value["rows"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetLookupDataResponse:
     out: GetLookupDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("rows") is not None:

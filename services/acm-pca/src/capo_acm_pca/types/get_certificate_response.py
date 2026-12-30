@@ -19,15 +19,6 @@ class GetCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCertificateResponse) -> dict:
-    out: dict = {}
-    if "certificate" in value:
-        out["Certificate"] = value["certificate"]
-    if "certificate_chain" in value:
-        out["CertificateChain"] = value["certificate_chain"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCertificateResponse:
     out: GetCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetCertificateResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCertificateResponse) -> dict:
-    out: dict = {}
-    if "certificate" in value:
-        out["Certificate"] = value["certificate"]
-    if "certificate_chain" in value:
-        out["CertificateChain"] = value["certificate_chain"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetCertificateResponse:
     out: GetCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:

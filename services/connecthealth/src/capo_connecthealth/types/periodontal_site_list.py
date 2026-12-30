@@ -11,15 +11,6 @@ PeriodontalSiteList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeriodontalSiteList) -> list:
-    import capo_connecthealth.types.periodontal_site
-
-    out: list = []
-    for item in value:
-        out.append(capo_connecthealth.types.periodontal_site.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PeriodontalSiteList:
     import capo_connecthealth.types.periodontal_site
 

@@ -19,21 +19,6 @@ class ListCodeReviewJobsForCodeReviewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeReviewJobsForCodeReviewOutput) -> dict:
-    out: dict = {}
-    if "code_review_job_summaries" in value:
-        import capo_securityagent.types.code_review_job_summary_list
-
-        out["codeReviewJobSummaries"] = (
-            capo_securityagent.types.code_review_job_summary_list.serialize_json(
-                value["code_review_job_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCodeReviewJobsForCodeReviewOutput:
     out: ListCodeReviewJobsForCodeReviewOutput = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewJobSummaries") is not None:

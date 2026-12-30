@@ -31,20 +31,3 @@ def serialize_json(value: BedrockRerankingModelConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BedrockRerankingModelConfiguration:
-    out: BedrockRerankingModelConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("modelArn") is not None:
-        out["model_arn"] = data["modelArn"]
-    else:
-        out["model_arn"] = ""
-    if data.get("additionalModelRequestFields") is not None:
-        import capo_bedrock_agent_runtime.types.additional_model_request_fields
-
-        out["additional_model_request_fields"] = (
-            capo_bedrock_agent_runtime.types.additional_model_request_fields.deserialize_json(
-                data["additionalModelRequestFields"]
-            )
-        )
-    return out

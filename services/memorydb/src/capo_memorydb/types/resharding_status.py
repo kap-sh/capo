@@ -14,19 +14,6 @@ class ReshardingStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReshardingStatus) -> dict:
-    out: dict = {}
-    if "slot_migration" in value:
-        import capo_memorydb.types.slot_migration
-
-        out["SlotMigration"] = (
-            capo_memorydb.types.slot_migration.serialize_aws_json_1_1(
-                value["slot_migration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReshardingStatus:
     out: ReshardingStatus = {}  # type: ignore[typeddict-item]
     if data.get("SlotMigration") is not None:
@@ -41,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> ReshardingStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReshardingStatus) -> dict:
-    out: dict = {}
-    if "slot_migration" in value:
-        import capo_memorydb.types.slot_migration
-
-        out["SlotMigration"] = capo_memorydb.types.slot_migration.serialize_cbor(
-            value["slot_migration"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ReshardingStatus:
     out: ReshardingStatus = {}  # type: ignore[typeddict-item]
     if data.get("SlotMigration") is not None:

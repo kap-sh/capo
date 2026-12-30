@@ -23,22 +23,3 @@ class GetCodeBindingSourceRequest(TypedDict, closed=True):
 def serialize_json(value: GetCodeBindingSourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCodeBindingSourceRequest:
-    out: GetCodeBindingSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Language") is not None:
-        out["language"] = data["Language"]
-    else:
-        out["language"] = ""
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    else:
-        out["registry_name"] = ""
-    if data.get("SchemaName") is not None:
-        out["schema_name"] = data["SchemaName"]
-    else:
-        out["schema_name"] = ""
-    if data.get("SchemaVersion") is not None:
-        out["schema_version"] = data["SchemaVersion"]
-    return out

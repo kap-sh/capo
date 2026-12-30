@@ -22,21 +22,6 @@ def serialize_json(value: MemoryRecordsCreateInputList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> MemoryRecordsCreateInputList:
-    import capo_bedrock_agentcore.types.memory_record_create_input
-
-    out: MemoryRecordsCreateInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agentcore.types.memory_record_create_input.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MemoryRecordsCreateInputList) -> list[Any]:
     import capo_bedrock_agentcore.types.memory_record_create_input
 

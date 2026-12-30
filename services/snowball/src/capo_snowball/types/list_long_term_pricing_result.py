@@ -19,21 +19,6 @@ class ListLongTermPricingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLongTermPricingResult) -> dict:
-    out: dict = {}
-    if "long_term_pricing_entries" in value:
-        import capo_snowball.types.long_term_pricing_entry_list
-
-        out["LongTermPricingEntries"] = (
-            capo_snowball.types.long_term_pricing_entry_list.serialize_aws_json_1_1(
-                value["long_term_pricing_entries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListLongTermPricingResult:
     out: ListLongTermPricingResult = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingEntries") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListLongTermPricingResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLongTermPricingResult) -> dict:
-    out: dict = {}
-    if "long_term_pricing_entries" in value:
-        import capo_snowball.types.long_term_pricing_entry_list
-
-        out["LongTermPricingEntries"] = (
-            capo_snowball.types.long_term_pricing_entry_list.serialize_cbor(
-                value["long_term_pricing_entries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListLongTermPricingResult:
     out: ListLongTermPricingResult = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingEntries") is not None:

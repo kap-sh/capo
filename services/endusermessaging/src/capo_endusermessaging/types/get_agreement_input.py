@@ -22,14 +22,3 @@ class GetAgreementInput(TypedDict, closed=True):
 def serialize_json(value: GetAgreementInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgreementInput:
-    out: GetAgreementInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementName") is not None:
-        out["agreement_name"] = data["agreementName"]
-    else:
-        out["agreement_name"] = ""
-    if data.get("agreementVersion") is not None:
-        out["agreement_version"] = data["agreementVersion"]
-    return out

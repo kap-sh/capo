@@ -21,15 +21,6 @@ class Complaint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Complaint) -> dict:
-    out: dict = {}
-    if "complaint_sub_type" in value:
-        out["ComplaintSubType"] = value["complaint_sub_type"]
-    if "complaint_feedback_type" in value:
-        out["ComplaintFeedbackType"] = value["complaint_feedback_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> Complaint:
     out: Complaint = {}  # type: ignore[typeddict-item]
     if data.get("ComplaintSubType") is not None:

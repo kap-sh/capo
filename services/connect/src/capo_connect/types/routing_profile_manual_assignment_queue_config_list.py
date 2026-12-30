@@ -22,18 +22,3 @@ def serialize_json(value: RoutingProfileManualAssignmentQueueConfigList) -> list
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> RoutingProfileManualAssignmentQueueConfigList:
-    import capo_connect.types.routing_profile_manual_assignment_queue_config
-
-    out: RoutingProfileManualAssignmentQueueConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.routing_profile_manual_assignment_queue_config.deserialize_json(
-                item
-            )
-        )
-    return out

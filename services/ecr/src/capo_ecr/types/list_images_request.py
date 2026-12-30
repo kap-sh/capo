@@ -42,24 +42,3 @@ def serialize_aws_json_1_1(value: ListImagesRequest) -> dict:
             value["filter"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListImagesRequest:
-    out: ListImagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filter") is not None:
-        import capo_ecr.types.list_images_filter
-
-        out["filter"] = capo_ecr.types.list_images_filter.deserialize_aws_json_1_1(
-            data["filter"]
-        )
-    return out

@@ -27,23 +27,6 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccessDeniedException_) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason" in value:
-        import capo_marketplace_agreement.types.access_denied_exception_reason
-
-        out["reason"] = (
-            capo_marketplace_agreement.types.access_denied_exception_reason.serialize_aws_json_1_0(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
@@ -62,23 +45,6 @@ def deserialize_aws_json_1_0(data: dict) -> AccessDeniedException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessDeniedException_) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason" in value:
-        import capo_marketplace_agreement.types.access_denied_exception_reason
-
-        out["reason"] = (
-            capo_marketplace_agreement.types.access_denied_exception_reason.serialize_cbor(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

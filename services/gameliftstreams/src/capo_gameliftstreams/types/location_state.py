@@ -62,45 +62,6 @@ class LocationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocationState) -> dict:
-    out: dict = {}
-    if "location_name" in value:
-        out["LocationName"] = value["location_name"]
-    if "status" in value:
-        import capo_gameliftstreams.types.stream_group_location_status
-
-        out["Status"] = (
-            capo_gameliftstreams.types.stream_group_location_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "always_on_capacity" in value:
-        out["AlwaysOnCapacity"] = value["always_on_capacity"]
-    if "on_demand_capacity" in value:
-        out["OnDemandCapacity"] = value["on_demand_capacity"]
-    if "target_idle_capacity" in value:
-        out["TargetIdleCapacity"] = value["target_idle_capacity"]
-    if "maximum_capacity" in value:
-        out["MaximumCapacity"] = value["maximum_capacity"]
-    if "requested_capacity" in value:
-        out["RequestedCapacity"] = value["requested_capacity"]
-    if "allocated_capacity" in value:
-        out["AllocatedCapacity"] = value["allocated_capacity"]
-    if "idle_capacity" in value:
-        out["IdleCapacity"] = value["idle_capacity"]
-    if "internal_vpc_ipv4_cidr_block" in value:
-        out["InternalVpcIpv4CidrBlock"] = value["internal_vpc_ipv4_cidr_block"]
-    if "vpc_transit_configuration" in value:
-        import capo_gameliftstreams.types.vpc_transit_configuration_response
-
-        out["VpcTransitConfiguration"] = (
-            capo_gameliftstreams.types.vpc_transit_configuration_response.serialize_json(
-                value["vpc_transit_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LocationState:
     out: LocationState = {}  # type: ignore[typeddict-item]
     if data.get("LocationName") is not None:

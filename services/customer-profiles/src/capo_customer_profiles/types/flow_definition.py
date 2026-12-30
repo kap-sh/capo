@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_customer_profiles.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_customer_profiles.types.flow_description
     import capo_customer_profiles.types.flow_name
@@ -56,47 +54,4 @@ def serialize_json(value: FlowDefinition) -> dict:
     out["TriggerConfig"] = capo_customer_profiles.types.trigger_config.serialize_json(
         value["trigger_config"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> FlowDefinition:
-    out: FlowDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("FlowName") is not None:
-        out["flow_name"] = data["FlowName"]
-    else:
-        out["flow_name"] = ""
-    if data.get("KmsArn") is not None:
-        out["kms_arn"] = data["KmsArn"]
-    else:
-        out["kms_arn"] = ""
-    if data.get("SourceFlowConfig") is not None:
-        import capo_customer_profiles.types.source_flow_config
-
-        out["source_flow_config"] = (
-            capo_customer_profiles.types.source_flow_config.deserialize_json(
-                data["SourceFlowConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("FlowDefinition.source_flow_config required")
-    if data.get("Tasks") is not None:
-        import capo_customer_profiles.types.tasks
-
-        out["tasks"] = capo_customer_profiles.types.tasks.deserialize_json(
-            data["Tasks"]
-        )
-    else:
-        out["tasks"] = []
-    if data.get("TriggerConfig") is not None:
-        import capo_customer_profiles.types.trigger_config
-
-        out["trigger_config"] = (
-            capo_customer_profiles.types.trigger_config.deserialize_json(
-                data["TriggerConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("FlowDefinition.trigger_config required")
     return out

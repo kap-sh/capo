@@ -17,13 +17,6 @@ class NotificationHubStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationHubStatusSummary) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationHubStatusSummary:
     out: NotificationHubStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

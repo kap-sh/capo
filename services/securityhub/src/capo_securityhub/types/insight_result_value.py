@@ -19,15 +19,6 @@ class InsightResultValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightResultValue) -> dict:
-    out: dict = {}
-    if "group_by_attribute_value" in value:
-        out["GroupByAttributeValue"] = value["group_by_attribute_value"]
-    if "count" in value:
-        out["Count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> InsightResultValue:
     out: InsightResultValue = {}  # type: ignore[typeddict-item]
     if data.get("GroupByAttributeValue") is not None:

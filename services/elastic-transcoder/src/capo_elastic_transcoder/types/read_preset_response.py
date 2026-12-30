@@ -14,17 +14,6 @@ class ReadPresetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadPresetResponse) -> dict:
-    out: dict = {}
-    if "preset" in value:
-        import capo_elastic_transcoder.types.preset
-
-        out["Preset"] = capo_elastic_transcoder.types.preset.serialize_json(
-            value["preset"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReadPresetResponse:
     out: ReadPresetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Preset") is not None:

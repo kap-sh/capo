@@ -40,24 +40,3 @@ def serialize_json(value: AutoTuneOptionsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AutoTuneOptionsInput:
-    out: AutoTuneOptionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("DesiredState") is not None:
-        import capo_elasticsearch_service.types.auto_tune_desired_state
-
-        out["desired_state"] = (
-            capo_elasticsearch_service.types.auto_tune_desired_state.deserialize_json(
-                data["DesiredState"]
-            )
-        )
-    if data.get("MaintenanceSchedules") is not None:
-        import capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list
-
-        out["maintenance_schedules"] = (
-            capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list.deserialize_json(
-                data["MaintenanceSchedules"]
-            )
-        )
-    return out

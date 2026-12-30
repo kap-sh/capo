@@ -39,30 +39,6 @@ class AgentPreview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentPreview) -> dict:
-    out: dict = {}
-    if "hostname" in value:
-        out["hostname"] = value["hostname"]
-    out["agentId"] = value["agent_id"]
-    if "auto_scaling_group" in value:
-        out["autoScalingGroup"] = value["auto_scaling_group"]
-    if "agent_health" in value:
-        import capo_inspector.types.agent_health
-
-        out["agentHealth"] = capo_inspector.types.agent_health.serialize_aws_json_1_1(
-            value["agent_health"]
-        )
-    if "agent_version" in value:
-        out["agentVersion"] = value["agent_version"]
-    if "operating_system" in value:
-        out["operatingSystem"] = value["operating_system"]
-    if "kernel_version" in value:
-        out["kernelVersion"] = value["kernel_version"]
-    if "ipv4_address" in value:
-        out["ipv4Address"] = value["ipv4_address"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentPreview:
     out: AgentPreview = {}  # type: ignore[typeddict-item]
     if data.get("hostname") is not None:

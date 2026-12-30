@@ -27,12 +27,3 @@ def serialize_json(value: UpdateAccountPreferencesRequest) -> dict:
     if "training_data_collection_enabled" in value:
         out["TrainingDataCollectionEnabled"] = value["training_data_collection_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAccountPreferencesRequest:
-    out: UpdateAccountPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserAuthorizationRequired") is not None:
-        out["user_authorization_required"] = data["UserAuthorizationRequired"]
-    if data.get("TrainingDataCollectionEnabled") is not None:
-        out["training_data_collection_enabled"] = data["TrainingDataCollectionEnabled"]
-    return out

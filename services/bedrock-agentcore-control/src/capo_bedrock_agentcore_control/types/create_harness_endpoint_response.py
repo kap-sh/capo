@@ -16,18 +16,6 @@ class CreateHarnessEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateHarnessEndpointResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.harness_endpoint
-
-    out["endpoint"] = (
-        capo_bedrock_agentcore_control.types.harness_endpoint.serialize_json(
-            value["endpoint"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateHarnessEndpointResponse:
     out: CreateHarnessEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:

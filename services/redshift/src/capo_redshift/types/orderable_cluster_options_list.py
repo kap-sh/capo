@@ -13,20 +13,6 @@ OrderableClusterOptionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OrderableClusterOptionsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.orderable_cluster_option
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.orderable_cluster_option.serialize_query(
-            item, pairs, f"{prefix}.OrderableClusterOption.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> OrderableClusterOptionsList:
     import capo_redshift.types.orderable_cluster_option
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> OrderableClusterOptionsList:
             capo_redshift.types.orderable_cluster_option.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: OrderableClusterOptionsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.orderable_cluster_option
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.orderable_cluster_option.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> OrderableClusterOptionsList:

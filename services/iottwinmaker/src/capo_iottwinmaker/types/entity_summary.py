@@ -41,33 +41,6 @@ class EntitySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntitySummary) -> dict:
-    out: dict = {}
-    out["entityId"] = value["entity_id"]
-    out["entityName"] = value["entity_name"]
-    out["arn"] = value["arn"]
-    if "parent_entity_id" in value:
-        out["parentEntityId"] = value["parent_entity_id"]
-    import capo_iottwinmaker.types.status
-
-    out["status"] = capo_iottwinmaker.types.status.serialize_json(value["status"])
-    if "description" in value:
-        out["description"] = value["description"]
-    if "has_child_entities" in value:
-        out["hasChildEntities"] = value["has_child_entities"]
-    import capo_iottwinmaker.types.timestamp
-
-    out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["creation_date_time"]
-    )
-    import capo_iottwinmaker.types.timestamp
-
-    out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["update_date_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EntitySummary:
     out: EntitySummary = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:

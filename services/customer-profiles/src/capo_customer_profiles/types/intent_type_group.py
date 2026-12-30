@@ -17,21 +17,6 @@ class IntentTypeGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentTypeGroup) -> dict:
-    out: dict = {}
-    import capo_customer_profiles.types.intent_domain
-
-    out["IntentDomain"] = capo_customer_profiles.types.intent_domain.serialize_json(
-        value["intent_domain"]
-    )
-    import capo_customer_profiles.types.intent_type_info_list
-
-    out["Types"] = capo_customer_profiles.types.intent_type_info_list.serialize_json(
-        value["types"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IntentTypeGroup:
     out: IntentTypeGroup = {}  # type: ignore[typeddict-item]
     if data.get("IntentDomain") is not None:

@@ -17,15 +17,6 @@ class DateReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateReference) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> DateReference:
     out: DateReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

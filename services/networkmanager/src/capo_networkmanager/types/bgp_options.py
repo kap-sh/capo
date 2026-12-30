@@ -19,10 +19,3 @@ def serialize_json(value: BgpOptions) -> dict:
     if "peer_asn" in value:
         out["PeerAsn"] = value["peer_asn"]
     return out
-
-
-def deserialize_json(data: dict) -> BgpOptions:
-    out: BgpOptions = {}  # type: ignore[typeddict-item]
-    if data.get("PeerAsn") is not None:
-        out["peer_asn"] = data["PeerAsn"]
-    return out

@@ -28,37 +28,6 @@ class SubjectSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubjectSummary) -> dict:
-    out: dict = {}
-    if "subject_arn" in value:
-        out["subjectArn"] = value["subject_arn"]
-    if "subject_id" in value:
-        out["subjectId"] = value["subject_id"]
-    if "enabled" in value:
-        out["enabled"] = value["enabled"]
-    if "x509_subject" in value:
-        out["x509Subject"] = value["x509_subject"]
-    if "last_seen_at" in value:
-        import capo_rolesanywhere._protocol.serialize
-
-        out["lastSeenAt"] = capo_rolesanywhere._protocol.serialize.fmt_date_time(
-            value["last_seen_at"]
-        )
-    if "created_at" in value:
-        import capo_rolesanywhere._protocol.serialize
-
-        out["createdAt"] = capo_rolesanywhere._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_rolesanywhere._protocol.serialize
-
-        out["updatedAt"] = capo_rolesanywhere._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubjectSummary:
     out: SubjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("subjectArn") is not None:

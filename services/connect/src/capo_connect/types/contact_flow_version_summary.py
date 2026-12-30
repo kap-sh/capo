@@ -28,25 +28,6 @@ class ContactFlowVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowVersionSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "version_description" in value:
-        out["VersionDescription"] = value["version_description"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactFlowVersionSummary:
     out: ContactFlowVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

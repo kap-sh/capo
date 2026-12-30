@@ -16,19 +16,6 @@ class UpdateFeaturedResultsSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFeaturedResultsSetResponse) -> dict:
-    out: dict = {}
-    if "featured_results_set" in value:
-        import capo_kendra.types.featured_results_set
-
-        out["FeaturedResultsSet"] = (
-            capo_kendra.types.featured_results_set.serialize_aws_json_1_1(
-                value["featured_results_set"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateFeaturedResultsSetResponse:
     out: UpdateFeaturedResultsSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeaturedResultsSet") is not None:

@@ -15,19 +15,6 @@ class GetRecommenderConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecommenderConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "list_recommender_configurations_response" in value:
-        import capo_pinpoint.types.list_recommender_configurations_response
-
-        out["ListRecommenderConfigurationsResponse"] = (
-            capo_pinpoint.types.list_recommender_configurations_response.serialize_json(
-                value["list_recommender_configurations_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRecommenderConfigurationsResponse:
     out: GetRecommenderConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ListRecommenderConfigurationsResponse") is not None:

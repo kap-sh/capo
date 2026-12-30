@@ -31,34 +31,6 @@ class SageMakerAlgorithmFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SageMakerAlgorithmFulfillmentOption) -> dict:
-    out: dict = {}
-    out["fulfillmentOptionId"] = value["fulfillment_option_id"]
-    import capo_marketplace_discovery.types.fulfillment_option_type
-
-    out["fulfillmentOptionType"] = (
-        capo_marketplace_discovery.types.fulfillment_option_type.serialize_json(
-            value["fulfillment_option_type"]
-        )
-    )
-    out["fulfillmentOptionDisplayName"] = value["fulfillment_option_display_name"]
-    if "fulfillment_option_version" in value:
-        out["fulfillmentOptionVersion"] = value["fulfillment_option_version"]
-    if "release_notes" in value:
-        out["releaseNotes"] = value["release_notes"]
-    if "usage_instructions" in value:
-        out["usageInstructions"] = value["usage_instructions"]
-    if "recommendation" in value:
-        import capo_marketplace_discovery.types.sage_maker_algorithm_recommendation
-
-        out["recommendation"] = (
-            capo_marketplace_discovery.types.sage_maker_algorithm_recommendation.serialize_json(
-                value["recommendation"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SageMakerAlgorithmFulfillmentOption:
     out: SageMakerAlgorithmFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:

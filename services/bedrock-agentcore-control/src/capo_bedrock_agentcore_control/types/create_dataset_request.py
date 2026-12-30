@@ -73,43 +73,6 @@ def serialize_json(value: CreateDatasetRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateDatasetRequest:
-    out: CreateDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("datasetName") is not None:
-        out["dataset_name"] = data["datasetName"]
-    else:
-        out["dataset_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("source") is not None:
-        import capo_bedrock_agentcore_control.types.data_source_type
-
-        out["source"] = (
-            capo_bedrock_agentcore_control.types.data_source_type.deserialize_json(
-                data["source"]
-            )
-        )
-    if data.get("schemaType") is not None:
-        import capo_bedrock_agentcore_control.types.dataset_schema_type
-
-        out["schema_type"] = (
-            capo_bedrock_agentcore_control.types.dataset_schema_type.deserialize_json(
-                data["schemaType"]
-            )
-        )
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateDatasetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:

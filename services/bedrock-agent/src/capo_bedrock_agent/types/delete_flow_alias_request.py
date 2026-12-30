@@ -22,16 +22,3 @@ class DeleteFlowAliasRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteFlowAliasRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFlowAliasRequest:
-    out: DeleteFlowAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowIdentifier") is not None:
-        out["flow_identifier"] = data["flowIdentifier"]
-    else:
-        out["flow_identifier"] = ""
-    if data.get("aliasIdentifier") is not None:
-        out["alias_identifier"] = data["aliasIdentifier"]
-    else:
-        out["alias_identifier"] = ""
-    return out

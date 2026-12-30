@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.capacity_manager_condition_set
@@ -80,54 +78,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> GetCapacityManagerMetricDimensionsRequest:
-    out: GetCapacityManagerMetricDimensionsRequest = {}  # type: ignore[typeddict-item]
-    child_group_by = el.find("GroupBy")
-    if child_group_by is not None:
-        import capo_ec2.types.group_by_set
-
-        out["group_by"] = capo_ec2.types.group_by_set.deserialize_ec2_query(
-            child_group_by
-        )
-    child_filter_by = el.find("FilterBy")
-    if child_filter_by is not None:
-        import capo_ec2.types.capacity_manager_condition_set
-
-        out["filter_by"] = (
-            capo_ec2.types.capacity_manager_condition_set.deserialize_ec2_query(
-                child_filter_by
-            )
-        )
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_ec2.types.millisecond_date_time
-
-        out["start_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_ec2.types.millisecond_date_time
-
-        out["end_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_end_time
-        )
-    child_metric_names = el.find("MetricName")
-    if child_metric_names is not None:
-        import capo_ec2.types.metric_set
-
-        out["metric_names"] = capo_ec2.types.metric_set.deserialize_ec2_query(
-            child_metric_names
-        )
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

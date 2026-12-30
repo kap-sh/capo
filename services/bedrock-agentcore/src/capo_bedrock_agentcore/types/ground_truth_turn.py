@@ -40,24 +40,3 @@ def serialize_json(value: GroundTruthTurn) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GroundTruthTurn:
-    out: GroundTruthTurn = {}  # type: ignore[typeddict-item]
-    if data.get("input") is not None:
-        import capo_bedrock_agentcore.types.ground_truth_turn_input
-
-        out["input"] = (
-            capo_bedrock_agentcore.types.ground_truth_turn_input.deserialize_json(
-                data["input"]
-            )
-        )
-    if data.get("expectedResponse") is not None:
-        import capo_bedrock_agentcore.types.evaluation_content
-
-        out["expected_response"] = (
-            capo_bedrock_agentcore.types.evaluation_content.deserialize_json(
-                data["expectedResponse"]
-            )
-        )
-    return out

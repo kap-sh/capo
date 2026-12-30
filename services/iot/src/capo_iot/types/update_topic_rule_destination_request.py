@@ -26,25 +26,3 @@ def serialize_json(value: UpdateTopicRuleDestinationRequest) -> dict:
         value["status"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTopicRuleDestinationRequest:
-    out: UpdateTopicRuleDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("status") is not None:
-        import capo_iot.types.topic_rule_destination_status
-
-        out["status"] = capo_iot.types.topic_rule_destination_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_iot.types.topic_rule_destination_status.TopicRuleDestinationStatus",
-            "",
-        )
-    return out

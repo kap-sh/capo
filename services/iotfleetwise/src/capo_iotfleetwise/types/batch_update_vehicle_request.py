@@ -26,18 +26,3 @@ def serialize_aws_json_1_0(value: BatchUpdateVehicleRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchUpdateVehicleRequest:
-    out: BatchUpdateVehicleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vehicles") is not None:
-        import capo_iotfleetwise.types.update_vehicle_request_items
-
-        out["vehicles"] = (
-            capo_iotfleetwise.types.update_vehicle_request_items.deserialize_aws_json_1_0(
-                data["vehicles"]
-            )
-        )
-    else:
-        out["vehicles"] = []
-    return out

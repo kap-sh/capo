@@ -11,19 +11,6 @@ DeviceListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceListType) -> list:
-    import capo_cognito_identity_provider.types.device_type
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cognito_identity_provider.types.device_type.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DeviceListType:
     import capo_cognito_identity_provider.types.device_type
 

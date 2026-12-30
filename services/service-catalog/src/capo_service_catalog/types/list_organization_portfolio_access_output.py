@@ -19,21 +19,6 @@ class ListOrganizationPortfolioAccessOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOrganizationPortfolioAccessOutput) -> dict:
-    out: dict = {}
-    if "organization_nodes" in value:
-        import capo_service_catalog.types.organization_nodes
-
-        out["OrganizationNodes"] = (
-            capo_service_catalog.types.organization_nodes.serialize_aws_json_1_1(
-                value["organization_nodes"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListOrganizationPortfolioAccessOutput:
     out: ListOrganizationPortfolioAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationNodes") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListOrganizationPortfolioAccessOutpu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOrganizationPortfolioAccessOutput) -> dict:
-    out: dict = {}
-    if "organization_nodes" in value:
-        import capo_service_catalog.types.organization_nodes
-
-        out["OrganizationNodes"] = (
-            capo_service_catalog.types.organization_nodes.serialize_cbor(
-                value["organization_nodes"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListOrganizationPortfolioAccessOutput:
     out: ListOrganizationPortfolioAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationNodes") is not None:

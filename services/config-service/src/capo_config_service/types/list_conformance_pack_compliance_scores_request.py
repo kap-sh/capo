@@ -55,34 +55,3 @@ def serialize_aws_json_1_1(value: ListConformancePackComplianceScoresRequest) ->
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListConformancePackComplianceScoresRequest:
-    out: ListConformancePackComplianceScoresRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_config_service.types.conformance_pack_compliance_scores_filters
-
-        out["filters"] = (
-            capo_config_service.types.conformance_pack_compliance_scores_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_config_service.types.sort_order
-
-        out["sort_order"] = (
-            capo_config_service.types.sort_order.deserialize_aws_json_1_1(
-                data["SortOrder"]
-            )
-        )
-    if data.get("SortBy") is not None:
-        import capo_config_service.types.sort_by
-
-        out["sort_by"] = capo_config_service.types.sort_by.deserialize_aws_json_1_1(
-            data["SortBy"]
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

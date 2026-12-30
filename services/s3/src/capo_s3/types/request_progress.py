@@ -20,11 +20,3 @@ def serialize_xml(value: RequestProgress, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "enabled" in value:
         SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
-
-
-def deserialize_xml(el: Element) -> RequestProgress:
-    out: RequestProgress = {}  # type: ignore[typeddict-item]
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    return out

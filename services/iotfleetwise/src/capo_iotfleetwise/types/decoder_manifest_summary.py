@@ -33,39 +33,6 @@ class DecoderManifestSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DecoderManifestSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "model_manifest_arn" in value:
-        out["modelManifestArn"] = value["model_manifest_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_iotfleetwise.types.manifest_status
-
-        out["status"] = capo_iotfleetwise.types.manifest_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    import capo_iotfleetwise.types.timestamp
-
-    out["creationTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-        value["creation_time"]
-    )
-    import capo_iotfleetwise.types.timestamp
-
-    out["lastModificationTime"] = (
-        capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-            value["last_modification_time"]
-        )
-    )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DecoderManifestSummary:
     out: DecoderManifestSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

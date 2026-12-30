@@ -8,11 +8,6 @@ class StartCodeRemediationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCodeRemediationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StartCodeRemediationOutput:
     out: StartCodeRemediationOutput = {}  # type: ignore[typeddict-item]
     return out

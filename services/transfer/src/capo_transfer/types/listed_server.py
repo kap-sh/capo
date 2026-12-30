@@ -37,42 +37,6 @@ class ListedServer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedServer) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "domain" in value:
-        import capo_transfer.types.domain
-
-        out["Domain"] = capo_transfer.types.domain.serialize_aws_json_1_1(
-            value["domain"]
-        )
-    if "identity_provider_type" in value:
-        import capo_transfer.types.identity_provider_type
-
-        out["IdentityProviderType"] = (
-            capo_transfer.types.identity_provider_type.serialize_aws_json_1_1(
-                value["identity_provider_type"]
-            )
-        )
-    if "endpoint_type" in value:
-        import capo_transfer.types.endpoint_type
-
-        out["EndpointType"] = capo_transfer.types.endpoint_type.serialize_aws_json_1_1(
-            value["endpoint_type"]
-        )
-    if "logging_role" in value:
-        out["LoggingRole"] = value["logging_role"]
-    if "server_id" in value:
-        out["ServerId"] = value["server_id"]
-    if "state" in value:
-        import capo_transfer.types.state
-
-        out["State"] = capo_transfer.types.state.serialize_aws_json_1_1(value["state"])
-    if "user_count" in value:
-        out["UserCount"] = value["user_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedServer:
     out: ListedServer = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

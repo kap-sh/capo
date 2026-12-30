@@ -42,20 +42,3 @@ def serialize_json(value: UpdateCodeConfigurationParameters) -> dict:
     if "max_attempts" in value:
         out["maxAttempts"] = value["max_attempts"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCodeConfigurationParameters:
-    out: UpdateCodeConfigurationParameters = {}  # type: ignore[typeddict-item]
-    if data.get("codeType") is not None:
-        import capo_endusermessaging.types.code_type
-
-        out["code_type"] = capo_endusermessaging.types.code_type.deserialize_json(
-            data["codeType"]
-        )
-    if data.get("codeLength") is not None:
-        out["code_length"] = data["codeLength"]
-    if data.get("validityPeriodMinutes") is not None:
-        out["validity_period_minutes"] = data["validityPeriodMinutes"]
-    if data.get("maxAttempts") is not None:
-        out["max_attempts"] = data["maxAttempts"]
-    return out

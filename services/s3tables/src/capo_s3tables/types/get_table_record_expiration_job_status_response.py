@@ -25,34 +25,6 @@ class GetTableRecordExpirationJobStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableRecordExpirationJobStatusResponse) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.table_record_expiration_job_status
-
-    out["status"] = (
-        capo_s3tables.types.table_record_expiration_job_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "last_run_timestamp" in value:
-        import capo_s3tables._protocol.serialize
-
-        out["lastRunTimestamp"] = capo_s3tables._protocol.serialize.fmt_date_time(
-            value["last_run_timestamp"]
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "metrics" in value:
-        import capo_s3tables.types.table_record_expiration_job_metrics
-
-        out["metrics"] = (
-            capo_s3tables.types.table_record_expiration_job_metrics.serialize_json(
-                value["metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableRecordExpirationJobStatusResponse:
     out: GetTableRecordExpirationJobStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

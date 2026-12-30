@@ -35,32 +35,6 @@ class GetNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkResponse) -> dict:
-    out: dict = {}
-    out["networkId"] = value["network_id"]
-    out["networkName"] = value["network_name"]
-    import capo_wickr.types.access_level
-
-    out["accessLevel"] = capo_wickr.types.access_level.serialize_json(
-        value["access_level"]
-    )
-    out["awsAccountId"] = value["aws_account_id"]
-    out["networkArn"] = value["network_arn"]
-    if "standing" in value:
-        out["standing"] = value["standing"]
-    if "free_trial_expiration" in value:
-        out["freeTrialExpiration"] = value["free_trial_expiration"]
-    if "migration_state" in value:
-        out["migrationState"] = value["migration_state"]
-    if "encryption_key_arn" in value:
-        out["encryptionKeyArn"] = value["encryption_key_arn"]
-    if "tags" in value:
-        import capo_wickr.types.network_tags
-
-        out["tags"] = capo_wickr.types.network_tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetNetworkResponse:
     out: GetNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("networkId") is not None:

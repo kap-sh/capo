@@ -26,23 +26,6 @@ def serialize_json(value: UpdateSubscriptionRequestInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateSubscriptionRequestInput:
-    out: UpdateSubscriptionRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("requestReason") is not None:
-        out["request_reason"] = data["requestReason"]
-    else:
-        out["request_reason"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdateSubscriptionRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_reason" in value:

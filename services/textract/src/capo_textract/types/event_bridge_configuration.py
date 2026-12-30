@@ -22,36 +22,10 @@ def serialize_aws_json_1_1(value: EventBridgeConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EventBridgeConfiguration:
-    out: EventBridgeConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("State") is not None:
-        import capo_textract.types.state
-
-        out["state"] = capo_textract.types.state.deserialize_aws_json_1_1(data["State"])
-    else:
-        import typing
-
-        out["state"] = typing.cast("capo_textract.types.state.State", "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: EventBridgeConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.state
 
     out["State"] = capo_textract.types.state.serialize_cbor(value["state"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> EventBridgeConfiguration:
-    out: EventBridgeConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("State") is not None:
-        import capo_textract.types.state
-
-        out["state"] = capo_textract.types.state.deserialize_cbor(data["State"])
-    else:
-        import typing
-
-        out["state"] = typing.cast("capo_textract.types.state.State", "")
     return out

@@ -19,20 +19,6 @@ class ListTopicsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListTopicsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "topics" in value:
-        import capo_sns.types.topics_list
-
-        capo_sns.types.topics_list.serialize_query(
-            value["topics"], pairs, f"{key_prefix}Topics"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> ListTopicsResponse:
     out: ListTopicsResponse = {}  # type: ignore[typeddict-item]
     child_topics = el.find("Topics")

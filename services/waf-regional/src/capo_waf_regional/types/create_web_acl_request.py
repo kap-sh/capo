@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_waf_regional.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_waf_regional.types.change_token
     import capo_waf_regional.types.metric_name
@@ -43,38 +41,5 @@ def serialize_aws_json_1_1(value: CreateWebACLRequest) -> dict:
 
         out["Tags"] = capo_waf_regional.types.tag_list.serialize_aws_json_1_1(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateWebACLRequest:
-    out: CreateWebACLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    else:
-        out["metric_name"] = ""
-    if data.get("DefaultAction") is not None:
-        import capo_waf_regional.types.waf_action
-
-        out["default_action"] = (
-            capo_waf_regional.types.waf_action.deserialize_aws_json_1_1(
-                data["DefaultAction"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateWebACLRequest.default_action required")
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_waf_regional.types.tag_list
-
-        out["tags"] = capo_waf_regional.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
         )
     return out

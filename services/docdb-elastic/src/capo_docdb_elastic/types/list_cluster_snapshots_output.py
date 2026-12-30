@@ -19,21 +19,6 @@ class ListClusterSnapshotsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListClusterSnapshotsOutput) -> dict:
-    out: dict = {}
-    if "snapshots" in value:
-        import capo_docdb_elastic.types.cluster_snapshot_list
-
-        out["snapshots"] = (
-            capo_docdb_elastic.types.cluster_snapshot_list.serialize_json(
-                value["snapshots"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListClusterSnapshotsOutput:
     out: ListClusterSnapshotsOutput = {}  # type: ignore[typeddict-item]
     if data.get("snapshots") is not None:

@@ -11,8 +11,3 @@ class EnableSharingWithAwsOrganizationRequest(TypedDict, closed=True):
 def serialize_json(value: EnableSharingWithAwsOrganizationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> EnableSharingWithAwsOrganizationRequest:
-    out: EnableSharingWithAwsOrganizationRequest = {}  # type: ignore[typeddict-item]
-    return out

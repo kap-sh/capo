@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetMLModelInput) -> dict:
     if "verbose" in value:
         out["Verbose"] = value["verbose"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMLModelInput:
-    out: GetMLModelInput = {}  # type: ignore[typeddict-item]
-    if data.get("MLModelId") is not None:
-        out["ml_model_id"] = data["MLModelId"]
-    else:
-        out["ml_model_id"] = ""
-    if data.get("Verbose") is not None:
-        out["verbose"] = data["Verbose"]
-    return out

@@ -14,17 +14,6 @@ class GetRegionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRegionsResult) -> dict:
-    out: dict = {}
-    if "regions" in value:
-        import capo_lightsail.types.region_list
-
-        out["regions"] = capo_lightsail.types.region_list.serialize_aws_json_1_1(
-            value["regions"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRegionsResult:
     out: GetRegionsResult = {}  # type: ignore[typeddict-item]
     if data.get("regions") is not None:

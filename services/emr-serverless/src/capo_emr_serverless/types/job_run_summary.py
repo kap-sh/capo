@@ -62,55 +62,6 @@ class JobRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobRunSummary) -> dict:
-    out: dict = {}
-    out["applicationId"] = value["application_id"]
-    out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "mode" in value:
-        out["mode"] = value["mode"]
-    out["arn"] = value["arn"]
-    out["createdBy"] = value["created_by"]
-    import capo_emr_serverless.types.date
-
-    out["createdAt"] = capo_emr_serverless.types.date.serialize_json(
-        value["created_at"]
-    )
-    import capo_emr_serverless.types.date
-
-    out["updatedAt"] = capo_emr_serverless.types.date.serialize_json(
-        value["updated_at"]
-    )
-    out["executionRole"] = value["execution_role"]
-    out["state"] = value["state"]
-    out["stateDetails"] = value["state_details"]
-    out["releaseLabel"] = value["release_label"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "attempt" in value:
-        out["attempt"] = value["attempt"]
-    if "attempt_created_at" in value:
-        import capo_emr_serverless.types.date
-
-        out["attemptCreatedAt"] = capo_emr_serverless.types.date.serialize_json(
-            value["attempt_created_at"]
-        )
-    if "attempt_updated_at" in value:
-        import capo_emr_serverless.types.date
-
-        out["attemptUpdatedAt"] = capo_emr_serverless.types.date.serialize_json(
-            value["attempt_updated_at"]
-        )
-    if "flex_execution" in value:
-        import capo_emr_serverless.types.flex_execution
-
-        out["flexExecution"] = capo_emr_serverless.types.flex_execution.serialize_json(
-            value["flex_execution"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobRunSummary:
     out: JobRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

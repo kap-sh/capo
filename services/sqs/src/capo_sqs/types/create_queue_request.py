@@ -34,22 +34,3 @@ def serialize_aws_json_1_0(value: CreateQueueRequest) -> dict:
 
         out["tags"] = capo_sqs.types.tag_map.serialize_aws_json_1_0(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateQueueRequest:
-    out: CreateQueueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueueName") is not None:
-        out["queue_name"] = data["QueueName"]
-    else:
-        out["queue_name"] = ""
-    if data.get("Attributes") is not None:
-        import capo_sqs.types.queue_attribute_map
-
-        out["attributes"] = capo_sqs.types.queue_attribute_map.deserialize_aws_json_1_0(
-            data["Attributes"]
-        )
-    if data.get("tags") is not None:
-        import capo_sqs.types.tag_map
-
-        out["tags"] = capo_sqs.types.tag_map.deserialize_aws_json_1_0(data["tags"])
-    return out

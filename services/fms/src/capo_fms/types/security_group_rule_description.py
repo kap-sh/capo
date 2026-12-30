@@ -27,23 +27,6 @@ class SecurityGroupRuleDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityGroupRuleDescription) -> dict:
-    out: dict = {}
-    if "ipv4_range" in value:
-        out["IPV4Range"] = value["ipv4_range"]
-    if "ipv6_range" in value:
-        out["IPV6Range"] = value["ipv6_range"]
-    if "prefix_list_id" in value:
-        out["PrefixListId"] = value["prefix_list_id"]
-    if "protocol" in value:
-        out["Protocol"] = value["protocol"]
-    if "from_port" in value:
-        out["FromPort"] = value["from_port"]
-    if "to_port" in value:
-        out["ToPort"] = value["to_port"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SecurityGroupRuleDescription:
     out: SecurityGroupRuleDescription = {}  # type: ignore[typeddict-item]
     if data.get("IPV4Range") is not None:
@@ -62,23 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> SecurityGroupRuleDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SecurityGroupRuleDescription) -> dict:
-    out: dict = {}
-    if "ipv4_range" in value:
-        out["IPV4Range"] = value["ipv4_range"]
-    if "ipv6_range" in value:
-        out["IPV6Range"] = value["ipv6_range"]
-    if "prefix_list_id" in value:
-        out["PrefixListId"] = value["prefix_list_id"]
-    if "protocol" in value:
-        out["Protocol"] = value["protocol"]
-    if "from_port" in value:
-        out["FromPort"] = value["from_port"]
-    if "to_port" in value:
-        out["ToPort"] = value["to_port"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SecurityGroupRuleDescription:
     out: SecurityGroupRuleDescription = {}  # type: ignore[typeddict-item]
     if data.get("IPV4Range") is not None:

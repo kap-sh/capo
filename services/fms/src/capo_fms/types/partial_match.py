@@ -19,21 +19,6 @@ class PartialMatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartialMatch) -> dict:
-    out: dict = {}
-    if "reference" in value:
-        out["Reference"] = value["reference"]
-    if "target_violation_reasons" in value:
-        import capo_fms.types.target_violation_reasons
-
-        out["TargetViolationReasons"] = (
-            capo_fms.types.target_violation_reasons.serialize_aws_json_1_1(
-                value["target_violation_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PartialMatch:
     out: PartialMatch = {}  # type: ignore[typeddict-item]
     if data.get("Reference") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> PartialMatch:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PartialMatch) -> dict:
-    out: dict = {}
-    if "reference" in value:
-        out["Reference"] = value["reference"]
-    if "target_violation_reasons" in value:
-        import capo_fms.types.target_violation_reasons
-
-        out["TargetViolationReasons"] = (
-            capo_fms.types.target_violation_reasons.serialize_cbor(
-                value["target_violation_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PartialMatch:
     out: PartialMatch = {}  # type: ignore[typeddict-item]
     if data.get("Reference") is not None:

@@ -24,25 +24,6 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Member) -> dict:
-    out: dict = {}
-    if "member_id" in value:
-        out["MemberId"] = value["member_id"]
-    if "member_type" in value:
-        import capo_chime.types.member_type
-
-        out["MemberType"] = capo_chime.types.member_type.serialize_json(
-            value["member_type"]
-        )
-    if "email" in value:
-        out["Email"] = value["email"]
-    if "full_name" in value:
-        out["FullName"] = value["full_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("MemberId") is not None:

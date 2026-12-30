@@ -23,37 +23,6 @@ class RouteMatrixEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixEntry) -> dict:
-    out: dict = {}
-    if "distance" in value:
-        out["Distance"] = (
-            "NaN"
-            if value["distance"] != value["distance"]
-            else "Infinity"
-            if value["distance"] == float("inf")
-            else "-Infinity"
-            if value["distance"] == float("-inf")
-            else value["distance"]
-        )
-    if "duration_seconds" in value:
-        out["DurationSeconds"] = (
-            "NaN"
-            if value["duration_seconds"] != value["duration_seconds"]
-            else "Infinity"
-            if value["duration_seconds"] == float("inf")
-            else "-Infinity"
-            if value["duration_seconds"] == float("-inf")
-            else value["duration_seconds"]
-        )
-    if "error" in value:
-        import capo_location.types.route_matrix_entry_error
-
-        out["Error"] = capo_location.types.route_matrix_entry_error.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteMatrixEntry:
     out: RouteMatrixEntry = {}  # type: ignore[typeddict-item]
     if data.get("Distance") is not None:

@@ -18,19 +18,6 @@ class VerificationFailedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerificationFailedException_) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography_data.types.verification_failed_reason
-
-    out["Reason"] = (
-        capo_payment_cryptography_data.types.verification_failed_reason.serialize_json(
-            value["reason"]
-        )
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> VerificationFailedException_:
     out: VerificationFailedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:

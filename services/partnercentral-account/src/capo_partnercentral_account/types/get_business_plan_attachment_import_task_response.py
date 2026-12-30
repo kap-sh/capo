@@ -44,48 +44,6 @@ class GetBusinessPlanAttachmentImportTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetBusinessPlanAttachmentImportTaskResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    out["Catalog"] = value["catalog"]
-    out["TaskId"] = value["task_id"]
-    import capo_partnercentral_account.types.business_plan_attachment_import_task_status
-
-    out["Status"] = (
-        capo_partnercentral_account.types.business_plan_attachment_import_task_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    out["FileName"] = value["file_name"]
-    if "plan_item_id" in value:
-        out["PlanItemId"] = value["plan_item_id"]
-    import capo_partnercentral_account.types.date_time
-
-    out["StartedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["started_at"]
-        )
-    )
-    if "ended_at" in value:
-        import capo_partnercentral_account.types.date_time
-
-        out["EndedAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-                value["ended_at"]
-            )
-        )
-    if "error_detail_list" in value:
-        import capo_partnercentral_account.types.business_plan_error_detail_list
-
-        out["ErrorDetailList"] = (
-            capo_partnercentral_account.types.business_plan_error_detail_list.serialize_aws_json_1_0(
-                value["error_detail_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanAttachmentImportTaskResponse:
     out: GetBusinessPlanAttachmentImportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

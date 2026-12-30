@@ -22,27 +22,6 @@ class ScalingPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingPolicy) -> dict:
-    out: dict = {}
-    out["PolicyName"] = value["policy_name"]
-    import capo_auto_scaling_plans.types.policy_type
-
-    out["PolicyType"] = (
-        capo_auto_scaling_plans.types.policy_type.serialize_aws_json_1_1(
-            value["policy_type"]
-        )
-    )
-    if "target_tracking_configuration" in value:
-        import capo_auto_scaling_plans.types.target_tracking_configuration
-
-        out["TargetTrackingConfiguration"] = (
-            capo_auto_scaling_plans.types.target_tracking_configuration.serialize_aws_json_1_1(
-                value["target_tracking_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScalingPolicy:
     out: ScalingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyName") is not None:

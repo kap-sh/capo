@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.fsx#DataRepositoryTaskFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DataRepositoryTaskFilterName: TypeAlias = Literal[
     "file-system-id",
@@ -13,7 +13,3 @@ DataRepositoryTaskFilterName: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: DataRepositoryTaskFilterName) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> DataRepositoryTaskFilterName:
-    return cast(DataRepositoryTaskFilterName, data)

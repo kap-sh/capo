@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.bucket_name
@@ -116,66 +114,3 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateCustomDBEngineVersionMessage:
-    out: CreateCustomDBEngineVersionMessage = {}  # type: ignore[typeddict-item]
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_engine_version = el.find("EngineVersion")
-    if child_engine_version is not None:
-        out["engine_version"] = str(child_engine_version.text or "")
-    child_database_installation_files_s3_bucket_name = el.find(
-        "DatabaseInstallationFilesS3BucketName"
-    )
-    if child_database_installation_files_s3_bucket_name is not None:
-        out["database_installation_files_s3_bucket_name"] = str(
-            child_database_installation_files_s3_bucket_name.text or ""
-        )
-    child_database_installation_files_s3_prefix = el.find(
-        "DatabaseInstallationFilesS3Prefix"
-    )
-    if child_database_installation_files_s3_prefix is not None:
-        out["database_installation_files_s3_prefix"] = str(
-            child_database_installation_files_s3_prefix.text or ""
-        )
-    child_database_installation_files = el.find("DatabaseInstallationFiles")
-    if child_database_installation_files is not None:
-        import capo_rds.types.string_list
-
-        out["database_installation_files"] = (
-            capo_rds.types.string_list.deserialize_query(
-                child_database_installation_files
-            )
-        )
-    child_image_id = el.find("ImageId")
-    if child_image_id is not None:
-        out["image_id"] = str(child_image_id.text or "")
-    child_kms_key_id = el.find("KMSKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_source_custom_db_engine_version_identifier = el.find(
-        "SourceCustomDbEngineVersionIdentifier"
-    )
-    if child_source_custom_db_engine_version_identifier is not None:
-        out["source_custom_db_engine_version_identifier"] = str(
-            child_source_custom_db_engine_version_identifier.text or ""
-        )
-    child_use_aws_provided_latest_image = el.find("UseAwsProvidedLatestImage")
-    if child_use_aws_provided_latest_image is not None:
-        out["use_aws_provided_latest_image"] = (
-            child_use_aws_provided_latest_image.text or ""
-        ).lower() == "true"
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_manifest = el.find("Manifest")
-    if child_manifest is not None:
-        out["manifest"] = str(child_manifest.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out

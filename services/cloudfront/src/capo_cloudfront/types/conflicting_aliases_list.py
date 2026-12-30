@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.conflicting_aliases
@@ -24,22 +24,6 @@ class ConflictingAliasesList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ConflictingAliasesList, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "next_marker" in value:
-        SubElement(el, "NextMarker").text = str(value["next_marker"])
-    if "max_items" in value:
-        SubElement(el, "MaxItems").text = str(value["max_items"])
-    if "quantity" in value:
-        SubElement(el, "Quantity").text = str(value["quantity"])
-    if "items" in value:
-        import capo_cloudfront.types.conflicting_aliases
-
-        capo_cloudfront.types.conflicting_aliases.serialize_xml(
-            value["items"], el, "Items"
-        )
-
-
 def deserialize_xml(el: Element) -> ConflictingAliasesList:
     out: ConflictingAliasesList = {}  # type: ignore[typeddict-item]
     child_next_marker = el.find("NextMarker")

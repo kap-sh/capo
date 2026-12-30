@@ -9,9 +9,5 @@ VpcConnectorStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcConnectorStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> VpcConnectorStatus:
     return cast(VpcConnectorStatus, data)

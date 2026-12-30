@@ -11,15 +11,6 @@ class EventPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventPayload) -> dict:
-    out: dict = {}
-    if "content_type" in value:
-        out["contentType"] = value["content_type"]
-    if "data" in value:
-        out["data"] = value["data"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventPayload:
     out: EventPayload = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:

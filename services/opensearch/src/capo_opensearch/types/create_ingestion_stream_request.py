@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_opensearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_opensearch.types.domain_name
     import capo_opensearch.types.ingestion_index_name
@@ -54,42 +52,5 @@ def serialize_json(value: CreateIngestionStreamRequest) -> dict:
 
         out["TagList"] = capo_opensearch.types.tag_list.serialize_json(
             value["tag_list"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateIngestionStreamRequest:
-    out: CreateIngestionStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("IngestionStreamName") is not None:
-        out["ingestion_stream_name"] = data["IngestionStreamName"]
-    else:
-        out["ingestion_stream_name"] = ""
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("FailureIndexName") is not None:
-        out["failure_index_name"] = data["FailureIndexName"]
-    if data.get("Source") is not None:
-        import capo_opensearch.types.ingestion_stream_source
-
-        out["source"] = capo_opensearch.types.ingestion_stream_source.deserialize_json(
-            data["Source"]
-        )
-    else:
-        raise DeserializationError("CreateIngestionStreamRequest.source required")
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("TagList") is not None:
-        import capo_opensearch.types.tag_list
-
-        out["tag_list"] = capo_opensearch.types.tag_list.deserialize_json(
-            data["TagList"]
         )
     return out

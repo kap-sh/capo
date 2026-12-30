@@ -31,20 +31,3 @@ def serialize_json(value: PutDeliverabilityDashboardOptionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutDeliverabilityDashboardOptionRequest:
-    out: PutDeliverabilityDashboardOptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DashboardEnabled") is not None:
-        out["dashboard_enabled"] = data["DashboardEnabled"]
-    else:
-        out["dashboard_enabled"] = False
-    if data.get("SubscribedDomains") is not None:
-        import capo_pinpoint_email.types.domain_deliverability_tracking_options
-
-        out["subscribed_domains"] = (
-            capo_pinpoint_email.types.domain_deliverability_tracking_options.deserialize_json(
-                data["SubscribedDomains"]
-            )
-        )
-    return out

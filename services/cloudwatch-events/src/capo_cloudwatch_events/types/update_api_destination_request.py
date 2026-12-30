@@ -59,28 +59,3 @@ def serialize_aws_json_1_1(value: UpdateApiDestinationRequest) -> dict:
     if "invocation_rate_limit_per_second" in value:
         out["InvocationRateLimitPerSecond"] = value["invocation_rate_limit_per_second"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateApiDestinationRequest:
-    out: UpdateApiDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ConnectionArn") is not None:
-        out["connection_arn"] = data["ConnectionArn"]
-    if data.get("InvocationEndpoint") is not None:
-        out["invocation_endpoint"] = data["InvocationEndpoint"]
-    if data.get("HttpMethod") is not None:
-        import capo_cloudwatch_events.types.api_destination_http_method
-
-        out["http_method"] = (
-            capo_cloudwatch_events.types.api_destination_http_method.deserialize_aws_json_1_1(
-                data["HttpMethod"]
-            )
-        )
-    if data.get("InvocationRateLimitPerSecond") is not None:
-        out["invocation_rate_limit_per_second"] = data["InvocationRateLimitPerSecond"]
-    return out

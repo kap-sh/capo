@@ -9,15 +9,6 @@ __listOfEngineVersion: TypeAlias = list["capo_mq.types.engine_version.EngineVers
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfEngineVersion) -> list:
-    import capo_mq.types.engine_version
-
-    out: list = []
-    for item in value:
-        out.append(capo_mq.types.engine_version.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfEngineVersion:
     import capo_mq.types.engine_version
 

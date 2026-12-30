@@ -22,16 +22,3 @@ def serialize_json(value: CdmaLocalId) -> dict:
     out["PnOffset"] = value["pn_offset"]
     out["CdmaChannel"] = value["cdma_channel"]
     return out
-
-
-def deserialize_json(data: dict) -> CdmaLocalId:
-    out: CdmaLocalId = {}  # type: ignore[typeddict-item]
-    if data.get("PnOffset") is not None:
-        out["pn_offset"] = data["PnOffset"]
-    else:
-        out["pn_offset"] = 0
-    if data.get("CdmaChannel") is not None:
-        out["cdma_channel"] = data["CdmaChannel"]
-    else:
-        out["cdma_channel"] = 0
-    return out

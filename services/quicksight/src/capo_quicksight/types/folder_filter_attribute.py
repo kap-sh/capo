@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#FolderFilterAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FolderFilterAttribute: TypeAlias = Literal[
     "PARENT_FOLDER_ARN",
@@ -16,7 +16,3 @@ FolderFilterAttribute: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FolderFilterAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FolderFilterAttribute:
-    return cast(FolderFilterAttribute, data)

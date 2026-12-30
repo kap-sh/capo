@@ -17,17 +17,6 @@ class TagCollectionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagCollectionFilter) -> dict:
-    out: dict = {}
-    out["AppBoundaryKey"] = value["app_boundary_key"]
-    import capo_devops_guru.types.tag_values
-
-    out["TagValues"] = capo_devops_guru.types.tag_values.serialize_json(
-        value["tag_values"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TagCollectionFilter:
     out: TagCollectionFilter = {}  # type: ignore[typeddict-item]
     if data.get("AppBoundaryKey") is not None:

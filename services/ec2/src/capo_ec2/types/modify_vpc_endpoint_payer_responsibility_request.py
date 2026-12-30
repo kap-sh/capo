@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.payer_responsibility_scope
@@ -58,33 +56,3 @@ def serialize_ec2_query(
         capo_ec2.types.payer_responsibility_scope.serialize_ec2_query(
             value["scope"], pairs, f"{key_prefix}Scope"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyVpcEndpointPayerResponsibilityRequest:
-    out: ModifyVpcEndpointPayerResponsibilityRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_service_id = el.find("ServiceId")
-    if child_service_id is not None:
-        out["service_id"] = str(child_service_id.text or "")
-    child_vpc_endpoint_id = el.find("VpcEndpointId")
-    if child_vpc_endpoint_id is not None:
-        out["vpc_endpoint_id"] = str(child_vpc_endpoint_id.text or "")
-    child_payer_responsibility = el.find("PayerResponsibility")
-    if child_payer_responsibility is not None:
-        import capo_ec2.types.payer_responsibility_type
-
-        out["payer_responsibility"] = (
-            capo_ec2.types.payer_responsibility_type.deserialize_ec2_query(
-                child_payer_responsibility
-            )
-        )
-    child_scope = el.find("Scope")
-    if child_scope is not None:
-        import capo_ec2.types.payer_responsibility_scope
-
-        out["scope"] = capo_ec2.types.payer_responsibility_scope.deserialize_ec2_query(
-            child_scope
-        )
-    return out

@@ -48,35 +48,6 @@ class RecoveryInstanceFailback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryInstanceFailback) -> dict:
-    out: dict = {}
-    if "failback_client_id" in value:
-        out["failbackClientID"] = value["failback_client_id"]
-    if "failback_job_id" in value:
-        out["failbackJobID"] = value["failback_job_id"]
-    if "failback_initiation_time" in value:
-        out["failbackInitiationTime"] = value["failback_initiation_time"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "agent_last_seen_by_service_date_time" in value:
-        out["agentLastSeenByServiceDateTime"] = value[
-            "agent_last_seen_by_service_date_time"
-        ]
-    if "failback_client_last_seen_by_service_date_time" in value:
-        out["failbackClientLastSeenByServiceDateTime"] = value[
-            "failback_client_last_seen_by_service_date_time"
-        ]
-    if "failback_to_original_server" in value:
-        out["failbackToOriginalServer"] = value["failback_to_original_server"]
-    if "first_byte_date_time" in value:
-        out["firstByteDateTime"] = value["first_byte_date_time"]
-    if "elapsed_replication_duration" in value:
-        out["elapsedReplicationDuration"] = value["elapsed_replication_duration"]
-    if "failback_launch_type" in value:
-        out["failbackLaunchType"] = value["failback_launch_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryInstanceFailback:
     out: RecoveryInstanceFailback = {}  # type: ignore[typeddict-item]
     if data.get("failbackClientID") is not None:

@@ -62,35 +62,6 @@ def serialize_json(value: SalesforceConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SalesforceConnectorProfileCredentials:
-    out: SalesforceConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("accessToken") is not None:
-        out["access_token"] = data["accessToken"]
-    if data.get("refreshToken") is not None:
-        out["refresh_token"] = data["refreshToken"]
-    if data.get("oAuthRequest") is not None:
-        import capo_appflow.types.connector_o_auth_request
-
-        out["o_auth_request"] = (
-            capo_appflow.types.connector_o_auth_request.deserialize_json(
-                data["oAuthRequest"]
-            )
-        )
-    if data.get("clientCredentialsArn") is not None:
-        out["client_credentials_arn"] = data["clientCredentialsArn"]
-    if data.get("oAuth2GrantType") is not None:
-        import capo_appflow.types.o_auth2_grant_type
-
-        out["o_auth2_grant_type"] = (
-            capo_appflow.types.o_auth2_grant_type.deserialize_json(
-                data["oAuth2GrantType"]
-            )
-        )
-    if data.get("jwtToken") is not None:
-        out["jwt_token"] = data["jwtToken"]
-    return out
-
-
 def redact_sensitive(value: SalesforceConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

@@ -32,43 +32,6 @@ class GetNotificationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNotificationConfigurationResponse) -> dict:
-    out: dict = {}
-    if "event_type" in value:
-        import capo_iot_managed_integrations.types.event_type
-
-        out["EventType"] = (
-            capo_iot_managed_integrations.types.event_type.serialize_json(
-                value["event_type"]
-            )
-        )
-    if "destination_name" in value:
-        out["DestinationName"] = value["destination_name"]
-    if "created_at" in value:
-        import capo_iot_managed_integrations.types.notification_configuration_created_at
-
-        out["CreatedAt"] = (
-            capo_iot_managed_integrations.types.notification_configuration_created_at.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_iot_managed_integrations.types.notification_configuration_updated_at
-
-        out["UpdatedAt"] = (
-            capo_iot_managed_integrations.types.notification_configuration_updated_at.serialize_json(
-                value["updated_at"]
-            )
-        )
-    if "tags" in value:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetNotificationConfigurationResponse:
     out: GetNotificationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventType") is not None:

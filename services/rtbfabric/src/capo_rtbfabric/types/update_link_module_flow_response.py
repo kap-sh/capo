@@ -23,18 +23,6 @@ class UpdateLinkModuleFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkModuleFlowResponse) -> dict:
-    out: dict = {}
-    out["gatewayId"] = value["gateway_id"]
-    out["linkId"] = value["link_id"]
-    import capo_rtbfabric.types.link_status
-
-    out["status"] = capo_rtbfabric.types.link_status.serialize_json(value["status"])
-    if "update_id" in value:
-        out["updateId"] = value["update_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateLinkModuleFlowResponse:
     out: UpdateLinkModuleFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:

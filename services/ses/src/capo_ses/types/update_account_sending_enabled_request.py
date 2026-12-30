@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.enabled
 
@@ -22,11 +20,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "enabled" in value:
         pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
-
-
-def deserialize_query(el: Element) -> UpdateAccountSendingEnabledRequest:
-    out: UpdateAccountSendingEnabledRequest = {}  # type: ignore[typeddict-item]
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    return out

@@ -42,27 +42,6 @@ def serialize_aws_json_1_1(value: RenewDomainRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RenewDomainRequest:
-    out: RenewDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("DurationInYears") is not None:
-        out["duration_in_years"] = data["DurationInYears"]
-    if data.get("CurrentExpiryYear") is not None:
-        out["current_expiry_year"] = data["CurrentExpiryYear"]
-    else:
-        out["current_expiry_year"] = 0
-    if data.get("Consent") is not None:
-        import capo_route_53_domains.types.consent
-
-        out["consent"] = capo_route_53_domains.types.consent.deserialize_aws_json_1_1(
-            data["Consent"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RenewDomainRequest) -> dict:
     out: dict = {}
@@ -75,26 +54,5 @@ def serialize_cbor(value: RenewDomainRequest) -> dict:
 
         out["Consent"] = capo_route_53_domains.types.consent.serialize_cbor(
             value["consent"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> RenewDomainRequest:
-    out: RenewDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("DurationInYears") is not None:
-        out["duration_in_years"] = data["DurationInYears"]
-    if data.get("CurrentExpiryYear") is not None:
-        out["current_expiry_year"] = data["CurrentExpiryYear"]
-    else:
-        out["current_expiry_year"] = 0
-    if data.get("Consent") is not None:
-        import capo_route_53_domains.types.consent
-
-        out["consent"] = capo_route_53_domains.types.consent.deserialize_cbor(
-            data["Consent"]
         )
     return out

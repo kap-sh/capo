@@ -18,20 +18,6 @@ class RetrieveEnvironmentInfoResultMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RetrieveEnvironmentInfoResultMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "environment_info" in value:
-        import capo_elastic_beanstalk.types.environment_info_description_list
-
-        capo_elastic_beanstalk.types.environment_info_description_list.serialize_query(
-            value["environment_info"], pairs, f"{key_prefix}EnvironmentInfo"
-        )
-
-
 def deserialize_query(el: Element) -> RetrieveEnvironmentInfoResultMessage:
     out: RetrieveEnvironmentInfoResultMessage = {}  # type: ignore[typeddict-item]
     child_environment_info = el.find("EnvironmentInfo")

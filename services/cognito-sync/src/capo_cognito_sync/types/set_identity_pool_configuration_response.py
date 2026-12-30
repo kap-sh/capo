@@ -24,25 +24,6 @@ class SetIdentityPoolConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetIdentityPoolConfigurationResponse) -> dict:
-    out: dict = {}
-    if "identity_pool_id" in value:
-        out["IdentityPoolId"] = value["identity_pool_id"]
-    if "push_sync" in value:
-        import capo_cognito_sync.types.push_sync
-
-        out["PushSync"] = capo_cognito_sync.types.push_sync.serialize_json(
-            value["push_sync"]
-        )
-    if "cognito_streams" in value:
-        import capo_cognito_sync.types.cognito_streams
-
-        out["CognitoStreams"] = capo_cognito_sync.types.cognito_streams.serialize_json(
-            value["cognito_streams"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SetIdentityPoolConfigurationResponse:
     out: SetIdentityPoolConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolId") is not None:

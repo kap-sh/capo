@@ -21,25 +21,6 @@ class OrganizationAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationAnalysis) -> dict:
-    out: dict = {}
-    if "findings_summary" in value:
-        import capo_guardduty.types.organization_findings_summary
-
-        out["findingsSummary"] = (
-            capo_guardduty.types.organization_findings_summary.serialize_json(
-                value["findings_summary"]
-            )
-        )
-    if "account_breakdown" in value:
-        import capo_guardduty.types.account_summaries
-
-        out["accountBreakdown"] = capo_guardduty.types.account_summaries.serialize_json(
-            value["account_breakdown"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationAnalysis:
     out: OrganizationAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("findingsSummary") is not None:

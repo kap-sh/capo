@@ -11,15 +11,6 @@ TypeDistributions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypeDistributions) -> list:
-    import capo_guardduty.types.type_distribution
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.type_distribution.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TypeDistributions:
     import capo_guardduty.types.type_distribution
 

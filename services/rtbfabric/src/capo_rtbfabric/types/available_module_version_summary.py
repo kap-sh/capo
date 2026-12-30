@@ -24,23 +24,6 @@ class AvailableModuleVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailableModuleVersionSummary) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    out["moduleVersionArn"] = value["module_version_arn"]
-    import capo_rtbfabric.types.module_version_status
-
-    out["status"] = capo_rtbfabric.types.module_version_status.serialize_json(
-        value["status"]
-    )
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["createdAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AvailableModuleVersionSummary:
     out: AvailableModuleVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

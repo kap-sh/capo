@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: GetParameterHistoryRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetParameterHistoryRequest:
-    out: GetParameterHistoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("WithDecryption") is not None:
-        out["with_decryption"] = data["WithDecryption"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

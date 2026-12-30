@@ -19,27 +19,6 @@ class GetQueryResultsWorkloadInsightsTopContributorsDataOutput(TypedDict, closed
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: GetQueryResultsWorkloadInsightsTopContributorsDataOutput,
-) -> dict:
-    out: dict = {}
-    import capo_networkflowmonitor.types.metric_unit
-
-    out["unit"] = capo_networkflowmonitor.types.metric_unit.serialize_json(
-        value["unit"]
-    )
-    import capo_networkflowmonitor.types.workload_insights_top_contributors_data_points
-
-    out["datapoints"] = (
-        capo_networkflowmonitor.types.workload_insights_top_contributors_data_points.serialize_json(
-            value["datapoints"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> GetQueryResultsWorkloadInsightsTopContributorsDataOutput:

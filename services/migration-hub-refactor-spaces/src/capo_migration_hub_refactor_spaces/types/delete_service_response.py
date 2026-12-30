@@ -46,31 +46,6 @@ class DeleteServiceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteServiceResponse) -> dict:
-    out: dict = {}
-    if "service_id" in value:
-        out["ServiceId"] = value["service_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "environment_id" in value:
-        out["EnvironmentId"] = value["environment_id"]
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "last_updated_time" in value:
-        import capo_migration_hub_refactor_spaces.types.timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteServiceResponse:
     out: DeleteServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceId") is not None:

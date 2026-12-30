@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.address_list
 
@@ -42,29 +40,3 @@ def serialize_query(
         capo_ses.types.address_list.serialize_query(
             value["bcc_addresses"], pairs, f"{key_prefix}BccAddresses"
         )
-
-
-def deserialize_query(el: Element) -> Destination:
-    out: Destination = {}  # type: ignore[typeddict-item]
-    child_to_addresses = el.find("ToAddresses")
-    if child_to_addresses is not None:
-        import capo_ses.types.address_list
-
-        out["to_addresses"] = capo_ses.types.address_list.deserialize_query(
-            child_to_addresses
-        )
-    child_cc_addresses = el.find("CcAddresses")
-    if child_cc_addresses is not None:
-        import capo_ses.types.address_list
-
-        out["cc_addresses"] = capo_ses.types.address_list.deserialize_query(
-            child_cc_addresses
-        )
-    child_bcc_addresses = el.find("BccAddresses")
-    if child_bcc_addresses is not None:
-        import capo_ses.types.address_list
-
-        out["bcc_addresses"] = capo_ses.types.address_list.deserialize_query(
-            child_bcc_addresses
-        )
-    return out

@@ -75,49 +75,6 @@ def serialize_json(value: CreatePolicyRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePolicyRequest:
-    out: CreatePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("definition") is not None:
-        import capo_bedrock_agentcore_control.types.policy_definition
-
-        out["definition"] = (
-            capo_bedrock_agentcore_control.types.policy_definition.deserialize_json(
-                data["definition"]
-            )
-        )
-    else:
-        out["definition"] = {"$unknown": {"name": ""}}
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("validationMode") is not None:
-        import capo_bedrock_agentcore_control.types.policy_validation_mode
-
-        out["validation_mode"] = (
-            capo_bedrock_agentcore_control.types.policy_validation_mode.deserialize_json(
-                data["validationMode"]
-            )
-        )
-    if data.get("enforcementMode") is not None:
-        import capo_bedrock_agentcore_control.types.enforcement_mode
-
-        out["enforcement_mode"] = (
-            capo_bedrock_agentcore_control.types.enforcement_mode.deserialize_json(
-                data["enforcementMode"]
-            )
-        )
-    if data.get("policyEngineId") is not None:
-        out["policy_engine_id"] = data["policyEngineId"]
-    else:
-        out["policy_engine_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreatePolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

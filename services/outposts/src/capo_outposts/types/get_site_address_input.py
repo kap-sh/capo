@@ -20,24 +20,3 @@ class GetSiteAddressInput(TypedDict, closed=True):
 def serialize_json(value: GetSiteAddressInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSiteAddressInput:
-    out: GetSiteAddressInput = {}  # type: ignore[typeddict-item]
-    if data.get("SiteId") is not None:
-        out["site_id"] = data["SiteId"]
-    else:
-        out["site_id"] = ""
-    if data.get("AddressType") is not None:
-        import capo_outposts.types.address_type
-
-        out["address_type"] = capo_outposts.types.address_type.deserialize_json(
-            data["AddressType"]
-        )
-    else:
-        import typing
-
-        out["address_type"] = typing.cast(
-            "capo_outposts.types.address_type.AddressType", ""
-        )
-    return out

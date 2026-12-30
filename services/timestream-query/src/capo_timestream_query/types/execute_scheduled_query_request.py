@@ -48,39 +48,6 @@ def serialize_aws_json_1_0(value: ExecuteScheduledQueryRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExecuteScheduledQueryRequest:
-    out: ExecuteScheduledQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ScheduledQueryArn") is not None:
-        out["scheduled_query_arn"] = data["ScheduledQueryArn"]
-    else:
-        out["scheduled_query_arn"] = ""
-    if data.get("InvocationTime") is not None:
-        import capo_timestream_query.types.time
-
-        out["invocation_time"] = (
-            capo_timestream_query.types.time.deserialize_aws_json_1_0(
-                data["InvocationTime"]
-            )
-        )
-    else:
-        import datetime
-
-        out["invocation_time"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("QueryInsights") is not None:
-        import capo_timestream_query.types.scheduled_query_insights
-
-        out["query_insights"] = (
-            capo_timestream_query.types.scheduled_query_insights.deserialize_aws_json_1_0(
-                data["QueryInsights"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ExecuteScheduledQueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

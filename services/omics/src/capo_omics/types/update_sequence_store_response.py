@@ -60,56 +60,6 @@ class UpdateSequenceStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSequenceStoreResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "sse_config" in value:
-        import capo_omics.types.sse_config
-
-        out["sseConfig"] = capo_omics.types.sse_config.serialize_json(
-            value["sse_config"]
-        )
-    import capo_omics._protocol.serialize
-
-    out["creationTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    if "update_time" in value:
-        import capo_omics._protocol.serialize
-
-        out["updateTime"] = capo_omics._protocol.serialize.fmt_date_time(
-            value["update_time"]
-        )
-    if "propagated_set_level_tags" in value:
-        import capo_omics.types.propagated_set_level_tags
-
-        out["propagatedSetLevelTags"] = (
-            capo_omics.types.propagated_set_level_tags.serialize_json(
-                value["propagated_set_level_tags"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "fallback_location" in value:
-        out["fallbackLocation"] = value["fallback_location"]
-    if "s3_access" in value:
-        import capo_omics.types.sequence_store_s3_access
-
-        out["s3Access"] = capo_omics.types.sequence_store_s3_access.serialize_json(
-            value["s3_access"]
-        )
-    if "e_tag_algorithm_family" in value:
-        out["eTagAlgorithmFamily"] = value["e_tag_algorithm_family"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSequenceStoreResponse:
     out: UpdateSequenceStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

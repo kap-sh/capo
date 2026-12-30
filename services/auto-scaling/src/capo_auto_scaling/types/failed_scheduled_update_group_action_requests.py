@@ -13,22 +13,6 @@ FailedScheduledUpdateGroupActionRequests: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: FailedScheduledUpdateGroupActionRequests,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_auto_scaling.types.failed_scheduled_update_group_action_request
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.failed_scheduled_update_group_action_request.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> FailedScheduledUpdateGroupActionRequests:
     import capo_auto_scaling.types.failed_scheduled_update_group_action_request
 
@@ -40,22 +24,6 @@ def deserialize_query(el: Element) -> FailedScheduledUpdateGroupActionRequests:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: FailedScheduledUpdateGroupActionRequests,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_auto_scaling.types.failed_scheduled_update_group_action_request
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.failed_scheduled_update_group_action_request.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

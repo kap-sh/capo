@@ -22,24 +22,6 @@ class CodeDeployDeployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeDeployDeployment) -> dict:
-    out: dict = {}
-    import capo_ssm_incidents.types._prelude.timestamp
-
-    out["startTime"] = capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-        value["start_time"]
-    )
-    if "end_time" in value:
-        import capo_ssm_incidents.types._prelude.timestamp
-
-        out["endTime"] = capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-            value["end_time"]
-        )
-    out["deploymentGroupArn"] = value["deployment_group_arn"]
-    out["deploymentId"] = value["deployment_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeDeployDeployment:
     out: CodeDeployDeployment = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

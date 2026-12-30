@@ -19,21 +19,6 @@ class UpdateWorkloadResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWorkloadResponse) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "workload_configuration" in value:
-        import capo_application_insights.types.workload_configuration
-
-        out["WorkloadConfiguration"] = (
-            capo_application_insights.types.workload_configuration.serialize_aws_json_1_1(
-                value["workload_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateWorkloadResponse:
     out: UpdateWorkloadResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateWorkloadResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateWorkloadResponse) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "workload_configuration" in value:
-        import capo_application_insights.types.workload_configuration
-
-        out["WorkloadConfiguration"] = (
-            capo_application_insights.types.workload_configuration.serialize_cbor(
-                value["workload_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateWorkloadResponse:
     out: UpdateWorkloadResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:

@@ -22,17 +22,6 @@ class DocumentDefaultVersionDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentDefaultVersionDescription) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "default_version" in value:
-        out["DefaultVersion"] = value["default_version"]
-    if "default_version_name" in value:
-        out["DefaultVersionName"] = value["default_version_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentDefaultVersionDescription:
     out: DocumentDefaultVersionDescription = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

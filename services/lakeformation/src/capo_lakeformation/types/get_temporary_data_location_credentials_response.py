@@ -25,35 +25,6 @@ class GetTemporaryDataLocationCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemporaryDataLocationCredentialsResponse) -> dict:
-    out: dict = {}
-    if "credentials" in value:
-        import capo_lakeformation.types.temporary_credentials
-
-        out["Credentials"] = (
-            capo_lakeformation.types.temporary_credentials.serialize_json(
-                value["credentials"]
-            )
-        )
-    if "accessible_data_locations" in value:
-        import capo_lakeformation.types.path_string_list
-
-        out["AccessibleDataLocations"] = (
-            capo_lakeformation.types.path_string_list.serialize_json(
-                value["accessible_data_locations"]
-            )
-        )
-    if "credentials_scope" in value:
-        import capo_lakeformation.types.credentials_scope
-
-        out["CredentialsScope"] = (
-            capo_lakeformation.types.credentials_scope.serialize_json(
-                value["credentials_scope"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTemporaryDataLocationCredentialsResponse:
     out: GetTemporaryDataLocationCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Credentials") is not None:

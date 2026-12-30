@@ -39,34 +39,6 @@ def serialize_json(value: VectorSearchRerankingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VectorSearchRerankingConfiguration:
-    out: VectorSearchRerankingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_agent_runtime.types.vector_search_reranking_configuration_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.vector_search_reranking_configuration_type.deserialize_json(
-                data["type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.vector_search_reranking_configuration_type.VectorSearchRerankingConfigurationType",
-            "",
-        )
-    if data.get("bedrockRerankingConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.vector_search_bedrock_reranking_configuration
-
-        out["bedrock_reranking_configuration"] = (
-            capo_bedrock_agent_runtime.types.vector_search_bedrock_reranking_configuration.deserialize_json(
-                data["bedrockRerankingConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: VectorSearchRerankingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bedrock_reranking_configuration" in value:

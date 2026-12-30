@@ -27,31 +27,6 @@ class RemediationSummaryDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationSummaryDetail) -> dict:
-    out: dict = {}
-    if "action" in value:
-        out["Action"] = value["action"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "is_immediate" in value:
-        out["IsImmediate"] = value["is_immediate"]
-    if "post_remediation_steps" in value:
-        import capo_securityhub.types.remediation_string_list
-
-        out["PostRemediationSteps"] = (
-            capo_securityhub.types.remediation_string_list.serialize_json(
-                value["post_remediation_steps"]
-            )
-        )
-    if "kb_articles" in value:
-        import capo_securityhub.types.kb_article_list
-
-        out["KbArticles"] = capo_securityhub.types.kb_article_list.serialize_json(
-            value["kb_articles"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationSummaryDetail:
     out: RemediationSummaryDetail = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:

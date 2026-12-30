@@ -43,28 +43,3 @@ def serialize_json(value: SessionMetadataShape) -> dict:
             value["metadata"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SessionMetadataShape:
-    out: SessionMetadataShape = {}  # type: ignore[typeddict-item]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("testScenarioId") is not None:
-        out["test_scenario_id"] = data["testScenarioId"]
-    if data.get("groundTruth") is not None:
-        import capo_bedrock_agentcore.types.ground_truth_source
-
-        out["ground_truth"] = (
-            capo_bedrock_agentcore.types.ground_truth_source.deserialize_json(
-                data["groundTruth"]
-            )
-        )
-    if data.get("metadata") is not None:
-        import capo_bedrock_agentcore.types.string_map
-
-        out["metadata"] = capo_bedrock_agentcore.types.string_map.deserialize_json(
-            data["metadata"]
-        )
-    return out

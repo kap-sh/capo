@@ -22,19 +22,6 @@ def serialize_json(value: IngestPayloadList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> IngestPayloadList:
-    import capo_bedrock_agentcore.types.ingest_payload_type
-
-    out: IngestPayloadList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agentcore.types.ingest_payload_type.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: IngestPayloadList) -> list[Any]:
     import capo_bedrock_agentcore.types.ingest_payload_type
 

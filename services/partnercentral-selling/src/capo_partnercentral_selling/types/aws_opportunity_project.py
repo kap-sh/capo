@@ -21,27 +21,6 @@ class AwsOpportunityProject(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsOpportunityProject) -> dict:
-    out: dict = {}
-    if "expected_customer_spend" in value:
-        import capo_partnercentral_selling.types.expected_customer_spend_list
-
-        out["ExpectedCustomerSpend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.serialize_aws_json_1_0(
-                value["expected_customer_spend"]
-            )
-        )
-    if "aws_partition" in value:
-        import capo_partnercentral_selling.types.aws_partition
-
-        out["AwsPartition"] = (
-            capo_partnercentral_selling.types.aws_partition.serialize_aws_json_1_0(
-                value["aws_partition"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityProject:
     out: AwsOpportunityProject = {}  # type: ignore[typeddict-item]
     if data.get("ExpectedCustomerSpend") is not None:

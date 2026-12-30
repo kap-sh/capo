@@ -27,18 +27,6 @@ class CommitmentTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CommitmentTerm) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "total_amount" in value:
-        out["totalAmount"] = value["total_amount"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CommitmentTerm:
     out: CommitmentTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -55,18 +43,6 @@ def deserialize_aws_json_1_0(data: dict) -> CommitmentTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CommitmentTerm) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "total_amount" in value:
-        out["totalAmount"] = value["total_amount"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CommitmentTerm:
     out: CommitmentTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

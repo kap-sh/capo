@@ -16,14 +16,3 @@ def serialize_json(value: ResourceTypesInput) -> list:
     for item in value:
         out.append(capo_oam.types.resource_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ResourceTypesInput:
-    import capo_oam.types.resource_type
-
-    out: ResourceTypesInput = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_oam.types.resource_type.deserialize_json(item))
-    return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteConnectorRequest) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteConnectorRequest:
-    out: DeleteConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

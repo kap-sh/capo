@@ -24,22 +24,3 @@ def serialize_aws_json_1_0(value: UpgradeAccountPlanRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpgradeAccountPlanRequest:
-    out: UpgradeAccountPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountPlanType") is not None:
-        import capo_freetier.types.account_plan_type
-
-        out["account_plan_type"] = (
-            capo_freetier.types.account_plan_type.deserialize_aws_json_1_0(
-                data["accountPlanType"]
-            )
-        )
-    else:
-        import typing
-
-        out["account_plan_type"] = typing.cast(
-            "capo_freetier.types.account_plan_type.AccountPlanType", ""
-        )
-    return out

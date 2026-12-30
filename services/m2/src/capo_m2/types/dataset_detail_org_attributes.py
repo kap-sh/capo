@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_m2.errors import DeserializationError, SerializationError
+from capo_m2.errors import DeserializationError
 from capo_m2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,33 +40,6 @@ DatasetDetailOrgAttributes: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetDetailOrgAttributes) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"DatasetDetailOrgAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "vsam" in value:
-        import capo_m2.types.vsam_detail_attributes
-
-        return {
-            "vsam": capo_m2.types.vsam_detail_attributes.serialize_json(value["vsam"])
-        }
-    elif "gdg" in value:
-        import capo_m2.types.gdg_detail_attributes
-
-        return {"gdg": capo_m2.types.gdg_detail_attributes.serialize_json(value["gdg"])}
-    elif "po" in value:
-        import capo_m2.types.po_detail_attributes
-
-        return {"po": capo_m2.types.po_detail_attributes.serialize_json(value["po"])}
-    elif "ps" in value:
-        import capo_m2.types.ps_detail_attributes
-
-        return {"ps": capo_m2.types.ps_detail_attributes.serialize_json(value["ps"])}
-    else:
-        raise SerializationError("DatasetDetailOrgAttributes: no variant present")
-
-
 def deserialize_json(data: dict) -> DatasetDetailOrgAttributes:
     if data.get("vsam") is not None:
         import capo_m2.types.vsam_detail_attributes

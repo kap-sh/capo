@@ -22,21 +22,6 @@ class PossibleRemediationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PossibleRemediationAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.ordered_remediation_actions
-
-    out["OrderedRemediationActions"] = (
-        capo_fms.types.ordered_remediation_actions.serialize_aws_json_1_1(
-            value["ordered_remediation_actions"]
-        )
-    )
-    out["IsDefaultAction"] = value.get("is_default_action", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PossibleRemediationAction:
     out: PossibleRemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -59,21 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> PossibleRemediationAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PossibleRemediationAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.ordered_remediation_actions
-
-    out["OrderedRemediationActions"] = (
-        capo_fms.types.ordered_remediation_actions.serialize_cbor(
-            value["ordered_remediation_actions"]
-        )
-    )
-    out["IsDefaultAction"] = value.get("is_default_action", False)
-    return out
-
-
 def deserialize_cbor(data: dict) -> PossibleRemediationAction:
     out: PossibleRemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

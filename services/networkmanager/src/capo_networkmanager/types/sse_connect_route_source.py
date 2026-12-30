@@ -9,9 +9,5 @@ SseConnectRouteSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseConnectRouteSource) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SseConnectRouteSource:
     return cast(SseConnectRouteSource, data)

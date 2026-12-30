@@ -11,15 +11,6 @@ class DeleteCodeReviewFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCodeReviewFailure) -> dict:
-    out: dict = {}
-    if "code_review_id" in value:
-        out["codeReviewId"] = value["code_review_id"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCodeReviewFailure:
     out: DeleteCodeReviewFailure = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewId") is not None:

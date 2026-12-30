@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.integer_optional
     import capo_elasticache.types.service_update_status_list
@@ -44,26 +42,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeServiceUpdatesMessage:
-    out: DescribeServiceUpdatesMessage = {}  # type: ignore[typeddict-item]
-    child_service_update_name = el.find("ServiceUpdateName")
-    if child_service_update_name is not None:
-        out["service_update_name"] = str(child_service_update_name.text or "")
-    child_service_update_status = el.find("ServiceUpdateStatus")
-    if child_service_update_status is not None:
-        import capo_elasticache.types.service_update_status_list
-
-        out["service_update_status"] = (
-            capo_elasticache.types.service_update_status_list.deserialize_query(
-                child_service_update_status
-            )
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

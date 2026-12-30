@@ -48,32 +48,3 @@ def serialize_json(value: AccountEnforcedGuardrailInferenceInputConfiguration) -
             value["model_enforcement"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AccountEnforcedGuardrailInferenceInputConfiguration:
-    out: AccountEnforcedGuardrailInferenceInputConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("guardrailIdentifier") is not None:
-        out["guardrail_identifier"] = data["guardrailIdentifier"]
-    else:
-        out["guardrail_identifier"] = ""
-    if data.get("guardrailVersion") is not None:
-        out["guardrail_version"] = data["guardrailVersion"]
-    else:
-        out["guardrail_version"] = ""
-    if data.get("selectiveContentGuarding") is not None:
-        import capo_bedrock.types.selective_content_guarding
-
-        out["selective_content_guarding"] = (
-            capo_bedrock.types.selective_content_guarding.deserialize_json(
-                data["selectiveContentGuarding"]
-            )
-        )
-    if data.get("modelEnforcement") is not None:
-        import capo_bedrock.types.model_enforcement
-
-        out["model_enforcement"] = (
-            capo_bedrock.types.model_enforcement.deserialize_json(
-                data["modelEnforcement"]
-            )
-        )
-    return out

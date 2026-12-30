@@ -17,13 +17,6 @@ class ListingRevision(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingRevision) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["revision"] = value["revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListingRevision:
     out: ListingRevision = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

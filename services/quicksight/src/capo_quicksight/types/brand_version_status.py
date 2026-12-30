@@ -10,9 +10,5 @@ BrandVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandVersionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BrandVersionStatus:
     return cast(BrandVersionStatus, data)

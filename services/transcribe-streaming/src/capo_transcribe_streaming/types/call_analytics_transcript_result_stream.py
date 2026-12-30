@@ -79,60 +79,6 @@ CallAnalyticsTranscriptResultStream: TypeAlias = AnyIterator[
 ]
 
 
-def serialize_event_json(value: _CallAnalyticsTranscriptResultStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"CallAnalyticsTranscriptResultStream: cannot serialize unknown event {name!r}"
-            )
-        case {"UtteranceEvent": payload}:
-            import capo_transcribe_streaming.types.utterance_event
-
-            return capo_transcribe_streaming.types.utterance_event.serialize_event_json(
-                payload
-            )
-        case {"CategoryEvent": payload}:
-            import capo_transcribe_streaming.types.category_event
-
-            return capo_transcribe_streaming.types.category_event.serialize_event_json(
-                payload
-            )
-        case {"BadRequestException": payload}:
-            import capo_transcribe_streaming.errors.bad_request_exception
-
-            return capo_transcribe_streaming.errors.bad_request_exception.serialize_event_json(
-                payload
-            )
-        case {"LimitExceededException": payload}:
-            import capo_transcribe_streaming.errors.limit_exceeded_exception
-
-            return capo_transcribe_streaming.errors.limit_exceeded_exception.serialize_event_json(
-                payload
-            )
-        case {"InternalFailureException": payload}:
-            import capo_transcribe_streaming.errors.internal_failure_exception
-
-            return capo_transcribe_streaming.errors.internal_failure_exception.serialize_event_json(
-                payload
-            )
-        case {"ConflictException": payload}:
-            import capo_transcribe_streaming.errors.conflict_exception
-
-            return capo_transcribe_streaming.errors.conflict_exception.serialize_event_json(
-                payload
-            )
-        case {"ServiceUnavailableException": payload}:
-            import capo_transcribe_streaming.errors.service_unavailable_exception
-
-            return capo_transcribe_streaming.errors.service_unavailable_exception.serialize_event_json(
-                payload
-            )
-        case _:
-            raise ValueError(
-                f"CallAnalyticsTranscriptResultStream: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _CallAnalyticsTranscriptResultStream:

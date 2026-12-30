@@ -20,29 +20,6 @@ class DocumentAclCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAclCondition) -> dict:
-    out: dict = {}
-    if "member_relation" in value:
-        import capo_qbusiness.types.member_relation
-
-        out["memberRelation"] = capo_qbusiness.types.member_relation.serialize_json(
-            value["member_relation"]
-        )
-    if "users" in value:
-        import capo_qbusiness.types.document_acl_users
-
-        out["users"] = capo_qbusiness.types.document_acl_users.serialize_json(
-            value["users"]
-        )
-    if "groups" in value:
-        import capo_qbusiness.types.document_acl_groups
-
-        out["groups"] = capo_qbusiness.types.document_acl_groups.serialize_json(
-            value["groups"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DocumentAclCondition:
     out: DocumentAclCondition = {}  # type: ignore[typeddict-item]
     if data.get("memberRelation") is not None:

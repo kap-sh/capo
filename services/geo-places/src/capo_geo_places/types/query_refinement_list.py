@@ -11,15 +11,6 @@ QueryRefinementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryRefinementList) -> list:
-    import capo_geo_places.types.query_refinement
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_places.types.query_refinement.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> QueryRefinementList:
     import capo_geo_places.types.query_refinement
 

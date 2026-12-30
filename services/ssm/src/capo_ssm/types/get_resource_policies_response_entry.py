@@ -20,17 +20,6 @@ class GetResourcePoliciesResponseEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourcePoliciesResponseEntry) -> dict:
-    out: dict = {}
-    if "policy_id" in value:
-        out["PolicyId"] = value["policy_id"]
-    if "policy_hash" in value:
-        out["PolicyHash"] = value["policy_hash"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetResourcePoliciesResponseEntry:
     out: GetResourcePoliciesResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:

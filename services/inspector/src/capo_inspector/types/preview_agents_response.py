@@ -17,20 +17,6 @@ class PreviewAgentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PreviewAgentsResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.agent_preview_list
-
-    out["agentPreviews"] = (
-        capo_inspector.types.agent_preview_list.serialize_aws_json_1_1(
-            value["agent_previews"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PreviewAgentsResponse:
     out: PreviewAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentPreviews") is not None:

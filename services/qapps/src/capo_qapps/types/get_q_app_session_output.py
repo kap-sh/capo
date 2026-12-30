@@ -31,29 +31,6 @@ class GetQAppSessionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQAppSessionOutput) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    out["sessionArn"] = value["session_arn"]
-    if "session_name" in value:
-        out["sessionName"] = value["session_name"]
-    if "app_version" in value:
-        out["appVersion"] = value["app_version"]
-    if "latest_published_app_version" in value:
-        out["latestPublishedAppVersion"] = value["latest_published_app_version"]
-    import capo_qapps.types.execution_status
-
-    out["status"] = capo_qapps.types.execution_status.serialize_json(value["status"])
-    import capo_qapps.types.card_status_map
-
-    out["cardStatus"] = capo_qapps.types.card_status_map.serialize_json(
-        value["card_status"]
-    )
-    if "user_is_host" in value:
-        out["userIsHost"] = value["user_is_host"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetQAppSessionOutput:
     out: GetQAppSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

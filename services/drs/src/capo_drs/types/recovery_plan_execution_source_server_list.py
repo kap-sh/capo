@@ -20,16 +20,3 @@ def serialize_json(value: RecoveryPlanExecutionSourceServerList) -> list:
             capo_drs.types.recovery_plan_execution_source_server.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> RecoveryPlanExecutionSourceServerList:
-    import capo_drs.types.recovery_plan_execution_source_server
-
-    out: RecoveryPlanExecutionSourceServerList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_drs.types.recovery_plan_execution_source_server.deserialize_json(item)
-        )
-    return out

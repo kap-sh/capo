@@ -18,20 +18,6 @@ class ModifyManagedResourceVisibilityResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyManagedResourceVisibilityResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "visibility" in value:
-        import capo_ec2.types.managed_resource_visibility_settings
-
-        capo_ec2.types.managed_resource_visibility_settings.serialize_ec2_query(
-            value["visibility"], pairs, f"{key_prefix}Visibility"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyManagedResourceVisibilityResult:
     out: ModifyManagedResourceVisibilityResult = {}  # type: ignore[typeddict-item]
     child_visibility = el.find("visibility")

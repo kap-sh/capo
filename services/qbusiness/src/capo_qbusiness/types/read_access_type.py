@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.qbusiness#ReadAccessType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ReadAccessType: TypeAlias = Literal[
     "ALLOW",
@@ -11,7 +11,3 @@ ReadAccessType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ReadAccessType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ReadAccessType:
-    return cast(ReadAccessType, data)

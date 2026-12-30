@@ -18,16 +18,3 @@ def serialize_json(value: SearchSpendingLimitsFilterList) -> list:
     for item in value:
         out.append(capo_braket.types.search_spending_limits_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SearchSpendingLimitsFilterList:
-    import capo_braket.types.search_spending_limits_filter
-
-    out: SearchSpendingLimitsFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_braket.types.search_spending_limits_filter.deserialize_json(item)
-        )
-    return out

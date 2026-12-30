@@ -31,20 +31,3 @@ def serialize_json(value: ListRouterNetworkInterfacesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListRouterNetworkInterfacesRequest:
-    out: ListRouterNetworkInterfacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("filters") is not None:
-        import capo_mediaconnect.types.router_network_interface_filter_list
-
-        out["filters"] = (
-            capo_mediaconnect.types.router_network_interface_filter_list.deserialize_json(
-                data["filters"]
-            )
-        )
-    return out

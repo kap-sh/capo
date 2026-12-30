@@ -53,32 +53,3 @@ def serialize_json(value: UpdateGlobalSettingsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGlobalSettingsInput:
-    out: UpdateGlobalSettingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationSharingStatus") is not None:
-        import capo_wellarchitected.types.organization_sharing_status
-
-        out["organization_sharing_status"] = (
-            capo_wellarchitected.types.organization_sharing_status.deserialize_json(
-                data["OrganizationSharingStatus"]
-            )
-        )
-    if data.get("DiscoveryIntegrationStatus") is not None:
-        import capo_wellarchitected.types.discovery_integration_status
-
-        out["discovery_integration_status"] = (
-            capo_wellarchitected.types.discovery_integration_status.deserialize_json(
-                data["DiscoveryIntegrationStatus"]
-            )
-        )
-    if data.get("JiraConfiguration") is not None:
-        import capo_wellarchitected.types.account_jira_configuration_input
-
-        out["jira_configuration"] = (
-            capo_wellarchitected.types.account_jira_configuration_input.deserialize_json(
-                data["JiraConfiguration"]
-            )
-        )
-    return out

@@ -44,45 +44,6 @@ class AuthorizerDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizerDescription) -> dict:
-    out: dict = {}
-    if "authorizer_name" in value:
-        out["authorizerName"] = value["authorizer_name"]
-    if "authorizer_arn" in value:
-        out["authorizerArn"] = value["authorizer_arn"]
-    if "authorizer_function_arn" in value:
-        out["authorizerFunctionArn"] = value["authorizer_function_arn"]
-    if "token_key_name" in value:
-        out["tokenKeyName"] = value["token_key_name"]
-    if "token_signing_public_keys" in value:
-        import capo_iot.types.public_key_map
-
-        out["tokenSigningPublicKeys"] = capo_iot.types.public_key_map.serialize_json(
-            value["token_signing_public_keys"]
-        )
-    if "status" in value:
-        import capo_iot.types.authorizer_status
-
-        out["status"] = capo_iot.types.authorizer_status.serialize_json(value["status"])
-    if "creation_date" in value:
-        import capo_iot.types.date_type
-
-        out["creationDate"] = capo_iot.types.date_type.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.date_type
-
-        out["lastModifiedDate"] = capo_iot.types.date_type.serialize_json(
-            value["last_modified_date"]
-        )
-    if "signing_disabled" in value:
-        out["signingDisabled"] = value["signing_disabled"]
-    if "enable_caching_for_http" in value:
-        out["enableCachingForHttp"] = value["enable_caching_for_http"]
-    return out
-
-
 def deserialize_json(data: dict) -> AuthorizerDescription:
     out: AuthorizerDescription = {}  # type: ignore[typeddict-item]
     if data.get("authorizerName") is not None:

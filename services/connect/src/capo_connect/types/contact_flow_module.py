@@ -65,53 +65,6 @@ class ContactFlowModule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowModule) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "state" in value:
-        import capo_connect.types.contact_flow_module_state
-
-        out["State"] = capo_connect.types.contact_flow_module_state.serialize_json(
-            value["state"]
-        )
-    if "status" in value:
-        import capo_connect.types.contact_flow_module_status
-
-        out["Status"] = capo_connect.types.contact_flow_module_status.serialize_json(
-            value["status"]
-        )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    if "flow_module_content_sha256" in value:
-        out["FlowModuleContentSha256"] = value["flow_module_content_sha256"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "version_description" in value:
-        out["VersionDescription"] = value["version_description"]
-    if "settings" in value:
-        out["Settings"] = value["settings"]
-    if "external_invocation_configuration" in value:
-        import capo_connect.types.external_invocation_configuration
-
-        out["ExternalInvocationConfiguration"] = (
-            capo_connect.types.external_invocation_configuration.serialize_json(
-                value["external_invocation_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContactFlowModule:
     out: ContactFlowModule = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

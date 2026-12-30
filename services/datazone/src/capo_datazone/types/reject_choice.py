@@ -31,18 +31,3 @@ def serialize_json(value: RejectChoice) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RejectChoice:
-    out: RejectChoice = {}  # type: ignore[typeddict-item]
-    if data.get("predictionTarget") is not None:
-        out["prediction_target"] = data["predictionTarget"]
-    if data.get("predictionChoices") is not None:
-        import capo_datazone.types.prediction_choices
-
-        out["prediction_choices"] = (
-            capo_datazone.types.prediction_choices.deserialize_json(
-                data["predictionChoices"]
-            )
-        )
-    return out

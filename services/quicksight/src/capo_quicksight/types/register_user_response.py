@@ -22,19 +22,6 @@ class RegisterUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterUserResponse) -> dict:
-    out: dict = {}
-    if "user" in value:
-        import capo_quicksight.types.user
-
-        out["User"] = capo_quicksight.types.user.serialize_json(value["user"])
-    if "user_invitation_url" in value:
-        out["UserInvitationUrl"] = value["user_invitation_url"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterUserResponse:
     out: RegisterUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:

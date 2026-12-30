@@ -11,19 +11,6 @@ SuccessfulProfileOutboundRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuccessfulProfileOutboundRequestList) -> list:
-    import capo_connectcampaignsv2.types.successful_profile_outbound_request
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connectcampaignsv2.types.successful_profile_outbound_request.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> SuccessfulProfileOutboundRequestList:
     import capo_connectcampaignsv2.types.successful_profile_outbound_request
 

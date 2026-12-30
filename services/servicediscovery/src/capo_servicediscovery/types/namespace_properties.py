@@ -21,27 +21,6 @@ class NamespaceProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NamespaceProperties) -> dict:
-    out: dict = {}
-    if "dns_properties" in value:
-        import capo_servicediscovery.types.dns_properties
-
-        out["DnsProperties"] = (
-            capo_servicediscovery.types.dns_properties.serialize_aws_json_1_1(
-                value["dns_properties"]
-            )
-        )
-    if "http_properties" in value:
-        import capo_servicediscovery.types.http_properties
-
-        out["HttpProperties"] = (
-            capo_servicediscovery.types.http_properties.serialize_aws_json_1_1(
-                value["http_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NamespaceProperties:
     out: NamespaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("DnsProperties") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> NamespaceProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NamespaceProperties) -> dict:
-    out: dict = {}
-    if "dns_properties" in value:
-        import capo_servicediscovery.types.dns_properties
-
-        out["DnsProperties"] = (
-            capo_servicediscovery.types.dns_properties.serialize_cbor(
-                value["dns_properties"]
-            )
-        )
-    if "http_properties" in value:
-        import capo_servicediscovery.types.http_properties
-
-        out["HttpProperties"] = (
-            capo_servicediscovery.types.http_properties.serialize_cbor(
-                value["http_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> NamespaceProperties:
     out: NamespaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("DnsProperties") is not None:

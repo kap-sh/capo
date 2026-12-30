@@ -16,14 +16,3 @@ def serialize_json(value: ListOfStageKeys) -> list:
     for item in value:
         out.append(capo_api_gateway.types.stage_key.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ListOfStageKeys:
-    import capo_api_gateway.types.stage_key
-
-    out: ListOfStageKeys = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_api_gateway.types.stage_key.deserialize_json(item))
-    return out

@@ -29,19 +29,6 @@ class ExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionSummary) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    if "managed_device_id" in value:
-        out["managedDeviceId"] = value["managed_device_id"]
-    if "state" in value:
-        out["state"] = value["state"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionSummary:
     out: ExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

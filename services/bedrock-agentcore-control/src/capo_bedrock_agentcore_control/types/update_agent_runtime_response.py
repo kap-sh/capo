@@ -46,45 +46,6 @@ class UpdateAgentRuntimeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentRuntimeResponse) -> dict:
-    out: dict = {}
-    out["agentRuntimeArn"] = value["agent_runtime_arn"]
-    out["agentRuntimeId"] = value["agent_runtime_id"]
-    if "workload_identity_details" in value:
-        import capo_bedrock_agentcore_control.types.workload_identity_details
-
-        out["workloadIdentityDetails"] = (
-            capo_bedrock_agentcore_control.types.workload_identity_details.serialize_json(
-                value["workload_identity_details"]
-            )
-        )
-    if "workload_identity_template_arn" in value:
-        out["workloadIdentityTemplateArn"] = value["workload_identity_template_arn"]
-    out["agentRuntimeVersion"] = value["agent_runtime_version"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["lastUpdatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.agent_runtime_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.agent_runtime_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentRuntimeResponse:
     out: UpdateAgentRuntimeResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentRuntimeArn") is not None:

@@ -14,12 +14,6 @@ class StopJobRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopJobRunResponse) -> dict:
-    out: dict = {}
-    out["RunId"] = value["run_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StopJobRunResponse:
     out: StopJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:

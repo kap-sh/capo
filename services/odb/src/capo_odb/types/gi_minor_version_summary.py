@@ -11,14 +11,6 @@ class GiMinorVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GiMinorVersionSummary) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    if "grid_image_id" in value:
-        out["gridImageId"] = value["grid_image_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GiMinorVersionSummary:
     out: GiMinorVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

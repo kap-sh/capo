@@ -11,15 +11,6 @@ GroupedByResource: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupedByResource) -> list:
-    import capo_guardduty.types.resource_statistics
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.resource_statistics.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GroupedByResource:
     import capo_guardduty.types.resource_statistics
 

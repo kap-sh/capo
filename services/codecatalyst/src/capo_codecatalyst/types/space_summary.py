@@ -21,17 +21,6 @@ class SpaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["regionName"] = value["region_name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> SpaceSummary:
     out: SpaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

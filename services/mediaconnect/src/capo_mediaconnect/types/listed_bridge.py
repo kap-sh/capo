@@ -22,25 +22,6 @@ class ListedBridge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListedBridge) -> dict:
-    out: dict = {}
-    if "bridge_arn" in value:
-        out["bridgeArn"] = value["bridge_arn"]
-    if "bridge_state" in value:
-        import capo_mediaconnect.types.bridge_state
-
-        out["bridgeState"] = capo_mediaconnect.types.bridge_state.serialize_json(
-            value["bridge_state"]
-        )
-    if "bridge_type" in value:
-        out["bridgeType"] = value["bridge_type"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "placement_arn" in value:
-        out["placementArn"] = value["placement_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListedBridge:
     out: ListedBridge = {}  # type: ignore[typeddict-item]
     if data.get("bridgeArn") is not None:

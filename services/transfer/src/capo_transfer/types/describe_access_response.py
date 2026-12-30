@@ -19,17 +19,6 @@ class DescribeAccessResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccessResponse) -> dict:
-    out: dict = {}
-    out["ServerId"] = value["server_id"]
-    import capo_transfer.types.described_access
-
-    out["Access"] = capo_transfer.types.described_access.serialize_aws_json_1_1(
-        value["access"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAccessResponse:
     out: DescribeAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServerId") is not None:

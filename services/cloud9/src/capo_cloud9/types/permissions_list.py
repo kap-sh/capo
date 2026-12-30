@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: PermissionsList) -> list:
     for item in value:
         out.append(capo_cloud9.types.permissions.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> PermissionsList:
-    import capo_cloud9.types.permissions
-
-    out: PermissionsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloud9.types.permissions.deserialize_aws_json_1_1(item))
-    return out

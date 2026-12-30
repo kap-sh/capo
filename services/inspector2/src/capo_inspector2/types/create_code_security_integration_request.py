@@ -44,39 +44,6 @@ def serialize_json(value: CreateCodeSecurityIntegrationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateCodeSecurityIntegrationRequest:
-    out: CreateCodeSecurityIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        import capo_inspector2.types.integration_type
-
-        out["type"] = capo_inspector2.types.integration_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_inspector2.types.integration_type.IntegrationType", ""
-        )
-    if data.get("details") is not None:
-        import capo_inspector2.types.create_integration_detail
-
-        out["details"] = (
-            capo_inspector2.types.create_integration_detail.deserialize_json(
-                data["details"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateCodeSecurityIntegrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:

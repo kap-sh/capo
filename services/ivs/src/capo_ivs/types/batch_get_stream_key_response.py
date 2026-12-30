@@ -32,21 +32,6 @@ class BatchGetStreamKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetStreamKeyResponse) -> dict:
-    out: dict = {}
-    if "stream_keys" in value:
-        import capo_ivs.types.stream_keys
-
-        out["streamKeys"] = capo_ivs.types.stream_keys.serialize_json(
-            value["stream_keys"]
-        )
-    if "errors" in value:
-        import capo_ivs.types.batch_errors
-
-        out["errors"] = capo_ivs.types.batch_errors.serialize_json(value["errors"])
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetStreamKeyResponse:
     out: BatchGetStreamKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("streamKeys") is not None:

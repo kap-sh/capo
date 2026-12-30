@@ -17,13 +17,6 @@ class AgreementApprovalProposer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgreementApprovalProposer) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["legalName"] = value["legal_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalProposer:
     out: AgreementApprovalProposer = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalProposer:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgreementApprovalProposer) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["legalName"] = value["legal_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgreementApprovalProposer:
     out: AgreementApprovalProposer = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

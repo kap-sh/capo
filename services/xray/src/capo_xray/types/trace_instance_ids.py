@@ -11,15 +11,6 @@ TraceInstanceIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceInstanceIds) -> list:
-    import capo_xray.types.instance_id_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.instance_id_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TraceInstanceIds:
     import capo_xray.types.instance_id_detail
 

@@ -11,17 +11,6 @@ RecoveryPointByBackupVaultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPointByBackupVaultList) -> list:
-    import capo_backup.types.recovery_point_by_backup_vault
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_backup.types.recovery_point_by_backup_vault.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RecoveryPointByBackupVaultList:
     import capo_backup.types.recovery_point_by_backup_vault
 

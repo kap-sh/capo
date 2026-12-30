@@ -21,27 +21,6 @@ class EnabledControlDriftTypes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledControlDriftTypes) -> dict:
-    out: dict = {}
-    if "inheritance" in value:
-        import capo_controltower.types.enabled_control_inheritance_drift
-
-        out["inheritance"] = (
-            capo_controltower.types.enabled_control_inheritance_drift.serialize_json(
-                value["inheritance"]
-            )
-        )
-    if "resource" in value:
-        import capo_controltower.types.enabled_control_resource_drift
-
-        out["resource"] = (
-            capo_controltower.types.enabled_control_resource_drift.serialize_json(
-                value["resource"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnabledControlDriftTypes:
     out: EnabledControlDriftTypes = {}  # type: ignore[typeddict-item]
     if data.get("inheritance") is not None:

@@ -52,45 +52,6 @@ class ExecuteStatementOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecuteStatementOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "created_at" in value:
-        import capo_redshift_data.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_redshift_data.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["created_at"]
-            )
-        )
-    if "cluster_identifier" in value:
-        out["ClusterIdentifier"] = value["cluster_identifier"]
-    if "db_user" in value:
-        out["DbUser"] = value["db_user"]
-    if "db_groups" in value:
-        import capo_redshift_data.types.db_group_list
-
-        out["DbGroups"] = capo_redshift_data.types.db_group_list.serialize_aws_json_1_1(
-            value["db_groups"]
-        )
-    if "database" in value:
-        out["Database"] = value["database"]
-    if "secret_arn" in value:
-        out["SecretArn"] = value["secret_arn"]
-    if "workgroup_name" in value:
-        out["WorkgroupName"] = value["workgroup_name"]
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "redshift_pid" in value:
-        out["RedshiftPid"] = value["redshift_pid"]
-    if "has_result_set" in value:
-        out["HasResultSet"] = value["has_result_set"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecuteStatementOutput:
     out: ExecuteStatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

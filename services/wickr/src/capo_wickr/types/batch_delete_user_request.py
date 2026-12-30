@@ -28,21 +28,6 @@ def serialize_json(value: BatchDeleteUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchDeleteUserRequest:
-    out: BatchDeleteUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("userIds") is not None:
-        import capo_wickr.types.user_ids
-
-        out["user_ids"] = capo_wickr.types.user_ids.deserialize_json(data["userIds"])
-    else:
-        out["user_ids"] = []
-    return out
-
-
 def redact_sensitive(value: BatchDeleteUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

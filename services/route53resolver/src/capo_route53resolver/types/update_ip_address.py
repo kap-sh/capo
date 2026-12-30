@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdateIpAddress) -> dict:
     out["IpId"] = value["ip_id"]
     out["Ipv6"] = value["ipv6"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateIpAddress:
-    out: UpdateIpAddress = {}  # type: ignore[typeddict-item]
-    if data.get("IpId") is not None:
-        out["ip_id"] = data["IpId"]
-    else:
-        out["ip_id"] = ""
-    if data.get("Ipv6") is not None:
-        out["ipv6"] = data["Ipv6"]
-    else:
-        out["ipv6"] = ""
-    return out

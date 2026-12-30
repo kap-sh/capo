@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis.types.boolean_object
     import capo_kinesis.types.consumer_arn
@@ -43,31 +41,4 @@ def serialize_aws_json_1_1(value: SubscribeToShardInput) -> dict:
     )
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SubscribeToShardInput:
-    out: SubscribeToShardInput = {}  # type: ignore[typeddict-item]
-    if data.get("ConsumerARN") is not None:
-        out["consumer_arn"] = data["ConsumerARN"]
-    else:
-        out["consumer_arn"] = ""
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    if data.get("ShardId") is not None:
-        out["shard_id"] = data["ShardId"]
-    else:
-        out["shard_id"] = ""
-    if data.get("StartingPosition") is not None:
-        import capo_kinesis.types.starting_position
-
-        out["starting_position"] = (
-            capo_kinesis.types.starting_position.deserialize_aws_json_1_1(
-                data["StartingPosition"]
-            )
-        )
-    else:
-        raise DeserializationError("SubscribeToShardInput.starting_position required")
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
     return out

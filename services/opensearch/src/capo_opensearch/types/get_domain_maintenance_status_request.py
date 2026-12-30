@@ -20,16 +20,3 @@ class GetDomainMaintenanceStatusRequest(TypedDict, closed=True):
 def serialize_json(value: GetDomainMaintenanceStatusRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDomainMaintenanceStatusRequest:
-    out: GetDomainMaintenanceStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("MaintenanceId") is not None:
-        out["maintenance_id"] = data["MaintenanceId"]
-    else:
-        out["maintenance_id"] = ""
-    return out

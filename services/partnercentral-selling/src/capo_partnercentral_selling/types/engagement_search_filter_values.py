@@ -15,9 +15,5 @@ def serialize_aws_json_1_0(value: EngagementSearchFilterValues) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> EngagementSearchFilterValues:
-    return [item for item in data if item is not None]
-
-
 def redact_sensitive(value: EngagementSearchFilterValues) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

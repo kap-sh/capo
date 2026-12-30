@@ -41,26 +41,3 @@ def serialize_json(value: ListSyncResourcesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListSyncResourcesRequest:
-    out: ListSyncResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("syncSource") is not None:
-        out["sync_source"] = data["syncSource"]
-    else:
-        out["sync_source"] = ""
-    if data.get("filters") is not None:
-        import capo_iottwinmaker.types.sync_resource_filters
-
-        out["filters"] = capo_iottwinmaker.types.sync_resource_filters.deserialize_json(
-            data["filters"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

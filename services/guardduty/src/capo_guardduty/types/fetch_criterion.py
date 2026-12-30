@@ -22,27 +22,6 @@ class FetchCriterion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FetchCriterion) -> dict:
-    out: dict = {}
-    if "field" in value:
-        out["field"] = value["field"]
-    if "condition" in value:
-        import capo_guardduty.types.fetch_criterion_condition
-
-        out["condition"] = (
-            capo_guardduty.types.fetch_criterion_condition.serialize_json(
-                value["condition"]
-            )
-        )
-    if "values" in value:
-        import capo_guardduty.types.fetch_field_values
-
-        out["values"] = capo_guardduty.types.fetch_field_values.serialize_json(
-            value["values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FetchCriterion:
     out: FetchCriterion = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:

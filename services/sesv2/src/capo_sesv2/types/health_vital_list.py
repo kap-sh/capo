@@ -9,15 +9,6 @@ HealthVitalList: TypeAlias = list["capo_sesv2.types.health_vital.HealthVital"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HealthVitalList) -> list:
-    import capo_sesv2.types.health_vital
-
-    out: list = []
-    for item in value:
-        out.append(capo_sesv2.types.health_vital.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> HealthVitalList:
     import capo_sesv2.types.health_vital
 

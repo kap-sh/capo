@@ -14,13 +14,6 @@ class BeginTransactionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BeginTransactionResponse) -> dict:
-    out: dict = {}
-    if "transaction_id" in value:
-        out["transactionId"] = value["transaction_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> BeginTransactionResponse:
     out: BeginTransactionResponse = {}  # type: ignore[typeddict-item]
     if data.get("transactionId") is not None:

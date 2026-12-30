@@ -17,18 +17,6 @@ class WorkflowTypeInfos(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowTypeInfos) -> dict:
-    out: dict = {}
-    import capo_swf.types.workflow_type_info_list
-
-    out["typeInfos"] = capo_swf.types.workflow_type_info_list.serialize_aws_json_1_0(
-        value["type_infos"]
-    )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowTypeInfos:
     out: WorkflowTypeInfos = {}  # type: ignore[typeddict-item]
     if data.get("typeInfos") is not None:

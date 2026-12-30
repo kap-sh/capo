@@ -56,61 +56,6 @@ class TaskSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskSearchSummary) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "step_id" in value:
-        out["stepId"] = value["step_id"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "queue_id" in value:
-        out["queueId"] = value["queue_id"]
-    if "run_status" in value:
-        import capo_deadline.types.task_run_status
-
-        out["runStatus"] = capo_deadline.types.task_run_status.serialize_json(
-            value["run_status"]
-        )
-    if "target_run_status" in value:
-        import capo_deadline.types.task_target_run_status
-
-        out["targetRunStatus"] = (
-            capo_deadline.types.task_target_run_status.serialize_json(
-                value["target_run_status"]
-            )
-        )
-    if "parameters" in value:
-        import capo_deadline.types.task_parameters
-
-        out["parameters"] = capo_deadline.types.task_parameters.serialize_json(
-            value["parameters"]
-        )
-    if "failure_retry_count" in value:
-        out["failureRetryCount"] = value["failure_retry_count"]
-    if "started_at" in value:
-        import capo_deadline.types.started_at
-
-        out["startedAt"] = capo_deadline.types.started_at.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_deadline.types.ended_at
-
-        out["endedAt"] = capo_deadline.types.ended_at.serialize_json(value["ended_at"])
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "latest_session_action_id" in value:
-        out["latestSessionActionId"] = value["latest_session_action_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> TaskSearchSummary:
     out: TaskSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

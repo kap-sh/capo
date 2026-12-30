@@ -9,15 +9,6 @@ SigningProfiles: TypeAlias = list["capo_signer.types.signing_profile.SigningProf
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigningProfiles) -> list:
-    import capo_signer.types.signing_profile
-
-    out: list = []
-    for item in value:
-        out.append(capo_signer.types.signing_profile.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SigningProfiles:
     import capo_signer.types.signing_profile
 

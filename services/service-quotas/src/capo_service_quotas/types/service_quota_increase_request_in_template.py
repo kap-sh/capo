@@ -35,34 +35,6 @@ class ServiceQuotaIncreaseRequestInTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceQuotaIncreaseRequestInTemplate) -> dict:
-    out: dict = {}
-    if "service_code" in value:
-        out["ServiceCode"] = value["service_code"]
-    if "service_name" in value:
-        out["ServiceName"] = value["service_name"]
-    if "quota_code" in value:
-        out["QuotaCode"] = value["quota_code"]
-    if "quota_name" in value:
-        out["QuotaName"] = value["quota_name"]
-    if "desired_value" in value:
-        out["DesiredValue"] = (
-            "NaN"
-            if value["desired_value"] != value["desired_value"]
-            else "Infinity"
-            if value["desired_value"] == float("inf")
-            else "-Infinity"
-            if value["desired_value"] == float("-inf")
-            else value["desired_value"]
-        )
-    if "aws_region" in value:
-        out["AwsRegion"] = value["aws_region"]
-    if "unit" in value:
-        out["Unit"] = value["unit"]
-    out["GlobalQuota"] = value.get("global_quota", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceQuotaIncreaseRequestInTemplate:
     out: ServiceQuotaIncreaseRequestInTemplate = {}  # type: ignore[typeddict-item]
     if data.get("ServiceCode") is not None:

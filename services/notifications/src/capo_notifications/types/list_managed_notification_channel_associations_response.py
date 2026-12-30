@@ -17,20 +17,6 @@ class ListManagedNotificationChannelAssociationsResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedNotificationChannelAssociationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_notifications.types.managed_notification_channel_associations
-
-    out["channelAssociations"] = (
-        capo_notifications.types.managed_notification_channel_associations.serialize_json(
-            value["channel_associations"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListManagedNotificationChannelAssociationsResponse:
     out: ListManagedNotificationChannelAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -24,19 +24,6 @@ class UtteranceLevelTestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceLevelTestResultItem) -> dict:
-    out: dict = {}
-    out["recordNumber"] = value["record_number"]
-    if "conversation_id" in value:
-        out["conversationId"] = value["conversation_id"]
-    import capo_lex_models_v2.types.test_set_turn_result
-
-    out["turnResult"] = capo_lex_models_v2.types.test_set_turn_result.serialize_json(
-        value["turn_result"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UtteranceLevelTestResultItem:
     out: UtteranceLevelTestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("recordNumber") is not None:

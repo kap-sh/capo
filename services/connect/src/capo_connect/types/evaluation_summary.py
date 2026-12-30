@@ -60,68 +60,6 @@ class EvaluationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationSummary) -> dict:
-    out: dict = {}
-    out["EvaluationId"] = value["evaluation_id"]
-    out["EvaluationArn"] = value["evaluation_arn"]
-    out["EvaluationFormTitle"] = value["evaluation_form_title"]
-    out["EvaluationFormId"] = value["evaluation_form_id"]
-    if "calibration_session_id" in value:
-        out["CalibrationSessionId"] = value["calibration_session_id"]
-    import capo_connect.types.evaluation_status
-
-    out["Status"] = capo_connect.types.evaluation_status.serialize_json(value["status"])
-    out["AutoEvaluationEnabled"] = value.get("auto_evaluation_enabled", False)
-    if "auto_evaluation_status" in value:
-        import capo_connect.types.auto_evaluation_status
-
-        out["AutoEvaluationStatus"] = (
-            capo_connect.types.auto_evaluation_status.serialize_json(
-                value["auto_evaluation_status"]
-            )
-        )
-    out["EvaluatorArn"] = value["evaluator_arn"]
-    if "score" in value:
-        import capo_connect.types.evaluation_score
-
-        out["Score"] = capo_connect.types.evaluation_score.serialize_json(
-            value["score"]
-        )
-    if "acknowledgement" in value:
-        import capo_connect.types.evaluation_acknowledgement_summary
-
-        out["Acknowledgement"] = (
-            capo_connect.types.evaluation_acknowledgement_summary.serialize_json(
-                value["acknowledgement"]
-            )
-        )
-    if "evaluation_type" in value:
-        import capo_connect.types.evaluation_type
-
-        out["EvaluationType"] = capo_connect.types.evaluation_type.serialize_json(
-            value["evaluation_type"]
-        )
-    import capo_connect.types.timestamp
-
-    out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_connect.types.timestamp
-
-    out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    if "contact_participant" in value:
-        import capo_connect.types.evaluation_contact_participant
-
-        out["ContactParticipant"] = (
-            capo_connect.types.evaluation_contact_participant.serialize_json(
-                value["contact_participant"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationSummary:
     out: EvaluationSummary = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:

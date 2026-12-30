@@ -19,15 +19,6 @@ class FailureInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureInfo) -> dict:
-    out: dict = {}
-    if "failed_records_s3_url" in value:
-        out["FailedRecordsS3Url"] = value["failed_records_s3_url"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailureInfo:
     out: FailureInfo = {}  # type: ignore[typeddict-item]
     if data.get("FailedRecordsS3Url") is not None:

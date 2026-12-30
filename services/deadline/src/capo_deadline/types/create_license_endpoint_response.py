@@ -14,12 +14,6 @@ class CreateLicenseEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLicenseEndpointResponse) -> dict:
-    out: dict = {}
-    out["licenseEndpointId"] = value["license_endpoint_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLicenseEndpointResponse:
     out: CreateLicenseEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("licenseEndpointId") is not None:

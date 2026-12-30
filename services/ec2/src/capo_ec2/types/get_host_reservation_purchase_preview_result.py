@@ -24,34 +24,6 @@ class GetHostReservationPurchasePreviewResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetHostReservationPurchasePreviewResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "currency_code" in value:
-        import capo_ec2.types.currency_code_values
-
-        capo_ec2.types.currency_code_values.serialize_ec2_query(
-            value["currency_code"], pairs, f"{key_prefix}CurrencyCode"
-        )
-    if "purchase" in value:
-        import capo_ec2.types.purchase_set
-
-        capo_ec2.types.purchase_set.serialize_ec2_query(
-            value["purchase"], pairs, f"{key_prefix}Purchase"
-        )
-    if "total_hourly_price" in value:
-        pairs.append(
-            (f"{key_prefix}TotalHourlyPrice", str(value["total_hourly_price"]))
-        )
-    if "total_upfront_price" in value:
-        pairs.append(
-            (f"{key_prefix}TotalUpfrontPrice", str(value["total_upfront_price"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GetHostReservationPurchasePreviewResult:
     out: GetHostReservationPurchasePreviewResult = {}  # type: ignore[typeddict-item]
     child_currency_code = el.find("currencyCode")

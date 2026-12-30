@@ -30,30 +30,6 @@ class DbBackupConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbBackupConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_timestream_influxdb.types.automated_db_backup_type
-
-    out["type"] = (
-        capo_timestream_influxdb.types.automated_db_backup_type.serialize_aws_json_1_0(
-            value["type"]
-        )
-    )
-    out["retentionDays"] = value["retention_days"]
-    out["enabled"] = value["enabled"]
-    if "custom_schedule" in value:
-        out["customSchedule"] = value["custom_schedule"]
-    if "next_automated_backup_time" in value:
-        import capo_timestream_influxdb._protocol.serialize
-
-        out["nextAutomatedBackupTime"] = (
-            capo_timestream_influxdb._protocol.serialize.fmt_date_time(
-                value["next_automated_backup_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DbBackupConfigurationOutput:
     out: DbBackupConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

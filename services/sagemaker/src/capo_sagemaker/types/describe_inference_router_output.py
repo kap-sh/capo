@@ -41,45 +41,6 @@ class DescribeInferenceRouterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInferenceRouterOutput) -> dict:
-    out: dict = {}
-    if "inference_router_name" in value:
-        out["InferenceRouterName"] = value["inference_router_name"]
-    if "inference_router_arn" in value:
-        out["InferenceRouterArn"] = value["inference_router_arn"]
-    if "routing_targets" in value:
-        import capo_sagemaker.types.routing_target_list
-
-        out["RoutingTargets"] = (
-            capo_sagemaker.types.routing_target_list.serialize_aws_json_1_1(
-                value["routing_targets"]
-            )
-        )
-    if "status" in value:
-        import capo_sagemaker.types.inference_router_status
-
-        out["Status"] = (
-            capo_sagemaker.types.inference_router_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceRouterOutput:
     out: DescribeInferenceRouterOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceRouterName") is not None:

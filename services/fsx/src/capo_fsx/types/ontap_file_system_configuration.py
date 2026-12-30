@@ -65,61 +65,6 @@ class OntapFileSystemConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OntapFileSystemConfiguration) -> dict:
-    out: dict = {}
-    if "automatic_backup_retention_days" in value:
-        out["AutomaticBackupRetentionDays"] = value["automatic_backup_retention_days"]
-    if "daily_automatic_backup_start_time" in value:
-        out["DailyAutomaticBackupStartTime"] = value[
-            "daily_automatic_backup_start_time"
-        ]
-    if "deployment_type" in value:
-        import capo_fsx.types.ontap_deployment_type
-
-        out["DeploymentType"] = (
-            capo_fsx.types.ontap_deployment_type.serialize_aws_json_1_1(
-                value["deployment_type"]
-            )
-        )
-    if "endpoint_ip_address_range" in value:
-        out["EndpointIpAddressRange"] = value["endpoint_ip_address_range"]
-    if "endpoints" in value:
-        import capo_fsx.types.file_system_endpoints
-
-        out["Endpoints"] = capo_fsx.types.file_system_endpoints.serialize_aws_json_1_1(
-            value["endpoints"]
-        )
-    if "disk_iops_configuration" in value:
-        import capo_fsx.types.disk_iops_configuration
-
-        out["DiskIopsConfiguration"] = (
-            capo_fsx.types.disk_iops_configuration.serialize_aws_json_1_1(
-                value["disk_iops_configuration"]
-            )
-        )
-    if "preferred_subnet_id" in value:
-        out["PreferredSubnetId"] = value["preferred_subnet_id"]
-    if "route_table_ids" in value:
-        import capo_fsx.types.route_table_ids
-
-        out["RouteTableIds"] = capo_fsx.types.route_table_ids.serialize_aws_json_1_1(
-            value["route_table_ids"]
-        )
-    if "throughput_capacity" in value:
-        out["ThroughputCapacity"] = value["throughput_capacity"]
-    if "weekly_maintenance_start_time" in value:
-        out["WeeklyMaintenanceStartTime"] = value["weekly_maintenance_start_time"]
-    if "fsx_admin_password" in value:
-        out["FsxAdminPassword"] = value["fsx_admin_password"]
-    if "ha_pairs" in value:
-        out["HAPairs"] = value["ha_pairs"]
-    if "throughput_capacity_per_ha_pair" in value:
-        out["ThroughputCapacityPerHAPair"] = value["throughput_capacity_per_ha_pair"]
-    if "endpoint_ipv6_address_range" in value:
-        out["EndpointIpv6AddressRange"] = value["endpoint_ipv6_address_range"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemConfiguration:
     out: OntapFileSystemConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AutomaticBackupRetentionDays") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.workload_identity_outbound_signer_type_type
@@ -36,33 +34,3 @@ def serialize_query(
     capo_iam.types.workload_identity_outbound_signer_type_type.serialize_query(
         value["signer_type"], pairs, f"{key_prefix}SignerType"
     )
-
-
-def deserialize_query(
-    el: Element,
-) -> DisableWorkloadIdentityProviderOutboundSignerRequest:
-    out: DisableWorkloadIdentityProviderOutboundSignerRequest = {}  # type: ignore[typeddict-item]
-    child_workload_identity_provider_arn = el.find("WorkloadIdentityProviderArn")
-    if child_workload_identity_provider_arn is not None:
-        out["workload_identity_provider_arn"] = str(
-            child_workload_identity_provider_arn.text or ""
-        )
-    else:
-        out["workload_identity_provider_arn"] = ""
-    child_signer_type = el.find("SignerType")
-    if child_signer_type is not None:
-        import capo_iam.types.workload_identity_outbound_signer_type_type
-
-        out["signer_type"] = (
-            capo_iam.types.workload_identity_outbound_signer_type_type.deserialize_query(
-                child_signer_type
-            )
-        )
-    else:
-        import typing
-
-        out["signer_type"] = typing.cast(
-            "capo_iam.types.workload_identity_outbound_signer_type_type.workloadIdentityOutboundSignerTypeType",
-            "",
-        )
-    return out

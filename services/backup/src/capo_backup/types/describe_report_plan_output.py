@@ -14,17 +14,6 @@ class DescribeReportPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReportPlanOutput) -> dict:
-    out: dict = {}
-    if "report_plan" in value:
-        import capo_backup.types.report_plan
-
-        out["ReportPlan"] = capo_backup.types.report_plan.serialize_json(
-            value["report_plan"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeReportPlanOutput:
     out: DescribeReportPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("ReportPlan") is not None:

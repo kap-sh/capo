@@ -17,19 +17,6 @@ class GetRateBasedRuleManagedKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRateBasedRuleManagedKeysResponse) -> dict:
-    out: dict = {}
-    if "managed_keys" in value:
-        import capo_waf.types.managed_keys
-
-        out["ManagedKeys"] = capo_waf.types.managed_keys.serialize_aws_json_1_1(
-            value["managed_keys"]
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRateBasedRuleManagedKeysResponse:
     out: GetRateBasedRuleManagedKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedKeys") is not None:

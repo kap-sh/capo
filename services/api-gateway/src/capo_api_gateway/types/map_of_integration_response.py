@@ -13,15 +13,6 @@ MapOfIntegrationResponse: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapOfIntegrationResponse) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_api_gateway.types.integration_response
-
-        out[key] = capo_api_gateway.types.integration_response.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> MapOfIntegrationResponse:
     out: MapOfIntegrationResponse = {}
     for key, value in data.items():

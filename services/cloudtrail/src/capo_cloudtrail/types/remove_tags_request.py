@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: RemoveTagsRequest) -> dict:
         value["tags_list"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveTagsRequest:
-    out: RemoveTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("TagsList") is not None:
-        import capo_cloudtrail.types.tags_list
-
-        out["tags_list"] = capo_cloudtrail.types.tags_list.deserialize_aws_json_1_1(
-            data["TagsList"]
-        )
-    else:
-        out["tags_list"] = []
-    return out

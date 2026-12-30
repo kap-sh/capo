@@ -20,17 +20,6 @@ class SendNotifyVoiceMessageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendNotifyVoiceMessageResult) -> dict:
-    out: dict = {}
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    if "template_id" in value:
-        out["TemplateId"] = value["template_id"]
-    if "resolved_message_body" in value:
-        out["ResolvedMessageBody"] = value["resolved_message_body"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SendNotifyVoiceMessageResult:
     out: SendNotifyVoiceMessageResult = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:

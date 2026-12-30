@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.instance_id
     import capo_connect.types.user_id
@@ -29,27 +27,6 @@ def serialize_json(value: UpdateUserPhoneConfigRequest) -> dict:
     out["PhoneConfig"] = capo_connect.types.user_phone_config.serialize_json(
         value["phone_config"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateUserPhoneConfigRequest:
-    out: UpdateUserPhoneConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PhoneConfig") is not None:
-        import capo_connect.types.user_phone_config
-
-        out["phone_config"] = capo_connect.types.user_phone_config.deserialize_json(
-            data["PhoneConfig"]
-        )
-    else:
-        raise DeserializationError("UpdateUserPhoneConfigRequest.phone_config required")
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
     return out
 
 

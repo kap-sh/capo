@@ -22,18 +22,3 @@ def serialize_json(value: SubsidiaryAuthorizationStatusFilterValueList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> SubsidiaryAuthorizationStatusFilterValueList:
-    import capo_marketplace_catalog.types.subsidiary_authorization_status_string
-
-    out: SubsidiaryAuthorizationStatusFilterValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_catalog.types.subsidiary_authorization_status_string.deserialize_json(
-                item
-            )
-        )
-    return out

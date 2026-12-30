@@ -25,26 +25,3 @@ def serialize_json(value: UpdateDataRetentionRequest) -> dict:
         value["action_type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDataRetentionRequest:
-    out: UpdateDataRetentionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("actionType") is not None:
-        import capo_wickr.types.data_retention_action_type
-
-        out["action_type"] = (
-            capo_wickr.types.data_retention_action_type.deserialize_json(
-                data["actionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["action_type"] = typing.cast(
-            "capo_wickr.types.data_retention_action_type.DataRetentionActionType", ""
-        )
-    return out

@@ -32,18 +32,3 @@ def serialize_json(value: ListKeysRequest) -> dict:
             value["filter"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListKeysRequest:
-    out: ListKeysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Filter") is not None:
-        import capo_location.types.api_key_filter
-
-        out["filter"] = capo_location.types.api_key_filter.deserialize_json(
-            data["Filter"]
-        )
-    return out

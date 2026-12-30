@@ -32,22 +32,3 @@ def serialize_json(value: UpdateMarketplaceModelEndpointRequest) -> dict:
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMarketplaceModelEndpointRequest:
-    out: UpdateMarketplaceModelEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("endpointArn") is not None:
-        out["endpoint_arn"] = data["endpointArn"]
-    else:
-        out["endpoint_arn"] = ""
-    if data.get("endpointConfig") is not None:
-        import capo_bedrock.types.endpoint_config
-
-        out["endpoint_config"] = capo_bedrock.types.endpoint_config.deserialize_json(
-            data["endpointConfig"]
-        )
-    else:
-        out["endpoint_config"] = {"$unknown": {"name": ""}}
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    return out

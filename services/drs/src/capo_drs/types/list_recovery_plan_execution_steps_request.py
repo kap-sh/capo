@@ -41,24 +41,3 @@ def serialize_json(value: ListRecoveryPlanExecutionStepsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListRecoveryPlanExecutionStepsRequest:
-    out: ListRecoveryPlanExecutionStepsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryPlanExecutionArn") is not None:
-        out["recovery_plan_execution_arn"] = data["recoveryPlanExecutionArn"]
-    else:
-        out["recovery_plan_execution_arn"] = ""
-    if data.get("filter") is not None:
-        import capo_drs.types.list_recovery_plan_execution_steps_filter
-
-        out["filter"] = (
-            capo_drs.types.list_recovery_plan_execution_steps_filter.deserialize_json(
-                data["filter"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

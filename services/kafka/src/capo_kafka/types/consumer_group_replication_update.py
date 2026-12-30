@@ -56,32 +56,3 @@ def serialize_json(value: ConsumerGroupReplicationUpdate) -> dict:
             "synchronise_consumer_group_offsets"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> ConsumerGroupReplicationUpdate:
-    out: ConsumerGroupReplicationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("consumerGroupsToExclude") is not None:
-        import capo_kafka.types.__list_of__string_max256
-
-        out["consumer_groups_to_exclude"] = (
-            capo_kafka.types.__list_of__string_max256.deserialize_json(
-                data["consumerGroupsToExclude"]
-            )
-        )
-    if data.get("consumerGroupsToReplicate") is not None:
-        import capo_kafka.types.__list_of__string_max256
-
-        out["consumer_groups_to_replicate"] = (
-            capo_kafka.types.__list_of__string_max256.deserialize_json(
-                data["consumerGroupsToReplicate"]
-            )
-        )
-    if data.get("detectAndCopyNewConsumerGroups") is not None:
-        out["detect_and_copy_new_consumer_groups"] = data[
-            "detectAndCopyNewConsumerGroups"
-        ]
-    if data.get("synchroniseConsumerGroupOffsets") is not None:
-        out["synchronise_consumer_group_offsets"] = data[
-            "synchroniseConsumerGroupOffsets"
-        ]
-    return out

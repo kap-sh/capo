@@ -16,9 +16,5 @@ RouteMatrixErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteMatrixErrorCode:
     return cast(RouteMatrixErrorCode, data)

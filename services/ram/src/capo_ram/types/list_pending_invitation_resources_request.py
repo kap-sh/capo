@@ -40,24 +40,3 @@ def serialize_json(value: ListPendingInvitationResourcesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListPendingInvitationResourcesRequest:
-    out: ListPendingInvitationResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceShareInvitationArn") is not None:
-        out["resource_share_invitation_arn"] = data["resourceShareInvitationArn"]
-    else:
-        out["resource_share_invitation_arn"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("resourceRegionScope") is not None:
-        import capo_ram.types.resource_region_scope_filter
-
-        out["resource_region_scope"] = (
-            capo_ram.types.resource_region_scope_filter.deserialize_json(
-                data["resourceRegionScope"]
-            )
-        )
-    return out

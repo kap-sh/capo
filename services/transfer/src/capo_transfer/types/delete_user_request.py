@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteUserRequest) -> dict:
     out["ServerId"] = value["server_id"]
     out["UserName"] = value["user_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteUserRequest:
-    out: DeleteUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServerId") is not None:
-        out["server_id"] = data["ServerId"]
-    else:
-        out["server_id"] = ""
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    else:
-        out["user_name"] = ""
-    return out

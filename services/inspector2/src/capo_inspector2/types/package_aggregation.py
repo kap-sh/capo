@@ -35,20 +35,3 @@ def serialize_json(value: PackageAggregation) -> dict:
     if "sort_by" in value:
         out["sortBy"] = value["sort_by"]
     return out
-
-
-def deserialize_json(data: dict) -> PackageAggregation:
-    out: PackageAggregation = {}  # type: ignore[typeddict-item]
-    if data.get("packageNames") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["package_names"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
-                data["packageNames"]
-            )
-        )
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    return out

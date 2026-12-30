@@ -10,12 +10,6 @@ class DeleteLoadBalancerOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteLoadBalancerOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> DeleteLoadBalancerOutput:
     out: DeleteLoadBalancerOutput = {}  # type: ignore[typeddict-item]
     return out

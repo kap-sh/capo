@@ -53,39 +53,6 @@ def serialize_json(value: TranslateKeyMaterialInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TranslateKeyMaterialInput:
-    out: TranslateKeyMaterialInput = {}  # type: ignore[typeddict-item]
-    if data.get("IncomingKeyMaterial") is not None:
-        import capo_payment_cryptography_data.types.incoming_key_material
-
-        out["incoming_key_material"] = (
-            capo_payment_cryptography_data.types.incoming_key_material.deserialize_json(
-                data["IncomingKeyMaterial"]
-            )
-        )
-    else:
-        out["incoming_key_material"] = {"$unknown": {"name": ""}}
-    if data.get("OutgoingKeyMaterial") is not None:
-        import capo_payment_cryptography_data.types.outgoing_key_material
-
-        out["outgoing_key_material"] = (
-            capo_payment_cryptography_data.types.outgoing_key_material.deserialize_json(
-                data["OutgoingKeyMaterial"]
-            )
-        )
-    else:
-        out["outgoing_key_material"] = {"$unknown": {"name": ""}}
-    if data.get("KeyCheckValueAlgorithm") is not None:
-        import capo_payment_cryptography_data.types.key_check_value_algorithm
-
-        out["key_check_value_algorithm"] = (
-            capo_payment_cryptography_data.types.key_check_value_algorithm.deserialize_json(
-                data["KeyCheckValueAlgorithm"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: TranslateKeyMaterialInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "incoming_key_material" in value:

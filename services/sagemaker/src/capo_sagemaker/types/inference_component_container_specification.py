@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(value: InferenceComponentContainerSpecification) -> d
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentContainerSpecification:
-    out: InferenceComponentContainerSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("Image") is not None:
-        out["image"] = data["Image"]
-    if data.get("ArtifactUrl") is not None:
-        out["artifact_url"] = data["ArtifactUrl"]
-    if data.get("Environment") is not None:
-        import capo_sagemaker.types.environment_map
-
-        out["environment"] = (
-            capo_sagemaker.types.environment_map.deserialize_aws_json_1_1(
-                data["Environment"]
-            )
-        )
-    if data.get("ContainerMetricsConfig") is not None:
-        import capo_sagemaker.types.container_metrics_config
-
-        out["container_metrics_config"] = (
-            capo_sagemaker.types.container_metrics_config.deserialize_aws_json_1_1(
-                data["ContainerMetricsConfig"]
-            )
-        )
-    return out

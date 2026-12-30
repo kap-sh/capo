@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#SearchContactsMatchType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SearchContactsMatchType: TypeAlias = Literal[
     "MATCH_ALL",
@@ -13,7 +13,3 @@ SearchContactsMatchType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchContactsMatchType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchContactsMatchType:
-    return cast(SearchContactsMatchType, data)

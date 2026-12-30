@@ -19,20 +19,6 @@ class ListDashboardsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDashboardsResponse) -> dict:
-    out: dict = {}
-    import capo_bcm_dashboards.types.dashboard_reference_list
-
-    out["dashboards"] = (
-        capo_bcm_dashboards.types.dashboard_reference_list.serialize_aws_json_1_0(
-            value["dashboards"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListDashboardsResponse:
     out: ListDashboardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dashboards") is not None:

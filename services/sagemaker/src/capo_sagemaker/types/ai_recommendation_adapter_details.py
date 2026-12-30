@@ -21,27 +21,6 @@ class AIRecommendationAdapterDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationAdapterDetails) -> dict:
-    out: dict = {}
-    if "model_package_arns" in value:
-        import capo_sagemaker.types.ai_adapter_model_package_entry_list
-
-        out["ModelPackageArns"] = (
-            capo_sagemaker.types.ai_adapter_model_package_entry_list.serialize_aws_json_1_1(
-                value["model_package_arns"]
-            )
-        )
-    if "s3_uris" in value:
-        import capo_sagemaker.types.ai_adapter_s3_entry_list
-
-        out["S3Uris"] = (
-            capo_sagemaker.types.ai_adapter_s3_entry_list.serialize_aws_json_1_1(
-                value["s3_uris"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationAdapterDetails:
     out: AIRecommendationAdapterDetails = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageArns") is not None:

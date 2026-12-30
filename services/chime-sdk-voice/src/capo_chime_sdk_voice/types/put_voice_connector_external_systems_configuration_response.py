@@ -16,21 +16,6 @@ class PutVoiceConnectorExternalSystemsConfigurationResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: PutVoiceConnectorExternalSystemsConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "external_systems_configuration" in value:
-        import capo_chime_sdk_voice.types.external_systems_configuration
-
-        out["ExternalSystemsConfiguration"] = (
-            capo_chime_sdk_voice.types.external_systems_configuration.serialize_json(
-                value["external_systems_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> PutVoiceConnectorExternalSystemsConfigurationResponse:

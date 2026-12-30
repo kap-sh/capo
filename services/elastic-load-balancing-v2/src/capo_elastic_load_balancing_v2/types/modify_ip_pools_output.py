@@ -16,18 +16,6 @@ class ModifyIpPoolsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyIpPoolsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_pools" in value:
-        import capo_elastic_load_balancing_v2.types.ipam_pools
-
-        capo_elastic_load_balancing_v2.types.ipam_pools.serialize_query(
-            value["ipam_pools"], pairs, f"{key_prefix}IpamPools"
-        )
-
-
 def deserialize_query(el: Element) -> ModifyIpPoolsOutput:
     out: ModifyIpPoolsOutput = {}  # type: ignore[typeddict-item]
     child_ipam_pools = el.find("IpamPools")

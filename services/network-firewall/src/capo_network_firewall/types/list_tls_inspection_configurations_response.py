@@ -21,21 +21,6 @@ class ListTLSInspectionConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTLSInspectionConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "tls_inspection_configurations" in value:
-        import capo_network_firewall.types.tls_inspection_configurations
-
-        out["TLSInspectionConfigurations"] = (
-            capo_network_firewall.types.tls_inspection_configurations.serialize_aws_json_1_0(
-                value["tls_inspection_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTLSInspectionConfigurationsResponse:
     out: ListTLSInspectionConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListTLSInspectionConfigurationsRespo
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTLSInspectionConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "tls_inspection_configurations" in value:
-        import capo_network_firewall.types.tls_inspection_configurations
-
-        out["TLSInspectionConfigurations"] = (
-            capo_network_firewall.types.tls_inspection_configurations.serialize_cbor(
-                value["tls_inspection_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTLSInspectionConfigurationsResponse:
     out: ListTLSInspectionConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

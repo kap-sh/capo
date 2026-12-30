@@ -40,30 +40,3 @@ def serialize_json(value: UpdateAgentKnowledgeBaseRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAgentKnowledgeBaseRequest:
-    out: UpdateAgentKnowledgeBaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("agentVersion") is not None:
-        out["agent_version"] = data["agentVersion"]
-    else:
-        out["agent_version"] = ""
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("knowledgeBaseState") is not None:
-        import capo_bedrock_agent.types.knowledge_base_state
-
-        out["knowledge_base_state"] = (
-            capo_bedrock_agent.types.knowledge_base_state.deserialize_json(
-                data["knowledgeBaseState"]
-            )
-        )
-    return out

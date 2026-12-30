@@ -36,23 +36,3 @@ def serialize_xml(
     value: AbortMultipartUploadRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> AbortMultipartUploadRequest:
-    out: AbortMultipartUploadRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_key = el.find("Key")
-    if child_key is not None:
-        out["key"] = str(child_key.text or "")
-    else:
-        out["key"] = ""
-    child_upload_id = el.find("UploadId")
-    if child_upload_id is not None:
-        out["upload_id"] = str(child_upload_id.text or "")
-    else:
-        out["upload_id"] = ""
-    return out

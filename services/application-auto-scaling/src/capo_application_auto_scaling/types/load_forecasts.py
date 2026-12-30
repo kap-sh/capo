@@ -11,19 +11,6 @@ LoadForecasts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoadForecasts) -> list:
-    import capo_application_auto_scaling.types.load_forecast
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_application_auto_scaling.types.load_forecast.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> LoadForecasts:
     import capo_application_auto_scaling.types.load_forecast
 

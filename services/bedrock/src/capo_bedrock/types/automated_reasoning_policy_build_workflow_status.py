@@ -15,9 +15,5 @@ AutomatedReasoningPolicyBuildWorkflowStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildWorkflowStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AutomatedReasoningPolicyBuildWorkflowStatus:
     return cast(AutomatedReasoningPolicyBuildWorkflowStatus, data)

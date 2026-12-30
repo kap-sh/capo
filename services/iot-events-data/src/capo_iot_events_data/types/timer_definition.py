@@ -22,16 +22,3 @@ def serialize_json(value: TimerDefinition) -> dict:
     out["name"] = value["name"]
     out["seconds"] = value["seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> TimerDefinition:
-    out: TimerDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("seconds") is not None:
-        out["seconds"] = data["seconds"]
-    else:
-        out["seconds"] = 0
-    return out

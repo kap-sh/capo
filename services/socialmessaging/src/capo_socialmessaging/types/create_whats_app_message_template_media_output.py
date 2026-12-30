@@ -9,13 +9,6 @@ class CreateWhatsAppMessageTemplateMediaOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWhatsAppMessageTemplateMediaOutput) -> dict:
-    out: dict = {}
-    if "meta_header_handle" in value:
-        out["metaHeaderHandle"] = value["meta_header_handle"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWhatsAppMessageTemplateMediaOutput:
     out: CreateWhatsAppMessageTemplateMediaOutput = {}  # type: ignore[typeddict-item]
     if data.get("metaHeaderHandle") is not None:

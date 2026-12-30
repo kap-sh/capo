@@ -22,18 +22,3 @@ def serialize_json(value: RecommendationResourceExclusionList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> RecommendationResourceExclusionList:
-    import capo_trustedadvisor.types.recommendation_resource_exclusion
-
-    out: RecommendationResourceExclusionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_trustedadvisor.types.recommendation_resource_exclusion.deserialize_json(
-                item
-            )
-        )
-    return out

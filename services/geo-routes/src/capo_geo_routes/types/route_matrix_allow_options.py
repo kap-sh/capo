@@ -23,12 +23,3 @@ def serialize_json(value: RouteMatrixAllowOptions) -> dict:
     if "hov" in value:
         out["Hov"] = value["hov"]
     return out
-
-
-def deserialize_json(data: dict) -> RouteMatrixAllowOptions:
-    out: RouteMatrixAllowOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Hot") is not None:
-        out["hot"] = data["Hot"]
-    if data.get("Hov") is not None:
-        out["hov"] = data["Hov"]
-    return out

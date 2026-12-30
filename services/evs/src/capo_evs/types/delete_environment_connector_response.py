@@ -19,25 +19,6 @@ class DeleteEnvironmentConnectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteEnvironmentConnectorResponse) -> dict:
-    out: dict = {}
-    if "connector" in value:
-        import capo_evs.types.connector
-
-        out["connector"] = capo_evs.types.connector.serialize_aws_json_1_0(
-            value["connector"]
-        )
-    if "environment_summary" in value:
-        import capo_evs.types.environment_summary
-
-        out["environmentSummary"] = (
-            capo_evs.types.environment_summary.serialize_aws_json_1_0(
-                value["environment_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteEnvironmentConnectorResponse:
     out: DeleteEnvironmentConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connector") is not None:

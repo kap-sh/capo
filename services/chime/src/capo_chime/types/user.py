@@ -52,66 +52,6 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: User) -> dict:
-    out: dict = {}
-    out["UserId"] = value["user_id"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "primary_email" in value:
-        out["PrimaryEmail"] = value["primary_email"]
-    if "primary_provisioned_number" in value:
-        out["PrimaryProvisionedNumber"] = value["primary_provisioned_number"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "license_type" in value:
-        import capo_chime.types.license
-
-        out["LicenseType"] = capo_chime.types.license.serialize_json(
-            value["license_type"]
-        )
-    if "user_type" in value:
-        import capo_chime.types.user_type
-
-        out["UserType"] = capo_chime.types.user_type.serialize_json(value["user_type"])
-    if "user_registration_status" in value:
-        import capo_chime.types.registration_status
-
-        out["UserRegistrationStatus"] = (
-            capo_chime.types.registration_status.serialize_json(
-                value["user_registration_status"]
-            )
-        )
-    if "user_invitation_status" in value:
-        import capo_chime.types.invite_status
-
-        out["UserInvitationStatus"] = capo_chime.types.invite_status.serialize_json(
-            value["user_invitation_status"]
-        )
-    if "registered_on" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["RegisteredOn"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["registered_on"]
-        )
-    if "invited_on" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["InvitedOn"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["invited_on"]
-        )
-    if "alexa_for_business_metadata" in value:
-        import capo_chime.types.alexa_for_business_metadata
-
-        out["AlexaForBusinessMetadata"] = (
-            capo_chime.types.alexa_for_business_metadata.serialize_json(
-                value["alexa_for_business_metadata"]
-            )
-        )
-    if "personal_pin" in value:
-        out["PersonalPIN"] = value["personal_pin"]
-    return out
-
-
 def deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:

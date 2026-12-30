@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetAccessGroupInput) -> dict:
     out: dict = {}
     out["AccessGroupArn"] = value["access_group_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetAccessGroupInput:
-    out: GetAccessGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("AccessGroupArn") is not None:
-        out["access_group_arn"] = data["AccessGroupArn"]
-    else:
-        out["access_group_arn"] = ""
-    return out

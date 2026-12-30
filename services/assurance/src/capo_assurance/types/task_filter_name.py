@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.assurance#TaskFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>An attribute of a task that <code>ListTasks</code> can filter on.</p>"""
 TaskFilterName: TypeAlias = Literal[
@@ -17,7 +17,3 @@ TaskFilterName: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TaskFilterName) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> TaskFilterName:
-    return cast(TaskFilterName, data)

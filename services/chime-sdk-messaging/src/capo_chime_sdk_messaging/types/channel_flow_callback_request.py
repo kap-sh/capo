@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_chime_sdk_messaging.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_chime_sdk_messaging.types.callback_id_type
     import capo_chime_sdk_messaging.types.channel_message_callback
@@ -41,33 +39,6 @@ def serialize_json(value: ChannelFlowCallbackRequest) -> dict:
             value["channel_message"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> ChannelFlowCallbackRequest:
-    out: ChannelFlowCallbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CallbackId") is not None:
-        out["callback_id"] = data["CallbackId"]
-    else:
-        out["callback_id"] = ""
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("DeleteResource") is not None:
-        out["delete_resource"] = data["DeleteResource"]
-    if data.get("ChannelMessage") is not None:
-        import capo_chime_sdk_messaging.types.channel_message_callback
-
-        out["channel_message"] = (
-            capo_chime_sdk_messaging.types.channel_message_callback.deserialize_json(
-                data["ChannelMessage"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ChannelFlowCallbackRequest.channel_message required"
-        )
     return out
 
 

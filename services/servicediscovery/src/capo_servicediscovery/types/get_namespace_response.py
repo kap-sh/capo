@@ -14,17 +14,6 @@ class GetNamespaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetNamespaceResponse) -> dict:
-    out: dict = {}
-    if "namespace" in value:
-        import capo_servicediscovery.types.namespace
-
-        out["Namespace"] = capo_servicediscovery.types.namespace.serialize_aws_json_1_1(
-            value["namespace"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetNamespaceResponse:
     out: GetNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
@@ -39,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetNamespaceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetNamespaceResponse) -> dict:
-    out: dict = {}
-    if "namespace" in value:
-        import capo_servicediscovery.types.namespace
-
-        out["Namespace"] = capo_servicediscovery.types.namespace.serialize_cbor(
-            value["namespace"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetNamespaceResponse:
     out: GetNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:

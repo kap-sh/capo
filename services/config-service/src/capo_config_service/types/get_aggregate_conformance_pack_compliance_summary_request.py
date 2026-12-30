@@ -56,34 +56,3 @@ def serialize_aws_json_1_1(
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> GetAggregateConformancePackComplianceSummaryRequest:
-    out: GetAggregateConformancePackComplianceSummaryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationAggregatorName") is not None:
-        out["configuration_aggregator_name"] = data["ConfigurationAggregatorName"]
-    else:
-        out["configuration_aggregator_name"] = ""
-    if data.get("Filters") is not None:
-        import capo_config_service.types.aggregate_conformance_pack_compliance_summary_filters
-
-        out["filters"] = (
-            capo_config_service.types.aggregate_conformance_pack_compliance_summary_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("GroupByKey") is not None:
-        import capo_config_service.types.aggregate_conformance_pack_compliance_summary_group_key
-
-        out["group_by_key"] = (
-            capo_config_service.types.aggregate_conformance_pack_compliance_summary_group_key.deserialize_aws_json_1_1(
-                data["GroupByKey"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

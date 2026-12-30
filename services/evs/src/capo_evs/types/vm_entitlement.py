@@ -40,55 +40,6 @@ class VmEntitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VmEntitlement) -> dict:
-    out: dict = {}
-    if "vm_id" in value:
-        out["vmId"] = value["vm_id"]
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "connector_id" in value:
-        out["connectorId"] = value["connector_id"]
-    if "vm_name" in value:
-        out["vmName"] = value["vm_name"]
-    if "type" in value:
-        import capo_evs.types.entitlement_type
-
-        out["type"] = capo_evs.types.entitlement_type.serialize_aws_json_1_0(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_evs.types.entitlement_status
-
-        out["status"] = capo_evs.types.entitlement_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "last_synced_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["lastSyncedAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["last_synced_at"]
-        )
-    if "started_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["startedAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["started_at"]
-        )
-    if "stopped_at" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["stoppedAt"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["stopped_at"]
-        )
-    if "error_detail" in value:
-        import capo_evs.types.error_detail
-
-        out["errorDetail"] = capo_evs.types.error_detail.serialize_aws_json_1_0(
-            value["error_detail"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VmEntitlement:
     out: VmEntitlement = {}  # type: ignore[typeddict-item]
     if data.get("vmId") is not None:

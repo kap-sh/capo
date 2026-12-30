@@ -36,21 +36,6 @@ def serialize_aws_json_1_1(value: DescribeEC2InstanceLimitsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeEC2InstanceLimitsInput:
-    out: DescribeEC2InstanceLimitsInput = {}  # type: ignore[typeddict-item]
-    if data.get("EC2InstanceType") is not None:
-        import capo_gamelift.types.ec2_instance_type
-
-        out["ec2_instance_type"] = (
-            capo_gamelift.types.ec2_instance_type.deserialize_aws_json_1_1(
-                data["EC2InstanceType"]
-            )
-        )
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeEC2InstanceLimitsInput) -> dict:
     out: dict = {}
@@ -62,19 +47,4 @@ def serialize_cbor(value: DescribeEC2InstanceLimitsInput) -> dict:
         )
     if "location" in value:
         out["Location"] = value["location"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeEC2InstanceLimitsInput:
-    out: DescribeEC2InstanceLimitsInput = {}  # type: ignore[typeddict-item]
-    if data.get("EC2InstanceType") is not None:
-        import capo_gamelift.types.ec2_instance_type
-
-        out["ec2_instance_type"] = (
-            capo_gamelift.types.ec2_instance_type.deserialize_cbor(
-                data["EC2InstanceType"]
-            )
-        )
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
     return out

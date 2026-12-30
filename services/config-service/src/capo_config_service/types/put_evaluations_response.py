@@ -14,19 +14,6 @@ class PutEvaluationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutEvaluationsResponse) -> dict:
-    out: dict = {}
-    if "failed_evaluations" in value:
-        import capo_config_service.types.evaluations
-
-        out["FailedEvaluations"] = (
-            capo_config_service.types.evaluations.serialize_aws_json_1_1(
-                value["failed_evaluations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutEvaluationsResponse:
     out: PutEvaluationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedEvaluations") is not None:

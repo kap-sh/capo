@@ -19,20 +19,6 @@ class ListQuickResponsesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQuickResponsesResponse) -> dict:
-    out: dict = {}
-    import capo_wisdom.types.quick_response_summary_list
-
-    out["quickResponseSummaries"] = (
-        capo_wisdom.types.quick_response_summary_list.serialize_json(
-            value["quick_response_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQuickResponsesResponse:
     out: ListQuickResponsesResponse = {}  # type: ignore[typeddict-item]
     if data.get("quickResponseSummaries") is not None:

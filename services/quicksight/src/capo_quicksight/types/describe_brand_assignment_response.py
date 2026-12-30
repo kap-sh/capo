@@ -17,15 +17,6 @@ class DescribeBrandAssignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBrandAssignmentResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "brand_arn" in value:
-        out["BrandArn"] = value["brand_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeBrandAssignmentResponse:
     out: DescribeBrandAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

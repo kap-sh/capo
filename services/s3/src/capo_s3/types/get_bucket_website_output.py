@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.error_document
@@ -27,34 +27,6 @@ class GetBucketWebsiteOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetBucketWebsiteOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "redirect_all_requests_to" in value:
-        import capo_s3.types.redirect_all_requests_to
-
-        capo_s3.types.redirect_all_requests_to.serialize_xml(
-            value["redirect_all_requests_to"], el, "RedirectAllRequestsTo"
-        )
-    if "index_document" in value:
-        import capo_s3.types.index_document
-
-        capo_s3.types.index_document.serialize_xml(
-            value["index_document"], el, "IndexDocument"
-        )
-    if "error_document" in value:
-        import capo_s3.types.error_document
-
-        capo_s3.types.error_document.serialize_xml(
-            value["error_document"], el, "ErrorDocument"
-        )
-    if "routing_rules" in value:
-        import capo_s3.types.routing_rules
-
-        capo_s3.types.routing_rules.serialize_xml(
-            value["routing_rules"], el, "RoutingRules"
-        )
-
-
 def deserialize_xml(el: Element) -> GetBucketWebsiteOutput:
     out: GetBucketWebsiteOutput = {}  # type: ignore[typeddict-item]
     child_redirect_all_requests_to = el.find("RedirectAllRequestsTo")

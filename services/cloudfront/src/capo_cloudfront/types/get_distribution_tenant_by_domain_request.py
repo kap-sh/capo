@@ -20,13 +20,3 @@ def serialize_xml(
     value: GetDistributionTenantByDomainRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetDistributionTenantByDomainRequest:
-    out: GetDistributionTenantByDomainRequest = {}  # type: ignore[typeddict-item]
-    child_domain = el.find("Domain")
-    if child_domain is not None:
-        out["domain"] = str(child_domain.text or "")
-    else:
-        out["domain"] = ""
-    return out

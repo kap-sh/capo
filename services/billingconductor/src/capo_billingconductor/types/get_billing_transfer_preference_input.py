@@ -18,12 +18,3 @@ def serialize_json(value: GetBillingTransferPreferenceInput) -> dict:
     out: dict = {}
     out["ResponsibilityTransferArn"] = value["responsibility_transfer_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetBillingTransferPreferenceInput:
-    out: GetBillingTransferPreferenceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResponsibilityTransferArn") is not None:
-        out["responsibility_transfer_arn"] = data["ResponsibilityTransferArn"]
-    else:
-        out["responsibility_transfer_arn"] = ""
-    return out

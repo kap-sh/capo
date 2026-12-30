@@ -11,14 +11,6 @@ class ReasoningTextBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReasoningTextBlock) -> dict:
-    out: dict = {}
-    out["text"] = value["text"]
-    if "signature" in value:
-        out["signature"] = value["signature"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReasoningTextBlock:
     out: ReasoningTextBlock = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:

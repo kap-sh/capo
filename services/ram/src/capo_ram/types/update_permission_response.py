@@ -19,21 +19,6 @@ class UpdatePermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePermissionResponse) -> dict:
-    out: dict = {}
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "permission_status" in value:
-        import capo_ram.types.update_permission_status
-
-        out["permissionStatus"] = (
-            capo_ram.types.update_permission_status.serialize_json(
-                value["permission_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePermissionResponse:
     out: UpdatePermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:

@@ -27,16 +27,3 @@ def serialize_json(value: UpdatedA2aDescriptor) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedA2aDescriptor:
-    out: UpdatedA2aDescriptor = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_bedrock_agentcore_control.types.a2a_descriptor
-
-        out["optional_value"] = (
-            capo_bedrock_agentcore_control.types.a2a_descriptor.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out

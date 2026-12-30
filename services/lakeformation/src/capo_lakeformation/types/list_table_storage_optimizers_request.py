@@ -51,30 +51,3 @@ def serialize_json(value: ListTableStorageOptimizersRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTableStorageOptimizersRequest:
-    out: ListTableStorageOptimizersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("StorageOptimizerType") is not None:
-        import capo_lakeformation.types.optimizer_type
-
-        out["storage_optimizer_type"] = (
-            capo_lakeformation.types.optimizer_type.deserialize_json(
-                data["StorageOptimizerType"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -22,28 +22,6 @@ class AuthenticationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationDescription) -> dict:
-    out: dict = {}
-    import capo_grafana.types.authentication_providers
-
-    out["providers"] = capo_grafana.types.authentication_providers.serialize_json(
-        value["providers"]
-    )
-    if "saml" in value:
-        import capo_grafana.types.saml_authentication
-
-        out["saml"] = capo_grafana.types.saml_authentication.serialize_json(
-            value["saml"]
-        )
-    if "aws_sso" in value:
-        import capo_grafana.types.aws_sso_authentication
-
-        out["awsSso"] = capo_grafana.types.aws_sso_authentication.serialize_json(
-            value["aws_sso"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AuthenticationDescription:
     out: AuthenticationDescription = {}  # type: ignore[typeddict-item]
     if data.get("providers") is not None:

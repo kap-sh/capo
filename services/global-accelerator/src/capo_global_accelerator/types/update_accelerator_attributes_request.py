@@ -37,18 +37,3 @@ def serialize_aws_json_1_1(value: UpdateAcceleratorAttributesRequest) -> dict:
     if "flow_logs_s3_prefix" in value:
         out["FlowLogsS3Prefix"] = value["flow_logs_s3_prefix"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateAcceleratorAttributesRequest:
-    out: UpdateAcceleratorAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcceleratorArn") is not None:
-        out["accelerator_arn"] = data["AcceleratorArn"]
-    else:
-        out["accelerator_arn"] = ""
-    if data.get("FlowLogsEnabled") is not None:
-        out["flow_logs_enabled"] = data["FlowLogsEnabled"]
-    if data.get("FlowLogsS3Bucket") is not None:
-        out["flow_logs_s3_bucket"] = data["FlowLogsS3Bucket"]
-    if data.get("FlowLogsS3Prefix") is not None:
-        out["flow_logs_s3_prefix"] = data["FlowLogsS3Prefix"]
-    return out

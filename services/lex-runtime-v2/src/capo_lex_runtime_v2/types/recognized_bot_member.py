@@ -17,14 +17,6 @@ class RecognizedBotMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecognizedBotMember) -> dict:
-    out: dict = {}
-    out["botId"] = value["bot_id"]
-    if "bot_name" in value:
-        out["botName"] = value["bot_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecognizedBotMember:
     out: RecognizedBotMember = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

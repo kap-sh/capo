@@ -16,16 +16,6 @@ class DeleteWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkspaceResponse) -> dict:
-    out: dict = {}
-    import capo_grafana.types.workspace_description
-
-    out["workspace"] = capo_grafana.types.workspace_description.serialize_json(
-        value["workspace"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteWorkspaceResponse:
     out: DeleteWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspace") is not None:

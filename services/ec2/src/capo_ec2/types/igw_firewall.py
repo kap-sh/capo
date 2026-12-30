@@ -21,20 +21,6 @@ class IgwFirewall(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IgwFirewall, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "firewall_arn" in value:
-        pairs.append((f"{key_prefix}FirewallArn", str(value["firewall_arn"])))
-    if "status" in value:
-        import capo_ec2.types.firewall_onboarding_status
-
-        capo_ec2.types.firewall_onboarding_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IgwFirewall:
     out: IgwFirewall = {}  # type: ignore[typeddict-item]
     child_firewall_arn = el.find("firewallArn")

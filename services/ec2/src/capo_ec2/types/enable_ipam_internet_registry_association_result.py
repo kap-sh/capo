@@ -18,22 +18,6 @@ class EnableIpamInternetRegistryAssociationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EnableIpamInternetRegistryAssociationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_internet_registry_association" in value:
-        import capo_ec2.types.ipam_internet_registry_association
-
-        capo_ec2.types.ipam_internet_registry_association.serialize_ec2_query(
-            value["ipam_internet_registry_association"],
-            pairs,
-            f"{key_prefix}IpamInternetRegistryAssociation",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> EnableIpamInternetRegistryAssociationResult:
     out: EnableIpamInternetRegistryAssociationResult = {}  # type: ignore[typeddict-item]
     child_ipam_internet_registry_association = el.find(

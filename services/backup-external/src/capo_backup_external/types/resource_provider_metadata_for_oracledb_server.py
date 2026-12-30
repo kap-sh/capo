@@ -13,17 +13,6 @@ class ResourceProviderMetadataForOracledbServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProviderMetadataForOracledbServer) -> dict:
-    out: dict = {}
-    if "database_count" in value:
-        out["DatabaseCount"] = value["database_count"]
-    if "os_name" in value:
-        out["OsName"] = value["os_name"]
-    if "software_version" in value:
-        out["SoftwareVersion"] = value["software_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceProviderMetadataForOracledbServer:
     out: ResourceProviderMetadataForOracledbServer = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseCount") is not None:

@@ -20,17 +20,6 @@ class ImportVmImageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportVmImageResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "image_arn" in value:
-        out["imageArn"] = value["image_arn"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportVmImageResponse:
     out: ImportVmImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

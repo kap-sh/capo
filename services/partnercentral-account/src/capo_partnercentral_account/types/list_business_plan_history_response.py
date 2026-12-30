@@ -17,20 +17,6 @@ class ListBusinessPlanHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBusinessPlanHistoryResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_account.types.business_plan_history_entry_list
-
-    out["Entries"] = (
-        capo_partnercentral_account.types.business_plan_history_entry_list.serialize_aws_json_1_0(
-            value["entries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanHistoryResponse:
     out: ListBusinessPlanHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entries") is not None:

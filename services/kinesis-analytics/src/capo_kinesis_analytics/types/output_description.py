@@ -37,47 +37,6 @@ class OutputDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputDescription) -> dict:
-    out: dict = {}
-    if "output_id" in value:
-        out["OutputId"] = value["output_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "kinesis_streams_output_description" in value:
-        import capo_kinesis_analytics.types.kinesis_streams_output_description
-
-        out["KinesisStreamsOutputDescription"] = (
-            capo_kinesis_analytics.types.kinesis_streams_output_description.serialize_aws_json_1_1(
-                value["kinesis_streams_output_description"]
-            )
-        )
-    if "kinesis_firehose_output_description" in value:
-        import capo_kinesis_analytics.types.kinesis_firehose_output_description
-
-        out["KinesisFirehoseOutputDescription"] = (
-            capo_kinesis_analytics.types.kinesis_firehose_output_description.serialize_aws_json_1_1(
-                value["kinesis_firehose_output_description"]
-            )
-        )
-    if "lambda_output_description" in value:
-        import capo_kinesis_analytics.types.lambda_output_description
-
-        out["LambdaOutputDescription"] = (
-            capo_kinesis_analytics.types.lambda_output_description.serialize_aws_json_1_1(
-                value["lambda_output_description"]
-            )
-        )
-    if "destination_schema" in value:
-        import capo_kinesis_analytics.types.destination_schema
-
-        out["DestinationSchema"] = (
-            capo_kinesis_analytics.types.destination_schema.serialize_aws_json_1_1(
-                value["destination_schema"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OutputDescription:
     out: OutputDescription = {}  # type: ignore[typeddict-item]
     if data.get("OutputId") is not None:

@@ -41,39 +41,6 @@ def serialize_json(value: UpdateActRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateActRequest:
-    out: UpdateActRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workflowDefinitionName") is not None:
-        out["workflow_definition_name"] = data["workflowDefinitionName"]
-    else:
-        out["workflow_definition_name"] = ""
-    if data.get("workflowRunId") is not None:
-        out["workflow_run_id"] = data["workflowRunId"]
-    else:
-        out["workflow_run_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("actId") is not None:
-        out["act_id"] = data["actId"]
-    else:
-        out["act_id"] = ""
-    if data.get("status") is not None:
-        import capo_nova_act.types.act_status
-
-        out["status"] = capo_nova_act.types.act_status.deserialize_json(data["status"])
-    else:
-        import typing
-
-        out["status"] = typing.cast("capo_nova_act.types.act_status.ActStatus", "")
-    if data.get("error") is not None:
-        import capo_nova_act.types.act_error
-
-        out["error"] = capo_nova_act.types.act_error.deserialize_json(data["error"])
-    return out
-
-
 def redact_sensitive(value: UpdateActRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:

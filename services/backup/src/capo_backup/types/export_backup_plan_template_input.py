@@ -17,12 +17,3 @@ class ExportBackupPlanTemplateInput(TypedDict, closed=True):
 def serialize_json(value: ExportBackupPlanTemplateInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ExportBackupPlanTemplateInput:
-    out: ExportBackupPlanTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupPlanId") is not None:
-        out["backup_plan_id"] = data["BackupPlanId"]
-    else:
-        out["backup_plan_id"] = ""
-    return out

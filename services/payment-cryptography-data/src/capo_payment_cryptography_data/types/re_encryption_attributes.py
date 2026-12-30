@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -68,40 +67,6 @@ def serialize_json(value: ReEncryptionAttributes) -> dict:
         }
     else:
         raise SerializationError("ReEncryptionAttributes: no variant present")
-
-
-def deserialize_json(data: dict) -> ReEncryptionAttributes:
-    if data.get("Symmetric") is not None:
-        import capo_payment_cryptography_data.types.symmetric_encryption_attributes
-
-        return {
-            "Symmetric": capo_payment_cryptography_data.types.symmetric_encryption_attributes.deserialize_json(
-                data["Symmetric"]
-            )
-        }
-    elif data.get("Asymmetric") is not None:
-        import capo_payment_cryptography_data.types.asymmetric_encryption_attributes
-
-        return {
-            "Asymmetric": capo_payment_cryptography_data.types.asymmetric_encryption_attributes.deserialize_json(
-                data["Asymmetric"]
-            )
-        }
-    elif data.get("Dukpt") is not None:
-        import capo_payment_cryptography_data.types.dukpt_encryption_attributes
-
-        return {
-            "Dukpt": capo_payment_cryptography_data.types.dukpt_encryption_attributes.deserialize_json(
-                data["Dukpt"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ReEncryptionAttributes: no recognized variant key")
 
 
 def redact_sensitive(value: ReEncryptionAttributes) -> dict[str, Any]:

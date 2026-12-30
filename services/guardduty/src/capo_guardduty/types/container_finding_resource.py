@@ -17,15 +17,6 @@ class ContainerFindingResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerFindingResource) -> dict:
-    out: dict = {}
-    if "image" in value:
-        out["image"] = value["image"]
-    if "image_uid" in value:
-        out["imageUid"] = value["image_uid"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContainerFindingResource:
     out: ContainerFindingResource = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:

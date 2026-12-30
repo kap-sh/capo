@@ -16,19 +16,6 @@ class DBClusterParameterGroupNameMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterParameterGroupNameMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_parameter_group_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DBClusterParameterGroupName",
-                str(value["db_cluster_parameter_group_name"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> DBClusterParameterGroupNameMessage:
     out: DBClusterParameterGroupNameMessage = {}  # type: ignore[typeddict-item]
     child_db_cluster_parameter_group_name = el.find("DBClusterParameterGroupName")

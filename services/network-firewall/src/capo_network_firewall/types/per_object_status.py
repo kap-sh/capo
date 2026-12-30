@@ -19,21 +19,6 @@ class PerObjectStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PerObjectStatus) -> dict:
-    out: dict = {}
-    if "sync_status" in value:
-        import capo_network_firewall.types.per_object_sync_status
-
-        out["SyncStatus"] = (
-            capo_network_firewall.types.per_object_sync_status.serialize_aws_json_1_0(
-                value["sync_status"]
-            )
-        )
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PerObjectStatus:
     out: PerObjectStatus = {}  # type: ignore[typeddict-item]
     if data.get("SyncStatus") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> PerObjectStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PerObjectStatus) -> dict:
-    out: dict = {}
-    if "sync_status" in value:
-        import capo_network_firewall.types.per_object_sync_status
-
-        out["SyncStatus"] = (
-            capo_network_firewall.types.per_object_sync_status.serialize_cbor(
-                value["sync_status"]
-            )
-        )
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PerObjectStatus:
     out: PerObjectStatus = {}  # type: ignore[typeddict-item]
     if data.get("SyncStatus") is not None:

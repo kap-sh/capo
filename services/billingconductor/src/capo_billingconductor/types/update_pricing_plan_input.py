@@ -32,19 +32,6 @@ def serialize_json(value: UpdatePricingPlanInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePricingPlanInput:
-    out: UpdatePricingPlanInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out
-
-
 def redact_sensitive(value: UpdatePricingPlanInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

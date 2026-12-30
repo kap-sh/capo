@@ -77,38 +77,3 @@ def serialize_json(value: CustomerType) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CustomerType:
-    out: CustomerType = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("share") is not None:
-        out["share"] = float(data["share"])
-    else:
-        out["share"] = 0.0
-    if data.get("usageMultiplier") is not None:
-        out["usage_multiplier"] = float(data["usageMultiplier"])
-    else:
-        out["usage_multiplier"] = 0.0
-    if data.get("valuePerUseMultiplier") is not None:
-        out["value_per_use_multiplier"] = float(data["valuePerUseMultiplier"])
-    else:
-        out["value_per_use_multiplier"] = 0.0
-    if data.get("usageSpread") is not None:
-        import capo_appmonetization.types.usage_spread
-
-        out["usage_spread"] = capo_appmonetization.types.usage_spread.deserialize_json(
-            data["usageSpread"]
-        )
-    if data.get("featureWeights") is not None:
-        import capo_appmonetization.types.feature_weight_map
-
-        out["feature_weights"] = (
-            capo_appmonetization.types.feature_weight_map.deserialize_json(
-                data["featureWeights"]
-            )
-        )
-    return out

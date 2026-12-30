@@ -26,14 +26,3 @@ def serialize_aws_json_1_1(
     if "aws_region" in value:
         out["AwsRegion"] = value["aws_region"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> AggregateConformancePackComplianceSummaryFilters:
-    out: AggregateConformancePackComplianceSummaryFilters = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("AwsRegion") is not None:
-        out["aws_region"] = data["AwsRegion"]
-    return out

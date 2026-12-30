@@ -16,13 +16,6 @@ class UpdateFeatureGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFeatureGroupResponse) -> dict:
-    out: dict = {}
-    if "feature_group_arn" in value:
-        out["FeatureGroupArn"] = value["feature_group_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateFeatureGroupResponse:
     out: UpdateFeatureGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupArn") is not None:

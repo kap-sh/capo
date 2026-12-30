@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteEnvironmentMembershipRequest) -> dict:
     out["environmentId"] = value["environment_id"]
     out["userArn"] = value["user_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteEnvironmentMembershipRequest:
-    out: DeleteEnvironmentMembershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("userArn") is not None:
-        out["user_arn"] = data["userArn"]
-    else:
-        out["user_arn"] = ""
-    return out

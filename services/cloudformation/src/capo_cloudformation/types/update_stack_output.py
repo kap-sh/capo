@@ -19,16 +19,6 @@ class UpdateStackOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UpdateStackOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_id" in value:
-        pairs.append((f"{key_prefix}StackId", str(value["stack_id"])))
-    if "operation_id" in value:
-        pairs.append((f"{key_prefix}OperationId", str(value["operation_id"])))
-
-
 def deserialize_query(el: Element) -> UpdateStackOutput:
     out: UpdateStackOutput = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")

@@ -11,19 +11,6 @@ IdentitySources: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IdentitySources) -> list:
-    import capo_verifiedpermissions.types.identity_source_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_verifiedpermissions.types.identity_source_item.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> IdentitySources:
     import capo_verifiedpermissions.types.identity_source_item
 

@@ -22,22 +22,6 @@ class GenerativeDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerativeDataDetails) -> dict:
-    out: dict = {}
-    out["completion"] = value["completion"]
-    import capo_qconnect.types.data_summary_list
-
-    out["references"] = capo_qconnect.types.data_summary_list.serialize_json(
-        value["references"]
-    )
-    import capo_qconnect.types.ranking_data
-
-    out["rankingData"] = capo_qconnect.types.ranking_data.serialize_json(
-        value["ranking_data"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GenerativeDataDetails:
     out: GenerativeDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("completion") is not None:

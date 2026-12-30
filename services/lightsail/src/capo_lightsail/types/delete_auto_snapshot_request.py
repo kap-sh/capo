@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteAutoSnapshotRequest) -> dict:
     out["resourceName"] = value["resource_name"]
     out["date"] = value["date"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAutoSnapshotRequest:
-    out: DeleteAutoSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    else:
-        out["resource_name"] = ""
-    if data.get("date") is not None:
-        out["date"] = data["date"]
-    else:
-        out["date"] = ""
-    return out

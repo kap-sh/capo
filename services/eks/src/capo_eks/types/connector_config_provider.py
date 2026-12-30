@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.eks#ConnectorConfigProvider``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ConnectorConfigProvider: TypeAlias = Literal[
     "EKS_ANYWHERE",
@@ -18,7 +18,3 @@ ConnectorConfigProvider: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ConnectorConfigProvider) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ConnectorConfigProvider:
-    return cast(ConnectorConfigProvider, data)

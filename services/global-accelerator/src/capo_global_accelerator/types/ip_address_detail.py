@@ -17,15 +17,6 @@ class IpAddressDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpAddressDetail) -> dict:
-    out: dict = {}
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "network_zone" in value:
-        out["NetworkZone"] = value["network_zone"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IpAddressDetail:
     out: IpAddressDetail = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:

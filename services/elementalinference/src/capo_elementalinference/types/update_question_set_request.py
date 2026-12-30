@@ -61,38 +61,3 @@ def serialize_json(value: UpdateQuestionSetRequest) -> dict:
     if "name" in value:
         out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateQuestionSetRequest:
-    out: UpdateQuestionSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("yesNo") is not None:
-        import capo_elementalinference.types.yes_no_question_list
-
-        out["yes_no"] = (
-            capo_elementalinference.types.yes_no_question_list.deserialize_json(
-                data["yesNo"]
-            )
-        )
-    if data.get("yesNoPerOption") is not None:
-        import capo_elementalinference.types.yes_no_per_option_question_list
-
-        out["yes_no_per_option"] = (
-            capo_elementalinference.types.yes_no_per_option_question_list.deserialize_json(
-                data["yesNoPerOption"]
-            )
-        )
-    if data.get("chooseOne") is not None:
-        import capo_elementalinference.types.choose_one_question_list
-
-        out["choose_one"] = (
-            capo_elementalinference.types.choose_one_question_list.deserialize_json(
-                data["chooseOne"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out

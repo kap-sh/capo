@@ -28,35 +28,6 @@ class GetWorkloadIdentityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkloadIdentityResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["workloadIdentityArn"] = value["workload_identity_arn"]
-    if "allowed_resource_oauth2_return_urls" in value:
-        import capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type
-
-        out["allowedResourceOauth2ReturnUrls"] = (
-            capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type.serialize_json(
-                value["allowed_resource_oauth2_return_urls"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdTime"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_time"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["lastUpdatedTime"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkloadIdentityResponse:
     out: GetWorkloadIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -22,27 +22,6 @@ class GetChannelMembershipPreferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelMembershipPreferencesResponse) -> dict:
-    out: dict = {}
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    if "member" in value:
-        import capo_chime_sdk_messaging.types.identity
-
-        out["Member"] = capo_chime_sdk_messaging.types.identity.serialize_json(
-            value["member"]
-        )
-    if "preferences" in value:
-        import capo_chime_sdk_messaging.types.channel_membership_preferences
-
-        out["Preferences"] = (
-            capo_chime_sdk_messaging.types.channel_membership_preferences.serialize_json(
-                value["preferences"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetChannelMembershipPreferencesResponse:
     out: GetChannelMembershipPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:

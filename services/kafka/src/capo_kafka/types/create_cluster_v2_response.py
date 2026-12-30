@@ -22,25 +22,6 @@ class CreateClusterV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterV2Response) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "state" in value:
-        import capo_kafka.types.cluster_state
-
-        out["state"] = capo_kafka.types.cluster_state.serialize_json(value["state"])
-    if "cluster_type" in value:
-        import capo_kafka.types.cluster_type
-
-        out["clusterType"] = capo_kafka.types.cluster_type.serialize_json(
-            value["cluster_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateClusterV2Response:
     out: CreateClusterV2Response = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:

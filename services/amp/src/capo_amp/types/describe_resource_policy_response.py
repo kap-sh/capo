@@ -20,14 +20,6 @@ class DescribeResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeResourcePolicyResponse) -> dict:
-    out: dict = {}
-    out["policyDocument"] = value["policy_document"]
-    out["policyStatus"] = value["policy_status"]
-    out["revisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyDocument") is not None:

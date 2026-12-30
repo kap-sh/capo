@@ -32,39 +32,6 @@ class BotLocaleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotLocaleSummary) -> dict:
-    out: dict = {}
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "locale_name" in value:
-        out["localeName"] = value["locale_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "bot_locale_status" in value:
-        import capo_lex_models_v2.types.bot_locale_status
-
-        out["botLocaleStatus"] = (
-            capo_lex_models_v2.types.bot_locale_status.serialize_json(
-                value["bot_locale_status"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    if "last_build_submitted_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastBuildSubmittedDateTime"] = (
-            capo_lex_models_v2.types.timestamp.serialize_json(
-                value["last_build_submitted_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BotLocaleSummary:
     out: BotLocaleSummary = {}  # type: ignore[typeddict-item]
     if data.get("localeId") is not None:

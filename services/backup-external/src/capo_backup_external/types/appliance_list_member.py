@@ -47,67 +47,6 @@ class ApplianceListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplianceListMember) -> dict:
-    out: dict = {}
-    out["ApplianceArn"] = value["appliance_arn"]
-    out["ApplianceName"] = value["appliance_name"]
-    import capo_backup_external.types.appliance_environment_type
-
-    out["EnvironmentType"] = (
-        capo_backup_external.types.appliance_environment_type.serialize_json(
-            value["environment_type"]
-        )
-    )
-    import capo_backup_external.types.appliance_management_status
-
-    out["ApplianceManagementStatus"] = (
-        capo_backup_external.types.appliance_management_status.serialize_json(
-            value["appliance_management_status"]
-        )
-    )
-    import capo_backup_external.types.appliance_operation_mode
-
-    out["ApplianceOperationMode"] = (
-        capo_backup_external.types.appliance_operation_mode.serialize_json(
-            value["appliance_operation_mode"]
-        )
-    )
-    if "health_status" in value:
-        import capo_backup_external.types.appliance_health_status
-
-        out["HealthStatus"] = (
-            capo_backup_external.types.appliance_health_status.serialize_json(
-                value["health_status"]
-            )
-        )
-    if "notifications" in value:
-        import capo_backup_external.types.notification_list
-
-        out["Notifications"] = (
-            capo_backup_external.types.notification_list.serialize_json(
-                value["notifications"]
-            )
-        )
-    import capo_backup_external.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_backup_external.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "deleted_at" in value:
-        import capo_backup_external.types._prelude.timestamp
-
-        out["DeletedAt"] = capo_backup_external.types._prelude.timestamp.serialize_json(
-            value["deleted_at"]
-        )
-    if "patched_at" in value:
-        import capo_backup_external.types._prelude.timestamp
-
-        out["PatchedAt"] = capo_backup_external.types._prelude.timestamp.serialize_json(
-            value["patched_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApplianceListMember:
     out: ApplianceListMember = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:

@@ -16,19 +16,6 @@ class DeleteApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteApplicationResponse) -> dict:
-    out: dict = {}
-    if "application" in value:
-        import capo_service_catalog_appregistry.types.application_summary
-
-        out["application"] = (
-            capo_service_catalog_appregistry.types.application_summary.serialize_json(
-                value["application"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteApplicationResponse:
     out: DeleteApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("application") is not None:

@@ -19,21 +19,6 @@ class ListTrafficDistributionGroupUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTrafficDistributionGroupUsersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "traffic_distribution_group_user_summary_list" in value:
-        import capo_connect.types.traffic_distribution_group_user_summary_list
-
-        out["TrafficDistributionGroupUserSummaryList"] = (
-            capo_connect.types.traffic_distribution_group_user_summary_list.serialize_json(
-                value["traffic_distribution_group_user_summary_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListTrafficDistributionGroupUsersResponse:
     out: ListTrafficDistributionGroupUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

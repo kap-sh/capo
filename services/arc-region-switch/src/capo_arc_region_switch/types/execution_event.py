@@ -39,52 +39,6 @@ class ExecutionEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecutionEvent) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["timestamp"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["timestamp"]
-            )
-        )
-    if "type" in value:
-        import capo_arc_region_switch.types.execution_event_type
-
-        out["type"] = (
-            capo_arc_region_switch.types.execution_event_type.serialize_aws_json_1_0(
-                value["type"]
-            )
-        )
-    if "step_name" in value:
-        out["stepName"] = value["step_name"]
-    if "execution_block_type" in value:
-        import capo_arc_region_switch.types.execution_block_type
-
-        out["executionBlockType"] = (
-            capo_arc_region_switch.types.execution_block_type.serialize_aws_json_1_0(
-                value["execution_block_type"]
-            )
-        )
-    if "resources" in value:
-        import capo_arc_region_switch.types.resources
-
-        out["resources"] = (
-            capo_arc_region_switch.types.resources.serialize_aws_json_1_0(
-                value["resources"]
-            )
-        )
-    if "error" in value:
-        out["error"] = value["error"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["eventId"] = value["event_id"]
-    if "previous_event_id" in value:
-        out["previousEventId"] = value["previous_event_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExecutionEvent:
     out: ExecutionEvent = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
@@ -135,48 +89,6 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecutionEvent) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["timestamp"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-                value["timestamp"]
-            )
-        )
-    if "type" in value:
-        import capo_arc_region_switch.types.execution_event_type
-
-        out["type"] = capo_arc_region_switch.types.execution_event_type.serialize_cbor(
-            value["type"]
-        )
-    if "step_name" in value:
-        out["stepName"] = value["step_name"]
-    if "execution_block_type" in value:
-        import capo_arc_region_switch.types.execution_block_type
-
-        out["executionBlockType"] = (
-            capo_arc_region_switch.types.execution_block_type.serialize_cbor(
-                value["execution_block_type"]
-            )
-        )
-    if "resources" in value:
-        import capo_arc_region_switch.types.resources
-
-        out["resources"] = capo_arc_region_switch.types.resources.serialize_cbor(
-            value["resources"]
-        )
-    if "error" in value:
-        out["error"] = value["error"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["eventId"] = value["event_id"]
-    if "previous_event_id" in value:
-        out["previousEventId"] = value["previous_event_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExecutionEvent:
     out: ExecutionEvent = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:

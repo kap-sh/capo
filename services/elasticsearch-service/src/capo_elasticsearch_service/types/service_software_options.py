@@ -35,39 +35,6 @@ class ServiceSoftwareOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceSoftwareOptions) -> dict:
-    out: dict = {}
-    if "current_version" in value:
-        out["CurrentVersion"] = value["current_version"]
-    if "new_version" in value:
-        out["NewVersion"] = value["new_version"]
-    if "update_available" in value:
-        out["UpdateAvailable"] = value["update_available"]
-    if "cancellable" in value:
-        out["Cancellable"] = value["cancellable"]
-    if "update_status" in value:
-        import capo_elasticsearch_service.types.deployment_status
-
-        out["UpdateStatus"] = (
-            capo_elasticsearch_service.types.deployment_status.serialize_json(
-                value["update_status"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "automated_update_date" in value:
-        import capo_elasticsearch_service.types.deployment_close_date_time_stamp
-
-        out["AutomatedUpdateDate"] = (
-            capo_elasticsearch_service.types.deployment_close_date_time_stamp.serialize_json(
-                value["automated_update_date"]
-            )
-        )
-    if "optional_deployment" in value:
-        out["OptionalDeployment"] = value["optional_deployment"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceSoftwareOptions:
     out: ServiceSoftwareOptions = {}  # type: ignore[typeddict-item]
     if data.get("CurrentVersion") is not None:

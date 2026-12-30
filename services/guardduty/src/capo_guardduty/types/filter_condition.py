@@ -28,14 +28,3 @@ def serialize_json(value: FilterCondition) -> dict:
     if "less_than" in value:
         out["lessThan"] = value["less_than"]
     return out
-
-
-def deserialize_json(data: dict) -> FilterCondition:
-    out: FilterCondition = {}  # type: ignore[typeddict-item]
-    if data.get("equalsValue") is not None:
-        out["equals_value"] = data["equalsValue"]
-    if data.get("greaterThan") is not None:
-        out["greater_than"] = data["greaterThan"]
-    if data.get("lessThan") is not None:
-        out["less_than"] = data["lessThan"]
-    return out

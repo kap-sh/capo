@@ -17,12 +17,3 @@ class DescribeBillingGroupRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeBillingGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeBillingGroupRequest:
-    out: DescribeBillingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("billingGroupName") is not None:
-        out["billing_group_name"] = data["billingGroupName"]
-    else:
-        out["billing_group_name"] = ""
-    return out

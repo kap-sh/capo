@@ -13,17 +13,6 @@ class ListSinksItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSinksItem) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSinksItem:
     out: ListSinksItem = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

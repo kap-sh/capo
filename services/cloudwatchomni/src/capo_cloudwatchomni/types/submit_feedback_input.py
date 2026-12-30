@@ -20,15 +20,6 @@ def serialize_cbor(value: SubmitFeedbackInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SubmitFeedbackInput:
-    out: SubmitFeedbackInput = {}  # type: ignore[typeddict-item]
-    if data.get("text") is not None:
-        out["text"] = data["text"]
-    else:
-        out["text"] = ""
-    return out
-
-
 def redact_sensitive(value: SubmitFeedbackInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:

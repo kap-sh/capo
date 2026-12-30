@@ -27,17 +27,6 @@ def serialize_aws_json_1_1(value: GetDeviceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetDeviceRequest:
-    out: GetDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceKey") is not None:
-        out["device_key"] = data["DeviceKey"]
-    else:
-        out["device_key"] = ""
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    return out
-
-
 def redact_sensitive(value: GetDeviceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

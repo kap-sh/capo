@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.account_id
@@ -82,75 +81,6 @@ def serialize_xml(value: SelectObjectContentRequest, parent: Element, tag: str) 
         import capo_s3.types.scan_range
 
         capo_s3.types.scan_range.serialize_xml(value["scan_range"], el, "ScanRange")
-
-
-def deserialize_xml(el: Element) -> SelectObjectContentRequest:
-    out: SelectObjectContentRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_key = el.find("Key")
-    if child_key is not None:
-        out["key"] = str(child_key.text or "")
-    else:
-        out["key"] = ""
-    child_expression = el.find("Expression")
-    if child_expression is not None:
-        out["expression"] = str(child_expression.text or "")
-    else:
-        out["expression"] = ""
-    child_expression_type = el.find("ExpressionType")
-    if child_expression_type is not None:
-        import capo_s3.types.expression_type
-
-        out["expression_type"] = capo_s3.types.expression_type.deserialize_xml(
-            child_expression_type
-        )
-    else:
-        import typing
-
-        out["expression_type"] = typing.cast(
-            "capo_s3.types.expression_type.ExpressionType", ""
-        )
-    child_request_progress = el.find("RequestProgress")
-    if child_request_progress is not None:
-        import capo_s3.types.request_progress
-
-        out["request_progress"] = capo_s3.types.request_progress.deserialize_xml(
-            child_request_progress
-        )
-    child_input_serialization = el.find("InputSerialization")
-    if child_input_serialization is not None:
-        import capo_s3.types.input_serialization
-
-        out["input_serialization"] = capo_s3.types.input_serialization.deserialize_xml(
-            child_input_serialization
-        )
-    else:
-        raise DeserializationError(
-            "SelectObjectContentRequest.input_serialization required"
-        )
-    child_output_serialization = el.find("OutputSerialization")
-    if child_output_serialization is not None:
-        import capo_s3.types.output_serialization
-
-        out["output_serialization"] = (
-            capo_s3.types.output_serialization.deserialize_xml(
-                child_output_serialization
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SelectObjectContentRequest.output_serialization required"
-        )
-    child_scan_range = el.find("ScanRange")
-    if child_scan_range is not None:
-        import capo_s3.types.scan_range
-
-        out["scan_range"] = capo_s3.types.scan_range.deserialize_xml(child_scan_range)
-    return out
 
 
 def redact_sensitive(value: SelectObjectContentRequest) -> dict[str, Any]:

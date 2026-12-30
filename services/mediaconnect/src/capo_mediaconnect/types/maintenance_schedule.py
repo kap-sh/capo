@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_mediaconnect.errors import DeserializationError, SerializationError
+from capo_mediaconnect.errors import DeserializationError
 from capo_mediaconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ MaintenanceSchedule: TypeAlias = MaintenanceScheduleWindowMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaintenanceSchedule) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"MaintenanceSchedule: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Window" in value:
-        import capo_mediaconnect.types.window_maintenance_schedule
-
-        return {
-            "window": capo_mediaconnect.types.window_maintenance_schedule.serialize_json(
-                value["Window"]
-            )
-        }
-    else:
-        raise SerializationError("MaintenanceSchedule: no variant present")
-
-
 def deserialize_json(data: dict) -> MaintenanceSchedule:
     if data.get("window") is not None:
         import capo_mediaconnect.types.window_maintenance_schedule

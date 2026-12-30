@@ -16,19 +16,6 @@ class DescribeSupportedLanguagesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSupportedLanguagesResponse) -> dict:
-    out: dict = {}
-    if "supported_languages" in value:
-        import capo_support.types.supported_languages_list
-
-        out["supportedLanguages"] = (
-            capo_support.types.supported_languages_list.serialize_aws_json_1_1(
-                value["supported_languages"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSupportedLanguagesResponse:
     out: DescribeSupportedLanguagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("supportedLanguages") is not None:

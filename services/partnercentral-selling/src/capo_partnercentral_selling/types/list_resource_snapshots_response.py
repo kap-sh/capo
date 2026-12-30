@@ -16,20 +16,6 @@ class ListResourceSnapshotsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListResourceSnapshotsResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.resource_snapshot_summary_list
-
-    out["ResourceSnapshotSummaries"] = (
-        capo_partnercentral_selling.types.resource_snapshot_summary_list.serialize_aws_json_1_0(
-            value["resource_snapshot_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListResourceSnapshotsResponse:
     out: ListResourceSnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceSnapshotSummaries") is not None:

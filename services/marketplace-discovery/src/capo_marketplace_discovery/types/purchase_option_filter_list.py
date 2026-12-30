@@ -20,18 +20,3 @@ def serialize_json(value: PurchaseOptionFilterList) -> list:
             capo_marketplace_discovery.types.purchase_option_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> PurchaseOptionFilterList:
-    import capo_marketplace_discovery.types.purchase_option_filter
-
-    out: PurchaseOptionFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_discovery.types.purchase_option_filter.deserialize_json(
-                item
-            )
-        )
-    return out

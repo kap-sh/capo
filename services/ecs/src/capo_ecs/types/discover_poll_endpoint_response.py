@@ -18,17 +18,6 @@ class DiscoverPollEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoverPollEndpointResponse) -> dict:
-    out: dict = {}
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    if "telemetry_endpoint" in value:
-        out["telemetryEndpoint"] = value["telemetry_endpoint"]
-    if "service_connect_endpoint" in value:
-        out["serviceConnectEndpoint"] = value["service_connect_endpoint"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DiscoverPollEndpointResponse:
     out: DiscoverPollEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:

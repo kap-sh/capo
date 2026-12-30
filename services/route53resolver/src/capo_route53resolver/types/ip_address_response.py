@@ -40,33 +40,6 @@ class IpAddressResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpAddressResponse) -> dict:
-    out: dict = {}
-    if "ip_id" in value:
-        out["IpId"] = value["ip_id"]
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "ip" in value:
-        out["Ip"] = value["ip"]
-    if "ipv6" in value:
-        out["Ipv6"] = value["ipv6"]
-    if "status" in value:
-        import capo_route53resolver.types.ip_address_status
-
-        out["Status"] = (
-            capo_route53resolver.types.ip_address_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "creation_time" in value:
-        out["CreationTime"] = value["creation_time"]
-    if "modification_time" in value:
-        out["ModificationTime"] = value["modification_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IpAddressResponse:
     out: IpAddressResponse = {}  # type: ignore[typeddict-item]
     if data.get("IpId") is not None:

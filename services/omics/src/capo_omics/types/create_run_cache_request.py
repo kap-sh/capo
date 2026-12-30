@@ -53,28 +53,3 @@ def serialize_json(value: CreateRunCacheRequest) -> dict:
     if "cache_bucket_owner_id" in value:
         out["cacheBucketOwnerId"] = value["cache_bucket_owner_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateRunCacheRequest:
-    out: CreateRunCacheRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cacheBehavior") is not None:
-        out["cache_behavior"] = data["cacheBehavior"]
-    if data.get("cacheS3Location") is not None:
-        out["cache_s3_location"] = data["cacheS3Location"]
-    else:
-        out["cache_s3_location"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    else:
-        out["request_id"] = ""
-    if data.get("tags") is not None:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
-    if data.get("cacheBucketOwnerId") is not None:
-        out["cache_bucket_owner_id"] = data["cacheBucketOwnerId"]
-    return out

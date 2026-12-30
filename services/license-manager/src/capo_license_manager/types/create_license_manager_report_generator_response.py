@@ -16,15 +16,6 @@ class CreateLicenseManagerReportGeneratorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLicenseManagerReportGeneratorResponse) -> dict:
-    out: dict = {}
-    if "license_manager_report_generator_arn" in value:
-        out["LicenseManagerReportGeneratorArn"] = value[
-            "license_manager_report_generator_arn"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateLicenseManagerReportGeneratorResponse:
     out: CreateLicenseManagerReportGeneratorResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseManagerReportGeneratorArn") is not None:

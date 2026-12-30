@@ -13,15 +13,6 @@ LimitsByRole: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: LimitsByRole) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_opensearch.types.limits
-
-        out[key] = capo_opensearch.types.limits.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> LimitsByRole:
     out: LimitsByRole = {}
     for key, value in data.items():

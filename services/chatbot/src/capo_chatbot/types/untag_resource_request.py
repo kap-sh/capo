@@ -24,20 +24,3 @@ def serialize_json(value: UntagResourceRequest) -> dict:
 
     out["TagKeys"] = capo_chatbot.types.tag_key_list.serialize_json(value["tag_keys"])
     return out
-
-
-def deserialize_json(data: dict) -> UntagResourceRequest:
-    out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_chatbot.types.tag_key_list
-
-        out["tag_keys"] = capo_chatbot.types.tag_key_list.deserialize_json(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    return out

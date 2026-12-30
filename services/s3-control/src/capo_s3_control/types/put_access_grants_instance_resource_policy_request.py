@@ -29,16 +29,3 @@ def serialize_xml(
     SubElement(el, "Policy").text = str(value["policy"])
     if "organization" in value:
         SubElement(el, "Organization").text = str(value["organization"])
-
-
-def deserialize_xml(el: Element) -> PutAccessGrantsInstanceResourcePolicyRequest:
-    out: PutAccessGrantsInstanceResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    child_policy = el.find("Policy")
-    if child_policy is not None:
-        out["policy"] = str(child_policy.text or "")
-    else:
-        out["policy"] = ""
-    child_organization = el.find("Organization")
-    if child_organization is not None:
-        out["organization"] = str(child_organization.text or "")
-    return out

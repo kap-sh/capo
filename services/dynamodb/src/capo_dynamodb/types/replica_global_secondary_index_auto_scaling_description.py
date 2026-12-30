@@ -24,37 +24,6 @@ class ReplicaGlobalSecondaryIndexAutoScalingDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: ReplicaGlobalSecondaryIndexAutoScalingDescription,
-) -> dict:
-    out: dict = {}
-    if "index_name" in value:
-        out["IndexName"] = value["index_name"]
-    if "index_status" in value:
-        import capo_dynamodb.types.index_status
-
-        out["IndexStatus"] = capo_dynamodb.types.index_status.serialize_aws_json_1_0(
-            value["index_status"]
-        )
-    if "provisioned_read_capacity_auto_scaling_settings" in value:
-        import capo_dynamodb.types.auto_scaling_settings_description
-
-        out["ProvisionedReadCapacityAutoScalingSettings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.serialize_aws_json_1_0(
-                value["provisioned_read_capacity_auto_scaling_settings"]
-            )
-        )
-    if "provisioned_write_capacity_auto_scaling_settings" in value:
-        import capo_dynamodb.types.auto_scaling_settings_description
-
-        out["ProvisionedWriteCapacityAutoScalingSettings"] = (
-            capo_dynamodb.types.auto_scaling_settings_description.serialize_aws_json_1_0(
-                value["provisioned_write_capacity_auto_scaling_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ReplicaGlobalSecondaryIndexAutoScalingDescription:

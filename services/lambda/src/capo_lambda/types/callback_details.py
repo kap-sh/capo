@@ -20,19 +20,6 @@ class CallbackDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallbackDetails) -> dict:
-    out: dict = {}
-    if "callback_id" in value:
-        out["CallbackId"] = value["callback_id"]
-    if "result" in value:
-        out["Result"] = value["result"]
-    if "error" in value:
-        import capo_lambda.types.error_object
-
-        out["Error"] = capo_lambda.types.error_object.serialize_json(value["error"])
-    return out
-
-
 def deserialize_json(data: dict) -> CallbackDetails:
     out: CallbackDetails = {}  # type: ignore[typeddict-item]
     if data.get("CallbackId") is not None:

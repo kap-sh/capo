@@ -9,12 +9,6 @@ class GitBranchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitBranchSummary) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GitBranchSummary:
     out: GitBranchSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

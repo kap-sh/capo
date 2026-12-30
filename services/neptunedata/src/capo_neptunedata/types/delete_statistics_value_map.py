@@ -11,15 +11,6 @@ class DeleteStatisticsValueMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteStatisticsValueMap) -> dict:
-    out: dict = {}
-    if "active" in value:
-        out["active"] = value["active"]
-    if "statistics_id" in value:
-        out["statisticsId"] = value["statistics_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteStatisticsValueMap:
     out: DeleteStatisticsValueMap = {}  # type: ignore[typeddict-item]
     if data.get("active") is not None:

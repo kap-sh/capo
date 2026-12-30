@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.should_decrement_desired_capacity
     import capo_auto_scaling.types.termination_instance_ids
@@ -58,28 +56,3 @@ def serialize_query(
                 "true" if value["should_decrement_desired_capacity"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> TerminateInstanceInAutoScalingGroupType:
-    out: TerminateInstanceInAutoScalingGroupType = {}  # type: ignore[typeddict-item]
-    child_instance_id = el.find("InstanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_instance_ids = el.find("InstanceIds")
-    if child_instance_ids is not None:
-        import capo_auto_scaling.types.termination_instance_ids
-
-        out["instance_ids"] = (
-            capo_auto_scaling.types.termination_instance_ids.deserialize_query(
-                child_instance_ids
-            )
-        )
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_should_decrement_desired_capacity = el.find("ShouldDecrementDesiredCapacity")
-    if child_should_decrement_desired_capacity is not None:
-        out["should_decrement_desired_capacity"] = (
-            child_should_decrement_desired_capacity.text or ""
-        ).lower() == "true"
-    return out

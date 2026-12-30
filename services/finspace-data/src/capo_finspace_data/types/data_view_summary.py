@@ -55,56 +55,6 @@ class DataViewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataViewSummary) -> dict:
-    out: dict = {}
-    if "data_view_id" in value:
-        out["dataViewId"] = value["data_view_id"]
-    if "data_view_arn" in value:
-        out["dataViewArn"] = value["data_view_arn"]
-    if "dataset_id" in value:
-        out["datasetId"] = value["dataset_id"]
-    if "as_of_timestamp" in value:
-        out["asOfTimestamp"] = value["as_of_timestamp"]
-    if "partition_columns" in value:
-        import capo_finspace_data.types.partition_column_list
-
-        out["partitionColumns"] = (
-            capo_finspace_data.types.partition_column_list.serialize_json(
-                value["partition_columns"]
-            )
-        )
-    if "sort_columns" in value:
-        import capo_finspace_data.types.sort_column_list
-
-        out["sortColumns"] = capo_finspace_data.types.sort_column_list.serialize_json(
-            value["sort_columns"]
-        )
-    if "status" in value:
-        import capo_finspace_data.types.data_view_status
-
-        out["status"] = capo_finspace_data.types.data_view_status.serialize_json(
-            value["status"]
-        )
-    if "error_info" in value:
-        import capo_finspace_data.types.data_view_error_info
-
-        out["errorInfo"] = capo_finspace_data.types.data_view_error_info.serialize_json(
-            value["error_info"]
-        )
-    if "destination_type_properties" in value:
-        import capo_finspace_data.types.data_view_destination_type_params
-
-        out["destinationTypeProperties"] = (
-            capo_finspace_data.types.data_view_destination_type_params.serialize_json(
-                value["destination_type_properties"]
-            )
-        )
-    out["autoUpdate"] = value.get("auto_update", False)
-    out["createTime"] = value.get("create_time", 0)
-    out["lastModifiedTime"] = value.get("last_modified_time", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> DataViewSummary:
     out: DataViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("dataViewId") is not None:

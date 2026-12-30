@@ -34,20 +34,3 @@ def serialize_json(value: UpdateMacieSessionRequest) -> dict:
 
         out["status"] = capo_macie2.types.macie_status.serialize_json(value["status"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMacieSessionRequest:
-    out: UpdateMacieSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("findingPublishingFrequency") is not None:
-        import capo_macie2.types.finding_publishing_frequency
-
-        out["finding_publishing_frequency"] = (
-            capo_macie2.types.finding_publishing_frequency.deserialize_json(
-                data["findingPublishingFrequency"]
-            )
-        )
-    if data.get("status") is not None:
-        import capo_macie2.types.macie_status
-
-        out["status"] = capo_macie2.types.macie_status.deserialize_json(data["status"])
-    return out

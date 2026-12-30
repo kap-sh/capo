@@ -25,16 +25,3 @@ def serialize_aws_json_1_0(
     if "group" in value:
         out["group"] = value["group"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> BatchUpdateBillScenarioCommitmentModificationEntry:
-    out: BatchUpdateBillScenarioCommitmentModificationEntry = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("group") is not None:
-        out["group"] = data["group"]
-    return out

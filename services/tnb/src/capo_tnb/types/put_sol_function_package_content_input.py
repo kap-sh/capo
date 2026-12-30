@@ -28,21 +28,6 @@ def serialize_json(value: PutSolFunctionPackageContentInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutSolFunctionPackageContentInput:
-    out: PutSolFunctionPackageContentInput = {}  # type: ignore[typeddict-item]
-    if data.get("vnfPkgId") is not None:
-        out["vnf_pkg_id"] = data["vnfPkgId"]
-    else:
-        out["vnf_pkg_id"] = ""
-    if data.get("file") is not None:
-        import capo_tnb.types.sensitive_blob
-
-        out["file"] = capo_tnb.types.sensitive_blob.deserialize_json(data["file"])
-    else:
-        out["file"] = b""
-    return out
-
-
 def redact_sensitive(value: PutSolFunctionPackageContentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file" in value:

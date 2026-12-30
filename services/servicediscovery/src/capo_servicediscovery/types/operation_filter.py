@@ -47,43 +47,6 @@ def serialize_aws_json_1_1(value: OperationFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OperationFilter:
-    out: OperationFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_servicediscovery.types.operation_filter_name
-
-        out["name"] = (
-            capo_servicediscovery.types.operation_filter_name.deserialize_aws_json_1_1(
-                data["Name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_servicediscovery.types.operation_filter_name.OperationFilterName", ""
-        )
-    if data.get("Values") is not None:
-        import capo_servicediscovery.types.filter_values
-
-        out["values"] = (
-            capo_servicediscovery.types.filter_values.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    if data.get("Condition") is not None:
-        import capo_servicediscovery.types.filter_condition
-
-        out["condition"] = (
-            capo_servicediscovery.types.filter_condition.deserialize_aws_json_1_1(
-                data["Condition"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: OperationFilter) -> dict:
     out: dict = {}
@@ -102,40 +65,5 @@ def serialize_cbor(value: OperationFilter) -> dict:
 
         out["Condition"] = capo_servicediscovery.types.filter_condition.serialize_cbor(
             value["condition"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> OperationFilter:
-    out: OperationFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_servicediscovery.types.operation_filter_name
-
-        out["name"] = (
-            capo_servicediscovery.types.operation_filter_name.deserialize_cbor(
-                data["Name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_servicediscovery.types.operation_filter_name.OperationFilterName", ""
-        )
-    if data.get("Values") is not None:
-        import capo_servicediscovery.types.filter_values
-
-        out["values"] = capo_servicediscovery.types.filter_values.deserialize_cbor(
-            data["Values"]
-        )
-    else:
-        out["values"] = []
-    if data.get("Condition") is not None:
-        import capo_servicediscovery.types.filter_condition
-
-        out["condition"] = (
-            capo_servicediscovery.types.filter_condition.deserialize_cbor(
-                data["Condition"]
-            )
         )
     return out

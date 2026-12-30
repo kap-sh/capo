@@ -50,63 +50,6 @@ class DescribeNodeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeNodeSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "channel_placement_groups" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["channelPlacementGroups"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
-                value["channel_placement_groups"]
-            )
-        )
-    if "cluster_id" in value:
-        out["clusterId"] = value["cluster_id"]
-    if "connection_state" in value:
-        import capo_medialive.types.node_connection_state
-
-        out["connectionState"] = (
-            capo_medialive.types.node_connection_state.serialize_json(
-                value["connection_state"]
-            )
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "instance_arn" in value:
-        out["instanceArn"] = value["instance_arn"]
-    if "managed_instance_id" in value:
-        out["managedInstanceId"] = value["managed_instance_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "node_interface_mappings" in value:
-        import capo_medialive.types.__list_of_node_interface_mapping
-
-        out["nodeInterfaceMappings"] = (
-            capo_medialive.types.__list_of_node_interface_mapping.serialize_json(
-                value["node_interface_mappings"]
-            )
-        )
-    if "role" in value:
-        import capo_medialive.types.node_role
-
-        out["role"] = capo_medialive.types.node_role.serialize_json(value["role"])
-    if "state" in value:
-        import capo_medialive.types.node_state
-
-        out["state"] = capo_medialive.types.node_state.serialize_json(value["state"])
-    if "sdi_source_mappings" in value:
-        import capo_medialive.types.sdi_source_mappings
-
-        out["sdiSourceMappings"] = (
-            capo_medialive.types.sdi_source_mappings.serialize_json(
-                value["sdi_source_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeNodeSummary:
     out: DescribeNodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

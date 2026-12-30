@@ -25,20 +25,3 @@ def serialize_json(value: UpdateMountTargetRequest) -> dict:
         value["security_groups"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMountTargetRequest:
-    out: UpdateMountTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("mountTargetId") is not None:
-        out["mount_target_id"] = data["mountTargetId"]
-    else:
-        out["mount_target_id"] = ""
-    if data.get("securityGroups") is not None:
-        import capo_s3files.types.security_groups
-
-        out["security_groups"] = capo_s3files.types.security_groups.deserialize_json(
-            data["securityGroups"]
-        )
-    else:
-        out["security_groups"] = []
-    return out

@@ -46,47 +46,6 @@ class DatasetProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetProperties) -> dict:
-    out: dict = {}
-    if "dataset_arn" in value:
-        out["DatasetArn"] = value["dataset_arn"]
-    if "dataset_name" in value:
-        out["DatasetName"] = value["dataset_name"]
-    if "dataset_type" in value:
-        import capo_comprehend.types.dataset_type
-
-        out["DatasetType"] = capo_comprehend.types.dataset_type.serialize_aws_json_1_1(
-            value["dataset_type"]
-        )
-    if "dataset_s3_uri" in value:
-        out["DatasetS3Uri"] = value["dataset_s3_uri"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_comprehend.types.dataset_status
-
-        out["Status"] = capo_comprehend.types.dataset_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "number_of_documents" in value:
-        out["NumberOfDocuments"] = value["number_of_documents"]
-    if "creation_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["CreationTime"] = capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "end_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["EndTime"] = capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetProperties:
     out: DatasetProperties = {}  # type: ignore[typeddict-item]
     if data.get("DatasetArn") is not None:
@@ -131,47 +90,6 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetProperties) -> dict:
-    out: dict = {}
-    if "dataset_arn" in value:
-        out["DatasetArn"] = value["dataset_arn"]
-    if "dataset_name" in value:
-        out["DatasetName"] = value["dataset_name"]
-    if "dataset_type" in value:
-        import capo_comprehend.types.dataset_type
-
-        out["DatasetType"] = capo_comprehend.types.dataset_type.serialize_cbor(
-            value["dataset_type"]
-        )
-    if "dataset_s3_uri" in value:
-        out["DatasetS3Uri"] = value["dataset_s3_uri"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_comprehend.types.dataset_status
-
-        out["Status"] = capo_comprehend.types.dataset_status.serialize_cbor(
-            value["status"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "number_of_documents" in value:
-        out["NumberOfDocuments"] = value["number_of_documents"]
-    if "creation_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["CreationTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "end_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["EndTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DatasetProperties:
     out: DatasetProperties = {}  # type: ignore[typeddict-item]
     if data.get("DatasetArn") is not None:

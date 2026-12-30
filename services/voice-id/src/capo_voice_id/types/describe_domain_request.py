@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DescribeDomainRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeDomainRequest:
-    out: DescribeDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    else:
-        out["domain_id"] = ""
-    return out

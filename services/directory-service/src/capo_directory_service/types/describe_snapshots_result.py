@@ -17,21 +17,6 @@ class DescribeSnapshotsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSnapshotsResult) -> dict:
-    out: dict = {}
-    if "snapshots" in value:
-        import capo_directory_service.types.snapshots
-
-        out["Snapshots"] = (
-            capo_directory_service.types.snapshots.serialize_aws_json_1_1(
-                value["snapshots"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotsResult:
     out: DescribeSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("Snapshots") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeSnapshotsResult) -> dict:
-    out: dict = {}
-    if "snapshots" in value:
-        import capo_directory_service.types.snapshots
-
-        out["Snapshots"] = capo_directory_service.types.snapshots.serialize_cbor(
-            value["snapshots"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeSnapshotsResult:
     out: DescribeSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("Snapshots") is not None:

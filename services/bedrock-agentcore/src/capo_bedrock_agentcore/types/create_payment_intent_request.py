@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.capture_strategy
     import capo_bedrock_agentcore.types.client_token
@@ -60,45 +58,4 @@ def serialize_json(value: CreatePaymentIntentRequest) -> dict:
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreatePaymentIntentRequest:
-    out: CreatePaymentIntentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerArn") is not None:
-        out["payment_manager_arn"] = data["paymentManagerArn"]
-    else:
-        out["payment_manager_arn"] = ""
-    if data.get("paymentConnectorId") is not None:
-        out["payment_connector_id"] = data["paymentConnectorId"]
-    else:
-        out["payment_connector_id"] = ""
-    if data.get("checkoutDetails") is not None:
-        import capo_bedrock_agentcore.types.payment_intent_checkout_details
-
-        out["checkout_details"] = (
-            capo_bedrock_agentcore.types.payment_intent_checkout_details.deserialize_json(
-                data["checkoutDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreatePaymentIntentRequest.checkout_details required"
-        )
-    if data.get("captureStrategy") is not None:
-        import capo_bedrock_agentcore.types.capture_strategy
-
-        out["capture_strategy"] = (
-            capo_bedrock_agentcore.types.capture_strategy.deserialize_json(
-                data["captureStrategy"]
-            )
-        )
-    else:
-        import typing
-
-        out["capture_strategy"] = typing.cast(
-            "capo_bedrock_agentcore.types.capture_strategy.CaptureStrategy", ""
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

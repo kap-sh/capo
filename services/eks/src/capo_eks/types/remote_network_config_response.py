@@ -21,27 +21,6 @@ class RemoteNetworkConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteNetworkConfigResponse) -> dict:
-    out: dict = {}
-    if "remote_node_networks" in value:
-        import capo_eks.types.remote_node_network_list
-
-        out["remoteNodeNetworks"] = (
-            capo_eks.types.remote_node_network_list.serialize_json(
-                value["remote_node_networks"]
-            )
-        )
-    if "remote_pod_networks" in value:
-        import capo_eks.types.remote_pod_network_list
-
-        out["remotePodNetworks"] = (
-            capo_eks.types.remote_pod_network_list.serialize_json(
-                value["remote_pod_networks"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemoteNetworkConfigResponse:
     out: RemoteNetworkConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("remoteNodeNetworks") is not None:

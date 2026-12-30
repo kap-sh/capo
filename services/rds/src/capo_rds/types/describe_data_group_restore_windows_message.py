@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.data_group_identifier
     import capo_rds.types.db_cluster_automated_backups_arn
@@ -59,29 +57,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeDataGroupRestoreWindowsMessage:
-    out: DescribeDataGroupRestoreWindowsMessage = {}  # type: ignore[typeddict-item]
-    child_data_group_identifier = el.find("DataGroupIdentifier")
-    if child_data_group_identifier is not None:
-        out["data_group_identifier"] = str(child_data_group_identifier.text or "")
-    child_db_cluster_automated_backups_arn = el.find("DBClusterAutomatedBackupsArn")
-    if child_db_cluster_automated_backups_arn is not None:
-        out["db_cluster_automated_backups_arn"] = str(
-            child_db_cluster_automated_backups_arn.text or ""
-        )
-    child_restore_to_time = el.find("RestoreToTime")
-    if child_restore_to_time is not None:
-        import capo_rds.types.t_stamp
-
-        out["restore_to_time"] = capo_rds.types.t_stamp.deserialize_query(
-            child_restore_to_time
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

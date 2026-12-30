@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot.types.topic_rule_destination_configuration
 
@@ -25,21 +23,4 @@ def serialize_json(value: CreateTopicRuleDestinationRequest) -> dict:
             value["destination_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateTopicRuleDestinationRequest:
-    out: CreateTopicRuleDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("destinationConfiguration") is not None:
-        import capo_iot.types.topic_rule_destination_configuration
-
-        out["destination_configuration"] = (
-            capo_iot.types.topic_rule_destination_configuration.deserialize_json(
-                data["destinationConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateTopicRuleDestinationRequest.destination_configuration required"
-        )
     return out

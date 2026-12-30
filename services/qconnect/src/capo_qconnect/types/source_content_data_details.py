@@ -28,27 +28,6 @@ class SourceContentDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceContentDataDetails) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["type"] = value["type"]
-    import capo_qconnect.types.text_data
-
-    out["textData"] = capo_qconnect.types.text_data.serialize_json(value["text_data"])
-    import capo_qconnect.types.ranking_data
-
-    out["rankingData"] = capo_qconnect.types.ranking_data.serialize_json(
-        value["ranking_data"]
-    )
-    if "citation_span" in value:
-        import capo_qconnect.types.citation_span
-
-        out["citationSpan"] = capo_qconnect.types.citation_span.serialize_json(
-            value["citation_span"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SourceContentDataDetails:
     out: SourceContentDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

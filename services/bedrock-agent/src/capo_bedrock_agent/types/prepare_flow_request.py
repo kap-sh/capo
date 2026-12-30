@@ -17,12 +17,3 @@ class PrepareFlowRequest(TypedDict, closed=True):
 def serialize_json(value: PrepareFlowRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> PrepareFlowRequest:
-    out: PrepareFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowIdentifier") is not None:
-        out["flow_identifier"] = data["flowIdentifier"]
-    else:
-        out["flow_identifier"] = ""
-    return out

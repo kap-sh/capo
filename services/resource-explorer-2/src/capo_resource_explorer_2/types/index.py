@@ -18,17 +18,6 @@ class Index(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Index) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> Index:
     out: Index = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

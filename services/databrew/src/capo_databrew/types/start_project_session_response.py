@@ -19,14 +19,6 @@ class StartProjectSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartProjectSessionResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "client_session_id" in value:
-        out["ClientSessionId"] = value["client_session_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartProjectSessionResponse:
     out: StartProjectSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

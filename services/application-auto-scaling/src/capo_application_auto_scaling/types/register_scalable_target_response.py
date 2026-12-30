@@ -16,13 +16,6 @@ class RegisterScalableTargetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterScalableTargetResponse) -> dict:
-    out: dict = {}
-    if "scalable_target_arn" in value:
-        out["ScalableTargetARN"] = value["scalable_target_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegisterScalableTargetResponse:
     out: RegisterScalableTargetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScalableTargetARN") is not None:

@@ -20,18 +20,6 @@ class SharePointConnectionDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SharePointConnectionDetails) -> dict:
-    out: dict = {}
-    out["tenantId"] = value["tenant_id"]
-    if "site_url" in value:
-        out["siteUrl"] = value["site_url"]
-    if "sites" in value:
-        import capo_assurance.types.site_url_list
-
-        out["sites"] = capo_assurance.types.site_url_list.serialize_cbor(value["sites"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> SharePointConnectionDetails:
     out: SharePointConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("tenantId") is not None:

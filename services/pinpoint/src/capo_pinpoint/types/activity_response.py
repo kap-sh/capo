@@ -42,43 +42,6 @@ class ActivityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActivityResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "campaign_id" in value:
-        out["CampaignId"] = value["campaign_id"]
-    if "end" in value:
-        out["End"] = value["end"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "result" in value:
-        out["Result"] = value["result"]
-    if "scheduled_start" in value:
-        out["ScheduledStart"] = value["scheduled_start"]
-    if "start" in value:
-        out["Start"] = value["start"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "successful_endpoint_count" in value:
-        out["SuccessfulEndpointCount"] = value["successful_endpoint_count"]
-    if "timezones_completed_count" in value:
-        out["TimezonesCompletedCount"] = value["timezones_completed_count"]
-    if "timezones_total_count" in value:
-        out["TimezonesTotalCount"] = value["timezones_total_count"]
-    if "total_endpoint_count" in value:
-        out["TotalEndpointCount"] = value["total_endpoint_count"]
-    if "treatment_id" in value:
-        out["TreatmentId"] = value["treatment_id"]
-    if "execution_metrics" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["ExecutionMetrics"] = capo_pinpoint.types.map_of__string.serialize_json(
-            value["execution_metrics"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ActivityResponse:
     out: ActivityResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

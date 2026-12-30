@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: TaskStatuses) -> list:
             capo_partnercentral_selling.types.task_status.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> TaskStatuses:
-    import capo_partnercentral_selling.types.task_status
-
-    out: TaskStatuses = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_selling.types.task_status.deserialize_aws_json_1_0(item)
-        )
-    return out

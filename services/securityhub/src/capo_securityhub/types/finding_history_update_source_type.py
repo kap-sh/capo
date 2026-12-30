@@ -9,9 +9,5 @@ FindingHistoryUpdateSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingHistoryUpdateSourceType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FindingHistoryUpdateSourceType:
     return cast(FindingHistoryUpdateSourceType, data)

@@ -17,15 +17,6 @@ class CreateGrantResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGrantResponse) -> dict:
-    out: dict = {}
-    if "grant_token" in value:
-        out["GrantToken"] = value["grant_token"]
-    if "grant_id" in value:
-        out["GrantId"] = value["grant_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateGrantResponse:
     out: CreateGrantResponse = {}  # type: ignore[typeddict-item]
     if data.get("GrantToken") is not None:

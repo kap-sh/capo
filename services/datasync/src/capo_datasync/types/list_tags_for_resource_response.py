@@ -17,19 +17,6 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForResourceResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_datasync.types.output_tag_list
-
-        out["Tags"] = capo_datasync.types.output_tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTagsForResourceResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_datasync.types.output_tag_list
-
-        out["Tags"] = capo_datasync.types.output_tag_list.serialize_cbor(value["tags"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

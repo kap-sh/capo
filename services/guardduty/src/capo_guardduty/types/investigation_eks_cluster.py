@@ -20,19 +20,6 @@ class InvestigationEksCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationEksCluster) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationEksCluster:
     out: InvestigationEksCluster = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

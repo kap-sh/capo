@@ -24,17 +24,6 @@ class RecommendedCreditPack(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendedCreditPack) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["actionName"] = value["action_name"]
-    out["quantity"] = value["quantity"]
-    import capo_appmonetization.types.price
-
-    out["price"] = capo_appmonetization.types.price.serialize_json(value["price"])
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendedCreditPack:
     out: RecommendedCreditPack = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

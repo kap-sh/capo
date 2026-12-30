@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.deprecated_status
     import capo_cloudformation.types.max_results
@@ -76,53 +74,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxResults", str(value["max_results"])))
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_query(el: Element) -> ListTypesInput:
-    out: ListTypesInput = {}  # type: ignore[typeddict-item]
-    child_visibility = el.find("Visibility")
-    if child_visibility is not None:
-        import capo_cloudformation.types.visibility
-
-        out["visibility"] = capo_cloudformation.types.visibility.deserialize_query(
-            child_visibility
-        )
-    child_provisioning_type = el.find("ProvisioningType")
-    if child_provisioning_type is not None:
-        import capo_cloudformation.types.provisioning_type
-
-        out["provisioning_type"] = (
-            capo_cloudformation.types.provisioning_type.deserialize_query(
-                child_provisioning_type
-            )
-        )
-    child_deprecated_status = el.find("DeprecatedStatus")
-    if child_deprecated_status is not None:
-        import capo_cloudformation.types.deprecated_status
-
-        out["deprecated_status"] = (
-            capo_cloudformation.types.deprecated_status.deserialize_query(
-                child_deprecated_status
-            )
-        )
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_cloudformation.types.registry_type
-
-        out["type"] = capo_cloudformation.types.registry_type.deserialize_query(
-            child_type
-        )
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_cloudformation.types.type_filters
-
-        out["filters"] = capo_cloudformation.types.type_filters.deserialize_query(
-            child_filters
-        )
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

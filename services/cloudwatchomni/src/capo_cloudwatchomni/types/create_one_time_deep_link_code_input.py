@@ -26,16 +26,3 @@ def serialize_cbor(value: CreateOneTimeDeepLinkCodeInput) -> dict:
     if "redirect_url" in value:
         out["redirectUrl"] = value["redirect_url"]
     return out
-
-
-def deserialize_cbor(data: dict) -> CreateOneTimeDeepLinkCodeInput:
-    out: CreateOneTimeDeepLinkCodeInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("ttlSeconds") is not None:
-        out["ttl_seconds"] = data["ttlSeconds"]
-    if data.get("redirectUrl") is not None:
-        out["redirect_url"] = data["redirectUrl"]
-    return out

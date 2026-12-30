@@ -34,29 +34,6 @@ class FindingTypeDocumentation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingTypeDocumentation) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "severity" in value:
-        out["severity"] = value["severity"]
-    if "feature" in value:
-        out["feature"] = value["feature"]
-    if "full_description" in value:
-        out["fullDescription"] = value["full_description"]
-    if "remediation" in value:
-        out["remediation"] = value["remediation"]
-    if "learn_more_links" in value:
-        import capo_guardduty.types.fetch_learn_more_links
-
-        out["learnMoreLinks"] = (
-            capo_guardduty.types.fetch_learn_more_links.serialize_json(
-                value["learn_more_links"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingTypeDocumentation:
     out: FindingTypeDocumentation = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

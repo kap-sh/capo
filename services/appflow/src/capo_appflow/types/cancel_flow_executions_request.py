@@ -27,18 +27,3 @@ def serialize_json(value: CancelFlowExecutionsRequest) -> dict:
             value["execution_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CancelFlowExecutionsRequest:
-    out: CancelFlowExecutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowName") is not None:
-        out["flow_name"] = data["flowName"]
-    else:
-        out["flow_name"] = ""
-    if data.get("executionIds") is not None:
-        import capo_appflow.types.execution_ids
-
-        out["execution_ids"] = capo_appflow.types.execution_ids.deserialize_json(
-            data["executionIds"]
-        )
-    return out

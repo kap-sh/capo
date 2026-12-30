@@ -20,27 +20,6 @@ class DeleteParametersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteParametersResult) -> dict:
-    out: dict = {}
-    if "deleted_parameters" in value:
-        import capo_ssm.types.parameter_name_list
-
-        out["DeletedParameters"] = (
-            capo_ssm.types.parameter_name_list.serialize_aws_json_1_1(
-                value["deleted_parameters"]
-            )
-        )
-    if "invalid_parameters" in value:
-        import capo_ssm.types.parameter_name_list
-
-        out["InvalidParameters"] = (
-            capo_ssm.types.parameter_name_list.serialize_aws_json_1_1(
-                value["invalid_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteParametersResult:
     out: DeleteParametersResult = {}  # type: ignore[typeddict-item]
     if data.get("DeletedParameters") is not None:

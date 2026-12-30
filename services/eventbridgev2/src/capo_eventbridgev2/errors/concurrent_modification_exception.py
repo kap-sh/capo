@@ -11,13 +11,6 @@ class ConcurrentModificationException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConcurrentModificationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConcurrentModificationException_:
     out: ConcurrentModificationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

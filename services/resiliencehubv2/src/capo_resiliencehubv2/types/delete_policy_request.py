@@ -17,12 +17,3 @@ def serialize_json(value: DeletePolicyRequest) -> dict:
     out: dict = {}
     out["policyArn"] = value["policy_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeletePolicyRequest:
-    out: DeletePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    else:
-        out["policy_arn"] = ""
-    return out

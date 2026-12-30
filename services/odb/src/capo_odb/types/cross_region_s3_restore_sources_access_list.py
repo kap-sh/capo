@@ -11,19 +11,6 @@ CrossRegionS3RestoreSourcesAccessList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CrossRegionS3RestoreSourcesAccessList) -> list:
-    import capo_odb.types.cross_region_s3_restore_sources_access
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_odb.types.cross_region_s3_restore_sources_access.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> CrossRegionS3RestoreSourcesAccessList:
     import capo_odb.types.cross_region_s3_restore_sources_access
 

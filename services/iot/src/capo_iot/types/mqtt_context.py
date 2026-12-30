@@ -31,18 +31,3 @@ def serialize_json(value: MqttContext) -> dict:
     if "client_id" in value:
         out["clientId"] = value["client_id"]
     return out
-
-
-def deserialize_json(data: dict) -> MqttContext:
-    out: MqttContext = {}  # type: ignore[typeddict-item]
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    if data.get("password") is not None:
-        import capo_iot.types.mqtt_password
-
-        out["password"] = capo_iot.types.mqtt_password.deserialize_json(
-            data["password"]
-        )
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    return out

@@ -21,20 +21,6 @@ class DescribeInternetGatewaysResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeInternetGatewaysResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "internet_gateways" in value:
-        import capo_ec2.types.internet_gateway_list
-
-        capo_ec2.types.internet_gateway_list.serialize_ec2_query(
-            value["internet_gateways"], pairs, f"{key_prefix}InternetGatewaySet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeInternetGatewaysResult:
     out: DescribeInternetGatewaysResult = {}  # type: ignore[typeddict-item]
     child_internet_gateways = el.find("internetGatewaySet")

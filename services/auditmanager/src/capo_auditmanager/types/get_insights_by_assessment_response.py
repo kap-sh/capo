@@ -16,17 +16,6 @@ class GetInsightsByAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInsightsByAssessmentResponse) -> dict:
-    out: dict = {}
-    if "insights" in value:
-        import capo_auditmanager.types.insights_by_assessment
-
-        out["insights"] = capo_auditmanager.types.insights_by_assessment.serialize_json(
-            value["insights"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetInsightsByAssessmentResponse:
     out: GetInsightsByAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("insights") is not None:

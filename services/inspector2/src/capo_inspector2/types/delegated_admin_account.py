@@ -19,15 +19,6 @@ class DelegatedAdminAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DelegatedAdminAccount) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> DelegatedAdminAccount:
     out: DelegatedAdminAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

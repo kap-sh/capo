@@ -28,23 +28,6 @@ class AppMonitorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppMonitorSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "created" in value:
-        out["Created"] = value["created"]
-    if "last_modified" in value:
-        out["LastModified"] = value["last_modified"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "platform" in value:
-        out["Platform"] = value["platform"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppMonitorSummary:
     out: AppMonitorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

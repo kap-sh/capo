@@ -28,30 +28,6 @@ class AppSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppSummary) -> dict:
-    out: dict = {}
-    out["AppName"] = value["app_name"]
-    out["AppArn"] = value["app_arn"]
-    if "source_config" in value:
-        import capo_amplifygen3.types.app_source_config
-
-        out["SourceConfig"] = capo_amplifygen3.types.app_source_config.serialize_json(
-            value["source_config"]
-        )
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppSummary:
     out: AppSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:

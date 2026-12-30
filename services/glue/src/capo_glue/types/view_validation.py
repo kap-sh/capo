@@ -31,39 +31,6 @@ class ViewValidation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ViewValidation) -> dict:
-    out: dict = {}
-    if "dialect" in value:
-        import capo_glue.types.view_dialect
-
-        out["Dialect"] = capo_glue.types.view_dialect.serialize_aws_json_1_1(
-            value["dialect"]
-        )
-    if "dialect_version" in value:
-        out["DialectVersion"] = value["dialect_version"]
-    if "view_validation_text" in value:
-        out["ViewValidationText"] = value["view_validation_text"]
-    if "update_time" in value:
-        import capo_glue.types.timestamp
-
-        out["UpdateTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["update_time"]
-        )
-    if "state" in value:
-        import capo_glue.types.resource_state
-
-        out["State"] = capo_glue.types.resource_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "error" in value:
-        import capo_glue.types.error_detail
-
-        out["Error"] = capo_glue.types.error_detail.serialize_aws_json_1_1(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ViewValidation:
     out: ViewValidation = {}  # type: ignore[typeddict-item]
     if data.get("Dialect") is not None:

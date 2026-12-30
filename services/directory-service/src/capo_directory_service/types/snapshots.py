@@ -9,15 +9,6 @@ Snapshots: TypeAlias = list["capo_directory_service.types.snapshot.Snapshot"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Snapshots) -> list:
-    import capo_directory_service.types.snapshot
-
-    out: list = []
-    for item in value:
-        out.append(capo_directory_service.types.snapshot.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> Snapshots:
     import capo_directory_service.types.snapshot
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> Snapshots:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Snapshots) -> list:
-    import capo_directory_service.types.snapshot
-
-    out: list = []
-    for item in value:
-        out.append(capo_directory_service.types.snapshot.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> Snapshots:
     import capo_directory_service.types.snapshot
 

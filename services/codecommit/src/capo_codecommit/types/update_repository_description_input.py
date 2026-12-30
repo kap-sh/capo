@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: UpdateRepositoryDescriptionInput) -> dict:
     if "repository_description" in value:
         out["repositoryDescription"] = value["repository_description"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateRepositoryDescriptionInput:
-    out: UpdateRepositoryDescriptionInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("repositoryDescription") is not None:
-        out["repository_description"] = data["repositoryDescription"]
-    return out

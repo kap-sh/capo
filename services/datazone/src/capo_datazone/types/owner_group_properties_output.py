@@ -9,13 +9,6 @@ class OwnerGroupPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OwnerGroupPropertiesOutput) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> OwnerGroupPropertiesOutput:
     out: OwnerGroupPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:

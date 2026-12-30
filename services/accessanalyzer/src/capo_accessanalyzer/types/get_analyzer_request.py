@@ -17,12 +17,3 @@ class GetAnalyzerRequest(TypedDict, closed=True):
 def serialize_json(value: GetAnalyzerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAnalyzerRequest:
-    out: GetAnalyzerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerName") is not None:
-        out["analyzer_name"] = data["analyzerName"]
-    else:
-        out["analyzer_name"] = ""
-    return out

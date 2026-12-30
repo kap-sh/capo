@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.action_configuration
     import capo_cloudwatch.types.actions_enabled
@@ -113,65 +111,6 @@ def serialize_aws_json_1_0(value: PutCompositeAlarmInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutCompositeAlarmInput:
-    out: PutCompositeAlarmInput = {}  # type: ignore[typeddict-item]
-    if data.get("ActionsEnabled") is not None:
-        out["actions_enabled"] = data["ActionsEnabled"]
-    if data.get("AlarmActions") is not None:
-        import capo_cloudwatch.types.resource_list
-
-        out["alarm_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_aws_json_1_0(
-                data["AlarmActions"]
-            )
-        )
-    if data.get("AlarmDescription") is not None:
-        out["alarm_description"] = data["AlarmDescription"]
-    if data.get("AlarmName") is not None:
-        out["alarm_name"] = data["AlarmName"]
-    if data.get("AlarmRule") is not None:
-        out["alarm_rule"] = data["AlarmRule"]
-    if data.get("InsufficientDataActions") is not None:
-        import capo_cloudwatch.types.resource_list
-
-        out["insufficient_data_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_aws_json_1_0(
-                data["InsufficientDataActions"]
-            )
-        )
-    if data.get("OKActions") is not None:
-        import capo_cloudwatch.types.resource_list
-
-        out["ok_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_aws_json_1_0(
-                data["OKActions"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("ActionsSuppressor") is not None:
-        out["actions_suppressor"] = data["ActionsSuppressor"]
-    if data.get("ActionsSuppressorWaitPeriod") is not None:
-        out["actions_suppressor_wait_period"] = data["ActionsSuppressorWaitPeriod"]
-    if data.get("ActionsSuppressorExtensionPeriod") is not None:
-        out["actions_suppressor_extension_period"] = data[
-            "ActionsSuppressorExtensionPeriod"
-        ]
-    if data.get("ActionConfiguration") is not None:
-        import capo_cloudwatch.types.action_configuration
-
-        out["action_configuration"] = (
-            capo_cloudwatch.types.action_configuration.deserialize_aws_json_1_0(
-                data["ActionConfiguration"]
-            )
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: PutCompositeAlarmInput, pairs: list[tuple[str, str]], prefix: str
@@ -242,75 +181,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PutCompositeAlarmInput:
-    out: PutCompositeAlarmInput = {}  # type: ignore[typeddict-item]
-    child_actions_enabled = el.find("ActionsEnabled")
-    if child_actions_enabled is not None:
-        out["actions_enabled"] = (child_actions_enabled.text or "").lower() == "true"
-    child_alarm_actions = el.find("AlarmActions")
-    if child_alarm_actions is not None:
-        import capo_cloudwatch.types.resource_list
-
-        out["alarm_actions"] = capo_cloudwatch.types.resource_list.deserialize_query(
-            child_alarm_actions
-        )
-    child_alarm_description = el.find("AlarmDescription")
-    if child_alarm_description is not None:
-        out["alarm_description"] = str(child_alarm_description.text or "")
-    child_alarm_name = el.find("AlarmName")
-    if child_alarm_name is not None:
-        out["alarm_name"] = str(child_alarm_name.text or "")
-    child_alarm_rule = el.find("AlarmRule")
-    if child_alarm_rule is not None:
-        out["alarm_rule"] = str(child_alarm_rule.text or "")
-    child_insufficient_data_actions = el.find("InsufficientDataActions")
-    if child_insufficient_data_actions is not None:
-        import capo_cloudwatch.types.resource_list
-
-        out["insufficient_data_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_query(
-                child_insufficient_data_actions
-            )
-        )
-    child_ok_actions = el.find("OKActions")
-    if child_ok_actions is not None:
-        import capo_cloudwatch.types.resource_list
-
-        out["ok_actions"] = capo_cloudwatch.types.resource_list.deserialize_query(
-            child_ok_actions
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_query(child_tags)
-    child_actions_suppressor = el.find("ActionsSuppressor")
-    if child_actions_suppressor is not None:
-        out["actions_suppressor"] = str(child_actions_suppressor.text or "")
-    child_actions_suppressor_wait_period = el.find("ActionsSuppressorWaitPeriod")
-    if child_actions_suppressor_wait_period is not None:
-        out["actions_suppressor_wait_period"] = int(
-            child_actions_suppressor_wait_period.text or ""
-        )
-    child_actions_suppressor_extension_period = el.find(
-        "ActionsSuppressorExtensionPeriod"
-    )
-    if child_actions_suppressor_extension_period is not None:
-        out["actions_suppressor_extension_period"] = int(
-            child_actions_suppressor_extension_period.text or ""
-        )
-    child_action_configuration = el.find("ActionConfiguration")
-    if child_action_configuration is not None:
-        import capo_cloudwatch.types.action_configuration
-
-        out["action_configuration"] = (
-            capo_cloudwatch.types.action_configuration.deserialize_query(
-                child_action_configuration
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutCompositeAlarmInput) -> dict:
     out: dict = {}
@@ -360,59 +230,6 @@ def serialize_cbor(value: PutCompositeAlarmInput) -> dict:
         out["ActionConfiguration"] = (
             capo_cloudwatch.types.action_configuration.serialize_cbor(
                 value["action_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutCompositeAlarmInput:
-    out: PutCompositeAlarmInput = {}  # type: ignore[typeddict-item]
-    if data.get("ActionsEnabled") is not None:
-        out["actions_enabled"] = data["ActionsEnabled"]
-    if data.get("AlarmActions") is not None:
-        import capo_cloudwatch.types.resource_list
-
-        out["alarm_actions"] = capo_cloudwatch.types.resource_list.deserialize_cbor(
-            data["AlarmActions"]
-        )
-    if data.get("AlarmDescription") is not None:
-        out["alarm_description"] = data["AlarmDescription"]
-    if data.get("AlarmName") is not None:
-        out["alarm_name"] = data["AlarmName"]
-    if data.get("AlarmRule") is not None:
-        out["alarm_rule"] = data["AlarmRule"]
-    if data.get("InsufficientDataActions") is not None:
-        import capo_cloudwatch.types.resource_list
-
-        out["insufficient_data_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_cbor(
-                data["InsufficientDataActions"]
-            )
-        )
-    if data.get("OKActions") is not None:
-        import capo_cloudwatch.types.resource_list
-
-        out["ok_actions"] = capo_cloudwatch.types.resource_list.deserialize_cbor(
-            data["OKActions"]
-        )
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("ActionsSuppressor") is not None:
-        out["actions_suppressor"] = data["ActionsSuppressor"]
-    if data.get("ActionsSuppressorWaitPeriod") is not None:
-        out["actions_suppressor_wait_period"] = data["ActionsSuppressorWaitPeriod"]
-    if data.get("ActionsSuppressorExtensionPeriod") is not None:
-        out["actions_suppressor_extension_period"] = data[
-            "ActionsSuppressorExtensionPeriod"
-        ]
-    if data.get("ActionConfiguration") is not None:
-        import capo_cloudwatch.types.action_configuration
-
-        out["action_configuration"] = (
-            capo_cloudwatch.types.action_configuration.deserialize_cbor(
-                data["ActionConfiguration"]
             )
         )
     return out

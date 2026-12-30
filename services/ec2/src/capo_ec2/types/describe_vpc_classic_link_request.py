@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.filter_list
@@ -40,23 +38,3 @@ def serialize_ec2_query(
         capo_ec2.types.filter_list.serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeVpcClassicLinkRequest:
-    out: DescribeVpcClassicLinkRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_vpc_ids = el.find("VpcId")
-    if child_vpc_ids is not None:
-        import capo_ec2.types.vpc_classic_link_id_list
-
-        out["vpc_ids"] = capo_ec2.types.vpc_classic_link_id_list.deserialize_ec2_query(
-            child_vpc_ids
-        )
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    return out

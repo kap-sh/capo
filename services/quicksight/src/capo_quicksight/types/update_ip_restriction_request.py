@@ -61,38 +61,3 @@ def serialize_json(value: UpdateIpRestrictionRequest) -> dict:
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIpRestrictionRequest:
-    out: UpdateIpRestrictionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("IpRestrictionRuleMap") is not None:
-        import capo_quicksight.types.ip_restriction_rule_map
-
-        out["ip_restriction_rule_map"] = (
-            capo_quicksight.types.ip_restriction_rule_map.deserialize_json(
-                data["IpRestrictionRuleMap"]
-            )
-        )
-    if data.get("VpcIdRestrictionRuleMap") is not None:
-        import capo_quicksight.types.vpc_id_restriction_rule_map
-
-        out["vpc_id_restriction_rule_map"] = (
-            capo_quicksight.types.vpc_id_restriction_rule_map.deserialize_json(
-                data["VpcIdRestrictionRuleMap"]
-            )
-        )
-    if data.get("VpcEndpointIdRestrictionRuleMap") is not None:
-        import capo_quicksight.types.vpc_endpoint_id_restriction_rule_map
-
-        out["vpc_endpoint_id_restriction_rule_map"] = (
-            capo_quicksight.types.vpc_endpoint_id_restriction_rule_map.deserialize_json(
-                data["VpcEndpointIdRestrictionRuleMap"]
-            )
-        )
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    return out

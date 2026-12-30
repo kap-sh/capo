@@ -31,25 +31,6 @@ class CreateWorkflowVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowVersionResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "workflow_id" in value:
-        out["workflowId"] = value["workflow_id"]
-    if "version_name" in value:
-        out["versionName"] = value["version_name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "tags" in value:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    if "uuid" in value:
-        out["uuid"] = value["uuid"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWorkflowVersionResponse:
     out: CreateWorkflowVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

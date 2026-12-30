@@ -13,12 +13,3 @@ def serialize_aws_json_1_1(value: GetResourcePolicyRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetResourcePolicyRequest:
-    out: GetResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    return out

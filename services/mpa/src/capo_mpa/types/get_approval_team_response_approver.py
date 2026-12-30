@@ -41,49 +41,6 @@ class GetApprovalTeamResponseApprover(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApprovalTeamResponseApprover) -> dict:
-    out: dict = {}
-    if "approver_id" in value:
-        out["ApproverId"] = value["approver_id"]
-    if "response_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["ResponseTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["response_time"]
-        )
-    if "primary_identity_id" in value:
-        out["PrimaryIdentityId"] = value["primary_identity_id"]
-    if "primary_identity_source_arn" in value:
-        out["PrimaryIdentitySourceArn"] = value["primary_identity_source_arn"]
-    if "primary_identity_status" in value:
-        import capo_mpa.types.identity_status
-
-        out["PrimaryIdentityStatus"] = capo_mpa.types.identity_status.serialize_json(
-            value["primary_identity_status"]
-        )
-    if "last_activity" in value:
-        import capo_mpa.types.approver_last_activity
-
-        out["LastActivity"] = capo_mpa.types.approver_last_activity.serialize_json(
-            value["last_activity"]
-        )
-    if "last_activity_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["LastActivityTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["last_activity_time"]
-        )
-    if "pending_baseline_session_arn" in value:
-        out["PendingBaselineSessionArn"] = value["pending_baseline_session_arn"]
-    if "mfa_methods" in value:
-        import capo_mpa.types.mfa_methods
-
-        out["MfaMethods"] = capo_mpa.types.mfa_methods.serialize_json(
-            value["mfa_methods"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetApprovalTeamResponseApprover:
     out: GetApprovalTeamResponseApprover = {}  # type: ignore[typeddict-item]
     if data.get("ApproverId") is not None:

@@ -20,16 +20,3 @@ class GetUpdateRequest(TypedDict, closed=True):
 def serialize_json(value: GetUpdateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetUpdateRequest:
-    out: GetUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("updateId") is not None:
-        out["update_id"] = data["updateId"]
-    else:
-        out["update_id"] = ""
-    return out

@@ -42,32 +42,3 @@ def serialize_aws_json_1_1(value: GetFlagRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetFlagRequest:
-    out: GetFlagRequest = {}  # type: ignore[typeddict-item]
-    if data.get("application") is not None:
-        out["application"] = data["application"]
-    else:
-        out["application"] = ""
-    if data.get("environment") is not None:
-        out["environment"] = data["environment"]
-    else:
-        out["environment"] = ""
-    if data.get("configuration") is not None:
-        out["configuration"] = data["configuration"]
-    else:
-        out["configuration"] = ""
-    if data.get("flag") is not None:
-        out["flag"] = data["flag"]
-    else:
-        out["flag"] = ""
-    if data.get("context") is not None:
-        import capo_appconfigcloudextension.types.request_context
-
-        out["context"] = (
-            capo_appconfigcloudextension.types.request_context.deserialize_aws_json_1_1(
-                data["context"]
-            )
-        )
-    return out

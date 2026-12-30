@@ -17,25 +17,6 @@ class BatchGetProductOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetProductOutput) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.batch_get_product_result_list
-
-    out["products"] = (
-        capo_marketplace_discovery.types.batch_get_product_result_list.serialize_json(
-            value["products"]
-        )
-    )
-    import capo_marketplace_discovery.types.batch_get_error_list
-
-    out["errors"] = (
-        capo_marketplace_discovery.types.batch_get_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetProductOutput:
     out: BatchGetProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("products") is not None:

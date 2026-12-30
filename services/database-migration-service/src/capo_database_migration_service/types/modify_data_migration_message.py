@@ -92,49 +92,6 @@ def serialize_aws_json_1_1(value: ModifyDataMigrationMessage) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModifyDataMigrationMessage:
-    out: ModifyDataMigrationMessage = {}  # type: ignore[typeddict-item]
-    if data.get("DataMigrationIdentifier") is not None:
-        out["data_migration_identifier"] = data["DataMigrationIdentifier"]
-    else:
-        out["data_migration_identifier"] = ""
-    if data.get("DataMigrationName") is not None:
-        out["data_migration_name"] = data["DataMigrationName"]
-    if data.get("EnableCloudwatchLogs") is not None:
-        out["enable_cloudwatch_logs"] = data["EnableCloudwatchLogs"]
-    if data.get("ServiceAccessRoleArn") is not None:
-        out["service_access_role_arn"] = data["ServiceAccessRoleArn"]
-    if data.get("DataMigrationType") is not None:
-        import capo_database_migration_service.types.migration_type_value
-
-        out["data_migration_type"] = (
-            capo_database_migration_service.types.migration_type_value.deserialize_aws_json_1_1(
-                data["DataMigrationType"]
-            )
-        )
-    if data.get("SourceDataSettings") is not None:
-        import capo_database_migration_service.types.source_data_settings
-
-        out["source_data_settings"] = (
-            capo_database_migration_service.types.source_data_settings.deserialize_aws_json_1_1(
-                data["SourceDataSettings"]
-            )
-        )
-    if data.get("TargetDataSettings") is not None:
-        import capo_database_migration_service.types.target_data_settings
-
-        out["target_data_settings"] = (
-            capo_database_migration_service.types.target_data_settings.deserialize_aws_json_1_1(
-                data["TargetDataSettings"]
-            )
-        )
-    if data.get("NumberOfJobs") is not None:
-        out["number_of_jobs"] = data["NumberOfJobs"]
-    if data.get("SelectionRules") is not None:
-        out["selection_rules"] = data["SelectionRules"]
-    return out
-
-
 def redact_sensitive(value: ModifyDataMigrationMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "selection_rules" in value:

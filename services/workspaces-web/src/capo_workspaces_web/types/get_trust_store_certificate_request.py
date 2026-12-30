@@ -20,16 +20,3 @@ class GetTrustStoreCertificateRequest(TypedDict, closed=True):
 def serialize_json(value: GetTrustStoreCertificateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTrustStoreCertificateRequest:
-    out: GetTrustStoreCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("trustStoreArn") is not None:
-        out["trust_store_arn"] = data["trustStoreArn"]
-    else:
-        out["trust_store_arn"] = ""
-    if data.get("thumbprint") is not None:
-        out["thumbprint"] = data["thumbprint"]
-    else:
-        out["thumbprint"] = ""
-    return out

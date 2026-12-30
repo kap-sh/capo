@@ -21,27 +21,6 @@ class IntentClassificationTestResultItemCounts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentClassificationTestResultItemCounts) -> dict:
-    out: dict = {}
-    out["totalResultCount"] = value["total_result_count"]
-    if "speech_transcription_result_counts" in value:
-        import capo_lex_models_v2.types.test_result_match_status_count_map
-
-        out["speechTranscriptionResultCounts"] = (
-            capo_lex_models_v2.types.test_result_match_status_count_map.serialize_json(
-                value["speech_transcription_result_counts"]
-            )
-        )
-    import capo_lex_models_v2.types.test_result_match_status_count_map
-
-    out["intentMatchResultCounts"] = (
-        capo_lex_models_v2.types.test_result_match_status_count_map.serialize_json(
-            value["intent_match_result_counts"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IntentClassificationTestResultItemCounts:
     out: IntentClassificationTestResultItemCounts = {}  # type: ignore[typeddict-item]
     if data.get("totalResultCount") is not None:

@@ -11,17 +11,6 @@ ChoiceImprovementPlans: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChoiceImprovementPlans) -> list:
-    import capo_wellarchitected.types.choice_improvement_plan
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_wellarchitected.types.choice_improvement_plan.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ChoiceImprovementPlans:
     import capo_wellarchitected.types.choice_improvement_plan
 

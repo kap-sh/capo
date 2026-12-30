@@ -19,21 +19,6 @@ class LustreLogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LustreLogConfiguration) -> dict:
-    out: dict = {}
-    if "level" in value:
-        import capo_fsx.types.lustre_access_audit_log_level
-
-        out["Level"] = (
-            capo_fsx.types.lustre_access_audit_log_level.serialize_aws_json_1_1(
-                value["level"]
-            )
-        )
-    if "destination" in value:
-        out["Destination"] = value["destination"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LustreLogConfiguration:
     out: LustreLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Level") is not None:

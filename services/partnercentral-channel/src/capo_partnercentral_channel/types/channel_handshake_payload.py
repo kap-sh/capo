@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_channel.errors import DeserializationError, SerializationError
+from capo_partnercentral_channel.errors import SerializationError
 from capo_partnercentral_channel.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,29 +51,3 @@ def serialize_aws_json_1_0(value: ChannelHandshakePayload) -> dict:
         }
     else:
         raise SerializationError("ChannelHandshakePayload: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> ChannelHandshakePayload:
-    if data.get("startServicePeriodPayload") is not None:
-        import capo_partnercentral_channel.types.start_service_period_payload
-
-        return {
-            "startServicePeriodPayload": capo_partnercentral_channel.types.start_service_period_payload.deserialize_aws_json_1_0(
-                data["startServicePeriodPayload"]
-            )
-        }
-    elif data.get("revokeServicePeriodPayload") is not None:
-        import capo_partnercentral_channel.types.revoke_service_period_payload
-
-        return {
-            "revokeServicePeriodPayload": capo_partnercentral_channel.types.revoke_service_period_payload.deserialize_aws_json_1_0(
-                data["revokeServicePeriodPayload"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ChannelHandshakePayload: no recognized variant key")

@@ -30,19 +30,6 @@ def serialize_aws_json_1_1(value: ListCertificateAuthorityReplicasRequest) -> di
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListCertificateAuthorityReplicasRequest:
-    out: ListCertificateAuthorityReplicasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListCertificateAuthorityReplicasRequest) -> dict:
     out: dict = {}
@@ -51,17 +38,4 @@ def serialize_cbor(value: ListCertificateAuthorityReplicasRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListCertificateAuthorityReplicasRequest:
-    out: ListCertificateAuthorityReplicasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
     return out

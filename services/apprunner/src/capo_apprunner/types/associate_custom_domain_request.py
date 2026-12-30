@@ -29,18 +29,3 @@ def serialize_aws_json_1_0(value: AssociateCustomDomainRequest) -> dict:
     if "enable_www_subdomain" in value:
         out["EnableWWWSubdomain"] = value["enable_www_subdomain"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AssociateCustomDomainRequest:
-    out: AssociateCustomDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceArn") is not None:
-        out["service_arn"] = data["ServiceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("EnableWWWSubdomain") is not None:
-        out["enable_www_subdomain"] = data["EnableWWWSubdomain"]
-    return out

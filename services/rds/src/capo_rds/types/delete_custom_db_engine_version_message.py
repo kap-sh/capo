@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.custom_engine_name
     import capo_rds.types.custom_engine_version
@@ -29,14 +27,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Engine", str(value["engine"])))
     if "engine_version" in value:
         pairs.append((f"{key_prefix}EngineVersion", str(value["engine_version"])))
-
-
-def deserialize_query(el: Element) -> DeleteCustomDBEngineVersionMessage:
-    out: DeleteCustomDBEngineVersionMessage = {}  # type: ignore[typeddict-item]
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_engine_version = el.find("EngineVersion")
-    if child_engine_version is not None:
-        out["engine_version"] = str(child_engine_version.text or "")
-    return out

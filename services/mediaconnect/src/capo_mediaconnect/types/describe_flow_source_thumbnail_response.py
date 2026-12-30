@@ -16,19 +16,6 @@ class DescribeFlowSourceThumbnailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFlowSourceThumbnailResponse) -> dict:
-    out: dict = {}
-    if "thumbnail_details" in value:
-        import capo_mediaconnect.types.thumbnail_details
-
-        out["thumbnailDetails"] = (
-            capo_mediaconnect.types.thumbnail_details.serialize_json(
-                value["thumbnail_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeFlowSourceThumbnailResponse:
     out: DescribeFlowSourceThumbnailResponse = {}  # type: ignore[typeddict-item]
     if data.get("thumbnailDetails") is not None:

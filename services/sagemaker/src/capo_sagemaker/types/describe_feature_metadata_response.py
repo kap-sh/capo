@@ -43,47 +43,6 @@ class DescribeFeatureMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFeatureMetadataResponse) -> dict:
-    out: dict = {}
-    if "feature_group_arn" in value:
-        out["FeatureGroupArn"] = value["feature_group_arn"]
-    if "feature_group_name" in value:
-        out["FeatureGroupName"] = value["feature_group_name"]
-    if "feature_name" in value:
-        out["FeatureName"] = value["feature_name"]
-    if "feature_type" in value:
-        import capo_sagemaker.types.feature_type
-
-        out["FeatureType"] = capo_sagemaker.types.feature_type.serialize_aws_json_1_1(
-            value["feature_type"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "parameters" in value:
-        import capo_sagemaker.types.feature_parameters
-
-        out["Parameters"] = (
-            capo_sagemaker.types.feature_parameters.serialize_aws_json_1_1(
-                value["parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureMetadataResponse:
     out: DescribeFeatureMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupArn") is not None:

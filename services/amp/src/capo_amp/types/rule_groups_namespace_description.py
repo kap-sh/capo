@@ -34,37 +34,6 @@ class RuleGroupsNamespaceDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupsNamespaceDescription) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_amp.types.rule_groups_namespace_status
-
-    out["status"] = capo_amp.types.rule_groups_namespace_status.serialize_json(
-        value["status"]
-    )
-    import capo_amp.types.rule_groups_namespace_data
-
-    out["data"] = capo_amp.types.rule_groups_namespace_data.serialize_json(
-        value["data"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["createdAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["modifiedAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["modified_at"]
-    )
-    if "tags" in value:
-        import capo_amp.types.tag_map
-
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> RuleGroupsNamespaceDescription:
     out: RuleGroupsNamespaceDescription = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -13,12 +13,3 @@ def serialize_aws_json_1_0(value: GetRecommendationRequest) -> dict:
     out: dict = {}
     out["recommendationId"] = value["recommendation_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetRecommendationRequest:
-    out: GetRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recommendationId") is not None:
-        out["recommendation_id"] = data["recommendationId"]
-    else:
-        out["recommendation_id"] = ""
-    return out

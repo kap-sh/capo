@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.filter_list
@@ -61,34 +59,3 @@ def serialize_ec2_query(
                 "true" if value["include_managed_resources"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeVolumesModificationsRequest:
-    out: DescribeVolumesModificationsRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_volume_ids = el.find("VolumeId")
-    if child_volume_ids is not None:
-        import capo_ec2.types.volume_id_string_list
-
-        out["volume_ids"] = capo_ec2.types.volume_id_string_list.deserialize_ec2_query(
-            child_volume_ids
-        )
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_include_managed_resources = el.find("IncludeManagedResources")
-    if child_include_managed_resources is not None:
-        out["include_managed_resources"] = (
-            child_include_managed_resources.text or ""
-        ).lower() == "true"
-    return out

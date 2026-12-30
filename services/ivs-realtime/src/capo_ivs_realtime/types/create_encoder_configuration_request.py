@@ -35,18 +35,3 @@ def serialize_json(value: CreateEncoderConfigurationRequest) -> dict:
 
         out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateEncoderConfigurationRequest:
-    out: CreateEncoderConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("video") is not None:
-        import capo_ivs_realtime.types.video
-
-        out["video"] = capo_ivs_realtime.types.video.deserialize_json(data["video"])
-    if data.get("tags") is not None:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
-    return out

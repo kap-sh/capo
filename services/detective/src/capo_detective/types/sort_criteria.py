@@ -30,18 +30,3 @@ def serialize_json(value: SortCriteria) -> dict:
             value["sort_order"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SortCriteria:
-    out: SortCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("Field") is not None:
-        import capo_detective.types.field
-
-        out["field"] = capo_detective.types.field.deserialize_json(data["Field"])
-    if data.get("SortOrder") is not None:
-        import capo_detective.types.sort_order
-
-        out["sort_order"] = capo_detective.types.sort_order.deserialize_json(
-            data["SortOrder"]
-        )
-    return out

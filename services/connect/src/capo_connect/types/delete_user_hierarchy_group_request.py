@@ -20,16 +20,3 @@ class DeleteUserHierarchyGroupRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteUserHierarchyGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteUserHierarchyGroupRequest:
-    out: DeleteUserHierarchyGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HierarchyGroupId") is not None:
-        out["hierarchy_group_id"] = data["HierarchyGroupId"]
-    else:
-        out["hierarchy_group_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    return out

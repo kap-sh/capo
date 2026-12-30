@@ -19,15 +19,6 @@ class Readiness(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Readiness) -> dict:
-    out: dict = {}
-    if "progress_percentage" in value:
-        out["ProgressPercentage"] = value["progress_percentage"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> Readiness:
     out: Readiness = {}  # type: ignore[typeddict-item]
     if data.get("ProgressPercentage") is not None:

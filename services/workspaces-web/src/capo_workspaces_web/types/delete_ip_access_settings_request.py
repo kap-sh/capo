@@ -17,12 +17,3 @@ class DeleteIpAccessSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteIpAccessSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteIpAccessSettingsRequest:
-    out: DeleteIpAccessSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ipAccessSettingsArn") is not None:
-        out["ip_access_settings_arn"] = data["ipAccessSettingsArn"]
-    else:
-        out["ip_access_settings_arn"] = ""
-    return out

@@ -24,35 +24,6 @@ class ResiliencyScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResiliencyScore) -> dict:
-    out: dict = {}
-    out["score"] = (
-        "NaN"
-        if value.get("score", 0) != value.get("score", 0)
-        else "Infinity"
-        if value.get("score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("score", 0) == float("-inf")
-        else value.get("score", 0)
-    )
-    import capo_resiliencehub.types.disruption_resiliency_score
-
-    out["disruptionScore"] = (
-        capo_resiliencehub.types.disruption_resiliency_score.serialize_json(
-            value["disruption_score"]
-        )
-    )
-    if "component_score" in value:
-        import capo_resiliencehub.types.scoring_component_resiliency_scores
-
-        out["componentScore"] = (
-            capo_resiliencehub.types.scoring_component_resiliency_scores.serialize_json(
-                value["component_score"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResiliencyScore:
     out: ResiliencyScore = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:

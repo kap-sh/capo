@@ -30,22 +30,3 @@ def serialize_json(value: ChatEvent) -> dict:
     if "content" in value:
         out["Content"] = value["content"]
     return out
-
-
-def deserialize_json(data: dict) -> ChatEvent:
-    out: ChatEvent = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_connect.types.chat_event_type
-
-        out["type"] = capo_connect.types.chat_event_type.deserialize_json(data["Type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_connect.types.chat_event_type.ChatEventType", ""
-        )
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    return out

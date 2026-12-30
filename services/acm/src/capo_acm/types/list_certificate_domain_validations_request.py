@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: ListCertificateDomainValidationsRequest) -> di
     if "max_items" in value:
         out["MaxItems"] = value["max_items"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListCertificateDomainValidationsRequest:
-    out: ListCertificateDomainValidationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateArn") is not None:
-        out["certificate_arn"] = data["CertificateArn"]
-    else:
-        out["certificate_arn"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    return out

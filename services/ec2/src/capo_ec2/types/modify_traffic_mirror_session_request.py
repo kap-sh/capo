@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -89,43 +87,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyTrafficMirrorSessionRequest:
-    out: ModifyTrafficMirrorSessionRequest = {}  # type: ignore[typeddict-item]
-    child_traffic_mirror_session_id = el.find("TrafficMirrorSessionId")
-    if child_traffic_mirror_session_id is not None:
-        out["traffic_mirror_session_id"] = str(
-            child_traffic_mirror_session_id.text or ""
-        )
-    child_traffic_mirror_target_id = el.find("TrafficMirrorTargetId")
-    if child_traffic_mirror_target_id is not None:
-        out["traffic_mirror_target_id"] = str(child_traffic_mirror_target_id.text or "")
-    child_traffic_mirror_filter_id = el.find("TrafficMirrorFilterId")
-    if child_traffic_mirror_filter_id is not None:
-        out["traffic_mirror_filter_id"] = str(child_traffic_mirror_filter_id.text or "")
-    child_packet_length = el.find("PacketLength")
-    if child_packet_length is not None:
-        out["packet_length"] = int(child_packet_length.text or "")
-    child_session_number = el.find("SessionNumber")
-    if child_session_number is not None:
-        out["session_number"] = int(child_session_number.text or "")
-    child_virtual_network_id = el.find("VirtualNetworkId")
-    if child_virtual_network_id is not None:
-        out["virtual_network_id"] = int(child_virtual_network_id.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_remove_fields = el.find("RemoveField")
-    if child_remove_fields is not None:
-        import capo_ec2.types.traffic_mirror_session_field_list
-
-        out["remove_fields"] = (
-            capo_ec2.types.traffic_mirror_session_field_list.deserialize_ec2_query(
-                child_remove_fields
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

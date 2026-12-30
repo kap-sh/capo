@@ -38,45 +38,6 @@ class RoomSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoomSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "message_review_handler" in value:
-        import capo_ivschat.types.message_review_handler
-
-        out["messageReviewHandler"] = (
-            capo_ivschat.types.message_review_handler.serialize_json(
-                value["message_review_handler"]
-            )
-        )
-    if "create_time" in value:
-        import capo_ivschat.types.time
-
-        out["createTime"] = capo_ivschat.types.time.serialize_json(value["create_time"])
-    if "update_time" in value:
-        import capo_ivschat.types.time
-
-        out["updateTime"] = capo_ivschat.types.time.serialize_json(value["update_time"])
-    if "tags" in value:
-        import capo_ivschat.types.tags
-
-        out["tags"] = capo_ivschat.types.tags.serialize_json(value["tags"])
-    if "logging_configuration_identifiers" in value:
-        import capo_ivschat.types.logging_configuration_identifier_list
-
-        out["loggingConfigurationIdentifiers"] = (
-            capo_ivschat.types.logging_configuration_identifier_list.serialize_json(
-                value["logging_configuration_identifiers"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RoomSummary:
     out: RoomSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: RestoreSecretRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RestoreSecretRequest:
-    out: RestoreSecretRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemakertrainingsessionruntime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sagemakertrainingsessionruntime.types.model_input
 
@@ -29,23 +27,6 @@ def serialize_json(value: ComputeLogprobsConfig) -> dict:
     )
     if "model_package_arn" in value:
         out["modelPackageArn"] = value["model_package_arn"]
-    return out
-
-
-def deserialize_json(data: dict) -> ComputeLogprobsConfig:
-    out: ComputeLogprobsConfig = {}  # type: ignore[typeddict-item]
-    if data.get("prompt") is not None:
-        import capo_sagemakertrainingsessionruntime.types.model_input
-
-        out["prompt"] = (
-            capo_sagemakertrainingsessionruntime.types.model_input.deserialize_json(
-                data["prompt"]
-            )
-        )
-    else:
-        raise DeserializationError("ComputeLogprobsConfig.prompt required")
-    if data.get("modelPackageArn") is not None:
-        out["model_package_arn"] = data["modelPackageArn"]
     return out
 
 

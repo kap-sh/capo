@@ -49,49 +49,6 @@ class InternalAccessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalAccessDetails) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_accessanalyzer.types.action_list
-
-        out["action"] = capo_accessanalyzer.types.action_list.serialize_json(
-            value["action"]
-        )
-    if "condition" in value:
-        import capo_accessanalyzer.types.condition_key_map
-
-        out["condition"] = capo_accessanalyzer.types.condition_key_map.serialize_json(
-            value["condition"]
-        )
-    if "principal" in value:
-        import capo_accessanalyzer.types.principal_map
-
-        out["principal"] = capo_accessanalyzer.types.principal_map.serialize_json(
-            value["principal"]
-        )
-    if "principal_owner_account" in value:
-        out["principalOwnerAccount"] = value["principal_owner_account"]
-    if "access_type" in value:
-        out["accessType"] = value["access_type"]
-    if "principal_type" in value:
-        out["principalType"] = value["principal_type"]
-    if "sources" in value:
-        import capo_accessanalyzer.types.finding_source_list
-
-        out["sources"] = capo_accessanalyzer.types.finding_source_list.serialize_json(
-            value["sources"]
-        )
-    if "resource_control_policy_restriction" in value:
-        out["resourceControlPolicyRestriction"] = value[
-            "resource_control_policy_restriction"
-        ]
-    if "service_control_policy_restriction" in value:
-        out["serviceControlPolicyRestriction"] = value[
-            "service_control_policy_restriction"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> InternalAccessDetails:
     out: InternalAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

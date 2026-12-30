@@ -47,34 +47,3 @@ def serialize_aws_json_1_1(value: CreateLoadBalancerTlsCertificateRequest) -> di
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateLoadBalancerTlsCertificateRequest:
-    out: CreateLoadBalancerTlsCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("loadBalancerName") is not None:
-        out["load_balancer_name"] = data["loadBalancerName"]
-    else:
-        out["load_balancer_name"] = ""
-    if data.get("certificateName") is not None:
-        out["certificate_name"] = data["certificateName"]
-    else:
-        out["certificate_name"] = ""
-    if data.get("certificateDomainName") is not None:
-        out["certificate_domain_name"] = data["certificateDomainName"]
-    else:
-        out["certificate_domain_name"] = ""
-    if data.get("certificateAlternativeNames") is not None:
-        import capo_lightsail.types.domain_name_list
-
-        out["certificate_alternative_names"] = (
-            capo_lightsail.types.domain_name_list.deserialize_aws_json_1_1(
-                data["certificateAlternativeNames"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

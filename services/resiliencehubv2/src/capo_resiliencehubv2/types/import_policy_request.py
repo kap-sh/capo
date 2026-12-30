@@ -72,47 +72,6 @@ def serialize_json(value: ImportPolicyRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImportPolicyRequest:
-    out: ImportPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("v1PolicyArn") is not None:
-        out["v1_policy_arn"] = data["v1PolicyArn"]
-    else:
-        out["v1_policy_arn"] = ""
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("availabilitySlo") is not None:
-        import capo_resiliencehubv2.types.availability_slo
-
-        out["availability_slo"] = (
-            capo_resiliencehubv2.types.availability_slo.deserialize_json(
-                data["availabilitySlo"]
-            )
-        )
-    if data.get("multiAzDisasterRecoveryApproach") is not None:
-        import capo_resiliencehubv2.types.multi_az_disaster_recovery_approach
-
-        out["multi_az_disaster_recovery_approach"] = (
-            capo_resiliencehubv2.types.multi_az_disaster_recovery_approach.deserialize_json(
-                data["multiAzDisasterRecoveryApproach"]
-            )
-        )
-    if data.get("multiRegionDisasterRecoveryApproach") is not None:
-        import capo_resiliencehubv2.types.multi_region_disaster_recovery_approach
-
-        out["multi_region_disaster_recovery_approach"] = (
-            capo_resiliencehubv2.types.multi_region_disaster_recovery_approach.deserialize_json(
-                data["multiRegionDisasterRecoveryApproach"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_resiliencehubv2.types.tag_map
-
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: ImportPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

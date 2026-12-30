@@ -21,17 +21,6 @@ class GetMarketplaceResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMarketplaceResourceResponse) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "url" in value:
-        out["url"] = value["url"]
-    if "data" in value:
-        out["data"] = value["data"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetMarketplaceResourceResponse:
     out: GetMarketplaceResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

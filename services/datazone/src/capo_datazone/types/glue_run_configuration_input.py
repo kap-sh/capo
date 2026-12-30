@@ -36,24 +36,3 @@ def serialize_json(value: GlueRunConfigurationInput) -> dict:
     if "catalog_name" in value:
         out["catalogName"] = value["catalog_name"]
     return out
-
-
-def deserialize_json(data: dict) -> GlueRunConfigurationInput:
-    out: GlueRunConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("dataAccessRole") is not None:
-        out["data_access_role"] = data["dataAccessRole"]
-    if data.get("relationalFilterConfigurations") is not None:
-        import capo_datazone.types.relational_filter_configurations
-
-        out["relational_filter_configurations"] = (
-            capo_datazone.types.relational_filter_configurations.deserialize_json(
-                data["relationalFilterConfigurations"]
-            )
-        )
-    else:
-        out["relational_filter_configurations"] = []
-    if data.get("autoImportDataQualityResult") is not None:
-        out["auto_import_data_quality_result"] = data["autoImportDataQualityResult"]
-    if data.get("catalogName") is not None:
-        out["catalog_name"] = data["catalogName"]
-    return out

@@ -20,38 +20,6 @@ class MLSyntheticDataParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MLSyntheticDataParameters) -> dict:
-    out: dict = {}
-    out["epsilon"] = (
-        "NaN"
-        if value["epsilon"] != value["epsilon"]
-        else "Infinity"
-        if value["epsilon"] == float("inf")
-        else "-Infinity"
-        if value["epsilon"] == float("-inf")
-        else value["epsilon"]
-    )
-    out["maxMembershipInferenceAttackScore"] = (
-        "NaN"
-        if value["max_membership_inference_attack_score"]
-        != value["max_membership_inference_attack_score"]
-        else "Infinity"
-        if value["max_membership_inference_attack_score"] == float("inf")
-        else "-Infinity"
-        if value["max_membership_inference_attack_score"] == float("-inf")
-        else value["max_membership_inference_attack_score"]
-    )
-    if "column_classification" in value:
-        import capo_cleanroomsml.types.column_classification_details
-
-        out["columnClassification"] = (
-            capo_cleanroomsml.types.column_classification_details.serialize_json(
-                value["column_classification"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MLSyntheticDataParameters:
     out: MLSyntheticDataParameters = {}  # type: ignore[typeddict-item]
     if data.get("epsilon") is not None:

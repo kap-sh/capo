@@ -19,21 +19,6 @@ class ListClusterSchedulerConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClusterSchedulerConfigsResponse) -> dict:
-    out: dict = {}
-    if "cluster_scheduler_config_summaries" in value:
-        import capo_sagemaker.types.cluster_scheduler_config_summary_list
-
-        out["ClusterSchedulerConfigSummaries"] = (
-            capo_sagemaker.types.cluster_scheduler_config_summary_list.serialize_aws_json_1_1(
-                value["cluster_scheduler_config_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListClusterSchedulerConfigsResponse:
     out: ListClusterSchedulerConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterSchedulerConfigSummaries") is not None:

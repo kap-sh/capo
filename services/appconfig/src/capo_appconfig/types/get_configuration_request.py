@@ -26,26 +26,3 @@ class GetConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetConfigurationRequest:
-    out: GetConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Application") is not None:
-        out["application"] = data["Application"]
-    else:
-        out["application"] = ""
-    if data.get("Environment") is not None:
-        out["environment"] = data["Environment"]
-    else:
-        out["environment"] = ""
-    if data.get("Configuration") is not None:
-        out["configuration"] = data["Configuration"]
-    else:
-        out["configuration"] = ""
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("ClientConfigurationVersion") is not None:
-        out["client_configuration_version"] = data["ClientConfigurationVersion"]
-    return out

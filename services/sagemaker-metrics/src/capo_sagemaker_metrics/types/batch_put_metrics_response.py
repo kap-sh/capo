@@ -16,19 +16,6 @@ class BatchPutMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutMetricsResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_sagemaker_metrics.types.batch_put_metrics_error_list
-
-        out["Errors"] = (
-            capo_sagemaker_metrics.types.batch_put_metrics_error_list.serialize_json(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutMetricsResponse:
     out: BatchPutMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

@@ -22,19 +22,6 @@ def serialize_json(value: ExternalSources) -> list:
     return out
 
 
-def deserialize_json(data: list) -> ExternalSources:
-    import capo_bedrock_agent_runtime.types.external_source
-
-    out: ExternalSources = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent_runtime.types.external_source.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: ExternalSources) -> list[Any]:
     import capo_bedrock_agent_runtime.types.external_source
 

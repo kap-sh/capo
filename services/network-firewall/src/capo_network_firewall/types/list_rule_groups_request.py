@@ -80,47 +80,6 @@ def serialize_aws_json_1_0(value: ListRuleGroupsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListRuleGroupsRequest:
-    out: ListRuleGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Scope") is not None:
-        import capo_network_firewall.types.resource_managed_status
-
-        out["scope"] = (
-            capo_network_firewall.types.resource_managed_status.deserialize_aws_json_1_0(
-                data["Scope"]
-            )
-        )
-    if data.get("ManagedType") is not None:
-        import capo_network_firewall.types.resource_managed_type
-
-        out["managed_type"] = (
-            capo_network_firewall.types.resource_managed_type.deserialize_aws_json_1_0(
-                data["ManagedType"]
-            )
-        )
-    if data.get("SubscriptionStatus") is not None:
-        import capo_network_firewall.types.subscription_status
-
-        out["subscription_status"] = (
-            capo_network_firewall.types.subscription_status.deserialize_aws_json_1_0(
-                data["SubscriptionStatus"]
-            )
-        )
-    if data.get("Type") is not None:
-        import capo_network_firewall.types.rule_group_type
-
-        out["type"] = (
-            capo_network_firewall.types.rule_group_type.deserialize_aws_json_1_0(
-                data["Type"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListRuleGroupsRequest) -> dict:
     out: dict = {}
@@ -157,44 +116,5 @@ def serialize_cbor(value: ListRuleGroupsRequest) -> dict:
 
         out["Type"] = capo_network_firewall.types.rule_group_type.serialize_cbor(
             value["type"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListRuleGroupsRequest:
-    out: ListRuleGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Scope") is not None:
-        import capo_network_firewall.types.resource_managed_status
-
-        out["scope"] = (
-            capo_network_firewall.types.resource_managed_status.deserialize_cbor(
-                data["Scope"]
-            )
-        )
-    if data.get("ManagedType") is not None:
-        import capo_network_firewall.types.resource_managed_type
-
-        out["managed_type"] = (
-            capo_network_firewall.types.resource_managed_type.deserialize_cbor(
-                data["ManagedType"]
-            )
-        )
-    if data.get("SubscriptionStatus") is not None:
-        import capo_network_firewall.types.subscription_status
-
-        out["subscription_status"] = (
-            capo_network_firewall.types.subscription_status.deserialize_cbor(
-                data["SubscriptionStatus"]
-            )
-        )
-    if data.get("Type") is not None:
-        import capo_network_firewall.types.rule_group_type
-
-        out["type"] = capo_network_firewall.types.rule_group_type.deserialize_cbor(
-            data["Type"]
         )
     return out

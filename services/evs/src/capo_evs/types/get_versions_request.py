@@ -11,8 +11,3 @@ class GetVersionsRequest(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: GetVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetVersionsRequest:
-    out: GetVersionsRequest = {}  # type: ignore[typeddict-item]
-    return out

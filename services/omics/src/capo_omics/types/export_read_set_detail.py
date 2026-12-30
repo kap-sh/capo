@@ -22,15 +22,6 @@ class ExportReadSetDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportReadSetDetail) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportReadSetDetail:
     out: ExportReadSetDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

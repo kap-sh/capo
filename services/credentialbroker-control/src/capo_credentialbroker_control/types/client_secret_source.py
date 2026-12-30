@@ -9,9 +9,5 @@ ClientSecretSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientSecretSource) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ClientSecretSource:
     return cast(ClientSecretSource, data)

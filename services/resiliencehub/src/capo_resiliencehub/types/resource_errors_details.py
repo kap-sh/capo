@@ -21,21 +21,6 @@ class ResourceErrorsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceErrorsDetails) -> dict:
-    out: dict = {}
-    if "resource_errors" in value:
-        import capo_resiliencehub.types.resource_error_list
-
-        out["resourceErrors"] = (
-            capo_resiliencehub.types.resource_error_list.serialize_json(
-                value["resource_errors"]
-            )
-        )
-    if "has_more_errors" in value:
-        out["hasMoreErrors"] = value["has_more_errors"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceErrorsDetails:
     out: ResourceErrorsDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceErrors") is not None:

@@ -30,28 +30,3 @@ def serialize_json(value: SearchGroupedFilterExpressions) -> dict:
         value["operator"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchGroupedFilterExpressions:
-    out: SearchGroupedFilterExpressions = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_deadline.types.search_filter_expressions
-
-        out["filters"] = capo_deadline.types.search_filter_expressions.deserialize_json(
-            data["filters"]
-        )
-    else:
-        out["filters"] = []
-    if data.get("operator") is not None:
-        import capo_deadline.types.logical_operator
-
-        out["operator"] = capo_deadline.types.logical_operator.deserialize_json(
-            data["operator"]
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_deadline.types.logical_operator.LogicalOperator", ""
-        )
-    return out

@@ -36,47 +36,6 @@ class Event(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Event) -> dict:
-    out: dict = {}
-    if "resource_collection" in value:
-        import capo_devops_guru.types.resource_collection
-
-        out["ResourceCollection"] = (
-            capo_devops_guru.types.resource_collection.serialize_json(
-                value["resource_collection"]
-            )
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "time" in value:
-        import capo_devops_guru.types.timestamp
-
-        out["Time"] = capo_devops_guru.types.timestamp.serialize_json(value["time"])
-    if "event_source" in value:
-        out["EventSource"] = value["event_source"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "data_source" in value:
-        import capo_devops_guru.types.event_data_source
-
-        out["DataSource"] = capo_devops_guru.types.event_data_source.serialize_json(
-            value["data_source"]
-        )
-    if "event_class" in value:
-        import capo_devops_guru.types.event_class
-
-        out["EventClass"] = capo_devops_guru.types.event_class.serialize_json(
-            value["event_class"]
-        )
-    if "resources" in value:
-        import capo_devops_guru.types.event_resources
-
-        out["Resources"] = capo_devops_guru.types.event_resources.serialize_json(
-            value["resources"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("ResourceCollection") is not None:

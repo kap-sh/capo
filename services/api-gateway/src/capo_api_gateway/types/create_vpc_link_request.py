@@ -41,28 +41,3 @@ def serialize_json(value: CreateVpcLinkRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateVpcLinkRequest:
-    out: CreateVpcLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("targetArns") is not None:
-        import capo_api_gateway.types.list_of_string
-
-        out["target_arns"] = capo_api_gateway.types.list_of_string.deserialize_json(
-            data["targetArns"]
-        )
-    else:
-        out["target_arns"] = []
-    if data.get("tags") is not None:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
-            data["tags"]
-        )
-    return out

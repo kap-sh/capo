@@ -14,13 +14,6 @@ class UpdateReportDefinitionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReportDefinitionResult) -> dict:
-    out: dict = {}
-    if "report_id" in value:
-        out["reportId"] = value["report_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateReportDefinitionResult:
     out: UpdateReportDefinitionResult = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

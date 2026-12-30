@@ -19,16 +19,6 @@ class TooManyRequestsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TooManyRequestsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "class_name" in value:
-        out["className"] = value["class_name"]
-    out["code"] = value.get("code", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TooManyRequestsException_:
     out: TooManyRequestsException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

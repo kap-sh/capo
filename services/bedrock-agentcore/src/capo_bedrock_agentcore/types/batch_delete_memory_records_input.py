@@ -27,22 +27,3 @@ def serialize_json(value: BatchDeleteMemoryRecordsInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteMemoryRecordsInput:
-    out: BatchDeleteMemoryRecordsInput = {}  # type: ignore[typeddict-item]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("records") is not None:
-        import capo_bedrock_agentcore.types.memory_records_delete_input_list
-
-        out["records"] = (
-            capo_bedrock_agentcore.types.memory_records_delete_input_list.deserialize_json(
-                data["records"]
-            )
-        )
-    else:
-        out["records"] = []
-    return out

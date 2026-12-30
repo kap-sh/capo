@@ -18,19 +18,6 @@ class ActionConnectorError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionConnectorError) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "type" in value:
-        import capo_quicksight.types.action_connector_error_type
-
-        out["Type"] = capo_quicksight.types.action_connector_error_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ActionConnectorError:
     out: ActionConnectorError = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -47,55 +47,6 @@ class ComponentVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentVersion) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "platform" in value:
-        import capo_imagebuilder.types.platform
-
-        out["platform"] = capo_imagebuilder.types.platform.serialize_json(
-            value["platform"]
-        )
-    if "supported_os_versions" in value:
-        import capo_imagebuilder.types.os_version_list
-
-        out["supportedOsVersions"] = (
-            capo_imagebuilder.types.os_version_list.serialize_json(
-                value["supported_os_versions"]
-            )
-        )
-    if "type" in value:
-        import capo_imagebuilder.types.component_type
-
-        out["type"] = capo_imagebuilder.types.component_type.serialize_json(
-            value["type"]
-        )
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "date_created" in value:
-        out["dateCreated"] = value["date_created"]
-    if "status" in value:
-        import capo_imagebuilder.types.component_status
-
-        out["status"] = capo_imagebuilder.types.component_status.serialize_json(
-            value["status"]
-        )
-    if "product_codes" in value:
-        import capo_imagebuilder.types.product_code_list
-
-        out["productCodes"] = capo_imagebuilder.types.product_code_list.serialize_json(
-            value["product_codes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentVersion:
     out: ComponentVersion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

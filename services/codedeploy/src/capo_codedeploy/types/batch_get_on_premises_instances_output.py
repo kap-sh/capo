@@ -16,19 +16,6 @@ class BatchGetOnPremisesInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetOnPremisesInstancesOutput) -> dict:
-    out: dict = {}
-    if "instance_infos" in value:
-        import capo_codedeploy.types.instance_info_list
-
-        out["instanceInfos"] = (
-            capo_codedeploy.types.instance_info_list.serialize_aws_json_1_1(
-                value["instance_infos"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetOnPremisesInstancesOutput:
     out: BatchGetOnPremisesInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("instanceInfos") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetOnPremisesInstancesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetOnPremisesInstancesOutput) -> dict:
-    out: dict = {}
-    if "instance_infos" in value:
-        import capo_codedeploy.types.instance_info_list
-
-        out["instanceInfos"] = capo_codedeploy.types.instance_info_list.serialize_cbor(
-            value["instance_infos"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetOnPremisesInstancesOutput:
     out: BatchGetOnPremisesInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("instanceInfos") is not None:

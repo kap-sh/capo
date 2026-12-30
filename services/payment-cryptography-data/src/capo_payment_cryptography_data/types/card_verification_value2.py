@@ -22,15 +22,6 @@ def serialize_json(value: CardVerificationValue2) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CardVerificationValue2:
-    out: CardVerificationValue2 = {}  # type: ignore[typeddict-item]
-    if data.get("CardExpiryDate") is not None:
-        out["card_expiry_date"] = data["CardExpiryDate"]
-    else:
-        out["card_expiry_date"] = ""
-    return out
-
-
 def redact_sensitive(value: CardVerificationValue2) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "card_expiry_date" in value:

@@ -18,21 +18,6 @@ class AgenticRetrieveFullDocExpansionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveFullDocExpansionDetails) -> dict:
-    out: dict = {}
-    if "document_id" in value:
-        out["documentId"] = value["document_id"]
-    if "source_retriever" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever
-
-        out["sourceRetriever"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever.serialize_json(
-                value["source_retriever"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveFullDocExpansionDetails:
     out: AgenticRetrieveFullDocExpansionDetails = {}  # type: ignore[typeddict-item]
     if data.get("documentId") is not None:

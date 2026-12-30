@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -41,19 +39,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> DeleteVirtualEdgeNetworkGatewayRequest:
-    out: DeleteVirtualEdgeNetworkGatewayRequest = {}  # type: ignore[typeddict-item]
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_virtual_edge_network_gateway_id = el.find("VirtualEdgeNetworkGatewayId")
-    if child_virtual_edge_network_gateway_id is not None:
-        out["virtual_edge_network_gateway_id"] = str(
-            child_virtual_edge_network_gateway_id.text or ""
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

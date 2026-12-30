@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.image_usage_resource_type_name
     import capo_ec2.types.image_usage_resource_type_option_request_list
@@ -35,20 +33,3 @@ def serialize_ec2_query(
         capo_ec2.types.image_usage_resource_type_option_request_list.serialize_ec2_query(
             value["resource_type_options"], pairs, f"{key_prefix}ResourceTypeOption"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ImageUsageResourceTypeRequest:
-    out: ImageUsageResourceTypeRequest = {}  # type: ignore[typeddict-item]
-    child_resource_type = el.find("ResourceType")
-    if child_resource_type is not None:
-        out["resource_type"] = str(child_resource_type.text or "")
-    child_resource_type_options = el.find("ResourceTypeOption")
-    if child_resource_type_options is not None:
-        import capo_ec2.types.image_usage_resource_type_option_request_list
-
-        out["resource_type_options"] = (
-            capo_ec2.types.image_usage_resource_type_option_request_list.deserialize_ec2_query(
-                child_resource_type_options
-            )
-        )
-    return out

@@ -19,15 +19,6 @@ class FMSPolicyUpdateFirewallCreationConfigAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FMSPolicyUpdateFirewallCreationConfigAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "firewall_creation_config" in value:
-        out["FirewallCreationConfig"] = value["firewall_creation_config"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FMSPolicyUpdateFirewallCreationConfigAction:
     out: FMSPolicyUpdateFirewallCreationConfigAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> FMSPolicyUpdateFirewallCreationConfi
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FMSPolicyUpdateFirewallCreationConfigAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "firewall_creation_config" in value:
-        out["FirewallCreationConfig"] = value["firewall_creation_config"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FMSPolicyUpdateFirewallCreationConfigAction:
     out: FMSPolicyUpdateFirewallCreationConfigAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

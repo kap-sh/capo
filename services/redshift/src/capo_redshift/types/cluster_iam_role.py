@@ -18,16 +18,6 @@ class ClusterIamRole(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterIamRole, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "iam_role_arn" in value:
-        pairs.append((f"{key_prefix}IamRoleArn", str(value["iam_role_arn"])))
-    if "apply_status" in value:
-        pairs.append((f"{key_prefix}ApplyStatus", str(value["apply_status"])))
-
-
 def deserialize_query(el: Element) -> ClusterIamRole:
     out: ClusterIamRole = {}  # type: ignore[typeddict-item]
     child_iam_role_arn = el.find("IamRoleArn")

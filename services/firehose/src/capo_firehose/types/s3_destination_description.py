@@ -43,44 +43,6 @@ class S3DestinationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DestinationDescription) -> dict:
-    out: dict = {}
-    out["RoleARN"] = value["role_arn"]
-    out["BucketARN"] = value["bucket_arn"]
-    if "prefix" in value:
-        out["Prefix"] = value["prefix"]
-    if "error_output_prefix" in value:
-        out["ErrorOutputPrefix"] = value["error_output_prefix"]
-    import capo_firehose.types.buffering_hints
-
-    out["BufferingHints"] = capo_firehose.types.buffering_hints.serialize_aws_json_1_1(
-        value["buffering_hints"]
-    )
-    import capo_firehose.types.compression_format
-
-    out["CompressionFormat"] = (
-        capo_firehose.types.compression_format.serialize_aws_json_1_1(
-            value["compression_format"]
-        )
-    )
-    import capo_firehose.types.encryption_configuration
-
-    out["EncryptionConfiguration"] = (
-        capo_firehose.types.encryption_configuration.serialize_aws_json_1_1(
-            value["encryption_configuration"]
-        )
-    )
-    if "cloud_watch_logging_options" in value:
-        import capo_firehose.types.cloud_watch_logging_options
-
-        out["CloudWatchLoggingOptions"] = (
-            capo_firehose.types.cloud_watch_logging_options.serialize_aws_json_1_1(
-                value["cloud_watch_logging_options"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3DestinationDescription:
     out: S3DestinationDescription = {}  # type: ignore[typeddict-item]
     if data.get("RoleARN") is not None:

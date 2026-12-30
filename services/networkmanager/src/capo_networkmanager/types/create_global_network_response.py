@@ -16,17 +16,6 @@ class CreateGlobalNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGlobalNetworkResponse) -> dict:
-    out: dict = {}
-    if "global_network" in value:
-        import capo_networkmanager.types.global_network
-
-        out["GlobalNetwork"] = capo_networkmanager.types.global_network.serialize_json(
-            value["global_network"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateGlobalNetworkResponse:
     out: CreateGlobalNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetwork") is not None:

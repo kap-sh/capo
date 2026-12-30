@@ -35,37 +35,6 @@ class RLSPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RLSPolicy) -> dict:
-    out: dict = {}
-    if "catalog_id" in value:
-        out["CatalogId"] = value["catalog_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "attachment_columns" in value:
-        import capo_lakeformation.types.column_list
-
-        out["AttachmentColumns"] = capo_lakeformation.types.column_list.serialize_json(
-            value["attachment_columns"]
-        )
-    if "filter_expression" in value:
-        out["FilterExpression"] = value["filter_expression"]
-    if "status" in value:
-        import capo_lakeformation.types.rls_policy_status
-
-        out["Status"] = capo_lakeformation.types.rls_policy_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        import capo_lakeformation.types.rls_policy_status_reason
-
-        out["StatusReason"] = (
-            capo_lakeformation.types.rls_policy_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RLSPolicy:
     out: RLSPolicy = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:

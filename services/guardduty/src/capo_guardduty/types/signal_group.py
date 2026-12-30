@@ -20,25 +20,6 @@ class SignalGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalGroup) -> dict:
-    out: dict = {}
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    if "severity" in value:
-        out["severity"] = (
-            "NaN"
-            if value["severity"] != value["severity"]
-            else "Infinity"
-            if value["severity"] == float("inf")
-            else "-Infinity"
-            if value["severity"] == float("-inf")
-            else value["severity"]
-        )
-    if "count" in value:
-        out["count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SignalGroup:
     out: SignalGroup = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:

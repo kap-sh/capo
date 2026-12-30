@@ -24,20 +24,6 @@ class CreateComputationModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComputationModelResponse) -> dict:
-    out: dict = {}
-    out["computationModelId"] = value["computation_model_id"]
-    out["computationModelArn"] = value["computation_model_arn"]
-    import capo_iotsitewise.types.computation_model_status
-
-    out["computationModelStatus"] = (
-        capo_iotsitewise.types.computation_model_status.serialize_json(
-            value["computation_model_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateComputationModelResponse:
     out: CreateComputationModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("computationModelId") is not None:

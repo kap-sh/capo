@@ -17,19 +17,6 @@ class ListMailboxPermissionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMailboxPermissionsResponse) -> dict:
-    out: dict = {}
-    if "permissions" in value:
-        import capo_workmail.types.permissions
-
-        out["Permissions"] = capo_workmail.types.permissions.serialize_aws_json_1_1(
-            value["permissions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMailboxPermissionsResponse:
     out: ListMailboxPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Permissions") is not None:

@@ -36,22 +36,3 @@ def serialize_json(value: GcpUpdateConfiguration) -> dict:
             value["gcp_regions"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GcpUpdateConfiguration:
-    out: GcpUpdateConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ScopeConfiguration") is not None:
-        import capo_securityhub.types.gcp_scope_configuration
-
-        out["scope_configuration"] = (
-            capo_securityhub.types.gcp_scope_configuration.deserialize_json(
-                data["ScopeConfiguration"]
-            )
-        )
-    if data.get("GCPRegions") is not None:
-        import capo_securityhub.types.gcp_region_list
-
-        out["gcp_regions"] = capo_securityhub.types.gcp_region_list.deserialize_json(
-            data["GCPRegions"]
-        )
-    return out

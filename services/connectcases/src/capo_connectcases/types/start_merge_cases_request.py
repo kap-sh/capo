@@ -65,51 +65,6 @@ def serialize_json(value: StartMergeCasesRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartMergeCasesRequest:
-    out: StartMergeCasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("secondaryCaseIds") is not None:
-        import capo_connectcases.types.case_id_list
-
-        out["secondary_case_ids"] = (
-            capo_connectcases.types.case_id_list.deserialize_json(
-                data["secondaryCaseIds"]
-            )
-        )
-    else:
-        out["secondary_case_ids"] = []
-    if data.get("fieldsConfiguration") is not None:
-        import capo_connectcases.types.fields_configuration_list
-
-        out["fields_configuration"] = (
-            capo_connectcases.types.fields_configuration_list.deserialize_json(
-                data["fieldsConfiguration"]
-            )
-        )
-    if data.get("relatedItemsConfiguration") is not None:
-        import capo_connectcases.types.related_items_configuration
-
-        out["related_items_configuration"] = (
-            capo_connectcases.types.related_items_configuration.deserialize_json(
-                data["relatedItemsConfiguration"]
-            )
-        )
-    if data.get("performedBy") is not None:
-        import capo_connectcases.types.user_union
-
-        out["performed_by"] = capo_connectcases.types.user_union.deserialize_json(
-            data["performedBy"]
-        )
-    return out
-
-
 def redact_sensitive(value: StartMergeCasesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "performed_by" in value:

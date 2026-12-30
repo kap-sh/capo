@@ -22,16 +22,3 @@ class DeleteCapacityProviderSessionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCapacityProviderSessionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCapacityProviderSessionRequest:
-    out: DeleteCapacityProviderSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("capacityProviderId") is not None:
-        out["capacity_provider_id"] = data["capacityProviderId"]
-    else:
-        out["capacity_provider_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    return out

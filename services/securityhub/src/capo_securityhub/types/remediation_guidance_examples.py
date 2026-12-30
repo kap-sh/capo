@@ -30,27 +30,6 @@ class RemediationGuidanceExamples(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationGuidanceExamples) -> dict:
-    out: dict = {}
-    if "aws_cli" in value:
-        out["AwsCli"] = value["aws_cli"]
-    if "cli" in value:
-        out["Cli"] = value["cli"]
-    if "python" in value:
-        out["Python"] = value["python"]
-    if "terraform" in value:
-        out["Terraform"] = value["terraform"]
-    if "cdk" in value:
-        out["Cdk"] = value["cdk"]
-    if "cloud_formation" in value:
-        out["CloudFormation"] = value["cloud_formation"]
-    if "ia_c" in value:
-        out["IaC"] = value["ia_c"]
-    if "template" in value:
-        out["Template"] = value["template"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationGuidanceExamples:
     out: RemediationGuidanceExamples = {}  # type: ignore[typeddict-item]
     if data.get("AwsCli") is not None:

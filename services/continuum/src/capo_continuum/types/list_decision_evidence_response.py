@@ -17,18 +17,6 @@ class ListDecisionEvidenceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDecisionEvidenceResponse) -> dict:
-    out: dict = {}
-    import capo_continuum.types.decision_evidence_page
-
-    out["evidence"] = capo_continuum.types.decision_evidence_page.serialize_json(
-        value["evidence"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDecisionEvidenceResponse:
     out: ListDecisionEvidenceResponse = {}  # type: ignore[typeddict-item]
     if data.get("evidence") is not None:

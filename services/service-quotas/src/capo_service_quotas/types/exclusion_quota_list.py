@@ -13,17 +13,6 @@ ExclusionQuotaList: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ExclusionQuotaList) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_service_quotas.types.quota_info_list
-
-        out[key] = capo_service_quotas.types.quota_info_list.serialize_aws_json_1_1(
-            value
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExclusionQuotaList:
     out: ExclusionQuotaList = {}
     for key, value in data.items():

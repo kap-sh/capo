@@ -24,29 +24,6 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Deployment) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_date" in value:
-        import capo_api_gateway.types.timestamp
-
-        out["createdDate"] = capo_api_gateway.types.timestamp.serialize_json(
-            value["created_date"]
-        )
-    if "api_summary" in value:
-        import capo_api_gateway.types.path_to_map_of_method_snapshot
-
-        out["apiSummary"] = (
-            capo_api_gateway.types.path_to_map_of_method_snapshot.serialize_json(
-                value["api_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

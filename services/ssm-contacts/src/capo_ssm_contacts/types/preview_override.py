@@ -44,28 +44,3 @@ def serialize_aws_json_1_1(value: PreviewOverride) -> dict:
             value["end_time"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PreviewOverride:
-    out: PreviewOverride = {}  # type: ignore[typeddict-item]
-    if data.get("NewMembers") is not None:
-        import capo_ssm_contacts.types.rotation_override_preview_member_list
-
-        out["new_members"] = (
-            capo_ssm_contacts.types.rotation_override_preview_member_list.deserialize_aws_json_1_1(
-                data["NewMembers"]
-            )
-        )
-    if data.get("StartTime") is not None:
-        import capo_ssm_contacts.types.date_time
-
-        out["start_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_ssm_contacts.types.date_time
-
-        out["end_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
-            data["EndTime"]
-        )
-    return out

@@ -22,15 +22,6 @@ class EntityNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "from_federation_source" in value:
-        out["FromFederationSource"] = value["from_federation_source"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntityNotFoundException_:
     out: EntityNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

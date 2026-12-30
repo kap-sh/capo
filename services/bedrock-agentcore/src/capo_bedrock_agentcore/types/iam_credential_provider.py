@@ -17,14 +17,3 @@ def serialize_json(value: IamCredentialProvider) -> dict:
     if "region" in value:
         out["region"] = value["region"]
     return out
-
-
-def deserialize_json(data: dict) -> IamCredentialProvider:
-    out: IamCredentialProvider = {}  # type: ignore[typeddict-item]
-    if data.get("service") is not None:
-        out["service"] = data["service"]
-    else:
-        out["service"] = ""
-    if data.get("region") is not None:
-        out["region"] = data["region"]
-    return out

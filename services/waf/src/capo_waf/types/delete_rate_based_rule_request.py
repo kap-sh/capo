@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteRateBasedRuleRequest) -> dict:
     out["RuleId"] = value["rule_id"]
     out["ChangeToken"] = value["change_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteRateBasedRuleRequest:
-    out: DeleteRateBasedRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleId") is not None:
-        out["rule_id"] = data["RuleId"]
-    else:
-        out["rule_id"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    return out

@@ -22,20 +22,6 @@ class DeletePracticeRunConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePracticeRunConfigurationResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_arc_zonal_shift.types.zonal_autoshift_status
-
-    out["zonalAutoshiftStatus"] = (
-        capo_arc_zonal_shift.types.zonal_autoshift_status.serialize_json(
-            value["zonal_autoshift_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeletePracticeRunConfigurationResponse:
     out: DeletePracticeRunConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

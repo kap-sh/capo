@@ -24,30 +24,6 @@ class TermDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TermDetails) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.pricing_term
-
-    out["usageBasedPricingTerm"] = capo_bedrock.types.pricing_term.serialize_json(
-        value["usage_based_pricing_term"]
-    )
-    import capo_bedrock.types.legal_term
-
-    out["legalTerm"] = capo_bedrock.types.legal_term.serialize_json(value["legal_term"])
-    import capo_bedrock.types.support_term
-
-    out["supportTerm"] = capo_bedrock.types.support_term.serialize_json(
-        value["support_term"]
-    )
-    if "validity_term" in value:
-        import capo_bedrock.types.validity_term
-
-        out["validityTerm"] = capo_bedrock.types.validity_term.serialize_json(
-            value["validity_term"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TermDetails:
     out: TermDetails = {}  # type: ignore[typeddict-item]
     if data.get("usageBasedPricingTerm") is not None:

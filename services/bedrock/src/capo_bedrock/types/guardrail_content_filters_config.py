@@ -22,19 +22,6 @@ def serialize_json(value: GuardrailContentFiltersConfig) -> list:
     return out
 
 
-def deserialize_json(data: list) -> GuardrailContentFiltersConfig:
-    import capo_bedrock.types.guardrail_content_filter_config
-
-    out: GuardrailContentFiltersConfig = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock.types.guardrail_content_filter_config.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: GuardrailContentFiltersConfig) -> list[Any]:
     import capo_bedrock.types.guardrail_content_filter_config
 

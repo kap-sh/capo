@@ -23,21 +23,6 @@ class LaunchActionRun(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchActionRun) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_drs.types.launch_action
-
-        out["action"] = capo_drs.types.launch_action.serialize_json(value["action"])
-    if "run_id" in value:
-        out["runId"] = value["run_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> LaunchActionRun:
     out: LaunchActionRun = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

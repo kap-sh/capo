@@ -16,14 +16,3 @@ def serialize_json(value: EdgeMetrics) -> list:
     for item in value:
         out.append(capo_sagemaker_edge.types.edge_metric.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> EdgeMetrics:
-    import capo_sagemaker_edge.types.edge_metric
-
-    out: EdgeMetrics = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sagemaker_edge.types.edge_metric.deserialize_json(item))
-    return out

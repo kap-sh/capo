@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: InstanceAttributeUpdates) -> dict:
     if "bundle_id" in value:
         out["bundleId"] = value["bundle_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InstanceAttributeUpdates:
-    out: InstanceAttributeUpdates = {}  # type: ignore[typeddict-item]
-    if data.get("bundleId") is not None:
-        out["bundle_id"] = data["bundleId"]
-    return out

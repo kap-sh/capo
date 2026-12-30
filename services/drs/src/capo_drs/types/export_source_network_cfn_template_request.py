@@ -18,12 +18,3 @@ def serialize_json(value: ExportSourceNetworkCfnTemplateRequest) -> dict:
     out: dict = {}
     out["sourceNetworkID"] = value["source_network_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ExportSourceNetworkCfnTemplateRequest:
-    out: ExportSourceNetworkCfnTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceNetworkID") is not None:
-        out["source_network_id"] = data["sourceNetworkID"]
-    else:
-        out["source_network_id"] = ""
-    return out

@@ -32,29 +32,6 @@ class UpdateRegistryRecordStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRegistryRecordStatusResponse) -> dict:
-    out: dict = {}
-    out["registryArn"] = value["registry_arn"]
-    out["recordArn"] = value["record_arn"]
-    out["recordId"] = value["record_id"]
-    import capo_bedrock_agentcore_control.types.registry_record_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.registry_record_status.serialize_json(
-            value["status"]
-        )
-    )
-    out["statusReason"] = value["status_reason"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRegistryRecordStatusResponse:
     out: UpdateRegistryRecordStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:

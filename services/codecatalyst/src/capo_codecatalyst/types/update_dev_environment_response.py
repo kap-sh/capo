@@ -37,27 +37,6 @@ class UpdateDevEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDevEnvironmentResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    if "alias" in value:
-        out["alias"] = value["alias"]
-    if "ides" in value:
-        import capo_codecatalyst.types.ide_configuration_list
-
-        out["ides"] = capo_codecatalyst.types.ide_configuration_list.serialize_json(
-            value["ides"]
-        )
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    out["inactivityTimeoutMinutes"] = value.get("inactivity_timeout_minutes", 0)
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDevEnvironmentResponse:
     out: UpdateDevEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -16,16 +16,6 @@ class UpdateLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLoggingConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_amp.types.logging_configuration_status
-
-    out["status"] = capo_amp.types.logging_configuration_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateLoggingConfigurationResponse:
     out: UpdateLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

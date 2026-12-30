@@ -19,14 +19,6 @@ class StaticPolicyDefinitionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StaticPolicyDefinitionDetail) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    out["statement"] = value["statement"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StaticPolicyDefinitionDetail:
     out: StaticPolicyDefinitionDetail = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.identity
     import capo_ses.types.policy
@@ -29,23 +27,3 @@ def serialize_query(
     pairs.append((f"{key_prefix}Identity", str(value["identity"])))
     pairs.append((f"{key_prefix}PolicyName", str(value["policy_name"])))
     pairs.append((f"{key_prefix}Policy", str(value["policy"])))
-
-
-def deserialize_query(el: Element) -> PutIdentityPolicyRequest:
-    out: PutIdentityPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_identity = el.find("Identity")
-    if child_identity is not None:
-        out["identity"] = str(child_identity.text or "")
-    else:
-        out["identity"] = ""
-    child_policy_name = el.find("PolicyName")
-    if child_policy_name is not None:
-        out["policy_name"] = str(child_policy_name.text or "")
-    else:
-        out["policy_name"] = ""
-    child_policy = el.find("Policy")
-    if child_policy is not None:
-        out["policy"] = str(child_policy.text or "")
-    else:
-        out["policy"] = ""
-    return out

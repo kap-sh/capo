@@ -44,21 +44,6 @@ def serialize_json(value: UpdateFarmRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateFarmRequest:
-    out: UpdateFarmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("costScaleFactor") is not None:
-        out["cost_scale_factor"] = float(data["costScaleFactor"])
-    return out
-
-
 def redact_sensitive(value: UpdateFarmRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

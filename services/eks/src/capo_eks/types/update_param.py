@@ -17,17 +17,6 @@ class UpdateParam(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateParam) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_eks.types.update_param_type
-
-        out["type"] = capo_eks.types.update_param_type.serialize_json(value["type"])
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateParam:
     out: UpdateParam = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

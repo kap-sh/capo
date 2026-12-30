@@ -20,24 +20,6 @@ class RequestCancelActivityTaskFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: RequestCancelActivityTaskFailedEventAttributes,
-) -> dict:
-    out: dict = {}
-    out["activityId"] = value["activity_id"]
-    import capo_swf.types.request_cancel_activity_task_failed_cause
-
-    out["cause"] = (
-        capo_swf.types.request_cancel_activity_task_failed_cause.serialize_aws_json_1_0(
-            value["cause"]
-        )
-    )
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> RequestCancelActivityTaskFailedEventAttributes:

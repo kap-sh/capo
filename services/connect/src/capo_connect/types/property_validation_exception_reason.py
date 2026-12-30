@@ -14,9 +14,5 @@ PropertyValidationExceptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyValidationExceptionReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PropertyValidationExceptionReason:
     return cast(PropertyValidationExceptionReason, data)

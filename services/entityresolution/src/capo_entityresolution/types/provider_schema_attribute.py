@@ -21,21 +21,6 @@ class ProviderSchemaAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderSchemaAttribute) -> dict:
-    out: dict = {}
-    out["fieldName"] = value["field_name"]
-    import capo_entityresolution.types.schema_attribute_type
-
-    out["type"] = capo_entityresolution.types.schema_attribute_type.serialize_json(
-        value["type"]
-    )
-    if "sub_type" in value:
-        out["subType"] = value["sub_type"]
-    if "hashing" in value:
-        out["hashing"] = value["hashing"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProviderSchemaAttribute:
     out: ProviderSchemaAttribute = {}  # type: ignore[typeddict-item]
     if data.get("fieldName") is not None:

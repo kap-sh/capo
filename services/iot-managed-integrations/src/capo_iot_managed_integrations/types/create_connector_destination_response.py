@@ -16,13 +16,6 @@ class CreateConnectorDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorDestinationResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConnectorDestinationResponse:
     out: CreateConnectorDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

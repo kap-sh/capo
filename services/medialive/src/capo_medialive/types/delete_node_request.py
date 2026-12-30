@@ -19,16 +19,3 @@ class DeleteNodeRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteNodeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteNodeRequest:
-    out: DeleteNodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    else:
-        out["cluster_id"] = ""
-    if data.get("NodeId") is not None:
-        out["node_id"] = data["NodeId"]
-    else:
-        out["node_id"] = ""
-    return out

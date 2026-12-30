@@ -14,19 +14,6 @@ class DetectCustomLabelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectCustomLabelsResponse) -> dict:
-    out: dict = {}
-    if "custom_labels" in value:
-        import capo_rekognition.types.custom_labels
-
-        out["CustomLabels"] = (
-            capo_rekognition.types.custom_labels.serialize_aws_json_1_1(
-                value["custom_labels"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectCustomLabelsResponse:
     out: DetectCustomLabelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomLabels") is not None:

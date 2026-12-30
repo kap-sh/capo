@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.analytics_configuration
@@ -18,18 +18,6 @@ class GetBucketAnalyticsConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetBucketAnalyticsConfigurationOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "analytics_configuration" in value:
-        import capo_s3.types.analytics_configuration
-
-        capo_s3.types.analytics_configuration.serialize_xml(
-            value["analytics_configuration"], el, "AnalyticsConfiguration"
-        )
-
-
 def deserialize_xml(el: Element) -> GetBucketAnalyticsConfigurationOutput:
     out: GetBucketAnalyticsConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_analytics_configuration = el.find("AnalyticsConfiguration")

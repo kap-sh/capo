@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: RemoveTagsInput) -> dict:
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveTagsInput:
-    out: RemoveTagsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    if data.get("TagKeys") is not None:
-        import capo_emr.types.string_list
-
-        out["tag_keys"] = capo_emr.types.string_list.deserialize_aws_json_1_1(
-            data["TagKeys"]
-        )
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    return out

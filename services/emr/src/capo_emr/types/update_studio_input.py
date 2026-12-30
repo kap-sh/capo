@@ -45,24 +45,3 @@ def serialize_aws_json_1_1(value: UpdateStudioInput) -> dict:
     if "encryption_key_arn" in value:
         out["EncryptionKeyArn"] = value["encryption_key_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateStudioInput:
-    out: UpdateStudioInput = {}  # type: ignore[typeddict-item]
-    if data.get("StudioId") is not None:
-        out["studio_id"] = data["StudioId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SubnetIds") is not None:
-        import capo_emr.types.subnet_id_list
-
-        out["subnet_ids"] = capo_emr.types.subnet_id_list.deserialize_aws_json_1_1(
-            data["SubnetIds"]
-        )
-    if data.get("DefaultS3Location") is not None:
-        out["default_s3_location"] = data["DefaultS3Location"]
-    if data.get("EncryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["EncryptionKeyArn"]
-    return out

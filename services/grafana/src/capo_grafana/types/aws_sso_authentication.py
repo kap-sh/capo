@@ -14,13 +14,6 @@ class AwsSsoAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSsoAuthentication) -> dict:
-    out: dict = {}
-    if "sso_client_id" in value:
-        out["ssoClientId"] = value["sso_client_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AwsSsoAuthentication:
     out: AwsSsoAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("ssoClientId") is not None:

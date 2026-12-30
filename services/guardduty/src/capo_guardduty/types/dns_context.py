@@ -18,17 +18,6 @@ class DnsContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsContext) -> dict:
-    out: dict = {}
-    if "domain_suffix" in value:
-        out["domainSuffix"] = value["domain_suffix"]
-    if "other_domains" in value:
-        out["otherDomains"] = value["other_domains"]
-    if "resolver_history" in value:
-        out["resolverHistory"] = value["resolver_history"]
-    return out
-
-
 def deserialize_json(data: dict) -> DnsContext:
     out: DnsContext = {}  # type: ignore[typeddict-item]
     if data.get("domainSuffix") is not None:

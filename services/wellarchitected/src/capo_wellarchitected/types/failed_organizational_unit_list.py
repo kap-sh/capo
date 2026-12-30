@@ -11,17 +11,6 @@ FailedOrganizationalUnitList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedOrganizationalUnitList) -> list:
-    import capo_wellarchitected.types.failed_organizational_unit
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_wellarchitected.types.failed_organizational_unit.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> FailedOrganizationalUnitList:
     import capo_wellarchitected.types.failed_organizational_unit
 

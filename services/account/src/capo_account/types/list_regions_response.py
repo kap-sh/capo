@@ -16,19 +16,6 @@ class ListRegionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRegionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "regions" in value:
-        import capo_account.types.region_opt_list
-
-        out["Regions"] = capo_account.types.region_opt_list.serialize_json(
-            value["regions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListRegionsResponse:
     out: ListRegionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -96,56 +95,6 @@ def serialize_json(value: MemoryStrategyInput) -> dict:
         }
     else:
         raise SerializationError("MemoryStrategyInput: no variant present")
-
-
-def deserialize_json(data: dict) -> MemoryStrategyInput:
-    if data.get("semanticMemoryStrategy") is not None:
-        import capo_bedrock_agentcore_control.types.semantic_memory_strategy_input
-
-        return {
-            "semanticMemoryStrategy": capo_bedrock_agentcore_control.types.semantic_memory_strategy_input.deserialize_json(
-                data["semanticMemoryStrategy"]
-            )
-        }
-    elif data.get("summaryMemoryStrategy") is not None:
-        import capo_bedrock_agentcore_control.types.summary_memory_strategy_input
-
-        return {
-            "summaryMemoryStrategy": capo_bedrock_agentcore_control.types.summary_memory_strategy_input.deserialize_json(
-                data["summaryMemoryStrategy"]
-            )
-        }
-    elif data.get("userPreferenceMemoryStrategy") is not None:
-        import capo_bedrock_agentcore_control.types.user_preference_memory_strategy_input
-
-        return {
-            "userPreferenceMemoryStrategy": capo_bedrock_agentcore_control.types.user_preference_memory_strategy_input.deserialize_json(
-                data["userPreferenceMemoryStrategy"]
-            )
-        }
-    elif data.get("customMemoryStrategy") is not None:
-        import capo_bedrock_agentcore_control.types.custom_memory_strategy_input
-
-        return {
-            "customMemoryStrategy": capo_bedrock_agentcore_control.types.custom_memory_strategy_input.deserialize_json(
-                data["customMemoryStrategy"]
-            )
-        }
-    elif data.get("episodicMemoryStrategy") is not None:
-        import capo_bedrock_agentcore_control.types.episodic_memory_strategy_input
-
-        return {
-            "episodicMemoryStrategy": capo_bedrock_agentcore_control.types.episodic_memory_strategy_input.deserialize_json(
-                data["episodicMemoryStrategy"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("MemoryStrategyInput: no recognized variant key")
 
 
 def redact_sensitive(value: MemoryStrategyInput) -> dict[str, Any]:

@@ -19,19 +19,6 @@ class RuntimeSignals(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeSignals) -> dict:
-    out: dict = {}
-    if "signal_groups" in value:
-        import capo_guardduty.types.signal_groups
-
-        out["signalGroups"] = capo_guardduty.types.signal_groups.serialize_json(
-            value["signal_groups"]
-        )
-    if "key_observation" in value:
-        out["keyObservation"] = value["key_observation"]
-    return out
-
-
 def deserialize_json(data: dict) -> RuntimeSignals:
     out: RuntimeSignals = {}  # type: ignore[typeddict-item]
     if data.get("signalGroups") is not None:

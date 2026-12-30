@@ -41,21 +41,6 @@ def serialize_aws_json_1_1(value: VerifySoftwareTokenRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VerifySoftwareTokenRequest:
-    out: VerifySoftwareTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    if data.get("Session") is not None:
-        out["session"] = data["Session"]
-    if data.get("UserCode") is not None:
-        out["user_code"] = data["UserCode"]
-    else:
-        out["user_code"] = ""
-    if data.get("FriendlyDeviceName") is not None:
-        out["friendly_device_name"] = data["FriendlyDeviceName"]
-    return out
-
-
 def redact_sensitive(value: VerifySoftwareTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

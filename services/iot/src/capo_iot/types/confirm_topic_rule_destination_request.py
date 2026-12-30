@@ -17,12 +17,3 @@ class ConfirmTopicRuleDestinationRequest(TypedDict, closed=True):
 def serialize_json(value: ConfirmTopicRuleDestinationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ConfirmTopicRuleDestinationRequest:
-    out: ConfirmTopicRuleDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("confirmationToken") is not None:
-        out["confirmation_token"] = data["confirmationToken"]
-    else:
-        out["confirmation_token"] = ""
-    return out

@@ -53,34 +53,3 @@ def serialize_json(value: StopDurableExecutionsByFunctionRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_json(data: dict) -> StopDurableExecutionsByFunctionRequest:
-    out: StopDurableExecutionsByFunctionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("ExecutionStatuses") is not None:
-        import capo_lambda.types.stop_durable_executions_by_function_status_filter_list
-
-        out["execution_statuses"] = (
-            capo_lambda.types.stop_durable_executions_by_function_status_filter_list.deserialize_json(
-                data["ExecutionStatuses"]
-            )
-        )
-    else:
-        out["execution_statuses"] = []
-    if data.get("Qualifier") is not None:
-        out["qualifier"] = data["Qualifier"]
-    if data.get("StartedBefore") is not None:
-        import capo_lambda.types.execution_timestamp
-
-        out["started_before"] = capo_lambda.types.execution_timestamp.deserialize_json(
-            data["StartedBefore"]
-        )
-    if data.get("StopReason") is not None:
-        out["stop_reason"] = data["StopReason"]
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

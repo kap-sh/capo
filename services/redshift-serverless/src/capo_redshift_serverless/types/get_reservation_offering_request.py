@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetReservationOfferingRequest) -> dict:
     out: dict = {}
     out["offeringId"] = value["offering_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetReservationOfferingRequest:
-    out: GetReservationOfferingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("offeringId") is not None:
-        out["offering_id"] = data["offeringId"]
-    else:
-        out["offering_id"] = ""
-    return out

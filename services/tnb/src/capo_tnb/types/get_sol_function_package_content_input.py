@@ -20,12 +20,3 @@ class GetSolFunctionPackageContentInput(TypedDict, closed=True):
 def serialize_json(value: GetSolFunctionPackageContentInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSolFunctionPackageContentInput:
-    out: GetSolFunctionPackageContentInput = {}  # type: ignore[typeddict-item]
-    if data.get("vnfPkgId") is not None:
-        out["vnf_pkg_id"] = data["vnfPkgId"]
-    else:
-        out["vnf_pkg_id"] = ""
-    return out

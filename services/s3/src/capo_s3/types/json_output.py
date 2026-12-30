@@ -20,11 +20,3 @@ def serialize_xml(value: JSONOutput, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "record_delimiter" in value:
         SubElement(el, "RecordDelimiter").text = str(value["record_delimiter"])
-
-
-def deserialize_xml(el: Element) -> JSONOutput:
-    out: JSONOutput = {}  # type: ignore[typeddict-item]
-    child_record_delimiter = el.find("RecordDelimiter")
-    if child_record_delimiter is not None:
-        out["record_delimiter"] = str(child_record_delimiter.text or "")
-    return out

@@ -17,27 +17,6 @@ class Emotion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Emotion) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_rekognition.types.emotion_name
-
-        out["Type"] = capo_rekognition.types.emotion_name.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Emotion:
     out: Emotion = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

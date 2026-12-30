@@ -11,14 +11,6 @@ class OAuth2AuthorizationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2AuthorizationData) -> dict:
-    out: dict = {}
-    out["authorizationUrl"] = value["authorization_url"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> OAuth2AuthorizationData:
     out: OAuth2AuthorizationData = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:

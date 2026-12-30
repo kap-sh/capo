@@ -41,40 +41,6 @@ class System(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: System) -> dict:
-    out: dict = {}
-    out["systemArn"] = value["system_arn"]
-    out["systemId"] = value["system_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "sharing_enabled" in value:
-        out["sharingEnabled"] = value["sharing_enabled"]
-    if "tags" in value:
-        import capo_resiliencehubv2.types.tag_map
-
-        out["tags"] = capo_resiliencehubv2.types.tag_map.serialize_json(value["tags"])
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    if "organization_id" in value:
-        out["organizationId"] = value["organization_id"]
-    if "ou_id" in value:
-        out["ouId"] = value["ou_id"]
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["updatedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> System:
     out: System = {}  # type: ignore[typeddict-item]
     if data.get("systemArn") is not None:

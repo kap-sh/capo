@@ -14,15 +14,6 @@ class DescribeInsightResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInsightResponse) -> dict:
-    out: dict = {}
-    if "insight" in value:
-        import capo_eks.types.insight
-
-        out["insight"] = capo_eks.types.insight.serialize_json(value["insight"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeInsightResponse:
     out: DescribeInsightResponse = {}  # type: ignore[typeddict-item]
     if data.get("insight") is not None:

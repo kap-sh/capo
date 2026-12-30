@@ -19,19 +19,6 @@ class Alias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Alias) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "names" in value:
-        import capo_xray.types.alias_names
-
-        out["Names"] = capo_xray.types.alias_names.serialize_json(value["names"])
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> Alias:
     out: Alias = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

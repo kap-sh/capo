@@ -9,15 +9,6 @@ ChannelInfoList: TypeAlias = list["capo_kinesis_video.types.channel_info.Channel
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelInfoList) -> list:
-    import capo_kinesis_video.types.channel_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_kinesis_video.types.channel_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ChannelInfoList:
     import capo_kinesis_video.types.channel_info
 

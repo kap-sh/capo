@@ -51,67 +51,6 @@ class DescribeDeviceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDeviceOutput) -> dict:
-    out: dict = {}
-    if "last_reached_out_at" in value:
-        import capo_snow_device_management.types._prelude.timestamp
-
-        out["lastReachedOutAt"] = (
-            capo_snow_device_management.types._prelude.timestamp.serialize_json(
-                value["last_reached_out_at"]
-            )
-        )
-    if "last_updated_at" in value:
-        import capo_snow_device_management.types._prelude.timestamp
-
-        out["lastUpdatedAt"] = (
-            capo_snow_device_management.types._prelude.timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    if "tags" in value:
-        import capo_snow_device_management.types.tag_map
-
-        out["tags"] = capo_snow_device_management.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    if "managed_device_id" in value:
-        out["managedDeviceId"] = value["managed_device_id"]
-    if "managed_device_arn" in value:
-        out["managedDeviceArn"] = value["managed_device_arn"]
-    if "device_type" in value:
-        out["deviceType"] = value["device_type"]
-    if "associated_with_job" in value:
-        out["associatedWithJob"] = value["associated_with_job"]
-    if "device_state" in value:
-        out["deviceState"] = value["device_state"]
-    if "physical_network_interfaces" in value:
-        import capo_snow_device_management.types.physical_network_interface_list
-
-        out["physicalNetworkInterfaces"] = (
-            capo_snow_device_management.types.physical_network_interface_list.serialize_json(
-                value["physical_network_interfaces"]
-            )
-        )
-    if "device_capacities" in value:
-        import capo_snow_device_management.types.capacity_list
-
-        out["deviceCapacities"] = (
-            capo_snow_device_management.types.capacity_list.serialize_json(
-                value["device_capacities"]
-            )
-        )
-    if "software" in value:
-        import capo_snow_device_management.types.software_information
-
-        out["software"] = (
-            capo_snow_device_management.types.software_information.serialize_json(
-                value["software"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDeviceOutput:
     out: DescribeDeviceOutput = {}  # type: ignore[typeddict-item]
     if data.get("lastReachedOutAt") is not None:

@@ -19,21 +19,6 @@ class ListProjectsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProjectsOutput) -> dict:
-    out: dict = {}
-    if "project_summary_list" in value:
-        import capo_sagemaker.types.project_summary_list
-
-        out["ProjectSummaryList"] = (
-            capo_sagemaker.types.project_summary_list.serialize_aws_json_1_1(
-                value["project_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListProjectsOutput:
     out: ListProjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProjectSummaryList") is not None:

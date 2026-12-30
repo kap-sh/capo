@@ -30,22 +30,3 @@ def serialize_json(value: UpgradePublishedSchemaRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_json(data: dict) -> UpgradePublishedSchemaRequest:
-    out: UpgradePublishedSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DevelopmentSchemaArn") is not None:
-        out["development_schema_arn"] = data["DevelopmentSchemaArn"]
-    else:
-        out["development_schema_arn"] = ""
-    if data.get("PublishedSchemaArn") is not None:
-        out["published_schema_arn"] = data["PublishedSchemaArn"]
-    else:
-        out["published_schema_arn"] = ""
-    if data.get("MinorVersion") is not None:
-        out["minor_version"] = data["MinorVersion"]
-    else:
-        out["minor_version"] = ""
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

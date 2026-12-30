@@ -10,9 +10,5 @@ ExceptionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExceptionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ExceptionStatus:
     return cast(ExceptionStatus, data)

@@ -17,18 +17,6 @@ class ListSchedulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSchedulesResponse) -> dict:
-    out: dict = {}
-    import capo_databrew.types.schedule_list
-
-    out["Schedules"] = capo_databrew.types.schedule_list.serialize_json(
-        value["schedules"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSchedulesResponse:
     out: ListSchedulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Schedules") is not None:

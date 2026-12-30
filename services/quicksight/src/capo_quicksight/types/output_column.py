@@ -30,29 +30,6 @@ class OutputColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputColumn) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "type" in value:
-        import capo_quicksight.types.column_data_type
-
-        out["Type"] = capo_quicksight.types.column_data_type.serialize_json(
-            value["type"]
-        )
-    if "sub_type" in value:
-        import capo_quicksight.types.column_data_sub_type
-
-        out["SubType"] = capo_quicksight.types.column_data_sub_type.serialize_json(
-            value["sub_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OutputColumn:
     out: OutputColumn = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

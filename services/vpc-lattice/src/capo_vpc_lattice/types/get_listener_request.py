@@ -20,16 +20,3 @@ class GetListenerRequest(TypedDict, closed=True):
 def serialize_json(value: GetListenerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetListenerRequest:
-    out: GetListenerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceIdentifier") is not None:
-        out["service_identifier"] = data["serviceIdentifier"]
-    else:
-        out["service_identifier"] = ""
-    if data.get("listenerIdentifier") is not None:
-        out["listener_identifier"] = data["listenerIdentifier"]
-    else:
-        out["listener_identifier"] = ""
-    return out

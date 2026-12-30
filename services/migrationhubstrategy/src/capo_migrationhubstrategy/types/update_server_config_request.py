@@ -31,20 +31,3 @@ def serialize_json(value: UpdateServerConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateServerConfigRequest:
-    out: UpdateServerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serverId") is not None:
-        out["server_id"] = data["serverId"]
-    else:
-        out["server_id"] = ""
-    if data.get("strategyOption") is not None:
-        import capo_migrationhubstrategy.types.strategy_option
-
-        out["strategy_option"] = (
-            capo_migrationhubstrategy.types.strategy_option.deserialize_json(
-                data["strategyOption"]
-            )
-        )
-    return out

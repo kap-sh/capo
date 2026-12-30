@@ -26,23 +26,6 @@ class DeleteDataRepositoryAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataRepositoryAssociationResponse) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    if "lifecycle" in value:
-        import capo_fsx.types.data_repository_lifecycle
-
-        out["Lifecycle"] = (
-            capo_fsx.types.data_repository_lifecycle.serialize_aws_json_1_1(
-                value["lifecycle"]
-            )
-        )
-    if "delete_data_in_file_system" in value:
-        out["DeleteDataInFileSystem"] = value["delete_data_in_file_system"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteDataRepositoryAssociationResponse:
     out: DeleteDataRepositoryAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:

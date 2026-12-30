@@ -23,23 +23,6 @@ class FlowTemplateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlowTemplateSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "revision_number" in value:
-        out["revisionNumber"] = value["revision_number"]
-    if "created_at" in value:
-        import capo_iotthingsgraph.types.timestamp
-
-        out["createdAt"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlowTemplateSummary:
     out: FlowTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

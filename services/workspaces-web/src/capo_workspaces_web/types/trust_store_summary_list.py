@@ -11,15 +11,6 @@ TrustStoreSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustStoreSummaryList) -> list:
-    import capo_workspaces_web.types.trust_store_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces_web.types.trust_store_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TrustStoreSummaryList:
     import capo_workspaces_web.types.trust_store_summary
 

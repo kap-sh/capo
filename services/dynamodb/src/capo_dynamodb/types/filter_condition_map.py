@@ -20,14 +20,3 @@ def serialize_aws_json_1_0(input_to_serialize: FilterConditionMap) -> dict:
 
         out[key] = capo_dynamodb.types.condition.serialize_aws_json_1_0(value)
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> FilterConditionMap:
-    out: FilterConditionMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_dynamodb.types.condition
-
-        out[key] = capo_dynamodb.types.condition.deserialize_aws_json_1_0(value)
-    return out

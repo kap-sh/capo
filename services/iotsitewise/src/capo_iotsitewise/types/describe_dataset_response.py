@@ -58,65 +58,6 @@ class DescribeDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDatasetResponse) -> dict:
-    out: dict = {}
-    out["datasetId"] = value["dataset_id"]
-    out["datasetArn"] = value["dataset_arn"]
-    out["datasetName"] = value["dataset_name"]
-    out["datasetDescription"] = value["dataset_description"]
-    if "dataset_type" in value:
-        import capo_iotsitewise.types.dataset_type_enum
-
-        out["datasetType"] = capo_iotsitewise.types.dataset_type_enum.serialize_json(
-            value["dataset_type"]
-        )
-    if "dataset_config" in value:
-        import capo_iotsitewise.types.dataset_config
-
-        out["datasetConfig"] = capo_iotsitewise.types.dataset_config.serialize_json(
-            value["dataset_config"]
-        )
-    if "workspace_name" in value:
-        out["workspaceName"] = value["workspace_name"]
-    if "metadata" in value:
-        import capo_iotsitewise.types.metadata
-
-        out["metadata"] = capo_iotsitewise.types.metadata.serialize_json(
-            value["metadata"]
-        )
-    import capo_iotsitewise.types.dataset_source
-
-    out["datasetSource"] = capo_iotsitewise.types.dataset_source.serialize_json(
-        value["dataset_source"]
-    )
-    import capo_iotsitewise.types.dataset_status
-
-    out["datasetStatus"] = capo_iotsitewise.types.dataset_status.serialize_json(
-        value["dataset_status"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["datasetCreationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["dataset_creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["datasetLastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["dataset_last_update_date"]
-    )
-    if "dataset_version" in value:
-        out["datasetVersion"] = value["dataset_version"]
-    if "enrichment_status" in value:
-        import capo_iotsitewise.types.dataset_enrichment
-
-        out["enrichmentStatus"] = (
-            capo_iotsitewise.types.dataset_enrichment.serialize_json(
-                value["enrichment_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDatasetResponse:
     out: DescribeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:

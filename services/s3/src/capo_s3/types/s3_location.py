@@ -74,59 +74,6 @@ def serialize_xml(value: S3Location, parent: Element, tag: str) -> None:
         )
 
 
-def deserialize_xml(el: Element) -> S3Location:
-    out: S3Location = {}  # type: ignore[typeddict-item]
-    child_bucket_name = el.find("BucketName")
-    if child_bucket_name is not None:
-        out["bucket_name"] = str(child_bucket_name.text or "")
-    else:
-        out["bucket_name"] = ""
-    child_prefix = el.find("Prefix")
-    if child_prefix is not None:
-        out["prefix"] = str(child_prefix.text or "")
-    else:
-        out["prefix"] = ""
-    child_encryption = el.find("Encryption")
-    if child_encryption is not None:
-        import capo_s3.types.encryption
-
-        out["encryption"] = capo_s3.types.encryption.deserialize_xml(child_encryption)
-    child_canned_acl = el.find("CannedACL")
-    if child_canned_acl is not None:
-        import capo_s3.types.object_canned_acl
-
-        out["canned_acl"] = capo_s3.types.object_canned_acl.deserialize_xml(
-            child_canned_acl
-        )
-    child_access_control_list = el.find("AccessControlList")
-    if child_access_control_list is not None:
-        import capo_s3.types.grants
-
-        out["access_control_list"] = capo_s3.types.grants.deserialize_xml(
-            child_access_control_list
-        )
-    child_tagging = el.find("Tagging")
-    if child_tagging is not None:
-        import capo_s3.types.tagging
-
-        out["tagging"] = capo_s3.types.tagging.deserialize_xml(child_tagging)
-    child_user_metadata = el.find("UserMetadata")
-    if child_user_metadata is not None:
-        import capo_s3.types.user_metadata
-
-        out["user_metadata"] = capo_s3.types.user_metadata.deserialize_xml(
-            child_user_metadata
-        )
-    child_storage_class = el.find("StorageClass")
-    if child_storage_class is not None:
-        import capo_s3.types.storage_class
-
-        out["storage_class"] = capo_s3.types.storage_class.deserialize_xml(
-            child_storage_class
-        )
-    return out
-
-
 def redact_sensitive(value: S3Location) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encryption" in value:

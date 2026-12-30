@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -63,31 +61,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CreateTransitGatewayPolicyTableEntryRequest:
-    out: CreateTransitGatewayPolicyTableEntryRequest = {}  # type: ignore[typeddict-item]
-    child_transit_gateway_policy_table_id = el.find("TransitGatewayPolicyTableId")
-    if child_transit_gateway_policy_table_id is not None:
-        out["transit_gateway_policy_table_id"] = str(
-            child_transit_gateway_policy_table_id.text or ""
-        )
-    child_policy_rule_number = el.find("PolicyRuleNumber")
-    if child_policy_rule_number is not None:
-        out["policy_rule_number"] = str(child_policy_rule_number.text or "")
-    child_policy_rule = el.find("PolicyRule")
-    if child_policy_rule is not None:
-        import capo_ec2.types.transit_gateway_request_policy_rule
-
-        out["policy_rule"] = (
-            capo_ec2.types.transit_gateway_request_policy_rule.deserialize_ec2_query(
-                child_policy_rule
-            )
-        )
-    child_target_route_table_id = el.find("TargetRouteTableId")
-    if child_target_route_table_id is not None:
-        out["target_route_table_id"] = str(child_target_route_table_id.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

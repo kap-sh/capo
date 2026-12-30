@@ -34,30 +34,3 @@ def serialize_json(value: DetectorStateDefinition) -> dict:
         value["timers"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DetectorStateDefinition:
-    out: DetectorStateDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("stateName") is not None:
-        out["state_name"] = data["stateName"]
-    else:
-        out["state_name"] = ""
-    if data.get("variables") is not None:
-        import capo_iot_events_data.types.variable_definitions
-
-        out["variables"] = (
-            capo_iot_events_data.types.variable_definitions.deserialize_json(
-                data["variables"]
-            )
-        )
-    else:
-        out["variables"] = []
-    if data.get("timers") is not None:
-        import capo_iot_events_data.types.timer_definitions
-
-        out["timers"] = capo_iot_events_data.types.timer_definitions.deserialize_json(
-            data["timers"]
-        )
-    else:
-        out["timers"] = []
-    return out

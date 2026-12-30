@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: PutRegistryScanningConfigurationRequest) -> di
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRegistryScanningConfigurationRequest:
-    out: PutRegistryScanningConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanType") is not None:
-        import capo_ecr.types.scan_type
-
-        out["scan_type"] = capo_ecr.types.scan_type.deserialize_aws_json_1_1(
-            data["scanType"]
-        )
-    if data.get("rules") is not None:
-        import capo_ecr.types.registry_scanning_rule_list
-
-        out["rules"] = (
-            capo_ecr.types.registry_scanning_rule_list.deserialize_aws_json_1_1(
-                data["rules"]
-            )
-        )
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_devops_agent.errors import DeserializationError, SerializationError
+from capo_devops_agent.errors import DeserializationError
 from capo_devops_agent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -26,31 +26,6 @@ Message: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Message) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"Message: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "userMessage" in value:
-        import capo_devops_agent.types.user_message
-
-        return {
-            "userMessage": capo_devops_agent.types.user_message.serialize_json(
-                value["userMessage"]
-            )
-        }
-    elif "assistantMessage" in value:
-        import capo_devops_agent.types.assistant_message
-
-        return {
-            "assistantMessage": capo_devops_agent.types.assistant_message.serialize_json(
-                value["assistantMessage"]
-            )
-        }
-    else:
-        raise SerializationError("Message: no variant present")
-
-
 def deserialize_json(data: dict) -> Message:
     if data.get("userMessage") is not None:
         import capo_devops_agent.types.user_message

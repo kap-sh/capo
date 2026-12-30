@@ -16,19 +16,6 @@ class DescribeFlywheelIterationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFlywheelIterationResponse) -> dict:
-    out: dict = {}
-    if "flywheel_iteration_properties" in value:
-        import capo_comprehend.types.flywheel_iteration_properties
-
-        out["FlywheelIterationProperties"] = (
-            capo_comprehend.types.flywheel_iteration_properties.serialize_aws_json_1_1(
-                value["flywheel_iteration_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFlywheelIterationResponse:
     out: DescribeFlywheelIterationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelIterationProperties") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFlywheelIterationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFlywheelIterationResponse) -> dict:
-    out: dict = {}
-    if "flywheel_iteration_properties" in value:
-        import capo_comprehend.types.flywheel_iteration_properties
-
-        out["FlywheelIterationProperties"] = (
-            capo_comprehend.types.flywheel_iteration_properties.serialize_cbor(
-                value["flywheel_iteration_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeFlywheelIterationResponse:
     out: DescribeFlywheelIterationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelIterationProperties") is not None:

@@ -70,67 +70,6 @@ class SourceServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceServer) -> dict:
-    out: dict = {}
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
-    if "recovery_instance_id" in value:
-        out["recoveryInstanceId"] = value["recovery_instance_id"]
-    if "last_launch_result" in value:
-        out["lastLaunchResult"] = value["last_launch_result"]
-    if "data_replication_info" in value:
-        import capo_drs.types.data_replication_info
-
-        out["dataReplicationInfo"] = (
-            capo_drs.types.data_replication_info.serialize_json(
-                value["data_replication_info"]
-            )
-        )
-    if "life_cycle" in value:
-        import capo_drs.types.life_cycle
-
-        out["lifeCycle"] = capo_drs.types.life_cycle.serialize_json(value["life_cycle"])
-    if "source_properties" in value:
-        import capo_drs.types.source_properties
-
-        out["sourceProperties"] = capo_drs.types.source_properties.serialize_json(
-            value["source_properties"]
-        )
-    if "staging_area" in value:
-        import capo_drs.types.staging_area
-
-        out["stagingArea"] = capo_drs.types.staging_area.serialize_json(
-            value["staging_area"]
-        )
-    if "source_cloud_properties" in value:
-        import capo_drs.types.source_cloud_properties
-
-        out["sourceCloudProperties"] = (
-            capo_drs.types.source_cloud_properties.serialize_json(
-                value["source_cloud_properties"]
-            )
-        )
-    if "replication_direction" in value:
-        out["replicationDirection"] = value["replication_direction"]
-    if "reversed_direction_source_server_arn" in value:
-        out["reversedDirectionSourceServerArn"] = value[
-            "reversed_direction_source_server_arn"
-        ]
-    if "source_network_id" in value:
-        out["sourceNetworkID"] = value["source_network_id"]
-    if "agent_version" in value:
-        out["agentVersion"] = value["agent_version"]
-    if "multi_az_enabled_type" in value:
-        out["multiAzEnabledType"] = value["multi_az_enabled_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> SourceServer:
     out: SourceServer = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:

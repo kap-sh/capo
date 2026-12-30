@@ -33,37 +33,6 @@ class TaskTemplateMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateMetadata) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_connect.types.task_template_status
-
-        out["Status"] = capo_connect.types.task_template_status.serialize_json(
-            value["status"]
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "created_time" in value:
-        import capo_connect.types.timestamp
-
-        out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TaskTemplateMetadata:
     out: TaskTemplateMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

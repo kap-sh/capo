@@ -18,23 +18,6 @@ class MetricSignalLoss(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricSignalLoss) -> dict:
-    out: dict = {}
-    if "last_reported_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["lastReportedAt"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-                value["last_reported_at"]
-            )
-        )
-    if "missing_minutes" in value:
-        out["missingMinutes"] = value["missing_minutes"]
-    if "last_value" in value:
-        out["lastValue"] = value["last_value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MetricSignalLoss:
     out: MetricSignalLoss = {}  # type: ignore[typeddict-item]
     if data.get("lastReportedAt") is not None:

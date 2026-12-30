@@ -39,30 +39,3 @@ def serialize_aws_json_1_1(value: SendAutomationSignalRequest) -> dict:
             value["payload"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SendAutomationSignalRequest:
-    out: SendAutomationSignalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutomationExecutionId") is not None:
-        out["automation_execution_id"] = data["AutomationExecutionId"]
-    else:
-        out["automation_execution_id"] = ""
-    if data.get("SignalType") is not None:
-        import capo_ssm.types.signal_type
-
-        out["signal_type"] = capo_ssm.types.signal_type.deserialize_aws_json_1_1(
-            data["SignalType"]
-        )
-    else:
-        import typing
-
-        out["signal_type"] = typing.cast("capo_ssm.types.signal_type.SignalType", "")
-    if data.get("Payload") is not None:
-        import capo_ssm.types.automation_parameter_map
-
-        out["payload"] = (
-            capo_ssm.types.automation_parameter_map.deserialize_aws_json_1_1(
-                data["Payload"]
-            )
-        )
-    return out

@@ -18,14 +18,3 @@ def serialize_json(value: AuditTargets) -> list:
     for item in value:
         out.append(capo_application_signals.types.audit_target.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AuditTargets:
-    import capo_application_signals.types.audit_target
-
-    out: AuditTargets = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_application_signals.types.audit_target.deserialize_json(item))
-    return out

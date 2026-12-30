@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.logical_resource_ids
     import capo_cloudformation.types.stack_name_or_id
@@ -33,20 +31,3 @@ def serialize_query(
         capo_cloudformation.types.logical_resource_ids.serialize_query(
             value["logical_resource_ids"], pairs, f"{key_prefix}LogicalResourceIds"
         )
-
-
-def deserialize_query(el: Element) -> DetectStackDriftInput:
-    out: DetectStackDriftInput = {}  # type: ignore[typeddict-item]
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_logical_resource_ids = el.find("LogicalResourceIds")
-    if child_logical_resource_ids is not None:
-        import capo_cloudformation.types.logical_resource_ids
-
-        out["logical_resource_ids"] = (
-            capo_cloudformation.types.logical_resource_ids.deserialize_query(
-                child_logical_resource_ids
-            )
-        )
-    return out

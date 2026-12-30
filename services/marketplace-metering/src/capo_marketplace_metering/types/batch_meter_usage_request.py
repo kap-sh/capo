@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: BatchMeterUsageRequest) -> dict:
     if "product_code" in value:
         out["ProductCode"] = value["product_code"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchMeterUsageRequest:
-    out: BatchMeterUsageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UsageRecords") is not None:
-        import capo_marketplace_metering.types.usage_record_list
-
-        out["usage_records"] = (
-            capo_marketplace_metering.types.usage_record_list.deserialize_aws_json_1_1(
-                data["UsageRecords"]
-            )
-        )
-    else:
-        out["usage_records"] = []
-    if data.get("ProductCode") is not None:
-        out["product_code"] = data["ProductCode"]
-    return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteStateTemplateRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteStateTemplateRequest:
-    out: DeleteStateTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    return out

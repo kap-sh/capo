@@ -17,12 +17,3 @@ class GetMigrationRequest(TypedDict, closed=True):
 def serialize_json(value: GetMigrationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMigrationRequest:
-    out: GetMigrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("migrationId") is not None:
-        out["migration_id"] = data["migrationId"]
-    else:
-        out["migration_id"] = ""
-    return out

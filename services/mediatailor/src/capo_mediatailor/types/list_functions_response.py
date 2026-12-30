@@ -19,21 +19,6 @@ class ListFunctionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFunctionsResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_mediatailor.types.__list_of_functions_response
-
-        out["Items"] = (
-            capo_mediatailor.types.__list_of_functions_response.serialize_json(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFunctionsResponse:
     out: ListFunctionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

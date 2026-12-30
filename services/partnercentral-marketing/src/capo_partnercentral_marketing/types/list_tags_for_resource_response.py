@@ -19,18 +19,6 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTagsForResourceResponse) -> dict:
-    out: dict = {}
-    out["ResourceArn"] = value["resource_arn"]
-    if "tags" in value:
-        import capo_partnercentral_marketing.types.tag_list
-
-        out["Tags"] = capo_partnercentral_marketing.types.tag_list.serialize_cbor(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

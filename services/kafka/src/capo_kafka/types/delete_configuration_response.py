@@ -17,19 +17,6 @@ class DeleteConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConfigurationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "state" in value:
-        import capo_kafka.types.configuration_state
-
-        out["state"] = capo_kafka.types.configuration_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteConfigurationResponse:
     out: DeleteConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

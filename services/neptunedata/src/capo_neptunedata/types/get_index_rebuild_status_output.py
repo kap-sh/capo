@@ -35,45 +35,6 @@ class GetIndexRebuildStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIndexRebuildStatusOutput) -> dict:
-    out: dict = {}
-    import capo_neptunedata.types.rebuild_status
-
-    out["status"] = capo_neptunedata.types.rebuild_status.serialize_json(
-        value["status"]
-    )
-    import capo_neptunedata.types.scope
-
-    out["scope"] = capo_neptunedata.types.scope.serialize_json(value["scope"])
-    out["concurrency"] = value["concurrency"]
-    import capo_neptunedata.types.write_buffer_size
-
-    out["writeBufferSize"] = capo_neptunedata.types.write_buffer_size.serialize_json(
-        value["write_buffer_size"]
-    )
-    import capo_neptunedata._protocol.serialize
-
-    out["startTime"] = capo_neptunedata._protocol.serialize.fmt_date_time(
-        value["start_time"]
-    )
-    out["progressPercentage"] = value["progress_percentage"]
-    if "estimated_end_time" in value:
-        import capo_neptunedata._protocol.serialize
-
-        out["estimatedEndTime"] = capo_neptunedata._protocol.serialize.fmt_date_time(
-            value["estimated_end_time"]
-        )
-    if "end_time" in value:
-        import capo_neptunedata._protocol.serialize
-
-        out["endTime"] = capo_neptunedata._protocol.serialize.fmt_date_time(
-            value["end_time"]
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetIndexRebuildStatusOutput:
     out: GetIndexRebuildStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

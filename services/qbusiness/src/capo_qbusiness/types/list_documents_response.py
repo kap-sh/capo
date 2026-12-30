@@ -19,21 +19,6 @@ class ListDocumentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDocumentsResponse) -> dict:
-    out: dict = {}
-    if "document_detail_list" in value:
-        import capo_qbusiness.types.document_detail_list
-
-        out["documentDetailList"] = (
-            capo_qbusiness.types.document_detail_list.serialize_json(
-                value["document_detail_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDocumentsResponse:
     out: ListDocumentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("documentDetailList") is not None:

@@ -40,53 +40,6 @@ class NetworkActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkActivity) -> dict:
-    out: dict = {}
-    if "protocol" in value:
-        out["protocol"] = value["protocol"]
-    if "direction" in value:
-        out["direction"] = value["direction"]
-    if "method" in value:
-        out["method"] = value["method"]
-    if "blocked" in value:
-        out["blocked"] = value["blocked"]
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "ports" in value:
-        import capo_guardduty.types.network_ports
-
-        out["ports"] = capo_guardduty.types.network_ports.serialize_json(value["ports"])
-    if "traffic" in value:
-        import capo_guardduty.types.network_traffic
-
-        out["traffic"] = capo_guardduty.types.network_traffic.serialize_json(
-            value["traffic"]
-        )
-    if "anomaly" in value:
-        import capo_guardduty.types.network_anomaly
-
-        out["anomaly"] = capo_guardduty.types.network_anomaly.serialize_json(
-            value["anomaly"]
-        )
-    if "dns" in value:
-        import capo_guardduty.types.dns_context
-
-        out["dns"] = capo_guardduty.types.dns_context.serialize_json(value["dns"])
-    if "counts" in value:
-        import capo_guardduty.types.network_counts
-
-        out["counts"] = capo_guardduty.types.network_counts.serialize_json(
-            value["counts"]
-        )
-    if "enrichment" in value:
-        import capo_guardduty.types.enrichment
-
-        out["enrichment"] = capo_guardduty.types.enrichment.serialize_json(
-            value["enrichment"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkActivity:
     out: NetworkActivity = {}  # type: ignore[typeddict-item]
     if data.get("protocol") is not None:

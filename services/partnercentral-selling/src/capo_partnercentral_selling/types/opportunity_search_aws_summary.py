@@ -26,29 +26,6 @@ class OpportunitySearchAwsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchAwsSummary) -> dict:
-    out: dict = {}
-    if "origin" in value:
-        import capo_partnercentral_selling.types.opportunity_origin
-
-        out["Origin"] = (
-            capo_partnercentral_selling.types.opportunity_origin.serialize_aws_json_1_0(
-                value["origin"]
-            )
-        )
-    if "cosell_motion" in value:
-        out["CosellMotion"] = value["cosell_motion"]
-    if "insights" in value:
-        import capo_partnercentral_selling.types.opportunity_search_insights
-
-        out["Insights"] = (
-            capo_partnercentral_selling.types.opportunity_search_insights.serialize_aws_json_1_0(
-                value["insights"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAwsSummary:
     out: OpportunitySearchAwsSummary = {}  # type: ignore[typeddict-item]
     if data.get("Origin") is not None:

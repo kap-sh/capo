@@ -23,12 +23,3 @@ def serialize_json(value: ServiceNowProviderConfiguration) -> dict:
     if "secret_arn" in value:
         out["SecretArn"] = value["secret_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ServiceNowProviderConfiguration:
-    out: ServiceNowProviderConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceName") is not None:
-        out["instance_name"] = data["InstanceName"]
-    if data.get("SecretArn") is not None:
-        out["secret_arn"] = data["SecretArn"]
-    return out

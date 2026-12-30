@@ -33,43 +33,6 @@ class BatchGetPolicyOutputItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetPolicyOutputItem) -> dict:
-    out: dict = {}
-    out["policyStoreId"] = value["policy_store_id"]
-    out["policyId"] = value["policy_id"]
-    import capo_verifiedpermissions.types.policy_type
-
-    out["policyType"] = (
-        capo_verifiedpermissions.types.policy_type.serialize_aws_json_1_0(
-            value["policy_type"]
-        )
-    )
-    import capo_verifiedpermissions.types.policy_definition_detail
-
-    out["definition"] = (
-        capo_verifiedpermissions.types.policy_definition_detail.serialize_aws_json_1_0(
-            value["definition"]
-        )
-    )
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["createdDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["lastUpdatedDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["last_updated_date"]
-        )
-    )
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutputItem:
     out: BatchGetPolicyOutputItem = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:

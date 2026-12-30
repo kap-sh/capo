@@ -37,32 +37,6 @@ class PrivacyBudgetTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivacyBudgetTemplateSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["membershipId"] = value["membership_id"]
-    out["membershipArn"] = value["membership_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    out["collaborationArn"] = value["collaboration_arn"]
-    import capo_cleanrooms.types.privacy_budget_type
-
-    out["privacyBudgetType"] = capo_cleanrooms.types.privacy_budget_type.serialize_json(
-        value["privacy_budget_type"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PrivacyBudgetTemplateSummary:
     out: PrivacyBudgetTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

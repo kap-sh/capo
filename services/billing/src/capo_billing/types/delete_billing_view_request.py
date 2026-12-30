@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: DeleteBillingViewRequest) -> dict:
     if "force" in value:
         out["force"] = value["force"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteBillingViewRequest:
-    out: DeleteBillingViewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    return out

@@ -38,28 +38,3 @@ def serialize_json(value: ResumeContactRecordingRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ResumeContactRecordingRequest:
-    out: ResumeContactRecordingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("InitialContactId") is not None:
-        out["initial_contact_id"] = data["InitialContactId"]
-    else:
-        out["initial_contact_id"] = ""
-    if data.get("ContactRecordingType") is not None:
-        import capo_connect.types.contact_recording_type
-
-        out["contact_recording_type"] = (
-            capo_connect.types.contact_recording_type.deserialize_json(
-                data["ContactRecordingType"]
-            )
-        )
-    return out

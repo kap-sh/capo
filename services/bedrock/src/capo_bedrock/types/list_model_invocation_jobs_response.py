@@ -19,21 +19,6 @@ class ListModelInvocationJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListModelInvocationJobsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "invocation_job_summaries" in value:
-        import capo_bedrock.types.model_invocation_job_summaries
-
-        out["invocationJobSummaries"] = (
-            capo_bedrock.types.model_invocation_job_summaries.serialize_json(
-                value["invocation_job_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListModelInvocationJobsResponse:
     out: ListModelInvocationJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

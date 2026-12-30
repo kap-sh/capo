@@ -29,14 +29,3 @@ def serialize_json(value: ListManagedSchemaArnsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListManagedSchemaArnsRequest:
-    out: ListManagedSchemaArnsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SchemaArn") is not None:
-        out["schema_arn"] = data["SchemaArn"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

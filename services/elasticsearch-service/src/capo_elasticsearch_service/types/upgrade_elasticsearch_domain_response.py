@@ -30,33 +30,6 @@ class UpgradeElasticsearchDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradeElasticsearchDomainResponse) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "target_version" in value:
-        out["TargetVersion"] = value["target_version"]
-    if "perform_check_only" in value:
-        out["PerformCheckOnly"] = value["perform_check_only"]
-    if "deployment_strategy_options" in value:
-        import capo_elasticsearch_service.types.deployment_strategy_override_options
-
-        out["DeploymentStrategyOptions"] = (
-            capo_elasticsearch_service.types.deployment_strategy_override_options.serialize_json(
-                value["deployment_strategy_options"]
-            )
-        )
-    if "change_progress_details" in value:
-        import capo_elasticsearch_service.types.change_progress_details
-
-        out["ChangeProgressDetails"] = (
-            capo_elasticsearch_service.types.change_progress_details.serialize_json(
-                value["change_progress_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpgradeElasticsearchDomainResponse:
     out: UpgradeElasticsearchDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

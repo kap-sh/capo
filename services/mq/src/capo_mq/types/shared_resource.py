@@ -28,41 +28,6 @@ class SharedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharedResource) -> dict:
-    out: dict = {}
-    if "dns_names" in value:
-        import capo_mq.types.__list_of__string
-
-        out["dnsNames"] = capo_mq.types.__list_of__string.serialize_json(
-            value["dns_names"]
-        )
-    if "error" in value:
-        import capo_mq.types.shared_resource_error
-
-        out["error"] = capo_mq.types.shared_resource_error.serialize_json(
-            value["error"]
-        )
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "resource_share_arns" in value:
-        import capo_mq.types.__list_of__string
-
-        out["resourceShareArns"] = capo_mq.types.__list_of__string.serialize_json(
-            value["resource_share_arns"]
-        )
-    if "status" in value:
-        import capo_mq.types.shared_resource_status
-
-        out["status"] = capo_mq.types.shared_resource_status.serialize_json(
-            value["status"]
-        )
-    if "type" in value:
-        import capo_mq.types.shared_resource_type
-
-        out["type"] = capo_mq.types.shared_resource_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> SharedResource:
     out: SharedResource = {}  # type: ignore[typeddict-item]
     if data.get("dnsNames") is not None:

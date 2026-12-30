@@ -21,16 +21,3 @@ def serialize_json(value: AssetTargetNameMap) -> dict:
     out["assetId"] = value["asset_id"]
     out["targetName"] = value["target_name"]
     return out
-
-
-def deserialize_json(data: dict) -> AssetTargetNameMap:
-    out: AssetTargetNameMap = {}  # type: ignore[typeddict-item]
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    else:
-        out["asset_id"] = ""
-    if data.get("targetName") is not None:
-        out["target_name"] = data["targetName"]
-    else:
-        out["target_name"] = ""
-    return out

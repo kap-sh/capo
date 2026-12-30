@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#ValidationStrategyMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ValidationStrategyMode: TypeAlias = Literal[
     "STRICT",
@@ -11,7 +11,3 @@ ValidationStrategyMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ValidationStrategyMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ValidationStrategyMode:
-    return cast(ValidationStrategyMode, data)

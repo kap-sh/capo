@@ -27,25 +27,6 @@ class CodeContentDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeContentDescription) -> dict:
-    out: dict = {}
-    if "text_content" in value:
-        out["TextContent"] = value["text_content"]
-    if "code_md5" in value:
-        out["CodeMD5"] = value["code_md5"]
-    if "code_size" in value:
-        out["CodeSize"] = value["code_size"]
-    if "s3_application_code_location_description" in value:
-        import capo_kinesis_analytics_v2.types.s3_application_code_location_description
-
-        out["S3ApplicationCodeLocationDescription"] = (
-            capo_kinesis_analytics_v2.types.s3_application_code_location_description.serialize_aws_json_1_1(
-                value["s3_application_code_location_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CodeContentDescription:
     out: CodeContentDescription = {}  # type: ignore[typeddict-item]
     if data.get("TextContent") is not None:

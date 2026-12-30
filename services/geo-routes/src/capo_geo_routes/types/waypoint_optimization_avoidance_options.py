@@ -62,33 +62,6 @@ def serialize_json(value: WaypointOptimizationAvoidanceOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationAvoidanceOptions:
-    out: WaypointOptimizationAvoidanceOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Areas") is not None:
-        import capo_geo_routes.types.waypoint_optimization_avoidance_area_list
-
-        out["areas"] = (
-            capo_geo_routes.types.waypoint_optimization_avoidance_area_list.deserialize_json(
-                data["Areas"]
-            )
-        )
-    if data.get("CarShuttleTrains") is not None:
-        out["car_shuttle_trains"] = data["CarShuttleTrains"]
-    if data.get("ControlledAccessHighways") is not None:
-        out["controlled_access_highways"] = data["ControlledAccessHighways"]
-    if data.get("DirtRoads") is not None:
-        out["dirt_roads"] = data["DirtRoads"]
-    if data.get("Ferries") is not None:
-        out["ferries"] = data["Ferries"]
-    if data.get("TollRoads") is not None:
-        out["toll_roads"] = data["TollRoads"]
-    if data.get("Tunnels") is not None:
-        out["tunnels"] = data["Tunnels"]
-    if data.get("UTurns") is not None:
-        out["u_turns"] = data["UTurns"]
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationAvoidanceOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "areas" in value:

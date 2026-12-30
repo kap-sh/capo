@@ -45,33 +45,6 @@ def serialize_json(value: CreateLogicallyAirGappedBackupVaultInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateLogicallyAirGappedBackupVaultInput:
-    out: CreateLogicallyAirGappedBackupVaultInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("BackupVaultTags") is not None:
-        import capo_backup.types.tags
-
-        out["backup_vault_tags"] = capo_backup.types.tags.deserialize_json(
-            data["BackupVaultTags"]
-        )
-    if data.get("CreatorRequestId") is not None:
-        out["creator_request_id"] = data["CreatorRequestId"]
-    if data.get("MinRetentionDays") is not None:
-        out["min_retention_days"] = data["MinRetentionDays"]
-    else:
-        out["min_retention_days"] = 0
-    if data.get("MaxRetentionDays") is not None:
-        out["max_retention_days"] = data["MaxRetentionDays"]
-    else:
-        out["max_retention_days"] = 0
-    if data.get("EncryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["EncryptionKeyArn"]
-    return out
-
-
 def redact_sensitive(value: CreateLogicallyAirGappedBackupVaultInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backup_vault_tags" in value:

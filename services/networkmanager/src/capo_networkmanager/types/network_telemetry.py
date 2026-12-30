@@ -47,33 +47,6 @@ class NetworkTelemetry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkTelemetry) -> dict:
-    out: dict = {}
-    if "registered_gateway_arn" in value:
-        out["RegisteredGatewayArn"] = value["registered_gateway_arn"]
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "aws_region" in value:
-        out["AwsRegion"] = value["aws_region"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "address" in value:
-        out["Address"] = value["address"]
-    if "health" in value:
-        import capo_networkmanager.types.connection_health
-
-        out["Health"] = capo_networkmanager.types.connection_health.serialize_json(
-            value["health"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkTelemetry:
     out: NetworkTelemetry = {}  # type: ignore[typeddict-item]
     if data.get("RegisteredGatewayArn") is not None:

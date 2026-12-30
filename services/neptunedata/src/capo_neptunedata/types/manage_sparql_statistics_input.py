@@ -27,16 +27,3 @@ def serialize_json(value: ManageSparqlStatisticsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ManageSparqlStatisticsInput:
-    out: ManageSparqlStatisticsInput = {}  # type: ignore[typeddict-item]
-    if data.get("mode") is not None:
-        import capo_neptunedata.types.statistics_auto_generation_mode
-
-        out["mode"] = (
-            capo_neptunedata.types.statistics_auto_generation_mode.deserialize_json(
-                data["mode"]
-            )
-        )
-    return out

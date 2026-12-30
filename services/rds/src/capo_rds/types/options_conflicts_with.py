@@ -11,31 +11,11 @@ OptionsConflictsWith: TypeAlias = list["capo_rds.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OptionsConflictsWith, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        pairs.append((f"{prefix}.OptionConflictName.{n}", str(item)))
-
-
 def deserialize_query(el: Element) -> OptionsConflictsWith:
     out: OptionsConflictsWith = []
     for child in el.findall("OptionConflictName"):
         out.append(str(child.text or ""))
     return out
-
-
-def serialize_query_flat(
-    value: OptionsConflictsWith, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        pairs.append((f"{prefix}.{n}", str(item)))
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> OptionsConflictsWith:

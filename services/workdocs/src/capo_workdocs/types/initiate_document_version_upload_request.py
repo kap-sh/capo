@@ -72,37 +72,6 @@ def serialize_json(value: InitiateDocumentVersionUploadRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InitiateDocumentVersionUploadRequest:
-    out: InitiateDocumentVersionUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ContentCreatedTimestamp") is not None:
-        import capo_workdocs.types.timestamp_type
-
-        out["content_created_timestamp"] = (
-            capo_workdocs.types.timestamp_type.deserialize_json(
-                data["ContentCreatedTimestamp"]
-            )
-        )
-    if data.get("ContentModifiedTimestamp") is not None:
-        import capo_workdocs.types.timestamp_type
-
-        out["content_modified_timestamp"] = (
-            capo_workdocs.types.timestamp_type.deserialize_json(
-                data["ContentModifiedTimestamp"]
-            )
-        )
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    if data.get("DocumentSizeInBytes") is not None:
-        out["document_size_in_bytes"] = data["DocumentSizeInBytes"]
-    if data.get("ParentFolderId") is not None:
-        out["parent_folder_id"] = data["ParentFolderId"]
-    return out
-
-
 def redact_sensitive(value: InitiateDocumentVersionUploadRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

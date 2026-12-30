@@ -16,15 +16,6 @@ class GetSuiteRunReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSuiteRunReportResponse) -> dict:
-    out: dict = {}
-    if "qualification_report_download_url" in value:
-        out["qualificationReportDownloadUrl"] = value[
-            "qualification_report_download_url"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSuiteRunReportResponse:
     out: GetSuiteRunReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("qualificationReportDownloadUrl") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_translate.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_translate.types.client_token_string
     import capo_translate.types.description
@@ -60,47 +58,6 @@ def serialize_aws_json_1_1(value: CreateParallelDataRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateParallelDataRequest:
-    out: CreateParallelDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ParallelDataConfig") is not None:
-        import capo_translate.types.parallel_data_config
-
-        out["parallel_data_config"] = (
-            capo_translate.types.parallel_data_config.deserialize_aws_json_1_1(
-                data["ParallelDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateParallelDataRequest.parallel_data_config required"
-        )
-    if data.get("EncryptionKey") is not None:
-        import capo_translate.types.encryption_key
-
-        out["encryption_key"] = (
-            capo_translate.types.encryption_key.deserialize_aws_json_1_1(
-                data["EncryptionKey"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_translate.types.tag_list
-
-        out["tags"] = capo_translate.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateParallelDataRequest) -> dict:
     out: dict = {}
@@ -125,41 +82,4 @@ def serialize_cbor(value: CreateParallelDataRequest) -> dict:
         import capo_translate.types.tag_list
 
         out["Tags"] = capo_translate.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateParallelDataRequest:
-    out: CreateParallelDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ParallelDataConfig") is not None:
-        import capo_translate.types.parallel_data_config
-
-        out["parallel_data_config"] = (
-            capo_translate.types.parallel_data_config.deserialize_cbor(
-                data["ParallelDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateParallelDataRequest.parallel_data_config required"
-        )
-    if data.get("EncryptionKey") is not None:
-        import capo_translate.types.encryption_key
-
-        out["encryption_key"] = capo_translate.types.encryption_key.deserialize_cbor(
-            data["EncryptionKey"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_translate.types.tag_list
-
-        out["tags"] = capo_translate.types.tag_list.deserialize_cbor(data["Tags"])
     return out

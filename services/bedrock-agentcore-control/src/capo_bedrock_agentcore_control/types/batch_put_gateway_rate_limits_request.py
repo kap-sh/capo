@@ -36,24 +36,3 @@ def serialize_json(value: BatchPutGatewayRateLimitsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchPutGatewayRateLimitsRequest:
-    out: BatchPutGatewayRateLimitsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayIdentifier") is not None:
-        out["gateway_identifier"] = data["gatewayIdentifier"]
-    else:
-        out["gateway_identifier"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("rateLimits") is not None:
-        import capo_bedrock_agentcore_control.types.batch_put_limit_entries
-
-        out["rate_limits"] = (
-            capo_bedrock_agentcore_control.types.batch_put_limit_entries.deserialize_json(
-                data["rateLimits"]
-            )
-        )
-    else:
-        out["rate_limits"] = []
-    return out

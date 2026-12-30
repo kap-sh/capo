@@ -30,26 +30,3 @@ def serialize_aws_json_1_1(value: UpdateRegexPatternSetRequest) -> dict:
     )
     out["ChangeToken"] = value["change_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateRegexPatternSetRequest:
-    out: UpdateRegexPatternSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegexPatternSetId") is not None:
-        out["regex_pattern_set_id"] = data["RegexPatternSetId"]
-    else:
-        out["regex_pattern_set_id"] = ""
-    if data.get("Updates") is not None:
-        import capo_waf.types.regex_pattern_set_updates
-
-        out["updates"] = (
-            capo_waf.types.regex_pattern_set_updates.deserialize_aws_json_1_1(
-                data["Updates"]
-            )
-        )
-    else:
-        out["updates"] = []
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    return out

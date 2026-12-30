@@ -47,65 +47,6 @@ class RequestBasedServiceLevelIndicatorMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestBasedServiceLevelIndicatorMetric) -> dict:
-    out: dict = {}
-    if "key_attributes" in value:
-        import capo_application_signals.types.attributes
-
-        out["KeyAttributes"] = capo_application_signals.types.attributes.serialize_json(
-            value["key_attributes"]
-        )
-    if "operation_name" in value:
-        out["OperationName"] = value["operation_name"]
-    if "metric_type" in value:
-        import capo_application_signals.types.service_level_indicator_metric_type
-
-        out["MetricType"] = (
-            capo_application_signals.types.service_level_indicator_metric_type.serialize_json(
-                value["metric_type"]
-            )
-        )
-    import capo_application_signals.types.metric_data_queries
-
-    out["TotalRequestCountMetric"] = (
-        capo_application_signals.types.metric_data_queries.serialize_json(
-            value["total_request_count_metric"]
-        )
-    )
-    import capo_application_signals.types.monitored_request_count_metric_data_queries
-
-    out["MonitoredRequestCountMetric"] = (
-        capo_application_signals.types.monitored_request_count_metric_data_queries.serialize_json(
-            value["monitored_request_count_metric"]
-        )
-    )
-    if "dependency_config" in value:
-        import capo_application_signals.types.dependency_config
-
-        out["DependencyConfig"] = (
-            capo_application_signals.types.dependency_config.serialize_json(
-                value["dependency_config"]
-            )
-        )
-    if "metric_source" in value:
-        import capo_application_signals.types.metric_source
-
-        out["MetricSource"] = (
-            capo_application_signals.types.metric_source.serialize_json(
-                value["metric_source"]
-            )
-        )
-    if "composite_sli_config" in value:
-        import capo_application_signals.types.composite_sli_config
-
-        out["CompositeSliConfig"] = (
-            capo_application_signals.types.composite_sli_config.serialize_json(
-                value["composite_sli_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorMetric:
     out: RequestBasedServiceLevelIndicatorMetric = {}  # type: ignore[typeddict-item]
     if data.get("KeyAttributes") is not None:

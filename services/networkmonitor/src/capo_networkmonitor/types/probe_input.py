@@ -47,34 +47,3 @@ def serialize_json(value: ProbeInput) -> dict:
 
         out["tags"] = capo_networkmonitor.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> ProbeInput:
-    out: ProbeInput = {}  # type: ignore[typeddict-item]
-    if data.get("sourceArn") is not None:
-        out["source_arn"] = data["sourceArn"]
-    else:
-        out["source_arn"] = ""
-    if data.get("destination") is not None:
-        out["destination"] = data["destination"]
-    else:
-        out["destination"] = ""
-    if data.get("destinationPort") is not None:
-        out["destination_port"] = data["destinationPort"]
-    if data.get("protocol") is not None:
-        import capo_networkmonitor.types.protocol
-
-        out["protocol"] = capo_networkmonitor.types.protocol.deserialize_json(
-            data["protocol"]
-        )
-    else:
-        import typing
-
-        out["protocol"] = typing.cast("capo_networkmonitor.types.protocol.Protocol", "")
-    if data.get("packetSize") is not None:
-        out["packet_size"] = data["packetSize"]
-    if data.get("tags") is not None:
-        import capo_networkmonitor.types.tag_map
-
-        out["tags"] = capo_networkmonitor.types.tag_map.deserialize_json(data["tags"])
-    return out

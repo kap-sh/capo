@@ -16,18 +16,6 @@ class SyntheticDataEvaluationScores(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyntheticDataEvaluationScores) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml.types.data_privacy_scores
-
-    out["dataPrivacyScores"] = (
-        capo_cleanroomsml.types.data_privacy_scores.serialize_json(
-            value["data_privacy_scores"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SyntheticDataEvaluationScores:
     out: SyntheticDataEvaluationScores = {}  # type: ignore[typeddict-item]
     if data.get("dataPrivacyScores") is not None:

@@ -23,19 +23,6 @@ def serialize_json(value: RouteDriverScheduleInterval) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteDriverScheduleInterval:
-    out: RouteDriverScheduleInterval = {}  # type: ignore[typeddict-item]
-    if data.get("DriveDuration") is not None:
-        out["drive_duration"] = data["DriveDuration"]
-    else:
-        out["drive_duration"] = 0
-    if data.get("RestDuration") is not None:
-        out["rest_duration"] = data["RestDuration"]
-    else:
-        out["rest_duration"] = 0
-    return out
-
-
 def redact_sensitive(value: RouteDriverScheduleInterval) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "drive_duration" in value:

@@ -31,20 +31,3 @@ def serialize_aws_json_1_0(value: RebootDbClusterInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RebootDbClusterInput:
-    out: RebootDbClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("dbClusterId") is not None:
-        out["db_cluster_id"] = data["dbClusterId"]
-    else:
-        out["db_cluster_id"] = ""
-    if data.get("instanceIds") is not None:
-        import capo_timestream_influxdb.types.db_instance_id_list
-
-        out["instance_ids"] = (
-            capo_timestream_influxdb.types.db_instance_id_list.deserialize_aws_json_1_0(
-                data["instanceIds"]
-            )
-        )
-    return out

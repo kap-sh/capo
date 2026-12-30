@@ -24,20 +24,3 @@ def serialize_json(value: ActivateEvaluationFormRequest) -> dict:
     out: dict = {}
     out["EvaluationFormVersion"] = value["evaluation_form_version"]
     return out
-
-
-def deserialize_json(data: dict) -> ActivateEvaluationFormRequest:
-    out: ActivateEvaluationFormRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("EvaluationFormId") is not None:
-        out["evaluation_form_id"] = data["EvaluationFormId"]
-    else:
-        out["evaluation_form_id"] = ""
-    if data.get("EvaluationFormVersion") is not None:
-        out["evaluation_form_version"] = data["EvaluationFormVersion"]
-    else:
-        out["evaluation_form_version"] = 0
-    return out

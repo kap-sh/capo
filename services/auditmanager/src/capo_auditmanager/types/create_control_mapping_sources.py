@@ -22,19 +22,6 @@ def serialize_json(value: CreateControlMappingSources) -> list:
     return out
 
 
-def deserialize_json(data: list) -> CreateControlMappingSources:
-    import capo_auditmanager.types.create_control_mapping_source
-
-    out: CreateControlMappingSources = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_auditmanager.types.create_control_mapping_source.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: CreateControlMappingSources) -> list[Any]:
     import capo_auditmanager.types.create_control_mapping_source
 

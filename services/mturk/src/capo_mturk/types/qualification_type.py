@@ -46,47 +46,6 @@ class QualificationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QualificationType) -> dict:
-    out: dict = {}
-    if "qualification_type_id" in value:
-        out["QualificationTypeId"] = value["qualification_type_id"]
-    if "creation_time" in value:
-        import capo_mturk.types.timestamp
-
-        out["CreationTime"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "keywords" in value:
-        out["Keywords"] = value["keywords"]
-    if "qualification_type_status" in value:
-        import capo_mturk.types.qualification_type_status
-
-        out["QualificationTypeStatus"] = (
-            capo_mturk.types.qualification_type_status.serialize_aws_json_1_1(
-                value["qualification_type_status"]
-            )
-        )
-    if "test" in value:
-        out["Test"] = value["test"]
-    if "test_duration_in_seconds" in value:
-        out["TestDurationInSeconds"] = value["test_duration_in_seconds"]
-    if "answer_key" in value:
-        out["AnswerKey"] = value["answer_key"]
-    if "retry_delay_in_seconds" in value:
-        out["RetryDelayInSeconds"] = value["retry_delay_in_seconds"]
-    if "is_requestable" in value:
-        out["IsRequestable"] = value["is_requestable"]
-    if "auto_granted" in value:
-        out["AutoGranted"] = value["auto_granted"]
-    if "auto_granted_value" in value:
-        out["AutoGrantedValue"] = value["auto_granted_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QualificationType:
     out: QualificationType = {}  # type: ignore[typeddict-item]
     if data.get("QualificationTypeId") is not None:

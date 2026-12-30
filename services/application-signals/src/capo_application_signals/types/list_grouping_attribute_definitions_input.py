@@ -24,14 +24,3 @@ class ListGroupingAttributeDefinitionsInput(TypedDict, closed=True):
 def serialize_json(value: ListGroupingAttributeDefinitionsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListGroupingAttributeDefinitionsInput:
-    out: ListGroupingAttributeDefinitionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    if data.get("IncludeLinkedAccounts") is not None:
-        out["include_linked_accounts"] = data["IncludeLinkedAccounts"]
-    return out

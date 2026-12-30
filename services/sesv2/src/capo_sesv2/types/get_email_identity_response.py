@@ -48,55 +48,6 @@ class GetEmailIdentityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEmailIdentityResponse) -> dict:
-    out: dict = {}
-    if "identity_type" in value:
-        import capo_sesv2.types.identity_type
-
-        out["IdentityType"] = capo_sesv2.types.identity_type.serialize_json(
-            value["identity_type"]
-        )
-    out["FeedbackForwardingStatus"] = value.get("feedback_forwarding_status", False)
-    out["VerifiedForSendingStatus"] = value.get("verified_for_sending_status", False)
-    if "dkim_attributes" in value:
-        import capo_sesv2.types.dkim_attributes
-
-        out["DkimAttributes"] = capo_sesv2.types.dkim_attributes.serialize_json(
-            value["dkim_attributes"]
-        )
-    if "mail_from_attributes" in value:
-        import capo_sesv2.types.mail_from_attributes
-
-        out["MailFromAttributes"] = (
-            capo_sesv2.types.mail_from_attributes.serialize_json(
-                value["mail_from_attributes"]
-            )
-        )
-    if "policies" in value:
-        import capo_sesv2.types.policy_map
-
-        out["Policies"] = capo_sesv2.types.policy_map.serialize_json(value["policies"])
-    if "tags" in value:
-        import capo_sesv2.types.tag_list
-
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
-    if "configuration_set_name" in value:
-        out["ConfigurationSetName"] = value["configuration_set_name"]
-    if "verification_status" in value:
-        import capo_sesv2.types.verification_status
-
-        out["VerificationStatus"] = capo_sesv2.types.verification_status.serialize_json(
-            value["verification_status"]
-        )
-    if "verification_info" in value:
-        import capo_sesv2.types.verification_info
-
-        out["VerificationInfo"] = capo_sesv2.types.verification_info.serialize_json(
-            value["verification_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEmailIdentityResponse:
     out: GetEmailIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityType") is not None:

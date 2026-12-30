@@ -60,55 +60,6 @@ class GetMissionProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMissionProfileResponse) -> dict:
-    out: dict = {}
-    if "mission_profile_id" in value:
-        out["missionProfileId"] = value["mission_profile_id"]
-    if "mission_profile_arn" in value:
-        out["missionProfileArn"] = value["mission_profile_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "contact_pre_pass_duration_seconds" in value:
-        out["contactPrePassDurationSeconds"] = value[
-            "contact_pre_pass_duration_seconds"
-        ]
-    if "contact_post_pass_duration_seconds" in value:
-        out["contactPostPassDurationSeconds"] = value[
-            "contact_post_pass_duration_seconds"
-        ]
-    if "minimum_viable_contact_duration_seconds" in value:
-        out["minimumViableContactDurationSeconds"] = value[
-            "minimum_viable_contact_duration_seconds"
-        ]
-    if "dataflow_edges" in value:
-        import capo_groundstation.types.dataflow_edge_list
-
-        out["dataflowEdges"] = (
-            capo_groundstation.types.dataflow_edge_list.serialize_json(
-                value["dataflow_edges"]
-            )
-        )
-    if "tracking_config_arn" in value:
-        out["trackingConfigArn"] = value["tracking_config_arn"]
-    if "telemetry_sink_config_arn" in value:
-        out["telemetrySinkConfigArn"] = value["telemetry_sink_config_arn"]
-    if "tags" in value:
-        import capo_groundstation.types.tags_map
-
-        out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
-    if "streams_kms_key" in value:
-        import capo_groundstation.types.kms_key
-
-        out["streamsKmsKey"] = capo_groundstation.types.kms_key.serialize_json(
-            value["streams_kms_key"]
-        )
-    if "streams_kms_role" in value:
-        out["streamsKmsRole"] = value["streams_kms_role"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetMissionProfileResponse:
     out: GetMissionProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("missionProfileId") is not None:

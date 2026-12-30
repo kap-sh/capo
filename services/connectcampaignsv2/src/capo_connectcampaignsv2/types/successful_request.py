@@ -15,15 +15,6 @@ class SuccessfulRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuccessfulRequest) -> dict:
-    out: dict = {}
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SuccessfulRequest:
     out: SuccessfulRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:

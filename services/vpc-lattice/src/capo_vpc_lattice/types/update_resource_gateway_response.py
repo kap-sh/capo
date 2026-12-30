@@ -46,39 +46,6 @@ class UpdateResourceGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceGatewayResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "subnet_ids" in value:
-        import capo_vpc_lattice.types.subnet_list
-
-        out["subnetIds"] = capo_vpc_lattice.types.subnet_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_vpc_lattice.types.security_group_list
-
-        out["securityGroupIds"] = (
-            capo_vpc_lattice.types.security_group_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "ip_address_type" in value:
-        out["ipAddressType"] = value["ip_address_type"]
-    if "resource_config_dns_resolution" in value:
-        out["resourceConfigDnsResolution"] = value["resource_config_dns_resolution"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateResourceGatewayResponse:
     out: UpdateResourceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

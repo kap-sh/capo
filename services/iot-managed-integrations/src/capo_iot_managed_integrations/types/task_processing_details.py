@@ -30,35 +30,6 @@ class TaskProcessingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskProcessingDetails) -> dict:
-    out: dict = {}
-    if "number_of_canceled_things" in value:
-        out["NumberOfCanceledThings"] = value["number_of_canceled_things"]
-    if "number_of_failed_things" in value:
-        out["NumberOfFailedThings"] = value["number_of_failed_things"]
-    if "number_of_in_progress_things" in value:
-        out["NumberOfInProgressThings"] = value["number_of_in_progress_things"]
-    if "number_of_queued_things" in value:
-        out["numberOfQueuedThings"] = value["number_of_queued_things"]
-    if "number_of_rejected_things" in value:
-        out["numberOfRejectedThings"] = value["number_of_rejected_things"]
-    if "number_of_removed_things" in value:
-        out["numberOfRemovedThings"] = value["number_of_removed_things"]
-    if "number_of_succeeded_things" in value:
-        out["numberOfSucceededThings"] = value["number_of_succeeded_things"]
-    if "number_of_timed_out_things" in value:
-        out["numberOfTimedOutThings"] = value["number_of_timed_out_things"]
-    if "processing_targets" in value:
-        import capo_iot_managed_integrations.types.target
-
-        out["processingTargets"] = (
-            capo_iot_managed_integrations.types.target.serialize_json(
-                value["processing_targets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TaskProcessingDetails:
     out: TaskProcessingDetails = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfCanceledThings") is not None:

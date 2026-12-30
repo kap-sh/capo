@@ -16,19 +16,6 @@ class ContactLensChannelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactLensChannelConfiguration) -> dict:
-    out: dict = {}
-    if "analytics_modes" in value:
-        import capo_connect.types.contact_lens_analytics_mode_list
-
-        out["AnalyticsModes"] = (
-            capo_connect.types.contact_lens_analytics_mode_list.serialize_json(
-                value["analytics_modes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContactLensChannelConfiguration:
     out: ContactLensChannelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AnalyticsModes") is not None:

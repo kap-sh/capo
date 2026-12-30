@@ -19,17 +19,6 @@ class ApplicationAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationAssociationSummary) -> dict:
-    out: dict = {}
-    if "application_association_arn" in value:
-        out["ApplicationAssociationArn"] = value["application_association_arn"]
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationAssociationSummary:
     out: ApplicationAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationAssociationArn") is not None:

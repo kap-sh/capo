@@ -21,15 +21,6 @@ class StopDevEnvironmentSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopDevEnvironmentSessionResponse) -> dict:
-    out: dict = {}
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["id"] = value["id"]
-    out["sessionId"] = value["session_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StopDevEnvironmentSessionResponse:
     out: StopDevEnvironmentSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:

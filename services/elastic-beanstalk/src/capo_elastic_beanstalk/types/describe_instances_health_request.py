@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.environment_id
     import capo_elastic_beanstalk.types.environment_name
@@ -47,26 +45,3 @@ def serialize_query(
         )
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_query(el: Element) -> DescribeInstancesHealthRequest:
-    out: DescribeInstancesHealthRequest = {}  # type: ignore[typeddict-item]
-    child_environment_name = el.find("EnvironmentName")
-    if child_environment_name is not None:
-        out["environment_name"] = str(child_environment_name.text or "")
-    child_environment_id = el.find("EnvironmentId")
-    if child_environment_id is not None:
-        out["environment_id"] = str(child_environment_id.text or "")
-    child_attribute_names = el.find("AttributeNames")
-    if child_attribute_names is not None:
-        import capo_elastic_beanstalk.types.instances_health_attributes
-
-        out["attribute_names"] = (
-            capo_elastic_beanstalk.types.instances_health_attributes.deserialize_query(
-                child_attribute_names
-            )
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

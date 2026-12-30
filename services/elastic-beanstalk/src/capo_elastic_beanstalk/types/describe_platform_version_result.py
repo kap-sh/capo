@@ -18,18 +18,6 @@ class DescribePlatformVersionResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribePlatformVersionResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "platform_description" in value:
-        import capo_elastic_beanstalk.types.platform_description
-
-        capo_elastic_beanstalk.types.platform_description.serialize_query(
-            value["platform_description"], pairs, f"{key_prefix}PlatformDescription"
-        )
-
-
 def deserialize_query(el: Element) -> DescribePlatformVersionResult:
     out: DescribePlatformVersionResult = {}  # type: ignore[typeddict-item]
     child_platform_description = el.find("PlatformDescription")

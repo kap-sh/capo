@@ -19,20 +19,6 @@ class ListRasterDataCollectionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRasterDataCollectionsOutput) -> dict:
-    out: dict = {}
-    import capo_sagemaker_geospatial.types.data_collections_list
-
-    out["RasterDataCollectionSummaries"] = (
-        capo_sagemaker_geospatial.types.data_collections_list.serialize_json(
-            value["raster_data_collection_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRasterDataCollectionsOutput:
     out: ListRasterDataCollectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RasterDataCollectionSummaries") is not None:

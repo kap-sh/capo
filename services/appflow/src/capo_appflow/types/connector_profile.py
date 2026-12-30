@@ -48,57 +48,6 @@ class ConnectorProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorProfile) -> dict:
-    out: dict = {}
-    if "connector_profile_arn" in value:
-        out["connectorProfileArn"] = value["connector_profile_arn"]
-    if "connector_profile_name" in value:
-        out["connectorProfileName"] = value["connector_profile_name"]
-    if "connector_type" in value:
-        import capo_appflow.types.connector_type
-
-        out["connectorType"] = capo_appflow.types.connector_type.serialize_json(
-            value["connector_type"]
-        )
-    if "connector_label" in value:
-        out["connectorLabel"] = value["connector_label"]
-    if "connection_mode" in value:
-        import capo_appflow.types.connection_mode
-
-        out["connectionMode"] = capo_appflow.types.connection_mode.serialize_json(
-            value["connection_mode"]
-        )
-    if "credentials_arn" in value:
-        out["credentialsArn"] = value["credentials_arn"]
-    if "connector_profile_properties" in value:
-        import capo_appflow.types.connector_profile_properties
-
-        out["connectorProfileProperties"] = (
-            capo_appflow.types.connector_profile_properties.serialize_json(
-                value["connector_profile_properties"]
-            )
-        )
-    if "created_at" in value:
-        import capo_appflow.types.date
-
-        out["createdAt"] = capo_appflow.types.date.serialize_json(value["created_at"])
-    if "last_updated_at" in value:
-        import capo_appflow.types.date
-
-        out["lastUpdatedAt"] = capo_appflow.types.date.serialize_json(
-            value["last_updated_at"]
-        )
-    if "private_connection_provisioning_state" in value:
-        import capo_appflow.types.private_connection_provisioning_state
-
-        out["privateConnectionProvisioningState"] = (
-            capo_appflow.types.private_connection_provisioning_state.serialize_json(
-                value["private_connection_provisioning_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorProfile:
     out: ConnectorProfile = {}  # type: ignore[typeddict-item]
     if data.get("connectorProfileArn") is not None:

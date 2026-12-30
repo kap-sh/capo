@@ -19,19 +19,6 @@ class EntityNotExistsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityNotExistsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "entity_ids" in value:
-        import capo_workdocs.types.entity_id_list
-
-        out["EntityIds"] = capo_workdocs.types.entity_id_list.serialize_json(
-            value["entity_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EntityNotExistsException_:
     out: EntityNotExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

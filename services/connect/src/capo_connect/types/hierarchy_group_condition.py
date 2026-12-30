@@ -32,18 +32,3 @@ def serialize_json(value: HierarchyGroupCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> HierarchyGroupCondition:
-    out: HierarchyGroupCondition = {}  # type: ignore[typeddict-item]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    if data.get("HierarchyGroupMatchType") is not None:
-        import capo_connect.types.hierarchy_group_match_type
-
-        out["hierarchy_group_match_type"] = (
-            capo_connect.types.hierarchy_group_match_type.deserialize_json(
-                data["HierarchyGroupMatchType"]
-            )
-        )
-    return out

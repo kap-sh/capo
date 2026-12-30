@@ -38,39 +38,6 @@ class DomainSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["arn"] = value["arn"]
-    out["managedAccountId"] = value["managed_account_id"]
-    import capo_datazone.types.domain_status
-
-    out["status"] = capo_datazone.types.domain_status.serialize_json(value["status"])
-    if "portal_url" in value:
-        out["portalUrl"] = value["portal_url"]
-    import capo_datazone.types.created_at
-
-    out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    if "last_updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["lastUpdatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["last_updated_at"]
-        )
-    if "domain_version" in value:
-        import capo_datazone.types.domain_version
-
-        out["domainVersion"] = capo_datazone.types.domain_version.serialize_json(
-            value["domain_version"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

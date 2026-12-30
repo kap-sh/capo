@@ -66,45 +66,6 @@ def serialize_json(value: CreateDataProductInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateDataProductInput:
-    out: CreateDataProductInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("owningProjectIdentifier") is not None:
-        out["owning_project_identifier"] = data["owningProjectIdentifier"]
-    else:
-        out["owning_project_identifier"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("glossaryTerms") is not None:
-        import capo_datazone.types.glossary_terms
-
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
-            data["glossaryTerms"]
-        )
-    if data.get("formsInput") is not None:
-        import capo_datazone.types.form_input_list
-
-        out["forms_input"] = capo_datazone.types.form_input_list.deserialize_json(
-            data["formsInput"]
-        )
-    if data.get("items") is not None:
-        import capo_datazone.types.data_product_items
-
-        out["items"] = capo_datazone.types.data_product_items.deserialize_json(
-            data["items"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateDataProductInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

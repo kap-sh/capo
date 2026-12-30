@@ -11,15 +11,6 @@ DomainSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainSummaryList) -> list:
-    import capo_cloudwatchomni.types.domain_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.domain_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> DomainSummaryList:
     import capo_cloudwatchomni.types.domain_summary
 

@@ -13,12 +13,3 @@ def serialize_json(value: MCPServerAuthorizationDiscoveryConfig) -> dict:
     out: dict = {}
     out["returnToEndpoint"] = value["return_to_endpoint"]
     return out
-
-
-def deserialize_json(data: dict) -> MCPServerAuthorizationDiscoveryConfig:
-    out: MCPServerAuthorizationDiscoveryConfig = {}  # type: ignore[typeddict-item]
-    if data.get("returnToEndpoint") is not None:
-        out["return_to_endpoint"] = data["returnToEndpoint"]
-    else:
-        out["return_to_endpoint"] = ""
-    return out

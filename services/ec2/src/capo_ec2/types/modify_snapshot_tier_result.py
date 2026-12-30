@@ -21,20 +21,6 @@ class ModifySnapshotTierResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifySnapshotTierResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "snapshot_id" in value:
-        pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
-    if "tiering_start_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["tiering_start_time"], pairs, f"{key_prefix}TieringStartTime"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifySnapshotTierResult:
     out: ModifySnapshotTierResult = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")

@@ -32,18 +32,3 @@ def serialize_json(value: StreamNameCondition) -> dict:
     if "comparison_value" in value:
         out["ComparisonValue"] = value["comparison_value"]
     return out
-
-
-def deserialize_json(data: dict) -> StreamNameCondition:
-    out: StreamNameCondition = {}  # type: ignore[typeddict-item]
-    if data.get("ComparisonOperator") is not None:
-        import capo_kinesis_video.types.comparison_operator
-
-        out["comparison_operator"] = (
-            capo_kinesis_video.types.comparison_operator.deserialize_json(
-                data["ComparisonOperator"]
-            )
-        )
-    if data.get("ComparisonValue") is not None:
-        out["comparison_value"] = data["ComparisonValue"]
-    return out

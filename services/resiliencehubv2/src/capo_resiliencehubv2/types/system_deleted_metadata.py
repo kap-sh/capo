@@ -8,11 +8,6 @@ class SystemDeletedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemDeletedMetadata) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> SystemDeletedMetadata:
     out: SystemDeletedMetadata = {}  # type: ignore[typeddict-item]
     return out

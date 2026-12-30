@@ -11,19 +11,6 @@ AvailableBillingModeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AvailableBillingModeList) -> list:
-    import capo_direct_connect.types.available_billing_mode
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_direct_connect.types.available_billing_mode.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AvailableBillingModeList:
     import capo_direct_connect.types.available_billing_mode
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> AvailableBillingModeList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AvailableBillingModeList) -> list:
-    import capo_direct_connect.types.available_billing_mode
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_direct_connect.types.available_billing_mode.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> AvailableBillingModeList:
     import capo_direct_connect.types.available_billing_mode
 

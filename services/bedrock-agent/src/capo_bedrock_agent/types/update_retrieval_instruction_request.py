@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent.types.retrieval_instruction_content
     import capo_bedrock_agent.types.retrieval_instruction_description
@@ -37,29 +35,6 @@ def serialize_json(value: UpdateRetrievalInstructionRequest) -> dict:
     )
     if "description" in value:
         out["description"] = value["description"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateRetrievalInstructionRequest:
-    out: UpdateRetrievalInstructionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("retrievalInstructionId") is not None:
-        out["retrieval_instruction_id"] = data["retrievalInstructionId"]
-    else:
-        out["retrieval_instruction_id"] = ""
-    if data.get("instruction") is not None:
-        import capo_bedrock_agent.types.retrieval_instruction_content
-
-        out["instruction"] = (
-            capo_bedrock_agent.types.retrieval_instruction_content.deserialize_json(
-                data["instruction"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateRetrievalInstructionRequest.instruction required"
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
     return out
 
 

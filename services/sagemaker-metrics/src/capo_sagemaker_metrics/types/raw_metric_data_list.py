@@ -18,14 +18,3 @@ def serialize_json(value: RawMetricDataList) -> list:
     for item in value:
         out.append(capo_sagemaker_metrics.types.raw_metric_data.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> RawMetricDataList:
-    import capo_sagemaker_metrics.types.raw_metric_data
-
-    out: RawMetricDataList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sagemaker_metrics.types.raw_metric_data.deserialize_json(item))
-    return out

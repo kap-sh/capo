@@ -31,26 +31,6 @@ class DataLakeAccessPropertiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataLakeAccessPropertiesOutput) -> dict:
-    out: dict = {}
-    out["DataLakeAccess"] = value.get("data_lake_access", False)
-    if "data_transfer_role" in value:
-        out["DataTransferRole"] = value["data_transfer_role"]
-    if "kms_key" in value:
-        out["KmsKey"] = value["kms_key"]
-    if "managed_workgroup_name" in value:
-        out["ManagedWorkgroupName"] = value["managed_workgroup_name"]
-    if "managed_workgroup_status" in value:
-        out["ManagedWorkgroupStatus"] = value["managed_workgroup_status"]
-    if "redshift_database_name" in value:
-        out["RedshiftDatabaseName"] = value["redshift_database_name"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "catalog_type" in value:
-        out["CatalogType"] = value["catalog_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataLakeAccessPropertiesOutput:
     out: DataLakeAccessPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("DataLakeAccess") is not None:

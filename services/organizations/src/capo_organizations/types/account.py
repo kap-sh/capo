@@ -40,53 +40,6 @@ class Account(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Account) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "email" in value:
-        out["Email"] = value["email"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_organizations.types.account_status
-
-        out["Status"] = capo_organizations.types.account_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "state" in value:
-        import capo_organizations.types.account_state
-
-        out["State"] = capo_organizations.types.account_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "paths" in value:
-        import capo_organizations.types.paths
-
-        out["Paths"] = capo_organizations.types.paths.serialize_aws_json_1_1(
-            value["paths"]
-        )
-    if "joined_method" in value:
-        import capo_organizations.types.account_joined_method
-
-        out["JoinedMethod"] = (
-            capo_organizations.types.account_joined_method.serialize_aws_json_1_1(
-                value["joined_method"]
-            )
-        )
-    if "joined_timestamp" in value:
-        import capo_organizations.types.timestamp
-
-        out["JoinedTimestamp"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["joined_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Account:
     out: Account = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

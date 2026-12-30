@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import DeserializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -54,41 +54,6 @@ GeneralName: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GeneralName) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"GeneralName: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "DirectoryName" in value:
-        import capo_acm.types.distinguished_name
-
-        return {
-            "DirectoryName": capo_acm.types.distinguished_name.serialize_aws_json_1_1(
-                value["DirectoryName"]
-            )
-        }
-    elif "DnsName" in value:
-        return {"DnsName": value["DnsName"]}
-    elif "IpAddress" in value:
-        return {"IpAddress": value["IpAddress"]}
-    elif "OtherName" in value:
-        import capo_acm.types.other_name
-
-        return {
-            "OtherName": capo_acm.types.other_name.serialize_aws_json_1_1(
-                value["OtherName"]
-            )
-        }
-    elif "RegisteredId" in value:
-        return {"RegisteredId": value["RegisteredId"]}
-    elif "Rfc822Name" in value:
-        return {"Rfc822Name": value["Rfc822Name"]}
-    elif "UniformResourceIdentifier" in value:
-        return {"UniformResourceIdentifier": value["UniformResourceIdentifier"]}
-    else:
-        raise SerializationError("GeneralName: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> GeneralName:
     if data.get("DirectoryName") is not None:
         import capo_acm.types.distinguished_name

@@ -19,21 +19,6 @@ class ListV2LoggingLevelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListV2LoggingLevelsResponse) -> dict:
-    out: dict = {}
-    if "log_target_configurations" in value:
-        import capo_iot.types.log_target_configurations
-
-        out["logTargetConfigurations"] = (
-            capo_iot.types.log_target_configurations.serialize_json(
-                value["log_target_configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListV2LoggingLevelsResponse:
     out: ListV2LoggingLevelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("logTargetConfigurations") is not None:

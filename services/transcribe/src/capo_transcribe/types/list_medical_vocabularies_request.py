@@ -42,25 +42,6 @@ def serialize_aws_json_1_1(value: ListMedicalVocabulariesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListMedicalVocabulariesRequest:
-    out: ListMedicalVocabulariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("StateEquals") is not None:
-        import capo_transcribe.types.vocabulary_state
-
-        out["state_equals"] = (
-            capo_transcribe.types.vocabulary_state.deserialize_aws_json_1_1(
-                data["StateEquals"]
-            )
-        )
-    if data.get("NameContains") is not None:
-        out["name_contains"] = data["NameContains"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListMedicalVocabulariesRequest) -> dict:
     out: dict = {}
@@ -76,21 +57,4 @@ def serialize_cbor(value: ListMedicalVocabulariesRequest) -> dict:
         )
     if "name_contains" in value:
         out["NameContains"] = value["name_contains"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListMedicalVocabulariesRequest:
-    out: ListMedicalVocabulariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("StateEquals") is not None:
-        import capo_transcribe.types.vocabulary_state
-
-        out["state_equals"] = capo_transcribe.types.vocabulary_state.deserialize_cbor(
-            data["StateEquals"]
-        )
-    if data.get("NameContains") is not None:
-        out["name_contains"] = data["NameContains"]
     return out

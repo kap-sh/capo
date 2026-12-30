@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.fsx#InputOntapVolumeType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 InputOntapVolumeType: TypeAlias = Literal[
     "RW",
@@ -11,7 +11,3 @@ InputOntapVolumeType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: InputOntapVolumeType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> InputOntapVolumeType:
-    return cast(InputOntapVolumeType, data)

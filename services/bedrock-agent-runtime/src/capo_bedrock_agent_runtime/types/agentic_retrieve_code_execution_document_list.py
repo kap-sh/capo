@@ -11,19 +11,6 @@ AgenticRetrieveCodeExecutionDocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveCodeExecutionDocumentList) -> list:
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_document
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_document.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AgenticRetrieveCodeExecutionDocumentList:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_document
 

@@ -25,35 +25,6 @@ class AutoSnapshotDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoSnapshotDetails) -> dict:
-    out: dict = {}
-    if "date" in value:
-        out["date"] = value["date"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "status" in value:
-        import capo_lightsail.types.auto_snapshot_status
-
-        out["status"] = (
-            capo_lightsail.types.auto_snapshot_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "from_attached_disks" in value:
-        import capo_lightsail.types.attached_disk_list
-
-        out["fromAttachedDisks"] = (
-            capo_lightsail.types.attached_disk_list.serialize_aws_json_1_1(
-                value["from_attached_disks"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutoSnapshotDetails:
     out: AutoSnapshotDetails = {}  # type: ignore[typeddict-item]
     if data.get("date") is not None:

@@ -43,57 +43,6 @@ class InputDeviceHdSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeviceHdSettings) -> dict:
-    out: dict = {}
-    if "active_input" in value:
-        import capo_medialive.types.input_device_active_input
-
-        out["activeInput"] = (
-            capo_medialive.types.input_device_active_input.serialize_json(
-                value["active_input"]
-            )
-        )
-    if "configured_input" in value:
-        import capo_medialive.types.input_device_configured_input
-
-        out["configuredInput"] = (
-            capo_medialive.types.input_device_configured_input.serialize_json(
-                value["configured_input"]
-            )
-        )
-    if "device_state" in value:
-        import capo_medialive.types.input_device_state
-
-        out["deviceState"] = capo_medialive.types.input_device_state.serialize_json(
-            value["device_state"]
-        )
-    if "framerate" in value:
-        out["framerate"] = (
-            "NaN"
-            if value["framerate"] != value["framerate"]
-            else "Infinity"
-            if value["framerate"] == float("inf")
-            else "-Infinity"
-            if value["framerate"] == float("-inf")
-            else value["framerate"]
-        )
-    if "height" in value:
-        out["height"] = value["height"]
-    if "max_bitrate" in value:
-        out["maxBitrate"] = value["max_bitrate"]
-    if "scan_type" in value:
-        import capo_medialive.types.input_device_scan_type
-
-        out["scanType"] = capo_medialive.types.input_device_scan_type.serialize_json(
-            value["scan_type"]
-        )
-    if "width" in value:
-        out["width"] = value["width"]
-    if "latency_ms" in value:
-        out["latencyMs"] = value["latency_ms"]
-    return out
-
-
 def deserialize_json(data: dict) -> InputDeviceHdSettings:
     out: InputDeviceHdSettings = {}  # type: ignore[typeddict-item]
     if data.get("activeInput") is not None:

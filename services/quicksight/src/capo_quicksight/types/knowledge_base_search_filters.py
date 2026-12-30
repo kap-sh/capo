@@ -20,16 +20,3 @@ def serialize_json(value: KnowledgeBaseSearchFilters) -> list:
             capo_quicksight.types.knowledge_base_search_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> KnowledgeBaseSearchFilters:
-    import capo_quicksight.types.knowledge_base_search_filter
-
-    out: KnowledgeBaseSearchFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_quicksight.types.knowledge_base_search_filter.deserialize_json(item)
-        )
-    return out

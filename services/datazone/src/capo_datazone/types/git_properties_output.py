@@ -22,22 +22,6 @@ class GitPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitPropertiesOutput) -> dict:
-    out: dict = {}
-    out["codeConnectionArn"] = value["code_connection_arn"]
-    out["repositoryId"] = value["repository_id"]
-    out["defaultBranch"] = value["default_branch"]
-    if "status" in value:
-        import capo_datazone.types.connection_status
-
-        out["status"] = capo_datazone.types.connection_status.serialize_json(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GitPropertiesOutput:
     out: GitPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("codeConnectionArn") is not None:

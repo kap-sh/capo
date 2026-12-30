@@ -31,42 +31,6 @@ class RetrievalResultContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalResultContent) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_bedrock_agent_runtime.types.retrieval_result_content_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_content_type.serialize_json(
-                value["type"]
-            )
-        )
-    out["text"] = value.get("text", "")
-    if "byte_content" in value:
-        out["byteContent"] = value["byte_content"]
-    if "video" in value:
-        import capo_bedrock_agent_runtime.types.video_segment
-
-        out["video"] = capo_bedrock_agent_runtime.types.video_segment.serialize_json(
-            value["video"]
-        )
-    if "audio" in value:
-        import capo_bedrock_agent_runtime.types.audio_segment
-
-        out["audio"] = capo_bedrock_agent_runtime.types.audio_segment.serialize_json(
-            value["audio"]
-        )
-    if "row" in value:
-        import capo_bedrock_agent_runtime.types.retrieval_result_content_row
-
-        out["row"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_content_row.serialize_json(
-                value["row"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RetrievalResultContent:
     out: RetrievalResultContent = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

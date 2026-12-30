@@ -44,28 +44,3 @@ def serialize_aws_json_1_1(value: UpdateIntegrationResourcePropertyRequest) -> d
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateIntegrationResourcePropertyRequest:
-    out: UpdateIntegrationResourcePropertyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("SourceProcessingProperties") is not None:
-        import capo_glue.types.source_processing_properties
-
-        out["source_processing_properties"] = (
-            capo_glue.types.source_processing_properties.deserialize_aws_json_1_1(
-                data["SourceProcessingProperties"]
-            )
-        )
-    if data.get("TargetProcessingProperties") is not None:
-        import capo_glue.types.target_processing_properties
-
-        out["target_processing_properties"] = (
-            capo_glue.types.target_processing_properties.deserialize_aws_json_1_1(
-                data["TargetProcessingProperties"]
-            )
-        )
-    return out

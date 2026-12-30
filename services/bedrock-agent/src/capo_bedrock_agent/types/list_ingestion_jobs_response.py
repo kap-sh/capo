@@ -19,20 +19,6 @@ class ListIngestionJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIngestionJobsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent.types.ingestion_job_summaries
-
-    out["ingestionJobSummaries"] = (
-        capo_bedrock_agent.types.ingestion_job_summaries.serialize_json(
-            value["ingestion_job_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIngestionJobsResponse:
     out: ListIngestionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionJobSummaries") is not None:

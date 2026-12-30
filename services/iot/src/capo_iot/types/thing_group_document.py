@@ -30,29 +30,6 @@ class ThingGroupDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingGroupDocument) -> dict:
-    out: dict = {}
-    if "thing_group_name" in value:
-        out["thingGroupName"] = value["thing_group_name"]
-    if "thing_group_id" in value:
-        out["thingGroupId"] = value["thing_group_id"]
-    if "thing_group_description" in value:
-        out["thingGroupDescription"] = value["thing_group_description"]
-    if "attributes" in value:
-        import capo_iot.types.attributes
-
-        out["attributes"] = capo_iot.types.attributes.serialize_json(
-            value["attributes"]
-        )
-    if "parent_group_names" in value:
-        import capo_iot.types.thing_group_name_list
-
-        out["parentGroupNames"] = capo_iot.types.thing_group_name_list.serialize_json(
-            value["parent_group_names"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ThingGroupDocument:
     out: ThingGroupDocument = {}  # type: ignore[typeddict-item]
     if data.get("thingGroupName") is not None:

@@ -71,43 +71,6 @@ def serialize_cbor(value: StartOntologyInductionRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> StartOntologyInductionRequest:
-    out: StartOntologyInductionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("ontologyName") is not None:
-        out["ontology_name"] = data["ontologyName"]
-    else:
-        out["ontology_name"] = ""
-    if data.get("ontologyDescription") is not None:
-        out["ontology_description"] = data["ontologyDescription"]
-    if data.get("inputConfig") is not None:
-        import capo_context.types.ontology_induction_input_config
-
-        out["input_config"] = (
-            capo_context.types.ontology_induction_input_config.deserialize_cbor(
-                data["inputConfig"]
-            )
-        )
-    else:
-        out["input_config"] = {"$unknown": {"name": ""}}
-    if data.get("seedOntologyId") is not None:
-        out["seed_ontology_id"] = data["seedOntologyId"]
-    if data.get("prompt") is not None:
-        out["prompt"] = data["prompt"]
-    if data.get("tags") is not None:
-        import capo_context.types.tag_map
-
-        out["tags"] = capo_context.types.tag_map.deserialize_cbor(data["tags"])
-    if data.get("ontologyTags") is not None:
-        import capo_context.types.tag_map
-
-        out["ontology_tags"] = capo_context.types.tag_map.deserialize_cbor(
-            data["ontologyTags"]
-        )
-    return out
-
-
 def redact_sensitive(value: StartOntologyInductionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_config" in value:

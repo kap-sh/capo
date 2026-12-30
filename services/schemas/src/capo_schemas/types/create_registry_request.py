@@ -31,18 +31,3 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
 
         out["tags"] = capo_schemas.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateRegistryRequest:
-    out: CreateRegistryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    else:
-        out["registry_name"] = ""
-    if data.get("tags") is not None:
-        import capo_schemas.types.tags
-
-        out["tags"] = capo_schemas.types.tags.deserialize_json(data["tags"])
-    return out

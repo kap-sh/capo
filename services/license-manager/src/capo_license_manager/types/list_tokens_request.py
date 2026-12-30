@@ -42,28 +42,3 @@ def serialize_aws_json_1_1(value: ListTokensRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTokensRequest:
-    out: ListTokensRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TokenIds") is not None:
-        import capo_license_manager.types.string_list
-
-        out["token_ids"] = (
-            capo_license_manager.types.string_list.deserialize_aws_json_1_1(
-                data["TokenIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_license_manager.types.filter_list
-
-        out["filters"] = (
-            capo_license_manager.types.filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

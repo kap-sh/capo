@@ -22,27 +22,6 @@ class LambdaVpcConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaVpcConfig) -> dict:
-    out: dict = {}
-    if "subnet_ids" in value:
-        import capo_inspector2.types.subnet_id_list
-
-        out["subnetIds"] = capo_inspector2.types.subnet_id_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_inspector2.types.security_group_id_list
-
-        out["securityGroupIds"] = (
-            capo_inspector2.types.security_group_id_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> LambdaVpcConfig:
     out: LambdaVpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:

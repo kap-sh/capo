@@ -11,15 +11,6 @@ ListingFacetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingFacetList) -> list:
-    import capo_marketplace_discovery.types.listing_facet
-
-    out: list = []
-    for item in value:
-        out.append(capo_marketplace_discovery.types.listing_facet.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListingFacetList:
     import capo_marketplace_discovery.types.listing_facet
 

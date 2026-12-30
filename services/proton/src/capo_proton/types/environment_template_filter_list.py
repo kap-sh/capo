@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: EnvironmentTemplateFilterList) -> list:
             capo_proton.types.environment_template_filter.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> EnvironmentTemplateFilterList:
-    import capo_proton.types.environment_template_filter
-
-    out: EnvironmentTemplateFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_proton.types.environment_template_filter.deserialize_aws_json_1_0(item)
-        )
-    return out

@@ -11,17 +11,6 @@ EntitlementMetricsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntitlementMetricsList) -> list:
-    import capo_appmonetization.types.entitlement_metric_status
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_appmonetization.types.entitlement_metric_status.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EntitlementMetricsList:
     import capo_appmonetization.types.entitlement_metric_status
 

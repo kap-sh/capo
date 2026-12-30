@@ -11,19 +11,6 @@ VariablePaymentRequestApprovalStrategyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VariablePaymentRequestApprovalStrategyList) -> list:
-    import capo_marketplace_discovery.types.variable_payment_request_approval_strategy
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_discovery.types.variable_payment_request_approval_strategy.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> VariablePaymentRequestApprovalStrategyList:
     import capo_marketplace_discovery.types.variable_payment_request_approval_strategy
 

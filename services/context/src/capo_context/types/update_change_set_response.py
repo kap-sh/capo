@@ -42,45 +42,6 @@ class UpdateChangeSetResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateChangeSetResponse) -> dict:
-    out: dict = {}
-    out["agentContextId"] = value["agent_context_id"]
-    import capo_context.types.change_set_status
-
-    out["status"] = capo_context.types.change_set_status.serialize_cbor(value["status"])
-    import capo_context.types._prelude.timestamp
-
-    out["createdAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_context.types._prelude.timestamp
-
-    out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "access_control" in value:
-        import capo_context.types.access_control
-
-        out["accessControl"] = capo_context.types.access_control.serialize_cbor(
-            value["access_control"]
-        )
-    if "generated_by" in value:
-        import capo_context.types.activity
-
-        out["generatedBy"] = capo_context.types.activity.serialize_cbor(
-            value["generated_by"]
-        )
-    if "status_reason" in value:
-        import capo_context.types.status_reason
-
-        out["statusReason"] = capo_context.types.status_reason.serialize_cbor(
-            value["status_reason"]
-        )
-    out["id"] = value["id"]
-    out["changeSetVersion"] = value["change_set_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateChangeSetResponse:
     out: UpdateChangeSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentContextId") is not None:

@@ -21,23 +21,6 @@ class BatchImportFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchImportFindingsResponse) -> dict:
-    out: dict = {}
-    if "failed_count" in value:
-        out["FailedCount"] = value["failed_count"]
-    if "success_count" in value:
-        out["SuccessCount"] = value["success_count"]
-    if "failed_findings" in value:
-        import capo_securityhub.types.import_findings_error_list
-
-        out["FailedFindings"] = (
-            capo_securityhub.types.import_findings_error_list.serialize_json(
-                value["failed_findings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchImportFindingsResponse:
     out: BatchImportFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedCount") is not None:

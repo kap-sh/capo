@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rbin.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rbin.types.description
     import capo_rbin.types.exclude_resource_tags
@@ -74,57 +72,6 @@ def serialize_json(value: CreateRuleRequest) -> dict:
         out["ExcludeResourceTags"] = (
             capo_rbin.types.exclude_resource_tags.serialize_json(
                 value["exclude_resource_tags"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateRuleRequest:
-    out: CreateRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RetentionPeriod") is not None:
-        import capo_rbin.types.retention_period
-
-        out["retention_period"] = capo_rbin.types.retention_period.deserialize_json(
-            data["RetentionPeriod"]
-        )
-    else:
-        raise DeserializationError("CreateRuleRequest.retention_period required")
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_rbin.types.tag_list
-
-        out["tags"] = capo_rbin.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ResourceType") is not None:
-        import capo_rbin.types.resource_type
-
-        out["resource_type"] = capo_rbin.types.resource_type.deserialize_json(
-            data["ResourceType"]
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_rbin.types.resource_type.ResourceType", ""
-        )
-    if data.get("ResourceTags") is not None:
-        import capo_rbin.types.resource_tags
-
-        out["resource_tags"] = capo_rbin.types.resource_tags.deserialize_json(
-            data["ResourceTags"]
-        )
-    if data.get("LockConfiguration") is not None:
-        import capo_rbin.types.lock_configuration
-
-        out["lock_configuration"] = capo_rbin.types.lock_configuration.deserialize_json(
-            data["LockConfiguration"]
-        )
-    if data.get("ExcludeResourceTags") is not None:
-        import capo_rbin.types.exclude_resource_tags
-
-        out["exclude_resource_tags"] = (
-            capo_rbin.types.exclude_resource_tags.deserialize_json(
-                data["ExcludeResourceTags"]
             )
         )
     return out

@@ -35,20 +35,3 @@ def serialize_aws_json_1_1(value: ResourceCountFilters) -> dict:
     if "region" in value:
         out["Region"] = value["region"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResourceCountFilters:
-    out: ResourceCountFilters = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceType") is not None:
-        import capo_config_service.types.resource_type
-
-        out["resource_type"] = (
-            capo_config_service.types.resource_type.deserialize_aws_json_1_1(
-                data["ResourceType"]
-            )
-        )
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("Region") is not None:
-        out["region"] = data["Region"]
-    return out

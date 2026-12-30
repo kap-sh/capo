@@ -43,27 +43,6 @@ def serialize_json(value: UpdateIpAccessSettingsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateIpAccessSettingsRequest:
-    out: UpdateIpAccessSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ipAccessSettingsArn") is not None:
-        out["ip_access_settings_arn"] = data["ipAccessSettingsArn"]
-    else:
-        out["ip_access_settings_arn"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("ipRules") is not None:
-        import capo_workspaces_web.types.ip_rule_list
-
-        out["ip_rules"] = capo_workspaces_web.types.ip_rule_list.deserialize_json(
-            data["ipRules"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateIpAccessSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

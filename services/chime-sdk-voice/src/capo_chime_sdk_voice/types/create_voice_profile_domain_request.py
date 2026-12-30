@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_chime_sdk_voice.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_chime_sdk_voice.types.client_request_id
     import capo_chime_sdk_voice.types.server_side_encryption_configuration
@@ -50,35 +48,6 @@ def serialize_json(value: CreateVoiceProfileDomainRequest) -> dict:
         import capo_chime_sdk_voice.types.tag_list
 
         out["Tags"] = capo_chime_sdk_voice.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateVoiceProfileDomainRequest:
-    out: CreateVoiceProfileDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ServerSideEncryptionConfiguration") is not None:
-        import capo_chime_sdk_voice.types.server_side_encryption_configuration
-
-        out["server_side_encryption_configuration"] = (
-            capo_chime_sdk_voice.types.server_side_encryption_configuration.deserialize_json(
-                data["ServerSideEncryptionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateVoiceProfileDomainRequest.server_side_encryption_configuration required"
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_voice.types.tag_list
-
-        out["tags"] = capo_chime_sdk_voice.types.tag_list.deserialize_json(data["Tags"])
     return out
 
 

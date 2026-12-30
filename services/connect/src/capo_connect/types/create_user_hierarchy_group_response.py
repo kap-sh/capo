@@ -19,15 +19,6 @@ class CreateUserHierarchyGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserHierarchyGroupResponse) -> dict:
-    out: dict = {}
-    if "hierarchy_group_id" in value:
-        out["HierarchyGroupId"] = value["hierarchy_group_id"]
-    if "hierarchy_group_arn" in value:
-        out["HierarchyGroupArn"] = value["hierarchy_group_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateUserHierarchyGroupResponse:
     out: CreateUserHierarchyGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("HierarchyGroupId") is not None:

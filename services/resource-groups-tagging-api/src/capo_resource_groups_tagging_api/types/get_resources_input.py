@@ -90,45 +90,6 @@ def serialize_aws_json_1_1(value: GetResourcesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetResourcesInput:
-    out: GetResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("PaginationToken") is not None:
-        out["pagination_token"] = data["PaginationToken"]
-    if data.get("TagFilters") is not None:
-        import capo_resource_groups_tagging_api.types.tag_filter_list
-
-        out["tag_filters"] = (
-            capo_resource_groups_tagging_api.types.tag_filter_list.deserialize_aws_json_1_1(
-                data["TagFilters"]
-            )
-        )
-    if data.get("ResourcesPerPage") is not None:
-        out["resources_per_page"] = data["ResourcesPerPage"]
-    if data.get("TagsPerPage") is not None:
-        out["tags_per_page"] = data["TagsPerPage"]
-    if data.get("ResourceTypeFilters") is not None:
-        import capo_resource_groups_tagging_api.types.resource_type_filter_list
-
-        out["resource_type_filters"] = (
-            capo_resource_groups_tagging_api.types.resource_type_filter_list.deserialize_aws_json_1_1(
-                data["ResourceTypeFilters"]
-            )
-        )
-    if data.get("IncludeComplianceDetails") is not None:
-        out["include_compliance_details"] = data["IncludeComplianceDetails"]
-    if data.get("ExcludeCompliantResources") is not None:
-        out["exclude_compliant_resources"] = data["ExcludeCompliantResources"]
-    if data.get("ResourceARNList") is not None:
-        import capo_resource_groups_tagging_api.types.resource_arn_list_for_get
-
-        out["resource_arn_list"] = (
-            capo_resource_groups_tagging_api.types.resource_arn_list_for_get.deserialize_aws_json_1_1(
-                data["ResourceARNList"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetResourcesInput) -> dict:
     out: dict = {}
@@ -164,45 +125,6 @@ def serialize_cbor(value: GetResourcesInput) -> dict:
         out["ResourceARNList"] = (
             capo_resource_groups_tagging_api.types.resource_arn_list_for_get.serialize_cbor(
                 value["resource_arn_list"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetResourcesInput:
-    out: GetResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("PaginationToken") is not None:
-        out["pagination_token"] = data["PaginationToken"]
-    if data.get("TagFilters") is not None:
-        import capo_resource_groups_tagging_api.types.tag_filter_list
-
-        out["tag_filters"] = (
-            capo_resource_groups_tagging_api.types.tag_filter_list.deserialize_cbor(
-                data["TagFilters"]
-            )
-        )
-    if data.get("ResourcesPerPage") is not None:
-        out["resources_per_page"] = data["ResourcesPerPage"]
-    if data.get("TagsPerPage") is not None:
-        out["tags_per_page"] = data["TagsPerPage"]
-    if data.get("ResourceTypeFilters") is not None:
-        import capo_resource_groups_tagging_api.types.resource_type_filter_list
-
-        out["resource_type_filters"] = (
-            capo_resource_groups_tagging_api.types.resource_type_filter_list.deserialize_cbor(
-                data["ResourceTypeFilters"]
-            )
-        )
-    if data.get("IncludeComplianceDetails") is not None:
-        out["include_compliance_details"] = data["IncludeComplianceDetails"]
-    if data.get("ExcludeCompliantResources") is not None:
-        out["exclude_compliant_resources"] = data["ExcludeCompliantResources"]
-    if data.get("ResourceARNList") is not None:
-        import capo_resource_groups_tagging_api.types.resource_arn_list_for_get
-
-        out["resource_arn_list"] = (
-            capo_resource_groups_tagging_api.types.resource_arn_list_for_get.deserialize_cbor(
-                data["ResourceARNList"]
             )
         )
     return out

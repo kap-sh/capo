@@ -34,41 +34,6 @@ class ClusterAlert(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterAlert) -> dict:
-    out: dict = {}
-    if "alert_type" in value:
-        out["alertType"] = value["alert_type"]
-    if "channel_id" in value:
-        out["channelId"] = value["channel_id"]
-    if "cleared_timestamp" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["clearedTimestamp"] = (
-            capo_medialive.types.__timestamp_iso8601.serialize_json(
-                value["cleared_timestamp"]
-            )
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "node_id" in value:
-        out["nodeId"] = value["node_id"]
-    if "set_timestamp" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["setTimestamp"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["set_timestamp"]
-        )
-    if "state" in value:
-        import capo_medialive.types.cluster_alert_state
-
-        out["state"] = capo_medialive.types.cluster_alert_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterAlert:
     out: ClusterAlert = {}  # type: ignore[typeddict-item]
     if data.get("alertType") is not None:

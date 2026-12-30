@@ -22,21 +22,6 @@ class VpcEndpointError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcEndpointError) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_id" in value:
-        out["VpcEndpointId"] = value["vpc_endpoint_id"]
-    if "error_code" in value:
-        import capo_opensearch.types.vpc_endpoint_error_code
-
-        out["ErrorCode"] = capo_opensearch.types.vpc_endpoint_error_code.serialize_json(
-            value["error_code"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> VpcEndpointError:
     out: VpcEndpointError = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:

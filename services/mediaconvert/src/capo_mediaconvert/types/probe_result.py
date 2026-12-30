@@ -22,31 +22,6 @@ class ProbeResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProbeResult) -> dict:
-    out: dict = {}
-    if "container" in value:
-        import capo_mediaconvert.types.container
-
-        out["container"] = capo_mediaconvert.types.container.serialize_json(
-            value["container"]
-        )
-    if "metadata" in value:
-        import capo_mediaconvert.types.metadata
-
-        out["metadata"] = capo_mediaconvert.types.metadata.serialize_json(
-            value["metadata"]
-        )
-    if "track_mappings" in value:
-        import capo_mediaconvert.types.__list_of_track_mapping
-
-        out["trackMappings"] = (
-            capo_mediaconvert.types.__list_of_track_mapping.serialize_json(
-                value["track_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProbeResult:
     out: ProbeResult = {}  # type: ignore[typeddict-item]
     if data.get("container") is not None:

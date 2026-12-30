@@ -16,14 +16,6 @@ class CreateTopicResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateTopicResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "topic_arn" in value:
-        pairs.append((f"{key_prefix}TopicArn", str(value["topic_arn"])))
-
-
 def deserialize_query(el: Element) -> CreateTopicResponse:
     out: CreateTopicResponse = {}  # type: ignore[typeddict-item]
     child_topic_arn = el.find("TopicArn")

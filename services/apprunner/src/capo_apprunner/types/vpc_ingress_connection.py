@@ -48,49 +48,6 @@ class VpcIngressConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcIngressConnection) -> dict:
-    out: dict = {}
-    if "vpc_ingress_connection_arn" in value:
-        out["VpcIngressConnectionArn"] = value["vpc_ingress_connection_arn"]
-    if "vpc_ingress_connection_name" in value:
-        out["VpcIngressConnectionName"] = value["vpc_ingress_connection_name"]
-    if "service_arn" in value:
-        out["ServiceArn"] = value["service_arn"]
-    if "status" in value:
-        import capo_apprunner.types.vpc_ingress_connection_status
-
-        out["Status"] = (
-            capo_apprunner.types.vpc_ingress_connection_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "ingress_vpc_configuration" in value:
-        import capo_apprunner.types.ingress_vpc_configuration
-
-        out["IngressVpcConfiguration"] = (
-            capo_apprunner.types.ingress_vpc_configuration.serialize_aws_json_1_0(
-                value["ingress_vpc_configuration"]
-            )
-        )
-    if "created_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["CreatedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "deleted_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["DeletedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["deleted_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VpcIngressConnection:
     out: VpcIngressConnection = {}  # type: ignore[typeddict-item]
     if data.get("VpcIngressConnectionArn") is not None:

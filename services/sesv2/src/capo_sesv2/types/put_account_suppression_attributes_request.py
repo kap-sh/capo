@@ -40,24 +40,3 @@ def serialize_json(value: PutAccountSuppressionAttributesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutAccountSuppressionAttributesRequest:
-    out: PutAccountSuppressionAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SuppressedReasons") is not None:
-        import capo_sesv2.types.suppression_list_reasons
-
-        out["suppressed_reasons"] = (
-            capo_sesv2.types.suppression_list_reasons.deserialize_json(
-                data["SuppressedReasons"]
-            )
-        )
-    if data.get("ValidationAttributes") is not None:
-        import capo_sesv2.types.suppression_validation_attributes
-
-        out["validation_attributes"] = (
-            capo_sesv2.types.suppression_validation_attributes.deserialize_json(
-                data["ValidationAttributes"]
-            )
-        )
-    return out

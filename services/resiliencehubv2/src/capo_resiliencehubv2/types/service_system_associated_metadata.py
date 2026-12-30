@@ -15,15 +15,6 @@ class ServiceSystemAssociatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceSystemAssociatedMetadata) -> dict:
-    out: dict = {}
-    if "system_name" in value:
-        out["systemName"] = value["system_name"]
-    if "system_arn" in value:
-        out["systemArn"] = value["system_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceSystemAssociatedMetadata:
     out: ServiceSystemAssociatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("systemName") is not None:

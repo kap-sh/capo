@@ -20,21 +20,6 @@ class SecurityKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityKey) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "creation_time" in value:
-        import capo_connect.types.timestamp
-
-        out["CreationTime"] = capo_connect.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SecurityKey:
     out: SecurityKey = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:

@@ -19,25 +19,6 @@ class DescribeJobResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeJobResult) -> dict:
-    out: dict = {}
-    if "job_metadata" in value:
-        import capo_snowball.types.job_metadata
-
-        out["JobMetadata"] = capo_snowball.types.job_metadata.serialize_aws_json_1_1(
-            value["job_metadata"]
-        )
-    if "sub_job_metadata" in value:
-        import capo_snowball.types.job_metadata_list
-
-        out["SubJobMetadata"] = (
-            capo_snowball.types.job_metadata_list.serialize_aws_json_1_1(
-                value["sub_job_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeJobResult:
     out: DescribeJobResult = {}  # type: ignore[typeddict-item]
     if data.get("JobMetadata") is not None:
@@ -58,23 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeJobResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeJobResult) -> dict:
-    out: dict = {}
-    if "job_metadata" in value:
-        import capo_snowball.types.job_metadata
-
-        out["JobMetadata"] = capo_snowball.types.job_metadata.serialize_cbor(
-            value["job_metadata"]
-        )
-    if "sub_job_metadata" in value:
-        import capo_snowball.types.job_metadata_list
-
-        out["SubJobMetadata"] = capo_snowball.types.job_metadata_list.serialize_cbor(
-            value["sub_job_metadata"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeJobResult:
     out: DescribeJobResult = {}  # type: ignore[typeddict-item]
     if data.get("JobMetadata") is not None:

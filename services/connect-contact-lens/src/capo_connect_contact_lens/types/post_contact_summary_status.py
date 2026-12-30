@@ -9,9 +9,5 @@ PostContactSummaryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostContactSummaryStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PostContactSummaryStatus:
     return cast(PostContactSummaryStatus, data)

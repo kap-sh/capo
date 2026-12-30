@@ -17,19 +17,6 @@ class DescribeEntityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEntityResponse) -> dict:
-    out: dict = {}
-    if "fields" in value:
-        import capo_glue.types.fields_list
-
-        out["Fields"] = capo_glue.types.fields_list.serialize_aws_json_1_1(
-            value["fields"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEntityResponse:
     out: DescribeEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Fields") is not None:

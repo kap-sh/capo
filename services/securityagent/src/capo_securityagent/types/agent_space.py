@@ -40,51 +40,6 @@ class AgentSpace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSpace) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "aws_resources" in value:
-        import capo_securityagent.types.aws_resources
-
-        out["awsResources"] = capo_securityagent.types.aws_resources.serialize_json(
-            value["aws_resources"]
-        )
-    if "target_domain_ids" in value:
-        import capo_securityagent.types.target_domain_id_list
-
-        out["targetDomainIds"] = (
-            capo_securityagent.types.target_domain_id_list.serialize_json(
-                value["target_domain_ids"]
-            )
-        )
-    if "code_review_settings" in value:
-        import capo_securityagent.types.code_review_settings
-
-        out["codeReviewSettings"] = (
-            capo_securityagent.types.code_review_settings.serialize_json(
-                value["code_review_settings"]
-            )
-        )
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentSpace:
     out: AgentSpace = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

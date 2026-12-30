@@ -19,25 +19,6 @@ class GetColumnStatisticsForTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetColumnStatisticsForTableResponse) -> dict:
-    out: dict = {}
-    if "column_statistics_list" in value:
-        import capo_glue.types.column_statistics_list
-
-        out["ColumnStatisticsList"] = (
-            capo_glue.types.column_statistics_list.serialize_aws_json_1_1(
-                value["column_statistics_list"]
-            )
-        )
-    if "errors" in value:
-        import capo_glue.types.column_errors
-
-        out["Errors"] = capo_glue.types.column_errors.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetColumnStatisticsForTableResponse:
     out: GetColumnStatisticsForTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("ColumnStatisticsList") is not None:

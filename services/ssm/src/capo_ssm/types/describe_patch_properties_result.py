@@ -17,19 +17,6 @@ class DescribePatchPropertiesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePatchPropertiesResult) -> dict:
-    out: dict = {}
-    if "properties" in value:
-        import capo_ssm.types.patch_properties_list
-
-        out["Properties"] = capo_ssm.types.patch_properties_list.serialize_aws_json_1_1(
-            value["properties"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePatchPropertiesResult:
     out: DescribePatchPropertiesResult = {}  # type: ignore[typeddict-item]
     if data.get("Properties") is not None:

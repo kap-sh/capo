@@ -30,19 +30,6 @@ def serialize_aws_json_1_0(value: UpdateEnvironmentTemplateInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateEnvironmentTemplateInput:
-    out: UpdateEnvironmentTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out
-
-
 def redact_sensitive(value: UpdateEnvironmentTemplateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

@@ -20,17 +20,6 @@ class S3Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Configuration) -> dict:
-    out: dict = {}
-    if "s3_bucket" in value:
-        out["s3Bucket"] = value["s3_bucket"]
-    if "s3_bucket_owner" in value:
-        out["s3BucketOwner"] = value["s3_bucket_owner"]
-    if "s3_key" in value:
-        out["s3Key"] = value["s3_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3Configuration:
     out: S3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:

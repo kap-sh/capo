@@ -41,18 +41,3 @@ def serialize_aws_json_1_1(value: ListAliasesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAliasesRequest:
-    out: ListAliasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ImageName") is not None:
-        out["image_name"] = data["ImageName"]
-    if data.get("Alias") is not None:
-        out["alias"] = data["Alias"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

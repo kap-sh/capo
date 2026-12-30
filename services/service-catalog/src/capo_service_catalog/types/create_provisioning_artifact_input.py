@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_service_catalog.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_service_catalog.types.accept_language
     import capo_service_catalog.types.id
@@ -43,33 +41,6 @@ def serialize_aws_json_1_1(value: CreateProvisioningArtifactInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateProvisioningArtifactInput:
-    out: CreateProvisioningArtifactInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    else:
-        out["product_id"] = ""
-    if data.get("Parameters") is not None:
-        import capo_service_catalog.types.provisioning_artifact_properties
-
-        out["parameters"] = (
-            capo_service_catalog.types.provisioning_artifact_properties.deserialize_aws_json_1_1(
-                data["Parameters"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateProvisioningArtifactInput.parameters required"
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    else:
-        out["idempotency_token"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateProvisioningArtifactInput) -> dict:
     out: dict = {}
@@ -84,31 +55,4 @@ def serialize_cbor(value: CreateProvisioningArtifactInput) -> dict:
         )
     )
     out["IdempotencyToken"] = value["idempotency_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateProvisioningArtifactInput:
-    out: CreateProvisioningArtifactInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    else:
-        out["product_id"] = ""
-    if data.get("Parameters") is not None:
-        import capo_service_catalog.types.provisioning_artifact_properties
-
-        out["parameters"] = (
-            capo_service_catalog.types.provisioning_artifact_properties.deserialize_cbor(
-                data["Parameters"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateProvisioningArtifactInput.parameters required"
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    else:
-        out["idempotency_token"] = ""
     return out

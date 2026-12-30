@@ -23,25 +23,6 @@ class Process(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Process) -> dict:
-    out: dict = {}
-    if "uuid" in value:
-        out["uuid"] = value["uuid"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "path" in value:
-        out["path"] = value["path"]
-    if "parent_uuid" in value:
-        out["parentUuid"] = value["parent_uuid"]
-    if "findings" in value:
-        import capo_guardduty.types.finding_references
-
-        out["findings"] = capo_guardduty.types.finding_references.serialize_json(
-            value["findings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Process:
     out: Process = {}  # type: ignore[typeddict-item]
     if data.get("uuid") is not None:

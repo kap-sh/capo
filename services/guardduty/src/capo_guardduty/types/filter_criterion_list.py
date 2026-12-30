@@ -18,14 +18,3 @@ def serialize_json(value: FilterCriterionList) -> list:
     for item in value:
         out.append(capo_guardduty.types.filter_criterion.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FilterCriterionList:
-    import capo_guardduty.types.filter_criterion
-
-    out: FilterCriterionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_guardduty.types.filter_criterion.deserialize_json(item))
-    return out

@@ -19,21 +19,6 @@ class RejectResourceShareInvitationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectResourceShareInvitationResponse) -> dict:
-    out: dict = {}
-    if "resource_share_invitation" in value:
-        import capo_ram.types.resource_share_invitation
-
-        out["resourceShareInvitation"] = (
-            capo_ram.types.resource_share_invitation.serialize_json(
-                value["resource_share_invitation"]
-            )
-        )
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> RejectResourceShareInvitationResponse:
     out: RejectResourceShareInvitationResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareInvitation") is not None:

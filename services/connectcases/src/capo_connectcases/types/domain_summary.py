@@ -20,14 +20,6 @@ class DomainSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainSummary) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["domainArn"] = value["domain_arn"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

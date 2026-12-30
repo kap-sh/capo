@@ -23,29 +23,6 @@ class Trace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Trace) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "duration" in value:
-        out["Duration"] = (
-            "NaN"
-            if value["duration"] != value["duration"]
-            else "Infinity"
-            if value["duration"] == float("inf")
-            else "-Infinity"
-            if value["duration"] == float("-inf")
-            else value["duration"]
-        )
-    if "limit_exceeded" in value:
-        out["LimitExceeded"] = value["limit_exceeded"]
-    if "segments" in value:
-        import capo_xray.types.segment_list
-
-        out["Segments"] = capo_xray.types.segment_list.serialize_json(value["segments"])
-    return out
-
-
 def deserialize_json(data: dict) -> Trace:
     out: Trace = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

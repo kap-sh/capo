@@ -29,33 +29,6 @@ class NotebookInstanceLifecycleConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookInstanceLifecycleConfigSummary) -> dict:
-    out: dict = {}
-    if "notebook_instance_lifecycle_config_name" in value:
-        out["NotebookInstanceLifecycleConfigName"] = value[
-            "notebook_instance_lifecycle_config_name"
-        ]
-    if "notebook_instance_lifecycle_config_arn" in value:
-        out["NotebookInstanceLifecycleConfigArn"] = value[
-            "notebook_instance_lifecycle_config_arn"
-        ]
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceLifecycleConfigSummary:
     out: NotebookInstanceLifecycleConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("NotebookInstanceLifecycleConfigName") is not None:

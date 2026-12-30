@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore_control.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.kms_configuration
     import capo_bedrock_agentcore_control.types.token_vault_id_type
@@ -34,21 +32,4 @@ def serialize_json(value: SetTokenVaultCMKRequest) -> dict:
             value["kms_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> SetTokenVaultCMKRequest:
-    out: SetTokenVaultCMKRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tokenVaultId") is not None:
-        out["token_vault_id"] = data["tokenVaultId"]
-    if data.get("kmsConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.kms_configuration
-
-        out["kms_configuration"] = (
-            capo_bedrock_agentcore_control.types.kms_configuration.deserialize_json(
-                data["kmsConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("SetTokenVaultCMKRequest.kms_configuration required")
     return out

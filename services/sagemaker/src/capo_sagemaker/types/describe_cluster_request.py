@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeClusterRequest) -> dict:
     if "cluster_name" in value:
         out["ClusterName"] = value["cluster_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeClusterRequest:
-    out: DescribeClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    return out

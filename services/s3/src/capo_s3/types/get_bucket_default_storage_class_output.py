@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.default_storage_class_configuration
@@ -18,20 +18,6 @@ class GetBucketDefaultStorageClassOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetBucketDefaultStorageClassOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "default_storage_class_configuration" in value:
-        import capo_s3.types.default_storage_class_configuration
-
-        capo_s3.types.default_storage_class_configuration.serialize_xml(
-            value["default_storage_class_configuration"],
-            el,
-            "DefaultStorageClassConfiguration",
-        )
-
-
 def deserialize_xml(el: Element) -> GetBucketDefaultStorageClassOutput:
     out: GetBucketDefaultStorageClassOutput = {}  # type: ignore[typeddict-item]
     child_default_storage_class_configuration = el.find(

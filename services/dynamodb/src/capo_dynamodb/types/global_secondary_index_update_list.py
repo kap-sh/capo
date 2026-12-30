@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: GlobalSecondaryIndexUpdateList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> GlobalSecondaryIndexUpdateList:
-    import capo_dynamodb.types.global_secondary_index_update
-
-    out: GlobalSecondaryIndexUpdateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_dynamodb.types.global_secondary_index_update.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

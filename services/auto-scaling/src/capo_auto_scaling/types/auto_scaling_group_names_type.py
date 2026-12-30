@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.auto_scaling_group_names
     import capo_auto_scaling.types.filters
@@ -73,40 +71,3 @@ def serialize_query(
         capo_auto_scaling.types.filters.serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
-
-
-def deserialize_query(el: Element) -> AutoScalingGroupNamesType:
-    out: AutoScalingGroupNamesType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_names = el.find("AutoScalingGroupNames")
-    if child_auto_scaling_group_names is not None:
-        import capo_auto_scaling.types.auto_scaling_group_names
-
-        out["auto_scaling_group_names"] = (
-            capo_auto_scaling.types.auto_scaling_group_names.deserialize_query(
-                child_auto_scaling_group_names
-            )
-        )
-    child_include_instances = el.find("IncludeInstances")
-    if child_include_instances is not None:
-        out["include_instances"] = (
-            child_include_instances.text or ""
-        ).lower() == "true"
-    child_include_managed_resources = el.find("IncludeManagedResources")
-    if child_include_managed_resources is not None:
-        out["include_managed_resources"] = (
-            child_include_managed_resources.text or ""
-        ).lower() == "true"
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_auto_scaling.types.filters
-
-        out["filters"] = capo_auto_scaling.types.filters.deserialize_query(
-            child_filters
-        )
-    return out

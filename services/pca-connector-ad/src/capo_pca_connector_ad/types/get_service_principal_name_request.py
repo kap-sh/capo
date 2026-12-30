@@ -20,16 +20,3 @@ class GetServicePrincipalNameRequest(TypedDict, closed=True):
 def serialize_json(value: GetServicePrincipalNameRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetServicePrincipalNameRequest:
-    out: GetServicePrincipalNameRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryRegistrationArn") is not None:
-        out["directory_registration_arn"] = data["DirectoryRegistrationArn"]
-    else:
-        out["directory_registration_arn"] = ""
-    if data.get("ConnectorArn") is not None:
-        out["connector_arn"] = data["ConnectorArn"]
-    else:
-        out["connector_arn"] = ""
-    return out

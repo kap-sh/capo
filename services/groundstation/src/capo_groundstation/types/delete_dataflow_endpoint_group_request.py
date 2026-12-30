@@ -17,12 +17,3 @@ class DeleteDataflowEndpointGroupRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDataflowEndpointGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDataflowEndpointGroupRequest:
-    out: DeleteDataflowEndpointGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dataflowEndpointGroupId") is not None:
-        out["dataflow_endpoint_group_id"] = data["dataflowEndpointGroupId"]
-    else:
-        out["dataflow_endpoint_group_id"] = ""
-    return out

@@ -29,25 +29,6 @@ class Attendee(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attendee) -> dict:
-    out: dict = {}
-    if "external_user_id" in value:
-        out["ExternalUserId"] = value["external_user_id"]
-    if "attendee_id" in value:
-        out["AttendeeId"] = value["attendee_id"]
-    if "join_token" in value:
-        out["JoinToken"] = value["join_token"]
-    if "capabilities" in value:
-        import capo_chime_sdk_meetings.types.attendee_capabilities
-
-        out["Capabilities"] = (
-            capo_chime_sdk_meetings.types.attendee_capabilities.serialize_json(
-                value["capabilities"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Attendee:
     out: Attendee = {}  # type: ignore[typeddict-item]
     if data.get("ExternalUserId") is not None:

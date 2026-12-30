@@ -41,30 +41,3 @@ def serialize_json(value: CreateRuleGroupsNamespaceRequest) -> dict:
 
         out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateRuleGroupsNamespaceRequest:
-    out: CreateRuleGroupsNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("data") is not None:
-        import capo_amp.types.rule_groups_namespace_data
-
-        out["data"] = capo_amp.types.rule_groups_namespace_data.deserialize_json(
-            data["data"]
-        )
-    else:
-        out["data"] = b""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_amp.types.tag_map
-
-        out["tags"] = capo_amp.types.tag_map.deserialize_json(data["tags"])
-    return out

@@ -19,21 +19,6 @@ class UnprocessedAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedAccount) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "error_code" in value:
-        import capo_macie2.types.error_code
-
-        out["errorCode"] = capo_macie2.types.error_code.serialize_json(
-            value["error_code"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedAccount:
     out: UnprocessedAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

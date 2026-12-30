@@ -17,26 +17,6 @@ class IdleSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IdleSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_compute_optimizer.types.idle_finding
-
-        out["name"] = capo_compute_optimizer.types.idle_finding.serialize_aws_json_1_0(
-            value["name"]
-        )
-    out["value"] = (
-        "NaN"
-        if value.get("value", 0) != value.get("value", 0)
-        else "Infinity"
-        if value.get("value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("value", 0) == float("-inf")
-        else value.get("value", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IdleSummary:
     out: IdleSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -55,18 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> IdleSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdleSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_compute_optimizer.types.idle_finding
-
-        out["name"] = capo_compute_optimizer.types.idle_finding.serialize_cbor(
-            value["name"]
-        )
-    out["value"] = value.get("value", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> IdleSummary:
     out: IdleSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

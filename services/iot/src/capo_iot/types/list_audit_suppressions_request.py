@@ -43,24 +43,3 @@ def serialize_json(value: ListAuditSuppressionsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAuditSuppressionsRequest:
-    out: ListAuditSuppressionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("checkName") is not None:
-        out["check_name"] = data["checkName"]
-    if data.get("resourceIdentifier") is not None:
-        import capo_iot.types.resource_identifier
-
-        out["resource_identifier"] = (
-            capo_iot.types.resource_identifier.deserialize_json(
-                data["resourceIdentifier"]
-            )
-        )
-    if data.get("ascendingOrder") is not None:
-        out["ascending_order"] = data["ascendingOrder"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

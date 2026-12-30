@@ -11,15 +11,6 @@ DevicePositionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevicePositionList) -> list:
-    import capo_location.types.device_position
-
-    out: list = []
-    for item in value:
-        out.append(capo_location.types.device_position.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DevicePositionList:
     import capo_location.types.device_position
 

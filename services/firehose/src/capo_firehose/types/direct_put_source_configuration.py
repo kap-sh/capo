@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: DirectPutSourceConfiguration) -> dict:
     out: dict = {}
     out["ThroughputHintInMBs"] = value["throughput_hint_in_m_bs"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DirectPutSourceConfiguration:
-    out: DirectPutSourceConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ThroughputHintInMBs") is not None:
-        out["throughput_hint_in_m_bs"] = data["ThroughputHintInMBs"]
-    else:
-        out["throughput_hint_in_m_bs"] = 0
-    return out

@@ -19,21 +19,6 @@ class DescribeInstancePatchStatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInstancePatchStatesResult) -> dict:
-    out: dict = {}
-    if "instance_patch_states" in value:
-        import capo_ssm.types.instance_patch_state_list
-
-        out["InstancePatchStates"] = (
-            capo_ssm.types.instance_patch_state_list.serialize_aws_json_1_1(
-                value["instance_patch_states"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeInstancePatchStatesResult:
     out: DescribeInstancePatchStatesResult = {}  # type: ignore[typeddict-item]
     if data.get("InstancePatchStates") is not None:

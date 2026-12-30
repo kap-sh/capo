@@ -17,20 +17,6 @@ class ListRepositoriesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRepositoriesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_proton.types.repository_summary_list
-
-    out["repositories"] = (
-        capo_proton.types.repository_summary_list.serialize_aws_json_1_0(
-            value["repositories"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRepositoriesOutput:
     out: ListRepositoriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

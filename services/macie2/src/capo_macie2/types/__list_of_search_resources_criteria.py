@@ -18,14 +18,3 @@ def serialize_json(value: __listOfSearchResourcesCriteria) -> list:
     for item in value:
         out.append(capo_macie2.types.search_resources_criteria.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfSearchResourcesCriteria:
-    import capo_macie2.types.search_resources_criteria
-
-    out: __listOfSearchResourcesCriteria = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_macie2.types.search_resources_criteria.deserialize_json(item))
-    return out

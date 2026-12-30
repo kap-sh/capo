@@ -22,22 +22,6 @@ class ListTimeSeriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTimeSeriesResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.time_series_summaries
-
-    out["TimeSeriesSummaries"] = (
-        capo_iotsitewise.types.time_series_summaries.serialize_json(
-            value["time_series_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "workspace_name" in value:
-        out["workspaceName"] = value["workspace_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTimeSeriesResponse:
     out: ListTimeSeriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TimeSeriesSummaries") is not None:

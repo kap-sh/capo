@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.resiliencehubv2#SortOrder``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The order in which to sort results.</p>"""
 SortOrder: TypeAlias = Literal[
@@ -12,7 +12,3 @@ SortOrder: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SortOrder) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SortOrder:
-    return cast(SortOrder, data)

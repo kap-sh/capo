@@ -22,17 +22,6 @@ class PutPartnerEventsResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPartnerEventsResultEntry) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["EventId"] = value["event_id"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutPartnerEventsResultEntry:
     out: PutPartnerEventsResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:

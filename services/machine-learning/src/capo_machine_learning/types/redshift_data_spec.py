@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_machine_learning.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_machine_learning.types.data_rearrangement
     import capo_machine_learning.types.data_schema
@@ -63,45 +61,6 @@ def serialize_aws_json_1_1(value: RedshiftDataSpec) -> dict:
         out["DataSchema"] = value["data_schema"]
     if "data_schema_uri" in value:
         out["DataSchemaUri"] = value["data_schema_uri"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RedshiftDataSpec:
-    out: RedshiftDataSpec = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseInformation") is not None:
-        import capo_machine_learning.types.redshift_database
-
-        out["database_information"] = (
-            capo_machine_learning.types.redshift_database.deserialize_aws_json_1_1(
-                data["DatabaseInformation"]
-            )
-        )
-    else:
-        raise DeserializationError("RedshiftDataSpec.database_information required")
-    if data.get("SelectSqlQuery") is not None:
-        out["select_sql_query"] = data["SelectSqlQuery"]
-    else:
-        out["select_sql_query"] = ""
-    if data.get("DatabaseCredentials") is not None:
-        import capo_machine_learning.types.redshift_database_credentials
-
-        out["database_credentials"] = (
-            capo_machine_learning.types.redshift_database_credentials.deserialize_aws_json_1_1(
-                data["DatabaseCredentials"]
-            )
-        )
-    else:
-        raise DeserializationError("RedshiftDataSpec.database_credentials required")
-    if data.get("S3StagingLocation") is not None:
-        out["s3_staging_location"] = data["S3StagingLocation"]
-    else:
-        out["s3_staging_location"] = ""
-    if data.get("DataRearrangement") is not None:
-        out["data_rearrangement"] = data["DataRearrangement"]
-    if data.get("DataSchema") is not None:
-        out["data_schema"] = data["DataSchema"]
-    if data.get("DataSchemaUri") is not None:
-        out["data_schema_uri"] = data["DataSchemaUri"]
     return out
 
 

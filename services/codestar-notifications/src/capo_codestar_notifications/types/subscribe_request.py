@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_codestar_notifications.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_codestar_notifications.types.client_request_token
     import capo_codestar_notifications.types.notification_rule_arn
@@ -33,25 +31,6 @@ def serialize_json(value: SubscribeRequest) -> dict:
     )
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> SubscribeRequest:
-    out: SubscribeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Target") is not None:
-        import capo_codestar_notifications.types.target
-
-        out["target"] = capo_codestar_notifications.types.target.deserialize_json(
-            data["Target"]
-        )
-    else:
-        raise DeserializationError("SubscribeRequest.target required")
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
     return out
 
 

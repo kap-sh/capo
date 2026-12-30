@@ -45,50 +45,6 @@ class AnalyzerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyzerSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["type"] = value["type"]
-    import capo_accessanalyzer.types.timestamp
-
-    out["createdAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "last_resource_analyzed" in value:
-        out["lastResourceAnalyzed"] = value["last_resource_analyzed"]
-    if "last_resource_analyzed_at" in value:
-        import capo_accessanalyzer.types.timestamp
-
-        out["lastResourceAnalyzedAt"] = (
-            capo_accessanalyzer.types.timestamp.serialize_json(
-                value["last_resource_analyzed_at"]
-            )
-        )
-    if "tags" in value:
-        import capo_accessanalyzer.types.tags_map
-
-        out["tags"] = capo_accessanalyzer.types.tags_map.serialize_json(value["tags"])
-    out["status"] = value["status"]
-    if "status_reason" in value:
-        import capo_accessanalyzer.types.status_reason
-
-        out["statusReason"] = capo_accessanalyzer.types.status_reason.serialize_json(
-            value["status_reason"]
-        )
-    if "configuration" in value:
-        import capo_accessanalyzer.types.analyzer_configuration
-
-        out["configuration"] = (
-            capo_accessanalyzer.types.analyzer_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "managed_by" in value:
-        out["managedBy"] = value["managed_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyzerSummary:
     out: AnalyzerSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

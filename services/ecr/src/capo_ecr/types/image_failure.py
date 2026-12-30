@@ -22,25 +22,6 @@ class ImageFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageFailure) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        import capo_ecr.types.image_identifier
-
-        out["imageId"] = capo_ecr.types.image_identifier.serialize_aws_json_1_1(
-            value["image_id"]
-        )
-    if "failure_code" in value:
-        import capo_ecr.types.image_failure_code
-
-        out["failureCode"] = capo_ecr.types.image_failure_code.serialize_aws_json_1_1(
-            value["failure_code"]
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageFailure:
     out: ImageFailure = {}  # type: ignore[typeddict-item]
     if data.get("imageId") is not None:

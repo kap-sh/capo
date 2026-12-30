@@ -16,19 +16,6 @@ class DescribeEntitiesDetectionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEntitiesDetectionJobResponse) -> dict:
-    out: dict = {}
-    if "entities_detection_job_properties" in value:
-        import capo_comprehend.types.entities_detection_job_properties
-
-        out["EntitiesDetectionJobProperties"] = (
-            capo_comprehend.types.entities_detection_job_properties.serialize_aws_json_1_1(
-                value["entities_detection_job_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEntitiesDetectionJobResponse:
     out: DescribeEntitiesDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntitiesDetectionJobProperties") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEntitiesDetectionJobResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEntitiesDetectionJobResponse) -> dict:
-    out: dict = {}
-    if "entities_detection_job_properties" in value:
-        import capo_comprehend.types.entities_detection_job_properties
-
-        out["EntitiesDetectionJobProperties"] = (
-            capo_comprehend.types.entities_detection_job_properties.serialize_cbor(
-                value["entities_detection_job_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeEntitiesDetectionJobResponse:
     out: DescribeEntitiesDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntitiesDetectionJobProperties") is not None:

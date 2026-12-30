@@ -22,23 +22,6 @@ class TaxExemptionType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxExemptionType) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "applicable_jurisdictions" in value:
-        import capo_taxsettings.types.authorities
-
-        out["applicableJurisdictions"] = (
-            capo_taxsettings.types.authorities.serialize_json(
-                value["applicable_jurisdictions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TaxExemptionType:
     out: TaxExemptionType = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

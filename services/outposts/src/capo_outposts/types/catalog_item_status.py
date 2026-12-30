@@ -9,9 +9,5 @@ CatalogItemStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CatalogItemStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CatalogItemStatus:
     return cast(CatalogItemStatus, data)

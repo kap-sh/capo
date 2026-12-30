@@ -44,52 +44,6 @@ class RoutePedestrianPlace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutePedestrianPlace) -> dict:
-    out: dict = {}
-    if "access_point_details" in value:
-        import capo_geo_routes.types.route_access_point_details
-
-        out["AccessPointDetails"] = (
-            capo_geo_routes.types.route_access_point_details.serialize_json(
-                value["access_point_details"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "original_position" in value:
-        import capo_geo_routes.types.position23
-
-        out["OriginalPosition"] = capo_geo_routes.types.position23.serialize_json(
-            value["original_position"]
-        )
-    import capo_geo_routes.types.position23
-
-    out["Position"] = capo_geo_routes.types.position23.serialize_json(value["position"])
-    if "side_of_street" in value:
-        import capo_geo_routes.types.route_side_of_street
-
-        out["SideOfStreet"] = capo_geo_routes.types.route_side_of_street.serialize_json(
-            value["side_of_street"]
-        )
-    if "station_details" in value:
-        import capo_geo_routes.types.route_station_details
-
-        out["StationDetails"] = (
-            capo_geo_routes.types.route_station_details.serialize_json(
-                value["station_details"]
-            )
-        )
-    if "type" in value:
-        import capo_geo_routes.types.route_pedestrian_place_type
-
-        out["Type"] = capo_geo_routes.types.route_pedestrian_place_type.serialize_json(
-            value["type"]
-        )
-    if "waypoint_index" in value:
-        out["WaypointIndex"] = value["waypoint_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> RoutePedestrianPlace:
     out: RoutePedestrianPlace = {}  # type: ignore[typeddict-item]
     if data.get("AccessPointDetails") is not None:

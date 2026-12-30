@@ -18,12 +18,3 @@ def serialize_json(value: DeleteFoundationModelAgreementRequest) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFoundationModelAgreementRequest:
-    out: DeleteFoundationModelAgreementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    return out

@@ -51,58 +51,6 @@ class ConfigRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigRecommendation) -> dict:
-    out: dict = {}
-    if "cost" in value:
-        import capo_resiliencehub.types.cost
-
-        out["cost"] = capo_resiliencehub.types.cost.serialize_json(value["cost"])
-    if "app_component_name" in value:
-        out["appComponentName"] = value["app_component_name"]
-    if "compliance" in value:
-        import capo_resiliencehub.types.assessment_compliance
-
-        out["compliance"] = (
-            capo_resiliencehub.types.assessment_compliance.serialize_json(
-                value["compliance"]
-            )
-        )
-    if "recommendation_compliance" in value:
-        import capo_resiliencehub.types.recommendation_compliance
-
-        out["recommendationCompliance"] = (
-            capo_resiliencehub.types.recommendation_compliance.serialize_json(
-                value["recommendation_compliance"]
-            )
-        )
-    import capo_resiliencehub.types.config_recommendation_optimization_type
-
-    out["optimizationType"] = (
-        capo_resiliencehub.types.config_recommendation_optimization_type.serialize_json(
-            value["optimization_type"]
-        )
-    )
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "suggested_changes" in value:
-        import capo_resiliencehub.types.suggested_changes_list
-
-        out["suggestedChanges"] = (
-            capo_resiliencehub.types.suggested_changes_list.serialize_json(
-                value["suggested_changes"]
-            )
-        )
-    if "ha_architecture" in value:
-        import capo_resiliencehub.types.ha_architecture
-
-        out["haArchitecture"] = capo_resiliencehub.types.ha_architecture.serialize_json(
-            value["ha_architecture"]
-        )
-    out["referenceId"] = value["reference_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigRecommendation:
     out: ConfigRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("cost") is not None:

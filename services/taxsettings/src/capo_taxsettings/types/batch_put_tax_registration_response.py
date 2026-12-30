@@ -19,24 +19,6 @@ class BatchPutTaxRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutTaxRegistrationResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_taxsettings.types.tax_registration_status
-
-        out["status"] = capo_taxsettings.types.tax_registration_status.serialize_json(
-            value["status"]
-        )
-    import capo_taxsettings.types.batch_put_tax_registration_errors
-
-    out["errors"] = (
-        capo_taxsettings.types.batch_put_tax_registration_errors.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutTaxRegistrationResponse:
     out: BatchPutTaxRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

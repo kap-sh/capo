@@ -9,9 +9,5 @@ LogsStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogsStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LogsStatus:
     return cast(LogsStatus, data)

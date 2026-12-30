@@ -14,9 +14,5 @@ MicrovmImageVersionState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MicrovmImageVersionState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MicrovmImageVersionState:
     return cast(MicrovmImageVersionState, data)

@@ -26,23 +26,6 @@ class ListSourceRepositoryBranchesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSourceRepositoryBranchesItem) -> dict:
-    out: dict = {}
-    if "ref" in value:
-        out["ref"] = value["ref"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "last_updated_time" in value:
-        import capo_codecatalyst._protocol.serialize
-
-        out["lastUpdatedTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-            value["last_updated_time"]
-        )
-    if "head_commit_id" in value:
-        out["headCommitId"] = value["head_commit_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSourceRepositoryBranchesItem:
     out: ListSourceRepositoryBranchesItem = {}  # type: ignore[typeddict-item]
     if data.get("ref") is not None:

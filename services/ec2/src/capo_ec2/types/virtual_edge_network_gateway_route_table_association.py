@@ -54,67 +54,6 @@ class VirtualEdgeNetworkGatewayRouteTableAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VirtualEdgeNetworkGatewayRouteTableAssociation,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_gateway_route_table_association_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VirtualEdgeNetworkGatewayRouteTableAssociationId",
-                str(value["virtual_edge_network_gateway_route_table_association_id"]),
-            )
-        )
-    if "virtual_edge_network_gateway_route_table_association_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VirtualEdgeNetworkGatewayRouteTableAssociationArn",
-                str(value["virtual_edge_network_gateway_route_table_association_arn"]),
-            )
-        )
-    if "virtual_edge_network_gateway_route_table_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VirtualEdgeNetworkGatewayRouteTableId",
-                str(value["virtual_edge_network_gateway_route_table_id"]),
-            )
-        )
-    if "secondary_subnet_id" in value:
-        pairs.append(
-            (f"{key_prefix}SecondarySubnetId", str(value["secondary_subnet_id"]))
-        )
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "bgp_options" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_table_association_bgp_options
-
-        capo_ec2.types.virtual_edge_network_gateway_route_table_association_bgp_options.serialize_ec2_query(
-            value["bgp_options"], pairs, f"{key_prefix}BgpOptions"
-        )
-    if "state" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_table_association_state
-
-        capo_ec2.types.virtual_edge_network_gateway_route_table_association_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "state_reason" in value:
-        pairs.append((f"{key_prefix}StateReason", str(value["state_reason"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> VirtualEdgeNetworkGatewayRouteTableAssociation:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ena_srd_specification
@@ -62,35 +60,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
     if "device_index" in value:
         pairs.append((f"{key_prefix}DeviceIndex", str(value["device_index"])))
-
-
-def deserialize_ec2_query(el: Element) -> AttachNetworkInterfaceRequest:
-    out: AttachNetworkInterfaceRequest = {}  # type: ignore[typeddict-item]
-    child_network_card_index = el.find("NetworkCardIndex")
-    if child_network_card_index is not None:
-        out["network_card_index"] = int(child_network_card_index.text or "")
-    child_ena_srd_specification = el.find("EnaSrdSpecification")
-    if child_ena_srd_specification is not None:
-        import capo_ec2.types.ena_srd_specification
-
-        out["ena_srd_specification"] = (
-            capo_ec2.types.ena_srd_specification.deserialize_ec2_query(
-                child_ena_srd_specification
-            )
-        )
-    child_ena_queue_count = el.find("EnaQueueCount")
-    if child_ena_queue_count is not None:
-        out["ena_queue_count"] = int(child_ena_queue_count.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_network_interface_id = el.find("networkInterfaceId")
-    if child_network_interface_id is not None:
-        out["network_interface_id"] = str(child_network_interface_id.text or "")
-    child_instance_id = el.find("instanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_device_index = el.find("deviceIndex")
-    if child_device_index is not None:
-        out["device_index"] = int(child_device_index.text or "")
-    return out

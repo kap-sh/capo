@@ -14,19 +14,6 @@ class CreateCapacityProviderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCapacityProviderResponse) -> dict:
-    out: dict = {}
-    if "capacity_provider" in value:
-        import capo_ecs.types.capacity_provider
-
-        out["capacityProvider"] = (
-            capo_ecs.types.capacity_provider.serialize_aws_json_1_1(
-                value["capacity_provider"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCapacityProviderResponse:
     out: CreateCapacityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("capacityProvider") is not None:

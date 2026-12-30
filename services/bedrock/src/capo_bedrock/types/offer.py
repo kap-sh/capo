@@ -22,19 +22,6 @@ class Offer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Offer) -> dict:
-    out: dict = {}
-    if "offer_id" in value:
-        out["offerId"] = value["offer_id"]
-    out["offerToken"] = value["offer_token"]
-    import capo_bedrock.types.term_details
-
-    out["termDetails"] = capo_bedrock.types.term_details.serialize_json(
-        value["term_details"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Offer:
     out: Offer = {}  # type: ignore[typeddict-item]
     if data.get("offerId") is not None:

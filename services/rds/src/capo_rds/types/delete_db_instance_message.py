@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean
     import capo_rds.types.boolean_optional
@@ -55,26 +53,3 @@ def serialize_query(
                 "true" if value["delete_automated_backups"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> DeleteDBInstanceMessage:
-    out: DeleteDBInstanceMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_skip_final_snapshot = el.find("SkipFinalSnapshot")
-    if child_skip_final_snapshot is not None:
-        out["skip_final_snapshot"] = (
-            child_skip_final_snapshot.text or ""
-        ).lower() == "true"
-    child_final_db_snapshot_identifier = el.find("FinalDBSnapshotIdentifier")
-    if child_final_db_snapshot_identifier is not None:
-        out["final_db_snapshot_identifier"] = str(
-            child_final_db_snapshot_identifier.text or ""
-        )
-    child_delete_automated_backups = el.find("DeleteAutomatedBackups")
-    if child_delete_automated_backups is not None:
-        out["delete_automated_backups"] = (
-            child_delete_automated_backups.text or ""
-        ).lower() == "true"
-    return out

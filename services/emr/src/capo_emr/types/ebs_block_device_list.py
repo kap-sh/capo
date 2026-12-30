@@ -9,15 +9,6 @@ EbsBlockDeviceList: TypeAlias = list["capo_emr.types.ebs_block_device.EbsBlockDe
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EbsBlockDeviceList) -> list:
-    import capo_emr.types.ebs_block_device
-
-    out: list = []
-    for item in value:
-        out.append(capo_emr.types.ebs_block_device.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EbsBlockDeviceList:
     import capo_emr.types.ebs_block_device
 

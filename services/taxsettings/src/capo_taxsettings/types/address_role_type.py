@@ -10,9 +10,5 @@ AddressRoleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddressRoleType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AddressRoleType:
     return cast(AddressRoleType, data)

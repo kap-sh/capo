@@ -39,33 +39,6 @@ class CollaborationConfiguredModelAlgorithmAssociationSummary(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: CollaborationConfiguredModelAlgorithmAssociationSummary,
-) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["configuredModelAlgorithmAssociationArn"] = value[
-        "configured_model_algorithm_association_arn"
-    ]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["membershipIdentifier"] = value["membership_identifier"]
-    out["collaborationIdentifier"] = value["collaboration_identifier"]
-    out["configuredModelAlgorithmArn"] = value["configured_model_algorithm_arn"]
-    out["creatorAccountId"] = value["creator_account_id"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> CollaborationConfiguredModelAlgorithmAssociationSummary:

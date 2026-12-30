@@ -29,39 +29,6 @@ class AlarmState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmState) -> dict:
-    out: dict = {}
-    if "state_name" in value:
-        import capo_iot_events_data.types.alarm_state_name
-
-        out["stateName"] = capo_iot_events_data.types.alarm_state_name.serialize_json(
-            value["state_name"]
-        )
-    if "rule_evaluation" in value:
-        import capo_iot_events_data.types.rule_evaluation
-
-        out["ruleEvaluation"] = (
-            capo_iot_events_data.types.rule_evaluation.serialize_json(
-                value["rule_evaluation"]
-            )
-        )
-    if "customer_action" in value:
-        import capo_iot_events_data.types.customer_action
-
-        out["customerAction"] = (
-            capo_iot_events_data.types.customer_action.serialize_json(
-                value["customer_action"]
-            )
-        )
-    if "system_event" in value:
-        import capo_iot_events_data.types.system_event
-
-        out["systemEvent"] = capo_iot_events_data.types.system_event.serialize_json(
-            value["system_event"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AlarmState:
     out: AlarmState = {}  # type: ignore[typeddict-item]
     if data.get("stateName") is not None:

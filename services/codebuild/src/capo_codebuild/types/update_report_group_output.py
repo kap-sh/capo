@@ -14,17 +14,6 @@ class UpdateReportGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateReportGroupOutput) -> dict:
-    out: dict = {}
-    if "report_group" in value:
-        import capo_codebuild.types.report_group
-
-        out["reportGroup"] = capo_codebuild.types.report_group.serialize_aws_json_1_1(
-            value["report_group"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateReportGroupOutput:
     out: UpdateReportGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("reportGroup") is not None:
@@ -39,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateReportGroupOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateReportGroupOutput) -> dict:
-    out: dict = {}
-    if "report_group" in value:
-        import capo_codebuild.types.report_group
-
-        out["reportGroup"] = capo_codebuild.types.report_group.serialize_cbor(
-            value["report_group"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateReportGroupOutput:
     out: UpdateReportGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("reportGroup") is not None:

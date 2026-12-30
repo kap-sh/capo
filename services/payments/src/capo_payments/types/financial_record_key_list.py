@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: FinancialRecordKeyList) -> list:
             capo_payments.types.financial_record_key.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> FinancialRecordKeyList:
-    import capo_payments.types.financial_record_key
-
-    out: FinancialRecordKeyList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_payments.types.financial_record_key.deserialize_aws_json_1_0(item)
-        )
-    return out

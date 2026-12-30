@@ -40,37 +40,6 @@ class ProductV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProductV2) -> dict:
-    out: dict = {}
-    if "product_v2_name" in value:
-        out["ProductV2Name"] = value["product_v2_name"]
-    if "company_name" in value:
-        out["CompanyName"] = value["company_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "categories" in value:
-        import capo_securityhub.types.category_list
-
-        out["Categories"] = capo_securityhub.types.category_list.serialize_json(
-            value["categories"]
-        )
-    if "integration_v2_types" in value:
-        import capo_securityhub.types.integration_v2_type_list
-
-        out["IntegrationV2Types"] = (
-            capo_securityhub.types.integration_v2_type_list.serialize_json(
-                value["integration_v2_types"]
-            )
-        )
-    if "marketplace_url" in value:
-        out["MarketplaceUrl"] = value["marketplace_url"]
-    if "activation_url" in value:
-        out["ActivationUrl"] = value["activation_url"]
-    if "marketplace_product_id" in value:
-        out["MarketplaceProductId"] = value["marketplace_product_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProductV2:
     out: ProductV2 = {}  # type: ignore[typeddict-item]
     if data.get("ProductV2Name") is not None:

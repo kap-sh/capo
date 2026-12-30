@@ -23,15 +23,6 @@ class MediaElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaElement) -> dict:
-    out: dict = {}
-    out["mediaId"] = value["media_id"]
-    out["type"] = value["type"]
-    out["url"] = value["url"]
-    out["caption"] = value["caption"]
-    return out
-
-
 def deserialize_json(data: dict) -> MediaElement:
     out: MediaElement = {}  # type: ignore[typeddict-item]
     if data.get("mediaId") is not None:

@@ -13,20 +13,6 @@ DBClusterMemberList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterMemberList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_neptune.types.db_cluster_member
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_neptune.types.db_cluster_member.serialize_query(
-            item, pairs, f"{prefix}.DBClusterMember.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DBClusterMemberList:
     import capo_neptune.types.db_cluster_member
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> DBClusterMemberList:
     for child in el.findall("DBClusterMember"):
         out.append(capo_neptune.types.db_cluster_member.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: DBClusterMemberList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_neptune.types.db_cluster_member
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_neptune.types.db_cluster_member.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> DBClusterMemberList:

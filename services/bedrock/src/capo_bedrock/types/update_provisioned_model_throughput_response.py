@@ -8,11 +8,6 @@ class UpdateProvisionedModelThroughputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProvisionedModelThroughputResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateProvisionedModelThroughputResponse:
     out: UpdateProvisionedModelThroughputResponse = {}  # type: ignore[typeddict-item]
     return out

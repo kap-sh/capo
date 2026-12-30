@@ -11,15 +11,6 @@ FlowExecutionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowExecutionList) -> list:
-    import capo_appflow.types.execution_record
-
-    out: list = []
-    for item in value:
-        out.append(capo_appflow.types.execution_record.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FlowExecutionList:
     import capo_appflow.types.execution_record
 

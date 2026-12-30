@@ -54,30 +54,3 @@ def serialize_json(value: UpdateWhatsAppFlowInput) -> dict:
     if "meta_app_id" in value:
         out["metaAppId"] = value["meta_app_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWhatsAppFlowInput:
-    out: UpdateWhatsAppFlowInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("flowId") is not None:
-        out["flow_id"] = data["flowId"]
-    else:
-        out["flow_id"] = ""
-    if data.get("flowName") is not None:
-        out["flow_name"] = data["flowName"]
-    if data.get("categories") is not None:
-        import capo_socialmessaging.types.meta_flow_category_list
-
-        out["categories"] = (
-            capo_socialmessaging.types.meta_flow_category_list.deserialize_json(
-                data["categories"]
-            )
-        )
-    if data.get("endpointUri") is not None:
-        out["endpoint_uri"] = data["endpointUri"]
-    if data.get("metaAppId") is not None:
-        out["meta_app_id"] = data["metaAppId"]
-    return out

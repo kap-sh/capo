@@ -6,9 +6,5 @@ RequestType: TypeAlias = Literal["AutomaticManagement",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequestType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> RequestType:
     return cast(RequestType, data)

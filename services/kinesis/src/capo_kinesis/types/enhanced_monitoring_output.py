@@ -26,31 +26,6 @@ class EnhancedMonitoringOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnhancedMonitoringOutput) -> dict:
-    out: dict = {}
-    if "stream_name" in value:
-        out["StreamName"] = value["stream_name"]
-    if "current_shard_level_metrics" in value:
-        import capo_kinesis.types.metrics_name_list
-
-        out["CurrentShardLevelMetrics"] = (
-            capo_kinesis.types.metrics_name_list.serialize_aws_json_1_1(
-                value["current_shard_level_metrics"]
-            )
-        )
-    if "desired_shard_level_metrics" in value:
-        import capo_kinesis.types.metrics_name_list
-
-        out["DesiredShardLevelMetrics"] = (
-            capo_kinesis.types.metrics_name_list.serialize_aws_json_1_1(
-                value["desired_shard_level_metrics"]
-            )
-        )
-    if "stream_arn" in value:
-        out["StreamARN"] = value["stream_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EnhancedMonitoringOutput:
     out: EnhancedMonitoringOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:

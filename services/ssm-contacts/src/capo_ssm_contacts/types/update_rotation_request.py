@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ssm_contacts.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ssm_contacts.types.date_time
     import capo_ssm_contacts.types.recurrence_settings
@@ -56,39 +54,4 @@ def serialize_aws_json_1_1(value: UpdateRotationRequest) -> dict:
             value["recurrence"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateRotationRequest:
-    out: UpdateRotationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RotationId") is not None:
-        out["rotation_id"] = data["RotationId"]
-    else:
-        out["rotation_id"] = ""
-    if data.get("ContactIds") is not None:
-        import capo_ssm_contacts.types.rotation_contacts_arn_list
-
-        out["contact_ids"] = (
-            capo_ssm_contacts.types.rotation_contacts_arn_list.deserialize_aws_json_1_1(
-                data["ContactIds"]
-            )
-        )
-    if data.get("StartTime") is not None:
-        import capo_ssm_contacts.types.date_time
-
-        out["start_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
-            data["StartTime"]
-        )
-    if data.get("TimeZoneId") is not None:
-        out["time_zone_id"] = data["TimeZoneId"]
-    if data.get("Recurrence") is not None:
-        import capo_ssm_contacts.types.recurrence_settings
-
-        out["recurrence"] = (
-            capo_ssm_contacts.types.recurrence_settings.deserialize_aws_json_1_1(
-                data["Recurrence"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdateRotationRequest.recurrence required")
     return out

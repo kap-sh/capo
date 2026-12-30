@@ -26,29 +26,6 @@ class AutomatedInteractionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedInteractionSummary) -> dict:
-    out: dict = {}
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "status" in value:
-        import capo_connect_contact_lens.types.automated_interaction_summary_status
-
-        out["Status"] = (
-            capo_connect_contact_lens.types.automated_interaction_summary_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "failure_code" in value:
-        import capo_connect_contact_lens.types.automated_interaction_summary_failure_code
-
-        out["FailureCode"] = (
-            capo_connect_contact_lens.types.automated_interaction_summary_failure_code.serialize_json(
-                value["failure_code"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedInteractionSummary:
     out: AutomatedInteractionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:

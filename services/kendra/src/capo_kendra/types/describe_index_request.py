@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeIndexRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeIndexRequest:
-    out: DescribeIndexRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

@@ -21,17 +21,6 @@ class GetWhatsAppBusinessPublicKeyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWhatsAppBusinessPublicKeyOutput) -> dict:
-    out: dict = {}
-    if "business_public_key" in value:
-        out["businessPublicKey"] = value["business_public_key"]
-    if "business_public_key_signature_status" in value:
-        out["businessPublicKeySignatureStatus"] = value[
-            "business_public_key_signature_status"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> GetWhatsAppBusinessPublicKeyOutput:
     out: GetWhatsAppBusinessPublicKeyOutput = {}  # type: ignore[typeddict-item]
     if data.get("businessPublicKey") is not None:

@@ -36,37 +36,6 @@ class GetPartnerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPartnerResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    out["LegalName"] = value["legal_name"]
-    import capo_partnercentral_account.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    import capo_partnercentral_account.types.partner_profile
-
-    out["Profile"] = (
-        capo_partnercentral_account.types.partner_profile.serialize_aws_json_1_0(
-            value["profile"]
-        )
-    )
-    if "aws_training_certification_email_domains" in value:
-        import capo_partnercentral_account.types.partner_domain_list
-
-        out["AwsTrainingCertificationEmailDomains"] = (
-            capo_partnercentral_account.types.partner_domain_list.serialize_aws_json_1_0(
-                value["aws_training_certification_email_domains"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPartnerResponse:
     out: GetPartnerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

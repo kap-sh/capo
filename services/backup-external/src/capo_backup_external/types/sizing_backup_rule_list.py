@@ -18,14 +18,3 @@ def serialize_json(value: SizingBackupRuleList) -> list:
     for item in value:
         out.append(capo_backup_external.types.sizing_backup_rule.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SizingBackupRuleList:
-    import capo_backup_external.types.sizing_backup_rule
-
-    out: SizingBackupRuleList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_backup_external.types.sizing_backup_rule.deserialize_json(item))
-    return out

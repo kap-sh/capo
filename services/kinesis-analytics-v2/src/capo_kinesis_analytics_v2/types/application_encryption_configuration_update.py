@@ -29,24 +29,3 @@ def serialize_aws_json_1_1(value: ApplicationEncryptionConfigurationUpdate) -> d
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ApplicationEncryptionConfigurationUpdate:
-    out: ApplicationEncryptionConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("KeyIdUpdate") is not None:
-        out["key_id_update"] = data["KeyIdUpdate"]
-    if data.get("KeyTypeUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.key_type
-
-        out["key_type_update"] = (
-            capo_kinesis_analytics_v2.types.key_type.deserialize_aws_json_1_1(
-                data["KeyTypeUpdate"]
-            )
-        )
-    else:
-        import typing
-
-        out["key_type_update"] = typing.cast(
-            "capo_kinesis_analytics_v2.types.key_type.KeyType", ""
-        )
-    return out

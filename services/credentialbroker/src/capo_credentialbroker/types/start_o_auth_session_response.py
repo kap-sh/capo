@@ -31,33 +31,6 @@ class StartOAuthSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOAuthSessionResponse) -> dict:
-    out: dict = {}
-    if "authorization_url" in value:
-        out["authorizationUrl"] = value["authorization_url"]
-    if "session_uri" in value:
-        out["sessionUri"] = value["session_uri"]
-    if "session_status" in value:
-        import capo_credentialbroker.types.session_status
-
-        out["sessionStatus"] = (
-            capo_credentialbroker.types.session_status.serialize_json(
-                value["session_status"]
-            )
-        )
-    if "access_token" in value:
-        out["accessToken"] = value["access_token"]
-    if "expires_at" in value:
-        import capo_credentialbroker.types._prelude.timestamp
-
-        out["expiresAt"] = (
-            capo_credentialbroker.types._prelude.timestamp.serialize_json(
-                value["expires_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartOAuthSessionResponse:
     out: StartOAuthSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:

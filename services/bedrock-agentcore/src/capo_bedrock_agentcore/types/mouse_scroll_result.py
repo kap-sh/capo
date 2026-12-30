@@ -16,18 +16,6 @@ class MouseScrollResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MouseScrollResult) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.browser_action_status
-
-    out["status"] = capo_bedrock_agentcore.types.browser_action_status.serialize_json(
-        value["status"]
-    )
-    if "error" in value:
-        out["error"] = value["error"]
-    return out
-
-
 def deserialize_json(data: dict) -> MouseScrollResult:
     out: MouseScrollResult = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

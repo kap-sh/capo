@@ -29,25 +29,6 @@ class MessageTemplateAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateAttachment) -> dict:
-    out: dict = {}
-    out["contentDisposition"] = value["content_disposition"]
-    out["name"] = value["name"]
-    import capo_qconnect._protocol.serialize
-
-    out["uploadedTime"] = capo_qconnect._protocol.serialize.fmt_date_time(
-        value["uploaded_time"]
-    )
-    out["url"] = value["url"]
-    import capo_qconnect._protocol.serialize
-
-    out["urlExpiry"] = capo_qconnect._protocol.serialize.fmt_date_time(
-        value["url_expiry"]
-    )
-    out["attachmentId"] = value["attachment_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MessageTemplateAttachment:
     out: MessageTemplateAttachment = {}  # type: ignore[typeddict-item]
     if data.get("contentDisposition") is not None:

@@ -16,9 +16,5 @@ JobLifecycleStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobLifecycleStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> JobLifecycleStatus:
     return cast(JobLifecycleStatus, data)

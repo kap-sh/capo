@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: DeleteMessageBatchRequestEntryList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> DeleteMessageBatchRequestEntryList:
-    import capo_sqs.types.delete_message_batch_request_entry
-
-    out: DeleteMessageBatchRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sqs.types.delete_message_batch_request_entry.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

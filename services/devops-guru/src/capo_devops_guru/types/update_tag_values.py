@@ -11,7 +11,3 @@ UpdateTagValues: TypeAlias = list["capo_devops_guru.types.tag_value.TagValue"]
 # --- restJson1 ser/de ---
 def serialize_json(value: UpdateTagValues) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> UpdateTagValues:
-    return [item for item in data if item is not None]

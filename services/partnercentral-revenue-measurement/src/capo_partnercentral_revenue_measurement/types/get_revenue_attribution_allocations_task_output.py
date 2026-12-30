@@ -42,59 +42,6 @@ class GetRevenueAttributionAllocationsTaskOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetRevenueAttributionAllocationsTaskOutput) -> dict:
-    out: dict = {}
-    out["TaskId"] = value["task_id"]
-    import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_task_status
-
-    out["Status"] = (
-        capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_task_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    import capo_partnercentral_revenue_measurement.types.catalog_name
-
-    out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
-            value["catalog"]
-        )
-    )
-    out["RevenueAttributionArn"] = value["revenue_attribution_arn"]
-    import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-    out["StartedAt"] = (
-        capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-            value["started_at"]
-        )
-    )
-    if "ended_at" in value:
-        import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-        out["EndedAt"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-                value["ended_at"]
-            )
-        )
-    out["TotalRevenueAttributionAllocationRecords"] = value[
-        "total_revenue_attribution_allocation_records"
-    ]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "revenue_attribution_latest_revision" in value:
-        out["RevenueAttributionLatestRevision"] = value[
-            "revenue_attribution_latest_revision"
-        ]
-    if "error_detail_list" in value:
-        import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_detail_list
-
-        out["ErrorDetailList"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_error_detail_list.serialize_cbor(
-                value["error_detail_list"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetRevenueAttributionAllocationsTaskOutput:
     out: GetRevenueAttributionAllocationsTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:

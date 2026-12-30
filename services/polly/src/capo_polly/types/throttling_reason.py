@@ -21,15 +21,6 @@ class ThrottlingReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThrottlingReason) -> dict:
-    out: dict = {}
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    return out
-
-
 def deserialize_json(data: dict) -> ThrottlingReason:
     out: ThrottlingReason = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:

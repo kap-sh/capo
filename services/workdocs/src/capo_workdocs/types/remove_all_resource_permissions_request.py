@@ -24,15 +24,6 @@ def serialize_json(value: RemoveAllResourcePermissionsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RemoveAllResourcePermissionsRequest:
-    out: RemoveAllResourcePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    return out
-
-
 def redact_sensitive(value: RemoveAllResourcePermissionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

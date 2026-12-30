@@ -24,15 +24,6 @@ def serialize_json(value: DeleteFolderContentsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeleteFolderContentsRequest:
-    out: DeleteFolderContentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FolderId") is not None:
-        out["folder_id"] = data["FolderId"]
-    else:
-        out["folder_id"] = ""
-    return out
-
-
 def redact_sensitive(value: DeleteFolderContentsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

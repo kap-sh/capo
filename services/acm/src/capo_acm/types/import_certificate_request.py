@@ -57,43 +57,6 @@ def serialize_aws_json_1_1(value: ImportCertificateRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImportCertificateRequest:
-    out: ImportCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateArn") is not None:
-        out["certificate_arn"] = data["CertificateArn"]
-    if data.get("Certificate") is not None:
-        import capo_acm.types.certificate_body_blob
-
-        out["certificate"] = (
-            capo_acm.types.certificate_body_blob.deserialize_aws_json_1_1(
-                data["Certificate"]
-            )
-        )
-    else:
-        out["certificate"] = b""
-    if data.get("PrivateKey") is not None:
-        import capo_acm.types.private_key_blob
-
-        out["private_key"] = capo_acm.types.private_key_blob.deserialize_aws_json_1_1(
-            data["PrivateKey"]
-        )
-    else:
-        out["private_key"] = b""
-    if data.get("CertificateChain") is not None:
-        import capo_acm.types.certificate_chain_blob
-
-        out["certificate_chain"] = (
-            capo_acm.types.certificate_chain_blob.deserialize_aws_json_1_1(
-                data["CertificateChain"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_acm.types.tag_list
-
-        out["tags"] = capo_acm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: ImportCertificateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key" in value:

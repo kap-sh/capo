@@ -35,39 +35,6 @@ class ImageVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageVersion) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "image_arn" in value:
-        out["ImageArn"] = value["image_arn"]
-    if "image_version_arn" in value:
-        out["ImageVersionArn"] = value["image_version_arn"]
-    if "image_version_status" in value:
-        import capo_sagemaker.types.image_version_status
-
-        out["ImageVersionStatus"] = (
-            capo_sagemaker.types.image_version_status.serialize_aws_json_1_1(
-                value["image_version_status"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageVersion:
     out: ImageVersion = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

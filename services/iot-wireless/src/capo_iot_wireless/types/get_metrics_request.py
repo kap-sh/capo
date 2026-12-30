@@ -27,16 +27,3 @@ def serialize_json(value: GetMetricsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetMetricsRequest:
-    out: GetMetricsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SummaryMetricQueries") is not None:
-        import capo_iot_wireless.types.summary_metric_queries
-
-        out["summary_metric_queries"] = (
-            capo_iot_wireless.types.summary_metric_queries.deserialize_json(
-                data["SummaryMetricQueries"]
-            )
-        )
-    return out

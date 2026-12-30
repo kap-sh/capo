@@ -17,12 +17,3 @@ class GetAccountSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: GetAccountSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAccountSettingsRequest:
-    out: GetAccountSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    return out

@@ -20,18 +20,6 @@ class CreateDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentResponse) -> dict:
-    out: dict = {}
-    out["DeploymentId"] = value["deployment_id"]
-    out["DeploymentArn"] = value["deployment_arn"]
-    import capo_amplifygen3.types.deployment_status
-
-    out["Status"] = capo_amplifygen3.types.deployment_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDeploymentResponse:
     out: CreateDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:

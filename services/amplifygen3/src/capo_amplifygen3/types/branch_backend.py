@@ -35,45 +35,6 @@ class BranchBackend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BranchBackend) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "status" in value:
-        import capo_amplifygen3.types.branch_status
-
-        out["Status"] = capo_amplifygen3.types.branch_status.serialize_json(
-            value["status"]
-        )
-    if "database_config" in value:
-        import capo_amplifygen3.types.branch_database_configuration
-
-        out["DatabaseConfig"] = (
-            capo_amplifygen3.types.branch_database_configuration.serialize_json(
-                value["database_config"]
-            )
-        )
-    if "auth" in value:
-        out["Auth"] = value["auth"]
-    if "database_usage" in value:
-        import capo_amplifygen3.types.branch_database_usage
-
-        out["DatabaseUsage"] = (
-            capo_amplifygen3.types.branch_database_usage.serialize_json(
-                value["database_usage"]
-            )
-        )
-    if "database_connection" in value:
-        import capo_amplifygen3.types.branch_database_connection
-
-        out["DatabaseConnection"] = (
-            capo_amplifygen3.types.branch_database_connection.serialize_json(
-                value["database_connection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BranchBackend:
     out: BranchBackend = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

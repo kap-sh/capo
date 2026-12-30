@@ -16,14 +16,3 @@ def serialize_json(value: RoutingScopeList) -> list:
     for item in value:
         out.append(capo_mediaconnect.types.routing_scope.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> RoutingScopeList:
-    import capo_mediaconnect.types.routing_scope
-
-    out: RoutingScopeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mediaconnect.types.routing_scope.deserialize_json(item))
-    return out

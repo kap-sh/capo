@@ -24,20 +24,6 @@ class DataSetImportTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetImportTask) -> dict:
-    out: dict = {}
-    out["taskId"] = value["task_id"]
-    out["status"] = value["status"]
-    import capo_m2.types.data_set_import_summary
-
-    out["summary"] = capo_m2.types.data_set_import_summary.serialize_json(
-        value["summary"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataSetImportTask:
     out: DataSetImportTask = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

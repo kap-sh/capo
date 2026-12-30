@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_elasticsearch_service.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_elasticsearch_service.types.connection_alias
     import capo_elasticsearch_service.types.domain_information
@@ -44,37 +42,4 @@ def serialize_json(value: CreateOutboundCrossClusterSearchConnectionRequest) -> 
         )
     )
     out["ConnectionAlias"] = value["connection_alias"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateOutboundCrossClusterSearchConnectionRequest:
-    out: CreateOutboundCrossClusterSearchConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceDomainInfo") is not None:
-        import capo_elasticsearch_service.types.domain_information
-
-        out["source_domain_info"] = (
-            capo_elasticsearch_service.types.domain_information.deserialize_json(
-                data["SourceDomainInfo"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateOutboundCrossClusterSearchConnectionRequest.source_domain_info required"
-        )
-    if data.get("DestinationDomainInfo") is not None:
-        import capo_elasticsearch_service.types.domain_information
-
-        out["destination_domain_info"] = (
-            capo_elasticsearch_service.types.domain_information.deserialize_json(
-                data["DestinationDomainInfo"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateOutboundCrossClusterSearchConnectionRequest.destination_domain_info required"
-        )
-    if data.get("ConnectionAlias") is not None:
-        out["connection_alias"] = data["ConnectionAlias"]
-    else:
-        out["connection_alias"] = ""
     return out

@@ -19,23 +19,6 @@ class AdvancedSecurityOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedSecurityOptionsStatus) -> dict:
-    out: dict = {}
-    import capo_elasticsearch_service.types.advanced_security_options
-
-    out["Options"] = (
-        capo_elasticsearch_service.types.advanced_security_options.serialize_json(
-            value["options"]
-        )
-    )
-    import capo_elasticsearch_service.types.option_status
-
-    out["Status"] = capo_elasticsearch_service.types.option_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AdvancedSecurityOptionsStatus:
     out: AdvancedSecurityOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:

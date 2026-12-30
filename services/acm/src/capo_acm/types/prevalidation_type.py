@@ -9,9 +9,5 @@ PrevalidationType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrevalidationType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> PrevalidationType:
     return cast(PrevalidationType, data)

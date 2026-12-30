@@ -17,21 +17,6 @@ class BatchGetOmniSloReportOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetOmniSloReportOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.slo_report_list
-
-    out["reports"] = capo_cloudwatchomni.types.slo_report_list.serialize_cbor(
-        value["reports"]
-    )
-    import capo_cloudwatchomni.types.slo_report_error_list
-
-    out["errors"] = capo_cloudwatchomni.types.slo_report_error_list.serialize_cbor(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetOmniSloReportOutput:
     out: BatchGetOmniSloReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("reports") is not None:

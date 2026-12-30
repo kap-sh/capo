@@ -22,21 +22,6 @@ class CreateLocalBackupVaultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLocalBackupVaultOutput) -> dict:
-    out: dict = {}
-    if "backup_vault_name" in value:
-        out["BackupVaultName"] = value["backup_vault_name"]
-    if "backup_vault_arn" in value:
-        out["BackupVaultArn"] = value["backup_vault_arn"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLocalBackupVaultOutput:
     out: CreateLocalBackupVaultOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultName") is not None:

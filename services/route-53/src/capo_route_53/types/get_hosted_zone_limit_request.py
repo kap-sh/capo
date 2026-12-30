@@ -21,26 +21,3 @@ class GetHostedZoneLimitRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: GetHostedZoneLimitRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetHostedZoneLimitRequest:
-    out: GetHostedZoneLimitRequest = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_route_53.types.hosted_zone_limit_type
-
-        out["type"] = capo_route_53.types.hosted_zone_limit_type.deserialize_xml(
-            child_type
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_route_53.types.hosted_zone_limit_type.HostedZoneLimitType", ""
-        )
-    child_hosted_zone_id = el.find("HostedZoneId")
-    if child_hosted_zone_id is not None:
-        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
-    else:
-        out["hosted_zone_id"] = ""
-    return out

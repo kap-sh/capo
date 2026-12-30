@@ -23,14 +23,3 @@ def serialize_json(value: GetOfferSetInput) -> dict:
         out["locale"] = value["locale"]
     out["offerSetId"] = value["offer_set_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetOfferSetInput:
-    out: GetOfferSetInput = {}  # type: ignore[typeddict-item]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("offerSetId") is not None:
-        out["offer_set_id"] = data["offerSetId"]
-    else:
-        out["offer_set_id"] = ""
-    return out

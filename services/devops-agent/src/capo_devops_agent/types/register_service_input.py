@@ -66,54 +66,6 @@ def serialize_json(value: RegisterServiceInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegisterServiceInput:
-    out: RegisterServiceInput = {}  # type: ignore[typeddict-item]
-    if data.get("service") is not None:
-        import capo_devops_agent.types.post_register_service_supported_service
-
-        out["service"] = (
-            capo_devops_agent.types.post_register_service_supported_service.deserialize_json(
-                data["service"]
-            )
-        )
-    else:
-        import typing
-
-        out["service"] = typing.cast(
-            "capo_devops_agent.types.post_register_service_supported_service.PostRegisterServiceSupportedService",
-            "",
-        )
-    if data.get("serviceDetails") is not None:
-        import capo_devops_agent.types.service_details
-
-        out["service_details"] = (
-            capo_devops_agent.types.service_details.deserialize_json(
-                data["serviceDetails"]
-            )
-        )
-    else:
-        out["service_details"] = {"$unknown": {"name": ""}}
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("privateConnectionName") is not None:
-        out["private_connection_name"] = data["privateConnectionName"]
-    if data.get("targetUrlPrivateConnectionName") is not None:
-        out["target_url_private_connection_name"] = data[
-            "targetUrlPrivateConnectionName"
-        ]
-    if data.get("exchangeUrlPrivateConnectionName") is not None:
-        out["exchange_url_private_connection_name"] = data[
-            "exchangeUrlPrivateConnectionName"
-        ]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("tags") is not None:
-        import capo_devops_agent.types.tags
-
-        out["tags"] = capo_devops_agent.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: RegisterServiceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_details" in value:

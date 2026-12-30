@@ -18,14 +18,3 @@ def serialize_json(value: TelemetryRecordList) -> list:
     for item in value:
         out.append(capo_xray.types.telemetry_record.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TelemetryRecordList:
-    import capo_xray.types.telemetry_record
-
-    out: TelemetryRecordList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_xray.types.telemetry_record.deserialize_json(item))
-    return out

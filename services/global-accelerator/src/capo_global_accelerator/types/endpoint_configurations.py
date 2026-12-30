@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: EndpointConfigurations) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> EndpointConfigurations:
-    import capo_global_accelerator.types.endpoint_configuration
-
-    out: EndpointConfigurations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_global_accelerator.types.endpoint_configuration.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

@@ -29,35 +29,6 @@ class ExpectedRoute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpectedRoute) -> dict:
-    out: dict = {}
-    if "ip_v4_cidr" in value:
-        out["IpV4Cidr"] = value["ip_v4_cidr"]
-    if "prefix_list_id" in value:
-        out["PrefixListId"] = value["prefix_list_id"]
-    if "ip_v6_cidr" in value:
-        out["IpV6Cidr"] = value["ip_v6_cidr"]
-    if "contributing_subnets" in value:
-        import capo_fms.types.resource_id_list
-
-        out["ContributingSubnets"] = (
-            capo_fms.types.resource_id_list.serialize_aws_json_1_1(
-                value["contributing_subnets"]
-            )
-        )
-    if "allowed_targets" in value:
-        import capo_fms.types.length_bounded_string_list
-
-        out["AllowedTargets"] = (
-            capo_fms.types.length_bounded_string_list.serialize_aws_json_1_1(
-                value["allowed_targets"]
-            )
-        )
-    if "route_table_id" in value:
-        out["RouteTableId"] = value["route_table_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExpectedRoute:
     out: ExpectedRoute = {}  # type: ignore[typeddict-item]
     if data.get("IpV4Cidr") is not None:
@@ -88,33 +59,6 @@ def deserialize_aws_json_1_1(data: dict) -> ExpectedRoute:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExpectedRoute) -> dict:
-    out: dict = {}
-    if "ip_v4_cidr" in value:
-        out["IpV4Cidr"] = value["ip_v4_cidr"]
-    if "prefix_list_id" in value:
-        out["PrefixListId"] = value["prefix_list_id"]
-    if "ip_v6_cidr" in value:
-        out["IpV6Cidr"] = value["ip_v6_cidr"]
-    if "contributing_subnets" in value:
-        import capo_fms.types.resource_id_list
-
-        out["ContributingSubnets"] = capo_fms.types.resource_id_list.serialize_cbor(
-            value["contributing_subnets"]
-        )
-    if "allowed_targets" in value:
-        import capo_fms.types.length_bounded_string_list
-
-        out["AllowedTargets"] = (
-            capo_fms.types.length_bounded_string_list.serialize_cbor(
-                value["allowed_targets"]
-            )
-        )
-    if "route_table_id" in value:
-        out["RouteTableId"] = value["route_table_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExpectedRoute:
     out: ExpectedRoute = {}  # type: ignore[typeddict-item]
     if data.get("IpV4Cidr") is not None:

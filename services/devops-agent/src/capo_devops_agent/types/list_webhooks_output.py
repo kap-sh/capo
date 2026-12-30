@@ -14,16 +14,6 @@ class ListWebhooksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWebhooksOutput) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.webhooks_list
-
-    out["webhooks"] = capo_devops_agent.types.webhooks_list.serialize_json(
-        value["webhooks"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListWebhooksOutput:
     out: ListWebhooksOutput = {}  # type: ignore[typeddict-item]
     if data.get("webhooks") is not None:

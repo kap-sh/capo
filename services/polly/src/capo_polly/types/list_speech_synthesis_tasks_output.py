@@ -17,19 +17,6 @@ class ListSpeechSynthesisTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSpeechSynthesisTasksOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "synthesis_tasks" in value:
-        import capo_polly.types.synthesis_tasks
-
-        out["SynthesisTasks"] = capo_polly.types.synthesis_tasks.serialize_json(
-            value["synthesis_tasks"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSpeechSynthesisTasksOutput:
     out: ListSpeechSynthesisTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.health_check_sources
@@ -19,19 +19,6 @@ class ListHealthCheckSourcesResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListHealthCheckSourcesResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.health_check_sources
-
-    capo_route_53.types.health_check_sources.serialize_xml(
-        value["health_check_sources"], el, "HealthCheckSources"
-    )
-    if "next_token" in value:
-        SubElement(el, "NextToken").text = str(value["next_token"])
-
-
 def deserialize_xml(el: Element) -> ListHealthCheckSourcesResponse:
     out: ListHealthCheckSourcesResponse = {}  # type: ignore[typeddict-item]
     child_health_check_sources = el.find("HealthCheckSources")

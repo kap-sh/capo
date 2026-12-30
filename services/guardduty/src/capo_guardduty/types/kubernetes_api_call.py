@@ -40,37 +40,6 @@ class KubernetesApiCall(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesApiCall) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "username" in value:
-        out["username"] = value["username"]
-    if "user_groups" in value:
-        out["userGroups"] = value["user_groups"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "verb" in value:
-        out["verb"] = value["verb"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "request_uri" in value:
-        out["requestUri"] = value["request_uri"]
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "source_ips" in value:
-        out["sourceIPs"] = value["source_ips"]
-    if "user_agent" in value:
-        out["userAgent"] = value["user_agent"]
-    if "event_count" in value:
-        out["eventCount"] = value["event_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesApiCall:
     out: KubernetesApiCall = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: CancelEnvironmentDeploymentInput) -> dict:
     out: dict = {}
     out["environmentName"] = value["environment_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CancelEnvironmentDeploymentInput:
-    out: CancelEnvironmentDeploymentInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentName") is not None:
-        out["environment_name"] = data["environmentName"]
-    else:
-        out["environment_name"] = ""
-    return out

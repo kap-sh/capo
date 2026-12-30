@@ -27,14 +27,6 @@ class InvokeModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeModelResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.body
-
-    out["body"] = capo_bedrock_runtime.types.body.serialize_json(value["body"])
-    return out
-
-
 def deserialize_json(data: dict) -> InvokeModelResponse:
     out: InvokeModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:

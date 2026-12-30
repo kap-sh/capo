@@ -66,47 +66,6 @@ def serialize_aws_json_1_1(value: CreateRelationalDatabaseRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateRelationalDatabaseRequest:
-    out: CreateRelationalDatabaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("relationalDatabaseName") is not None:
-        out["relational_database_name"] = data["relationalDatabaseName"]
-    else:
-        out["relational_database_name"] = ""
-    if data.get("availabilityZone") is not None:
-        out["availability_zone"] = data["availabilityZone"]
-    if data.get("relationalDatabaseBlueprintId") is not None:
-        out["relational_database_blueprint_id"] = data["relationalDatabaseBlueprintId"]
-    else:
-        out["relational_database_blueprint_id"] = ""
-    if data.get("relationalDatabaseBundleId") is not None:
-        out["relational_database_bundle_id"] = data["relationalDatabaseBundleId"]
-    else:
-        out["relational_database_bundle_id"] = ""
-    if data.get("masterDatabaseName") is not None:
-        out["master_database_name"] = data["masterDatabaseName"]
-    else:
-        out["master_database_name"] = ""
-    if data.get("masterUsername") is not None:
-        out["master_username"] = data["masterUsername"]
-    else:
-        out["master_username"] = ""
-    if data.get("masterUserPassword") is not None:
-        out["master_user_password"] = data["masterUserPassword"]
-    if data.get("preferredBackupWindow") is not None:
-        out["preferred_backup_window"] = data["preferredBackupWindow"]
-    if data.get("preferredMaintenanceWindow") is not None:
-        out["preferred_maintenance_window"] = data["preferredMaintenanceWindow"]
-    if data.get("publiclyAccessible") is not None:
-        out["publicly_accessible"] = data["publiclyAccessible"]
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateRelationalDatabaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:

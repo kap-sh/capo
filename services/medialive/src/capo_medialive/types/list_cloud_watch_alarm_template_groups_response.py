@@ -20,21 +20,6 @@ class ListCloudWatchAlarmTemplateGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCloudWatchAlarmTemplateGroupsResponse) -> dict:
-    out: dict = {}
-    if "cloud_watch_alarm_template_groups" in value:
-        import capo_medialive.types.__list_of_cloud_watch_alarm_template_group_summary
-
-        out["cloudWatchAlarmTemplateGroups"] = (
-            capo_medialive.types.__list_of_cloud_watch_alarm_template_group_summary.serialize_json(
-                value["cloud_watch_alarm_template_groups"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCloudWatchAlarmTemplateGroupsResponse:
     out: ListCloudWatchAlarmTemplateGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchAlarmTemplateGroups") is not None:

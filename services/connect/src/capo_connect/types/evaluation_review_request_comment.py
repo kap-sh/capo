@@ -22,21 +22,6 @@ class EvaluationReviewRequestComment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReviewRequestComment) -> dict:
-    out: dict = {}
-    if "comment" in value:
-        out["Comment"] = value["comment"]
-    if "created_time" in value:
-        import capo_connect.types.timestamp
-
-        out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationReviewRequestComment:
     out: EvaluationReviewRequestComment = {}  # type: ignore[typeddict-item]
     if data.get("Comment") is not None:

@@ -29,32 +29,3 @@ def serialize_aws_json_1_0(value: DateInterval) -> dict:
         value["end_date"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DateInterval:
-    out: DateInterval = {}  # type: ignore[typeddict-item]
-    if data.get("StartDate") is not None:
-        import capo_invoicing.types._prelude.timestamp
-
-        out["start_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["StartDate"]
-            )
-        )
-    else:
-        import datetime
-
-        out["start_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("EndDate") is not None:
-        import capo_invoicing.types._prelude.timestamp
-
-        out["end_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["EndDate"]
-            )
-        )
-    else:
-        import datetime
-
-        out["end_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    return out

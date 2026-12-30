@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.catalog_id_string
     import capo_glue.types.classifier_name_list
@@ -136,81 +134,4 @@ def serialize_aws_json_1_1(value: CreateCrawlerRequest) -> dict:
         out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCrawlerRequest:
-    out: CreateCrawlerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Role") is not None:
-        out["role"] = data["Role"]
-    else:
-        out["role"] = ""
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Targets") is not None:
-        import capo_glue.types.crawler_targets
-
-        out["targets"] = capo_glue.types.crawler_targets.deserialize_aws_json_1_1(
-            data["Targets"]
-        )
-    else:
-        raise DeserializationError("CreateCrawlerRequest.targets required")
-    if data.get("Schedule") is not None:
-        out["schedule"] = data["Schedule"]
-    if data.get("Classifiers") is not None:
-        import capo_glue.types.classifier_name_list
-
-        out["classifiers"] = (
-            capo_glue.types.classifier_name_list.deserialize_aws_json_1_1(
-                data["Classifiers"]
-            )
-        )
-    if data.get("TablePrefix") is not None:
-        out["table_prefix"] = data["TablePrefix"]
-    if data.get("SchemaChangePolicy") is not None:
-        import capo_glue.types.schema_change_policy
-
-        out["schema_change_policy"] = (
-            capo_glue.types.schema_change_policy.deserialize_aws_json_1_1(
-                data["SchemaChangePolicy"]
-            )
-        )
-    if data.get("RecrawlPolicy") is not None:
-        import capo_glue.types.recrawl_policy
-
-        out["recrawl_policy"] = capo_glue.types.recrawl_policy.deserialize_aws_json_1_1(
-            data["RecrawlPolicy"]
-        )
-    if data.get("LineageConfiguration") is not None:
-        import capo_glue.types.lineage_configuration
-
-        out["lineage_configuration"] = (
-            capo_glue.types.lineage_configuration.deserialize_aws_json_1_1(
-                data["LineageConfiguration"]
-            )
-        )
-    if data.get("LakeFormationConfiguration") is not None:
-        import capo_glue.types.lake_formation_configuration
-
-        out["lake_formation_configuration"] = (
-            capo_glue.types.lake_formation_configuration.deserialize_aws_json_1_1(
-                data["LakeFormationConfiguration"]
-            )
-        )
-    if data.get("Configuration") is not None:
-        out["configuration"] = data["Configuration"]
-    if data.get("CrawlerSecurityConfiguration") is not None:
-        out["crawler_security_configuration"] = data["CrawlerSecurityConfiguration"]
-    if data.get("Tags") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
     return out

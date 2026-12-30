@@ -33,14 +33,3 @@ def serialize_aws_json_1_0(value: CollectionFilters) -> dict:
     if "collection_group_name" in value:
         out["collectionGroupName"] = value["collection_group_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CollectionFilters:
-    out: CollectionFilters = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("collectionGroupName") is not None:
-        out["collection_group_name"] = data["collectionGroupName"]
-    return out

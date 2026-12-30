@@ -16,18 +16,6 @@ class GetInvocationStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInvocationStepResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent_runtime.types.invocation_step
-
-    out["invocationStep"] = (
-        capo_bedrock_agent_runtime.types.invocation_step.serialize_json(
-            value["invocation_step"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetInvocationStepResponse:
     out: GetInvocationStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("invocationStep") is not None:

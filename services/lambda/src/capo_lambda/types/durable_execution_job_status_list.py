@@ -18,16 +18,3 @@ def serialize_json(value: DurableExecutionJobStatusList) -> list:
     for item in value:
         out.append(capo_lambda.types.durable_execution_job_status.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DurableExecutionJobStatusList:
-    import capo_lambda.types.durable_execution_job_status
-
-    out: DurableExecutionJobStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lambda.types.durable_execution_job_status.deserialize_json(item)
-        )
-    return out

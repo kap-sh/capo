@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.boolean_type
     import capo_iam.types.max_signin_session_duration_type
@@ -49,27 +47,6 @@ def serialize_query(
                 str(value["max_signin_session_duration"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> CreateLoginProfileRequest:
-    out: CreateLoginProfileRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    child_password = el.find("Password")
-    if child_password is not None:
-        out["password"] = str(child_password.text or "")
-    child_password_reset_required = el.find("PasswordResetRequired")
-    if child_password_reset_required is not None:
-        out["password_reset_required"] = (
-            child_password_reset_required.text or ""
-        ).lower() == "true"
-    child_max_signin_session_duration = el.find("MaxSigninSessionDuration")
-    if child_max_signin_session_duration is not None:
-        out["max_signin_session_duration"] = int(
-            child_max_signin_session_duration.text or ""
-        )
-    return out
 
 
 def redact_sensitive(value: CreateLoginProfileRequest) -> dict[str, Any]:

@@ -36,36 +36,6 @@ class TimeSeriesSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeSeriesSummary) -> dict:
-    out: dict = {}
-    if "asset_id" in value:
-        out["assetId"] = value["asset_id"]
-    if "property_id" in value:
-        out["propertyId"] = value["property_id"]
-    if "alias" in value:
-        out["alias"] = value["alias"]
-    out["timeSeriesId"] = value["time_series_id"]
-    import capo_iotsitewise.types.property_data_type
-
-    out["dataType"] = capo_iotsitewise.types.property_data_type.serialize_json(
-        value["data_type"]
-    )
-    if "data_type_spec" in value:
-        out["dataTypeSpec"] = value["data_type_spec"]
-    import capo_iotsitewise.types.timestamp
-
-    out["timeSeriesCreationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["time_series_creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["timeSeriesLastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["time_series_last_update_date"]
-    )
-    out["timeSeriesArn"] = value["time_series_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> TimeSeriesSummary:
     out: TimeSeriesSummary = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:

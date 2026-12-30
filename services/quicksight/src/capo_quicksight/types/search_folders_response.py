@@ -24,23 +24,6 @@ class SearchFoldersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFoldersResponse) -> dict:
-    out: dict = {}
-    if "folder_summary_list" in value:
-        import capo_quicksight.types.folder_summary_list
-
-        out["FolderSummaryList"] = (
-            capo_quicksight.types.folder_summary_list.serialize_json(
-                value["folder_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchFoldersResponse:
     out: SearchFoldersResponse = {}  # type: ignore[typeddict-item]
     if data.get("FolderSummaryList") is not None:

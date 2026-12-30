@@ -17,19 +17,6 @@ class CompatibleVersionsMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompatibleVersionsMap) -> dict:
-    out: dict = {}
-    if "source_version" in value:
-        out["SourceVersion"] = value["source_version"]
-    if "target_versions" in value:
-        import capo_opensearch.types.version_list
-
-        out["TargetVersions"] = capo_opensearch.types.version_list.serialize_json(
-            value["target_versions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CompatibleVersionsMap:
     out: CompatibleVersionsMap = {}  # type: ignore[typeddict-item]
     if data.get("SourceVersion") is not None:

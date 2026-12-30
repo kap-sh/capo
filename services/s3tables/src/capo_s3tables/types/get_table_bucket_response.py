@@ -30,27 +30,6 @@ class GetTableBucketResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["ownerAccountId"] = value["owner_account_id"]
-    import capo_s3tables._protocol.serialize
-
-    out["createdAt"] = capo_s3tables._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "table_bucket_id" in value:
-        out["tableBucketId"] = value["table_bucket_id"]
-    if "type" in value:
-        import capo_s3tables.types.table_bucket_type
-
-        out["type"] = capo_s3tables.types.table_bucket_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableBucketResponse:
     out: GetTableBucketResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

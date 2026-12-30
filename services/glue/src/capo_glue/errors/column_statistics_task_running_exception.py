@@ -17,13 +17,6 @@ class ColumnStatisticsTaskRunningException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnStatisticsTaskRunningException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskRunningException_:
     out: ColumnStatisticsTaskRunningException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

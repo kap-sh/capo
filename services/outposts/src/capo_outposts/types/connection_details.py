@@ -31,27 +31,6 @@ class ConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionDetails) -> dict:
-    out: dict = {}
-    if "client_public_key" in value:
-        out["ClientPublicKey"] = value["client_public_key"]
-    if "server_public_key" in value:
-        out["ServerPublicKey"] = value["server_public_key"]
-    if "server_endpoint" in value:
-        out["ServerEndpoint"] = value["server_endpoint"]
-    if "client_tunnel_address" in value:
-        out["ClientTunnelAddress"] = value["client_tunnel_address"]
-    if "server_tunnel_address" in value:
-        out["ServerTunnelAddress"] = value["server_tunnel_address"]
-    if "allowed_ips" in value:
-        import capo_outposts.types.cidr_list
-
-        out["AllowedIps"] = capo_outposts.types.cidr_list.serialize_json(
-            value["allowed_ips"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectionDetails:
     out: ConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClientPublicKey") is not None:

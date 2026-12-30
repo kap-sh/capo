@@ -23,20 +23,6 @@ class DBInstanceStatusInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBInstanceStatusInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status_type" in value:
-        pairs.append((f"{key_prefix}StatusType", str(value["status_type"])))
-    if "normal" in value:
-        pairs.append((f"{key_prefix}Normal", "true" if value["normal"] else "false"))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> DBInstanceStatusInfo:
     out: DBInstanceStatusInfo = {}  # type: ignore[typeddict-item]
     child_status_type = el.find("StatusType")

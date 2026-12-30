@@ -34,31 +34,6 @@ class CapabilityGrantSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilityGrantSummary) -> dict:
-    out: dict = {}
-    out["CapabilityGrantArn"] = value["capability_grant_arn"]
-    out["DelegationArn"] = value["delegation_arn"]
-    out["CapabilityArn"] = value["capability_arn"]
-    out["LinkedAccountArn"] = value["linked_account_arn"]
-    import capo_coda.types.grant_type
-
-    out["Type"] = capo_coda.types.grant_type.serialize_aws_json_1_0(value["type"])
-    import capo_coda.types.grant_status
-
-    out["Status"] = capo_coda.types.grant_status.serialize_aws_json_1_0(value["status"])
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantSummary:
     out: CapabilityGrantSummary = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityGrantArn") is not None:

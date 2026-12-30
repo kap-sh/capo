@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.boolean_optional
     import capo_docdb.types.global_cluster_identifier
@@ -72,37 +70,3 @@ def serialize_query(
                 "true" if value["storage_encrypted"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> CreateGlobalClusterMessage:
-    out: CreateGlobalClusterMessage = {}  # type: ignore[typeddict-item]
-    child_global_cluster_identifier = el.find("GlobalClusterIdentifier")
-    if child_global_cluster_identifier is not None:
-        out["global_cluster_identifier"] = str(
-            child_global_cluster_identifier.text or ""
-        )
-    child_source_db_cluster_identifier = el.find("SourceDBClusterIdentifier")
-    if child_source_db_cluster_identifier is not None:
-        out["source_db_cluster_identifier"] = str(
-            child_source_db_cluster_identifier.text or ""
-        )
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_engine_version = el.find("EngineVersion")
-    if child_engine_version is not None:
-        out["engine_version"] = str(child_engine_version.text or "")
-    child_deletion_protection = el.find("DeletionProtection")
-    if child_deletion_protection is not None:
-        out["deletion_protection"] = (
-            child_deletion_protection.text or ""
-        ).lower() == "true"
-    child_database_name = el.find("DatabaseName")
-    if child_database_name is not None:
-        out["database_name"] = str(child_database_name.text or "")
-    child_storage_encrypted = el.find("StorageEncrypted")
-    if child_storage_encrypted is not None:
-        out["storage_encrypted"] = (
-            child_storage_encrypted.text or ""
-        ).lower() == "true"
-    return out

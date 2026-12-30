@@ -64,36 +64,6 @@ class VulnerablePackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VulnerablePackage) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["version"] = value["version"]
-    if "source_layer_hash" in value:
-        out["sourceLayerHash"] = value["source_layer_hash"]
-    out["epoch"] = value.get("epoch", 0)
-    if "release" in value:
-        out["release"] = value["release"]
-    if "arch" in value:
-        out["arch"] = value["arch"]
-    if "package_manager" in value:
-        out["packageManager"] = value["package_manager"]
-    if "file_path" in value:
-        out["filePath"] = value["file_path"]
-    if "fixed_in_version" in value:
-        out["fixedInVersion"] = value["fixed_in_version"]
-    if "remediation" in value:
-        out["remediation"] = value["remediation"]
-    if "source_lambda_layer_arn" in value:
-        out["sourceLambdaLayerArn"] = value["source_lambda_layer_arn"]
-    if "runtime_reachability" in value:
-        out["runtimeReachability"] = value["runtime_reachability"]
-    if "runtime_reachability_reason" in value:
-        out["runtimeReachabilityReason"] = value["runtime_reachability_reason"]
-    if "purl" in value:
-        out["purl"] = value["purl"]
-    return out
-
-
 def deserialize_json(data: dict) -> VulnerablePackage:
     out: VulnerablePackage = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

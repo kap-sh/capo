@@ -16,19 +16,6 @@ class CreateDataProviderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataProviderResponse) -> dict:
-    out: dict = {}
-    if "data_provider" in value:
-        import capo_database_migration_service.types.data_provider
-
-        out["DataProvider"] = (
-            capo_database_migration_service.types.data_provider.serialize_aws_json_1_1(
-                value["data_provider"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDataProviderResponse:
     out: CreateDataProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataProvider") is not None:

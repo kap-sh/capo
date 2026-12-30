@@ -18,18 +18,6 @@ class DeleteRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRuleGroupResponse) -> dict:
-    out: dict = {}
-    import capo_network_firewall.types.rule_group_response
-
-    out["RuleGroupResponse"] = (
-        capo_network_firewall.types.rule_group_response.serialize_aws_json_1_0(
-            value["rule_group_response"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteRuleGroupResponse:
     out: DeleteRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupResponse") is not None:
@@ -48,18 +36,6 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteRuleGroupResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteRuleGroupResponse) -> dict:
-    out: dict = {}
-    import capo_network_firewall.types.rule_group_response
-
-    out["RuleGroupResponse"] = (
-        capo_network_firewall.types.rule_group_response.serialize_cbor(
-            value["rule_group_response"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteRuleGroupResponse:
     out: DeleteRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupResponse") is not None:

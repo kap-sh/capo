@@ -23,23 +23,6 @@ class WorkspacesIpGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspacesIpGroup) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    if "group_desc" in value:
-        out["groupDesc"] = value["group_desc"]
-    if "user_rules" in value:
-        import capo_workspaces.types.ip_rule_list
-
-        out["userRules"] = capo_workspaces.types.ip_rule_list.serialize_aws_json_1_1(
-            value["user_rules"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspacesIpGroup:
     out: WorkspacesIpGroup = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:
@@ -58,23 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesIpGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspacesIpGroup) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    if "group_desc" in value:
-        out["groupDesc"] = value["group_desc"]
-    if "user_rules" in value:
-        import capo_workspaces.types.ip_rule_list
-
-        out["userRules"] = capo_workspaces.types.ip_rule_list.serialize_cbor(
-            value["user_rules"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspacesIpGroup:
     out: WorkspacesIpGroup = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:

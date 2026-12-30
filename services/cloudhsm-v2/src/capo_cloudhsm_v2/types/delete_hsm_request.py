@@ -35,21 +35,6 @@ def serialize_aws_json_1_1(value: DeleteHsmRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteHsmRequest:
-    out: DeleteHsmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    else:
-        out["cluster_id"] = ""
-    if data.get("HsmId") is not None:
-        out["hsm_id"] = data["HsmId"]
-    if data.get("EniId") is not None:
-        out["eni_id"] = data["EniId"]
-    if data.get("EniIp") is not None:
-        out["eni_ip"] = data["EniIp"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteHsmRequest) -> dict:
     out: dict = {}
@@ -60,19 +45,4 @@ def serialize_cbor(value: DeleteHsmRequest) -> dict:
         out["EniId"] = value["eni_id"]
     if "eni_ip" in value:
         out["EniIp"] = value["eni_ip"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteHsmRequest:
-    out: DeleteHsmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    else:
-        out["cluster_id"] = ""
-    if data.get("HsmId") is not None:
-        out["hsm_id"] = data["HsmId"]
-    if data.get("EniId") is not None:
-        out["eni_id"] = data["EniId"]
-    if data.get("EniIp") is not None:
-        out["eni_ip"] = data["EniIp"]
     return out

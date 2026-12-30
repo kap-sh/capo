@@ -19,16 +19,3 @@ class DescribeTopicRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeTopicRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeTopicRequest:
-    out: DescribeTopicRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("TopicName") is not None:
-        out["topic_name"] = data["TopicName"]
-    else:
-        out["topic_name"] = ""
-    return out

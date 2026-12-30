@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_taxsettings.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_taxsettings.types.account_ids
     import capo_taxsettings.types.authority
@@ -45,41 +43,4 @@ def serialize_json(value: PutTaxExemptionRequest) -> dict:
             value["exemption_certificate"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutTaxExemptionRequest:
-    out: PutTaxExemptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_taxsettings.types.account_ids
-
-        out["account_ids"] = capo_taxsettings.types.account_ids.deserialize_json(
-            data["accountIds"]
-        )
-    else:
-        out["account_ids"] = []
-    if data.get("authority") is not None:
-        import capo_taxsettings.types.authority
-
-        out["authority"] = capo_taxsettings.types.authority.deserialize_json(
-            data["authority"]
-        )
-    else:
-        raise DeserializationError("PutTaxExemptionRequest.authority required")
-    if data.get("exemptionType") is not None:
-        out["exemption_type"] = data["exemptionType"]
-    else:
-        out["exemption_type"] = ""
-    if data.get("exemptionCertificate") is not None:
-        import capo_taxsettings.types.exemption_certificate
-
-        out["exemption_certificate"] = (
-            capo_taxsettings.types.exemption_certificate.deserialize_json(
-                data["exemptionCertificate"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutTaxExemptionRequest.exemption_certificate required"
-        )
     return out

@@ -44,28 +44,3 @@ def serialize_json(value: PackageDetailsForAssociation) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PackageDetailsForAssociation:
-    out: PackageDetailsForAssociation = {}  # type: ignore[typeddict-item]
-    if data.get("PackageID") is not None:
-        out["package_id"] = data["PackageID"]
-    else:
-        out["package_id"] = ""
-    if data.get("PrerequisitePackageIDList") is not None:
-        import capo_opensearch.types.package_id_list
-
-        out["prerequisite_package_id_list"] = (
-            capo_opensearch.types.package_id_list.deserialize_json(
-                data["PrerequisitePackageIDList"]
-            )
-        )
-    if data.get("AssociationConfiguration") is not None:
-        import capo_opensearch.types.package_association_configuration
-
-        out["association_configuration"] = (
-            capo_opensearch.types.package_association_configuration.deserialize_json(
-                data["AssociationConfiguration"]
-            )
-        )
-    return out

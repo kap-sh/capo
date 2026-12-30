@@ -31,27 +31,6 @@ class OrganizationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationStatus) -> dict:
-    out: dict = {}
-    if "organization_id" in value:
-        out["OrganizationId"] = value["organization_id"]
-    if "organization_aws_service_access_status" in value:
-        out["OrganizationAwsServiceAccessStatus"] = value[
-            "organization_aws_service_access_status"
-        ]
-    if "slr_deployment_status" in value:
-        out["SLRDeploymentStatus"] = value["slr_deployment_status"]
-    if "account_status_list" in value:
-        import capo_networkmanager.types.account_status_list
-
-        out["AccountStatusList"] = (
-            capo_networkmanager.types.account_status_list.serialize_json(
-                value["account_status_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationStatus:
     out: OrganizationStatus = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:

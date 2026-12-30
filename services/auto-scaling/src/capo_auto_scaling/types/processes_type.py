@@ -16,18 +16,6 @@ class ProcessesType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ProcessesType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "processes" in value:
-        import capo_auto_scaling.types.processes
-
-        capo_auto_scaling.types.processes.serialize_query(
-            value["processes"], pairs, f"{key_prefix}Processes"
-        )
-
-
 def deserialize_query(el: Element) -> ProcessesType:
     out: ProcessesType = {}  # type: ignore[typeddict-item]
     child_processes = el.find("Processes")

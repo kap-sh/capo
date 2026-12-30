@@ -11,15 +11,6 @@ AnalyticsDataSetsResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsDataSetsResults) -> list:
-    import capo_connect.types.analytics_data_sets_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.analytics_data_sets_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AnalyticsDataSetsResults:
     import capo_connect.types.analytics_data_sets_result
 

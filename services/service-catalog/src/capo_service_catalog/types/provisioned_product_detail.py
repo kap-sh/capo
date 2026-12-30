@@ -67,53 +67,6 @@ class ProvisionedProductDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisionedProductDetail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "status" in value:
-        import capo_service_catalog.types.provisioned_product_status
-
-        out["Status"] = (
-            capo_service_catalog.types.provisioned_product_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "created_time" in value:
-        import capo_service_catalog.types.created_time
-
-        out["CreatedTime"] = (
-            capo_service_catalog.types.created_time.serialize_aws_json_1_1(
-                value["created_time"]
-            )
-        )
-    if "idempotency_token" in value:
-        out["IdempotencyToken"] = value["idempotency_token"]
-    if "last_record_id" in value:
-        out["LastRecordId"] = value["last_record_id"]
-    if "last_provisioning_record_id" in value:
-        out["LastProvisioningRecordId"] = value["last_provisioning_record_id"]
-    if "last_successful_provisioning_record_id" in value:
-        out["LastSuccessfulProvisioningRecordId"] = value[
-            "last_successful_provisioning_record_id"
-        ]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    if "launch_role_arn" in value:
-        out["LaunchRoleArn"] = value["launch_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductDetail:
     out: ProvisionedProductDetail = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -162,51 +115,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisionedProductDetail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "status" in value:
-        import capo_service_catalog.types.provisioned_product_status
-
-        out["Status"] = (
-            capo_service_catalog.types.provisioned_product_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "created_time" in value:
-        import capo_service_catalog.types.created_time
-
-        out["CreatedTime"] = capo_service_catalog.types.created_time.serialize_cbor(
-            value["created_time"]
-        )
-    if "idempotency_token" in value:
-        out["IdempotencyToken"] = value["idempotency_token"]
-    if "last_record_id" in value:
-        out["LastRecordId"] = value["last_record_id"]
-    if "last_provisioning_record_id" in value:
-        out["LastProvisioningRecordId"] = value["last_provisioning_record_id"]
-    if "last_successful_provisioning_record_id" in value:
-        out["LastSuccessfulProvisioningRecordId"] = value[
-            "last_successful_provisioning_record_id"
-        ]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    if "launch_role_arn" in value:
-        out["LaunchRoleArn"] = value["launch_role_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProvisionedProductDetail:
     out: ProvisionedProductDetail = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

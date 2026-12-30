@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: RenderableTask) -> dict:
     if "input" in value:
         out["Input"] = value["input"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RenderableTask:
-    out: RenderableTask = {}  # type: ignore[typeddict-item]
-    if data.get("Input") is not None:
-        out["input"] = data["Input"]
-    return out

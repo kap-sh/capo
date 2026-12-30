@@ -16,19 +16,6 @@ class CancelMetadataModelCreationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelMetadataModelCreationResponse) -> dict:
-    out: dict = {}
-    if "request" in value:
-        import capo_database_migration_service.types.schema_conversion_request
-
-        out["Request"] = (
-            capo_database_migration_service.types.schema_conversion_request.serialize_aws_json_1_1(
-                value["request"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelMetadataModelCreationResponse:
     out: CancelMetadataModelCreationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Request") is not None:

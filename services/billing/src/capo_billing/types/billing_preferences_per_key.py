@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: BillingPreferencesPerKey) -> list:
             capo_billing.types.billing_preference_for_key.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> BillingPreferencesPerKey:
-    import capo_billing.types.billing_preference_for_key
-
-    out: BillingPreferencesPerKey = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_billing.types.billing_preference_for_key.deserialize_aws_json_1_0(item)
-        )
-    return out

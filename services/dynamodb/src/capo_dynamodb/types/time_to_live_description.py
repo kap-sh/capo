@@ -21,21 +21,6 @@ class TimeToLiveDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimeToLiveDescription) -> dict:
-    out: dict = {}
-    if "time_to_live_status" in value:
-        import capo_dynamodb.types.time_to_live_status
-
-        out["TimeToLiveStatus"] = (
-            capo_dynamodb.types.time_to_live_status.serialize_aws_json_1_0(
-                value["time_to_live_status"]
-            )
-        )
-    if "attribute_name" in value:
-        out["AttributeName"] = value["attribute_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TimeToLiveDescription:
     out: TimeToLiveDescription = {}  # type: ignore[typeddict-item]
     if data.get("TimeToLiveStatus") is not None:

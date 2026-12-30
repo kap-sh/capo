@@ -13,15 +13,6 @@ class ResourceLimitExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "parameter_name" in value:
-        out["parameterName"] = value["parameter_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceLimitExceededException_:
     out: ResourceLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

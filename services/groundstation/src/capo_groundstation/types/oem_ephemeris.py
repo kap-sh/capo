@@ -28,16 +28,3 @@ def serialize_json(value: OEMEphemeris) -> dict:
     if "oem_data" in value:
         out["oemData"] = value["oem_data"]
     return out
-
-
-def deserialize_json(data: dict) -> OEMEphemeris:
-    out: OEMEphemeris = {}  # type: ignore[typeddict-item]
-    if data.get("s3Object") is not None:
-        import capo_groundstation.types.s3_object
-
-        out["s3_object"] = capo_groundstation.types.s3_object.deserialize_json(
-            data["s3Object"]
-        )
-    if data.get("oemData") is not None:
-        out["oem_data"] = data["oemData"]
-    return out

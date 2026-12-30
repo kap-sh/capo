@@ -11,7 +11,3 @@ Urns: TypeAlias = list["capo_iotthingsgraph.types.urn.Urn"]
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: Urns) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> Urns:
-    return [item for item in data if item is not None]

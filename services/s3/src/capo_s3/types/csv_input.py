@@ -62,35 +62,3 @@ def serialize_xml(value: CSVInput, parent: Element, tag: str) -> None:
         SubElement(el, "AllowQuotedRecordDelimiter").text = (
             "true" if value["allow_quoted_record_delimiter"] else "false"
         )
-
-
-def deserialize_xml(el: Element) -> CSVInput:
-    out: CSVInput = {}  # type: ignore[typeddict-item]
-    child_file_header_info = el.find("FileHeaderInfo")
-    if child_file_header_info is not None:
-        import capo_s3.types.file_header_info
-
-        out["file_header_info"] = capo_s3.types.file_header_info.deserialize_xml(
-            child_file_header_info
-        )
-    child_comments = el.find("Comments")
-    if child_comments is not None:
-        out["comments"] = str(child_comments.text or "")
-    child_quote_escape_character = el.find("QuoteEscapeCharacter")
-    if child_quote_escape_character is not None:
-        out["quote_escape_character"] = str(child_quote_escape_character.text or "")
-    child_record_delimiter = el.find("RecordDelimiter")
-    if child_record_delimiter is not None:
-        out["record_delimiter"] = str(child_record_delimiter.text or "")
-    child_field_delimiter = el.find("FieldDelimiter")
-    if child_field_delimiter is not None:
-        out["field_delimiter"] = str(child_field_delimiter.text or "")
-    child_quote_character = el.find("QuoteCharacter")
-    if child_quote_character is not None:
-        out["quote_character"] = str(child_quote_character.text or "")
-    child_allow_quoted_record_delimiter = el.find("AllowQuotedRecordDelimiter")
-    if child_allow_quoted_record_delimiter is not None:
-        out["allow_quoted_record_delimiter"] = (
-            child_allow_quoted_record_delimiter.text or ""
-        ).lower() == "true"
-    return out

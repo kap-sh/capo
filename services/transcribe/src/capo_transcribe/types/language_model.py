@@ -46,69 +46,6 @@ class LanguageModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LanguageModel) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "create_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CreateTime"] = capo_transcribe.types.date_time.serialize_aws_json_1_1(
-            value["create_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastModifiedTime"] = (
-            capo_transcribe.types.date_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "language_code" in value:
-        import capo_transcribe.types.clm_language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.clm_language_code.serialize_aws_json_1_1(
-                value["language_code"]
-            )
-        )
-    if "base_model_name" in value:
-        import capo_transcribe.types.base_model_name
-
-        out["BaseModelName"] = (
-            capo_transcribe.types.base_model_name.serialize_aws_json_1_1(
-                value["base_model_name"]
-            )
-        )
-    if "model_status" in value:
-        import capo_transcribe.types.model_status
-
-        out["ModelStatus"] = capo_transcribe.types.model_status.serialize_aws_json_1_1(
-            value["model_status"]
-        )
-    if "upgrade_availability" in value:
-        out["UpgradeAvailability"] = value["upgrade_availability"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "input_data_config" in value:
-        import capo_transcribe.types.input_data_config
-
-        out["InputDataConfig"] = (
-            capo_transcribe.types.input_data_config.serialize_aws_json_1_1(
-                value["input_data_config"]
-            )
-        )
-    if "encryption_configuration" in value:
-        import capo_transcribe.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_aws_json_1_1(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LanguageModel:
     out: LanguageModel = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
@@ -175,61 +112,6 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageModel:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LanguageModel) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "create_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CreateTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["create_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastModifiedTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["last_modified_time"]
-        )
-    if "language_code" in value:
-        import capo_transcribe.types.clm_language_code
-
-        out["LanguageCode"] = capo_transcribe.types.clm_language_code.serialize_cbor(
-            value["language_code"]
-        )
-    if "base_model_name" in value:
-        import capo_transcribe.types.base_model_name
-
-        out["BaseModelName"] = capo_transcribe.types.base_model_name.serialize_cbor(
-            value["base_model_name"]
-        )
-    if "model_status" in value:
-        import capo_transcribe.types.model_status
-
-        out["ModelStatus"] = capo_transcribe.types.model_status.serialize_cbor(
-            value["model_status"]
-        )
-    if "upgrade_availability" in value:
-        out["UpgradeAvailability"] = value["upgrade_availability"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "input_data_config" in value:
-        import capo_transcribe.types.input_data_config
-
-        out["InputDataConfig"] = capo_transcribe.types.input_data_config.serialize_cbor(
-            value["input_data_config"]
-        )
-    if "encryption_configuration" in value:
-        import capo_transcribe.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_cbor(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LanguageModel:
     out: LanguageModel = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

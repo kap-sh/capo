@@ -19,21 +19,6 @@ class GetSecurityConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSecurityConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "security_configurations" in value:
-        import capo_glue.types.security_configuration_list
-
-        out["SecurityConfigurations"] = (
-            capo_glue.types.security_configuration_list.serialize_aws_json_1_1(
-                value["security_configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSecurityConfigurationsResponse:
     out: GetSecurityConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityConfigurations") is not None:

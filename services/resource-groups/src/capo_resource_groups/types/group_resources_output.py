@@ -26,31 +26,6 @@ class GroupResourcesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupResourcesOutput) -> dict:
-    out: dict = {}
-    if "succeeded" in value:
-        import capo_resource_groups.types.resource_arn_list
-
-        out["Succeeded"] = capo_resource_groups.types.resource_arn_list.serialize_json(
-            value["succeeded"]
-        )
-    if "failed" in value:
-        import capo_resource_groups.types.failed_resource_list
-
-        out["Failed"] = capo_resource_groups.types.failed_resource_list.serialize_json(
-            value["failed"]
-        )
-    if "pending" in value:
-        import capo_resource_groups.types.pending_resource_list
-
-        out["Pending"] = (
-            capo_resource_groups.types.pending_resource_list.serialize_json(
-                value["pending"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GroupResourcesOutput:
     out: GroupResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Succeeded") is not None:

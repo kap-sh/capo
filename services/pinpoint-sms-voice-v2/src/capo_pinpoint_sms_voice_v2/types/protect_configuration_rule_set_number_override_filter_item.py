@@ -30,24 +30,3 @@ def serialize_aws_json_1_0(
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> ProtectConfigurationRuleSetNumberOverrideFilterItem:
-    out: ProtectConfigurationRuleSetNumberOverrideFilterItem = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Values") is not None:
-        import capo_pinpoint_sms_voice_v2.types.filter_value_list
-
-        out["values"] = (
-            capo_pinpoint_sms_voice_v2.types.filter_value_list.deserialize_aws_json_1_0(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

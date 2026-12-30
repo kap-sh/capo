@@ -20,44 +20,6 @@ class CustomerStorageMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CustomerStorageMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "total_backup_size_in_mega_bytes" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TotalBackupSizeInMegaBytes",
-                (
-                    "NaN"
-                    if value["total_backup_size_in_mega_bytes"]
-                    != value["total_backup_size_in_mega_bytes"]
-                    else "Infinity"
-                    if value["total_backup_size_in_mega_bytes"] == float("inf")
-                    else "-Infinity"
-                    if value["total_backup_size_in_mega_bytes"] == float("-inf")
-                    else str(value["total_backup_size_in_mega_bytes"])
-                ),
-            )
-        )
-    if "total_provisioned_storage_in_mega_bytes" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TotalProvisionedStorageInMegaBytes",
-                (
-                    "NaN"
-                    if value["total_provisioned_storage_in_mega_bytes"]
-                    != value["total_provisioned_storage_in_mega_bytes"]
-                    else "Infinity"
-                    if value["total_provisioned_storage_in_mega_bytes"] == float("inf")
-                    else "-Infinity"
-                    if value["total_provisioned_storage_in_mega_bytes"] == float("-inf")
-                    else str(value["total_provisioned_storage_in_mega_bytes"])
-                ),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> CustomerStorageMessage:
     out: CustomerStorageMessage = {}  # type: ignore[typeddict-item]
     child_total_backup_size_in_mega_bytes = el.find("TotalBackupSizeInMegaBytes")

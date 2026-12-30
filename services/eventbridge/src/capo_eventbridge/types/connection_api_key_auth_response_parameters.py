@@ -16,13 +16,6 @@ class ConnectionApiKeyAuthResponseParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionApiKeyAuthResponseParameters) -> dict:
-    out: dict = {}
-    if "api_key_name" in value:
-        out["ApiKeyName"] = value["api_key_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectionApiKeyAuthResponseParameters:
     out: ConnectionApiKeyAuthResponseParameters = {}  # type: ignore[typeddict-item]
     if data.get("ApiKeyName") is not None:

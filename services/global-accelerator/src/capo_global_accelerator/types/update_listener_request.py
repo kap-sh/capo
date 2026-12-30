@@ -51,36 +51,3 @@ def serialize_aws_json_1_1(value: UpdateListenerRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateListenerRequest:
-    out: UpdateListenerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ListenerArn") is not None:
-        out["listener_arn"] = data["ListenerArn"]
-    else:
-        out["listener_arn"] = ""
-    if data.get("PortRanges") is not None:
-        import capo_global_accelerator.types.port_ranges
-
-        out["port_ranges"] = (
-            capo_global_accelerator.types.port_ranges.deserialize_aws_json_1_1(
-                data["PortRanges"]
-            )
-        )
-    if data.get("Protocol") is not None:
-        import capo_global_accelerator.types.protocol
-
-        out["protocol"] = (
-            capo_global_accelerator.types.protocol.deserialize_aws_json_1_1(
-                data["Protocol"]
-            )
-        )
-    if data.get("ClientAffinity") is not None:
-        import capo_global_accelerator.types.client_affinity
-
-        out["client_affinity"] = (
-            capo_global_accelerator.types.client_affinity.deserialize_aws_json_1_1(
-                data["ClientAffinity"]
-            )
-        )
-    return out

@@ -16,13 +16,6 @@ class AggregatorV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregatorV2) -> dict:
-    out: dict = {}
-    if "aggregator_v2_arn" in value:
-        out["AggregatorV2Arn"] = value["aggregator_v2_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AggregatorV2:
     out: AggregatorV2 = {}  # type: ignore[typeddict-item]
     if data.get("AggregatorV2Arn") is not None:

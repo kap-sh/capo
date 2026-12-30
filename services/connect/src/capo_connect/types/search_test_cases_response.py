@@ -24,23 +24,6 @@ class SearchTestCasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTestCasesResponse) -> dict:
-    out: dict = {}
-    if "test_cases" in value:
-        import capo_connect.types.test_case_search_summary_list
-
-        out["TestCases"] = (
-            capo_connect.types.test_case_search_summary_list.serialize_json(
-                value["test_cases"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchTestCasesResponse:
     out: SearchTestCasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TestCases") is not None:

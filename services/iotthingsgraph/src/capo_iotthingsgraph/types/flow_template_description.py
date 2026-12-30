@@ -26,29 +26,6 @@ class FlowTemplateDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlowTemplateDescription) -> dict:
-    out: dict = {}
-    if "summary" in value:
-        import capo_iotthingsgraph.types.flow_template_summary
-
-        out["summary"] = (
-            capo_iotthingsgraph.types.flow_template_summary.serialize_aws_json_1_1(
-                value["summary"]
-            )
-        )
-    if "definition" in value:
-        import capo_iotthingsgraph.types.definition_document
-
-        out["definition"] = (
-            capo_iotthingsgraph.types.definition_document.serialize_aws_json_1_1(
-                value["definition"]
-            )
-        )
-    if "validated_namespace_version" in value:
-        out["validatedNamespaceVersion"] = value["validated_namespace_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlowTemplateDescription:
     out: FlowTemplateDescription = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:

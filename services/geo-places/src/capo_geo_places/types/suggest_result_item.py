@@ -29,37 +29,6 @@ class SuggestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestResultItem) -> dict:
-    out: dict = {}
-    out["Title"] = value["title"]
-    import capo_geo_places.types.suggest_result_item_type
-
-    out["SuggestResultItemType"] = (
-        capo_geo_places.types.suggest_result_item_type.serialize_json(
-            value["suggest_result_item_type"]
-        )
-    )
-    if "place" in value:
-        import capo_geo_places.types.suggest_place_result
-
-        out["Place"] = capo_geo_places.types.suggest_place_result.serialize_json(
-            value["place"]
-        )
-    if "query" in value:
-        import capo_geo_places.types.suggest_query_result
-
-        out["Query"] = capo_geo_places.types.suggest_query_result.serialize_json(
-            value["query"]
-        )
-    if "highlights" in value:
-        import capo_geo_places.types.suggest_highlights
-
-        out["Highlights"] = capo_geo_places.types.suggest_highlights.serialize_json(
-            value["highlights"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestResultItem:
     out: SuggestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:

@@ -16,19 +16,6 @@ class LogDeliveryDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogDeliveryDescription) -> dict:
-    out: dict = {}
-    if "worker_log_delivery" in value:
-        import capo_kafkaconnect.types.worker_log_delivery_description
-
-        out["workerLogDelivery"] = (
-            capo_kafkaconnect.types.worker_log_delivery_description.serialize_json(
-                value["worker_log_delivery"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LogDeliveryDescription:
     out: LogDeliveryDescription = {}  # type: ignore[typeddict-item]
     if data.get("workerLogDelivery") is not None:

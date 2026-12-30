@@ -18,14 +18,6 @@ class RegionalPrice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionalPrice) -> dict:
-    out: dict = {}
-    out["region"] = value["region"]
-    out["displayName"] = value["display_name"]
-    out["price"] = value["price"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegionalPrice:
     out: RegionalPrice = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:

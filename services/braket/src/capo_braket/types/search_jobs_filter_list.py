@@ -18,14 +18,3 @@ def serialize_json(value: SearchJobsFilterList) -> list:
     for item in value:
         out.append(capo_braket.types.search_jobs_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SearchJobsFilterList:
-    import capo_braket.types.search_jobs_filter
-
-    out: SearchJobsFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_braket.types.search_jobs_filter.deserialize_json(item))
-    return out

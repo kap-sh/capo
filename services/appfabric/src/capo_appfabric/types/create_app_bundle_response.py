@@ -16,16 +16,6 @@ class CreateAppBundleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppBundleResponse) -> dict:
-    out: dict = {}
-    import capo_appfabric.types.app_bundle
-
-    out["appBundle"] = capo_appfabric.types.app_bundle.serialize_json(
-        value["app_bundle"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAppBundleResponse:
     out: CreateAppBundleResponse = {}  # type: ignore[typeddict-item]
     if data.get("appBundle") is not None:

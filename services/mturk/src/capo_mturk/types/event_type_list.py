@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: EventTypeList) -> list:
     for item in value:
         out.append(capo_mturk.types.event_type.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> EventTypeList:
-    import capo_mturk.types.event_type
-
-    out: EventTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mturk.types.event_type.deserialize_aws_json_1_1(item))
-    return out

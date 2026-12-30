@@ -37,37 +37,6 @@ class TableSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableSummary) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.namespace_list
-
-    out["namespace"] = capo_s3tables.types.namespace_list.serialize_json(
-        value["namespace"]
-    )
-    out["name"] = value["name"]
-    import capo_s3tables.types.table_type
-
-    out["type"] = capo_s3tables.types.table_type.serialize_json(value["type"])
-    out["tableARN"] = value["table_arn"]
-    import capo_s3tables._protocol.serialize
-
-    out["createdAt"] = capo_s3tables._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_s3tables._protocol.serialize
-
-    out["modifiedAt"] = capo_s3tables._protocol.serialize.fmt_date_time(
-        value["modified_at"]
-    )
-    if "managed_by_service" in value:
-        out["managedByService"] = value["managed_by_service"]
-    if "namespace_id" in value:
-        out["namespaceId"] = value["namespace_id"]
-    if "table_bucket_id" in value:
-        out["tableBucketId"] = value["table_bucket_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> TableSummary:
     out: TableSummary = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:

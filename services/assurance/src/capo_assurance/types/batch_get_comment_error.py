@@ -20,16 +20,6 @@ class BatchGetCommentError(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetCommentError) -> dict:
-    out: dict = {}
-    import capo_assurance.types.comment_key
-
-    out["key"] = capo_assurance.types.comment_key.serialize_cbor(value["key"])
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetCommentError:
     out: BatchGetCommentError = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

@@ -11,19 +11,6 @@ MemberAccountEc2DeepInspectionStatusStateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberAccountEc2DeepInspectionStatusStateList) -> list:
-    import capo_inspector2.types.member_account_ec2_deep_inspection_status_state
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_inspector2.types.member_account_ec2_deep_inspection_status_state.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> MemberAccountEc2DeepInspectionStatusStateList:
     import capo_inspector2.types.member_account_ec2_deep_inspection_status_state
 

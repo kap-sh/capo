@@ -21,13 +21,6 @@ class DomainChallenge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainChallenge) -> dict:
-    out: dict = {}
-    out["recordName"] = value["record_name"]
-    out["recordValue"] = value["record_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> DomainChallenge:
     out: DomainChallenge = {}  # type: ignore[typeddict-item]
     if data.get("recordName") is not None:

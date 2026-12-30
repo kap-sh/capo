@@ -26,21 +26,6 @@ def serialize_aws_json_1_1(value: ConfigureTagsForOrganizationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfigureTagsForOrganizationRequest:
-    out: ConfigureTagsForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tagKeys") is not None:
-        import capo_health.types.configure_tags_for_organization_tag_key_list
-
-        out["tag_keys"] = (
-            capo_health.types.configure_tags_for_organization_tag_key_list.deserialize_aws_json_1_1(
-                data["tagKeys"]
-            )
-        )
-    else:
-        out["tag_keys"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ConfigureTagsForOrganizationRequest) -> dict:
     out: dict = {}
@@ -51,19 +36,4 @@ def serialize_cbor(value: ConfigureTagsForOrganizationRequest) -> dict:
             value["tag_keys"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ConfigureTagsForOrganizationRequest:
-    out: ConfigureTagsForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tagKeys") is not None:
-        import capo_health.types.configure_tags_for_organization_tag_key_list
-
-        out["tag_keys"] = (
-            capo_health.types.configure_tags_for_organization_tag_key_list.deserialize_cbor(
-                data["tagKeys"]
-            )
-        )
-    else:
-        out["tag_keys"] = []
     return out

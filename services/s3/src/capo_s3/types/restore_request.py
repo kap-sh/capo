@@ -70,50 +70,6 @@ def serialize_xml(value: RestoreRequest, parent: Element, tag: str) -> None:
         )
 
 
-def deserialize_xml(el: Element) -> RestoreRequest:
-    out: RestoreRequest = {}  # type: ignore[typeddict-item]
-    child_days = el.find("Days")
-    if child_days is not None:
-        out["days"] = int(child_days.text or "")
-    child_glacier_job_parameters = el.find("GlacierJobParameters")
-    if child_glacier_job_parameters is not None:
-        import capo_s3.types.glacier_job_parameters
-
-        out["glacier_job_parameters"] = (
-            capo_s3.types.glacier_job_parameters.deserialize_xml(
-                child_glacier_job_parameters
-            )
-        )
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_s3.types.restore_request_type
-
-        out["type"] = capo_s3.types.restore_request_type.deserialize_xml(child_type)
-    child_tier = el.find("Tier")
-    if child_tier is not None:
-        import capo_s3.types.tier
-
-        out["tier"] = capo_s3.types.tier.deserialize_xml(child_tier)
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_select_parameters = el.find("SelectParameters")
-    if child_select_parameters is not None:
-        import capo_s3.types.select_parameters
-
-        out["select_parameters"] = capo_s3.types.select_parameters.deserialize_xml(
-            child_select_parameters
-        )
-    child_output_location = el.find("OutputLocation")
-    if child_output_location is not None:
-        import capo_s3.types.output_location
-
-        out["output_location"] = capo_s3.types.output_location.deserialize_xml(
-            child_output_location
-        )
-    return out
-
-
 def redact_sensitive(value: RestoreRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output_location" in value:

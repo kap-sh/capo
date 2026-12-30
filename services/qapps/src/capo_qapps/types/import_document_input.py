@@ -41,34 +41,3 @@ def serialize_json(value: ImportDocumentInput) -> dict:
     if "session_id" in value:
         out["sessionId"] = value["session_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ImportDocumentInput:
-    out: ImportDocumentInput = {}  # type: ignore[typeddict-item]
-    if data.get("cardId") is not None:
-        out["card_id"] = data["cardId"]
-    else:
-        out["card_id"] = ""
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("fileContentsBase64") is not None:
-        out["file_contents_base64"] = data["fileContentsBase64"]
-    else:
-        out["file_contents_base64"] = ""
-    if data.get("fileName") is not None:
-        out["file_name"] = data["fileName"]
-    else:
-        out["file_name"] = ""
-    if data.get("scope") is not None:
-        import capo_qapps.types.document_scope
-
-        out["scope"] = capo_qapps.types.document_scope.deserialize_json(data["scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_qapps.types.document_scope.DocumentScope", "")
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    return out

@@ -19,21 +19,6 @@ class ListThesauriResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListThesauriResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "thesaurus_summary_items" in value:
-        import capo_kendra.types.thesaurus_summary_items
-
-        out["ThesaurusSummaryItems"] = (
-            capo_kendra.types.thesaurus_summary_items.serialize_aws_json_1_1(
-                value["thesaurus_summary_items"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListThesauriResponse:
     out: ListThesauriResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

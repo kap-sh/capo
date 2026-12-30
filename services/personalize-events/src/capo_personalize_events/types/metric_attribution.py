@@ -20,12 +20,3 @@ def serialize_json(value: MetricAttribution) -> dict:
     out: dict = {}
     out["eventAttributionSource"] = value["event_attribution_source"]
     return out
-
-
-def deserialize_json(data: dict) -> MetricAttribution:
-    out: MetricAttribution = {}  # type: ignore[typeddict-item]
-    if data.get("eventAttributionSource") is not None:
-        out["event_attribution_source"] = data["eventAttributionSource"]
-    else:
-        out["event_attribution_source"] = ""
-    return out

@@ -18,17 +18,6 @@ class IsBinaryFile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IsBinaryFile) -> dict:
-    out: dict = {}
-    if "source" in value:
-        out["source"] = value["source"]
-    if "destination" in value:
-        out["destination"] = value["destination"]
-    if "base" in value:
-        out["base"] = value["base"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IsBinaryFile:
     out: IsBinaryFile = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

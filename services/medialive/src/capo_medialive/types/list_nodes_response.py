@@ -19,21 +19,6 @@ class ListNodesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNodesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "nodes" in value:
-        import capo_medialive.types.__list_of_describe_node_summary
-
-        out["nodes"] = (
-            capo_medialive.types.__list_of_describe_node_summary.serialize_json(
-                value["nodes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListNodesResponse:
     out: ListNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

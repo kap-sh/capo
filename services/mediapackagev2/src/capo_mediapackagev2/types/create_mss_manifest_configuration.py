@@ -47,30 +47,3 @@ def serialize_json(value: CreateMssManifestConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateMssManifestConfiguration:
-    out: CreateMssManifestConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ManifestName") is not None:
-        out["manifest_name"] = data["ManifestName"]
-    else:
-        out["manifest_name"] = ""
-    if data.get("ManifestWindowSeconds") is not None:
-        out["manifest_window_seconds"] = data["ManifestWindowSeconds"]
-    if data.get("FilterConfiguration") is not None:
-        import capo_mediapackagev2.types.filter_configuration
-
-        out["filter_configuration"] = (
-            capo_mediapackagev2.types.filter_configuration.deserialize_json(
-                data["FilterConfiguration"]
-            )
-        )
-    if data.get("ManifestLayout") is not None:
-        import capo_mediapackagev2.types.mss_manifest_layout
-
-        out["manifest_layout"] = (
-            capo_mediapackagev2.types.mss_manifest_layout.deserialize_json(
-                data["ManifestLayout"]
-            )
-        )
-    return out

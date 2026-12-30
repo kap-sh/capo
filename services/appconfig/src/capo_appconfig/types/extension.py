@@ -32,32 +32,6 @@ class Extension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Extension) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    out["VersionNumber"] = value.get("version_number", 0)
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "actions" in value:
-        import capo_appconfig.types.actions_map
-
-        out["Actions"] = capo_appconfig.types.actions_map.serialize_json(
-            value["actions"]
-        )
-    if "parameters" in value:
-        import capo_appconfig.types.parameter_map
-
-        out["Parameters"] = capo_appconfig.types.parameter_map.serialize_json(
-            value["parameters"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Extension:
     out: Extension = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

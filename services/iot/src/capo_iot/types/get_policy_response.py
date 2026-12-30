@@ -31,33 +31,6 @@ class GetPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "policy_arn" in value:
-        out["policyArn"] = value["policy_arn"]
-    if "policy_document" in value:
-        out["policyDocument"] = value["policy_document"]
-    if "default_version_id" in value:
-        out["defaultVersionId"] = value["default_version_id"]
-    if "creation_date" in value:
-        import capo_iot.types.date_type
-
-        out["creationDate"] = capo_iot.types.date_type.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.date_type
-
-        out["lastModifiedDate"] = capo_iot.types.date_type.serialize_json(
-            value["last_modified_date"]
-        )
-    if "generation_id" in value:
-        out["generationId"] = value["generation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetPolicyResponse:
     out: GetPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:

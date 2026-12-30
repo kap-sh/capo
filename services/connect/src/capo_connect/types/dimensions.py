@@ -39,39 +39,6 @@ class Dimensions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dimensions) -> dict:
-    out: dict = {}
-    if "queue" in value:
-        import capo_connect.types.queue_reference
-
-        out["Queue"] = capo_connect.types.queue_reference.serialize_json(value["queue"])
-    if "channel" in value:
-        import capo_connect.types.channel
-
-        out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
-    if "routing_profile" in value:
-        import capo_connect.types.routing_profile_reference
-
-        out["RoutingProfile"] = (
-            capo_connect.types.routing_profile_reference.serialize_json(
-                value["routing_profile"]
-            )
-        )
-    if "routing_step_expression" in value:
-        out["RoutingStepExpression"] = value["routing_step_expression"]
-    if "agent_status" in value:
-        import capo_connect.types.agent_status_identifier
-
-        out["AgentStatus"] = capo_connect.types.agent_status_identifier.serialize_json(
-            value["agent_status"]
-        )
-    if "subtype" in value:
-        out["Subtype"] = value["subtype"]
-    if "validation_test_type" in value:
-        out["ValidationTestType"] = value["validation_test_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> Dimensions:
     out: Dimensions = {}  # type: ignore[typeddict-item]
     if data.get("Queue") is not None:

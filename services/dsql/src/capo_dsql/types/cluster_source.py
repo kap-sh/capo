@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_dsql.errors import DeserializationError, SerializationError
+from capo_dsql.errors import SerializationError
 from capo_dsql.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,21 +34,3 @@ def serialize_json(value: ClusterSource) -> dict:
         }
     else:
         raise SerializationError("ClusterSource: no variant present")
-
-
-def deserialize_json(data: dict) -> ClusterSource:
-    if data.get("pointInTime") is not None:
-        import capo_dsql.types.point_in_time_source
-
-        return {
-            "pointInTime": capo_dsql.types.point_in_time_source.deserialize_json(
-                data["pointInTime"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ClusterSource: no recognized variant key")

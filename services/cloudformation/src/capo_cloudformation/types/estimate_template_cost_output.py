@@ -16,14 +16,6 @@ class EstimateTemplateCostOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: EstimateTemplateCostOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "url" in value:
-        pairs.append((f"{key_prefix}Url", str(value["url"])))
-
-
 def deserialize_query(el: Element) -> EstimateTemplateCostOutput:
     out: EstimateTemplateCostOutput = {}  # type: ignore[typeddict-item]
     child_url = el.find("Url")

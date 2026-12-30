@@ -9,15 +9,6 @@ ScanResults: TypeAlias = list["capo_backup.types.scan_result.ScanResult"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanResults) -> list:
-    import capo_backup.types.scan_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_backup.types.scan_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ScanResults:
     import capo_backup.types.scan_result
 

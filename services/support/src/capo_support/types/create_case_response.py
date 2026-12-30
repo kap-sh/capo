@@ -14,13 +14,6 @@ class CreateCaseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCaseResponse) -> dict:
-    out: dict = {}
-    if "case_id" in value:
-        out["caseId"] = value["case_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCaseResponse:
     out: CreateCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:

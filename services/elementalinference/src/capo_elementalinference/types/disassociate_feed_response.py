@@ -17,13 +17,6 @@ class DisassociateFeedResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateFeedResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateFeedResponse:
     out: DisassociateFeedResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#SelfUpgradeAdminAction``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SelfUpgradeAdminAction: TypeAlias = Literal[
     "APPROVE",
@@ -12,7 +12,3 @@ SelfUpgradeAdminAction: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SelfUpgradeAdminAction) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SelfUpgradeAdminAction:
-    return cast(SelfUpgradeAdminAction, data)

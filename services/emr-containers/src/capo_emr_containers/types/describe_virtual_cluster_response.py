@@ -16,19 +16,6 @@ class DescribeVirtualClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeVirtualClusterResponse) -> dict:
-    out: dict = {}
-    if "virtual_cluster" in value:
-        import capo_emr_containers.types.virtual_cluster
-
-        out["virtualCluster"] = (
-            capo_emr_containers.types.virtual_cluster.serialize_json(
-                value["virtual_cluster"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeVirtualClusterResponse:
     out: DescribeVirtualClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualCluster") is not None:

@@ -39,34 +39,6 @@ class AssetEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetEntry) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    import capo_dataexchange.types.asset_details
-
-    out["AssetDetails"] = capo_dataexchange.types.asset_details.serialize_json(
-        value["asset_details"]
-    )
-    out["AssetType"] = value["asset_type"]
-    import capo_dataexchange.types.timestamp
-
-    out["CreatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["DataSetId"] = value["data_set_id"]
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    out["RevisionId"] = value["revision_id"]
-    if "source_id" in value:
-        out["SourceId"] = value["source_id"]
-    import capo_dataexchange.types.timestamp
-
-    out["UpdatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetEntry:
     out: AssetEntry = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

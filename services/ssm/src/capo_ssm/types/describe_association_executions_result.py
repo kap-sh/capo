@@ -19,21 +19,6 @@ class DescribeAssociationExecutionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAssociationExecutionsResult) -> dict:
-    out: dict = {}
-    if "association_executions" in value:
-        import capo_ssm.types.association_executions_list
-
-        out["AssociationExecutions"] = (
-            capo_ssm.types.association_executions_list.serialize_aws_json_1_1(
-                value["association_executions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAssociationExecutionsResult:
     out: DescribeAssociationExecutionsResult = {}  # type: ignore[typeddict-item]
     if data.get("AssociationExecutions") is not None:

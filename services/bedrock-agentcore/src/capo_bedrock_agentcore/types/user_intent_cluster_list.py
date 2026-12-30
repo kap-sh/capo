@@ -11,17 +11,6 @@ UserIntentClusterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserIntentClusterList) -> list:
-    import capo_bedrock_agentcore.types.user_intent_cluster
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agentcore.types.user_intent_cluster.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> UserIntentClusterList:
     import capo_bedrock_agentcore.types.user_intent_cluster
 

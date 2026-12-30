@@ -32,23 +32,6 @@ def serialize_json(value: SessionKeyUnionPay) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SessionKeyUnionPay:
-    out: SessionKeyUnionPay = {}  # type: ignore[typeddict-item]
-    if data.get("PrimaryAccountNumber") is not None:
-        out["primary_account_number"] = data["PrimaryAccountNumber"]
-    else:
-        out["primary_account_number"] = ""
-    if data.get("PanSequenceNumber") is not None:
-        out["pan_sequence_number"] = data["PanSequenceNumber"]
-    else:
-        out["pan_sequence_number"] = ""
-    if data.get("ApplicationTransactionCounter") is not None:
-        out["application_transaction_counter"] = data["ApplicationTransactionCounter"]
-    else:
-        out["application_transaction_counter"] = ""
-    return out
-
-
 def redact_sensitive(value: SessionKeyUnionPay) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:

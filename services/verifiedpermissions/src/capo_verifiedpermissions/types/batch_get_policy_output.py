@@ -17,25 +17,6 @@ class BatchGetPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetPolicyOutput) -> dict:
-    out: dict = {}
-    import capo_verifiedpermissions.types.batch_get_policy_output_list
-
-    out["results"] = (
-        capo_verifiedpermissions.types.batch_get_policy_output_list.serialize_aws_json_1_0(
-            value["results"]
-        )
-    )
-    import capo_verifiedpermissions.types.batch_get_policy_error_list
-
-    out["errors"] = (
-        capo_verifiedpermissions.types.batch_get_policy_error_list.serialize_aws_json_1_0(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutput:
     out: BatchGetPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:

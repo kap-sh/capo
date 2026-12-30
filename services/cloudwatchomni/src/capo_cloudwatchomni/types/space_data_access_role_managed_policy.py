@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cloudwatchomni#SpaceDataAccessRoleManagedPolicy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """An optional AWS managed policy to attach to the space data access role."""
 SpaceDataAccessRoleManagedPolicy: TypeAlias = Literal[
@@ -13,7 +13,3 @@ SpaceDataAccessRoleManagedPolicy: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SpaceDataAccessRoleManagedPolicy) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> SpaceDataAccessRoleManagedPolicy:
-    return cast(SpaceDataAccessRoleManagedPolicy, data)

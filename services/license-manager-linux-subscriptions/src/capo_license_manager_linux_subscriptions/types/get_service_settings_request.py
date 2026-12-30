@@ -11,8 +11,3 @@ class GetServiceSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: GetServiceSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetServiceSettingsRequest:
-    out: GetServiceSettingsRequest = {}  # type: ignore[typeddict-item]
-    return out

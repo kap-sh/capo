@@ -13,20 +13,6 @@ ClusterParameterGroupStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterParameterGroupStatusList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.cluster_parameter_group_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.cluster_parameter_group_status.serialize_query(
-            item, pairs, f"{prefix}.ClusterParameterGroup.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ClusterParameterGroupStatusList:
     import capo_redshift.types.cluster_parameter_group_status
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> ClusterParameterGroupStatusList:
             capo_redshift.types.cluster_parameter_group_status.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: ClusterParameterGroupStatusList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.cluster_parameter_group_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.cluster_parameter_group_status.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

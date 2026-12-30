@@ -9,9 +9,5 @@ SyncAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyncAction) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SyncAction:
     return cast(SyncAction, data)

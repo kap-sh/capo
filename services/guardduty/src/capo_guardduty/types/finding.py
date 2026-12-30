@@ -48,67 +48,6 @@ class Finding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Finding) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "confidence" in value:
-        out["confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "partition" in value:
-        out["partition"] = value["partition"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "resource" in value:
-        import capo_guardduty.types.resource
-
-        out["resource"] = capo_guardduty.types.resource.serialize_json(
-            value["resource"]
-        )
-    if "schema_version" in value:
-        out["schemaVersion"] = value["schema_version"]
-    if "service" in value:
-        import capo_guardduty.types.service
-
-        out["service"] = capo_guardduty.types.service.serialize_json(value["service"])
-    if "severity" in value:
-        out["severity"] = (
-            "NaN"
-            if value["severity"] != value["severity"]
-            else "Infinity"
-            if value["severity"] == float("inf")
-            else "-Infinity"
-            if value["severity"] == float("-inf")
-            else value["severity"]
-        )
-    if "title" in value:
-        out["title"] = value["title"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "updated_at" in value:
-        out["updatedAt"] = value["updated_at"]
-    if "associated_attack_sequence_arn" in value:
-        out["associatedAttackSequenceArn"] = value["associated_attack_sequence_arn"]
-    if "custom_detection_rule_name" in value:
-        out["customDetectionRuleName"] = value["custom_detection_rule_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

@@ -11,19 +11,6 @@ BatchPutProfileObjectErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutProfileObjectErrorList) -> list:
-    import capo_customer_profiles.types.batch_put_profile_object_error_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_customer_profiles.types.batch_put_profile_object_error_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchPutProfileObjectErrorList:
     import capo_customer_profiles.types.batch_put_profile_object_error_item
 

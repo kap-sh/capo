@@ -17,19 +17,6 @@ class DurationParameterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DurationParameterConfig) -> dict:
-    out: dict = {}
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    if "constraints" in value:
-        import capo_eks.types.duration_constraints
-
-        out["constraints"] = capo_eks.types.duration_constraints.serialize_json(
-            value["constraints"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DurationParameterConfig:
     out: DurationParameterConfig = {}  # type: ignore[typeddict-item]
     if data.get("defaultValue") is not None:

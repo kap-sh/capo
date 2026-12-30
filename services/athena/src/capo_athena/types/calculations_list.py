@@ -11,15 +11,6 @@ CalculationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculationsList) -> list:
-    import capo_athena.types.calculation_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_athena.types.calculation_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CalculationsList:
     import capo_athena.types.calculation_summary
 

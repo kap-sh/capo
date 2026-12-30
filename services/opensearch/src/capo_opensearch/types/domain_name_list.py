@@ -11,7 +11,3 @@ DomainNameList: TypeAlias = list["capo_opensearch.types.domain_name.DomainName"]
 # --- restJson1 ser/de ---
 def serialize_json(value: DomainNameList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> DomainNameList:
-    return [item for item in data if item is not None]

@@ -11,17 +11,6 @@ ApiPaymentProtocolList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiPaymentProtocolList) -> list:
-    import capo_marketplace_discovery.types.api_payment_protocol
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_discovery.types.api_payment_protocol.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ApiPaymentProtocolList:
     import capo_marketplace_discovery.types.api_payment_protocol
 

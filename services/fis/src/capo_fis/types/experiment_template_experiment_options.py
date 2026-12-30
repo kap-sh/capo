@@ -19,25 +19,6 @@ class ExperimentTemplateExperimentOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTemplateExperimentOptions) -> dict:
-    out: dict = {}
-    if "account_targeting" in value:
-        import capo_fis.types.account_targeting
-
-        out["accountTargeting"] = capo_fis.types.account_targeting.serialize_json(
-            value["account_targeting"]
-        )
-    if "empty_target_resolution_mode" in value:
-        import capo_fis.types.empty_target_resolution_mode
-
-        out["emptyTargetResolutionMode"] = (
-            capo_fis.types.empty_target_resolution_mode.serialize_json(
-                value["empty_target_resolution_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentTemplateExperimentOptions:
     out: ExperimentTemplateExperimentOptions = {}  # type: ignore[typeddict-item]
     if data.get("accountTargeting") is not None:

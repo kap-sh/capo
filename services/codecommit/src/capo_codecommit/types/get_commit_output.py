@@ -16,14 +16,6 @@ class GetCommitOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCommitOutput) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.commit
-
-    out["commit"] = capo_codecommit.types.commit.serialize_aws_json_1_1(value["commit"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCommitOutput:
     out: GetCommitOutput = {}  # type: ignore[typeddict-item]
     if data.get("commit") is not None:

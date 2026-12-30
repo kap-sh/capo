@@ -47,28 +47,3 @@ def serialize_json(value: CreateSchemaRequest) -> dict:
 
         out["Type"] = capo_schemas.types.type.serialize_json(value["type"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateSchemaRequest:
-    out: CreateSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    else:
-        out["registry_name"] = ""
-    if data.get("SchemaName") is not None:
-        out["schema_name"] = data["SchemaName"]
-    else:
-        out["schema_name"] = ""
-    if data.get("tags") is not None:
-        import capo_schemas.types.tags
-
-        out["tags"] = capo_schemas.types.tags.deserialize_json(data["tags"])
-    if data.get("Type") is not None:
-        import capo_schemas.types.type
-
-        out["type"] = capo_schemas.types.type.deserialize_json(data["Type"])
-    return out

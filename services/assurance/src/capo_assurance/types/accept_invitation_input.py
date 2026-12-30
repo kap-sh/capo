@@ -18,12 +18,3 @@ def serialize_cbor(value: AcceptInvitationInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     return out
-
-
-def deserialize_cbor(data: dict) -> AcceptInvitationInput:
-    out: AcceptInvitationInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetSqlInjectionMatchSetRequest) -> dict:
     out: dict = {}
     out["SqlInjectionMatchSetId"] = value["sql_injection_match_set_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSqlInjectionMatchSetRequest:
-    out: GetSqlInjectionMatchSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SqlInjectionMatchSetId") is not None:
-        out["sql_injection_match_set_id"] = data["SqlInjectionMatchSetId"]
-    else:
-        out["sql_injection_match_set_id"] = ""
-    return out

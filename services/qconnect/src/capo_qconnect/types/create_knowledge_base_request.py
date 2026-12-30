@@ -93,59 +93,6 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateKnowledgeBaseRequest:
-    out: CreateKnowledgeBaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("knowledgeBaseType") is not None:
-        out["knowledge_base_type"] = data["knowledgeBaseType"]
-    else:
-        out["knowledge_base_type"] = ""
-    if data.get("sourceConfiguration") is not None:
-        import capo_qconnect.types.source_configuration
-
-        out["source_configuration"] = (
-            capo_qconnect.types.source_configuration.deserialize_json(
-                data["sourceConfiguration"]
-            )
-        )
-    if data.get("renderingConfiguration") is not None:
-        import capo_qconnect.types.rendering_configuration
-
-        out["rendering_configuration"] = (
-            capo_qconnect.types.rendering_configuration.deserialize_json(
-                data["renderingConfiguration"]
-            )
-        )
-    if data.get("vectorIngestionConfiguration") is not None:
-        import capo_qconnect.types.vector_ingestion_configuration
-
-        out["vector_ingestion_configuration"] = (
-            capo_qconnect.types.vector_ingestion_configuration.deserialize_json(
-                data["vectorIngestionConfiguration"]
-            )
-        )
-    if data.get("serverSideEncryptionConfiguration") is not None:
-        import capo_qconnect.types.server_side_encryption_configuration
-
-        out["server_side_encryption_configuration"] = (
-            capo_qconnect.types.server_side_encryption_configuration.deserialize_json(
-                data["serverSideEncryptionConfiguration"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateKnowledgeBaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_configuration" in value:

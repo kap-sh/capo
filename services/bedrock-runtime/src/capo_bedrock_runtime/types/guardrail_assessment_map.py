@@ -11,15 +11,6 @@ GuardrailAssessmentMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: GuardrailAssessmentMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_bedrock_runtime.types.guardrail_assessment
-
-        out[key] = capo_bedrock_runtime.types.guardrail_assessment.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailAssessmentMap:
     out: GuardrailAssessmentMap = {}
     for key, value in data.items():

@@ -18,20 +18,6 @@ class ListAutonomousDatabaseBackupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutonomousDatabaseBackupsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.autonomous_database_backup_list
-
-    out["autonomousDatabaseBackups"] = (
-        capo_odb.types.autonomous_database_backup_list.serialize_aws_json_1_0(
-            value["autonomous_database_backups"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseBackupsOutput:
     out: ListAutonomousDatabaseBackupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

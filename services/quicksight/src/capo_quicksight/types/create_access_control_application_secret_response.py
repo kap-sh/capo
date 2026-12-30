@@ -25,18 +25,6 @@ class CreateAccessControlApplicationSecretResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessControlApplicationSecretResponse) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    out["ClientSecretId"] = value["client_secret_id"]
-    import capo_quicksight.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAccessControlApplicationSecretResponse:
     out: CreateAccessControlApplicationSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

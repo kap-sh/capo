@@ -8,11 +8,6 @@ class DeleteSpendingLimitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSpendingLimitResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteSpendingLimitResponse:
     out: DeleteSpendingLimitResponse = {}  # type: ignore[typeddict-item]
     return out

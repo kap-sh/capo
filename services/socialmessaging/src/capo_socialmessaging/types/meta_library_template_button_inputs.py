@@ -22,18 +22,3 @@ def serialize_json(value: MetaLibraryTemplateButtonInputs) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> MetaLibraryTemplateButtonInputs:
-    import capo_socialmessaging.types.library_template_button_input
-
-    out: MetaLibraryTemplateButtonInputs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_socialmessaging.types.library_template_button_input.deserialize_json(
-                item
-            )
-        )
-    return out

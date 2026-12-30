@@ -31,14 +31,3 @@ def serialize_json(value: GnssCapture) -> dict:
             else value["capture_time"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GnssCapture:
-    out: GnssCapture = {}  # type: ignore[typeddict-item]
-    if data.get("Payload") is not None:
-        out["payload"] = data["Payload"]
-    else:
-        out["payload"] = ""
-    if data.get("CaptureTime") is not None:
-        out["capture_time"] = float(data["CaptureTime"])
-    return out

@@ -35,9 +35,5 @@ ValidationExceptionFieldCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ValidationExceptionFieldCode) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> ValidationExceptionFieldCode:
     return cast(ValidationExceptionFieldCode, data)

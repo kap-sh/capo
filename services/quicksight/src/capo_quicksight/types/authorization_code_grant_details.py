@@ -31,27 +31,6 @@ def serialize_json(value: AuthorizationCodeGrantDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthorizationCodeGrantDetails:
-    out: AuthorizationCodeGrantDetails = {}  # type: ignore[typeddict-item]
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("ClientSecret") is not None:
-        out["client_secret"] = data["ClientSecret"]
-    else:
-        out["client_secret"] = ""
-    if data.get("TokenEndpoint") is not None:
-        out["token_endpoint"] = data["TokenEndpoint"]
-    else:
-        out["token_endpoint"] = ""
-    if data.get("AuthorizationEndpoint") is not None:
-        out["authorization_endpoint"] = data["AuthorizationEndpoint"]
-    else:
-        out["authorization_endpoint"] = ""
-    return out
-
-
 def redact_sensitive(value: AuthorizationCodeGrantDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:

@@ -20,9 +20,5 @@ CheckType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CheckType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> CheckType:
     return cast(CheckType, data)

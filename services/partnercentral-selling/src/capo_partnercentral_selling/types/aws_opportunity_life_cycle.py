@@ -32,39 +32,6 @@ class AwsOpportunityLifeCycle(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsOpportunityLifeCycle) -> dict:
-    out: dict = {}
-    if "target_close_date" in value:
-        out["TargetCloseDate"] = value["target_close_date"]
-    if "closed_lost_reason" in value:
-        import capo_partnercentral_selling.types.aws_closed_lost_reason
-
-        out["ClosedLostReason"] = (
-            capo_partnercentral_selling.types.aws_closed_lost_reason.serialize_aws_json_1_0(
-                value["closed_lost_reason"]
-            )
-        )
-    if "stage" in value:
-        import capo_partnercentral_selling.types.aws_opportunity_stage
-
-        out["Stage"] = (
-            capo_partnercentral_selling.types.aws_opportunity_stage.serialize_aws_json_1_0(
-                value["stage"]
-            )
-        )
-    if "next_steps" in value:
-        out["NextSteps"] = value["next_steps"]
-    if "next_steps_history" in value:
-        import capo_partnercentral_selling.types.profile_next_steps_histories
-
-        out["NextStepsHistory"] = (
-            capo_partnercentral_selling.types.profile_next_steps_histories.serialize_aws_json_1_0(
-                value["next_steps_history"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityLifeCycle:
     out: AwsOpportunityLifeCycle = {}  # type: ignore[typeddict-item]
     if data.get("TargetCloseDate") is not None:

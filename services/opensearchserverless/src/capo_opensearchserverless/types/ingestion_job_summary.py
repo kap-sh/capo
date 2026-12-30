@@ -42,37 +42,6 @@ class IngestionJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngestionJobSummary) -> dict:
-    out: dict = {}
-    if "ingestion_job_id" in value:
-        out["ingestionJobId"] = value["ingestion_job_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "ingestion_job_name" in value:
-        out["ingestionJobName"] = value["ingestion_job_name"]
-    if "index_name" in value:
-        out["indexName"] = value["index_name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "created_at" in value:
-        import capo_opensearchserverless.types._prelude.timestamp
-
-        out["createdAt"] = (
-            capo_opensearchserverless.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_opensearchserverless.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_opensearchserverless.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IngestionJobSummary:
     out: IngestionJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("ingestionJobId") is not None:

@@ -9,15 +9,6 @@ AdministratorList: TypeAlias = list["capo_detective.types.administrator.Administ
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdministratorList) -> list:
-    import capo_detective.types.administrator
-
-    out: list = []
-    for item in value:
-        out.append(capo_detective.types.administrator.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AdministratorList:
     import capo_detective.types.administrator
 

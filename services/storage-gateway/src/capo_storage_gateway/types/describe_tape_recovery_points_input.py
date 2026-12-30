@@ -29,16 +29,3 @@ def serialize_aws_json_1_1(value: DescribeTapeRecoveryPointsInput) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeTapeRecoveryPointsInput:
-    out: DescribeTapeRecoveryPointsInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

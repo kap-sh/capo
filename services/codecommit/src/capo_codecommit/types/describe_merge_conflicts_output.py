@@ -29,29 +29,6 @@ class DescribeMergeConflictsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMergeConflictsOutput) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.conflict_metadata
-
-    out["conflictMetadata"] = (
-        capo_codecommit.types.conflict_metadata.serialize_aws_json_1_1(
-            value["conflict_metadata"]
-        )
-    )
-    import capo_codecommit.types.merge_hunks
-
-    out["mergeHunks"] = capo_codecommit.types.merge_hunks.serialize_aws_json_1_1(
-        value["merge_hunks"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    out["destinationCommitId"] = value["destination_commit_id"]
-    out["sourceCommitId"] = value["source_commit_id"]
-    if "base_commit_id" in value:
-        out["baseCommitId"] = value["base_commit_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeMergeConflictsOutput:
     out: DescribeMergeConflictsOutput = {}  # type: ignore[typeddict-item]
     if data.get("conflictMetadata") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GlueDataCatalogConfiguration) -> dict:
     out: dict = {}
     out["DatabaseARN"] = value["database_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GlueDataCatalogConfiguration:
-    out: GlueDataCatalogConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseARN") is not None:
-        out["database_arn"] = data["DatabaseARN"]
-    else:
-        out["database_arn"] = ""
-    return out

@@ -24,12 +24,3 @@ def serialize_aws_json_1_0(value: FailWorkflowExecutionDecisionAttributes) -> di
     if "details" in value:
         out["details"] = value["details"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> FailWorkflowExecutionDecisionAttributes:
-    out: FailWorkflowExecutionDecisionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    if data.get("details") is not None:
-        out["details"] = data["details"]
-    return out

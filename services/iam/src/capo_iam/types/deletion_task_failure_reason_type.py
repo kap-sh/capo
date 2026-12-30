@@ -21,20 +21,6 @@ class DeletionTaskFailureReasonType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeletionTaskFailureReasonType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reason" in value:
-        pairs.append((f"{key_prefix}Reason", str(value["reason"])))
-    if "role_usage_list" in value:
-        import capo_iam.types.role_usage_list_type
-
-        capo_iam.types.role_usage_list_type.serialize_query(
-            value["role_usage_list"], pairs, f"{key_prefix}RoleUsageList"
-        )
-
-
 def deserialize_query(el: Element) -> DeletionTaskFailureReasonType:
     out: DeletionTaskFailureReasonType = {}  # type: ignore[typeddict-item]
     child_reason = el.find("Reason")

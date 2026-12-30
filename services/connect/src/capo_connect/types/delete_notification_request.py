@@ -20,16 +20,3 @@ class DeleteNotificationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteNotificationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteNotificationRequest:
-    out: DeleteNotificationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("NotificationId") is not None:
-        out["notification_id"] = data["NotificationId"]
-    else:
-        out["notification_id"] = ""
-    return out

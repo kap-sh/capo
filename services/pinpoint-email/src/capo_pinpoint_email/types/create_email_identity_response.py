@@ -22,26 +22,6 @@ class CreateEmailIdentityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEmailIdentityResponse) -> dict:
-    out: dict = {}
-    if "identity_type" in value:
-        import capo_pinpoint_email.types.identity_type
-
-        out["IdentityType"] = capo_pinpoint_email.types.identity_type.serialize_json(
-            value["identity_type"]
-        )
-    out["VerifiedForSendingStatus"] = value.get("verified_for_sending_status", False)
-    if "dkim_attributes" in value:
-        import capo_pinpoint_email.types.dkim_attributes
-
-        out["DkimAttributes"] = (
-            capo_pinpoint_email.types.dkim_attributes.serialize_json(
-                value["dkim_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateEmailIdentityResponse:
     out: CreateEmailIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityType") is not None:

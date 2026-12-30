@@ -38,40 +38,6 @@ class RetrievedContext(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetrievedContext) -> dict:
-    out: dict = {}
-    if "node_id" in value:
-        out["nodeId"] = value["node_id"]
-    if "edge_id" in value:
-        import capo_context.types.edge_identifier
-
-        out["edgeId"] = capo_context.types.edge_identifier.serialize_cbor(
-            value["edge_id"]
-        )
-    if "document_id" in value:
-        out["documentId"] = value["document_id"]
-    import capo_context.types.retrieved_context_entity_type
-
-    out["entityType"] = capo_context.types.retrieved_context_entity_type.serialize_cbor(
-        value["entity_type"]
-    )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    if "content" in value:
-        import capo_context.types.retrieved_context_content
-
-        out["content"] = capo_context.types.retrieved_context_content.serialize_cbor(
-            value["content"]
-        )
-    if "properties" in value:
-        import capo_context.types.metadata
-
-        out["properties"] = capo_context.types.metadata.serialize_cbor(
-            value["properties"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RetrievedContext:
     out: RetrievedContext = {}  # type: ignore[typeddict-item]
     if data.get("nodeId") is not None:

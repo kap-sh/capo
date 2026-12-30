@@ -31,44 +31,6 @@ class MedicalScribeTranscriptSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeTranscriptSegment) -> dict:
-    out: dict = {}
-    if "segment_id" in value:
-        out["SegmentId"] = value["segment_id"]
-    out["BeginAudioTime"] = (
-        "NaN"
-        if value.get("begin_audio_time", 0) != value.get("begin_audio_time", 0)
-        else "Infinity"
-        if value.get("begin_audio_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("begin_audio_time", 0) == float("-inf")
-        else value.get("begin_audio_time", 0)
-    )
-    out["EndAudioTime"] = (
-        "NaN"
-        if value.get("end_audio_time", 0) != value.get("end_audio_time", 0)
-        else "Infinity"
-        if value.get("end_audio_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("end_audio_time", 0) == float("-inf")
-        else value.get("end_audio_time", 0)
-    )
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "items" in value:
-        import capo_transcribe_streaming.types.medical_scribe_transcript_item_list
-
-        out["Items"] = (
-            capo_transcribe_streaming.types.medical_scribe_transcript_item_list.serialize_json(
-                value["items"]
-            )
-        )
-    out["IsPartial"] = value.get("is_partial", False)
-    if "channel_id" in value:
-        out["ChannelId"] = value["channel_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalScribeTranscriptSegment:
     out: MedicalScribeTranscriptSegment = {}  # type: ignore[typeddict-item]
     if data.get("SegmentId") is not None:

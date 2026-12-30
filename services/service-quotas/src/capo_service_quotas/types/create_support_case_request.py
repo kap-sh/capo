@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: CreateSupportCaseRequest) -> dict:
     out: dict = {}
     out["RequestId"] = value["request_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSupportCaseRequest:
-    out: CreateSupportCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RequestId") is not None:
-        out["request_id"] = data["RequestId"]
-    else:
-        out["request_id"] = ""
-    return out

@@ -25,32 +25,6 @@ class CancelSpotFleetRequestsSuccessItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CancelSpotFleetRequestsSuccessItem, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "current_spot_fleet_request_state" in value:
-        import capo_ec2.types.batch_state
-
-        capo_ec2.types.batch_state.serialize_ec2_query(
-            value["current_spot_fleet_request_state"],
-            pairs,
-            f"{key_prefix}CurrentSpotFleetRequestState",
-        )
-    if "previous_spot_fleet_request_state" in value:
-        import capo_ec2.types.batch_state
-
-        capo_ec2.types.batch_state.serialize_ec2_query(
-            value["previous_spot_fleet_request_state"],
-            pairs,
-            f"{key_prefix}PreviousSpotFleetRequestState",
-        )
-    if "spot_fleet_request_id" in value:
-        pairs.append(
-            (f"{key_prefix}SpotFleetRequestId", str(value["spot_fleet_request_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsSuccessItem:
     out: CancelSpotFleetRequestsSuccessItem = {}  # type: ignore[typeddict-item]
     child_current_spot_fleet_request_state = el.find("currentSpotFleetRequestState")

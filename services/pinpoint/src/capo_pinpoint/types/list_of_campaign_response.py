@@ -11,15 +11,6 @@ ListOfCampaignResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfCampaignResponse) -> list:
-    import capo_pinpoint.types.campaign_response
-
-    out: list = []
-    for item in value:
-        out.append(capo_pinpoint.types.campaign_response.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListOfCampaignResponse:
     import capo_pinpoint.types.campaign_response
 

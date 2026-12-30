@@ -15,19 +15,6 @@ class StartInstanceOnboardingJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartInstanceOnboardingJobResponse) -> dict:
-    out: dict = {}
-    if "connect_instance_onboarding_job_status" in value:
-        import capo_connectcampaignsv2.types.instance_onboarding_job_status
-
-        out["connectInstanceOnboardingJobStatus"] = (
-            capo_connectcampaignsv2.types.instance_onboarding_job_status.serialize_json(
-                value["connect_instance_onboarding_job_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartInstanceOnboardingJobResponse:
     out: StartInstanceOnboardingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectInstanceOnboardingJobStatus") is not None:

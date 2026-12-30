@@ -41,50 +41,6 @@ class SessionLogger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionLogger) -> dict:
-    out: dict = {}
-    out["sessionLoggerArn"] = value["session_logger_arn"]
-    if "event_filter" in value:
-        import capo_workspaces_web.types.event_filter
-
-        out["eventFilter"] = capo_workspaces_web.types.event_filter.serialize_json(
-            value["event_filter"]
-        )
-    if "log_configuration" in value:
-        import capo_workspaces_web.types.log_configuration
-
-        out["logConfiguration"] = (
-            capo_workspaces_web.types.log_configuration.serialize_json(
-                value["log_configuration"]
-            )
-        )
-    if "customer_managed_key" in value:
-        out["customerManagedKey"] = value["customer_managed_key"]
-    if "additional_encryption_context" in value:
-        import capo_workspaces_web.types.encryption_context_map
-
-        out["additionalEncryptionContext"] = (
-            capo_workspaces_web.types.encryption_context_map.serialize_json(
-                value["additional_encryption_context"]
-            )
-        )
-    if "associated_portal_arns" in value:
-        import capo_workspaces_web.types.arn_list
-
-        out["associatedPortalArns"] = capo_workspaces_web.types.arn_list.serialize_json(
-            value["associated_portal_arns"]
-        )
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "creation_date" in value:
-        import capo_workspaces_web.types.timestamp
-
-        out["creationDate"] = capo_workspaces_web.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionLogger:
     out: SessionLogger = {}  # type: ignore[typeddict-item]
     if data.get("sessionLoggerArn") is not None:

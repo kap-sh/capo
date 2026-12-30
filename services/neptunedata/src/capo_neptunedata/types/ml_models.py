@@ -11,15 +11,6 @@ MlModels: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MlModels) -> list:
-    import capo_neptunedata.types.ml_config_definition
-
-    out: list = []
-    for item in value:
-        out.append(capo_neptunedata.types.ml_config_definition.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MlModels:
     import capo_neptunedata.types.ml_config_definition
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ssm_incidents.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ssm_incidents.types.actions_list
     import capo_ssm_incidents.types.chat_channel
@@ -81,56 +79,5 @@ def serialize_json(value: CreateResponsePlanInput) -> dict:
 
         out["integrations"] = capo_ssm_incidents.types.integrations.serialize_json(
             value["integrations"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateResponsePlanInput:
-    out: CreateResponsePlanInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("incidentTemplate") is not None:
-        import capo_ssm_incidents.types.incident_template
-
-        out["incident_template"] = (
-            capo_ssm_incidents.types.incident_template.deserialize_json(
-                data["incidentTemplate"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateResponsePlanInput.incident_template required")
-    if data.get("chatChannel") is not None:
-        import capo_ssm_incidents.types.chat_channel
-
-        out["chat_channel"] = capo_ssm_incidents.types.chat_channel.deserialize_json(
-            data["chatChannel"]
-        )
-    if data.get("engagements") is not None:
-        import capo_ssm_incidents.types.engagement_set
-
-        out["engagements"] = capo_ssm_incidents.types.engagement_set.deserialize_json(
-            data["engagements"]
-        )
-    if data.get("actions") is not None:
-        import capo_ssm_incidents.types.actions_list
-
-        out["actions"] = capo_ssm_incidents.types.actions_list.deserialize_json(
-            data["actions"]
-        )
-    if data.get("tags") is not None:
-        import capo_ssm_incidents.types.tag_map
-
-        out["tags"] = capo_ssm_incidents.types.tag_map.deserialize_json(data["tags"])
-    if data.get("integrations") is not None:
-        import capo_ssm_incidents.types.integrations
-
-        out["integrations"] = capo_ssm_incidents.types.integrations.deserialize_json(
-            data["integrations"]
         )
     return out

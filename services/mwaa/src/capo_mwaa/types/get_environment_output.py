@@ -14,17 +14,6 @@ class GetEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnvironmentOutput) -> dict:
-    out: dict = {}
-    if "environment" in value:
-        import capo_mwaa.types.environment
-
-        out["Environment"] = capo_mwaa.types.environment.serialize_json(
-            value["environment"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEnvironmentOutput:
     out: GetEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Environment") is not None:

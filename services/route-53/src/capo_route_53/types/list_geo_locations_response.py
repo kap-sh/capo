@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.geo_location_continent_code
@@ -38,25 +38,6 @@ class ListGeoLocationsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListGeoLocationsResponse, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.geo_location_details_list
-
-    capo_route_53.types.geo_location_details_list.serialize_xml(
-        value["geo_location_details_list"], el, "GeoLocationDetailsList"
-    )
-    SubElement(el, "IsTruncated").text = (
-        "true" if value.get("is_truncated", False) else "false"
-    )
-    if "next_continent_code" in value:
-        SubElement(el, "NextContinentCode").text = str(value["next_continent_code"])
-    if "next_country_code" in value:
-        SubElement(el, "NextCountryCode").text = str(value["next_country_code"])
-    if "next_subdivision_code" in value:
-        SubElement(el, "NextSubdivisionCode").text = str(value["next_subdivision_code"])
-    SubElement(el, "MaxItems").text = str(value["max_items"])
-
-
 def deserialize_xml(el: Element) -> ListGeoLocationsResponse:
     out: ListGeoLocationsResponse = {}  # type: ignore[typeddict-item]
     child_geo_location_details_list = el.find("GeoLocationDetailsList")

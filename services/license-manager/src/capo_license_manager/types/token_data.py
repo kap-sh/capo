@@ -33,35 +33,6 @@ class TokenData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TokenData) -> dict:
-    out: dict = {}
-    if "token_id" in value:
-        out["TokenId"] = value["token_id"]
-    if "token_type" in value:
-        out["TokenType"] = value["token_type"]
-    if "license_arn" in value:
-        out["LicenseArn"] = value["license_arn"]
-    if "expiration_time" in value:
-        out["ExpirationTime"] = value["expiration_time"]
-    if "token_properties" in value:
-        import capo_license_manager.types.max_size3_string_list
-
-        out["TokenProperties"] = (
-            capo_license_manager.types.max_size3_string_list.serialize_aws_json_1_1(
-                value["token_properties"]
-            )
-        )
-    if "role_arns" in value:
-        import capo_license_manager.types.arn_list
-
-        out["RoleArns"] = capo_license_manager.types.arn_list.serialize_aws_json_1_1(
-            value["role_arns"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TokenData:
     out: TokenData = {}  # type: ignore[typeddict-item]
     if data.get("TokenId") is not None:

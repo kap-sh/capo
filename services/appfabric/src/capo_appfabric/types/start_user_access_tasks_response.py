@@ -16,19 +16,6 @@ class StartUserAccessTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartUserAccessTasksResponse) -> dict:
-    out: dict = {}
-    if "user_access_tasks_list" in value:
-        import capo_appfabric.types.user_access_tasks_list
-
-        out["userAccessTasksList"] = (
-            capo_appfabric.types.user_access_tasks_list.serialize_json(
-                value["user_access_tasks_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartUserAccessTasksResponse:
     out: StartUserAccessTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("userAccessTasksList") is not None:

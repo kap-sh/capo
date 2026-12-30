@@ -21,21 +21,6 @@ class ListUserSessionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUserSessionsResponse) -> dict:
-    out: dict = {}
-    if "sessions" in value:
-        import capo_cognito_identity_provider.types.sessions_list_type
-
-        out["Sessions"] = (
-            capo_cognito_identity_provider.types.sessions_list_type.serialize_aws_json_1_1(
-                value["sessions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListUserSessionsResponse:
     out: ListUserSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Sessions") is not None:

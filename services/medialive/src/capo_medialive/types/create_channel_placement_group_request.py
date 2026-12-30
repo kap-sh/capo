@@ -41,26 +41,3 @@ def serialize_json(value: CreateChannelPlacementGroupRequest) -> dict:
 
         out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateChannelPlacementGroupRequest:
-    out: CreateChannelPlacementGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    else:
-        out["cluster_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("nodes") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["nodes"] = capo_medialive.types.__list_of__string.deserialize_json(
-            data["nodes"]
-        )
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    if data.get("tags") is not None:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
-    return out

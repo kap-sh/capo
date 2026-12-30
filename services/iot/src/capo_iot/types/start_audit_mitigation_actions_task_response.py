@@ -16,13 +16,6 @@ class StartAuditMitigationActionsTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAuditMitigationActionsTaskResponse) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartAuditMitigationActionsTaskResponse:
     out: StartAuditMitigationActionsTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

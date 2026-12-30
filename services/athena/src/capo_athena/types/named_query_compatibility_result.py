@@ -30,29 +30,6 @@ class NamedQueryCompatibilityResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedQueryCompatibilityResult) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "target_query" in value:
-        out["TargetQuery"] = value["target_query"]
-    if "status" in value:
-        import capo_athena.types.compatibility_status
-
-        out["Status"] = capo_athena.types.compatibility_status.serialize_json(
-            value["status"]
-        )
-    if "confidence" in value:
-        import capo_athena.types.compatibility_confidence
-
-        out["Confidence"] = capo_athena.types.compatibility_confidence.serialize_json(
-            value["confidence"]
-        )
-    if "result_summary" in value:
-        out["ResultSummary"] = value["result_summary"]
-    return out
-
-
 def deserialize_json(data: dict) -> NamedQueryCompatibilityResult:
     out: NamedQueryCompatibilityResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

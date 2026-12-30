@@ -17,15 +17,6 @@ class EventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventInput) -> dict:
-    out: dict = {}
-    if "payload" in value:
-        out["Payload"] = value["payload"]
-    if "truncated" in value:
-        out["Truncated"] = value["truncated"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventInput:
     out: EventInput = {}  # type: ignore[typeddict-item]
     if data.get("Payload") is not None:

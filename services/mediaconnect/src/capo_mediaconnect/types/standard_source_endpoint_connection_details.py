@@ -29,39 +29,6 @@ class StandardSourceEndpointConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardSourceEndpointConnectionDetails) -> dict:
-    out: dict = {}
-    if "destination_ip_address" in value:
-        out["destinationIpAddress"] = value["destination_ip_address"]
-    if "destination_ingest_port" in value:
-        out["destinationIngestPort"] = value["destination_ingest_port"]
-    if "destination_decryption_type" in value:
-        import capo_mediaconnect.types.endpoint_encryption_type
-
-        out["destinationDecryptionType"] = (
-            capo_mediaconnect.types.endpoint_encryption_type.serialize_json(
-                value["destination_decryption_type"]
-            )
-        )
-    if "destination_decryption_configuration" in value:
-        import capo_mediaconnect.types.endpoint_encryption_configuration
-
-        out["destinationDecryptionConfiguration"] = (
-            capo_mediaconnect.types.endpoint_encryption_configuration.serialize_json(
-                value["destination_decryption_configuration"]
-            )
-        )
-    if "destination_endpoint_type" in value:
-        import capo_mediaconnect.types.destination_endpoint_type
-
-        out["destinationEndpointType"] = (
-            capo_mediaconnect.types.destination_endpoint_type.serialize_json(
-                value["destination_endpoint_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StandardSourceEndpointConnectionDetails:
     out: StandardSourceEndpointConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("destinationIpAddress") is not None:

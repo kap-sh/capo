@@ -20,28 +20,6 @@ class HsmStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: HsmStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "hsm_client_certificate_identifier" in value:
-        pairs.append(
-            (
-                f"{key_prefix}HsmClientCertificateIdentifier",
-                str(value["hsm_client_certificate_identifier"]),
-            )
-        )
-    if "hsm_configuration_identifier" in value:
-        pairs.append(
-            (
-                f"{key_prefix}HsmConfigurationIdentifier",
-                str(value["hsm_configuration_identifier"]),
-            )
-        )
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_query(el: Element) -> HsmStatus:
     out: HsmStatus = {}  # type: ignore[typeddict-item]
     child_hsm_client_certificate_identifier = el.find("HsmClientCertificateIdentifier")

@@ -17,12 +17,3 @@ class GetIdentityProviderConfigRequest(TypedDict, closed=True):
 def serialize_json(value: GetIdentityProviderConfigRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIdentityProviderConfigRequest:
-    out: GetIdentityProviderConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    else:
-        out["app_name"] = ""
-    return out

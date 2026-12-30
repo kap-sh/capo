@@ -16,19 +16,6 @@ class FeatureConfigurations(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FeatureConfigurations) -> dict:
-    out: dict = {}
-    if "invoice_configuration" in value:
-        import capo_invoicing.types.invoice_configuration
-
-        out["InvoiceConfiguration"] = (
-            capo_invoicing.types.invoice_configuration.serialize_aws_json_1_0(
-                value["invoice_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FeatureConfigurations:
     out: FeatureConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceConfiguration") is not None:

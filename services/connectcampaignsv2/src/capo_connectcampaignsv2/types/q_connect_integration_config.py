@@ -17,12 +17,3 @@ def serialize_json(value: QConnectIntegrationConfig) -> dict:
     out: dict = {}
     out["knowledgeBaseArn"] = value["knowledge_base_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> QConnectIntegrationConfig:
-    out: QConnectIntegrationConfig = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseArn") is not None:
-        out["knowledge_base_arn"] = data["knowledgeBaseArn"]
-    else:
-        out["knowledge_base_arn"] = ""
-    return out

@@ -40,55 +40,6 @@ class MetricMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "preferred_stat" in value:
-        out["preferredStat"] = value["preferred_stat"]
-    if "metric_type" in value:
-        out["metricType"] = value["metric_type"]
-    if "attributes" in value:
-        import capo_cloudwatchomni.types.metadata_attribute_map
-
-        out["attributes"] = (
-            capo_cloudwatchomni.types.metadata_attribute_map.serialize_cbor(
-                value["attributes"]
-            )
-        )
-    if "semantics" in value:
-        import capo_cloudwatchomni.types.metric_semantics
-
-        out["semantics"] = capo_cloudwatchomni.types.metric_semantics.serialize_cbor(
-            value["semantics"]
-        )
-    if "aggregation_temporality" in value:
-        import capo_cloudwatchomni.types.metric_aggregation_temporality
-
-        out["aggregationTemporality"] = (
-            capo_cloudwatchomni.types.metric_aggregation_temporality.serialize_cbor(
-                value["aggregation_temporality"]
-            )
-        )
-    if "monotonicity" in value:
-        import capo_cloudwatchomni.types.metric_monotonicity
-
-        out["monotonicity"] = (
-            capo_cloudwatchomni.types.metric_monotonicity.serialize_cbor(
-                value["monotonicity"]
-            )
-        )
-    if "operations" in value:
-        import capo_cloudwatchomni.types.metric_operation_list
-
-        out["operations"] = (
-            capo_cloudwatchomni.types.metric_operation_list.serialize_cbor(
-                value["operations"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> MetricMetadata:
     out: MetricMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

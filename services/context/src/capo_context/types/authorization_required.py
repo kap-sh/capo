@@ -19,14 +19,6 @@ class AuthorizationRequired(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AuthorizationRequired) -> dict:
-    out: dict = {}
-    out["authorizationUrl"] = value["authorization_url"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AuthorizationRequired:
     out: AuthorizationRequired = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:

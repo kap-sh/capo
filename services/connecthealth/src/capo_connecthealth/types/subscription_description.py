@@ -33,43 +33,6 @@ class SubscriptionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionDescription) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["subscriptionId"] = value["subscription_id"]
-    out["arn"] = value["arn"]
-    import capo_connecthealth.types.subscription_status
-
-    out["status"] = capo_connecthealth.types.subscription_status.serialize_json(
-        value["status"]
-    )
-    import capo_connecthealth.types._prelude.timestamp
-
-    out["createdAt"] = capo_connecthealth.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_connecthealth.types._prelude.timestamp
-
-    out["lastUpdatedAt"] = capo_connecthealth.types._prelude.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    if "activated_at" in value:
-        import capo_connecthealth.types._prelude.timestamp
-
-        out["activatedAt"] = capo_connecthealth.types._prelude.timestamp.serialize_json(
-            value["activated_at"]
-        )
-    if "deactivated_at" in value:
-        import capo_connecthealth.types._prelude.timestamp
-
-        out["deactivatedAt"] = (
-            capo_connecthealth.types._prelude.timestamp.serialize_json(
-                value["deactivated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubscriptionDescription:
     out: SubscriptionDescription = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

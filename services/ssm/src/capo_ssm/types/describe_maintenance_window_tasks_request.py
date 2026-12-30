@@ -43,24 +43,3 @@ def serialize_aws_json_1_1(value: DescribeMaintenanceWindowTasksRequest) -> dict
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowTasksRequest:
-    out: DescribeMaintenanceWindowTasksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WindowId") is not None:
-        out["window_id"] = data["WindowId"]
-    else:
-        out["window_id"] = ""
-    if data.get("Filters") is not None:
-        import capo_ssm.types.maintenance_window_filter_list
-
-        out["filters"] = (
-            capo_ssm.types.maintenance_window_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

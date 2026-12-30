@@ -20,15 +20,6 @@ class UnsupportedInventoryItemContextException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnsupportedInventoryItemContextException_) -> dict:
-    out: dict = {}
-    if "type_name" in value:
-        out["TypeName"] = value["type_name"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnsupportedInventoryItemContextException_:
     out: UnsupportedInventoryItemContextException_ = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:

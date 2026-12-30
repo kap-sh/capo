@@ -27,17 +27,6 @@ def serialize_json(value: DICOMStudyDateAndTime) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DICOMStudyDateAndTime:
-    out: DICOMStudyDateAndTime = {}  # type: ignore[typeddict-item]
-    if data.get("DICOMStudyDate") is not None:
-        out["dicom_study_date"] = data["DICOMStudyDate"]
-    else:
-        out["dicom_study_date"] = ""
-    if data.get("DICOMStudyTime") is not None:
-        out["dicom_study_time"] = data["DICOMStudyTime"]
-    return out
-
-
 def redact_sensitive(value: DICOMStudyDateAndTime) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dicom_study_date" in value:

@@ -14,19 +14,6 @@ class Remediation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Remediation) -> dict:
-    out: dict = {}
-    if "recommendation" in value:
-        import capo_ecr_public.types.recommendation
-
-        out["recommendation"] = (
-            capo_ecr_public.types.recommendation.serialize_aws_json_1_1(
-                value["recommendation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Remediation:
     out: Remediation = {}  # type: ignore[typeddict-item]
     if data.get("recommendation") is not None:

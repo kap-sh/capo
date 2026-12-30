@@ -37,39 +37,6 @@ class GetIntegrationResponseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntegrationResponseResponse) -> dict:
-    out: dict = {}
-    if "content_handling_strategy" in value:
-        import capo_apigatewayv2.types.content_handling_strategy
-
-        out["contentHandlingStrategy"] = (
-            capo_apigatewayv2.types.content_handling_strategy.serialize_json(
-                value["content_handling_strategy"]
-            )
-        )
-    if "integration_response_id" in value:
-        out["integrationResponseId"] = value["integration_response_id"]
-    if "integration_response_key" in value:
-        out["integrationResponseKey"] = value["integration_response_key"]
-    if "response_parameters" in value:
-        import capo_apigatewayv2.types.integration_parameters
-
-        out["responseParameters"] = (
-            capo_apigatewayv2.types.integration_parameters.serialize_json(
-                value["response_parameters"]
-            )
-        )
-    if "response_templates" in value:
-        import capo_apigatewayv2.types.template_map
-
-        out["responseTemplates"] = capo_apigatewayv2.types.template_map.serialize_json(
-            value["response_templates"]
-        )
-    if "template_selection_expression" in value:
-        out["templateSelectionExpression"] = value["template_selection_expression"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetIntegrationResponseResponse:
     out: GetIntegrationResponseResponse = {}  # type: ignore[typeddict-item]
     if data.get("contentHandlingStrategy") is not None:

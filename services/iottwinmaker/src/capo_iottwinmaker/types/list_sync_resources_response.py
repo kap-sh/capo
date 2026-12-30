@@ -19,21 +19,6 @@ class ListSyncResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSyncResourcesResponse) -> dict:
-    out: dict = {}
-    if "sync_resources" in value:
-        import capo_iottwinmaker.types.sync_resource_summaries
-
-        out["syncResources"] = (
-            capo_iottwinmaker.types.sync_resource_summaries.serialize_json(
-                value["sync_resources"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSyncResourcesResponse:
     out: ListSyncResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("syncResources") is not None:

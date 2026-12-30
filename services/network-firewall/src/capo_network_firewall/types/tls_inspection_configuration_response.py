@@ -59,64 +59,6 @@ class TLSInspectionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TLSInspectionConfigurationResponse) -> dict:
-    out: dict = {}
-    out["TLSInspectionConfigurationArn"] = value["tls_inspection_configuration_arn"]
-    out["TLSInspectionConfigurationName"] = value["tls_inspection_configuration_name"]
-    out["TLSInspectionConfigurationId"] = value["tls_inspection_configuration_id"]
-    if "tls_inspection_configuration_status" in value:
-        import capo_network_firewall.types.resource_status
-
-        out["TLSInspectionConfigurationStatus"] = (
-            capo_network_firewall.types.resource_status.serialize_aws_json_1_0(
-                value["tls_inspection_configuration_status"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_network_firewall.types.tag_list
-
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    if "last_modified_time" in value:
-        import capo_network_firewall.types.last_update_time
-
-        out["LastModifiedTime"] = (
-            capo_network_firewall.types.last_update_time.serialize_aws_json_1_0(
-                value["last_modified_time"]
-            )
-        )
-    if "number_of_associations" in value:
-        out["NumberOfAssociations"] = value["number_of_associations"]
-    if "encryption_configuration" in value:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
-                value["encryption_configuration"]
-            )
-        )
-    if "certificates" in value:
-        import capo_network_firewall.types.certificates
-
-        out["Certificates"] = (
-            capo_network_firewall.types.certificates.serialize_aws_json_1_0(
-                value["certificates"]
-            )
-        )
-    if "certificate_authority" in value:
-        import capo_network_firewall.types.tls_certificate_data
-
-        out["CertificateAuthority"] = (
-            capo_network_firewall.types.tls_certificate_data.serialize_aws_json_1_0(
-                value["certificate_authority"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
     out: TLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TLSInspectionConfigurationArn") is not None:
@@ -187,60 +129,6 @@ def deserialize_aws_json_1_0(data: dict) -> TLSInspectionConfigurationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TLSInspectionConfigurationResponse) -> dict:
-    out: dict = {}
-    out["TLSInspectionConfigurationArn"] = value["tls_inspection_configuration_arn"]
-    out["TLSInspectionConfigurationName"] = value["tls_inspection_configuration_name"]
-    out["TLSInspectionConfigurationId"] = value["tls_inspection_configuration_id"]
-    if "tls_inspection_configuration_status" in value:
-        import capo_network_firewall.types.resource_status
-
-        out["TLSInspectionConfigurationStatus"] = (
-            capo_network_firewall.types.resource_status.serialize_cbor(
-                value["tls_inspection_configuration_status"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_network_firewall.types.tag_list
-
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
-    if "last_modified_time" in value:
-        import capo_network_firewall.types.last_update_time
-
-        out["LastModifiedTime"] = (
-            capo_network_firewall.types.last_update_time.serialize_cbor(
-                value["last_modified_time"]
-            )
-        )
-    if "number_of_associations" in value:
-        out["NumberOfAssociations"] = value["number_of_associations"]
-    if "encryption_configuration" in value:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
-                value["encryption_configuration"]
-            )
-        )
-    if "certificates" in value:
-        import capo_network_firewall.types.certificates
-
-        out["Certificates"] = capo_network_firewall.types.certificates.serialize_cbor(
-            value["certificates"]
-        )
-    if "certificate_authority" in value:
-        import capo_network_firewall.types.tls_certificate_data
-
-        out["CertificateAuthority"] = (
-            capo_network_firewall.types.tls_certificate_data.serialize_cbor(
-                value["certificate_authority"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TLSInspectionConfigurationResponse:
     out: TLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TLSInspectionConfigurationArn") is not None:

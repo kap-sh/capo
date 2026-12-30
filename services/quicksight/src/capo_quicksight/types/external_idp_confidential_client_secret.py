@@ -32,33 +32,6 @@ class ExternalIdpConfidentialClientSecret(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalIdpConfidentialClientSecret) -> dict:
-    out: dict = {}
-    out["ClientSecretId"] = value["client_secret_id"]
-    if "regional_secret_manager_arns" in value:
-        import capo_quicksight.types.regional_secret_manager_arn_map
-
-        out["RegionalSecretManagerArns"] = (
-            capo_quicksight.types.regional_secret_manager_arn_map.serialize_json(
-                value["regional_secret_manager_arns"]
-            )
-        )
-    import capo_quicksight.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExternalIdpConfidentialClientSecret:
     out: ExternalIdpConfidentialClientSecret = {}  # type: ignore[typeddict-item]
     if data.get("ClientSecretId") is not None:

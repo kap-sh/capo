@@ -19,17 +19,6 @@ class UsageTotal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageTotal) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "usage" in value:
-        import capo_inspector2.types.usage_list
-
-        out["usage"] = capo_inspector2.types.usage_list.serialize_json(value["usage"])
-    return out
-
-
 def deserialize_json(data: dict) -> UsageTotal:
     out: UsageTotal = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

@@ -28,19 +28,6 @@ class NetworkResourceUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkResourceUtilization) -> dict:
-    out: dict = {}
-    if "network_in_bytes_per_second" in value:
-        out["NetworkInBytesPerSecond"] = value["network_in_bytes_per_second"]
-    if "network_out_bytes_per_second" in value:
-        out["NetworkOutBytesPerSecond"] = value["network_out_bytes_per_second"]
-    if "network_packets_in_per_second" in value:
-        out["NetworkPacketsInPerSecond"] = value["network_packets_in_per_second"]
-    if "network_packets_out_per_second" in value:
-        out["NetworkPacketsOutPerSecond"] = value["network_packets_out_per_second"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NetworkResourceUtilization:
     out: NetworkResourceUtilization = {}  # type: ignore[typeddict-item]
     if data.get("NetworkInBytesPerSecond") is not None:

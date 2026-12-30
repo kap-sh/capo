@@ -55,62 +55,6 @@ class Control(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Control) -> dict:
-    out: dict = {}
-    import capo_assurance.types.control_type
-
-    out["type"] = capo_assurance.types.control_type.serialize_cbor(value["type"])
-    if "framework" in value:
-        out["framework"] = value["framework"]
-    if "control_id" in value:
-        out["controlId"] = value["control_id"]
-    if "framework_version" in value:
-        out["frameworkVersion"] = value["framework_version"]
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "requirements" in value:
-        import capo_assurance.types.requirement_list
-
-        out["requirements"] = capo_assurance.types.requirement_list.serialize_cbor(
-            value["requirements"]
-        )
-    if "control_intents" in value:
-        import capo_assurance.types.control_intent_list
-
-        out["controlIntents"] = capo_assurance.types.control_intent_list.serialize_cbor(
-            value["control_intents"]
-        )
-    if "workflow_type" in value:
-        import capo_assurance.types.workflow_type
-
-        out["workflowType"] = capo_assurance.types.workflow_type.serialize_cbor(
-            value["workflow_type"]
-        )
-    if "status" in value:
-        import capo_assurance.types.release_status
-
-        out["status"] = capo_assurance.types.release_status.serialize_cbor(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Control:
     out: Control = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

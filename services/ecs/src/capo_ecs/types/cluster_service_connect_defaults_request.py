@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ClusterServiceConnectDefaultsRequest) -> dict:
     out: dict = {}
     out["namespace"] = value["namespace"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ClusterServiceConnectDefaultsRequest:
-    out: ClusterServiceConnectDefaultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    else:
-        out["namespace"] = ""
-    return out

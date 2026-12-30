@@ -22,18 +22,3 @@ def serialize_json(value: CreateMssManifests) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> CreateMssManifests:
-    import capo_mediapackagev2.types.create_mss_manifest_configuration
-
-    out: CreateMssManifests = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_mediapackagev2.types.create_mss_manifest_configuration.deserialize_json(
-                item
-            )
-        )
-    return out

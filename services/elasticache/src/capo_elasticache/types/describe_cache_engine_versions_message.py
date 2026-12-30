@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean
     import capo_elasticache.types.integer_optional
@@ -51,28 +49,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}DefaultOnly", "true" if value["default_only"] else "false")
         )
-
-
-def deserialize_query(el: Element) -> DescribeCacheEngineVersionsMessage:
-    out: DescribeCacheEngineVersionsMessage = {}  # type: ignore[typeddict-item]
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_engine_version = el.find("EngineVersion")
-    if child_engine_version is not None:
-        out["engine_version"] = str(child_engine_version.text or "")
-    child_cache_parameter_group_family = el.find("CacheParameterGroupFamily")
-    if child_cache_parameter_group_family is not None:
-        out["cache_parameter_group_family"] = str(
-            child_cache_parameter_group_family.text or ""
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_default_only = el.find("DefaultOnly")
-    if child_default_only is not None:
-        out["default_only"] = (child_default_only.text or "").lower() == "true"
-    return out

@@ -54,63 +54,6 @@ class PullRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PullRequest) -> dict:
-    out: dict = {}
-    if "pull_request_id" in value:
-        out["pullRequestId"] = value["pull_request_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "last_activity_date" in value:
-        import capo_codecommit.types.last_modified_date
-
-        out["lastActivityDate"] = (
-            capo_codecommit.types.last_modified_date.serialize_aws_json_1_1(
-                value["last_activity_date"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_codecommit.types.creation_date
-
-        out["creationDate"] = (
-            capo_codecommit.types.creation_date.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "pull_request_status" in value:
-        import capo_codecommit.types.pull_request_status_enum
-
-        out["pullRequestStatus"] = (
-            capo_codecommit.types.pull_request_status_enum.serialize_aws_json_1_1(
-                value["pull_request_status"]
-            )
-        )
-    if "author_arn" in value:
-        out["authorArn"] = value["author_arn"]
-    if "pull_request_targets" in value:
-        import capo_codecommit.types.pull_request_target_list
-
-        out["pullRequestTargets"] = (
-            capo_codecommit.types.pull_request_target_list.serialize_aws_json_1_1(
-                value["pull_request_targets"]
-            )
-        )
-    if "client_request_token" in value:
-        out["clientRequestToken"] = value["client_request_token"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "approval_rules" in value:
-        import capo_codecommit.types.approval_rules_list
-
-        out["approvalRules"] = (
-            capo_codecommit.types.approval_rules_list.serialize_aws_json_1_1(
-                value["approval_rules"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PullRequest:
     out: PullRequest = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestId") is not None:

@@ -16,14 +16,3 @@ def serialize_json(value: GroupFilterList) -> list:
     for item in value:
         out.append(capo_resource_groups.types.group_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> GroupFilterList:
-    import capo_resource_groups.types.group_filter
-
-    out: GroupFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_resource_groups.types.group_filter.deserialize_json(item))
-    return out

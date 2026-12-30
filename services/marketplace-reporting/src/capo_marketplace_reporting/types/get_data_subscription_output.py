@@ -37,54 +37,6 @@ class GetDataSubscriptionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataSubscriptionOutput) -> dict:
-    out: dict = {}
-    out["dataSubscriptionIdentifier"] = value["data_subscription_identifier"]
-    out["datasetIdentifier"] = value["dataset_identifier"]
-    import capo_marketplace_reporting.types.delivery_method
-
-    out["deliveryMethod"] = (
-        capo_marketplace_reporting.types.delivery_method.serialize_json(
-            value["delivery_method"]
-        )
-    )
-    out["s3Arn"] = value["s3_arn"]
-    out["kmsKeyArn"] = value["kms_key_arn"]
-    import capo_marketplace_reporting.types._prelude.timestamp
-
-    out["createTimestamp"] = (
-        capo_marketplace_reporting.types._prelude.timestamp.serialize_json(
-            value["create_timestamp"]
-        )
-    )
-    if "delivery_completeness" in value:
-        import capo_marketplace_reporting.types._prelude.timestamp
-
-        out["deliveryCompleteness"] = (
-            capo_marketplace_reporting.types._prelude.timestamp.serialize_json(
-                value["delivery_completeness"]
-            )
-        )
-    import capo_marketplace_reporting.types.delivery_status
-
-    out["deliveryStatus"] = (
-        capo_marketplace_reporting.types.delivery_status.serialize_json(
-            value["delivery_status"]
-        )
-    )
-    if "delivery_status_message" in value:
-        out["deliveryStatusMessage"] = value["delivery_status_message"]
-    if "delete_timestamp" in value:
-        import capo_marketplace_reporting.types._prelude.timestamp
-
-        out["deleteTimestamp"] = (
-            capo_marketplace_reporting.types._prelude.timestamp.serialize_json(
-                value["delete_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataSubscriptionOutput:
     out: GetDataSubscriptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("dataSubscriptionIdentifier") is not None:

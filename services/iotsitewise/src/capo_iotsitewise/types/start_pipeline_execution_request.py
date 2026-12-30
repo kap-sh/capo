@@ -73,47 +73,6 @@ def serialize_json(value: StartPipelineExecutionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartPipelineExecutionRequest:
-    out: StartPipelineExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("pipelineName") is not None:
-        out["pipeline_name"] = data["pipelineName"]
-    else:
-        out["pipeline_name"] = ""
-    if data.get("executionEnvironmentVariableOverrides") is not None:
-        import capo_iotsitewise.types.execution_environment_variables
-
-        out["execution_environment_variable_overrides"] = (
-            capo_iotsitewise.types.execution_environment_variables.deserialize_json(
-                data["executionEnvironmentVariableOverrides"]
-            )
-        )
-    if data.get("executionMountOverrides") is not None:
-        import capo_iotsitewise.types.mount_overrides
-
-        out["execution_mount_overrides"] = (
-            capo_iotsitewise.types.mount_overrides.deserialize_json(
-                data["executionMountOverrides"]
-            )
-        )
-    if data.get("executionPriority") is not None:
-        out["execution_priority"] = data["executionPriority"]
-    if data.get("executionArtifactsPersistenceConfigurationOverrides") is not None:
-        import capo_iotsitewise.types.artifacts_persistence_configuration
-
-        out["execution_artifacts_persistence_configuration_overrides"] = (
-            capo_iotsitewise.types.artifacts_persistence_configuration.deserialize_json(
-                data["executionArtifactsPersistenceConfigurationOverrides"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: StartPipelineExecutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "execution_environment_variable_overrides" in value:

@@ -20,27 +20,6 @@ class RunConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunConfigurationDescription) -> dict:
-    out: dict = {}
-    if "application_restore_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.application_restore_configuration
-
-        out["ApplicationRestoreConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.application_restore_configuration.serialize_aws_json_1_1(
-                value["application_restore_configuration_description"]
-            )
-        )
-    if "flink_run_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.flink_run_configuration
-
-        out["FlinkRunConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.flink_run_configuration.serialize_aws_json_1_1(
-                value["flink_run_configuration_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RunConfigurationDescription:
     out: RunConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationRestoreConfigurationDescription") is not None:

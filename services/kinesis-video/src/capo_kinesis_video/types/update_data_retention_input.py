@@ -42,35 +42,3 @@ def serialize_json(value: UpdateDataRetentionInput) -> dict:
     )
     out["DataRetentionChangeInHours"] = value["data_retention_change_in_hours"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDataRetentionInput:
-    out: UpdateDataRetentionInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("CurrentVersion") is not None:
-        out["current_version"] = data["CurrentVersion"]
-    else:
-        out["current_version"] = ""
-    if data.get("Operation") is not None:
-        import capo_kinesis_video.types.update_data_retention_operation
-
-        out["operation"] = (
-            capo_kinesis_video.types.update_data_retention_operation.deserialize_json(
-                data["Operation"]
-            )
-        )
-    else:
-        import typing
-
-        out["operation"] = typing.cast(
-            "capo_kinesis_video.types.update_data_retention_operation.UpdateDataRetentionOperation",
-            "",
-        )
-    if data.get("DataRetentionChangeInHours") is not None:
-        out["data_retention_change_in_hours"] = data["DataRetentionChangeInHours"]
-    else:
-        out["data_retention_change_in_hours"] = 0
-    return out

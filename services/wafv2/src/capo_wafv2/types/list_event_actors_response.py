@@ -17,20 +17,6 @@ class ListEventActorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEventActorsResponse) -> dict:
-    out: dict = {}
-    import capo_wafv2.types.event_actor_summary_list
-
-    out["EventActors"] = (
-        capo_wafv2.types.event_actor_summary_list.serialize_aws_json_1_1(
-            value["event_actors"]
-        )
-    )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEventActorsResponse:
     out: ListEventActorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventActors") is not None:

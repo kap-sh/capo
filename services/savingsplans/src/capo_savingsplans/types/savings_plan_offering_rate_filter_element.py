@@ -36,22 +36,3 @@ def serialize_json(value: SavingsPlanOfferingRateFilterElement) -> dict:
             value["values"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SavingsPlanOfferingRateFilterElement:
-    out: SavingsPlanOfferingRateFilterElement = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_savingsplans.types.savings_plan_rate_filter_attribute
-
-        out["name"] = (
-            capo_savingsplans.types.savings_plan_rate_filter_attribute.deserialize_json(
-                data["name"]
-            )
-        )
-    if data.get("values") is not None:
-        import capo_savingsplans.types.filter_values_list
-
-        out["values"] = capo_savingsplans.types.filter_values_list.deserialize_json(
-            data["values"]
-        )
-    return out

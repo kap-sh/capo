@@ -19,19 +19,6 @@ class AccountAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountAggregation) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "severity_counts" in value:
-        import capo_imagebuilder.types.severity_counts
-
-        out["severityCounts"] = capo_imagebuilder.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountAggregation:
     out: AccountAggregation = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

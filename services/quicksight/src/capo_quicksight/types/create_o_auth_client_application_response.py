@@ -28,23 +28,6 @@ class CreateOAuthClientApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOAuthClientApplicationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "o_auth_client_application_id" in value:
-        out["OAuthClientApplicationId"] = value["o_auth_client_application_id"]
-    if "creation_status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["CreationStatus"] = capo_quicksight.types.resource_status.serialize_json(
-            value["creation_status"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateOAuthClientApplicationResponse:
     out: CreateOAuthClientApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

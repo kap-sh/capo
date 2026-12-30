@@ -29,36 +29,6 @@ class WorkerSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerSetting) -> dict:
-    out: dict = {}
-    if "capacity" in value:
-        import capo_kafkaconnect.types.capacity_description
-
-        out["capacity"] = capo_kafkaconnect.types.capacity_description.serialize_json(
-            value["capacity"]
-        )
-    if "plugins" in value:
-        import capo_kafkaconnect.types.__list_of_plugin_description
-
-        out["plugins"] = (
-            capo_kafkaconnect.types.__list_of_plugin_description.serialize_json(
-                value["plugins"]
-            )
-        )
-    if "worker_configuration" in value:
-        import capo_kafkaconnect.types.worker_configuration_description
-
-        out["workerConfiguration"] = (
-            capo_kafkaconnect.types.worker_configuration_description.serialize_json(
-                value["worker_configuration"]
-            )
-        )
-    out["useDefaultWorkerConfiguration"] = value.get(
-        "use_default_worker_configuration", False
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkerSetting:
     out: WorkerSetting = {}  # type: ignore[typeddict-item]
     if data.get("capacity") is not None:

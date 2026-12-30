@@ -30,47 +30,6 @@ class CreatePackagingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackagingConfigurationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "cmaf_package" in value:
-        import capo_mediapackage_vod.types.cmaf_package
-
-        out["cmafPackage"] = capo_mediapackage_vod.types.cmaf_package.serialize_json(
-            value["cmaf_package"]
-        )
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "dash_package" in value:
-        import capo_mediapackage_vod.types.dash_package
-
-        out["dashPackage"] = capo_mediapackage_vod.types.dash_package.serialize_json(
-            value["dash_package"]
-        )
-    if "hls_package" in value:
-        import capo_mediapackage_vod.types.hls_package
-
-        out["hlsPackage"] = capo_mediapackage_vod.types.hls_package.serialize_json(
-            value["hls_package"]
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "mss_package" in value:
-        import capo_mediapackage_vod.types.mss_package
-
-        out["mssPackage"] = capo_mediapackage_vod.types.mss_package.serialize_json(
-            value["mss_package"]
-        )
-    if "packaging_group_id" in value:
-        out["packagingGroupId"] = value["packaging_group_id"]
-    if "tags" in value:
-        import capo_mediapackage_vod.types.tags
-
-        out["tags"] = capo_mediapackage_vod.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePackagingConfigurationResponse:
     out: CreatePackagingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

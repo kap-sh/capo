@@ -19,15 +19,6 @@ class Rationale(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rationale) -> dict:
-    out: dict = {}
-    if "trace_id" in value:
-        out["traceId"] = value["trace_id"]
-    if "text" in value:
-        out["text"] = value["text"]
-    return out
-
-
 def deserialize_json(data: dict) -> Rationale:
     out: Rationale = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:

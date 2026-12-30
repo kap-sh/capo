@@ -60,63 +60,6 @@ class StorageVirtualMachinePeer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorageVirtualMachinePeer) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "storage_virtual_machine_peer_id" in value:
-        out["StorageVirtualMachinePeerId"] = value["storage_virtual_machine_peer_id"]
-    if "storage_virtual_machine_id" in value:
-        out["StorageVirtualMachineId"] = value["storage_virtual_machine_id"]
-    if "file_system_id" in value:
-        out["FileSystemId"] = value["file_system_id"]
-    if "lifecycle" in value:
-        import capo_fsx.types.storage_virtual_machine_peer_lifecycle
-
-        out["Lifecycle"] = (
-            capo_fsx.types.storage_virtual_machine_peer_lifecycle.serialize_aws_json_1_1(
-                value["lifecycle"]
-            )
-        )
-    if "lifecycle_transition_reason" in value:
-        import capo_fsx.types.lifecycle_transition_reason
-
-        out["LifecycleTransitionReason"] = (
-            capo_fsx.types.lifecycle_transition_reason.serialize_aws_json_1_1(
-                value["lifecycle_transition_reason"]
-            )
-        )
-    if "tags" in value:
-        import capo_fsx.types.tags
-
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
-    if "peer_svm_name" in value:
-        out["PeerSvmName"] = value["peer_svm_name"]
-    if "peer_svm_alias" in value:
-        out["PeerSvmAlias"] = value["peer_svm_alias"]
-    if "peer_cluster_name" in value:
-        out["PeerClusterName"] = value["peer_cluster_name"]
-    if "applications" in value:
-        import capo_fsx.types.storage_virtual_machine_peer_applications
-
-        out["Applications"] = (
-            capo_fsx.types.storage_virtual_machine_peer_applications.serialize_aws_json_1_1(
-                value["applications"]
-            )
-        )
-    if "state" in value:
-        import capo_fsx.types.storage_virtual_machine_peer_state
-
-        out["State"] = (
-            capo_fsx.types.storage_virtual_machine_peer_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "uuid" in value:
-        out["UUID"] = value["uuid"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StorageVirtualMachinePeer:
     out: StorageVirtualMachinePeer = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

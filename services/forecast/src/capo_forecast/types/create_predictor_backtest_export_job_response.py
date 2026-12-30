@@ -14,15 +14,6 @@ class CreatePredictorBacktestExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePredictorBacktestExportJobResponse) -> dict:
-    out: dict = {}
-    if "predictor_backtest_export_job_arn" in value:
-        out["PredictorBacktestExportJobArn"] = value[
-            "predictor_backtest_export_job_arn"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePredictorBacktestExportJobResponse:
     out: CreatePredictorBacktestExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredictorBacktestExportJobArn") is not None:

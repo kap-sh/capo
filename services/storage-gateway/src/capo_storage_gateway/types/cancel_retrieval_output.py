@@ -14,13 +14,6 @@ class CancelRetrievalOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelRetrievalOutput) -> dict:
-    out: dict = {}
-    if "tape_arn" in value:
-        out["TapeARN"] = value["tape_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelRetrievalOutput:
     out: CancelRetrievalOutput = {}  # type: ignore[typeddict-item]
     if data.get("TapeARN") is not None:

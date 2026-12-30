@@ -58,36 +58,3 @@ def serialize_json(value: SequenceStoreFilter) -> dict:
             value["updated_before"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SequenceStoreFilter:
-    out: SequenceStoreFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("createdAfter") is not None:
-        import datetime
-
-        out["created_after"] = datetime.datetime.fromisoformat(
-            data["createdAfter"].replace("Z", "+00:00")
-        )
-    if data.get("createdBefore") is not None:
-        import datetime
-
-        out["created_before"] = datetime.datetime.fromisoformat(
-            data["createdBefore"].replace("Z", "+00:00")
-        )
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("updatedAfter") is not None:
-        import datetime
-
-        out["updated_after"] = datetime.datetime.fromisoformat(
-            data["updatedAfter"].replace("Z", "+00:00")
-        )
-    if data.get("updatedBefore") is not None:
-        import datetime
-
-        out["updated_before"] = datetime.datetime.fromisoformat(
-            data["updatedBefore"].replace("Z", "+00:00")
-        )
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connectcases.errors import DeserializationError, SerializationError
+from capo_connectcases.errors import SerializationError
 from capo_connectcases.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,21 +34,3 @@ def serialize_json(value: TagFilter) -> dict:
         }
     else:
         raise SerializationError("TagFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> TagFilter:
-    if data.get("equalTo") is not None:
-        import capo_connectcases.types.tag_value
-
-        return {
-            "equalTo": capo_connectcases.types.tag_value.deserialize_json(
-                data["equalTo"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("TagFilter: no recognized variant key")

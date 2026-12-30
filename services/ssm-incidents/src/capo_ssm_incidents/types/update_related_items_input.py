@@ -35,24 +35,3 @@ def serialize_json(value: UpdateRelatedItemsInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRelatedItemsInput:
-    out: UpdateRelatedItemsInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("incidentRecordArn") is not None:
-        out["incident_record_arn"] = data["incidentRecordArn"]
-    else:
-        out["incident_record_arn"] = ""
-    if data.get("relatedItemsUpdate") is not None:
-        import capo_ssm_incidents.types.related_items_update
-
-        out["related_items_update"] = (
-            capo_ssm_incidents.types.related_items_update.deserialize_json(
-                data["relatedItemsUpdate"]
-            )
-        )
-    else:
-        out["related_items_update"] = {"$unknown": {"name": ""}}
-    return out

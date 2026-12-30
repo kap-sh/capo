@@ -25,20 +25,3 @@ def serialize_json(value: Corridor) -> dict:
     )
     out["Radius"] = value["radius"]
     return out
-
-
-def deserialize_json(data: dict) -> Corridor:
-    out: Corridor = {}  # type: ignore[typeddict-item]
-    if data.get("LineString") is not None:
-        import capo_geo_routes.types.line_string
-
-        out["line_string"] = capo_geo_routes.types.line_string.deserialize_json(
-            data["LineString"]
-        )
-    else:
-        out["line_string"] = []
-    if data.get("Radius") is not None:
-        out["radius"] = data["Radius"]
-    else:
-        out["radius"] = 0
-    return out

@@ -46,59 +46,6 @@ class Analysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Analysis) -> dict:
-    out: dict = {}
-    if "analysis_id" in value:
-        out["AnalysisId"] = value["analysis_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["Status"] = capo_quicksight.types.resource_status.serialize_json(
-            value["status"]
-        )
-    if "errors" in value:
-        import capo_quicksight.types.analysis_error_list
-
-        out["Errors"] = capo_quicksight.types.analysis_error_list.serialize_json(
-            value["errors"]
-        )
-    if "data_set_arns" in value:
-        import capo_quicksight.types.data_set_arns_list
-
-        out["DataSetArns"] = capo_quicksight.types.data_set_arns_list.serialize_json(
-            value["data_set_arns"]
-        )
-    if "topic_arns" in value:
-        import capo_quicksight.types.topic_arns_list
-
-        out["TopicArns"] = capo_quicksight.types.topic_arns_list.serialize_json(
-            value["topic_arns"]
-        )
-    if "theme_arn" in value:
-        out["ThemeArn"] = value["theme_arn"]
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "sheets" in value:
-        import capo_quicksight.types.sheet_list
-
-        out["Sheets"] = capo_quicksight.types.sheet_list.serialize_json(value["sheets"])
-    return out
-
-
 def deserialize_json(data: dict) -> Analysis:
     out: Analysis = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisId") is not None:

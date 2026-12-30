@@ -23,16 +23,3 @@ class ListRestoreTestingSelectionsInput(TypedDict, closed=True):
 def serialize_json(value: ListRestoreTestingSelectionsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRestoreTestingSelectionsInput:
-    out: ListRestoreTestingSelectionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("RestoreTestingPlanName") is not None:
-        out["restore_testing_plan_name"] = data["RestoreTestingPlanName"]
-    else:
-        out["restore_testing_plan_name"] = ""
-    return out

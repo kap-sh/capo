@@ -14,17 +14,6 @@ class KnownGender(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KnownGender) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_rekognition.types.known_gender_type
-
-        out["Type"] = capo_rekognition.types.known_gender_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> KnownGender:
     out: KnownGender = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

@@ -25,29 +25,6 @@ class PackageDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageDescription) -> dict:
-    out: dict = {}
-    if "format" in value:
-        import capo_codeartifact.types.package_format
-
-        out["format"] = capo_codeartifact.types.package_format.serialize_json(
-            value["format"]
-        )
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "origin_configuration" in value:
-        import capo_codeartifact.types.package_origin_configuration
-
-        out["originConfiguration"] = (
-            capo_codeartifact.types.package_origin_configuration.serialize_json(
-                value["origin_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageDescription:
     out: PackageDescription = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:

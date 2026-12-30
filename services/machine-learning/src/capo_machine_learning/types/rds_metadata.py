@@ -38,29 +38,6 @@ class RDSMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RDSMetadata) -> dict:
-    out: dict = {}
-    if "database" in value:
-        import capo_machine_learning.types.rds_database
-
-        out["Database"] = (
-            capo_machine_learning.types.rds_database.serialize_aws_json_1_1(
-                value["database"]
-            )
-        )
-    if "database_user_name" in value:
-        out["DatabaseUserName"] = value["database_user_name"]
-    if "select_sql_query" in value:
-        out["SelectSqlQuery"] = value["select_sql_query"]
-    if "resource_role" in value:
-        out["ResourceRole"] = value["resource_role"]
-    if "service_role" in value:
-        out["ServiceRole"] = value["service_role"]
-    if "data_pipeline_id" in value:
-        out["DataPipelineId"] = value["data_pipeline_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RDSMetadata:
     out: RDSMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:

@@ -9,15 +9,6 @@ ListOfResource: TypeAlias = list["capo_api_gateway.types.resource.Resource"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfResource) -> list:
-    import capo_api_gateway.types.resource
-
-    out: list = []
-    for item in value:
-        out.append(capo_api_gateway.types.resource.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListOfResource:
     import capo_api_gateway.types.resource
 

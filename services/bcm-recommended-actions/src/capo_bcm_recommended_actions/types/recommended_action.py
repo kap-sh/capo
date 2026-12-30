@@ -33,57 +33,6 @@ class RecommendedAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RecommendedAction) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "type" in value:
-        import capo_bcm_recommended_actions.types.action_type
-
-        out["type"] = (
-            capo_bcm_recommended_actions.types.action_type.serialize_aws_json_1_0(
-                value["type"]
-            )
-        )
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "severity" in value:
-        import capo_bcm_recommended_actions.types.severity
-
-        out["severity"] = (
-            capo_bcm_recommended_actions.types.severity.serialize_aws_json_1_0(
-                value["severity"]
-            )
-        )
-    if "feature" in value:
-        import capo_bcm_recommended_actions.types.feature
-
-        out["feature"] = (
-            capo_bcm_recommended_actions.types.feature.serialize_aws_json_1_0(
-                value["feature"]
-            )
-        )
-    if "context" in value:
-        import capo_bcm_recommended_actions.types.context
-
-        out["context"] = (
-            capo_bcm_recommended_actions.types.context.serialize_aws_json_1_0(
-                value["context"]
-            )
-        )
-    if "next_steps" in value:
-        import capo_bcm_recommended_actions.types.next_steps
-
-        out["nextSteps"] = (
-            capo_bcm_recommended_actions.types.next_steps.serialize_aws_json_1_0(
-                value["next_steps"]
-            )
-        )
-    if "last_updated_time_stamp" in value:
-        out["lastUpdatedTimeStamp"] = value["last_updated_time_stamp"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
     out: RecommendedAction = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

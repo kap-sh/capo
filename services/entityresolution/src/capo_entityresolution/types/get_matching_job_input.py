@@ -20,16 +20,3 @@ class GetMatchingJobInput(TypedDict, closed=True):
 def serialize_json(value: GetMatchingJobInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMatchingJobInput:
-    out: GetMatchingJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("workflowName") is not None:
-        out["workflow_name"] = data["workflowName"]
-    else:
-        out["workflow_name"] = ""
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    return out

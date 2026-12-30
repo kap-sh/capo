@@ -15,19 +15,6 @@ class UnprocessedDataSourcesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedDataSourcesResult) -> dict:
-    out: dict = {}
-    if "malware_protection" in value:
-        import capo_guardduty.types.malware_protection_configuration_result
-
-        out["malwareProtection"] = (
-            capo_guardduty.types.malware_protection_configuration_result.serialize_json(
-                value["malware_protection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedDataSourcesResult:
     out: UnprocessedDataSourcesResult = {}  # type: ignore[typeddict-item]
     if data.get("malwareProtection") is not None:

@@ -29,39 +29,6 @@ class InstanceHealthCheckResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceHealthCheckResult) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_ecs.types.instance_health_check_type
-
-        out["type"] = capo_ecs.types.instance_health_check_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_ecs.types.instance_health_check_state
-
-        out["status"] = (
-            capo_ecs.types.instance_health_check_state.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "last_updated" in value:
-        import capo_ecs.types.timestamp
-
-        out["lastUpdated"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated"]
-        )
-    if "last_status_change" in value:
-        import capo_ecs.types.timestamp
-
-        out["lastStatusChange"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["last_status_change"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceHealthCheckResult:
     out: InstanceHealthCheckResult = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

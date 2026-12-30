@@ -11,17 +11,6 @@ AccountModificationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountModificationList) -> list:
-    import capo_workspaces.types.account_modification
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces.types.account_modification.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AccountModificationList:
     import capo_workspaces.types.account_modification
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> AccountModificationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccountModificationList) -> list:
-    import capo_workspaces.types.account_modification
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces.types.account_modification.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AccountModificationList:
     import capo_workspaces.types.account_modification
 

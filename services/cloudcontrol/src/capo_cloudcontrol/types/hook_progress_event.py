@@ -43,31 +43,6 @@ class HookProgressEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HookProgressEvent) -> dict:
-    out: dict = {}
-    if "hook_type_name" in value:
-        out["HookTypeName"] = value["hook_type_name"]
-    if "hook_type_version_id" in value:
-        out["HookTypeVersionId"] = value["hook_type_version_id"]
-    if "hook_type_arn" in value:
-        out["HookTypeArn"] = value["hook_type_arn"]
-    if "invocation_point" in value:
-        out["InvocationPoint"] = value["invocation_point"]
-    if "hook_status" in value:
-        out["HookStatus"] = value["hook_status"]
-    if "hook_event_time" in value:
-        import capo_cloudcontrol.types.timestamp
-
-        out["HookEventTime"] = capo_cloudcontrol.types.timestamp.serialize_aws_json_1_0(
-            value["hook_event_time"]
-        )
-    if "hook_status_message" in value:
-        out["HookStatusMessage"] = value["hook_status_message"]
-    if "failure_mode" in value:
-        out["FailureMode"] = value["failure_mode"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> HookProgressEvent:
     out: HookProgressEvent = {}  # type: ignore[typeddict-item]
     if data.get("HookTypeName") is not None:

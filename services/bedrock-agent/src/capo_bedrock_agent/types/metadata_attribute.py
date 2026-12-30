@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent.types.key
     import capo_bedrock_agent.types.metadata_attribute_value
@@ -27,25 +25,6 @@ def serialize_json(value: MetadataAttribute) -> dict:
     out["value"] = capo_bedrock_agent.types.metadata_attribute_value.serialize_json(
         value["value"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> MetadataAttribute:
-    out: MetadataAttribute = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("value") is not None:
-        import capo_bedrock_agent.types.metadata_attribute_value
-
-        out["value"] = (
-            capo_bedrock_agent.types.metadata_attribute_value.deserialize_json(
-                data["value"]
-            )
-        )
-    else:
-        raise DeserializationError("MetadataAttribute.value required")
     return out
 
 

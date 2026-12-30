@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.next_token
     import capo_cloudformation.types.resource_scanner_max_results
@@ -38,21 +36,3 @@ def serialize_query(
         capo_cloudformation.types.scan_type.serialize_query(
             value["scan_type_filter"], pairs, f"{key_prefix}ScanTypeFilter"
         )
-
-
-def deserialize_query(el: Element) -> ListResourceScansInput:
-    out: ListResourceScansInput = {}  # type: ignore[typeddict-item]
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_scan_type_filter = el.find("ScanTypeFilter")
-    if child_scan_type_filter is not None:
-        import capo_cloudformation.types.scan_type
-
-        out["scan_type_filter"] = capo_cloudformation.types.scan_type.deserialize_query(
-            child_scan_type_filter
-        )
-    return out

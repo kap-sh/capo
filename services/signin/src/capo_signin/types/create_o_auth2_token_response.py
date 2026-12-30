@@ -16,18 +16,6 @@ class CreateOAuth2TokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOAuth2TokenResponse) -> dict:
-    out: dict = {}
-    import capo_signin.types.create_o_auth2_token_response_body
-
-    out["tokenOutput"] = (
-        capo_signin.types.create_o_auth2_token_response_body.serialize_json(
-            value["token_output"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateOAuth2TokenResponse:
     out: CreateOAuth2TokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("tokenOutput") is not None:

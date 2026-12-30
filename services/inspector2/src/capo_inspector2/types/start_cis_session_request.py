@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_inspector2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_inspector2.types.start_cis_session_message
     import capo_inspector2.types.uuid
@@ -27,23 +25,4 @@ def serialize_json(value: StartCisSessionRequest) -> dict:
     out["message"] = capo_inspector2.types.start_cis_session_message.serialize_json(
         value["message"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartCisSessionRequest:
-    out: StartCisSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanJobId") is not None:
-        out["scan_job_id"] = data["scanJobId"]
-    else:
-        out["scan_job_id"] = ""
-    if data.get("message") is not None:
-        import capo_inspector2.types.start_cis_session_message
-
-        out["message"] = (
-            capo_inspector2.types.start_cis_session_message.deserialize_json(
-                data["message"]
-            )
-        )
-    else:
-        raise DeserializationError("StartCisSessionRequest.message required")
     return out

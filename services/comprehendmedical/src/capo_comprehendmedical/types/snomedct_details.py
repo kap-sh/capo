@@ -18,17 +18,6 @@ class SNOMEDCTDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SNOMEDCTDetails) -> dict:
-    out: dict = {}
-    if "edition" in value:
-        out["Edition"] = value["edition"]
-    if "language" in value:
-        out["Language"] = value["language"]
-    if "version_date" in value:
-        out["VersionDate"] = value["version_date"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTDetails:
     out: SNOMEDCTDetails = {}  # type: ignore[typeddict-item]
     if data.get("Edition") is not None:
@@ -41,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SNOMEDCTDetails) -> dict:
-    out: dict = {}
-    if "edition" in value:
-        out["Edition"] = value["edition"]
-    if "language" in value:
-        out["Language"] = value["language"]
-    if "version_date" in value:
-        out["VersionDate"] = value["version_date"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SNOMEDCTDetails:
     out: SNOMEDCTDetails = {}  # type: ignore[typeddict-item]
     if data.get("Edition") is not None:

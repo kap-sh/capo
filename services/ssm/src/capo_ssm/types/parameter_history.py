@@ -52,56 +52,6 @@ class ParameterHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterHistory) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_ssm.types.parameter_type
-
-        out["Type"] = capo_ssm.types.parameter_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "last_modified_date" in value:
-        import capo_ssm.types.date_time
-
-        out["LastModifiedDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["last_modified_date"]
-        )
-    if "last_modified_user" in value:
-        out["LastModifiedUser"] = value["last_modified_user"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "allowed_pattern" in value:
-        out["AllowedPattern"] = value["allowed_pattern"]
-    out["Version"] = value.get("version", 0)
-    if "labels" in value:
-        import capo_ssm.types.parameter_label_list
-
-        out["Labels"] = capo_ssm.types.parameter_label_list.serialize_aws_json_1_1(
-            value["labels"]
-        )
-    if "tier" in value:
-        import capo_ssm.types.parameter_tier
-
-        out["Tier"] = capo_ssm.types.parameter_tier.serialize_aws_json_1_1(
-            value["tier"]
-        )
-    if "policies" in value:
-        import capo_ssm.types.parameter_policy_list
-
-        out["Policies"] = capo_ssm.types.parameter_policy_list.serialize_aws_json_1_1(
-            value["policies"]
-        )
-    if "data_type" in value:
-        out["DataType"] = value["data_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ParameterHistory:
     out: ParameterHistory = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

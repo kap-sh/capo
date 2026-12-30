@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: DescribeTrustedTokenIssuerRequest) -> dict:
     out: dict = {}
     out["TrustedTokenIssuerArn"] = value["trusted_token_issuer_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeTrustedTokenIssuerRequest:
-    out: DescribeTrustedTokenIssuerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrustedTokenIssuerArn") is not None:
-        out["trusted_token_issuer_arn"] = data["TrustedTokenIssuerArn"]
-    else:
-        out["trusted_token_issuer_arn"] = ""
-    return out

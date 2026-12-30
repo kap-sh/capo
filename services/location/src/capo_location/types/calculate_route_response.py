@@ -19,19 +19,6 @@ class CalculateRouteResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRouteResponse) -> dict:
-    out: dict = {}
-    import capo_location.types.leg_list
-
-    out["Legs"] = capo_location.types.leg_list.serialize_json(value["legs"])
-    import capo_location.types.calculate_route_summary
-
-    out["Summary"] = capo_location.types.calculate_route_summary.serialize_json(
-        value["summary"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CalculateRouteResponse:
     out: CalculateRouteResponse = {}  # type: ignore[typeddict-item]
     if data.get("Legs") is not None:

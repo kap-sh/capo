@@ -27,16 +27,3 @@ def serialize_json(value: UpdatedSignatureAgentCardAdditionalDataFields) -> dict
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedSignatureAgentCardAdditionalDataFields:
-    out: UpdatedSignatureAgentCardAdditionalDataFields = {}  # type: ignore[typeddict-item]
-    if data.get("category") is not None:
-        import capo_agent_registry_control.types.updated_bot_category
-
-        out["category"] = (
-            capo_agent_registry_control.types.updated_bot_category.deserialize_json(
-                data["category"]
-            )
-        )
-    return out

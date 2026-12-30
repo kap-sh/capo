@@ -35,27 +35,6 @@ class FirewallRuleDomain(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallRuleDomain) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "domain_status" in value:
-        import capo_route53resolver.types.firewall_domain_status
-
-        out["DomainStatus"] = (
-            capo_route53resolver.types.firewall_domain_status.serialize_aws_json_1_1(
-                value["domain_status"]
-            )
-        )
-    if "last24_hour_requests" in value:
-        out["Last24HourRequests"] = value["last24_hour_requests"]
-    if "total_requests" in value:
-        out["TotalRequests"] = value["total_requests"]
-    if "added_time" in value:
-        out["AddedTime"] = value["added_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FirewallRuleDomain:
     out: FirewallRuleDomain = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

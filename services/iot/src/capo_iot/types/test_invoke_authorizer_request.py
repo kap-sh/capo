@@ -54,34 +54,3 @@ def serialize_json(value: TestInvokeAuthorizerRequest) -> dict:
             value["tls_context"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> TestInvokeAuthorizerRequest:
-    out: TestInvokeAuthorizerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("authorizerName") is not None:
-        out["authorizer_name"] = data["authorizerName"]
-    else:
-        out["authorizer_name"] = ""
-    if data.get("token") is not None:
-        out["token"] = data["token"]
-    if data.get("tokenSignature") is not None:
-        out["token_signature"] = data["tokenSignature"]
-    if data.get("httpContext") is not None:
-        import capo_iot.types.http_context
-
-        out["http_context"] = capo_iot.types.http_context.deserialize_json(
-            data["httpContext"]
-        )
-    if data.get("mqttContext") is not None:
-        import capo_iot.types.mqtt_context
-
-        out["mqtt_context"] = capo_iot.types.mqtt_context.deserialize_json(
-            data["mqttContext"]
-        )
-    if data.get("tlsContext") is not None:
-        import capo_iot.types.tls_context
-
-        out["tls_context"] = capo_iot.types.tls_context.deserialize_json(
-            data["tlsContext"]
-        )
-    return out

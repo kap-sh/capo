@@ -20,18 +20,6 @@ class TrafficPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TrafficPolicy) -> dict:
-    out: dict = {}
-    out["TrafficPolicyName"] = value["traffic_policy_name"]
-    out["TrafficPolicyId"] = value["traffic_policy_id"]
-    import capo_mailmanager.types.accept_action
-
-    out["DefaultAction"] = capo_mailmanager.types.accept_action.serialize_aws_json_1_0(
-        value["default_action"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TrafficPolicy:
     out: TrafficPolicy = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicyName") is not None:
@@ -60,18 +48,6 @@ def deserialize_aws_json_1_0(data: dict) -> TrafficPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TrafficPolicy) -> dict:
-    out: dict = {}
-    out["TrafficPolicyName"] = value["traffic_policy_name"]
-    out["TrafficPolicyId"] = value["traffic_policy_id"]
-    import capo_mailmanager.types.accept_action
-
-    out["DefaultAction"] = capo_mailmanager.types.accept_action.serialize_cbor(
-        value["default_action"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TrafficPolicy:
     out: TrafficPolicy = {}  # type: ignore[typeddict-item]
     if data.get("TrafficPolicyName") is not None:

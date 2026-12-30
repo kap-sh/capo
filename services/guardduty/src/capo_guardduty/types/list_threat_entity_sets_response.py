@@ -19,21 +19,6 @@ class ListThreatEntitySetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThreatEntitySetsResponse) -> dict:
-    out: dict = {}
-    if "threat_entity_set_ids" in value:
-        import capo_guardduty.types.threat_entity_set_ids
-
-        out["threatEntitySetIds"] = (
-            capo_guardduty.types.threat_entity_set_ids.serialize_json(
-                value["threat_entity_set_ids"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListThreatEntitySetsResponse:
     out: ListThreatEntitySetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("threatEntitySetIds") is not None:

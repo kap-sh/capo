@@ -21,15 +21,6 @@ class DimensionDiscount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DimensionDiscount) -> dict:
-    out: dict = {}
-    if "dimension_key" in value:
-        out["dimensionKey"] = value["dimension_key"]
-    if "discount_percentage" in value:
-        out["discountPercentage"] = value["discount_percentage"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DimensionDiscount:
     out: DimensionDiscount = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:
@@ -40,15 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> DimensionDiscount:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DimensionDiscount) -> dict:
-    out: dict = {}
-    if "dimension_key" in value:
-        out["dimensionKey"] = value["dimension_key"]
-    if "discount_percentage" in value:
-        out["discountPercentage"] = value["discount_percentage"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DimensionDiscount:
     out: DimensionDiscount = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:

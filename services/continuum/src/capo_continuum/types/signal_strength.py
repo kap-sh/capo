@@ -12,9 +12,5 @@ SignalStrength: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalStrength) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SignalStrength:
     return cast(SignalStrength, data)

@@ -26,15 +26,6 @@ def serialize_aws_json_1_1(value: DesiredPlayerSession) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DesiredPlayerSession:
-    out: DesiredPlayerSession = {}  # type: ignore[typeddict-item]
-    if data.get("PlayerId") is not None:
-        out["player_id"] = data["PlayerId"]
-    if data.get("PlayerData") is not None:
-        out["player_data"] = data["PlayerData"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DesiredPlayerSession) -> dict:
     out: dict = {}
@@ -42,15 +33,6 @@ def serialize_cbor(value: DesiredPlayerSession) -> dict:
         out["PlayerId"] = value["player_id"]
     if "player_data" in value:
         out["PlayerData"] = value["player_data"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DesiredPlayerSession:
-    out: DesiredPlayerSession = {}  # type: ignore[typeddict-item]
-    if data.get("PlayerId") is not None:
-        out["player_id"] = data["PlayerId"]
-    if data.get("PlayerData") is not None:
-        out["player_data"] = data["PlayerData"]
     return out
 
 

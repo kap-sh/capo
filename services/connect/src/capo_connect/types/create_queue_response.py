@@ -17,15 +17,6 @@ class CreateQueueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQueueResponse) -> dict:
-    out: dict = {}
-    if "queue_arn" in value:
-        out["QueueArn"] = value["queue_arn"]
-    if "queue_id" in value:
-        out["QueueId"] = value["queue_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateQueueResponse:
     out: CreateQueueResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueueArn") is not None:

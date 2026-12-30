@@ -60,34 +60,3 @@ def serialize_aws_json_1_1(value: ListFirewallRuleDomainsQueryOptions) -> dict:
     if "domain_name_filter" in value:
         out["DomainNameFilter"] = value["domain_name_filter"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListFirewallRuleDomainsQueryOptions:
-    out: ListFirewallRuleDomainsQueryOptions = {}  # type: ignore[typeddict-item]
-    if data.get("DomainStatus") is not None:
-        import capo_route53resolver.types.firewall_domain_status_filter
-
-        out["domain_status"] = (
-            capo_route53resolver.types.firewall_domain_status_filter.deserialize_aws_json_1_1(
-                data["DomainStatus"]
-            )
-        )
-    if data.get("SortBy") is not None:
-        import capo_route53resolver.types.firewall_rule_domain_sort_by
-
-        out["sort_by"] = (
-            capo_route53resolver.types.firewall_rule_domain_sort_by.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_route53resolver.types.firewall_rule_domain_sort_order
-
-        out["sort_order"] = (
-            capo_route53resolver.types.firewall_rule_domain_sort_order.deserialize_aws_json_1_1(
-                data["SortOrder"]
-            )
-        )
-    if data.get("DomainNameFilter") is not None:
-        out["domain_name_filter"] = data["DomainNameFilter"]
-    return out

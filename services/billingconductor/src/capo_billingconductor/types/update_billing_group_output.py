@@ -51,39 +51,6 @@ class UpdateBillingGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBillingGroupOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "primary_account_id" in value:
-        out["PrimaryAccountId"] = value["primary_account_id"]
-    if "pricing_plan_arn" in value:
-        out["PricingPlanArn"] = value["pricing_plan_arn"]
-    out["Size"] = value.get("size", 0)
-    out["LastModifiedTime"] = value.get("last_modified_time", 0)
-    if "status" in value:
-        import capo_billingconductor.types.billing_group_status
-
-        out["Status"] = capo_billingconductor.types.billing_group_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "account_grouping" in value:
-        import capo_billingconductor.types.update_billing_group_account_grouping
-
-        out["AccountGrouping"] = (
-            capo_billingconductor.types.update_billing_group_account_grouping.serialize_json(
-                value["account_grouping"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBillingGroupOutput:
     out: UpdateBillingGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

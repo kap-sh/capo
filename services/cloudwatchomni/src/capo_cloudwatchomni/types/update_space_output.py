@@ -16,14 +16,6 @@ class UpdateSpaceOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSpaceOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.space
-
-    out["space"] = capo_cloudwatchomni.types.space.serialize_cbor(value["space"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateSpaceOutput:
     out: UpdateSpaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("space") is not None:

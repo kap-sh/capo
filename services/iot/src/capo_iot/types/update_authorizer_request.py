@@ -52,32 +52,3 @@ def serialize_json(value: UpdateAuthorizerRequest) -> dict:
     if "enable_caching_for_http" in value:
         out["enableCachingForHttp"] = value["enable_caching_for_http"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAuthorizerRequest:
-    out: UpdateAuthorizerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("authorizerName") is not None:
-        out["authorizer_name"] = data["authorizerName"]
-    else:
-        out["authorizer_name"] = ""
-    if data.get("authorizerFunctionArn") is not None:
-        out["authorizer_function_arn"] = data["authorizerFunctionArn"]
-    if data.get("tokenKeyName") is not None:
-        out["token_key_name"] = data["tokenKeyName"]
-    if data.get("tokenSigningPublicKeys") is not None:
-        import capo_iot.types.public_key_map
-
-        out["token_signing_public_keys"] = (
-            capo_iot.types.public_key_map.deserialize_json(
-                data["tokenSigningPublicKeys"]
-            )
-        )
-    if data.get("status") is not None:
-        import capo_iot.types.authorizer_status
-
-        out["status"] = capo_iot.types.authorizer_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("enableCachingForHttp") is not None:
-        out["enable_caching_for_http"] = data["enableCachingForHttp"]
-    return out

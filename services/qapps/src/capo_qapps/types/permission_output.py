@@ -19,19 +19,6 @@ class PermissionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionOutput) -> dict:
-    out: dict = {}
-    import capo_qapps.types.action
-
-    out["action"] = capo_qapps.types.action.serialize_json(value["action"])
-    import capo_qapps.types.principal_output
-
-    out["principal"] = capo_qapps.types.principal_output.serialize_json(
-        value["principal"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PermissionOutput:
     out: PermissionOutput = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

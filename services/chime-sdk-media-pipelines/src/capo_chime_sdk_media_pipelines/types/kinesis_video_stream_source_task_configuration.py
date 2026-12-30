@@ -29,18 +29,3 @@ def serialize_json(value: KinesisVideoStreamSourceTaskConfiguration) -> dict:
     if "fragment_number" in value:
         out["FragmentNumber"] = value["fragment_number"]
     return out
-
-
-def deserialize_json(data: dict) -> KinesisVideoStreamSourceTaskConfiguration:
-    out: KinesisVideoStreamSourceTaskConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("StreamArn") is not None:
-        out["stream_arn"] = data["StreamArn"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("ChannelId") is not None:
-        out["channel_id"] = data["ChannelId"]
-    else:
-        out["channel_id"] = 0
-    if data.get("FragmentNumber") is not None:
-        out["fragment_number"] = data["FragmentNumber"]
-    return out

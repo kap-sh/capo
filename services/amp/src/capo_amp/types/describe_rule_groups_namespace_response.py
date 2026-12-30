@@ -16,18 +16,6 @@ class DescribeRuleGroupsNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRuleGroupsNamespaceResponse) -> dict:
-    out: dict = {}
-    import capo_amp.types.rule_groups_namespace_description
-
-    out["ruleGroupsNamespace"] = (
-        capo_amp.types.rule_groups_namespace_description.serialize_json(
-            value["rule_groups_namespace"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeRuleGroupsNamespaceResponse:
     out: DescribeRuleGroupsNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleGroupsNamespace") is not None:

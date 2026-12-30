@@ -47,69 +47,6 @@ class ReservationResourceSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservationResourceSpecification) -> dict:
-    out: dict = {}
-    if "channel_class" in value:
-        import capo_medialive.types.channel_class
-
-        out["channelClass"] = capo_medialive.types.channel_class.serialize_json(
-            value["channel_class"]
-        )
-    if "codec" in value:
-        import capo_medialive.types.reservation_codec
-
-        out["codec"] = capo_medialive.types.reservation_codec.serialize_json(
-            value["codec"]
-        )
-    if "maximum_bitrate" in value:
-        import capo_medialive.types.reservation_maximum_bitrate
-
-        out["maximumBitrate"] = (
-            capo_medialive.types.reservation_maximum_bitrate.serialize_json(
-                value["maximum_bitrate"]
-            )
-        )
-    if "maximum_framerate" in value:
-        import capo_medialive.types.reservation_maximum_framerate
-
-        out["maximumFramerate"] = (
-            capo_medialive.types.reservation_maximum_framerate.serialize_json(
-                value["maximum_framerate"]
-            )
-        )
-    if "resolution" in value:
-        import capo_medialive.types.reservation_resolution
-
-        out["resolution"] = capo_medialive.types.reservation_resolution.serialize_json(
-            value["resolution"]
-        )
-    if "resource_type" in value:
-        import capo_medialive.types.reservation_resource_type
-
-        out["resourceType"] = (
-            capo_medialive.types.reservation_resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    if "special_feature" in value:
-        import capo_medialive.types.reservation_special_feature
-
-        out["specialFeature"] = (
-            capo_medialive.types.reservation_special_feature.serialize_json(
-                value["special_feature"]
-            )
-        )
-    if "video_quality" in value:
-        import capo_medialive.types.reservation_video_quality
-
-        out["videoQuality"] = (
-            capo_medialive.types.reservation_video_quality.serialize_json(
-                value["video_quality"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReservationResourceSpecification:
     out: ReservationResourceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("channelClass") is not None:

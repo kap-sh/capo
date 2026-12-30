@@ -11,19 +11,6 @@ ValidationErrorList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidationErrorList) -> list:
-    import capo_partnercentral_account.types.validation_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_account.types.validation_error.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ValidationErrorList:
     import capo_partnercentral_account.types.validation_error
 

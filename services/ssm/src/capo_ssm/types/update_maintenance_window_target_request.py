@@ -55,33 +55,6 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceWindowTargetRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateMaintenanceWindowTargetRequest:
-    out: UpdateMaintenanceWindowTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WindowId") is not None:
-        out["window_id"] = data["WindowId"]
-    else:
-        out["window_id"] = ""
-    if data.get("WindowTargetId") is not None:
-        out["window_target_id"] = data["WindowTargetId"]
-    else:
-        out["window_target_id"] = ""
-    if data.get("Targets") is not None:
-        import capo_ssm.types.targets
-
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
-            data["Targets"]
-        )
-    if data.get("OwnerInformation") is not None:
-        out["owner_information"] = data["OwnerInformation"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Replace") is not None:
-        out["replace"] = data["Replace"]
-    return out
-
-
 def redact_sensitive(value: UpdateMaintenanceWindowTargetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner_information" in value:

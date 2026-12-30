@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock.types.automated_reasoning_policy_arn
     import capo_bedrock.types.automated_reasoning_policy_definition
@@ -44,31 +42,6 @@ def serialize_json(value: UpdateAutomatedReasoningPolicyRequest) -> dict:
         out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateAutomatedReasoningPolicyRequest:
-    out: UpdateAutomatedReasoningPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("policyDefinition") is not None:
-        import capo_bedrock.types.automated_reasoning_policy_definition
-
-        out["policy_definition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.deserialize_json(
-                data["policyDefinition"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateAutomatedReasoningPolicyRequest.policy_definition required"
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
     return out
 
 

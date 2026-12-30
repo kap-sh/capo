@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -48,24 +46,3 @@ def serialize_ec2_query(
                 "true" if value["delete_on_termination"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> NetworkInterfaceAttachmentChanges:
-    out: NetworkInterfaceAttachmentChanges = {}  # type: ignore[typeddict-item]
-    child_default_ena_queue_count = el.find("DefaultEnaQueueCount")
-    if child_default_ena_queue_count is not None:
-        out["default_ena_queue_count"] = (
-            child_default_ena_queue_count.text or ""
-        ).lower() == "true"
-    child_ena_queue_count = el.find("EnaQueueCount")
-    if child_ena_queue_count is not None:
-        out["ena_queue_count"] = int(child_ena_queue_count.text or "")
-    child_attachment_id = el.find("attachmentId")
-    if child_attachment_id is not None:
-        out["attachment_id"] = str(child_attachment_id.text or "")
-    child_delete_on_termination = el.find("deleteOnTermination")
-    if child_delete_on_termination is not None:
-        out["delete_on_termination"] = (
-            child_delete_on_termination.text or ""
-        ).lower() == "true"
-    return out

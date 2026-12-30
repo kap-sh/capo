@@ -61,34 +61,3 @@ def serialize_json(value: ListRecommendationsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListRecommendationsRequest:
-    out: ListRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    if data.get("goalId") is not None:
-        out["goal_id"] = data["goalId"]
-    if data.get("status") is not None:
-        import capo_devops_agent.types.recommendation_status
-
-        out["status"] = capo_devops_agent.types.recommendation_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("priority") is not None:
-        import capo_devops_agent.types.recommendation_priority
-
-        out["priority"] = (
-            capo_devops_agent.types.recommendation_priority.deserialize_json(
-                data["priority"]
-            )
-        )
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

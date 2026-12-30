@@ -67,59 +67,6 @@ def serialize_json(value: BrandingConfigurationCreateInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BrandingConfigurationCreateInput:
-    out: BrandingConfigurationCreateInput = {}  # type: ignore[typeddict-item]
-    if data.get("logo") is not None:
-        import capo_workspaces_web.types.icon_image_input
-
-        out["logo"] = capo_workspaces_web.types.icon_image_input.deserialize_json(
-            data["logo"]
-        )
-    else:
-        out["logo"] = {"$unknown": {"name": ""}}
-    if data.get("wallpaper") is not None:
-        import capo_workspaces_web.types.wallpaper_image_input
-
-        out["wallpaper"] = (
-            capo_workspaces_web.types.wallpaper_image_input.deserialize_json(
-                data["wallpaper"]
-            )
-        )
-    if data.get("favicon") is not None:
-        import capo_workspaces_web.types.icon_image_input
-
-        out["favicon"] = capo_workspaces_web.types.icon_image_input.deserialize_json(
-            data["favicon"]
-        )
-    else:
-        out["favicon"] = {"$unknown": {"name": ""}}
-    if data.get("localizedStrings") is not None:
-        import capo_workspaces_web.types.localized_branding_string_map
-
-        out["localized_strings"] = (
-            capo_workspaces_web.types.localized_branding_string_map.deserialize_json(
-                data["localizedStrings"]
-            )
-        )
-    else:
-        out["localized_strings"] = {}
-    if data.get("colorTheme") is not None:
-        import capo_workspaces_web.types.color_theme
-
-        out["color_theme"] = capo_workspaces_web.types.color_theme.deserialize_json(
-            data["colorTheme"]
-        )
-    else:
-        import typing
-
-        out["color_theme"] = typing.cast(
-            "capo_workspaces_web.types.color_theme.ColorTheme", ""
-        )
-    if data.get("termsOfService") is not None:
-        out["terms_of_service"] = data["termsOfService"]
-    return out
-
-
 def redact_sensitive(value: BrandingConfigurationCreateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "terms_of_service" in value:

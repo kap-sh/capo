@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: DeleteInventoryRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteInventoryRequest:
-    out: DeleteInventoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TypeName") is not None:
-        out["type_name"] = data["TypeName"]
-    else:
-        out["type_name"] = ""
-    if data.get("SchemaDeleteOption") is not None:
-        import capo_ssm.types.inventory_schema_delete_option
-
-        out["schema_delete_option"] = (
-            capo_ssm.types.inventory_schema_delete_option.deserialize_aws_json_1_1(
-                data["SchemaDeleteOption"]
-            )
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

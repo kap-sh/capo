@@ -40,30 +40,6 @@ class ColumnMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnMetadata) -> dict:
-    out: dict = {}
-    out["isCaseSensitive"] = value.get("is_case_sensitive", False)
-    out["isCurrency"] = value.get("is_currency", False)
-    out["isSigned"] = value.get("is_signed", False)
-    if "label" in value:
-        out["label"] = value["label"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["nullable"] = value.get("nullable", 0)
-    out["precision"] = value.get("precision", 0)
-    out["scale"] = value.get("scale", 0)
-    if "schema_name" in value:
-        out["schemaName"] = value["schema_name"]
-    if "table_name" in value:
-        out["tableName"] = value["table_name"]
-    if "type_name" in value:
-        out["typeName"] = value["type_name"]
-    out["length"] = value.get("length", 0)
-    if "column_default" in value:
-        out["columnDefault"] = value["column_default"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ColumnMetadata:
     out: ColumnMetadata = {}  # type: ignore[typeddict-item]
     if data.get("isCaseSensitive") is not None:

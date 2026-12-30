@@ -19,21 +19,6 @@ class ParameterDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterDefinition) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "configuration_options" in value:
-        import capo_securityhub.types.configuration_options
-
-        out["ConfigurationOptions"] = (
-            capo_securityhub.types.configuration_options.serialize_json(
-                value["configuration_options"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ParameterDefinition:
     out: ParameterDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

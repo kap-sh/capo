@@ -16,13 +16,6 @@ class AccountUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountUsage) -> dict:
-    out: dict = {}
-    out["TotalCodeSize"] = value.get("total_code_size", 0)
-    out["FunctionCount"] = value.get("function_count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> AccountUsage:
     out: AccountUsage = {}  # type: ignore[typeddict-item]
     if data.get("TotalCodeSize") is not None:

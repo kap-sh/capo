@@ -53,63 +53,6 @@ class GetSearchJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSearchJobOutput) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "search_scope_summary" in value:
-        import capo_backupsearch.types.search_scope_summary
-
-        out["SearchScopeSummary"] = (
-            capo_backupsearch.types.search_scope_summary.serialize_json(
-                value["search_scope_summary"]
-            )
-        )
-    if "current_search_progress" in value:
-        import capo_backupsearch.types.current_search_progress
-
-        out["CurrentSearchProgress"] = (
-            capo_backupsearch.types.current_search_progress.serialize_json(
-                value["current_search_progress"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "encryption_key_arn" in value:
-        out["EncryptionKeyArn"] = value["encryption_key_arn"]
-    if "completion_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["CompletionTime"] = (
-            capo_backupsearch.types._prelude.timestamp.serialize_json(
-                value["completion_time"]
-            )
-        )
-    import capo_backupsearch.types.search_job_state
-
-    out["Status"] = capo_backupsearch.types.search_job_state.serialize_json(
-        value["status"]
-    )
-    import capo_backupsearch.types.search_scope
-
-    out["SearchScope"] = capo_backupsearch.types.search_scope.serialize_json(
-        value["search_scope"]
-    )
-    import capo_backupsearch.types.item_filters
-
-    out["ItemFilters"] = capo_backupsearch.types.item_filters.serialize_json(
-        value["item_filters"]
-    )
-    import capo_backupsearch.types._prelude.timestamp
-
-    out["CreationTime"] = capo_backupsearch.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    out["SearchJobIdentifier"] = value["search_job_identifier"]
-    out["SearchJobArn"] = value["search_job_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSearchJobOutput:
     out: GetSearchJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

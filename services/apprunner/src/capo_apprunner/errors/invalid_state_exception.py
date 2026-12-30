@@ -16,13 +16,6 @@ class InvalidStateException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvalidStateException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvalidStateException_:
     out: InvalidStateException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

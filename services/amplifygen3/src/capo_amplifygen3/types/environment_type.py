@@ -10,9 +10,5 @@ EnvironmentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EnvironmentType:
     return cast(EnvironmentType, data)

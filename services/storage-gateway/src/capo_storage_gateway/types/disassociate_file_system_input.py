@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DisassociateFileSystemInput) -> dict:
     if "force_delete" in value:
         out["ForceDelete"] = value["force_delete"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisassociateFileSystemInput:
-    out: DisassociateFileSystemInput = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemAssociationARN") is not None:
-        out["file_system_association_arn"] = data["FileSystemAssociationARN"]
-    else:
-        out["file_system_association_arn"] = ""
-    if data.get("ForceDelete") is not None:
-        out["force_delete"] = data["ForceDelete"]
-    return out

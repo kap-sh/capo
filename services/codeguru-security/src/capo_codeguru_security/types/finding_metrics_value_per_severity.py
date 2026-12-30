@@ -17,61 +17,6 @@ class FindingMetricsValuePerSeverity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingMetricsValuePerSeverity) -> dict:
-    out: dict = {}
-    if "info" in value:
-        out["info"] = (
-            "NaN"
-            if value["info"] != value["info"]
-            else "Infinity"
-            if value["info"] == float("inf")
-            else "-Infinity"
-            if value["info"] == float("-inf")
-            else value["info"]
-        )
-    if "low" in value:
-        out["low"] = (
-            "NaN"
-            if value["low"] != value["low"]
-            else "Infinity"
-            if value["low"] == float("inf")
-            else "-Infinity"
-            if value["low"] == float("-inf")
-            else value["low"]
-        )
-    if "medium" in value:
-        out["medium"] = (
-            "NaN"
-            if value["medium"] != value["medium"]
-            else "Infinity"
-            if value["medium"] == float("inf")
-            else "-Infinity"
-            if value["medium"] == float("-inf")
-            else value["medium"]
-        )
-    if "high" in value:
-        out["high"] = (
-            "NaN"
-            if value["high"] != value["high"]
-            else "Infinity"
-            if value["high"] == float("inf")
-            else "-Infinity"
-            if value["high"] == float("-inf")
-            else value["high"]
-        )
-    if "critical" in value:
-        out["critical"] = (
-            "NaN"
-            if value["critical"] != value["critical"]
-            else "Infinity"
-            if value["critical"] == float("inf")
-            else "-Infinity"
-            if value["critical"] == float("-inf")
-            else value["critical"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingMetricsValuePerSeverity:
     out: FindingMetricsValuePerSeverity = {}  # type: ignore[typeddict-item]
     if data.get("info") is not None:

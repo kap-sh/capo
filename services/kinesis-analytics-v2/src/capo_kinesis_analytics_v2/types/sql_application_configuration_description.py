@@ -26,35 +26,6 @@ class SqlApplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlApplicationConfigurationDescription) -> dict:
-    out: dict = {}
-    if "input_descriptions" in value:
-        import capo_kinesis_analytics_v2.types.input_descriptions
-
-        out["InputDescriptions"] = (
-            capo_kinesis_analytics_v2.types.input_descriptions.serialize_aws_json_1_1(
-                value["input_descriptions"]
-            )
-        )
-    if "output_descriptions" in value:
-        import capo_kinesis_analytics_v2.types.output_descriptions
-
-        out["OutputDescriptions"] = (
-            capo_kinesis_analytics_v2.types.output_descriptions.serialize_aws_json_1_1(
-                value["output_descriptions"]
-            )
-        )
-    if "reference_data_source_descriptions" in value:
-        import capo_kinesis_analytics_v2.types.reference_data_source_descriptions
-
-        out["ReferenceDataSourceDescriptions"] = (
-            capo_kinesis_analytics_v2.types.reference_data_source_descriptions.serialize_aws_json_1_1(
-                value["reference_data_source_descriptions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SqlApplicationConfigurationDescription:
     out: SqlApplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("InputDescriptions") is not None:

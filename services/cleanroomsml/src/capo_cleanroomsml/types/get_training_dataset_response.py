@@ -42,40 +42,6 @@ class GetTrainingDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTrainingDatasetResponse) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["trainingDatasetArn"] = value["training_dataset_arn"]
-    out["name"] = value["name"]
-    import capo_cleanroomsml.types.dataset_list
-
-    out["trainingData"] = capo_cleanroomsml.types.dataset_list.serialize_json(
-        value["training_data"]
-    )
-    import capo_cleanroomsml.types.training_dataset_status
-
-    out["status"] = capo_cleanroomsml.types.training_dataset_status.serialize_json(
-        value["status"]
-    )
-    out["roleArn"] = value["role_arn"]
-    if "tags" in value:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTrainingDatasetResponse:
     out: GetTrainingDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

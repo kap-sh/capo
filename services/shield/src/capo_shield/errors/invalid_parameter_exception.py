@@ -26,29 +26,6 @@ class InvalidParameterException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidParameterException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason" in value:
-        import capo_shield.types.validation_exception_reason
-
-        out["reason"] = (
-            capo_shield.types.validation_exception_reason.serialize_aws_json_1_1(
-                value["reason"]
-            )
-        )
-    if "fields" in value:
-        import capo_shield.types.validation_exception_field_list
-
-        out["fields"] = (
-            capo_shield.types.validation_exception_field_list.serialize_aws_json_1_1(
-                value["fields"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidParameterException_:
     out: InvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -73,27 +50,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidParameterException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidParameterException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason" in value:
-        import capo_shield.types.validation_exception_reason
-
-        out["reason"] = capo_shield.types.validation_exception_reason.serialize_cbor(
-            value["reason"]
-        )
-    if "fields" in value:
-        import capo_shield.types.validation_exception_field_list
-
-        out["fields"] = (
-            capo_shield.types.validation_exception_field_list.serialize_cbor(
-                value["fields"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidParameterException_:
     out: InvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

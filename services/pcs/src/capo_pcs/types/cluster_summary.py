@@ -26,25 +26,6 @@ class ClusterSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ClusterSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_pcs._protocol.serialize
-
-    out["createdAt"] = capo_pcs._protocol.serialize.fmt_date_time(value["created_at"])
-    import capo_pcs._protocol.serialize
-
-    out["modifiedAt"] = capo_pcs._protocol.serialize.fmt_date_time(value["modified_at"])
-    import capo_pcs.types.cluster_status
-
-    out["status"] = capo_pcs.types.cluster_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ClusterSummary:
     out: ClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

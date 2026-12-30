@@ -41,37 +41,6 @@ class NetworkConnectorVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnectorVersionSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["VersionArn"] = value["version_arn"]
-    out["Name"] = value["name"]
-    out["Id"] = value["id"]
-    out["Version"] = value["version"]
-    import capo_lambda_core.types.network_connector_state
-
-    out["State"] = capo_lambda_core.types.network_connector_state.serialize_json(
-        value["state"]
-    )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "state_reason_code" in value:
-        import capo_lambda_core.types.network_connector_state_reason_code
-
-        out["StateReasonCode"] = (
-            capo_lambda_core.types.network_connector_state_reason_code.serialize_json(
-                value["state_reason_code"]
-            )
-        )
-    if "last_modified" in value:
-        import capo_lambda_core.types.core_timestamp
-
-        out["LastModified"] = capo_lambda_core.types.core_timestamp.serialize_json(
-            value["last_modified"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkConnectorVersionSummary:
     out: NetworkConnectorVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -20,18 +20,6 @@ class SshPublicKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SshPublicKey) -> dict:
-    out: dict = {}
-    import capo_transfer.types.date_imported
-
-    out["DateImported"] = capo_transfer.types.date_imported.serialize_aws_json_1_1(
-        value["date_imported"]
-    )
-    out["SshPublicKeyBody"] = value["ssh_public_key_body"]
-    out["SshPublicKeyId"] = value["ssh_public_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SshPublicKey:
     out: SshPublicKey = {}  # type: ignore[typeddict-item]
     if data.get("DateImported") is not None:

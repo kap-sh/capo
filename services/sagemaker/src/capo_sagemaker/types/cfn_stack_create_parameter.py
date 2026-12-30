@@ -28,12 +28,3 @@ def serialize_aws_json_1_1(value: CfnStackCreateParameter) -> dict:
     if "value" in value:
         out["Value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CfnStackCreateParameter:
-    out: CfnStackCreateParameter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out

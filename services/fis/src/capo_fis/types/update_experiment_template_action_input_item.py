@@ -65,36 +65,3 @@ def serialize_json(value: UpdateExperimentTemplateActionInputItem) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateExperimentTemplateActionInputItem:
-    out: UpdateExperimentTemplateActionInputItem = {}  # type: ignore[typeddict-item]
-    if data.get("actionId") is not None:
-        out["action_id"] = data["actionId"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("parameters") is not None:
-        import capo_fis.types.experiment_template_action_parameter_map
-
-        out["parameters"] = (
-            capo_fis.types.experiment_template_action_parameter_map.deserialize_json(
-                data["parameters"]
-            )
-        )
-    if data.get("targets") is not None:
-        import capo_fis.types.experiment_template_action_target_map
-
-        out["targets"] = (
-            capo_fis.types.experiment_template_action_target_map.deserialize_json(
-                data["targets"]
-            )
-        )
-    if data.get("startAfter") is not None:
-        import capo_fis.types.experiment_template_action_start_after_list
-
-        out["start_after"] = (
-            capo_fis.types.experiment_template_action_start_after_list.deserialize_json(
-                data["startAfter"]
-            )
-        )
-    return out

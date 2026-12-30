@@ -14,12 +14,6 @@ class CreateConfiguredModelAlgorithmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfiguredModelAlgorithmResponse) -> dict:
-    out: dict = {}
-    out["configuredModelAlgorithmArn"] = value["configured_model_algorithm_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConfiguredModelAlgorithmResponse:
     out: CreateConfiguredModelAlgorithmResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuredModelAlgorithmArn") is not None:

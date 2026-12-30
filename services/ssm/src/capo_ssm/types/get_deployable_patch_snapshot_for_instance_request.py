@@ -40,31 +40,6 @@ def serialize_aws_json_1_1(value: GetDeployablePatchSnapshotForInstanceRequest) 
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> GetDeployablePatchSnapshotForInstanceRequest:
-    out: GetDeployablePatchSnapshotForInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("SnapshotId") is not None:
-        out["snapshot_id"] = data["SnapshotId"]
-    else:
-        out["snapshot_id"] = ""
-    if data.get("BaselineOverride") is not None:
-        import capo_ssm.types.baseline_override
-
-        out["baseline_override"] = (
-            capo_ssm.types.baseline_override.deserialize_aws_json_1_1(
-                data["BaselineOverride"]
-            )
-        )
-    if data.get("UseS3DualStackEndpoint") is not None:
-        out["use_s3_dual_stack_endpoint"] = data["UseS3DualStackEndpoint"]
-    return out
-
-
 def redact_sensitive(
     value: GetDeployablePatchSnapshotForInstanceRequest,
 ) -> dict[str, Any]:

@@ -29,43 +29,6 @@ class BatchDeleteClusterNodesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteClusterNodesResponse) -> dict:
-    out: dict = {}
-    if "failed" in value:
-        import capo_sagemaker.types.batch_delete_cluster_nodes_error_list
-
-        out["Failed"] = (
-            capo_sagemaker.types.batch_delete_cluster_nodes_error_list.serialize_aws_json_1_1(
-                value["failed"]
-            )
-        )
-    if "successful" in value:
-        import capo_sagemaker.types.cluster_node_ids
-
-        out["Successful"] = (
-            capo_sagemaker.types.cluster_node_ids.serialize_aws_json_1_1(
-                value["successful"]
-            )
-        )
-    if "failed_node_logical_ids" in value:
-        import capo_sagemaker.types.batch_delete_cluster_node_logical_ids_error_list
-
-        out["FailedNodeLogicalIds"] = (
-            capo_sagemaker.types.batch_delete_cluster_node_logical_ids_error_list.serialize_aws_json_1_1(
-                value["failed_node_logical_ids"]
-            )
-        )
-    if "successful_node_logical_ids" in value:
-        import capo_sagemaker.types.cluster_node_logical_id_list
-
-        out["SuccessfulNodeLogicalIds"] = (
-            capo_sagemaker.types.cluster_node_logical_id_list.serialize_aws_json_1_1(
-                value["successful_node_logical_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodesResponse:
     out: BatchDeleteClusterNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Failed") is not None:

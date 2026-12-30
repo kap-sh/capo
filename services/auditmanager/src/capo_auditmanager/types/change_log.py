@@ -26,33 +26,6 @@ class ChangeLog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeLog) -> dict:
-    out: dict = {}
-    if "object_type" in value:
-        import capo_auditmanager.types.object_type_enum
-
-        out["objectType"] = capo_auditmanager.types.object_type_enum.serialize_json(
-            value["object_type"]
-        )
-    if "object_name" in value:
-        out["objectName"] = value["object_name"]
-    if "action" in value:
-        import capo_auditmanager.types.action_enum
-
-        out["action"] = capo_auditmanager.types.action_enum.serialize_json(
-            value["action"]
-        )
-    if "created_at" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["createdAt"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChangeLog:
     out: ChangeLog = {}  # type: ignore[typeddict-item]
     if data.get("objectType") is not None:

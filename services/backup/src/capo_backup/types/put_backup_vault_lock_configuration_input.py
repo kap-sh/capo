@@ -30,18 +30,3 @@ def serialize_json(value: PutBackupVaultLockConfigurationInput) -> dict:
     if "changeable_for_days" in value:
         out["ChangeableForDays"] = value["changeable_for_days"]
     return out
-
-
-def deserialize_json(data: dict) -> PutBackupVaultLockConfigurationInput:
-    out: PutBackupVaultLockConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("MinRetentionDays") is not None:
-        out["min_retention_days"] = data["MinRetentionDays"]
-    if data.get("MaxRetentionDays") is not None:
-        out["max_retention_days"] = data["MaxRetentionDays"]
-    if data.get("ChangeableForDays") is not None:
-        out["changeable_for_days"] = data["ChangeableForDays"]
-    return out

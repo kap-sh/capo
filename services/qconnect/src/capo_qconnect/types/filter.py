@@ -26,20 +26,3 @@ def serialize_json(value: Filter) -> dict:
     out["operator"] = value["operator"]
     out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("field") is not None:
-        out["field"] = data["field"]
-    else:
-        out["field"] = ""
-    if data.get("operator") is not None:
-        out["operator"] = data["operator"]
-    else:
-        out["operator"] = ""
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    return out

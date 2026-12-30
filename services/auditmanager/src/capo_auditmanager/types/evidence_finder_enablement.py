@@ -29,31 +29,6 @@ class EvidenceFinderEnablement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvidenceFinderEnablement) -> dict:
-    out: dict = {}
-    if "event_data_store_arn" in value:
-        out["eventDataStoreArn"] = value["event_data_store_arn"]
-    if "enablement_status" in value:
-        import capo_auditmanager.types.evidence_finder_enablement_status
-
-        out["enablementStatus"] = (
-            capo_auditmanager.types.evidence_finder_enablement_status.serialize_json(
-                value["enablement_status"]
-            )
-        )
-    if "backfill_status" in value:
-        import capo_auditmanager.types.evidence_finder_backfill_status
-
-        out["backfillStatus"] = (
-            capo_auditmanager.types.evidence_finder_backfill_status.serialize_json(
-                value["backfill_status"]
-            )
-        )
-    if "error" in value:
-        out["error"] = value["error"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvidenceFinderEnablement:
     out: EvidenceFinderEnablement = {}  # type: ignore[typeddict-item]
     if data.get("eventDataStoreArn") is not None:

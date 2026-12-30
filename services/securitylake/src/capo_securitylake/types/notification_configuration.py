@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_securitylake.errors import DeserializationError, SerializationError
+from capo_securitylake.errors import SerializationError
 from capo_securitylake.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -55,31 +55,3 @@ def serialize_json(value: NotificationConfiguration) -> dict:
         }
     else:
         raise SerializationError("NotificationConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> NotificationConfiguration:
-    if data.get("sqsNotificationConfiguration") is not None:
-        import capo_securitylake.types.sqs_notification_configuration
-
-        return {
-            "sqsNotificationConfiguration": capo_securitylake.types.sqs_notification_configuration.deserialize_json(
-                data["sqsNotificationConfiguration"]
-            )
-        }
-    elif data.get("httpsNotificationConfiguration") is not None:
-        import capo_securitylake.types.https_notification_configuration
-
-        return {
-            "httpsNotificationConfiguration": capo_securitylake.types.https_notification_configuration.deserialize_json(
-                data["httpsNotificationConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "NotificationConfiguration: no recognized variant key"
-        )

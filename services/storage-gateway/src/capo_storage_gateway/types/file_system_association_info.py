@@ -50,51 +50,6 @@ class FileSystemAssociationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileSystemAssociationInfo) -> dict:
-    out: dict = {}
-    if "file_system_association_arn" in value:
-        out["FileSystemAssociationARN"] = value["file_system_association_arn"]
-    if "location_arn" in value:
-        out["LocationARN"] = value["location_arn"]
-    if "file_system_association_status" in value:
-        out["FileSystemAssociationStatus"] = value["file_system_association_status"]
-    if "audit_destination_arn" in value:
-        out["AuditDestinationARN"] = value["audit_destination_arn"]
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "tags" in value:
-        import capo_storage_gateway.types.tags
-
-        out["Tags"] = capo_storage_gateway.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "cache_attributes" in value:
-        import capo_storage_gateway.types.cache_attributes
-
-        out["CacheAttributes"] = (
-            capo_storage_gateway.types.cache_attributes.serialize_aws_json_1_1(
-                value["cache_attributes"]
-            )
-        )
-    if "endpoint_network_configuration" in value:
-        import capo_storage_gateway.types.endpoint_network_configuration
-
-        out["EndpointNetworkConfiguration"] = (
-            capo_storage_gateway.types.endpoint_network_configuration.serialize_aws_json_1_1(
-                value["endpoint_network_configuration"]
-            )
-        )
-    if "file_system_association_status_details" in value:
-        import capo_storage_gateway.types.file_system_association_status_details
-
-        out["FileSystemAssociationStatusDetails"] = (
-            capo_storage_gateway.types.file_system_association_status_details.serialize_aws_json_1_1(
-                value["file_system_association_status_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationInfo:
     out: FileSystemAssociationInfo = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemAssociationARN") is not None:

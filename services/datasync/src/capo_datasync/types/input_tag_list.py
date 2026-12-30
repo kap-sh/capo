@@ -18,17 +18,6 @@ def serialize_aws_json_1_1(value: InputTagList) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> InputTagList:
-    import capo_datasync.types.tag_list_entry
-
-    out: InputTagList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_datasync.types.tag_list_entry.deserialize_aws_json_1_1(item))
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: InputTagList) -> list:
     import capo_datasync.types.tag_list_entry
@@ -36,15 +25,4 @@ def serialize_cbor(value: InputTagList) -> list:
     out: list = []
     for item in value:
         out.append(capo_datasync.types.tag_list_entry.serialize_cbor(item))
-    return out
-
-
-def deserialize_cbor(data: list) -> InputTagList:
-    import capo_datasync.types.tag_list_entry
-
-    out: InputTagList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_datasync.types.tag_list_entry.deserialize_cbor(item))
     return out

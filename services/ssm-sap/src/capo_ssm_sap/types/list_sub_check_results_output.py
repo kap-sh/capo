@@ -19,21 +19,6 @@ class ListSubCheckResultsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSubCheckResultsOutput) -> dict:
-    out: dict = {}
-    if "sub_check_results" in value:
-        import capo_ssm_sap.types.sub_check_result_list
-
-        out["SubCheckResults"] = (
-            capo_ssm_sap.types.sub_check_result_list.serialize_json(
-                value["sub_check_results"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSubCheckResultsOutput:
     out: ListSubCheckResultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("SubCheckResults") is not None:

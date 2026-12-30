@@ -21,31 +21,6 @@ class ManagedApiFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedApiFinding) -> dict:
-    out: dict = {}
-    if "posture_id" in value:
-        out["postureId"] = value["posture_id"]
-    if "posture_status" in value:
-        import capo_apiportal.types.posture_status
-
-        out["postureStatus"] = capo_apiportal.types.posture_status.serialize_json(
-            value["posture_status"]
-        )
-    if "reason" in value:
-        import capo_apiportal.types.finding_reason
-
-        out["reason"] = capo_apiportal.types.finding_reason.serialize_json(
-            value["reason"]
-        )
-    if "updated_at" in value:
-        import capo_apiportal.types._prelude.timestamp
-
-        out["updatedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedApiFinding:
     out: ManagedApiFinding = {}  # type: ignore[typeddict-item]
     if data.get("postureId") is not None:

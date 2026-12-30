@@ -21,16 +21,3 @@ def serialize_json(value: AddonPodIdentityAssociations) -> dict:
     out["serviceAccount"] = value["service_account"]
     out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AddonPodIdentityAssociations:
-    out: AddonPodIdentityAssociations = {}  # type: ignore[typeddict-item]
-    if data.get("serviceAccount") is not None:
-        out["service_account"] = data["serviceAccount"]
-    else:
-        out["service_account"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    return out

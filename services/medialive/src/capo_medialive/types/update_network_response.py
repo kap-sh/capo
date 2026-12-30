@@ -31,41 +31,6 @@ class UpdateNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "associated_cluster_ids" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["associatedClusterIds"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
-                value["associated_cluster_ids"]
-            )
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "ip_pools" in value:
-        import capo_medialive.types.__list_of_ip_pool
-
-        out["ipPools"] = capo_medialive.types.__list_of_ip_pool.serialize_json(
-            value["ip_pools"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "routes" in value:
-        import capo_medialive.types.__list_of_route
-
-        out["routes"] = capo_medialive.types.__list_of_route.serialize_json(
-            value["routes"]
-        )
-    if "state" in value:
-        import capo_medialive.types.network_state
-
-        out["state"] = capo_medialive.types.network_state.serialize_json(value["state"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateNetworkResponse:
     out: UpdateNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -44,55 +44,6 @@ class FindingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingSummary) -> dict:
-    out: dict = {}
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "finding_id" in value:
-        out["findingId"] = value["finding_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "failure_category" in value:
-        import capo_resiliencehubv2.types.failure_category
-
-        out["failureCategory"] = (
-            capo_resiliencehubv2.types.failure_category.serialize_json(
-                value["failure_category"]
-            )
-        )
-    if "severity" in value:
-        import capo_resiliencehubv2.types.finding_severity
-
-        out["severity"] = capo_resiliencehubv2.types.finding_severity.serialize_json(
-            value["severity"]
-        )
-    if "status" in value:
-        import capo_resiliencehubv2.types.finding_status
-
-        out["status"] = capo_resiliencehubv2.types.finding_status.serialize_json(
-            value["status"]
-        )
-    if "policy_component" in value:
-        import capo_resiliencehubv2.types.policy_component
-
-        out["policyComponent"] = (
-            capo_resiliencehubv2.types.policy_component.serialize_json(
-                value["policy_component"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["updatedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "investigation_deep_link" in value:
-        out["investigationDeepLink"] = value["investigation_deep_link"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingSummary:
     out: FindingSummary = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:

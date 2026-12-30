@@ -9,9 +9,5 @@ EvaluationFormValidationFindingSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormValidationFindingSeverity) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EvaluationFormValidationFindingSeverity:
     return cast(EvaluationFormValidationFindingSeverity, data)

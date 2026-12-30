@@ -27,16 +27,3 @@ def serialize_json(value: OfferSetEntityIdFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> OfferSetEntityIdFilter:
-    out: OfferSetEntityIdFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ValueList") is not None:
-        import capo_marketplace_catalog.types.offer_set_entity_id_filter_value_list
-
-        out["value_list"] = (
-            capo_marketplace_catalog.types.offer_set_entity_id_filter_value_list.deserialize_json(
-                data["ValueList"]
-            )
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.availability_zones
     import capo_rds.types.db_capacity_reservation_name
@@ -99,52 +97,3 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateDBCapacityReservationRequest:
-    out: CreateDBCapacityReservationRequest = {}  # type: ignore[typeddict-item]
-    child_db_capacity_reservation_name = el.find("DBCapacityReservationName")
-    if child_db_capacity_reservation_name is not None:
-        out["db_capacity_reservation_name"] = str(
-            child_db_capacity_reservation_name.text or ""
-        )
-    child_db_instance_class = el.find("DBInstanceClass")
-    if child_db_instance_class is not None:
-        out["db_instance_class"] = str(child_db_instance_class.text or "")
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_capacity_per_availability_zone = el.find("CapacityPerAvailabilityZone")
-    if child_capacity_per_availability_zone is not None:
-        out["capacity_per_availability_zone"] = int(
-            child_capacity_per_availability_zone.text or ""
-        )
-    child_availability_zones = el.find("AvailabilityZones")
-    if child_availability_zones is not None:
-        import capo_rds.types.availability_zones
-
-        out["availability_zones"] = capo_rds.types.availability_zones.deserialize_query(
-            child_availability_zones
-        )
-    child_end_date = el.find("EndDate")
-    if child_end_date is not None:
-        import capo_rds.types.t_stamp
-
-        out["end_date"] = capo_rds.types.t_stamp.deserialize_query(child_end_date)
-    child_start_date = el.find("StartDate")
-    if child_start_date is not None:
-        import capo_rds.types.t_stamp
-
-        out["start_date"] = capo_rds.types.t_stamp.deserialize_query(child_start_date)
-    child_commitment_duration = el.find("CommitmentDuration")
-    if child_commitment_duration is not None:
-        out["commitment_duration"] = int(child_commitment_duration.text or "")
-    child_license_model = el.find("LicenseModel")
-    if child_license_model is not None:
-        out["license_model"] = str(child_license_model.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out

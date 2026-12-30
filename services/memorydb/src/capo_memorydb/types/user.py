@@ -28,35 +28,6 @@ class User(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: User) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "access_string" in value:
-        out["AccessString"] = value["access_string"]
-    if "acl_names" in value:
-        import capo_memorydb.types.acl_name_list
-
-        out["ACLNames"] = capo_memorydb.types.acl_name_list.serialize_aws_json_1_1(
-            value["acl_names"]
-        )
-    if "minimum_engine_version" in value:
-        out["MinimumEngineVersion"] = value["minimum_engine_version"]
-    if "authentication" in value:
-        import capo_memorydb.types.authentication
-
-        out["Authentication"] = (
-            capo_memorydb.types.authentication.serialize_aws_json_1_1(
-                value["authentication"]
-            )
-        )
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -87,33 +58,6 @@ def deserialize_aws_json_1_1(data: dict) -> User:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: User) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "access_string" in value:
-        out["AccessString"] = value["access_string"]
-    if "acl_names" in value:
-        import capo_memorydb.types.acl_name_list
-
-        out["ACLNames"] = capo_memorydb.types.acl_name_list.serialize_cbor(
-            value["acl_names"]
-        )
-    if "minimum_engine_version" in value:
-        out["MinimumEngineVersion"] = value["minimum_engine_version"]
-    if "authentication" in value:
-        import capo_memorydb.types.authentication
-
-        out["Authentication"] = capo_memorydb.types.authentication.serialize_cbor(
-            value["authentication"]
-        )
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

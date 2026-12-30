@@ -32,51 +32,6 @@ class MedicalScribeTranscriptItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeTranscriptItem) -> dict:
-    out: dict = {}
-    out["BeginAudioTime"] = (
-        "NaN"
-        if value.get("begin_audio_time", 0) != value.get("begin_audio_time", 0)
-        else "Infinity"
-        if value.get("begin_audio_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("begin_audio_time", 0) == float("-inf")
-        else value.get("begin_audio_time", 0)
-    )
-    out["EndAudioTime"] = (
-        "NaN"
-        if value.get("end_audio_time", 0) != value.get("end_audio_time", 0)
-        else "Infinity"
-        if value.get("end_audio_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("end_audio_time", 0) == float("-inf")
-        else value.get("end_audio_time", 0)
-    )
-    if "type" in value:
-        import capo_transcribe_streaming.types.medical_scribe_transcript_item_type
-
-        out["Type"] = (
-            capo_transcribe_streaming.types.medical_scribe_transcript_item_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "vocabulary_filter_match" in value:
-        out["VocabularyFilterMatch"] = value["vocabulary_filter_match"]
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalScribeTranscriptItem:
     out: MedicalScribeTranscriptItem = {}  # type: ignore[typeddict-item]
     if data.get("BeginAudioTime") is not None:

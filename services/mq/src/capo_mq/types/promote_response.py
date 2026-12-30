@@ -14,13 +14,6 @@ class PromoteResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromoteResponse) -> dict:
-    out: dict = {}
-    if "broker_id" in value:
-        out["brokerId"] = value["broker_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> PromoteResponse:
     out: PromoteResponse = {}  # type: ignore[typeddict-item]
     if data.get("brokerId") is not None:

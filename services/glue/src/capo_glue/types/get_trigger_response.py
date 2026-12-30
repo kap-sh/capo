@@ -14,17 +14,6 @@ class GetTriggerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTriggerResponse) -> dict:
-    out: dict = {}
-    if "trigger" in value:
-        import capo_glue.types.trigger
-
-        out["Trigger"] = capo_glue.types.trigger.serialize_aws_json_1_1(
-            value["trigger"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTriggerResponse:
     out: GetTriggerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Trigger") is not None:

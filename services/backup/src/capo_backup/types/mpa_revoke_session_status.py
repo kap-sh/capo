@@ -9,9 +9,5 @@ MpaRevokeSessionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MpaRevokeSessionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MpaRevokeSessionStatus:
     return cast(MpaRevokeSessionStatus, data)

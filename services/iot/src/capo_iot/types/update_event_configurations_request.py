@@ -25,16 +25,3 @@ def serialize_json(value: UpdateEventConfigurationsRequest) -> dict:
             value["event_configurations"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEventConfigurationsRequest:
-    out: UpdateEventConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventConfigurations") is not None:
-        import capo_iot.types.event_configurations
-
-        out["event_configurations"] = (
-            capo_iot.types.event_configurations.deserialize_json(
-                data["eventConfigurations"]
-            )
-        )
-    return out

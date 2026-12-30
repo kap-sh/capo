@@ -21,27 +21,6 @@ class LoadBalancerTlsCertificateRenewalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoadBalancerTlsCertificateRenewalSummary) -> dict:
-    out: dict = {}
-    if "renewal_status" in value:
-        import capo_lightsail.types.load_balancer_tls_certificate_renewal_status
-
-        out["renewalStatus"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_renewal_status.serialize_aws_json_1_1(
-                value["renewal_status"]
-            )
-        )
-    if "domain_validation_options" in value:
-        import capo_lightsail.types.load_balancer_tls_certificate_domain_validation_option_list
-
-        out["domainValidationOptions"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_domain_validation_option_list.serialize_aws_json_1_1(
-                value["domain_validation_options"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificateRenewalSummary:
     out: LoadBalancerTlsCertificateRenewalSummary = {}  # type: ignore[typeddict-item]
     if data.get("renewalStatus") is not None:

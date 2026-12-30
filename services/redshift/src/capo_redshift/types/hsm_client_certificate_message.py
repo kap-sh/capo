@@ -21,22 +21,6 @@ class HsmClientCertificateMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: HsmClientCertificateMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "hsm_client_certificates" in value:
-        import capo_redshift.types.hsm_client_certificate_list
-
-        capo_redshift.types.hsm_client_certificate_list.serialize_query(
-            value["hsm_client_certificates"],
-            pairs,
-            f"{key_prefix}HsmClientCertificates",
-        )
-
-
 def deserialize_query(el: Element) -> HsmClientCertificateMessage:
     out: HsmClientCertificateMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

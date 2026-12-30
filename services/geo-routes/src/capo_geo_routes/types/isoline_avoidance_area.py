@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_geo_routes.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_geo_routes.types.isoline_avoidance_area_geometry
     import capo_geo_routes.types.isoline_avoidance_area_geometry_list
@@ -40,29 +38,6 @@ def serialize_json(value: IsolineAvoidanceArea) -> dict:
             value["geometry"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> IsolineAvoidanceArea:
-    out: IsolineAvoidanceArea = {}  # type: ignore[typeddict-item]
-    if data.get("Except") is not None:
-        import capo_geo_routes.types.isoline_avoidance_area_geometry_list
-
-        out["except"] = (
-            capo_geo_routes.types.isoline_avoidance_area_geometry_list.deserialize_json(
-                data["Except"]
-            )
-        )
-    if data.get("Geometry") is not None:
-        import capo_geo_routes.types.isoline_avoidance_area_geometry
-
-        out["geometry"] = (
-            capo_geo_routes.types.isoline_avoidance_area_geometry.deserialize_json(
-                data["Geometry"]
-            )
-        )
-    else:
-        raise DeserializationError("IsolineAvoidanceArea.geometry required")
     return out
 
 

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_resiliencehubv2.errors import DeserializationError, SerializationError
+from capo_resiliencehubv2.errors import DeserializationError
 from capo_resiliencehubv2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ ScoreSignalDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoreSignalDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ScoreSignalDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "failureModeFindingSeverity" in value:
-        import capo_resiliencehubv2.types.failure_mode_finding_severity_details
-
-        return {
-            "failureModeFindingSeverity": capo_resiliencehubv2.types.failure_mode_finding_severity_details.serialize_json(
-                value["failureModeFindingSeverity"]
-            )
-        }
-    elif "failureModeFindingResolutionRate" in value:
-        import capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_details
-
-        return {
-            "failureModeFindingResolutionRate": capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_details.serialize_json(
-                value["failureModeFindingResolutionRate"]
-            )
-        }
-    elif "testRunSuccessRate" in value:
-        import capo_resiliencehubv2.types.test_run_success_rate_details
-
-        return {
-            "testRunSuccessRate": capo_resiliencehubv2.types.test_run_success_rate_details.serialize_json(
-                value["testRunSuccessRate"]
-            )
-        }
-    else:
-        raise SerializationError("ScoreSignalDetails: no variant present")
-
-
 def deserialize_json(data: dict) -> ScoreSignalDetails:
     if data.get("failureModeFindingSeverity") is not None:
         import capo_resiliencehubv2.types.failure_mode_finding_severity_details

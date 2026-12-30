@@ -25,16 +25,6 @@ class StateCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StateCapability) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["version"] = value["version"]
-    if "properties" in value:
-        out["properties"] = value["properties"]
-    return out
-
-
 def deserialize_json(data: dict) -> StateCapability:
     out: StateCapability = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

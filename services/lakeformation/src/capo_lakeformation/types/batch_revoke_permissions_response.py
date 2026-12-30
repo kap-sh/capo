@@ -16,19 +16,6 @@ class BatchRevokePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchRevokePermissionsResponse) -> dict:
-    out: dict = {}
-    if "failures" in value:
-        import capo_lakeformation.types.batch_permissions_failure_list
-
-        out["Failures"] = (
-            capo_lakeformation.types.batch_permissions_failure_list.serialize_json(
-                value["failures"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchRevokePermissionsResponse:
     out: BatchRevokePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Failures") is not None:

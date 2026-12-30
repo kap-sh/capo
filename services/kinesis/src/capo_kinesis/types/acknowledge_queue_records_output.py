@@ -17,25 +17,6 @@ class AcknowledgeQueueRecordsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcknowledgeQueueRecordsOutput) -> dict:
-    out: dict = {}
-    import capo_kinesis.types.acknowledge_queue_records_result_entry_list
-
-    out["Successful"] = (
-        capo_kinesis.types.acknowledge_queue_records_result_entry_list.serialize_aws_json_1_1(
-            value["successful"]
-        )
-    )
-    import capo_kinesis.types.acknowledge_queue_records_error_entry_list
-
-    out["Failed"] = (
-        capo_kinesis.types.acknowledge_queue_records_error_entry_list.serialize_aws_json_1_1(
-            value["failed"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AcknowledgeQueueRecordsOutput:
     out: AcknowledgeQueueRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:

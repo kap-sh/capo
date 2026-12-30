@@ -11,17 +11,6 @@ __listOfTransportStreamProgram: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfTransportStreamProgram) -> list:
-    import capo_mediaconnect.types.transport_stream_program
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mediaconnect.types.transport_stream_program.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfTransportStreamProgram:
     import capo_mediaconnect.types.transport_stream_program
 

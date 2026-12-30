@@ -14,16 +14,6 @@ class UpdateStateMachineAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateStateMachineAliasOutput) -> dict:
-    out: dict = {}
-    import capo_sfn.types.timestamp
-
-    out["updateDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["update_date"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateStateMachineAliasOutput:
     out: UpdateStateMachineAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("updateDate") is not None:

@@ -21,22 +21,6 @@ class EntitlementUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntitlementUsage) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["ConsumedValue"] = value["consumed_value"]
-    if "max_count" in value:
-        out["MaxCount"] = value["max_count"]
-    import capo_license_manager.types.entitlement_data_unit
-
-    out["Unit"] = (
-        capo_license_manager.types.entitlement_data_unit.serialize_aws_json_1_1(
-            value["unit"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntitlementUsage:
     out: EntitlementUsage = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

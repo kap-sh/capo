@@ -20,16 +20,6 @@ class InvalidS3ConfigurationException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InvalidS3ConfigurationException_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "bucket" in value:
-        pairs.append((f"{key_prefix}Bucket", str(value["bucket"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> InvalidS3ConfigurationException_:
     out: InvalidS3ConfigurationException_ = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")

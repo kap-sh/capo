@@ -20,29 +20,6 @@ class CustomLabel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomLabel) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "geometry" in value:
-        import capo_rekognition.types.geometry
-
-        out["Geometry"] = capo_rekognition.types.geometry.serialize_aws_json_1_1(
-            value["geometry"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomLabel:
     out: CustomLabel = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

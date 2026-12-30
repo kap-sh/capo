@@ -36,36 +36,6 @@ def serialize_aws_json_1_0(value: OpportunitySearchPredicate) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchPredicate:
-    out: OpportunitySearchPredicate = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        import capo_partnercentral_selling.types.opportunity_search_filter_name
-
-        out["key"] = (
-            capo_partnercentral_selling.types.opportunity_search_filter_name.deserialize_aws_json_1_0(
-                data["Key"]
-            )
-        )
-    else:
-        import typing
-
-        out["key"] = typing.cast(
-            "capo_partnercentral_selling.types.opportunity_search_filter_name.OpportunitySearchFilterName",
-            "",
-        )
-    if data.get("Value") is not None:
-        import capo_partnercentral_selling.types.opportunity_search_filter_value
-
-        out["value"] = (
-            capo_partnercentral_selling.types.opportunity_search_filter_value.deserialize_aws_json_1_0(
-                data["Value"]
-            )
-        )
-    else:
-        out["value"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: OpportunitySearchPredicate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:

@@ -9,13 +9,6 @@ class AssetValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetValue) -> dict:
-    out: dict = {}
-    if "href" in value:
-        out["Href"] = value["href"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssetValue:
     out: AssetValue = {}  # type: ignore[typeddict-item]
     if data.get("Href") is not None:

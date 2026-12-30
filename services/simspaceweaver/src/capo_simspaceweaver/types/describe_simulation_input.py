@@ -17,12 +17,3 @@ class DescribeSimulationInput(TypedDict, closed=True):
 def serialize_json(value: DescribeSimulationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSimulationInput:
-    out: DescribeSimulationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Simulation") is not None:
-        out["simulation"] = data["Simulation"]
-    else:
-        out["simulation"] = ""
-    return out

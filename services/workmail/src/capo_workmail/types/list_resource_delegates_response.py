@@ -17,21 +17,6 @@ class ListResourceDelegatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceDelegatesResponse) -> dict:
-    out: dict = {}
-    if "delegates" in value:
-        import capo_workmail.types.resource_delegates
-
-        out["Delegates"] = (
-            capo_workmail.types.resource_delegates.serialize_aws_json_1_1(
-                value["delegates"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourceDelegatesResponse:
     out: ListResourceDelegatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Delegates") is not None:

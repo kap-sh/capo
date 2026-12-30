@@ -35,24 +35,3 @@ def serialize_aws_json_1_0(value: UsageAmount) -> dict:
         else value["amount"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UsageAmount:
-    out: UsageAmount = {}  # type: ignore[typeddict-item]
-    if data.get("startHour") is not None:
-        import capo_bcm_pricing_calculator.types._prelude.timestamp
-
-        out["start_hour"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["startHour"]
-            )
-        )
-    else:
-        import datetime
-
-        out["start_hour"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("amount") is not None:
-        out["amount"] = float(data["amount"])
-    else:
-        out["amount"] = 0.0
-    return out

@@ -17,18 +17,6 @@ class HarnessTokenUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessTokenUsage) -> dict:
-    out: dict = {}
-    out["inputTokens"] = value["input_tokens"]
-    out["outputTokens"] = value["output_tokens"]
-    out["totalTokens"] = value["total_tokens"]
-    if "cache_read_input_tokens" in value:
-        out["cacheReadInputTokens"] = value["cache_read_input_tokens"]
-    if "cache_write_input_tokens" in value:
-        out["cacheWriteInputTokens"] = value["cache_write_input_tokens"]
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessTokenUsage:
     out: HarnessTokenUsage = {}  # type: ignore[typeddict-item]
     if data.get("inputTokens") is not None:

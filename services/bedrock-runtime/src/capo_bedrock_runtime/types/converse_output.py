@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_runtime.errors import DeserializationError
 from capo_bedrock_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ ConverseOutput: TypeAlias = ConverseOutputMessageMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConverseOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ConverseOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "message" in value:
-        import capo_bedrock_runtime.types.message
-
-        return {
-            "message": capo_bedrock_runtime.types.message.serialize_json(
-                value["message"]
-            )
-        }
-    else:
-        raise SerializationError("ConverseOutput: no variant present")
-
-
 def deserialize_json(data: dict) -> ConverseOutput:
     if data.get("message") is not None:
         import capo_bedrock_runtime.types.message

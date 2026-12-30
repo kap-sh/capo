@@ -42,52 +42,6 @@ class SecurityGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SecurityGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "group_id" in value:
-        pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-    if "ip_permissions_egress" in value:
-        import capo_ec2.types.ip_permission_list
-
-        capo_ec2.types.ip_permission_list.serialize_ec2_query(
-            value["ip_permissions_egress"], pairs, f"{key_prefix}IpPermissionsEgress"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-    if "security_group_arn" in value:
-        pairs.append(
-            (f"{key_prefix}SecurityGroupArn", str(value["security_group_arn"]))
-        )
-    if "max_rules" in value:
-        pairs.append((f"{key_prefix}MaxRules", str(value["max_rules"])))
-    if "max_rules_update" in value:
-        import capo_ec2.types.max_rules_update
-
-        capo_ec2.types.max_rules_update.serialize_ec2_query(
-            value["max_rules_update"], pairs, f"{key_prefix}MaxRulesUpdate"
-        )
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "group_name" in value:
-        pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}GroupDescription", str(value["description"])))
-    if "ip_permissions" in value:
-        import capo_ec2.types.ip_permission_list
-
-        capo_ec2.types.ip_permission_list.serialize_ec2_query(
-            value["ip_permissions"], pairs, f"{key_prefix}IpPermissions"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> SecurityGroup:
     out: SecurityGroup = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")

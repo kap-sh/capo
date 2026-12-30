@@ -44,26 +44,3 @@ def serialize_json(value: ModifySelfManagedConfiguration) -> dict:
     if "historical_context_window_size" in value:
         out["historicalContextWindowSize"] = value["historical_context_window_size"]
     return out
-
-
-def deserialize_json(data: dict) -> ModifySelfManagedConfiguration:
-    out: ModifySelfManagedConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("triggerConditions") is not None:
-        import capo_bedrock_agentcore_control.types.trigger_condition_input_list
-
-        out["trigger_conditions"] = (
-            capo_bedrock_agentcore_control.types.trigger_condition_input_list.deserialize_json(
-                data["triggerConditions"]
-            )
-        )
-    if data.get("invocationConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.modify_invocation_configuration_input
-
-        out["invocation_configuration"] = (
-            capo_bedrock_agentcore_control.types.modify_invocation_configuration_input.deserialize_json(
-                data["invocationConfiguration"]
-            )
-        )
-    if data.get("historicalContextWindowSize") is not None:
-        out["historical_context_window_size"] = data["historicalContextWindowSize"]
-    return out

@@ -37,22 +37,3 @@ def serialize_json(value: ReservationPlanSettings) -> dict:
     if "reserved_slots" in value:
         out["reservedSlots"] = value["reserved_slots"]
     return out
-
-
-def deserialize_json(data: dict) -> ReservationPlanSettings:
-    out: ReservationPlanSettings = {}  # type: ignore[typeddict-item]
-    if data.get("commitment") is not None:
-        import capo_mediaconvert.types.commitment
-
-        out["commitment"] = capo_mediaconvert.types.commitment.deserialize_json(
-            data["commitment"]
-        )
-    if data.get("renewalType") is not None:
-        import capo_mediaconvert.types.renewal_type
-
-        out["renewal_type"] = capo_mediaconvert.types.renewal_type.deserialize_json(
-            data["renewalType"]
-        )
-    if data.get("reservedSlots") is not None:
-        out["reserved_slots"] = data["reservedSlots"]
-    return out

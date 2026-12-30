@@ -41,23 +41,6 @@ class SubsidiaryAuthorizationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubsidiaryAuthorizationSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_name" in value:
-        out["ResourceName"] = value["resource_name"]
-    if "subsidiary_account_id" in value:
-        out["SubsidiaryAccountId"] = value["subsidiary_account_id"]
-    if "created_date" in value:
-        out["CreatedDate"] = value["created_date"]
-    return out
-
-
 def deserialize_json(data: dict) -> SubsidiaryAuthorizationSummary:
     out: SubsidiaryAuthorizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

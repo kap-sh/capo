@@ -41,20 +41,3 @@ def serialize_aws_json_1_0(value: ListDeploymentsInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListDeploymentsInput:
-    out: ListDeploymentsInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("environmentName") is not None:
-        out["environment_name"] = data["environmentName"]
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    if data.get("serviceInstanceName") is not None:
-        out["service_instance_name"] = data["serviceInstanceName"]
-    if data.get("componentName") is not None:
-        out["component_name"] = data["componentName"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

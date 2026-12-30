@@ -20,12 +20,3 @@ def serialize_json(value: DeleteCodeSecurityIntegrationRequest) -> dict:
     out: dict = {}
     out["integrationArn"] = value["integration_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCodeSecurityIntegrationRequest:
-    out: DeleteCodeSecurityIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("integrationArn") is not None:
-        out["integration_arn"] = data["integrationArn"]
-    else:
-        out["integration_arn"] = ""
-    return out

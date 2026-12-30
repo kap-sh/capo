@@ -16,18 +16,6 @@ class GetPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetPolicyResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "policy" in value:
-        import capo_iam.types.policy
-
-        capo_iam.types.policy.serialize_query(
-            value["policy"], pairs, f"{key_prefix}Policy"
-        )
-
-
 def deserialize_query(el: Element) -> GetPolicyResponse:
     out: GetPolicyResponse = {}  # type: ignore[typeddict-item]
     child_policy = el.find("Policy")

@@ -11,14 +11,6 @@ class VideoSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoSegment) -> dict:
-    out: dict = {}
-    out["s3Uri"] = value["s3_uri"]
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    return out
-
-
 def deserialize_json(data: dict) -> VideoSegment:
     out: VideoSegment = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:

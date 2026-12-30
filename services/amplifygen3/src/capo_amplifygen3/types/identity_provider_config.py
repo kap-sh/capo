@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_amplifygen3.errors import DeserializationError, SerializationError
+from capo_amplifygen3.errors import DeserializationError
 from capo_amplifygen3.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ IdentityProviderConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProviderConfig) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"IdentityProviderConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Oidc" in value:
-        import capo_amplifygen3.types.oidc_config_output
-
-        return {
-            "Oidc": capo_amplifygen3.types.oidc_config_output.serialize_json(
-                value["Oidc"]
-            )
-        }
-    elif "IamIdentityCenter" in value:
-        import capo_amplifygen3.types.iam_identity_center_config
-
-        return {
-            "IamIdentityCenter": capo_amplifygen3.types.iam_identity_center_config.serialize_json(
-                value["IamIdentityCenter"]
-            )
-        }
-    else:
-        raise SerializationError("IdentityProviderConfig: no variant present")
-
-
 def deserialize_json(data: dict) -> IdentityProviderConfig:
     if data.get("Oidc") is not None:
         import capo_amplifygen3.types.oidc_config_output

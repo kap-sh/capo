@@ -57,38 +57,3 @@ def serialize_aws_json_1_1(value: ListDiscoveredResourcesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesRequest:
-    out: ListDiscoveredResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceType") is not None:
-        import capo_config_service.types.resource_type
-
-        out["resource_type"] = (
-            capo_config_service.types.resource_type.deserialize_aws_json_1_1(
-                data["resourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_config_service.types.resource_type.ResourceType", ""
-        )
-    if data.get("resourceIds") is not None:
-        import capo_config_service.types.resource_id_list
-
-        out["resource_ids"] = (
-            capo_config_service.types.resource_id_list.deserialize_aws_json_1_1(
-                data["resourceIds"]
-            )
-        )
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("includeDeletedResources") is not None:
-        out["include_deleted_resources"] = data["includeDeletedResources"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

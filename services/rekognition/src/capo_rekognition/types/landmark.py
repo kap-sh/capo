@@ -19,37 +19,6 @@ class Landmark(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Landmark) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_rekognition.types.landmark_type
-
-        out["Type"] = capo_rekognition.types.landmark_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "x" in value:
-        out["X"] = (
-            "NaN"
-            if value["x"] != value["x"]
-            else "Infinity"
-            if value["x"] == float("inf")
-            else "-Infinity"
-            if value["x"] == float("-inf")
-            else value["x"]
-        )
-    if "y" in value:
-        out["Y"] = (
-            "NaN"
-            if value["y"] != value["y"]
-            else "Infinity"
-            if value["y"] == float("inf")
-            else "-Infinity"
-            if value["y"] == float("-inf")
-            else value["y"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Landmark:
     out: Landmark = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

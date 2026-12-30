@@ -11,8 +11,3 @@ class DeleteModelInvocationLoggingConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteModelInvocationLoggingConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteModelInvocationLoggingConfigurationRequest:
-    out: DeleteModelInvocationLoggingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

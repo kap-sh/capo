@@ -22,23 +22,6 @@ class ExecuteQueryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteQueryResponse) -> dict:
-    out: dict = {}
-    if "columns" in value:
-        import capo_iotsitewise.types.columns_list
-
-        out["columns"] = capo_iotsitewise.types.columns_list.serialize_json(
-            value["columns"]
-        )
-    if "rows" in value:
-        import capo_iotsitewise.types.rows
-
-        out["rows"] = capo_iotsitewise.types.rows.serialize_json(value["rows"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecuteQueryResponse:
     out: ExecuteQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("columns") is not None:

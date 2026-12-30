@@ -87,53 +87,6 @@ def serialize_json(value: WaypointOptimizationWaypoint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationWaypoint:
-    out: WaypointOptimizationWaypoint = {}  # type: ignore[typeddict-item]
-    if data.get("AccessHours") is not None:
-        import capo_geo_routes.types.waypoint_optimization_access_hours
-
-        out["access_hours"] = (
-            capo_geo_routes.types.waypoint_optimization_access_hours.deserialize_json(
-                data["AccessHours"]
-            )
-        )
-    if data.get("AppointmentTime") is not None:
-        out["appointment_time"] = data["AppointmentTime"]
-    if data.get("Before") is not None:
-        import capo_geo_routes.types.before_waypoints_list
-
-        out["before"] = capo_geo_routes.types.before_waypoints_list.deserialize_json(
-            data["Before"]
-        )
-    if data.get("Heading") is not None:
-        out["heading"] = float(data["Heading"])
-    else:
-        out["heading"] = 0
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("Position") is not None:
-        import capo_geo_routes.types.position
-
-        out["position"] = capo_geo_routes.types.position.deserialize_json(
-            data["Position"]
-        )
-    else:
-        out["position"] = []
-    if data.get("ServiceDuration") is not None:
-        out["service_duration"] = data["ServiceDuration"]
-    else:
-        out["service_duration"] = 0
-    if data.get("SideOfStreet") is not None:
-        import capo_geo_routes.types.waypoint_optimization_side_of_street_options
-
-        out["side_of_street"] = (
-            capo_geo_routes.types.waypoint_optimization_side_of_street_options.deserialize_json(
-                data["SideOfStreet"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationWaypoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_hours" in value:

@@ -17,12 +17,3 @@ class DescribeRepositoryAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeRepositoryAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeRepositoryAssociationRequest:
-    out: DescribeRepositoryAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssociationArn") is not None:
-        out["association_arn"] = data["AssociationArn"]
-    else:
-        out["association_arn"] = ""
-    return out

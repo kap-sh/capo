@@ -54,27 +54,6 @@ def serialize_json(value: SAMLOptionsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SAMLOptionsInput:
-    out: SAMLOptionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("Idp") is not None:
-        import capo_opensearch.types.saml_idp
-
-        out["idp"] = capo_opensearch.types.saml_idp.deserialize_json(data["Idp"])
-    if data.get("MasterUserName") is not None:
-        out["master_user_name"] = data["MasterUserName"]
-    if data.get("MasterBackendRole") is not None:
-        out["master_backend_role"] = data["MasterBackendRole"]
-    if data.get("SubjectKey") is not None:
-        out["subject_key"] = data["SubjectKey"]
-    if data.get("RolesKey") is not None:
-        out["roles_key"] = data["RolesKey"]
-    if data.get("SessionTimeoutMinutes") is not None:
-        out["session_timeout_minutes"] = data["SessionTimeoutMinutes"]
-    return out
-
-
 def redact_sensitive(value: SAMLOptionsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_name" in value:

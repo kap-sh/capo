@@ -29,27 +29,6 @@ class TestTemplateVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestTemplateVersionSummary) -> dict:
-    out: dict = {}
-    out["testTemplateArn"] = value["test_template_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "version_description" in value:
-        out["versionDescription"] = value["version_description"]
-    if "version_created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["versionCreatedAt"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-                value["version_created_at"]
-            )
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> TestTemplateVersionSummary:
     out: TestTemplateVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("testTemplateArn") is not None:

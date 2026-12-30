@@ -18,23 +18,6 @@ class CharacterSet(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CharacterSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "character_set_name" in value:
-        pairs.append(
-            (f"{key_prefix}CharacterSetName", str(value["character_set_name"]))
-        )
-    if "character_set_description" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CharacterSetDescription",
-                str(value["character_set_description"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> CharacterSet:
     out: CharacterSet = {}  # type: ignore[typeddict-item]
     child_character_set_name = el.find("CharacterSetName")

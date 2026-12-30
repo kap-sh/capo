@@ -19,21 +19,6 @@ class GetRelationalDatabaseSnapshotsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRelationalDatabaseSnapshotsResult) -> dict:
-    out: dict = {}
-    if "relational_database_snapshots" in value:
-        import capo_lightsail.types.relational_database_snapshot_list
-
-        out["relationalDatabaseSnapshots"] = (
-            capo_lightsail.types.relational_database_snapshot_list.serialize_aws_json_1_1(
-                value["relational_database_snapshots"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseSnapshotsResult:
     out: GetRelationalDatabaseSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("relationalDatabaseSnapshots") is not None:

@@ -17,21 +17,6 @@ class ListADAssessmentsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListADAssessmentsResult) -> dict:
-    out: dict = {}
-    if "assessments" in value:
-        import capo_directory_service.types.assessments
-
-        out["Assessments"] = (
-            capo_directory_service.types.assessments.serialize_aws_json_1_1(
-                value["assessments"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListADAssessmentsResult:
     out: ListADAssessmentsResult = {}  # type: ignore[typeddict-item]
     if data.get("Assessments") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListADAssessmentsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListADAssessmentsResult) -> dict:
-    out: dict = {}
-    if "assessments" in value:
-        import capo_directory_service.types.assessments
-
-        out["Assessments"] = capo_directory_service.types.assessments.serialize_cbor(
-            value["assessments"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListADAssessmentsResult:
     out: ListADAssessmentsResult = {}  # type: ignore[typeddict-item]
     if data.get("Assessments") is not None:

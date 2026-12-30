@@ -42,56 +42,6 @@ class CreateThreatModelOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateThreatModelOutput) -> dict:
-    out: dict = {}
-    out["threatModelId"] = value["threat_model_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "agent_space_id" in value:
-        out["agentSpaceId"] = value["agent_space_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "assets" in value:
-        import capo_securityagent.types.assets
-
-        out["assets"] = capo_securityagent.types.assets.serialize_json(value["assets"])
-    if "scope_docs" in value:
-        import capo_securityagent.types.document_list
-
-        out["scopeDocs"] = capo_securityagent.types.document_list.serialize_json(
-            value["scope_docs"]
-        )
-    if "service_role" in value:
-        out["serviceRole"] = value["service_role"]
-    if "log_config" in value:
-        import capo_securityagent.types.cloud_watch_log
-
-        out["logConfig"] = capo_securityagent.types.cloud_watch_log.serialize_json(
-            value["log_config"]
-        )
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    if "report_destination" in value:
-        import capo_securityagent.types.report_destination
-
-        out["reportDestination"] = (
-            capo_securityagent.types.report_destination.serialize_json(
-                value["report_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateThreatModelOutput:
     out: CreateThreatModelOutput = {}  # type: ignore[typeddict-item]
     if data.get("threatModelId") is not None:

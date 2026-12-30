@@ -9,15 +9,6 @@ MemberDetailList: TypeAlias = list["capo_detective.types.member_detail.MemberDet
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberDetailList) -> list:
-    import capo_detective.types.member_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_detective.types.member_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MemberDetailList:
     import capo_detective.types.member_detail
 

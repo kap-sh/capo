@@ -53,32 +53,3 @@ def serialize_aws_json_1_1(value: UpdateInstanceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateInstanceRequest:
-    out: UpdateInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_sso_admin.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_sso_admin.types.encryption_configuration.deserialize_aws_json_1_1(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("PermissionSetsEnabled") is not None:
-        out["permission_sets_enabled"] = data["PermissionSetsEnabled"]
-    if data.get("NetworkConfiguration") is not None:
-        import capo_sso_admin.types.network_configuration_info
-
-        out["network_configuration"] = (
-            capo_sso_admin.types.network_configuration_info.deserialize_aws_json_1_1(
-                data["NetworkConfiguration"]
-            )
-        )
-    return out

@@ -10,9 +10,5 @@ SigningAlg: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigningAlg) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SigningAlg:
     return cast(SigningAlg, data)

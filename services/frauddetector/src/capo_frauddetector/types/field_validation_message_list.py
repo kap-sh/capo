@@ -11,19 +11,6 @@ fieldValidationMessageList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: fieldValidationMessageList) -> list:
-    import capo_frauddetector.types.field_validation_message
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_frauddetector.types.field_validation_message.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> fieldValidationMessageList:
     import capo_frauddetector.types.field_validation_message
 

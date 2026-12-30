@@ -31,37 +31,6 @@ class LoadBalancerTlsCertificateDomainValidationRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: LoadBalancerTlsCertificateDomainValidationRecord,
-) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "value" in value:
-        out["value"] = value["value"]
-    if "validation_status" in value:
-        import capo_lightsail.types.load_balancer_tls_certificate_domain_status
-
-        out["validationStatus"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_domain_status.serialize_aws_json_1_1(
-                value["validation_status"]
-            )
-        )
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "dns_record_creation_state" in value:
-        import capo_lightsail.types.load_balancer_tls_certificate_dns_record_creation_state
-
-        out["dnsRecordCreationState"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_dns_record_creation_state.serialize_aws_json_1_1(
-                value["dns_record_creation_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> LoadBalancerTlsCertificateDomainValidationRecord:

@@ -11,9 +11,5 @@ TestSourceOutcome: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSourceOutcome) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TestSourceOutcome:
     return cast(TestSourceOutcome, data)

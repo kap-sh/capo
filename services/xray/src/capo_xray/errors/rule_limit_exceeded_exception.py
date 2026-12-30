@@ -16,13 +16,6 @@ class RuleLimitExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> RuleLimitExceededException_:
     out: RuleLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

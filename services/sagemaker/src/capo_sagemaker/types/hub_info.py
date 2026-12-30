@@ -38,45 +38,6 @@ class HubInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HubInfo) -> dict:
-    out: dict = {}
-    if "hub_name" in value:
-        out["HubName"] = value["hub_name"]
-    if "hub_arn" in value:
-        out["HubArn"] = value["hub_arn"]
-    if "hub_display_name" in value:
-        out["HubDisplayName"] = value["hub_display_name"]
-    if "hub_description" in value:
-        out["HubDescription"] = value["hub_description"]
-    if "hub_search_keywords" in value:
-        import capo_sagemaker.types.hub_search_keyword_list
-
-        out["HubSearchKeywords"] = (
-            capo_sagemaker.types.hub_search_keyword_list.serialize_aws_json_1_1(
-                value["hub_search_keywords"]
-            )
-        )
-    if "hub_status" in value:
-        import capo_sagemaker.types.hub_status
-
-        out["HubStatus"] = capo_sagemaker.types.hub_status.serialize_aws_json_1_1(
-            value["hub_status"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> HubInfo:
     out: HubInfo = {}  # type: ignore[typeddict-item]
     if data.get("HubName") is not None:

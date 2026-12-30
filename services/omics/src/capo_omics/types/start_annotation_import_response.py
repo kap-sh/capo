@@ -14,12 +14,6 @@ class StartAnnotationImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAnnotationImportResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartAnnotationImportResponse:
     out: StartAnnotationImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

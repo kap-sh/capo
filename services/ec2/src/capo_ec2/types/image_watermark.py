@@ -29,36 +29,6 @@ class ImageWatermark(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ImageWatermark, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "watermark_key" in value:
-        pairs.append((f"{key_prefix}WatermarkKey", str(value["watermark_key"])))
-    if "source_image_region" in value:
-        pairs.append(
-            (f"{key_prefix}SourceImageRegion", str(value["source_image_region"]))
-        )
-    if "source_image_id" in value:
-        pairs.append((f"{key_prefix}SourceImageId", str(value["source_image_id"])))
-    if "source_image_creation_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["source_image_creation_time"],
-            pairs,
-            f"{key_prefix}SourceImageCreationTime",
-        )
-    if "watermark_creation_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["watermark_creation_time"],
-            pairs,
-            f"{key_prefix}WatermarkCreationTime",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ImageWatermark:
     out: ImageWatermark = {}  # type: ignore[typeddict-item]
     child_watermark_key = el.find("watermarkKey")

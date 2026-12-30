@@ -23,14 +23,3 @@ def serialize_json(value: RunConfigurations) -> dict:
             value["vpc_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RunConfigurations:
-    out: RunConfigurations = {}  # type: ignore[typeddict-item]
-    if data.get("vpcConfig") is not None:
-        import capo_omics.types.vpc_config
-
-        out["vpc_config"] = capo_omics.types.vpc_config.deserialize_json(
-            data["vpcConfig"]
-        )
-    return out

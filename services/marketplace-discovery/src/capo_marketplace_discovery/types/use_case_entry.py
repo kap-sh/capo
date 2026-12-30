@@ -16,16 +16,6 @@ class UseCaseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UseCaseEntry) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.use_case
-
-    out["useCase"] = capo_marketplace_discovery.types.use_case.serialize_json(
-        value["use_case"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UseCaseEntry:
     out: UseCaseEntry = {}  # type: ignore[typeddict-item]
     if data.get("useCase") is not None:

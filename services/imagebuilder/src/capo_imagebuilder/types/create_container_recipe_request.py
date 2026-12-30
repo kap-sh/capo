@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_imagebuilder.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_imagebuilder.types.boolean
     import capo_imagebuilder.types.client_token
@@ -132,89 +130,4 @@ def serialize_json(value: CreateContainerRecipeRequest) -> dict:
     out["clientToken"] = value["client_token"]
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateContainerRecipeRequest:
-    out: CreateContainerRecipeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("containerType") is not None:
-        import capo_imagebuilder.types.container_type
-
-        out["container_type"] = capo_imagebuilder.types.container_type.deserialize_json(
-            data["containerType"]
-        )
-    else:
-        import typing
-
-        out["container_type"] = typing.cast(
-            "capo_imagebuilder.types.container_type.ContainerType", ""
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("semanticVersion") is not None:
-        out["semantic_version"] = data["semanticVersion"]
-    else:
-        out["semantic_version"] = ""
-    if data.get("components") is not None:
-        import capo_imagebuilder.types.component_configuration_list
-
-        out["components"] = (
-            capo_imagebuilder.types.component_configuration_list.deserialize_json(
-                data["components"]
-            )
-        )
-    if data.get("instanceConfiguration") is not None:
-        import capo_imagebuilder.types.instance_configuration
-
-        out["instance_configuration"] = (
-            capo_imagebuilder.types.instance_configuration.deserialize_json(
-                data["instanceConfiguration"]
-            )
-        )
-    if data.get("dockerfileTemplateData") is not None:
-        out["dockerfile_template_data"] = data["dockerfileTemplateData"]
-    if data.get("dockerfileTemplateUri") is not None:
-        out["dockerfile_template_uri"] = data["dockerfileTemplateUri"]
-    if data.get("platformOverride") is not None:
-        import capo_imagebuilder.types.platform
-
-        out["platform_override"] = capo_imagebuilder.types.platform.deserialize_json(
-            data["platformOverride"]
-        )
-    if data.get("imageOsVersionOverride") is not None:
-        out["image_os_version_override"] = data["imageOsVersionOverride"]
-    if data.get("parentImage") is not None:
-        out["parent_image"] = data["parentImage"]
-    else:
-        out["parent_image"] = ""
-    if data.get("tags") is not None:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
-    if data.get("workingDirectory") is not None:
-        out["working_directory"] = data["workingDirectory"]
-    if data.get("targetRepository") is not None:
-        import capo_imagebuilder.types.target_container_repository
-
-        out["target_repository"] = (
-            capo_imagebuilder.types.target_container_repository.deserialize_json(
-                data["targetRepository"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateContainerRecipeRequest.target_repository required"
-        )
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
     return out

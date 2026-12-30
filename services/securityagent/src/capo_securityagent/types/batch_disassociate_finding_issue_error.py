@@ -18,16 +18,6 @@ class BatchDisassociateFindingIssueError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateFindingIssueError) -> dict:
-    out: dict = {}
-    out["findingId"] = value["finding_id"]
-    import capo_securityagent.types.error_code
-
-    out["code"] = capo_securityagent.types.error_code.serialize_json(value["code"])
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDisassociateFindingIssueError:
     out: BatchDisassociateFindingIssueError = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:

@@ -27,22 +27,3 @@ def serialize_json(value: BatchDeleteThreatModelsInput) -> dict:
     )
     out["agentSpaceId"] = value["agent_space_id"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteThreatModelsInput:
-    out: BatchDeleteThreatModelsInput = {}  # type: ignore[typeddict-item]
-    if data.get("threatModelIds") is not None:
-        import capo_securityagent.types.threat_model_id_list
-
-        out["threat_model_ids"] = (
-            capo_securityagent.types.threat_model_id_list.deserialize_json(
-                data["threatModelIds"]
-            )
-        )
-    else:
-        out["threat_model_ids"] = []
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    return out

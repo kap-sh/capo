@@ -11,17 +11,6 @@ EvaluationAutomationRuleCategoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationAutomationRuleCategoryList) -> list:
-    import capo_connect.types.evaluation_automation_rule_category
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.evaluation_automation_rule_category.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EvaluationAutomationRuleCategoryList:
     import capo_connect.types.evaluation_automation_rule_category
 

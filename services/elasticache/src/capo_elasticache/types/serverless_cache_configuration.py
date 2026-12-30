@@ -20,22 +20,6 @@ class ServerlessCacheConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ServerlessCacheConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "serverless_cache_name" in value:
-        pairs.append(
-            (f"{key_prefix}ServerlessCacheName", str(value["serverless_cache_name"]))
-        )
-    if "engine" in value:
-        pairs.append((f"{key_prefix}Engine", str(value["engine"])))
-    if "major_engine_version" in value:
-        pairs.append(
-            (f"{key_prefix}MajorEngineVersion", str(value["major_engine_version"]))
-        )
-
-
 def deserialize_query(el: Element) -> ServerlessCacheConfiguration:
     out: ServerlessCacheConfiguration = {}  # type: ignore[typeddict-item]
     child_serverless_cache_name = el.find("ServerlessCacheName")

@@ -56,36 +56,3 @@ def serialize_json(value: CreateObjectRequest) -> dict:
     if "link_name" in value:
         out["LinkName"] = value["link_name"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateObjectRequest:
-    out: CreateObjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SchemaFacets") is not None:
-        import capo_clouddirectory.types.schema_facet_list
-
-        out["schema_facets"] = (
-            capo_clouddirectory.types.schema_facet_list.deserialize_json(
-                data["SchemaFacets"]
-            )
-        )
-    else:
-        out["schema_facets"] = []
-    if data.get("ObjectAttributeList") is not None:
-        import capo_clouddirectory.types.attribute_key_and_value_list
-
-        out["object_attribute_list"] = (
-            capo_clouddirectory.types.attribute_key_and_value_list.deserialize_json(
-                data["ObjectAttributeList"]
-            )
-        )
-    if data.get("ParentReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["parent_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["ParentReference"]
-            )
-        )
-    if data.get("LinkName") is not None:
-        out["link_name"] = data["LinkName"]
-    return out

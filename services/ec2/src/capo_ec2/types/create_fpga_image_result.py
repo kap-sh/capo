@@ -18,18 +18,6 @@ class CreateFpgaImageResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateFpgaImageResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "fpga_image_id" in value:
-        pairs.append((f"{key_prefix}FpgaImageId", str(value["fpga_image_id"])))
-    if "fpga_image_global_id" in value:
-        pairs.append(
-            (f"{key_prefix}FpgaImageGlobalId", str(value["fpga_image_global_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateFpgaImageResult:
     out: CreateFpgaImageResult = {}  # type: ignore[typeddict-item]
     child_fpga_image_id = el.find("fpgaImageId")

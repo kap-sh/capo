@@ -32,20 +32,3 @@ def serialize_aws_json_1_0(value: GetEventInput) -> dict:
     if "session_id" in value:
         out["sessionId"] = value["session_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetEventInput:
-    out: GetEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    else:
-        out["event_id"] = ""
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    return out

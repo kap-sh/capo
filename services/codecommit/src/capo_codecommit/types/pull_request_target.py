@@ -31,31 +31,6 @@ class PullRequestTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PullRequestTarget) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "source_reference" in value:
-        out["sourceReference"] = value["source_reference"]
-    if "destination_reference" in value:
-        out["destinationReference"] = value["destination_reference"]
-    if "destination_commit" in value:
-        out["destinationCommit"] = value["destination_commit"]
-    if "source_commit" in value:
-        out["sourceCommit"] = value["source_commit"]
-    if "merge_base" in value:
-        out["mergeBase"] = value["merge_base"]
-    if "merge_metadata" in value:
-        import capo_codecommit.types.merge_metadata
-
-        out["mergeMetadata"] = (
-            capo_codecommit.types.merge_metadata.serialize_aws_json_1_1(
-                value["merge_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PullRequestTarget:
     out: PullRequestTarget = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

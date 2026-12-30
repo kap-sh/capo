@@ -36,26 +36,3 @@ class ListResourceEndpointAssociationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListResourceEndpointAssociationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListResourceEndpointAssociationsRequest:
-    out: ListResourceEndpointAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceConfigurationIdentifier") is not None:
-        out["resource_configuration_identifier"] = data[
-            "resourceConfigurationIdentifier"
-        ]
-    else:
-        out["resource_configuration_identifier"] = ""
-    if data.get("resourceEndpointAssociationIdentifier") is not None:
-        out["resource_endpoint_association_identifier"] = data[
-            "resourceEndpointAssociationIdentifier"
-        ]
-    if data.get("vpcEndpointId") is not None:
-        out["vpc_endpoint_id"] = data["vpcEndpointId"]
-    if data.get("vpcEndpointOwner") is not None:
-        out["vpc_endpoint_owner"] = data["vpcEndpointOwner"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

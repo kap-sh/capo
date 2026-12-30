@@ -19,21 +19,6 @@ class ServiceEventDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceEventDetails) -> dict:
-    out: dict = {}
-    out["title"] = value["title"]
-    out["description"] = value["description"]
-    if "event_metadata" in value:
-        import capo_resiliencehubv2.types.service_event_metadata
-
-        out["eventMetadata"] = (
-            capo_resiliencehubv2.types.service_event_metadata.serialize_json(
-                value["event_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceEventDetails:
     out: ServiceEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

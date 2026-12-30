@@ -58,38 +58,3 @@ def serialize_aws_json_1_1(value: SearchExpression) -> dict:
             value["operator"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchExpression:
-    out: SearchExpression = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_sagemaker.types.filter_list
-
-        out["filters"] = capo_sagemaker.types.filter_list.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    if data.get("NestedFilters") is not None:
-        import capo_sagemaker.types.nested_filters_list
-
-        out["nested_filters"] = (
-            capo_sagemaker.types.nested_filters_list.deserialize_aws_json_1_1(
-                data["NestedFilters"]
-            )
-        )
-    if data.get("SubExpressions") is not None:
-        import capo_sagemaker.types.search_expression_list
-
-        out["sub_expressions"] = (
-            capo_sagemaker.types.search_expression_list.deserialize_aws_json_1_1(
-                data["SubExpressions"]
-            )
-        )
-    if data.get("Operator") is not None:
-        import capo_sagemaker.types.boolean_operator
-
-        out["operator"] = (
-            capo_sagemaker.types.boolean_operator.deserialize_aws_json_1_1(
-                data["Operator"]
-            )
-        )
-    return out

@@ -29,27 +29,6 @@ class UpdatePracticeRunConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePracticeRunConfigurationResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_arc_zonal_shift.types.zonal_autoshift_status
-
-    out["zonalAutoshiftStatus"] = (
-        capo_arc_zonal_shift.types.zonal_autoshift_status.serialize_json(
-            value["zonal_autoshift_status"]
-        )
-    )
-    import capo_arc_zonal_shift.types.practice_run_configuration
-
-    out["practiceRunConfiguration"] = (
-        capo_arc_zonal_shift.types.practice_run_configuration.serialize_json(
-            value["practice_run_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePracticeRunConfigurationResponse:
     out: UpdatePracticeRunConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

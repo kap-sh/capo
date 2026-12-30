@@ -19,17 +19,6 @@ class JobAttachmentDetailsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobAttachmentDetailsEntity) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    import capo_deadline.types.attachments
-
-    out["attachments"] = capo_deadline.types.attachments.serialize_json(
-        value["attachments"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> JobAttachmentDetailsEntity:
     out: JobAttachmentDetailsEntity = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

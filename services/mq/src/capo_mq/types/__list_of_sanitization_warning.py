@@ -11,15 +11,6 @@ __listOfSanitizationWarning: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfSanitizationWarning) -> list:
-    import capo_mq.types.sanitization_warning
-
-    out: list = []
-    for item in value:
-        out.append(capo_mq.types.sanitization_warning.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfSanitizationWarning:
     import capo_mq.types.sanitization_warning
 

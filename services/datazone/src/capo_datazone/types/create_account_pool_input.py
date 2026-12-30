@@ -44,43 +44,6 @@ def serialize_json(value: CreateAccountPoolInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAccountPoolInput:
-    out: CreateAccountPoolInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("resolutionStrategy") is not None:
-        import capo_datazone.types.resolution_strategy
-
-        out["resolution_strategy"] = (
-            capo_datazone.types.resolution_strategy.deserialize_json(
-                data["resolutionStrategy"]
-            )
-        )
-    else:
-        import typing
-
-        out["resolution_strategy"] = typing.cast(
-            "capo_datazone.types.resolution_strategy.ResolutionStrategy", ""
-        )
-    if data.get("accountSource") is not None:
-        import capo_datazone.types.account_source
-
-        out["account_source"] = capo_datazone.types.account_source.deserialize_json(
-            data["accountSource"]
-        )
-    else:
-        out["account_source"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: CreateAccountPoolInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

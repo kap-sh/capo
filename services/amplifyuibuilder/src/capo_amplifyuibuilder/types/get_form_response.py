@@ -14,15 +14,6 @@ class GetFormResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFormResponse) -> dict:
-    out: dict = {}
-    if "form" in value:
-        import capo_amplifyuibuilder.types.form
-
-        out["form"] = capo_amplifyuibuilder.types.form.serialize_json(value["form"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetFormResponse:
     out: GetFormResponse = {}  # type: ignore[typeddict-item]
     if data.get("form") is not None:

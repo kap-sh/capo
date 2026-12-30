@@ -18,22 +18,6 @@ class CreateTransitGatewayNetworkFunctionAttachmentResult(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateTransitGatewayNetworkFunctionAttachmentResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_network_function_attachment" in value:
-        import capo_ec2.types.transit_gateway_network_function_attachment
-
-        capo_ec2.types.transit_gateway_network_function_attachment.serialize_ec2_query(
-            value["transit_gateway_network_function_attachment"],
-            pairs,
-            f"{key_prefix}TransitGatewayNetworkFunctionAttachment",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> CreateTransitGatewayNetworkFunctionAttachmentResult:

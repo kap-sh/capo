@@ -14,13 +14,6 @@ class GetJobUnlockCodeResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobUnlockCodeResult) -> dict:
-    out: dict = {}
-    if "unlock_code" in value:
-        out["UnlockCode"] = value["unlock_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetJobUnlockCodeResult:
     out: GetJobUnlockCodeResult = {}  # type: ignore[typeddict-item]
     if data.get("UnlockCode") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetJobUnlockCodeResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetJobUnlockCodeResult) -> dict:
-    out: dict = {}
-    if "unlock_code" in value:
-        out["UnlockCode"] = value["unlock_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetJobUnlockCodeResult:
     out: GetJobUnlockCodeResult = {}  # type: ignore[typeddict-item]
     if data.get("UnlockCode") is not None:

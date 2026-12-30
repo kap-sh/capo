@@ -52,39 +52,6 @@ def serialize_json(value: CreateCredentialProviderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateCredentialProviderRequest:
-    out: CreateCredentialProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("credentialProviderPoolIdentifier") is not None:
-        out["credential_provider_pool_identifier"] = data[
-            "credentialProviderPoolIdentifier"
-        ]
-    else:
-        out["credential_provider_pool_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("providerConfigurationInput") is not None:
-        import capo_credentialbroker_control.types.credential_provider_configuration_input
-
-        out["provider_configuration_input"] = (
-            capo_credentialbroker_control.types.credential_provider_configuration_input.deserialize_json(
-                data["providerConfigurationInput"]
-            )
-        )
-    else:
-        out["provider_configuration_input"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_credentialbroker_control.types.tag_map
-
-        out["tags"] = capo_credentialbroker_control.types.tag_map.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateCredentialProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provider_configuration_input" in value:

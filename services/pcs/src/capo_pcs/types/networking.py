@@ -22,31 +22,6 @@ class Networking(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Networking) -> dict:
-    out: dict = {}
-    if "subnet_ids" in value:
-        import capo_pcs.types.subnet_id_list
-
-        out["subnetIds"] = capo_pcs.types.subnet_id_list.serialize_aws_json_1_0(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_pcs.types.security_group_id_list
-
-        out["securityGroupIds"] = (
-            capo_pcs.types.security_group_id_list.serialize_aws_json_1_0(
-                value["security_group_ids"]
-            )
-        )
-    if "network_type" in value:
-        import capo_pcs.types.network_type
-
-        out["networkType"] = capo_pcs.types.network_type.serialize_aws_json_1_0(
-            value["network_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Networking:
     out: Networking = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:

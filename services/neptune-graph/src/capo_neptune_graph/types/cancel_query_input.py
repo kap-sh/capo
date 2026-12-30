@@ -19,12 +19,3 @@ class CancelQueryInput(TypedDict, closed=True):
 def serialize_json(value: CancelQueryInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelQueryInput:
-    out: CancelQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    else:
-        out["query_id"] = ""
-    return out

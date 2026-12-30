@@ -31,23 +31,6 @@ class PutAttachmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAttachmentResponse) -> dict:
-    out: dict = {}
-    if "asset_id" in value:
-        out["AssetId"] = value["asset_id"]
-    if "iterable_form_name" in value:
-        out["IterableFormName"] = value["iterable_form_name"]
-    if "item_id" in value:
-        out["ItemId"] = value["item_id"]
-    if "attachment_name" in value:
-        out["AttachmentName"] = value["attachment_name"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "form_type_id" in value:
-        out["FormTypeId"] = value["form_type_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutAttachmentResponse:
     out: PutAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:

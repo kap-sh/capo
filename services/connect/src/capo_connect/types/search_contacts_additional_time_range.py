@@ -32,32 +32,3 @@ def serialize_json(value: SearchContactsAdditionalTimeRange) -> dict:
         value["match_type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchContactsAdditionalTimeRange:
-    out: SearchContactsAdditionalTimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("Criteria") is not None:
-        import capo_connect.types.search_contacts_additional_time_range_criteria_list
-
-        out["criteria"] = (
-            capo_connect.types.search_contacts_additional_time_range_criteria_list.deserialize_json(
-                data["Criteria"]
-            )
-        )
-    else:
-        out["criteria"] = []
-    if data.get("MatchType") is not None:
-        import capo_connect.types.search_contacts_match_type
-
-        out["match_type"] = (
-            capo_connect.types.search_contacts_match_type.deserialize_json(
-                data["MatchType"]
-            )
-        )
-    else:
-        import typing
-
-        out["match_type"] = typing.cast(
-            "capo_connect.types.search_contacts_match_type.SearchContactsMatchType", ""
-        )
-    return out

@@ -16,13 +16,6 @@ class TagPolicyViolationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagPolicyViolationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TagPolicyViolationException_:
     out: TagPolicyViolationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: CancelCacheReportInput) -> dict:
     out: dict = {}
     out["CacheReportARN"] = value["cache_report_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelCacheReportInput:
-    out: CancelCacheReportInput = {}  # type: ignore[typeddict-item]
-    if data.get("CacheReportARN") is not None:
-        out["cache_report_arn"] = data["CacheReportARN"]
-    else:
-        out["cache_report_arn"] = ""
-    return out

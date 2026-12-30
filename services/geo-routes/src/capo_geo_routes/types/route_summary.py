@@ -20,19 +20,6 @@ class RouteSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSummary) -> dict:
-    out: dict = {}
-    out["Distance"] = value.get("distance", 0)
-    out["Duration"] = value.get("duration", 0)
-    if "tolls" in value:
-        import capo_geo_routes.types.route_toll_summary
-
-        out["Tolls"] = capo_geo_routes.types.route_toll_summary.serialize_json(
-            value["tolls"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteSummary:
     out: RouteSummary = {}  # type: ignore[typeddict-item]
     if data.get("Distance") is not None:

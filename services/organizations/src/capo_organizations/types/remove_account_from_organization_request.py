@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: RemoveAccountFromOrganizationRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveAccountFromOrganizationRequest:
-    out: RemoveAccountFromOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    return out

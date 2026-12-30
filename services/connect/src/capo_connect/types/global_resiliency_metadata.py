@@ -22,17 +22,6 @@ class GlobalResiliencyMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalResiliencyMetadata) -> dict:
-    out: dict = {}
-    if "active_region" in value:
-        out["ActiveRegion"] = value["active_region"]
-    if "origin_region" in value:
-        out["OriginRegion"] = value["origin_region"]
-    if "traffic_distribution_group_id" in value:
-        out["TrafficDistributionGroupId"] = value["traffic_distribution_group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GlobalResiliencyMetadata:
     out: GlobalResiliencyMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ActiveRegion") is not None:

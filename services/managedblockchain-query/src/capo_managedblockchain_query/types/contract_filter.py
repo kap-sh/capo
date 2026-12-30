@@ -28,20 +28,3 @@ def serialize_json(value: ContractFilter) -> dict:
     out["tokenStandard"] = value["token_standard"]
     out["deployerAddress"] = value["deployer_address"]
     return out
-
-
-def deserialize_json(data: dict) -> ContractFilter:
-    out: ContractFilter = {}  # type: ignore[typeddict-item]
-    if data.get("network") is not None:
-        out["network"] = data["network"]
-    else:
-        out["network"] = ""
-    if data.get("tokenStandard") is not None:
-        out["token_standard"] = data["tokenStandard"]
-    else:
-        out["token_standard"] = ""
-    if data.get("deployerAddress") is not None:
-        out["deployer_address"] = data["deployerAddress"]
-    else:
-        out["deployer_address"] = ""
-    return out

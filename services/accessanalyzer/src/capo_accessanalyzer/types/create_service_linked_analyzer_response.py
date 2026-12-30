@@ -14,13 +14,6 @@ class CreateServiceLinkedAnalyzerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceLinkedAnalyzerResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateServiceLinkedAnalyzerResponse:
     out: CreateServiceLinkedAnalyzerResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

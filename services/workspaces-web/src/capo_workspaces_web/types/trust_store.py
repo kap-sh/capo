@@ -17,18 +17,6 @@ class TrustStore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustStore) -> dict:
-    out: dict = {}
-    if "associated_portal_arns" in value:
-        import capo_workspaces_web.types.arn_list
-
-        out["associatedPortalArns"] = capo_workspaces_web.types.arn_list.serialize_json(
-            value["associated_portal_arns"]
-        )
-    out["trustStoreArn"] = value["trust_store_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> TrustStore:
     out: TrustStore = {}  # type: ignore[typeddict-item]
     if data.get("associatedPortalArns") is not None:

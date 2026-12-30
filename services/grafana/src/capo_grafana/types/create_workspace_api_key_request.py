@@ -27,24 +27,3 @@ def serialize_json(value: CreateWorkspaceApiKeyRequest) -> dict:
     out["keyRole"] = value["key_role"]
     out["secondsToLive"] = value["seconds_to_live"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateWorkspaceApiKeyRequest:
-    out: CreateWorkspaceApiKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("keyName") is not None:
-        out["key_name"] = data["keyName"]
-    else:
-        out["key_name"] = ""
-    if data.get("keyRole") is not None:
-        out["key_role"] = data["keyRole"]
-    else:
-        out["key_role"] = ""
-    if data.get("secondsToLive") is not None:
-        out["seconds_to_live"] = data["secondsToLive"]
-    else:
-        out["seconds_to_live"] = 0
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    return out

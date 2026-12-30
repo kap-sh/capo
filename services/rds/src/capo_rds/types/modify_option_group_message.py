@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean
     import capo_rds.types.option_configuration_list
@@ -52,35 +50,6 @@ def serialize_query(
                 "true" if value["apply_immediately"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyOptionGroupMessage:
-    out: ModifyOptionGroupMessage = {}  # type: ignore[typeddict-item]
-    child_option_group_name = el.find("OptionGroupName")
-    if child_option_group_name is not None:
-        out["option_group_name"] = str(child_option_group_name.text or "")
-    child_options_to_include = el.find("OptionsToInclude")
-    if child_options_to_include is not None:
-        import capo_rds.types.option_configuration_list
-
-        out["options_to_include"] = (
-            capo_rds.types.option_configuration_list.deserialize_query(
-                child_options_to_include
-            )
-        )
-    child_options_to_remove = el.find("OptionsToRemove")
-    if child_options_to_remove is not None:
-        import capo_rds.types.option_names_list
-
-        out["options_to_remove"] = capo_rds.types.option_names_list.deserialize_query(
-            child_options_to_remove
-        )
-    child_apply_immediately = el.find("ApplyImmediately")
-    if child_apply_immediately is not None:
-        out["apply_immediately"] = (
-            child_apply_immediately.text or ""
-        ).lower() == "true"
-    return out
 
 
 def redact_sensitive(value: ModifyOptionGroupMessage) -> dict[str, Any]:

@@ -14,12 +14,6 @@ class UpdateApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationResponse) -> dict:
-    out: dict = {}
-    out["applicationVersion"] = value["application_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateApplicationResponse:
     out: UpdateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationVersion") is not None:

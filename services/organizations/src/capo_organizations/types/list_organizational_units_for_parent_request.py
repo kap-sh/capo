@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: ListOrganizationalUnitsForParentRequest) -> di
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListOrganizationalUnitsForParentRequest:
-    out: ListOrganizationalUnitsForParentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ParentId") is not None:
-        out["parent_id"] = data["ParentId"]
-    else:
-        out["parent_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

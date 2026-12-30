@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: DeleteSnapmirrorRelationshipRequest) -> dict:
     if "snapmirror_relationship_id" in value:
         out["SnapmirrorRelationshipId"] = value["snapmirror_relationship_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteSnapmirrorRelationshipRequest:
-    out: DeleteSnapmirrorRelationshipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("SnapmirrorRelationshipId") is not None:
-        out["snapmirror_relationship_id"] = data["SnapmirrorRelationshipId"]
-    return out

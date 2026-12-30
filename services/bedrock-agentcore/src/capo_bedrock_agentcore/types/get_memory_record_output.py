@@ -16,16 +16,6 @@ class GetMemoryRecordOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMemoryRecordOutput) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.memory_record
-
-    out["memoryRecord"] = capo_bedrock_agentcore.types.memory_record.serialize_json(
-        value["memory_record"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMemoryRecordOutput:
     out: GetMemoryRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("memoryRecord") is not None:

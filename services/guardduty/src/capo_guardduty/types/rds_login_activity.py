@@ -30,31 +30,6 @@ class RdsLoginActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsLoginActivity) -> dict:
-    out: dict = {}
-    if "outcome" in value:
-        out["outcome"] = value["outcome"]
-    if "rate" in value:
-        out["rate"] = value["rate"]
-    if "anomaly_context" in value:
-        out["anomalyContext"] = value["anomaly_context"]
-    if "login_count" in value:
-        out["loginCount"] = value["login_count"]
-    if "activity_window" in value:
-        import capo_guardduty.types.activity_window
-
-        out["activityWindow"] = capo_guardduty.types.activity_window.serialize_json(
-            value["activity_window"]
-        )
-    if "enrichment" in value:
-        import capo_guardduty.types.enrichment
-
-        out["enrichment"] = capo_guardduty.types.enrichment.serialize_json(
-            value["enrichment"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RdsLoginActivity:
     out: RdsLoginActivity = {}  # type: ignore[typeddict-item]
     if data.get("outcome") is not None:

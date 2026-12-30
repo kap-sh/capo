@@ -31,20 +31,3 @@ def serialize_json(value: UpdateRecipeRequest) -> dict:
             value["steps"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRecipeRequest:
-    out: UpdateRecipeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Steps") is not None:
-        import capo_databrew.types.recipe_step_list
-
-        out["steps"] = capo_databrew.types.recipe_step_list.deserialize_json(
-            data["Steps"]
-        )
-    return out

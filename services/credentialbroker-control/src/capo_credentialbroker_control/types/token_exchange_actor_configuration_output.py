@@ -21,26 +21,6 @@ class TokenExchangeActorConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenExchangeActorConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_credentialbroker_control.types.actor_token_content
-
-    out["actorTokenContent"] = (
-        capo_credentialbroker_control.types.actor_token_content.serialize_json(
-            value["actor_token_content"]
-        )
-    )
-    if "actor_token_scopes" in value:
-        import capo_credentialbroker_control.types.scope_list
-
-        out["actorTokenScopes"] = (
-            capo_credentialbroker_control.types.scope_list.serialize_json(
-                value["actor_token_scopes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TokenExchangeActorConfigurationOutput:
     out: TokenExchangeActorConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("actorTokenContent") is not None:

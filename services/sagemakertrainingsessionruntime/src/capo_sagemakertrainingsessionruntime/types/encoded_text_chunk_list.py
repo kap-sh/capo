@@ -22,18 +22,3 @@ def serialize_json(value: EncodedTextChunkList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> EncodedTextChunkList:
-    import capo_sagemakertrainingsessionruntime.types.encoded_text_chunk
-
-    out: EncodedTextChunkList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemakertrainingsessionruntime.types.encoded_text_chunk.deserialize_json(
-                item
-            )
-        )
-    return out

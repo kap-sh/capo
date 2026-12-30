@@ -18,12 +18,3 @@ def serialize_json(value: IntentInputData) -> dict:
     out: dict = {}
     out["intentId"] = value["intent_id"]
     return out
-
-
-def deserialize_json(data: dict) -> IntentInputData:
-    out: IntentInputData = {}  # type: ignore[typeddict-item]
-    if data.get("intentId") is not None:
-        out["intent_id"] = data["intentId"]
-    else:
-        out["intent_id"] = ""
-    return out

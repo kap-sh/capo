@@ -17,12 +17,3 @@ class GetInternetEventInput(TypedDict, closed=True):
 def serialize_json(value: GetInternetEventInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetInternetEventInput:
-    out: GetInternetEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("EventId") is not None:
-        out["event_id"] = data["EventId"]
-    else:
-        out["event_id"] = ""
-    return out

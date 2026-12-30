@@ -20,16 +20,3 @@ class DescribeRoutingProfileRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeRoutingProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeRoutingProfileRequest:
-    out: DescribeRoutingProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("RoutingProfileId") is not None:
-        out["routing_profile_id"] = data["RoutingProfileId"]
-    else:
-        out["routing_profile_id"] = ""
-    return out

@@ -36,35 +36,6 @@ class InvestigationEc2Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationEc2Instance) -> dict:
-    out: dict = {}
-    if "instance_id" in value:
-        out["instanceId"] = value["instance_id"]
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "instance_state" in value:
-        out["instanceState"] = value["instance_state"]
-    if "availability_zone" in value:
-        out["availabilityZone"] = value["availability_zone"]
-    if "private_ip_address" in value:
-        out["privateIpAddress"] = value["private_ip_address"]
-    if "public_ip" in value:
-        out["publicIp"] = value["public_ip"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "subnet_id" in value:
-        out["subnetId"] = value["subnet_id"]
-    if "image_id" in value:
-        out["imageId"] = value["image_id"]
-    if "launched_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["launchedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["launched_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationEc2Instance:
     out: InvestigationEc2Instance = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

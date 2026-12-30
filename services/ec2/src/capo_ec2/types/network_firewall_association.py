@@ -24,28 +24,6 @@ class NetworkFirewallAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NetworkFirewallAssociation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "firewall_arn" in value:
-        pairs.append((f"{key_prefix}FirewallArn", str(value["firewall_arn"])))
-    if "firewall_onboarding_status" in value:
-        import capo_ec2.types.firewall_onboarding_status
-
-        capo_ec2.types.firewall_onboarding_status.serialize_ec2_query(
-            value["firewall_onboarding_status"],
-            pairs,
-            f"{key_prefix}FirewallOnboardingStatus",
-        )
-    if "firewall_mode" in value:
-        import capo_ec2.types.firewall_mode
-
-        capo_ec2.types.firewall_mode.serialize_ec2_query(
-            value["firewall_mode"], pairs, f"{key_prefix}FirewallMode"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> NetworkFirewallAssociation:
     out: NetworkFirewallAssociation = {}  # type: ignore[typeddict-item]
     child_firewall_arn = el.find("firewallArn")

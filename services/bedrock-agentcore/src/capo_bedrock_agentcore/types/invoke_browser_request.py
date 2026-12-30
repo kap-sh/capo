@@ -27,20 +27,3 @@ def serialize_json(value: InvokeBrowserRequest) -> dict:
         value["action"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> InvokeBrowserRequest:
-    out: InvokeBrowserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("browserIdentifier") is not None:
-        out["browser_identifier"] = data["browserIdentifier"]
-    else:
-        out["browser_identifier"] = ""
-    if data.get("action") is not None:
-        import capo_bedrock_agentcore.types.browser_action
-
-        out["action"] = capo_bedrock_agentcore.types.browser_action.deserialize_json(
-            data["action"]
-        )
-    else:
-        out["action"] = {"$unknown": {"name": ""}}
-    return out

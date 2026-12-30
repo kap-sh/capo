@@ -31,20 +31,3 @@ def serialize_json(value: LineageSyncInput) -> dict:
     if "schedule" in value:
         out["schedule"] = value["schedule"]
     return out
-
-
-def deserialize_json(data: dict) -> LineageSyncInput:
-    out: LineageSyncInput = {}  # type: ignore[typeddict-item]
-    if data.get("timezone") is not None:
-        import capo_datazone.types.timezone
-
-        out["timezone"] = capo_datazone.types.timezone.deserialize_json(
-            data["timezone"]
-        )
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("schedule") is not None:
-        out["schedule"] = data["schedule"]
-    return out

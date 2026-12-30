@@ -24,18 +24,3 @@ def serialize_aws_json_1_0(value: AggregationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AggregationRequest:
-    out: AggregationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GroupBy") is not None:
-        import capo_partnercentral_selling.types.aggregatable_field_list
-
-        out["group_by"] = (
-            capo_partnercentral_selling.types.aggregatable_field_list.deserialize_aws_json_1_0(
-                data["GroupBy"]
-            )
-        )
-    else:
-        out["group_by"] = []
-    return out

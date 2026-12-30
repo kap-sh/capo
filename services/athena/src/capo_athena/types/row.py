@@ -14,15 +14,6 @@ class Row(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Row) -> dict:
-    out: dict = {}
-    if "data" in value:
-        import capo_athena.types.datum_list
-
-        out["Data"] = capo_athena.types.datum_list.serialize_json(value["data"])
-    return out
-
-
 def deserialize_json(data: dict) -> Row:
     out: Row = {}  # type: ignore[typeddict-item]
     if data.get("Data") is not None:

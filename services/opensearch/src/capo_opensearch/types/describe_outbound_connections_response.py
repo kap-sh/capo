@@ -19,19 +19,6 @@ class DescribeOutboundConnectionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOutboundConnectionsResponse) -> dict:
-    out: dict = {}
-    if "connections" in value:
-        import capo_opensearch.types.outbound_connections
-
-        out["Connections"] = capo_opensearch.types.outbound_connections.serialize_json(
-            value["connections"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeOutboundConnectionsResponse:
     out: DescribeOutboundConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:

@@ -24,16 +24,3 @@ def serialize_xml(
     value: UpdateDistributionWithStagingConfigRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> UpdateDistributionWithStagingConfigRequest:
-    out: UpdateDistributionWithStagingConfigRequest = {}  # type: ignore[typeddict-item]
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    child_staging_distribution_id = el.find("StagingDistributionId")
-    if child_staging_distribution_id is not None:
-        out["staging_distribution_id"] = str(child_staging_distribution_id.text or "")
-    return out

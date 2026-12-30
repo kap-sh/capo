@@ -11,7 +11,3 @@ LayerDigestList: TypeAlias = list["capo_ecr_public.types.layer_digest.LayerDiges
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: LayerDigestList) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> LayerDigestList:
-    return [item for item in data if item is not None]

@@ -32,34 +32,3 @@ def serialize_aws_json_1_1(value: ExecuteBudgetActionRequest) -> dict:
         value["execution_type"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ExecuteBudgetActionRequest:
-    out: ExecuteBudgetActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BudgetName") is not None:
-        out["budget_name"] = data["BudgetName"]
-    else:
-        out["budget_name"] = ""
-    if data.get("ActionId") is not None:
-        out["action_id"] = data["ActionId"]
-    else:
-        out["action_id"] = ""
-    if data.get("ExecutionType") is not None:
-        import capo_budgets.types.execution_type
-
-        out["execution_type"] = (
-            capo_budgets.types.execution_type.deserialize_aws_json_1_1(
-                data["ExecutionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["execution_type"] = typing.cast(
-            "capo_budgets.types.execution_type.ExecutionType", ""
-        )
-    return out

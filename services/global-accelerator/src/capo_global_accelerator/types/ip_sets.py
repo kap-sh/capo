@@ -9,15 +9,6 @@ IpSets: TypeAlias = list["capo_global_accelerator.types.ip_set.IpSet"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpSets) -> list:
-    import capo_global_accelerator.types.ip_set
-
-    out: list = []
-    for item in value:
-        out.append(capo_global_accelerator.types.ip_set.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> IpSets:
     import capo_global_accelerator.types.ip_set
 

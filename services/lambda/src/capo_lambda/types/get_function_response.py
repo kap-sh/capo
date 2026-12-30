@@ -28,39 +28,6 @@ class GetFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFunctionResponse) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_lambda.types.function_configuration
-
-        out["Configuration"] = capo_lambda.types.function_configuration.serialize_json(
-            value["configuration"]
-        )
-    if "code" in value:
-        import capo_lambda.types.function_code_location
-
-        out["Code"] = capo_lambda.types.function_code_location.serialize_json(
-            value["code"]
-        )
-    if "tags" in value:
-        import capo_lambda.types.tags
-
-        out["Tags"] = capo_lambda.types.tags.serialize_json(value["tags"])
-    if "tags_error" in value:
-        import capo_lambda.types.tags_error
-
-        out["TagsError"] = capo_lambda.types.tags_error.serialize_json(
-            value["tags_error"]
-        )
-    if "concurrency" in value:
-        import capo_lambda.types.concurrency
-
-        out["Concurrency"] = capo_lambda.types.concurrency.serialize_json(
-            value["concurrency"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFunctionResponse:
     out: GetFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:

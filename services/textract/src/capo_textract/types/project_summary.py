@@ -22,25 +22,6 @@ class ProjectSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectSummary) -> dict:
-    out: dict = {}
-    out["ProjectArn"] = value["project_arn"]
-    if "project_name" in value:
-        out["ProjectName"] = value["project_name"]
-    import capo_textract.types.date_time
-
-    out["CreationTime"] = capo_textract.types.date_time.serialize_aws_json_1_1(
-        value["creation_time"]
-    )
-    if "last_modified_time" in value:
-        import capo_textract.types.date_time
-
-        out["LastModifiedTime"] = capo_textract.types.date_time.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
     out: ProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
@@ -73,25 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectSummary) -> dict:
-    out: dict = {}
-    out["ProjectArn"] = value["project_arn"]
-    if "project_name" in value:
-        out["ProjectName"] = value["project_name"]
-    import capo_textract.types.date_time
-
-    out["CreationTime"] = capo_textract.types.date_time.serialize_cbor(
-        value["creation_time"]
-    )
-    if "last_modified_time" in value:
-        import capo_textract.types.date_time
-
-        out["LastModifiedTime"] = capo_textract.types.date_time.serialize_cbor(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProjectSummary:
     out: ProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:

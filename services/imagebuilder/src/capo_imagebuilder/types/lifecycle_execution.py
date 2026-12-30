@@ -40,41 +40,6 @@ class LifecycleExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecycleExecution) -> dict:
-    out: dict = {}
-    if "lifecycle_execution_id" in value:
-        out["lifecycleExecutionId"] = value["lifecycle_execution_id"]
-    if "lifecycle_policy_arn" in value:
-        out["lifecyclePolicyArn"] = value["lifecycle_policy_arn"]
-    if "resources_impacted_summary" in value:
-        import capo_imagebuilder.types.lifecycle_execution_resources_impacted_summary
-
-        out["resourcesImpactedSummary"] = (
-            capo_imagebuilder.types.lifecycle_execution_resources_impacted_summary.serialize_json(
-                value["resources_impacted_summary"]
-            )
-        )
-    if "state" in value:
-        import capo_imagebuilder.types.lifecycle_execution_state
-
-        out["state"] = capo_imagebuilder.types.lifecycle_execution_state.serialize_json(
-            value["state"]
-        )
-    if "start_time" in value:
-        import capo_imagebuilder.types.date_time_timestamp
-
-        out["startTime"] = capo_imagebuilder.types.date_time_timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_imagebuilder.types.date_time_timestamp
-
-        out["endTime"] = capo_imagebuilder.types.date_time_timestamp.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LifecycleExecution:
     out: LifecycleExecution = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleExecutionId") is not None:

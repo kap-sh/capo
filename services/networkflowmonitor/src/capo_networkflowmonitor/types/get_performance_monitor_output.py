@@ -36,48 +36,6 @@ class GetPerformanceMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPerformanceMonitorOutput) -> dict:
-    out: dict = {}
-    out["monitorArn"] = value["monitor_arn"]
-    out["monitorName"] = value["monitor_name"]
-    import capo_networkflowmonitor.types.monitor_status
-
-    out["monitorStatus"] = capo_networkflowmonitor.types.monitor_status.serialize_json(
-        value["monitor_status"]
-    )
-    import capo_networkflowmonitor.types.performance_monitor_type
-
-    out["monitorType"] = (
-        capo_networkflowmonitor.types.performance_monitor_type.serialize_json(
-            value["monitor_type"]
-        )
-    )
-    import capo_networkflowmonitor.types.performance_monitor_targets
-
-    out["targets"] = (
-        capo_networkflowmonitor.types.performance_monitor_targets.serialize_json(
-            value["targets"]
-        )
-    )
-    import capo_networkflowmonitor.types.iso8601_timestamp
-
-    out["createdAt"] = capo_networkflowmonitor.types.iso8601_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_networkflowmonitor.types.iso8601_timestamp
-
-    out["modifiedAt"] = capo_networkflowmonitor.types.iso8601_timestamp.serialize_json(
-        value["modified_at"]
-    )
-    if "tags" in value:
-        import capo_networkflowmonitor.types.tag_map
-
-        out["tags"] = capo_networkflowmonitor.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPerformanceMonitorOutput:
     out: GetPerformanceMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("monitorArn") is not None:

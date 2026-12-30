@@ -17,13 +17,6 @@ class DownloadUrl(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DownloadUrl) -> dict:
-    out: dict = {}
-    out["url"] = value["url"]
-    out["expiryDate"] = value["expiry_date"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DownloadUrl:
     out: DownloadUrl = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:

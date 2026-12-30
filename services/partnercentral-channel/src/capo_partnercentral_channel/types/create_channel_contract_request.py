@@ -58,50 +58,6 @@ def serialize_aws_json_1_0(value: CreateChannelContractRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateChannelContractRequest:
-    out: CreateChannelContractRequest = {}  # type: ignore[typeddict-item]
-    if data.get("contractType") is not None:
-        import capo_partnercentral_channel.types.channel_contract_type
-
-        out["contract_type"] = (
-            capo_partnercentral_channel.types.channel_contract_type.deserialize_aws_json_1_0(
-                data["contractType"]
-            )
-        )
-    else:
-        import typing
-
-        out["contract_type"] = typing.cast(
-            "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
-            "",
-        )
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("payload") is not None:
-        import capo_partnercentral_channel.types.channel_contract_payload
-
-        out["payload"] = (
-            capo_partnercentral_channel.types.channel_contract_payload.deserialize_aws_json_1_0(
-                data["payload"]
-            )
-        )
-    else:
-        out["payload"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_partnercentral_channel.types.tag_list
-
-        out["tags"] = (
-            capo_partnercentral_channel.types.tag_list.deserialize_aws_json_1_0(
-                data["tags"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateChannelContractRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:

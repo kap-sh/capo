@@ -21,13 +21,6 @@ class DescribeOrganizationOverviewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOrganizationOverviewResponse) -> dict:
-    out: dict = {}
-    out["ReactiveInsights"] = value.get("reactive_insights", 0)
-    out["ProactiveInsights"] = value.get("proactive_insights", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeOrganizationOverviewResponse:
     out: DescribeOrganizationOverviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReactiveInsights") is not None:

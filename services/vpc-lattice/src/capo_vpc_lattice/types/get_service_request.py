@@ -17,12 +17,3 @@ class GetServiceRequest(TypedDict, closed=True):
 def serialize_json(value: GetServiceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetServiceRequest:
-    out: GetServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceIdentifier") is not None:
-        out["service_identifier"] = data["serviceIdentifier"]
-    else:
-        out["service_identifier"] = ""
-    return out

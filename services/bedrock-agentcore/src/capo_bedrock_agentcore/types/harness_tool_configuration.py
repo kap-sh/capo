@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -95,58 +95,6 @@ def serialize_json(value: HarnessToolConfiguration) -> dict:
         }
     else:
         raise SerializationError("HarnessToolConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> HarnessToolConfiguration:
-    if data.get("remoteMcp") is not None:
-        import capo_bedrock_agentcore.types.harness_remote_mcp_config
-
-        return {
-            "remoteMcp": capo_bedrock_agentcore.types.harness_remote_mcp_config.deserialize_json(
-                data["remoteMcp"]
-            )
-        }
-    elif data.get("agentCoreBrowser") is not None:
-        import capo_bedrock_agentcore.types.harness_agent_core_browser_config
-
-        return {
-            "agentCoreBrowser": capo_bedrock_agentcore.types.harness_agent_core_browser_config.deserialize_json(
-                data["agentCoreBrowser"]
-            )
-        }
-    elif data.get("agentCoreGateway") is not None:
-        import capo_bedrock_agentcore.types.harness_agent_core_gateway_config
-
-        return {
-            "agentCoreGateway": capo_bedrock_agentcore.types.harness_agent_core_gateway_config.deserialize_json(
-                data["agentCoreGateway"]
-            )
-        }
-    elif data.get("inlineFunction") is not None:
-        import capo_bedrock_agentcore.types.harness_inline_function_config
-
-        return {
-            "inlineFunction": capo_bedrock_agentcore.types.harness_inline_function_config.deserialize_json(
-                data["inlineFunction"]
-            )
-        }
-    elif data.get("agentCoreCodeInterpreter") is not None:
-        import capo_bedrock_agentcore.types.harness_agent_core_code_interpreter_config
-
-        return {
-            "agentCoreCodeInterpreter": capo_bedrock_agentcore.types.harness_agent_core_code_interpreter_config.deserialize_json(
-                data["agentCoreCodeInterpreter"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "HarnessToolConfiguration: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: HarnessToolConfiguration) -> dict[str, Any]:

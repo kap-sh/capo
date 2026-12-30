@@ -31,25 +31,6 @@ class ProductPageSummaryNoBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProductPageSummaryNoBody) -> dict:
-    out: dict = {}
-    if "last_modified" in value:
-        import capo_apigatewayv2.types.__timestamp_iso8601
-
-        out["lastModified"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.serialize_json(
-                value["last_modified"]
-            )
-        )
-    if "page_title" in value:
-        out["pageTitle"] = value["page_title"]
-    if "product_page_arn" in value:
-        out["productPageArn"] = value["product_page_arn"]
-    if "product_page_id" in value:
-        out["productPageId"] = value["product_page_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProductPageSummaryNoBody:
     out: ProductPageSummaryNoBody = {}  # type: ignore[typeddict-item]
     if data.get("lastModified") is not None:

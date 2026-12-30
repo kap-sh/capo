@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lakeformation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lakeformation.types.catalog_id_string
     import capo_lakeformation.types.data_lake_settings
@@ -32,23 +30,4 @@ def serialize_json(value: PutDataLakeSettingsRequest) -> dict:
             value["data_lake_settings"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutDataLakeSettingsRequest:
-    out: PutDataLakeSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DataLakeSettings") is not None:
-        import capo_lakeformation.types.data_lake_settings
-
-        out["data_lake_settings"] = (
-            capo_lakeformation.types.data_lake_settings.deserialize_json(
-                data["DataLakeSettings"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutDataLakeSettingsRequest.data_lake_settings required"
-        )
     return out

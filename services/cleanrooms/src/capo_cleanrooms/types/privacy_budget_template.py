@@ -43,46 +43,6 @@ class PrivacyBudgetTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivacyBudgetTemplate) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["membershipId"] = value["membership_id"]
-    out["membershipArn"] = value["membership_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    out["collaborationArn"] = value["collaboration_arn"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    import capo_cleanrooms.types.privacy_budget_type
-
-    out["privacyBudgetType"] = capo_cleanrooms.types.privacy_budget_type.serialize_json(
-        value["privacy_budget_type"]
-    )
-    import capo_cleanrooms.types.privacy_budget_template_auto_refresh
-
-    out["autoRefresh"] = (
-        capo_cleanrooms.types.privacy_budget_template_auto_refresh.serialize_json(
-            value["auto_refresh"]
-        )
-    )
-    import capo_cleanrooms.types.privacy_budget_template_parameters_output
-
-    out["parameters"] = (
-        capo_cleanrooms.types.privacy_budget_template_parameters_output.serialize_json(
-            value["parameters"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PrivacyBudgetTemplate:
     out: PrivacyBudgetTemplate = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

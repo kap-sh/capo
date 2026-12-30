@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: GatewayClusterAssociationStatusList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> GatewayClusterAssociationStatusList:
-    import capo_ecs.types.gateway_cluster_association_status
-
-    out: GatewayClusterAssociationStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ecs.types.gateway_cluster_association_status.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

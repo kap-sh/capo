@@ -27,9 +27,5 @@ TransferCharacteristics: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransferCharacteristics) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TransferCharacteristics:
     return cast(TransferCharacteristics, data)

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kafkaconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kafkaconnect.types.__string_max1024
     import capo_kafkaconnect.types.__string_min1_max128
@@ -45,33 +43,4 @@ def serialize_json(value: CreateCustomPluginRequest) -> dict:
         import capo_kafkaconnect.types.tags
 
         out["tags"] = capo_kafkaconnect.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCustomPluginRequest:
-    out: CreateCustomPluginRequest = {}  # type: ignore[typeddict-item]
-    if data.get("contentType") is not None:
-        out["content_type"] = data["contentType"]
-    else:
-        out["content_type"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("location") is not None:
-        import capo_kafkaconnect.types.custom_plugin_location
-
-        out["location"] = (
-            capo_kafkaconnect.types.custom_plugin_location.deserialize_json(
-                data["location"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateCustomPluginRequest.location required")
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("tags") is not None:
-        import capo_kafkaconnect.types.tags
-
-        out["tags"] = capo_kafkaconnect.types.tags.deserialize_json(data["tags"])
     return out

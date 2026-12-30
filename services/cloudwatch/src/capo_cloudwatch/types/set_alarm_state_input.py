@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.alarm_name
     import capo_cloudwatch.types.state_reason
@@ -44,23 +42,6 @@ def serialize_aws_json_1_0(value: SetAlarmStateInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SetAlarmStateInput:
-    out: SetAlarmStateInput = {}  # type: ignore[typeddict-item]
-    if data.get("AlarmName") is not None:
-        out["alarm_name"] = data["AlarmName"]
-    if data.get("StateValue") is not None:
-        import capo_cloudwatch.types.state_value
-
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_aws_json_1_0(
-            data["StateValue"]
-        )
-    if data.get("StateReason") is not None:
-        out["state_reason"] = data["StateReason"]
-    if data.get("StateReasonData") is not None:
-        out["state_reason_data"] = data["StateReasonData"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: SetAlarmStateInput, pairs: list[tuple[str, str]], prefix: str
@@ -80,27 +61,6 @@ def serialize_query(
         pairs.append((f"{key_prefix}StateReasonData", str(value["state_reason_data"])))
 
 
-def deserialize_query(el: Element) -> SetAlarmStateInput:
-    out: SetAlarmStateInput = {}  # type: ignore[typeddict-item]
-    child_alarm_name = el.find("AlarmName")
-    if child_alarm_name is not None:
-        out["alarm_name"] = str(child_alarm_name.text or "")
-    child_state_value = el.find("StateValue")
-    if child_state_value is not None:
-        import capo_cloudwatch.types.state_value
-
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_query(
-            child_state_value
-        )
-    child_state_reason = el.find("StateReason")
-    if child_state_reason is not None:
-        out["state_reason"] = str(child_state_reason.text or "")
-    child_state_reason_data = el.find("StateReasonData")
-    if child_state_reason_data is not None:
-        out["state_reason_data"] = str(child_state_reason_data.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SetAlarmStateInput) -> dict:
     out: dict = {}
@@ -116,21 +76,4 @@ def serialize_cbor(value: SetAlarmStateInput) -> dict:
         out["StateReason"] = value["state_reason"]
     if "state_reason_data" in value:
         out["StateReasonData"] = value["state_reason_data"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> SetAlarmStateInput:
-    out: SetAlarmStateInput = {}  # type: ignore[typeddict-item]
-    if data.get("AlarmName") is not None:
-        out["alarm_name"] = data["AlarmName"]
-    if data.get("StateValue") is not None:
-        import capo_cloudwatch.types.state_value
-
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_cbor(
-            data["StateValue"]
-        )
-    if data.get("StateReason") is not None:
-        out["state_reason"] = data["StateReason"]
-    if data.get("StateReasonData") is not None:
-        out["state_reason_data"] = data["StateReasonData"]
     return out

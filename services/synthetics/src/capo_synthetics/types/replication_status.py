@@ -19,21 +19,6 @@ class ReplicationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationStatus) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_synthetics.types.replication_state
-
-        out["State"] = capo_synthetics.types.replication_state.serialize_json(
-            value["state"]
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "state_reason_code" in value:
-        out["StateReasonCode"] = value["state_reason_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationStatus:
     out: ReplicationStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

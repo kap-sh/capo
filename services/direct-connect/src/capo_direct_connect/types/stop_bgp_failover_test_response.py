@@ -16,19 +16,6 @@ class StopBgpFailoverTestResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopBgpFailoverTestResponse) -> dict:
-    out: dict = {}
-    if "virtual_interface_test" in value:
-        import capo_direct_connect.types.virtual_interface_test_history
-
-        out["virtualInterfaceTest"] = (
-            capo_direct_connect.types.virtual_interface_test_history.serialize_aws_json_1_1(
-                value["virtual_interface_test"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopBgpFailoverTestResponse:
     out: StopBgpFailoverTestResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceTest") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> StopBgpFailoverTestResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopBgpFailoverTestResponse) -> dict:
-    out: dict = {}
-    if "virtual_interface_test" in value:
-        import capo_direct_connect.types.virtual_interface_test_history
-
-        out["virtualInterfaceTest"] = (
-            capo_direct_connect.types.virtual_interface_test_history.serialize_cbor(
-                value["virtual_interface_test"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StopBgpFailoverTestResponse:
     out: StopBgpFailoverTestResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceTest") is not None:

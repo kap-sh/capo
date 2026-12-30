@@ -16,19 +16,6 @@ class OpportunitySearchCustomer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchCustomer) -> dict:
-    out: dict = {}
-    if "account" in value:
-        import capo_partnercentral_selling.types.opportunity_search_account
-
-        out["Account"] = (
-            capo_partnercentral_selling.types.opportunity_search_account.serialize_aws_json_1_0(
-                value["account"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchCustomer:
     out: OpportunitySearchCustomer = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:

@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: GetAgenticContextRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetAgenticContextRequest:
-    out: GetAgenticContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticContextId") is not None:
-        out["agentic_context_id"] = data["AgenticContextId"]
-    else:
-        out["agentic_context_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetAgenticContextRequest) -> dict:
     out: dict = {}
     out["AgenticContextId"] = value["agentic_context_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetAgenticContextRequest:
-    out: GetAgenticContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticContextId") is not None:
-        out["agentic_context_id"] = data["AgenticContextId"]
-    else:
-        out["agentic_context_id"] = ""
     return out

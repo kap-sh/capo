@@ -11,15 +11,6 @@ __listOfRegistrySummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfRegistrySummary) -> list:
-    import capo_schemas.types.registry_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_schemas.types.registry_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfRegistrySummary:
     import capo_schemas.types.registry_summary
 

@@ -38,26 +38,3 @@ def serialize_json(value: UpdateTemplateGroupAccessControlEntryRequest) -> dict:
             value["access_rights"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTemplateGroupAccessControlEntryRequest:
-    out: UpdateTemplateGroupAccessControlEntryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    else:
-        out["template_arn"] = ""
-    if data.get("GroupSecurityIdentifier") is not None:
-        out["group_security_identifier"] = data["GroupSecurityIdentifier"]
-    else:
-        out["group_security_identifier"] = ""
-    if data.get("GroupDisplayName") is not None:
-        out["group_display_name"] = data["GroupDisplayName"]
-    if data.get("AccessRights") is not None:
-        import capo_pca_connector_ad.types.access_rights
-
-        out["access_rights"] = (
-            capo_pca_connector_ad.types.access_rights.deserialize_json(
-                data["AccessRights"]
-            )
-        )
-    return out

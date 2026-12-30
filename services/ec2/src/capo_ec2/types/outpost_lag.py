@@ -36,42 +36,6 @@ class OutpostLag(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: OutpostLag, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "outpost_arn" in value:
-        pairs.append((f"{key_prefix}OutpostArn", str(value["outpost_arn"])))
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-    if "outpost_lag_id" in value:
-        pairs.append((f"{key_prefix}OutpostLagId", str(value["outpost_lag_id"])))
-    if "local_gateway_virtual_interface_ids" in value:
-        import capo_ec2.types.local_gateway_virtual_interface_id_set
-
-        capo_ec2.types.local_gateway_virtual_interface_id_set.serialize_ec2_query(
-            value["local_gateway_virtual_interface_ids"],
-            pairs,
-            f"{key_prefix}LocalGatewayVirtualInterfaceIdSet",
-        )
-    if "service_link_virtual_interface_ids" in value:
-        import capo_ec2.types.service_link_virtual_interface_id_set
-
-        capo_ec2.types.service_link_virtual_interface_id_set.serialize_ec2_query(
-            value["service_link_virtual_interface_ids"],
-            pairs,
-            f"{key_prefix}ServiceLinkVirtualInterfaceIdSet",
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> OutpostLag:
     out: OutpostLag = {}  # type: ignore[typeddict-item]
     child_outpost_arn = el.find("outpostArn")

@@ -19,15 +19,6 @@ class ExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportResponse) -> dict:
-    out: dict = {}
-    if "body" in value:
-        import capo_api_gateway.types.blob
-
-        out["body"] = capo_api_gateway.types.blob.serialize_json(value["body"])
-    return out
-
-
 def deserialize_json(data: dict) -> ExportResponse:
     out: ExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:

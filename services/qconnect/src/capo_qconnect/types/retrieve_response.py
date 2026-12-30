@@ -17,22 +17,6 @@ class RetrieveResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.retrieve_result_list
-
-    out["results"] = capo_qconnect.types.retrieve_result_list.serialize_json(
-        value["results"]
-    )
-    if "errors" in value:
-        import capo_qconnect.types.retrieve_error_list
-
-        out["errors"] = capo_qconnect.types.retrieve_error_list.serialize_json(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RetrieveResponse:
     out: RetrieveResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:

@@ -25,37 +25,6 @@ class AccountEnrollmentStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountEnrollmentStatus) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "status" in value:
-        import capo_cost_optimization_hub.types.enrollment_status
-
-        out["status"] = (
-            capo_cost_optimization_hub.types.enrollment_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_cost_optimization_hub.types._prelude.timestamp
-
-        out["lastUpdatedTimestamp"] = (
-            capo_cost_optimization_hub.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_cost_optimization_hub.types._prelude.timestamp
-
-        out["createdTimestamp"] = (
-            capo_cost_optimization_hub.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccountEnrollmentStatus:
     out: AccountEnrollmentStatus = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

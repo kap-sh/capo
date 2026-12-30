@@ -19,21 +19,6 @@ class SearchAgreementsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchAgreementsOutput) -> dict:
-    out: dict = {}
-    if "agreement_view_summaries" in value:
-        import capo_marketplace_agreement.types.agreement_view_summary_list
-
-        out["agreementViewSummaries"] = (
-            capo_marketplace_agreement.types.agreement_view_summary_list.serialize_aws_json_1_0(
-                value["agreement_view_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SearchAgreementsOutput:
     out: SearchAgreementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementViewSummaries") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> SearchAgreementsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchAgreementsOutput) -> dict:
-    out: dict = {}
-    if "agreement_view_summaries" in value:
-        import capo_marketplace_agreement.types.agreement_view_summary_list
-
-        out["agreementViewSummaries"] = (
-            capo_marketplace_agreement.types.agreement_view_summary_list.serialize_cbor(
-                value["agreement_view_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SearchAgreementsOutput:
     out: SearchAgreementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementViewSummaries") is not None:

@@ -11,15 +11,6 @@ AccountOutcomeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccountOutcomeList) -> list:
-    import capo_assurance.types.account_outcome
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.account_outcome.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AccountOutcomeList:
     import capo_assurance.types.account_outcome
 

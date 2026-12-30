@@ -14,17 +14,6 @@ class DeclineInvitationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeclineInvitationsResponse) -> dict:
-    out: dict = {}
-    if "unprocessed_accounts" in value:
-        import capo_securityhub.types.result_list
-
-        out["UnprocessedAccounts"] = capo_securityhub.types.result_list.serialize_json(
-            value["unprocessed_accounts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeclineInvitationsResponse:
     out: DeclineInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UnprocessedAccounts") is not None:

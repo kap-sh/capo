@@ -18,23 +18,6 @@ class CapacityDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapacityDetails) -> dict:
-    out: dict = {}
-    if "capacity_in_ocu" in value:
-        out["capacityInOcu"] = (
-            "NaN"
-            if value["capacity_in_ocu"] != value["capacity_in_ocu"]
-            else "Infinity"
-            if value["capacity_in_ocu"] == float("inf")
-            else "-Infinity"
-            if value["capacity_in_ocu"] == float("-inf")
-            else value["capacity_in_ocu"]
-        )
-    if "autoscaling_status" in value:
-        out["autoscalingStatus"] = value["autoscaling_status"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CapacityDetails:
     out: CapacityDetails = {}  # type: ignore[typeddict-item]
     if data.get("capacityInOcu") is not None:

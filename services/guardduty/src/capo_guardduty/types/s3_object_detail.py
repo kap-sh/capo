@@ -22,21 +22,6 @@ class S3ObjectDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ObjectDetail) -> dict:
-    out: dict = {}
-    if "object_arn" in value:
-        out["objectArn"] = value["object_arn"]
-    if "key" in value:
-        out["key"] = value["key"]
-    if "e_tag" in value:
-        out["eTag"] = value["e_tag"]
-    if "hash" in value:
-        out["hash"] = value["hash"]
-    if "version_id" in value:
-        out["versionId"] = value["version_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3ObjectDetail:
     out: S3ObjectDetail = {}  # type: ignore[typeddict-item]
     if data.get("objectArn") is not None:

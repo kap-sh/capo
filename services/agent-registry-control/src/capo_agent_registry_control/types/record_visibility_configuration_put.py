@@ -27,17 +27,6 @@ def serialize_json(value: RecordVisibilityConfigurationPut) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RecordVisibilityConfigurationPut:
-    out: RecordVisibilityConfigurationPut = {}  # type: ignore[typeddict-item]
-    if data.get("document") is not None:
-        out["document"] = data["document"]
-    else:
-        out["document"] = ""
-    if data.get("revision") is not None:
-        out["revision"] = data["revision"]
-    return out
-
-
 def redact_sensitive(value: RecordVisibilityConfigurationPut) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:

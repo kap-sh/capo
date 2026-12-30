@@ -15,19 +15,6 @@ class CreateExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExportJobResponse) -> dict:
-    out: dict = {}
-    if "export_job_response" in value:
-        import capo_pinpoint.types.export_job_response
-
-        out["ExportJobResponse"] = (
-            capo_pinpoint.types.export_job_response.serialize_json(
-                value["export_job_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateExportJobResponse:
     out: CreateExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobResponse") is not None:

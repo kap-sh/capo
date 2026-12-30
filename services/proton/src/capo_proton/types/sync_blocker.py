@@ -32,36 +32,6 @@ class SyncBlocker(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SyncBlocker) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["type"] = value["type"]
-    out["status"] = value["status"]
-    out["createdReason"] = value["created_reason"]
-    import capo_proton.types._prelude.timestamp
-
-    out["createdAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    if "contexts" in value:
-        import capo_proton.types.sync_blocker_contexts
-
-        out["contexts"] = (
-            capo_proton.types.sync_blocker_contexts.serialize_aws_json_1_0(
-                value["contexts"]
-            )
-        )
-    if "resolved_reason" in value:
-        out["resolvedReason"] = value["resolved_reason"]
-    if "resolved_at" in value:
-        import capo_proton.types._prelude.timestamp
-
-        out["resolvedAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["resolved_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
     out: SyncBlocker = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

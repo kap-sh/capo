@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_backupsearch.errors import DeserializationError, SerializationError
+from capo_backupsearch.errors import DeserializationError
 from capo_backupsearch.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -26,31 +26,6 @@ ResultItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultItem) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ResultItem: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "S3ResultItem" in value:
-        import capo_backupsearch.types.s3_result_item
-
-        return {
-            "S3ResultItem": capo_backupsearch.types.s3_result_item.serialize_json(
-                value["S3ResultItem"]
-            )
-        }
-    elif "EBSResultItem" in value:
-        import capo_backupsearch.types.ebs_result_item
-
-        return {
-            "EBSResultItem": capo_backupsearch.types.ebs_result_item.serialize_json(
-                value["EBSResultItem"]
-            )
-        }
-    else:
-        raise SerializationError("ResultItem: no variant present")
-
-
 def deserialize_json(data: dict) -> ResultItem:
     if data.get("S3ResultItem") is not None:
         import capo_backupsearch.types.s3_result_item

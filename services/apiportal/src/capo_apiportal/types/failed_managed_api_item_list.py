@@ -11,15 +11,6 @@ FailedManagedApiItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedManagedApiItemList) -> list:
-    import capo_apiportal.types.failed_managed_api_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_apiportal.types.failed_managed_api_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FailedManagedApiItemList:
     import capo_apiportal.types.failed_managed_api_item
 

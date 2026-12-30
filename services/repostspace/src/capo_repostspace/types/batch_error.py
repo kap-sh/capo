@@ -20,14 +20,6 @@ class BatchError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchError) -> dict:
-    out: dict = {}
-    out["accessorId"] = value["accessor_id"]
-    out["error"] = value["error"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchError:
     out: BatchError = {}  # type: ignore[typeddict-item]
     if data.get("accessorId") is not None:

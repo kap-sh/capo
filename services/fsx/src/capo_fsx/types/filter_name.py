@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.fsx#FilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The name for a filter.</p>"""
 FilterName: TypeAlias = Literal[
@@ -17,7 +17,3 @@ FilterName: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: FilterName) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> FilterName:
-    return cast(FilterName, data)

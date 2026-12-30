@@ -29,25 +29,6 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkInterface) -> dict:
-    out: dict = {}
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "status" in value:
-        import capo_quicksight.types.network_interface_status
-
-        out["Status"] = capo_quicksight.types.network_interface_status.serialize_json(
-            value["status"]
-        )
-    if "network_interface_id" in value:
-        out["NetworkInterfaceId"] = value["network_interface_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:

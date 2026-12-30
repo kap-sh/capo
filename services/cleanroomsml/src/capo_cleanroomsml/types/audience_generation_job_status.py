@@ -14,9 +14,5 @@ AudienceGenerationJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudienceGenerationJobStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AudienceGenerationJobStatus:
     return cast(AudienceGenerationJobStatus, data)

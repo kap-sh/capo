@@ -22,25 +22,6 @@ class LayoutPreview(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LayoutPreview) -> dict:
-    out: dict = {}
-    import capo_partnercentral_marketing.types.layout_format
-
-    out["Format"] = capo_partnercentral_marketing.types.layout_format.serialize_cbor(
-        value["format"]
-    )
-    out["Url"] = value["url"]
-    if "page_type" in value:
-        import capo_partnercentral_marketing.types.layout_page_type
-
-        out["PageType"] = (
-            capo_partnercentral_marketing.types.layout_page_type.serialize_cbor(
-                value["page_type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LayoutPreview:
     out: LayoutPreview = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:

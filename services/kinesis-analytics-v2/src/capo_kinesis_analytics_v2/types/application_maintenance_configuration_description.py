@@ -17,19 +17,6 @@ class ApplicationMaintenanceConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ApplicationMaintenanceConfigurationDescription,
-) -> dict:
-    out: dict = {}
-    out["ApplicationMaintenanceWindowStartTime"] = value[
-        "application_maintenance_window_start_time"
-    ]
-    out["ApplicationMaintenanceWindowEndTime"] = value[
-        "application_maintenance_window_end_time"
-    ]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ApplicationMaintenanceConfigurationDescription:

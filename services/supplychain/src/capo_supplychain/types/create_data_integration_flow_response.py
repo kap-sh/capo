@@ -17,13 +17,6 @@ class CreateDataIntegrationFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataIntegrationFlowResponse) -> dict:
-    out: dict = {}
-    out["instanceId"] = value["instance_id"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDataIntegrationFlowResponse:
     out: CreateDataIntegrationFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

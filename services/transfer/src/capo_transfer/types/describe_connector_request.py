@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeConnectorRequest) -> dict:
     out: dict = {}
     out["ConnectorId"] = value["connector_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeConnectorRequest:
-    out: DescribeConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorId") is not None:
-        out["connector_id"] = data["ConnectorId"]
-    else:
-        out["connector_id"] = ""
-    return out

@@ -52,30 +52,3 @@ def serialize_json(value: BatchUpdateFindingsV2Request) -> dict:
     if "status_id" in value:
         out["StatusId"] = value["status_id"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchUpdateFindingsV2Request:
-    out: BatchUpdateFindingsV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("MetadataUids") is not None:
-        import capo_securityhub.types.metadata_uid_list
-
-        out["metadata_uids"] = (
-            capo_securityhub.types.metadata_uid_list.deserialize_json(
-                data["MetadataUids"]
-            )
-        )
-    if data.get("FindingIdentifiers") is not None:
-        import capo_securityhub.types.ocsf_finding_identifier_list
-
-        out["finding_identifiers"] = (
-            capo_securityhub.types.ocsf_finding_identifier_list.deserialize_json(
-                data["FindingIdentifiers"]
-            )
-        )
-    if data.get("Comment") is not None:
-        out["comment"] = data["Comment"]
-    if data.get("SeverityId") is not None:
-        out["severity_id"] = data["SeverityId"]
-    if data.get("StatusId") is not None:
-        out["status_id"] = data["StatusId"]
-    return out

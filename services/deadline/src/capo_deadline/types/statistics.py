@@ -53,54 +53,6 @@ class Statistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Statistics) -> dict:
-    out: dict = {}
-    if "queue_id" in value:
-        out["queueId"] = value["queue_id"]
-    if "fleet_id" in value:
-        out["fleetId"] = value["fleet_id"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "usage_type" in value:
-        import capo_deadline.types.usage_type
-
-        out["usageType"] = capo_deadline.types.usage_type.serialize_json(
-            value["usage_type"]
-        )
-    if "license_product" in value:
-        out["licenseProduct"] = value["license_product"]
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    out["count"] = value["count"]
-    import capo_deadline.types.stats
-
-    out["costInUsd"] = capo_deadline.types.stats.serialize_json(value["cost_in_usd"])
-    import capo_deadline.types.stats
-
-    out["runtimeInSeconds"] = capo_deadline.types.stats.serialize_json(
-        value["runtime_in_seconds"]
-    )
-    if "aggregation_start_time" in value:
-        import capo_deadline._protocol.serialize
-
-        out["aggregationStartTime"] = capo_deadline._protocol.serialize.fmt_date_time(
-            value["aggregation_start_time"]
-        )
-    if "aggregation_end_time" in value:
-        import capo_deadline._protocol.serialize
-
-        out["aggregationEndTime"] = capo_deadline._protocol.serialize.fmt_date_time(
-            value["aggregation_end_time"]
-        )
-    if "region" in value:
-        out["region"] = value["region"]
-    return out
-
-
 def deserialize_json(data: dict) -> Statistics:
     out: Statistics = {}  # type: ignore[typeddict-item]
     if data.get("queueId") is not None:

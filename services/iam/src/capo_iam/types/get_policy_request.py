@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
 
@@ -21,13 +19,3 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}PolicyArn", str(value["policy_arn"])))
-
-
-def deserialize_query(el: Element) -> GetPolicyRequest:
-    out: GetPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_policy_arn = el.find("PolicyArn")
-    if child_policy_arn is not None:
-        out["policy_arn"] = str(child_policy_arn.text or "")
-    else:
-        out["policy_arn"] = ""
-    return out

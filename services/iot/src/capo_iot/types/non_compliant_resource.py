@@ -22,29 +22,6 @@ class NonCompliantResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NonCompliantResource) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        import capo_iot.types.resource_type
-
-        out["resourceType"] = capo_iot.types.resource_type.serialize_json(
-            value["resource_type"]
-        )
-    if "resource_identifier" in value:
-        import capo_iot.types.resource_identifier
-
-        out["resourceIdentifier"] = capo_iot.types.resource_identifier.serialize_json(
-            value["resource_identifier"]
-        )
-    if "additional_info" in value:
-        import capo_iot.types.string_map
-
-        out["additionalInfo"] = capo_iot.types.string_map.serialize_json(
-            value["additional_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NonCompliantResource:
     out: NonCompliantResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_customer_profiles.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_customer_profiles.types.connector_profile_name
     import capo_customer_profiles.types.incremental_pull_config
@@ -57,45 +55,4 @@ def serialize_json(value: SourceFlowConfig) -> dict:
             value["source_connector_properties"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> SourceFlowConfig:
-    out: SourceFlowConfig = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorProfileName") is not None:
-        out["connector_profile_name"] = data["ConnectorProfileName"]
-    if data.get("ConnectorType") is not None:
-        import capo_customer_profiles.types.source_connector_type
-
-        out["connector_type"] = (
-            capo_customer_profiles.types.source_connector_type.deserialize_json(
-                data["ConnectorType"]
-            )
-        )
-    else:
-        import typing
-
-        out["connector_type"] = typing.cast(
-            "capo_customer_profiles.types.source_connector_type.SourceConnectorType", ""
-        )
-    if data.get("IncrementalPullConfig") is not None:
-        import capo_customer_profiles.types.incremental_pull_config
-
-        out["incremental_pull_config"] = (
-            capo_customer_profiles.types.incremental_pull_config.deserialize_json(
-                data["IncrementalPullConfig"]
-            )
-        )
-    if data.get("SourceConnectorProperties") is not None:
-        import capo_customer_profiles.types.source_connector_properties
-
-        out["source_connector_properties"] = (
-            capo_customer_profiles.types.source_connector_properties.deserialize_json(
-                data["SourceConnectorProperties"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SourceFlowConfig.source_connector_properties required"
-        )
     return out

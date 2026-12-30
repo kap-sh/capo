@@ -35,43 +35,6 @@ class LifecyclePolicyPreviewResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LifecyclePolicyPreviewResult) -> dict:
-    out: dict = {}
-    if "image_tags" in value:
-        import capo_ecr.types.image_tag_list
-
-        out["imageTags"] = capo_ecr.types.image_tag_list.serialize_aws_json_1_1(
-            value["image_tags"]
-        )
-    if "image_digest" in value:
-        out["imageDigest"] = value["image_digest"]
-    if "image_pushed_at" in value:
-        import capo_ecr.types.push_timestamp
-
-        out["imagePushedAt"] = capo_ecr.types.push_timestamp.serialize_aws_json_1_1(
-            value["image_pushed_at"]
-        )
-    if "action" in value:
-        import capo_ecr.types.lifecycle_policy_rule_action
-
-        out["action"] = (
-            capo_ecr.types.lifecycle_policy_rule_action.serialize_aws_json_1_1(
-                value["action"]
-            )
-        )
-    if "applied_rule_priority" in value:
-        out["appliedRulePriority"] = value["applied_rule_priority"]
-    if "storage_class" in value:
-        import capo_ecr.types.lifecycle_policy_storage_class
-
-        out["storageClass"] = (
-            capo_ecr.types.lifecycle_policy_storage_class.serialize_aws_json_1_1(
-                value["storage_class"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LifecyclePolicyPreviewResult:
     out: LifecyclePolicyPreviewResult = {}  # type: ignore[typeddict-item]
     if data.get("imageTags") is not None:

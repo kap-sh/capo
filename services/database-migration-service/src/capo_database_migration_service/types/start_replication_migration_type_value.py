@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.databasemigrationservice#StartReplicationMigrationTypeValue``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 StartReplicationMigrationTypeValue: TypeAlias = Literal[
     "reload-target",
@@ -12,7 +12,3 @@ StartReplicationMigrationTypeValue: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: StartReplicationMigrationTypeValue) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> StartReplicationMigrationTypeValue:
-    return cast(StartReplicationMigrationTypeValue, data)

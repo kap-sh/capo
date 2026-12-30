@@ -40,31 +40,6 @@ def serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("ruleRevision") is not None:
-        out["rule_revision"] = data["ruleRevision"]
-    else:
-        out["rule_revision"] = 0
-    if data.get("tags") is not None:
-        import capo_compute_optimizer_automation.types.tag_list
-
-        out["tags"] = (
-            capo_compute_optimizer_automation.types.tag_list.deserialize_aws_json_1_0(
-                data["tags"]
-            )
-        )
-    else:
-        out["tags"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TagResourceRequest) -> dict:
     out: dict = {}
@@ -77,27 +52,4 @@ def serialize_cbor(value: TagResourceRequest) -> dict:
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("ruleRevision") is not None:
-        out["rule_revision"] = data["ruleRevision"]
-    else:
-        out["rule_revision"] = 0
-    if data.get("tags") is not None:
-        import capo_compute_optimizer_automation.types.tag_list
-
-        out["tags"] = capo_compute_optimizer_automation.types.tag_list.deserialize_cbor(
-            data["tags"]
-        )
-    else:
-        out["tags"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

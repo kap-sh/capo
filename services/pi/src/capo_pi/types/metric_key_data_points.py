@@ -19,23 +19,6 @@ class MetricKeyDataPoints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricKeyDataPoints) -> dict:
-    out: dict = {}
-    if "key" in value:
-        import capo_pi.types.response_resource_metric_key
-
-        out["Key"] = capo_pi.types.response_resource_metric_key.serialize_aws_json_1_1(
-            value["key"]
-        )
-    if "data_points" in value:
-        import capo_pi.types.data_points_list
-
-        out["DataPoints"] = capo_pi.types.data_points_list.serialize_aws_json_1_1(
-            value["data_points"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetricKeyDataPoints:
     out: MetricKeyDataPoints = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
@@ -56,23 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> MetricKeyDataPoints:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricKeyDataPoints) -> dict:
-    out: dict = {}
-    if "key" in value:
-        import capo_pi.types.response_resource_metric_key
-
-        out["Key"] = capo_pi.types.response_resource_metric_key.serialize_cbor(
-            value["key"]
-        )
-    if "data_points" in value:
-        import capo_pi.types.data_points_list
-
-        out["DataPoints"] = capo_pi.types.data_points_list.serialize_cbor(
-            value["data_points"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> MetricKeyDataPoints:
     out: MetricKeyDataPoints = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

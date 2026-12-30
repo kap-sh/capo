@@ -11,15 +11,6 @@ class GenerationIdentifierCounts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationIdentifierCounts) -> dict:
-    out: dict = {}
-    if "session_id_count" in value:
-        out["sessionIdCount"] = value["session_id_count"]
-    if "trace_id_count" in value:
-        out["traceIdCount"] = value["trace_id_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenerationIdentifierCounts:
     out: GenerationIdentifierCounts = {}  # type: ignore[typeddict-item]
     if data.get("sessionIdCount") is not None:

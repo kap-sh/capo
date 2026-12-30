@@ -32,35 +32,6 @@ class EdgeProperties(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EdgeProperties) -> dict:
-    out: dict = {}
-    if "protocol" in value:
-        out["protocol"] = value["protocol"]
-    if "source_port" in value:
-        out["sourcePort"] = value["source_port"]
-    if "destination_port" in value:
-        out["destinationPort"] = value["destination_port"]
-    if "blocked" in value:
-        out["blocked"] = value["blocked"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "http_status_code" in value:
-        out["httpStatusCode"] = value["http_status_code"]
-    if "http_method" in value:
-        out["httpMethod"] = value["http_method"]
-    if "service_initiated" in value:
-        out["serviceInitiated"] = value["service_initiated"]
-    if "traffic_stats" in value:
-        import capo_cloudwatchomni.types.edge_traffic_stats
-
-        out["trafficStats"] = (
-            capo_cloudwatchomni.types.edge_traffic_stats.serialize_cbor(
-                value["traffic_stats"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EdgeProperties:
     out: EdgeProperties = {}  # type: ignore[typeddict-item]
     if data.get("protocol") is not None:

@@ -32,29 +32,6 @@ def serialize_json(value: BatchCreateTopicReviewedAnswerRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchCreateTopicReviewedAnswerRequest:
-    out: BatchCreateTopicReviewedAnswerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("TopicId") is not None:
-        out["topic_id"] = data["TopicId"]
-    else:
-        out["topic_id"] = ""
-    if data.get("Answers") is not None:
-        import capo_quicksight.types.create_topic_reviewed_answers
-
-        out["answers"] = (
-            capo_quicksight.types.create_topic_reviewed_answers.deserialize_json(
-                data["Answers"]
-            )
-        )
-    else:
-        out["answers"] = []
-    return out
-
-
 def redact_sensitive(value: BatchCreateTopicReviewedAnswerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "answers" in value:

@@ -12,15 +12,6 @@ RiskCounts: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: RiskCounts) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_wellarchitected.types.risk
-
-        out[capo_wellarchitected.types.risk.serialize_json(key)] = value
-    return out
-
-
 def deserialize_json(data: dict) -> RiskCounts:
     out: RiskCounts = {}
     for key, value in data.items():

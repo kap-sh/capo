@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.account_id
@@ -40,24 +39,3 @@ def serialize_xml(
     capo_s3.types.ownership_controls.serialize_xml(
         value["ownership_controls"], el, "OwnershipControls"
     )
-
-
-def deserialize_xml(el: Element) -> PutBucketOwnershipControlsRequest:
-    out: PutBucketOwnershipControlsRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_ownership_controls = el.find("OwnershipControls")
-    if child_ownership_controls is not None:
-        import capo_s3.types.ownership_controls
-
-        out["ownership_controls"] = capo_s3.types.ownership_controls.deserialize_xml(
-            child_ownership_controls
-        )
-    else:
-        raise DeserializationError(
-            "PutBucketOwnershipControlsRequest.ownership_controls required"
-        )
-    return out

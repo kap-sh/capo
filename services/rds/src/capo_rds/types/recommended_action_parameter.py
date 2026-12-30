@@ -18,16 +18,6 @@ class RecommendedActionParameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RecommendedActionParameter, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "key" in value:
-        pairs.append((f"{key_prefix}Key", str(value["key"])))
-    if "value" in value:
-        pairs.append((f"{key_prefix}Value", str(value["value"])))
-
-
 def deserialize_query(el: Element) -> RecommendedActionParameter:
     out: RecommendedActionParameter = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")

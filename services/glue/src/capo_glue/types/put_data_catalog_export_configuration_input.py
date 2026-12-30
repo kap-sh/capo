@@ -59,38 +59,3 @@ def serialize_aws_json_1_1(value: PutDataCatalogExportConfigurationInput) -> dic
             value["data_quality"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutDataCatalogExportConfigurationInput:
-    out: PutDataCatalogExportConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("S3TablesConfiguration") is not None:
-        import capo_glue.types.s3_tables_configuration
-
-        out["s3_tables_configuration"] = (
-            capo_glue.types.s3_tables_configuration.deserialize_aws_json_1_1(
-                data["S3TablesConfiguration"]
-            )
-        )
-    if data.get("Assets") is not None:
-        import capo_glue.types.assets_export
-
-        out["assets"] = capo_glue.types.assets_export.deserialize_aws_json_1_1(
-            data["Assets"]
-        )
-    if data.get("Lineage") is not None:
-        import capo_glue.types.lineage_export
-
-        out["lineage"] = capo_glue.types.lineage_export.deserialize_aws_json_1_1(
-            data["Lineage"]
-        )
-    if data.get("DataQuality") is not None:
-        import capo_glue.types.data_quality_export
-
-        out["data_quality"] = (
-            capo_glue.types.data_quality_export.deserialize_aws_json_1_1(
-                data["DataQuality"]
-            )
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.ai_agent_input
     import capo_connect.types.attributes
@@ -70,55 +68,4 @@ def serialize_json(value: StartAssistantContactRequest) -> dict:
         )
     if "related_contact_id" in value:
         out["RelatedContactId"] = value["related_contact_id"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartAssistantContactRequest:
-    out: StartAssistantContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("AiAgent") is not None:
-        import capo_connect.types.ai_agent_input
-
-        out["ai_agent"] = capo_connect.types.ai_agent_input.deserialize_json(
-            data["AiAgent"]
-        )
-    else:
-        raise DeserializationError("StartAssistantContactRequest.ai_agent required")
-    if data.get("ParticipantDetails") is not None:
-        import capo_connect.types.participant_details
-
-        out["participant_details"] = (
-            capo_connect.types.participant_details.deserialize_json(
-                data["ParticipantDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartAssistantContactRequest.participant_details required"
-        )
-    if data.get("InitialMessage") is not None:
-        import capo_connect.types.chat_message
-
-        out["initial_message"] = capo_connect.types.chat_message.deserialize_json(
-            data["InitialMessage"]
-        )
-    if data.get("Attributes") is not None:
-        import capo_connect.types.attributes
-
-        out["attributes"] = capo_connect.types.attributes.deserialize_json(
-            data["Attributes"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("PersistentChat") is not None:
-        import capo_connect.types.persistent_chat
-
-        out["persistent_chat"] = capo_connect.types.persistent_chat.deserialize_json(
-            data["PersistentChat"]
-        )
-    if data.get("RelatedContactId") is not None:
-        out["related_contact_id"] = data["RelatedContactId"]
     return out

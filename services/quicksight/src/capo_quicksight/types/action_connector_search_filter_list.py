@@ -20,16 +20,3 @@ def serialize_json(value: ActionConnectorSearchFilterList) -> list:
             capo_quicksight.types.action_connector_search_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ActionConnectorSearchFilterList:
-    import capo_quicksight.types.action_connector_search_filter
-
-    out: ActionConnectorSearchFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_quicksight.types.action_connector_search_filter.deserialize_json(item)
-        )
-    return out

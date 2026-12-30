@@ -36,51 +36,6 @@ class ConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationSummary) -> dict:
-    out: dict = {}
-    if "vcenter_based_remote_info_list" in value:
-        import capo_migrationhubstrategy.types.vcenter_based_remote_info_list
-
-        out["vcenterBasedRemoteInfoList"] = (
-            capo_migrationhubstrategy.types.vcenter_based_remote_info_list.serialize_json(
-                value["vcenter_based_remote_info_list"]
-            )
-        )
-    if "ip_address_based_remote_info_list" in value:
-        import capo_migrationhubstrategy.types.ip_address_based_remote_info_list
-
-        out["ipAddressBasedRemoteInfoList"] = (
-            capo_migrationhubstrategy.types.ip_address_based_remote_info_list.serialize_json(
-                value["ip_address_based_remote_info_list"]
-            )
-        )
-    if "version_control_info_list" in value:
-        import capo_migrationhubstrategy.types.version_control_info_list
-
-        out["versionControlInfoList"] = (
-            capo_migrationhubstrategy.types.version_control_info_list.serialize_json(
-                value["version_control_info_list"]
-            )
-        )
-    if "pipeline_info_list" in value:
-        import capo_migrationhubstrategy.types.pipeline_info_list
-
-        out["pipelineInfoList"] = (
-            capo_migrationhubstrategy.types.pipeline_info_list.serialize_json(
-                value["pipeline_info_list"]
-            )
-        )
-    if "remote_source_code_analysis_server_info" in value:
-        import capo_migrationhubstrategy.types.remote_source_code_analysis_server_info
-
-        out["remoteSourceCodeAnalysisServerInfo"] = (
-            capo_migrationhubstrategy.types.remote_source_code_analysis_server_info.serialize_json(
-                value["remote_source_code_analysis_server_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationSummary:
     out: ConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("vcenterBasedRemoteInfoList") is not None:

@@ -29,27 +29,6 @@ class CategoryDiffResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoryDiffResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_opensearch.types.diff_status
-
-        out["Status"] = capo_opensearch.types.diff_status.serialize_json(
-            value["status"]
-        )
-    out["InSync"] = value.get("in_sync", 0)
-    out["SourceOnly"] = value.get("source_only", 0)
-    out["TargetOnly"] = value.get("target_only", 0)
-    out["Diverged"] = value.get("diverged", 0)
-    if "items" in value:
-        import capo_opensearch.types.diff_items
-
-        out["Items"] = capo_opensearch.types.diff_items.serialize_json(value["items"])
-    if "truncated" in value:
-        out["Truncated"] = value["truncated"]
-    return out
-
-
 def deserialize_json(data: dict) -> CategoryDiffResult:
     out: CategoryDiffResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

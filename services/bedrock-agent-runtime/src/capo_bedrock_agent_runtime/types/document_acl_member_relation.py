@@ -10,9 +10,5 @@ DocumentAclMemberRelation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAclMemberRelation) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DocumentAclMemberRelation:
     return cast(DocumentAclMemberRelation, data)

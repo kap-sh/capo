@@ -14,13 +14,6 @@ class CreateMonitorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMonitorResponse) -> dict:
-    out: dict = {}
-    if "monitor_arn" in value:
-        out["MonitorArn"] = value["monitor_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateMonitorResponse:
     out: CreateMonitorResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitorArn") is not None:

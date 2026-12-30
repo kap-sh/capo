@@ -19,21 +19,6 @@ class ListPreviewRotationShiftsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPreviewRotationShiftsResult) -> dict:
-    out: dict = {}
-    if "rotation_shifts" in value:
-        import capo_ssm_contacts.types.rotation_shifts
-
-        out["RotationShifts"] = (
-            capo_ssm_contacts.types.rotation_shifts.serialize_aws_json_1_1(
-                value["rotation_shifts"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPreviewRotationShiftsResult:
     out: ListPreviewRotationShiftsResult = {}  # type: ignore[typeddict-item]
     if data.get("RotationShifts") is not None:

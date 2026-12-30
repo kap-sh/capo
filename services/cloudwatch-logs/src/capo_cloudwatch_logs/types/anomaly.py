@@ -67,58 +67,6 @@ class Anomaly(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Anomaly) -> dict:
-    out: dict = {}
-    out["anomalyId"] = value["anomaly_id"]
-    out["patternId"] = value["pattern_id"]
-    out["anomalyDetectorArn"] = value["anomaly_detector_arn"]
-    out["patternString"] = value["pattern_string"]
-    if "pattern_regex" in value:
-        out["patternRegex"] = value["pattern_regex"]
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    out["firstSeen"] = value.get("first_seen", 0)
-    out["lastSeen"] = value.get("last_seen", 0)
-    out["description"] = value["description"]
-    out["active"] = value["active"]
-    import capo_cloudwatch_logs.types.state
-
-    out["state"] = capo_cloudwatch_logs.types.state.serialize_aws_json_1_1(
-        value["state"]
-    )
-    import capo_cloudwatch_logs.types.histogram
-
-    out["histogram"] = capo_cloudwatch_logs.types.histogram.serialize_aws_json_1_1(
-        value["histogram"]
-    )
-    import capo_cloudwatch_logs.types.log_samples
-
-    out["logSamples"] = capo_cloudwatch_logs.types.log_samples.serialize_aws_json_1_1(
-        value["log_samples"]
-    )
-    import capo_cloudwatch_logs.types.pattern_tokens
-
-    out["patternTokens"] = (
-        capo_cloudwatch_logs.types.pattern_tokens.serialize_aws_json_1_1(
-            value["pattern_tokens"]
-        )
-    )
-    import capo_cloudwatch_logs.types.log_group_arn_list
-
-    out["logGroupArnList"] = (
-        capo_cloudwatch_logs.types.log_group_arn_list.serialize_aws_json_1_1(
-            value["log_group_arn_list"]
-        )
-    )
-    if "suppressed" in value:
-        out["suppressed"] = value["suppressed"]
-    out["suppressedDate"] = value.get("suppressed_date", 0)
-    out["suppressedUntil"] = value.get("suppressed_until", 0)
-    if "is_pattern_level_suppression" in value:
-        out["isPatternLevelSuppression"] = value["is_pattern_level_suppression"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Anomaly:
     out: Anomaly = {}  # type: ignore[typeddict-item]
     if data.get("anomalyId") is not None:

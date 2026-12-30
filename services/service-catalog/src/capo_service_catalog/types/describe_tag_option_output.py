@@ -16,19 +16,6 @@ class DescribeTagOptionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTagOptionOutput) -> dict:
-    out: dict = {}
-    if "tag_option_detail" in value:
-        import capo_service_catalog.types.tag_option_detail
-
-        out["TagOptionDetail"] = (
-            capo_service_catalog.types.tag_option_detail.serialize_aws_json_1_1(
-                value["tag_option_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTagOptionOutput:
     out: DescribeTagOptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("TagOptionDetail") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTagOptionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTagOptionOutput) -> dict:
-    out: dict = {}
-    if "tag_option_detail" in value:
-        import capo_service_catalog.types.tag_option_detail
-
-        out["TagOptionDetail"] = (
-            capo_service_catalog.types.tag_option_detail.serialize_cbor(
-                value["tag_option_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeTagOptionOutput:
     out: DescribeTagOptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("TagOptionDetail") is not None:

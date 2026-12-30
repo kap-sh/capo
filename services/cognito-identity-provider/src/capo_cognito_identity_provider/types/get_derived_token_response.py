@@ -30,35 +30,6 @@ class GetDerivedTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDerivedTokenResponse) -> dict:
-    out: dict = {}
-    out["IssuedToken"] = value["issued_token"]
-    import capo_cognito_identity_provider.types.issued_token_type_identifier_type
-
-    out["IssuedTokenType"] = (
-        capo_cognito_identity_provider.types.issued_token_type_identifier_type.serialize_aws_json_1_1(
-            value["issued_token_type"]
-        )
-    )
-    import capo_cognito_identity_provider.types.o_auth_token_type_type
-
-    out["TokenType"] = (
-        capo_cognito_identity_provider.types.o_auth_token_type_type.serialize_aws_json_1_1(
-            value["token_type"]
-        )
-    )
-    out["ExpiresIn"] = value.get("expires_in", 0)
-    if "scopes" in value:
-        import capo_cognito_identity_provider.types.scope_list_type
-
-        out["Scopes"] = (
-            capo_cognito_identity_provider.types.scope_list_type.serialize_aws_json_1_1(
-                value["scopes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDerivedTokenResponse:
     out: GetDerivedTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("IssuedToken") is not None:

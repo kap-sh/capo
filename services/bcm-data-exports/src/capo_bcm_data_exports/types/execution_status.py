@@ -29,45 +29,6 @@ class ExecutionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionStatus) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        import capo_bcm_data_exports.types.execution_status_code
-
-        out["StatusCode"] = (
-            capo_bcm_data_exports.types.execution_status_code.serialize_aws_json_1_1(
-                value["status_code"]
-            )
-        )
-    if "status_reason" in value:
-        import capo_bcm_data_exports.types.execution_status_reason
-
-        out["StatusReason"] = (
-            capo_bcm_data_exports.types.execution_status_reason.serialize_aws_json_1_1(
-                value["status_reason"]
-            )
-        )
-    if "created_at" in value:
-        import capo_bcm_data_exports._protocol.serialize
-
-        out["CreatedAt"] = capo_bcm_data_exports._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "completed_at" in value:
-        import capo_bcm_data_exports._protocol.serialize
-
-        out["CompletedAt"] = capo_bcm_data_exports._protocol.serialize.fmt_date_time(
-            value["completed_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_bcm_data_exports._protocol.serialize
-
-        out["LastUpdatedAt"] = capo_bcm_data_exports._protocol.serialize.fmt_date_time(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecutionStatus:
     out: ExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:

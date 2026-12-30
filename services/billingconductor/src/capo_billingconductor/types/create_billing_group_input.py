@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_billingconductor.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_billingconductor.types.account_grouping
     import capo_billingconductor.types.account_id
@@ -63,45 +61,6 @@ def serialize_json(value: CreateBillingGroupInput) -> dict:
         import capo_billingconductor.types.tag_map
 
         out["Tags"] = capo_billingconductor.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateBillingGroupInput:
-    out: CreateBillingGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("AccountGrouping") is not None:
-        import capo_billingconductor.types.account_grouping
-
-        out["account_grouping"] = (
-            capo_billingconductor.types.account_grouping.deserialize_json(
-                data["AccountGrouping"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateBillingGroupInput.account_grouping required")
-    if data.get("ComputationPreference") is not None:
-        import capo_billingconductor.types.computation_preference
-
-        out["computation_preference"] = (
-            capo_billingconductor.types.computation_preference.deserialize_json(
-                data["ComputationPreference"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateBillingGroupInput.computation_preference required"
-        )
-    if data.get("PrimaryAccountId") is not None:
-        out["primary_account_id"] = data["PrimaryAccountId"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_billingconductor.types.tag_map
-
-        out["tags"] = capo_billingconductor.types.tag_map.deserialize_json(data["Tags"])
     return out
 
 

@@ -19,21 +19,6 @@ class DescribePendingAggregationRequestsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePendingAggregationRequestsResponse) -> dict:
-    out: dict = {}
-    if "pending_aggregation_requests" in value:
-        import capo_config_service.types.pending_aggregation_request_list
-
-        out["PendingAggregationRequests"] = (
-            capo_config_service.types.pending_aggregation_request_list.serialize_aws_json_1_1(
-                value["pending_aggregation_requests"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePendingAggregationRequestsResponse:
     out: DescribePendingAggregationRequestsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PendingAggregationRequests") is not None:

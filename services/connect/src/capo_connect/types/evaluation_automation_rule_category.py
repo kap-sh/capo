@@ -22,27 +22,6 @@ class EvaluationAutomationRuleCategory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationAutomationRuleCategory) -> dict:
-    out: dict = {}
-    out["Category"] = value["category"]
-    import capo_connect.types.question_rule_category_automation_condition
-
-    out["Condition"] = (
-        capo_connect.types.question_rule_category_automation_condition.serialize_json(
-            value["condition"]
-        )
-    )
-    if "points_of_interest" in value:
-        import capo_connect.types.evaluation_transcript_points_of_interest
-
-        out["PointsOfInterest"] = (
-            capo_connect.types.evaluation_transcript_points_of_interest.serialize_json(
-                value["points_of_interest"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationAutomationRuleCategory:
     out: EvaluationAutomationRuleCategory = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:

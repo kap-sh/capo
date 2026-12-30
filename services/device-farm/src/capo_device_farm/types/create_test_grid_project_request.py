@@ -38,22 +38,3 @@ def serialize_aws_json_1_1(value: CreateTestGridProjectRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateTestGridProjectRequest:
-    out: CreateTestGridProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("vpcConfig") is not None:
-        import capo_device_farm.types.test_grid_vpc_config
-
-        out["vpc_config"] = (
-            capo_device_farm.types.test_grid_vpc_config.deserialize_aws_json_1_1(
-                data["vpcConfig"]
-            )
-        )
-    return out

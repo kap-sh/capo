@@ -36,25 +36,6 @@ def serialize_json(value: StripePrivyTokenRequestInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StripePrivyTokenRequestInput:
-    out: StripePrivyTokenRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("requestHost") is not None:
-        out["request_host"] = data["requestHost"]
-    if data.get("requestPath") is not None:
-        out["request_path"] = data["requestPath"]
-    else:
-        out["request_path"] = ""
-    if data.get("requestBody") is not None:
-        out["request_body"] = data["requestBody"]
-    else:
-        out["request_body"] = ""
-    if data.get("includeAuthorizationSignature") is not None:
-        out["include_authorization_signature"] = data["includeAuthorizationSignature"]
-    else:
-        out["include_authorization_signature"] = False
-    return out
-
-
 def redact_sensitive(value: StripePrivyTokenRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_body" in value:

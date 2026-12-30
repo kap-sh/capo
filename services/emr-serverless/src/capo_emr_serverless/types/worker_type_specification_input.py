@@ -27,16 +27,3 @@ def serialize_json(value: WorkerTypeSpecificationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> WorkerTypeSpecificationInput:
-    out: WorkerTypeSpecificationInput = {}  # type: ignore[typeddict-item]
-    if data.get("imageConfiguration") is not None:
-        import capo_emr_serverless.types.image_configuration_input
-
-        out["image_configuration"] = (
-            capo_emr_serverless.types.image_configuration_input.deserialize_json(
-                data["imageConfiguration"]
-            )
-        )
-    return out

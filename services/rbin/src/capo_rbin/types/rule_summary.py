@@ -26,29 +26,6 @@ class RuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleSummary) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "retention_period" in value:
-        import capo_rbin.types.retention_period
-
-        out["RetentionPeriod"] = capo_rbin.types.retention_period.serialize_json(
-            value["retention_period"]
-        )
-    if "lock_state" in value:
-        import capo_rbin.types.lock_state
-
-        out["LockState"] = capo_rbin.types.lock_state.serialize_json(
-            value["lock_state"]
-        )
-    if "rule_arn" in value:
-        out["RuleArn"] = value["rule_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RuleSummary:
     out: RuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

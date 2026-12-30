@@ -16,20 +16,6 @@ class ListProspectingFromEngagementTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListProspectingFromEngagementTasksResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_partnercentral_selling.types.prospecting_task_summary_list
-
-    out["TaskSummaries"] = (
-        capo_partnercentral_selling.types.prospecting_task_summary_list.serialize_aws_json_1_0(
-            value["task_summaries"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListProspectingFromEngagementTasksResponse:
     out: ListProspectingFromEngagementTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -80,55 +80,6 @@ def serialize_json(value: PutSessionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutSessionRequest:
-    out: PutSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botName") is not None:
-        out["bot_name"] = data["botName"]
-    else:
-        out["bot_name"] = ""
-    if data.get("botAlias") is not None:
-        out["bot_alias"] = data["botAlias"]
-    else:
-        out["bot_alias"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("sessionAttributes") is not None:
-        import capo_lex_runtime_service.types.string_map
-
-        out["session_attributes"] = (
-            capo_lex_runtime_service.types.string_map.deserialize_json(
-                data["sessionAttributes"]
-            )
-        )
-    if data.get("dialogAction") is not None:
-        import capo_lex_runtime_service.types.dialog_action
-
-        out["dialog_action"] = (
-            capo_lex_runtime_service.types.dialog_action.deserialize_json(
-                data["dialogAction"]
-            )
-        )
-    if data.get("recentIntentSummaryView") is not None:
-        import capo_lex_runtime_service.types.intent_summary_list
-
-        out["recent_intent_summary_view"] = (
-            capo_lex_runtime_service.types.intent_summary_list.deserialize_json(
-                data["recentIntentSummaryView"]
-            )
-        )
-    if data.get("activeContexts") is not None:
-        import capo_lex_runtime_service.types.active_contexts_list
-
-        out["active_contexts"] = (
-            capo_lex_runtime_service.types.active_contexts_list.deserialize_json(
-                data["activeContexts"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: PutSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_attributes" in value:

@@ -16,13 +16,6 @@ class AwsProductOptimization(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsProductOptimization) -> dict:
-    out: dict = {}
-    out["Description"] = value["description"]
-    out["SavingsAmount"] = value["savings_amount"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsProductOptimization:
     out: AwsProductOptimization = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

@@ -11,15 +11,6 @@ InstanceProperties: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceProperties) -> list:
-    import capo_rolesanywhere.types.instance_property
-
-    out: list = []
-    for item in value:
-        out.append(capo_rolesanywhere.types.instance_property.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> InstanceProperties:
     import capo_rolesanywhere.types.instance_property
 

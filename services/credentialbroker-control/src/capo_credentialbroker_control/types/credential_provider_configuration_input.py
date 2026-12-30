@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_credentialbroker_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_credentialbroker_control.types._unknown import UnknownUnionMember
@@ -59,34 +58,6 @@ def serialize_json(value: CredentialProviderConfigurationInput) -> dict:
     else:
         raise SerializationError(
             "CredentialProviderConfigurationInput: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> CredentialProviderConfigurationInput:
-    if data.get("oauthConfiguration") is not None:
-        import capo_credentialbroker_control.types.o_auth_credential_provider_configuration_input
-
-        return {
-            "oauthConfiguration": capo_credentialbroker_control.types.o_auth_credential_provider_configuration_input.deserialize_json(
-                data["oauthConfiguration"]
-            )
-        }
-    elif data.get("apiKeyConfiguration") is not None:
-        import capo_credentialbroker_control.types.api_key_credential_provider_configuration_input
-
-        return {
-            "apiKeyConfiguration": capo_credentialbroker_control.types.api_key_credential_provider_configuration_input.deserialize_json(
-                data["apiKeyConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "CredentialProviderConfigurationInput: no recognized variant key"
         )
 
 

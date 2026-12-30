@@ -24,21 +24,6 @@ def serialize_json(value: StartSourceNetworkRecoveryRequestNetworkEntries) -> li
     return out
 
 
-def deserialize_json(data: list) -> StartSourceNetworkRecoveryRequestNetworkEntries:
-    import capo_drs.types.start_source_network_recovery_request_network_entry
-
-    out: StartSourceNetworkRecoveryRequestNetworkEntries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_drs.types.start_source_network_recovery_request_network_entry.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: StartSourceNetworkRecoveryRequestNetworkEntries,
 ) -> list[Any]:

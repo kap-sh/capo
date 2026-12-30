@@ -19,21 +19,6 @@ class DeleteRepositoryCreationTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRepositoryCreationTemplateResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_creation_template" in value:
-        import capo_ecr.types.repository_creation_template
-
-        out["repositoryCreationTemplate"] = (
-            capo_ecr.types.repository_creation_template.serialize_aws_json_1_1(
-                value["repository_creation_template"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteRepositoryCreationTemplateResponse:
     out: DeleteRepositoryCreationTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

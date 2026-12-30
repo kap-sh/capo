@@ -12,9 +12,5 @@ NatGatewaySupportState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NatGatewaySupportState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NatGatewaySupportState:
     return cast(NatGatewaySupportState, data)

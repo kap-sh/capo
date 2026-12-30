@@ -17,19 +17,6 @@ class DeleteFileSystemLustreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFileSystemLustreResponse) -> dict:
-    out: dict = {}
-    if "final_backup_id" in value:
-        out["FinalBackupId"] = value["final_backup_id"]
-    if "final_backup_tags" in value:
-        import capo_fsx.types.tags
-
-        out["FinalBackupTags"] = capo_fsx.types.tags.serialize_aws_json_1_1(
-            value["final_backup_tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemLustreResponse:
     out: DeleteFileSystemLustreResponse = {}  # type: ignore[typeddict-item]
     if data.get("FinalBackupId") is not None:

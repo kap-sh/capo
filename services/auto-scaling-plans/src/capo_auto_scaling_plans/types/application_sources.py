@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: ApplicationSources) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ApplicationSources:
-    import capo_auto_scaling_plans.types.application_source
-
-    out: ApplicationSources = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_auto_scaling_plans.types.application_source.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

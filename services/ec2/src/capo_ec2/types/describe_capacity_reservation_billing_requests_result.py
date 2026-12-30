@@ -21,24 +21,6 @@ class DescribeCapacityReservationBillingRequestsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeCapacityReservationBillingRequestsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "capacity_reservation_billing_requests" in value:
-        import capo_ec2.types.capacity_reservation_billing_request_set
-
-        capo_ec2.types.capacity_reservation_billing_request_set.serialize_ec2_query(
-            value["capacity_reservation_billing_requests"],
-            pairs,
-            f"{key_prefix}CapacityReservationBillingRequestSet",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeCapacityReservationBillingRequestsResult:

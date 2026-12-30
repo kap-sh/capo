@@ -27,39 +27,6 @@ class DescribePortfolioOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePortfolioOutput) -> dict:
-    out: dict = {}
-    if "portfolio_detail" in value:
-        import capo_service_catalog.types.portfolio_detail
-
-        out["PortfolioDetail"] = (
-            capo_service_catalog.types.portfolio_detail.serialize_aws_json_1_1(
-                value["portfolio_detail"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "tag_options" in value:
-        import capo_service_catalog.types.tag_option_details
-
-        out["TagOptions"] = (
-            capo_service_catalog.types.tag_option_details.serialize_aws_json_1_1(
-                value["tag_options"]
-            )
-        )
-    if "budgets" in value:
-        import capo_service_catalog.types.budgets
-
-        out["Budgets"] = capo_service_catalog.types.budgets.serialize_aws_json_1_1(
-            value["budgets"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioOutput:
     out: DescribePortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetail") is not None:
@@ -94,37 +61,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribePortfolioOutput) -> dict:
-    out: dict = {}
-    if "portfolio_detail" in value:
-        import capo_service_catalog.types.portfolio_detail
-
-        out["PortfolioDetail"] = (
-            capo_service_catalog.types.portfolio_detail.serialize_cbor(
-                value["portfolio_detail"]
-            )
-        )
-    if "tags" in value:
-        import capo_service_catalog.types.tags
-
-        out["Tags"] = capo_service_catalog.types.tags.serialize_cbor(value["tags"])
-    if "tag_options" in value:
-        import capo_service_catalog.types.tag_option_details
-
-        out["TagOptions"] = (
-            capo_service_catalog.types.tag_option_details.serialize_cbor(
-                value["tag_options"]
-            )
-        )
-    if "budgets" in value:
-        import capo_service_catalog.types.budgets
-
-        out["Budgets"] = capo_service_catalog.types.budgets.serialize_cbor(
-            value["budgets"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribePortfolioOutput:
     out: DescribePortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetail") is not None:

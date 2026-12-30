@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#RerankingMetadataSelectionMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RerankingMetadataSelectionMode: TypeAlias = Literal[
     "SELECTIVE",
@@ -11,7 +11,3 @@ RerankingMetadataSelectionMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RerankingMetadataSelectionMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RerankingMetadataSelectionMode:
-    return cast(RerankingMetadataSelectionMode, data)

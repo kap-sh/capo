@@ -19,10 +19,3 @@ def serialize_json(value: CloudWatchLogsConfiguration) -> dict:
     if "spans_log_group_kms_key_id" in value:
         out["SpansLogGroupKmsKeyId"] = value["spans_log_group_kms_key_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CloudWatchLogsConfiguration:
-    out: CloudWatchLogsConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SpansLogGroupKmsKeyId") is not None:
-        out["spans_log_group_kms_key_id"] = data["SpansLogGroupKmsKeyId"]
-    return out

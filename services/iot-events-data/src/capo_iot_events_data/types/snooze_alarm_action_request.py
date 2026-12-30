@@ -36,24 +36,3 @@ def serialize_json(value: SnoozeAlarmActionRequest) -> dict:
         out["note"] = value["note"]
     out["snoozeDuration"] = value["snooze_duration"]
     return out
-
-
-def deserialize_json(data: dict) -> SnoozeAlarmActionRequest:
-    out: SnoozeAlarmActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    else:
-        out["request_id"] = ""
-    if data.get("alarmModelName") is not None:
-        out["alarm_model_name"] = data["alarmModelName"]
-    else:
-        out["alarm_model_name"] = ""
-    if data.get("keyValue") is not None:
-        out["key_value"] = data["keyValue"]
-    if data.get("note") is not None:
-        out["note"] = data["note"]
-    if data.get("snoozeDuration") is not None:
-        out["snooze_duration"] = data["snoozeDuration"]
-    else:
-        out["snooze_duration"] = 0
-    return out

@@ -9,15 +9,6 @@ ReportPlanList: TypeAlias = list["capo_backup.types.report_plan.ReportPlan"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportPlanList) -> list:
-    import capo_backup.types.report_plan
-
-    out: list = []
-    for item in value:
-        out.append(capo_backup.types.report_plan.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ReportPlanList:
     import capo_backup.types.report_plan
 

@@ -11,15 +11,6 @@ FindingLocationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingLocationList) -> list:
-    import capo_continuum.types.finding_location
-
-    out: list = []
-    for item in value:
-        out.append(capo_continuum.types.finding_location.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FindingLocationList:
     import capo_continuum.types.finding_location
 

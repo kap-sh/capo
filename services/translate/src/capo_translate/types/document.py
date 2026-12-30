@@ -28,23 +28,6 @@ def serialize_aws_json_1_1(value: Document) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Document:
-    out: Document = {}  # type: ignore[typeddict-item]
-    if data.get("Content") is not None:
-        import capo_translate.types.document_content
-
-        out["content"] = capo_translate.types.document_content.deserialize_aws_json_1_1(
-            data["Content"]
-        )
-    else:
-        out["content"] = b""
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    else:
-        out["content_type"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: Document) -> dict:
     out: dict = {}
@@ -54,23 +37,6 @@ def serialize_cbor(value: Document) -> dict:
         value["content"]
     )
     out["ContentType"] = value["content_type"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> Document:
-    out: Document = {}  # type: ignore[typeddict-item]
-    if data.get("Content") is not None:
-        import capo_translate.types.document_content
-
-        out["content"] = capo_translate.types.document_content.deserialize_cbor(
-            data["Content"]
-        )
-    else:
-        out["content"] = b""
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    else:
-        out["content_type"] = ""
     return out
 
 

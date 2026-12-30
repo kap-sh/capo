@@ -56,66 +56,6 @@ class GetLineageNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLineageNodeOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    out["id"] = value["id"]
-    out["typeName"] = value["type_name"]
-    if "type_revision" in value:
-        out["typeRevision"] = value["type_revision"]
-    if "source_identifier" in value:
-        out["sourceIdentifier"] = value["source_identifier"]
-    if "event_timestamp" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["eventTimestamp"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["event_timestamp"]
-        )
-    if "forms_output" in value:
-        import capo_datazone.types.form_output_list
-
-        out["formsOutput"] = capo_datazone.types.form_output_list.serialize_json(
-            value["forms_output"]
-        )
-    if "upstream_nodes" in value:
-        import capo_datazone.types.lineage_node_reference_list
-
-        out["upstreamNodes"] = (
-            capo_datazone.types.lineage_node_reference_list.serialize_json(
-                value["upstream_nodes"]
-            )
-        )
-    if "downstream_nodes" in value:
-        import capo_datazone.types.lineage_node_reference_list
-
-        out["downstreamNodes"] = (
-            capo_datazone.types.lineage_node_reference_list.serialize_json(
-                value["downstream_nodes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLineageNodeOutput:
     out: GetLineageNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

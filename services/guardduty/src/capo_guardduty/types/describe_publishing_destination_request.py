@@ -20,16 +20,3 @@ class DescribePublishingDestinationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribePublishingDestinationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribePublishingDestinationRequest:
-    out: DescribePublishingDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("DestinationId") is not None:
-        out["destination_id"] = data["DestinationId"]
-    else:
-        out["destination_id"] = ""
-    return out

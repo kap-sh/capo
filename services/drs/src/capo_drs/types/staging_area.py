@@ -23,19 +23,6 @@ class StagingArea(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StagingArea) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "staging_account_id" in value:
-        out["stagingAccountID"] = value["staging_account_id"]
-    if "staging_source_server_arn" in value:
-        out["stagingSourceServerArn"] = value["staging_source_server_arn"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> StagingArea:
     out: StagingArea = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

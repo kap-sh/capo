@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_inspector2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_inspector2.types.next_token
     import capo_inspector2.types.search_vulnerabilities_filter_criteria
@@ -30,23 +28,4 @@ def serialize_json(value: SearchVulnerabilitiesRequest) -> dict:
     )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> SearchVulnerabilitiesRequest:
-    out: SearchVulnerabilitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filterCriteria") is not None:
-        import capo_inspector2.types.search_vulnerabilities_filter_criteria
-
-        out["filter_criteria"] = (
-            capo_inspector2.types.search_vulnerabilities_filter_criteria.deserialize_json(
-                data["filterCriteria"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SearchVulnerabilitiesRequest.filter_criteria required"
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

@@ -52,32 +52,3 @@ def serialize_aws_json_1_1(value: StartEngagementRequest) -> dict:
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartEngagementRequest:
-    out: StartEngagementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("Sender") is not None:
-        out["sender"] = data["Sender"]
-    else:
-        out["sender"] = ""
-    if data.get("Subject") is not None:
-        out["subject"] = data["Subject"]
-    else:
-        out["subject"] = ""
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    else:
-        out["content"] = ""
-    if data.get("PublicSubject") is not None:
-        out["public_subject"] = data["PublicSubject"]
-    if data.get("PublicContent") is not None:
-        out["public_content"] = data["PublicContent"]
-    if data.get("IncidentId") is not None:
-        out["incident_id"] = data["IncidentId"]
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    return out

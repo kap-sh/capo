@@ -22,25 +22,6 @@ class SystemTable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemTable) -> dict:
-    out: dict = {}
-    if "table_type" in value:
-        import capo_emr.types.system_table_type
-
-        out["TableType"] = capo_emr.types.system_table_type.serialize_aws_json_1_1(
-            value["table_type"]
-        )
-    if "status" in value:
-        import capo_emr.types.system_table_status
-
-        out["Status"] = capo_emr.types.system_table_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SystemTable:
     out: SystemTable = {}  # type: ignore[typeddict-item]
     if data.get("TableType") is not None:

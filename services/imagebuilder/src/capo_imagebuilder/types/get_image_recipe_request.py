@@ -17,12 +17,3 @@ class GetImageRecipeRequest(TypedDict, closed=True):
 def serialize_json(value: GetImageRecipeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetImageRecipeRequest:
-    out: GetImageRecipeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("imageRecipeArn") is not None:
-        out["image_recipe_arn"] = data["imageRecipeArn"]
-    else:
-        out["image_recipe_arn"] = ""
-    return out

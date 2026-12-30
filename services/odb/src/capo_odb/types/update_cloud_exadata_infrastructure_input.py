@@ -46,26 +46,3 @@ def serialize_aws_json_1_0(value: UpdateCloudExadataInfrastructureInput) -> dict
     if "storage_count" in value:
         out["storageCount"] = value["storage_count"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateCloudExadataInfrastructureInput:
-    out: UpdateCloudExadataInfrastructureInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudExadataInfrastructureId") is not None:
-        out["cloud_exadata_infrastructure_id"] = data["cloudExadataInfrastructureId"]
-    else:
-        out["cloud_exadata_infrastructure_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("computeCount") is not None:
-        out["compute_count"] = data["computeCount"]
-    if data.get("maintenanceWindow") is not None:
-        import capo_odb.types.maintenance_window
-
-        out["maintenance_window"] = (
-            capo_odb.types.maintenance_window.deserialize_aws_json_1_0(
-                data["maintenanceWindow"]
-            )
-        )
-    if data.get("storageCount") is not None:
-        out["storage_count"] = data["storageCount"]
-    return out

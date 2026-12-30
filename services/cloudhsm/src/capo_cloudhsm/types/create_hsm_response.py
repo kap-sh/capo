@@ -14,13 +14,6 @@ class CreateHsmResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHsmResponse) -> dict:
-    out: dict = {}
-    if "hsm_arn" in value:
-        out["HsmArn"] = value["hsm_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateHsmResponse:
     out: CreateHsmResponse = {}  # type: ignore[typeddict-item]
     if data.get("HsmArn") is not None:

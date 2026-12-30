@@ -16,13 +16,6 @@ class BulkPublishResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BulkPublishResponse) -> dict:
-    out: dict = {}
-    if "identity_pool_id" in value:
-        out["IdentityPoolId"] = value["identity_pool_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> BulkPublishResponse:
     out: BulkPublishResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolId") is not None:

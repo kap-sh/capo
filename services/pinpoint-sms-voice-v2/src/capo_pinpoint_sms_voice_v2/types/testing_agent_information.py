@@ -18,15 +18,6 @@ class TestingAgentInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestingAgentInformation) -> dict:
-    out: dict = {}
-    out["Status"] = value["status"]
-    if "testing_agent_id" in value:
-        out["TestingAgentId"] = value["testing_agent_id"]
-    out["RegistrationId"] = value["registration_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TestingAgentInformation:
     out: TestingAgentInformation = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

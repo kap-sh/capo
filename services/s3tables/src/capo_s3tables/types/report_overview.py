@@ -29,25 +29,6 @@ class ReportOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportOverview) -> dict:
-    out: dict = {}
-    if "prefix" in value:
-        out["prefix"] = value["prefix"]
-    if "key" in value:
-        out["key"] = value["key"]
-    if "checksum_crc64_nvme" in value:
-        out["checksumCRC64NVME"] = value["checksum_crc64_nvme"]
-    if "invalid_findings" in value:
-        import capo_s3tables.types.finding_category_counts
-
-        out["invalidFindings"] = (
-            capo_s3tables.types.finding_category_counts.serialize_json(
-                value["invalid_findings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReportOverview:
     out: ReportOverview = {}  # type: ignore[typeddict-item]
     if data.get("prefix") is not None:

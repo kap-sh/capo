@@ -10,18 +10,10 @@ WorkspaceImageState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceImageState) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> WorkspaceImageState:
     return cast(WorkspaceImageState, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceImageState) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> WorkspaceImageState:
     return cast(WorkspaceImageState, data)

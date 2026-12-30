@@ -13,17 +13,6 @@ RowLevelPermissionDataSetMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: RowLevelPermissionDataSetMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_quicksight.types.row_level_permission_data_set
-
-        out[key] = capo_quicksight.types.row_level_permission_data_set.serialize_json(
-            value
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RowLevelPermissionDataSetMap:
     out: RowLevelPermissionDataSetMap = {}
     for key, value in data.items():

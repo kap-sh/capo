@@ -19,12 +19,3 @@ class GetDeploymentStrategyRequest(TypedDict, closed=True):
 def serialize_json(value: GetDeploymentStrategyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDeploymentStrategyRequest:
-    out: GetDeploymentStrategyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeploymentStrategyId") is not None:
-        out["deployment_strategy_id"] = data["DeploymentStrategyId"]
-    else:
-        out["deployment_strategy_id"] = ""
-    return out

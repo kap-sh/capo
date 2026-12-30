@@ -11,15 +11,6 @@ ChangeSetSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChangeSetSummaryList) -> list:
-    import capo_context.types.change_set_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.change_set_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ChangeSetSummaryList:
     import capo_context.types.change_set_summary
 

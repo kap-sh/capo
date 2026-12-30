@@ -17,12 +17,3 @@ class DescribeProvisioningTemplateRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeProvisioningTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeProvisioningTemplateRequest:
-    out: DescribeProvisioningTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    return out

@@ -32,32 +32,6 @@ class VpcPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcPropertiesOutput) -> dict:
-    out: dict = {}
-    out["vpcId"] = value["vpc_id"]
-    import capo_datazone.types.vpc_connection_subnet_id_list
-
-    out["subnetIds"] = capo_datazone.types.vpc_connection_subnet_id_list.serialize_json(
-        value["subnet_ids"]
-    )
-    import capo_datazone.types.connection_status
-
-    out["status"] = capo_datazone.types.connection_status.serialize_json(
-        value["status"]
-    )
-    if "security_group_id" in value:
-        out["securityGroupId"] = value["security_group_id"]
-    if "glue_connection_names" in value:
-        import capo_datazone.types.glue_connection_names
-
-        out["glueConnectionNames"] = (
-            capo_datazone.types.glue_connection_names.serialize_json(
-                value["glue_connection_names"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VpcPropertiesOutput:
     out: VpcPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:

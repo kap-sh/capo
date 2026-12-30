@@ -13,10 +13,3 @@ def serialize_aws_json_1_0(
 ) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> DeleteAccountDefaultProtectConfigurationRequest:
-    out: DeleteAccountDefaultProtectConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

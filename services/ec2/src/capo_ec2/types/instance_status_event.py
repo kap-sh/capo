@@ -29,40 +29,6 @@ class InstanceStatusEvent(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceStatusEvent, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_event_id" in value:
-        pairs.append((f"{key_prefix}InstanceEventId", str(value["instance_event_id"])))
-    if "code" in value:
-        import capo_ec2.types.event_code
-
-        capo_ec2.types.event_code.serialize_ec2_query(
-            value["code"], pairs, f"{key_prefix}Code"
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "not_after" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["not_after"], pairs, f"{key_prefix}NotAfter"
-        )
-    if "not_before" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["not_before"], pairs, f"{key_prefix}NotBefore"
-        )
-    if "not_before_deadline" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["not_before_deadline"], pairs, f"{key_prefix}NotBeforeDeadline"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceStatusEvent:
     out: InstanceStatusEvent = {}  # type: ignore[typeddict-item]
     child_instance_event_id = el.find("instanceEventId")

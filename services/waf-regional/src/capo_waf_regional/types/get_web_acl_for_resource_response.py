@@ -16,19 +16,6 @@ class GetWebACLForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetWebACLForResourceResponse) -> dict:
-    out: dict = {}
-    if "web_acl_summary" in value:
-        import capo_waf_regional.types.web_acl_summary
-
-        out["WebACLSummary"] = (
-            capo_waf_regional.types.web_acl_summary.serialize_aws_json_1_1(
-                value["web_acl_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetWebACLForResourceResponse:
     out: GetWebACLForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebACLSummary") is not None:

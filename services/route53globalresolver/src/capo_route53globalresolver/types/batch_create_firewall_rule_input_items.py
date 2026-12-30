@@ -22,18 +22,3 @@ def serialize_json(value: BatchCreateFirewallRuleInputItems) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchCreateFirewallRuleInputItems:
-    import capo_route53globalresolver.types.batch_create_firewall_rule_input_item
-
-    out: BatchCreateFirewallRuleInputItems = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_route53globalresolver.types.batch_create_firewall_rule_input_item.deserialize_json(
-                item
-            )
-        )
-    return out

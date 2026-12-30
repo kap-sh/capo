@@ -21,21 +21,6 @@ class ListDataProtectionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataProtectionSettingsResponse) -> dict:
-    out: dict = {}
-    if "data_protection_settings" in value:
-        import capo_workspaces_web.types.data_protection_settings_list
-
-        out["dataProtectionSettings"] = (
-            capo_workspaces_web.types.data_protection_settings_list.serialize_json(
-                value["data_protection_settings"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataProtectionSettingsResponse:
     out: ListDataProtectionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataProtectionSettings") is not None:

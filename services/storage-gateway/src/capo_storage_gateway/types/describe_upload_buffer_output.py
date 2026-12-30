@@ -21,23 +21,6 @@ class DescribeUploadBufferOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUploadBufferOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "disk_ids" in value:
-        import capo_storage_gateway.types.disk_ids
-
-        out["DiskIds"] = capo_storage_gateway.types.disk_ids.serialize_aws_json_1_1(
-            value["disk_ids"]
-        )
-    out["UploadBufferUsedInBytes"] = value.get("upload_buffer_used_in_bytes", 0)
-    out["UploadBufferAllocatedInBytes"] = value.get(
-        "upload_buffer_allocated_in_bytes", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeUploadBufferOutput:
     out: DescribeUploadBufferOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

@@ -38,24 +38,3 @@ def serialize_json(value: CreateSessionRequest) -> dict:
 
         out["tags"] = capo_wisdom.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateSessionRequest:
-    out: CreateSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_wisdom.types.tags
-
-        out["tags"] = capo_wisdom.types.tags.deserialize_json(data["tags"])
-    return out

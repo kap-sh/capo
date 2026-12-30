@@ -42,27 +42,6 @@ def serialize_cbor(value: ProxyConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ProxyConfiguration:
-    out: ProxyConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("configurationFile") is not None:
-        import capo_elb_proxy.types.configuration_file
-
-        out["configuration_file"] = (
-            capo_elb_proxy.types.configuration_file.deserialize_cbor(
-                data["configurationFile"]
-            )
-        )
-    if data.get("configurationArchive") is not None:
-        import capo_elb_proxy.types.configuration_archive
-
-        out["configuration_archive"] = (
-            capo_elb_proxy.types.configuration_archive.deserialize_cbor(
-                data["configurationArchive"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ProxyConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_file" in value:

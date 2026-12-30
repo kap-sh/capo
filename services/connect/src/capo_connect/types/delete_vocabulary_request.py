@@ -20,16 +20,3 @@ class DeleteVocabularyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteVocabularyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteVocabularyRequest:
-    out: DeleteVocabularyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("VocabularyId") is not None:
-        out["vocabulary_id"] = data["VocabularyId"]
-    else:
-        out["vocabulary_id"] = ""
-    return out

@@ -21,29 +21,6 @@ class LendingField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LendingField) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "key_detection" in value:
-        import capo_textract.types.lending_detection
-
-        out["KeyDetection"] = (
-            capo_textract.types.lending_detection.serialize_aws_json_1_1(
-                value["key_detection"]
-            )
-        )
-    if "value_detections" in value:
-        import capo_textract.types.lending_detection_list
-
-        out["ValueDetections"] = (
-            capo_textract.types.lending_detection_list.serialize_aws_json_1_1(
-                value["value_detections"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LendingField:
     out: LendingField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -68,27 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> LendingField:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LendingField) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "key_detection" in value:
-        import capo_textract.types.lending_detection
-
-        out["KeyDetection"] = capo_textract.types.lending_detection.serialize_cbor(
-            value["key_detection"]
-        )
-    if "value_detections" in value:
-        import capo_textract.types.lending_detection_list
-
-        out["ValueDetections"] = (
-            capo_textract.types.lending_detection_list.serialize_cbor(
-                value["value_detections"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LendingField:
     out: LendingField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

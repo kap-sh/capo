@@ -28,33 +28,6 @@ class DominantColor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DominantColor) -> dict:
-    out: dict = {}
-    if "red" in value:
-        out["Red"] = value["red"]
-    if "blue" in value:
-        out["Blue"] = value["blue"]
-    if "green" in value:
-        out["Green"] = value["green"]
-    if "hex_code" in value:
-        out["HexCode"] = value["hex_code"]
-    if "css_color" in value:
-        out["CSSColor"] = value["css_color"]
-    if "simplified_color" in value:
-        out["SimplifiedColor"] = value["simplified_color"]
-    if "pixel_percent" in value:
-        out["PixelPercent"] = (
-            "NaN"
-            if value["pixel_percent"] != value["pixel_percent"]
-            else "Infinity"
-            if value["pixel_percent"] == float("inf")
-            else "-Infinity"
-            if value["pixel_percent"] == float("-inf")
-            else value["pixel_percent"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DominantColor:
     out: DominantColor = {}  # type: ignore[typeddict-item]
     if data.get("Red") is not None:

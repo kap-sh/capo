@@ -19,22 +19,6 @@ class ListEnterpriseSupportLinkedAccountChargesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: ListEnterpriseSupportLinkedAccountChargesResponse,
-) -> dict:
-    out: dict = {}
-    import capo_billing.types.linked_account_charge_list
-
-    out["linkedAccount"] = (
-        capo_billing.types.linked_account_charge_list.serialize_aws_json_1_0(
-            value["linked_account"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ListEnterpriseSupportLinkedAccountChargesResponse:

@@ -20,17 +20,6 @@ class GetServerlessDataRetentionResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServerlessDataRetentionResourcesResponse) -> dict:
-    out: dict = {}
-    if "s3_bucket_name" in value:
-        out["s3BucketName"] = value["s3_bucket_name"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "password_recovery_kms_key_arn" in value:
-        out["passwordRecoveryKmsKeyArn"] = value["password_recovery_kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetServerlessDataRetentionResourcesResponse:
     out: GetServerlessDataRetentionResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("s3BucketName") is not None:

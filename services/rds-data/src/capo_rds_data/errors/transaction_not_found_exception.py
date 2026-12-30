@@ -16,13 +16,6 @@ class TransactionNotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransactionNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> TransactionNotFoundException_:
     out: TransactionNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

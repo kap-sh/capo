@@ -19,20 +19,6 @@ class AvailableCapacityPerAvailabilityZone(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AvailableCapacityPerAvailabilityZone,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "available_capacity" in value:
-        pairs.append(
-            (f"{key_prefix}AvailableCapacity", str(value["available_capacity"]))
-        )
-
-
 def deserialize_query(el: Element) -> AvailableCapacityPerAvailabilityZone:
     out: AvailableCapacityPerAvailabilityZone = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("AvailabilityZone")

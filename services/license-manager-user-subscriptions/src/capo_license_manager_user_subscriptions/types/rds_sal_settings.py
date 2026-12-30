@@ -24,18 +24,3 @@ def serialize_json(value: RdsSalSettings) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> RdsSalSettings:
-    out: RdsSalSettings = {}  # type: ignore[typeddict-item]
-    if data.get("RdsSalCredentialsProvider") is not None:
-        import capo_license_manager_user_subscriptions.types.credentials_provider
-
-        out["rds_sal_credentials_provider"] = (
-            capo_license_manager_user_subscriptions.types.credentials_provider.deserialize_json(
-                data["RdsSalCredentialsProvider"]
-            )
-        )
-    else:
-        out["rds_sal_credentials_provider"] = {"$unknown": {"name": ""}}
-    return out

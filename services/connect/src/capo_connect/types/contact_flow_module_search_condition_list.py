@@ -20,18 +20,3 @@ def serialize_json(value: ContactFlowModuleSearchConditionList) -> list:
             capo_connect.types.contact_flow_module_search_criteria.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ContactFlowModuleSearchConditionList:
-    import capo_connect.types.contact_flow_module_search_criteria
-
-    out: ContactFlowModuleSearchConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.contact_flow_module_search_criteria.deserialize_json(
-                item
-            )
-        )
-    return out

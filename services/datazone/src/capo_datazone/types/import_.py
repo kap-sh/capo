@@ -17,13 +17,6 @@ class Import(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Import) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["revision"] = value["revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> Import:
     out: Import = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

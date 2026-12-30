@@ -18,19 +18,6 @@ class DeprecationTimeCondition(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeprecationTimeCondition, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "maximum_days_since_deprecated" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaximumDaysSinceDeprecated",
-                str(value["maximum_days_since_deprecated"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeprecationTimeCondition:
     out: DeprecationTimeCondition = {}  # type: ignore[typeddict-item]
     child_maximum_days_since_deprecated = el.find("maximumDaysSinceDeprecated")

@@ -19,25 +19,6 @@ class BatchCreateAttendeeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateAttendeeResponse) -> dict:
-    out: dict = {}
-    if "attendees" in value:
-        import capo_chime_sdk_meetings.types.attendee_list
-
-        out["Attendees"] = capo_chime_sdk_meetings.types.attendee_list.serialize_json(
-            value["attendees"]
-        )
-    if "errors" in value:
-        import capo_chime_sdk_meetings.types.batch_create_attendee_error_list
-
-        out["Errors"] = (
-            capo_chime_sdk_meetings.types.batch_create_attendee_error_list.serialize_json(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateAttendeeResponse:
     out: BatchCreateAttendeeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attendees") is not None:

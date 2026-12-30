@@ -65,38 +65,3 @@ def serialize_aws_json_1_1(value: DescribeScalingActivitiesRequest) -> dict:
     if "include_not_scaled_activities" in value:
         out["IncludeNotScaledActivities"] = value["include_not_scaled_activities"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeScalingActivitiesRequest:
-    out: DescribeScalingActivitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceNamespace") is not None:
-        import capo_application_auto_scaling.types.service_namespace
-
-        out["service_namespace"] = (
-            capo_application_auto_scaling.types.service_namespace.deserialize_aws_json_1_1(
-                data["ServiceNamespace"]
-            )
-        )
-    else:
-        import typing
-
-        out["service_namespace"] = typing.cast(
-            "capo_application_auto_scaling.types.service_namespace.ServiceNamespace", ""
-        )
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    if data.get("ScalableDimension") is not None:
-        import capo_application_auto_scaling.types.scalable_dimension
-
-        out["scalable_dimension"] = (
-            capo_application_auto_scaling.types.scalable_dimension.deserialize_aws_json_1_1(
-                data["ScalableDimension"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("IncludeNotScaledActivities") is not None:
-        out["include_not_scaled_activities"] = data["IncludeNotScaledActivities"]
-    return out

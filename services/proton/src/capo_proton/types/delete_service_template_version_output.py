@@ -16,19 +16,6 @@ class DeleteServiceTemplateVersionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteServiceTemplateVersionOutput) -> dict:
-    out: dict = {}
-    if "service_template_version" in value:
-        import capo_proton.types.service_template_version
-
-        out["serviceTemplateVersion"] = (
-            capo_proton.types.service_template_version.serialize_aws_json_1_0(
-                value["service_template_version"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteServiceTemplateVersionOutput:
     out: DeleteServiceTemplateVersionOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceTemplateVersion") is not None:

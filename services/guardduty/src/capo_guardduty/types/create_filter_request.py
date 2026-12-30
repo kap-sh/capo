@@ -66,38 +66,3 @@ def serialize_json(value: CreateFilterRequest) -> dict:
 
         out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateFilterRequest:
-    out: CreateFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("action") is not None:
-        import capo_guardduty.types.filter_action
-
-        out["action"] = capo_guardduty.types.filter_action.deserialize_json(
-            data["action"]
-        )
-    if data.get("rank") is not None:
-        out["rank"] = data["rank"]
-    if data.get("findingCriteria") is not None:
-        import capo_guardduty.types.finding_criteria
-
-        out["finding_criteria"] = (
-            capo_guardduty.types.finding_criteria.deserialize_json(
-                data["findingCriteria"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_guardduty.types.tag_map
-
-        out["tags"] = capo_guardduty.types.tag_map.deserialize_json(data["tags"])
-    return out

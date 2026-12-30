@@ -71,55 +71,6 @@ def serialize_aws_json_1_0(value: ListAutomationRulePreviewRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListAutomationRulePreviewRequest:
-    out: ListAutomationRulePreviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ruleType") is not None:
-        import capo_compute_optimizer_automation.types.rule_type
-
-        out["rule_type"] = (
-            capo_compute_optimizer_automation.types.rule_type.deserialize_aws_json_1_0(
-                data["ruleType"]
-            )
-        )
-    else:
-        import typing
-
-        out["rule_type"] = typing.cast(
-            "capo_compute_optimizer_automation.types.rule_type.RuleType", ""
-        )
-    if data.get("organizationScope") is not None:
-        import capo_compute_optimizer_automation.types.organization_scope
-
-        out["organization_scope"] = (
-            capo_compute_optimizer_automation.types.organization_scope.deserialize_aws_json_1_0(
-                data["organizationScope"]
-            )
-        )
-    if data.get("recommendedActionTypes") is not None:
-        import capo_compute_optimizer_automation.types.recommended_action_type_list
-
-        out["recommended_action_types"] = (
-            capo_compute_optimizer_automation.types.recommended_action_type_list.deserialize_aws_json_1_0(
-                data["recommendedActionTypes"]
-            )
-        )
-    else:
-        out["recommended_action_types"] = []
-    if data.get("criteria") is not None:
-        import capo_compute_optimizer_automation.types.criteria
-
-        out["criteria"] = (
-            capo_compute_optimizer_automation.types.criteria.deserialize_aws_json_1_0(
-                data["criteria"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListAutomationRulePreviewRequest) -> dict:
     out: dict = {}
@@ -155,53 +106,4 @@ def serialize_cbor(value: ListAutomationRulePreviewRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListAutomationRulePreviewRequest:
-    out: ListAutomationRulePreviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ruleType") is not None:
-        import capo_compute_optimizer_automation.types.rule_type
-
-        out["rule_type"] = (
-            capo_compute_optimizer_automation.types.rule_type.deserialize_cbor(
-                data["ruleType"]
-            )
-        )
-    else:
-        import typing
-
-        out["rule_type"] = typing.cast(
-            "capo_compute_optimizer_automation.types.rule_type.RuleType", ""
-        )
-    if data.get("organizationScope") is not None:
-        import capo_compute_optimizer_automation.types.organization_scope
-
-        out["organization_scope"] = (
-            capo_compute_optimizer_automation.types.organization_scope.deserialize_cbor(
-                data["organizationScope"]
-            )
-        )
-    if data.get("recommendedActionTypes") is not None:
-        import capo_compute_optimizer_automation.types.recommended_action_type_list
-
-        out["recommended_action_types"] = (
-            capo_compute_optimizer_automation.types.recommended_action_type_list.deserialize_cbor(
-                data["recommendedActionTypes"]
-            )
-        )
-    else:
-        out["recommended_action_types"] = []
-    if data.get("criteria") is not None:
-        import capo_compute_optimizer_automation.types.criteria
-
-        out["criteria"] = (
-            capo_compute_optimizer_automation.types.criteria.deserialize_cbor(
-                data["criteria"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

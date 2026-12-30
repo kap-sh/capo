@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: CreateCloneConfiguration) -> dict:
     if "snapshot_id" in value:
         out["SnapshotId"] = value["snapshot_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCloneConfiguration:
-    out: CreateCloneConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ParentVolumeId") is not None:
-        out["parent_volume_id"] = data["ParentVolumeId"]
-    if data.get("SnapshotId") is not None:
-        out["snapshot_id"] = data["SnapshotId"]
-    return out

@@ -44,39 +44,6 @@ class GetLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLoggingConfigurationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "create_time" in value:
-        import capo_ivschat.types.time
-
-        out["createTime"] = capo_ivschat.types.time.serialize_json(value["create_time"])
-    if "update_time" in value:
-        import capo_ivschat.types.time
-
-        out["updateTime"] = capo_ivschat.types.time.serialize_json(value["update_time"])
-    if "name" in value:
-        out["name"] = value["name"]
-    if "destination_configuration" in value:
-        import capo_ivschat.types.destination_configuration
-
-        out["destinationConfiguration"] = (
-            capo_ivschat.types.destination_configuration.serialize_json(
-                value["destination_configuration"]
-            )
-        )
-    if "state" in value:
-        out["state"] = value["state"]
-    if "tags" in value:
-        import capo_ivschat.types.tags
-
-        out["tags"] = capo_ivschat.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetLoggingConfigurationResponse:
     out: GetLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

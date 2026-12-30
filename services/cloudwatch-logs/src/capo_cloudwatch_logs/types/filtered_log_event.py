@@ -27,21 +27,6 @@ class FilteredLogEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilteredLogEvent) -> dict:
-    out: dict = {}
-    if "log_stream_name" in value:
-        out["logStreamName"] = value["log_stream_name"]
-    if "timestamp" in value:
-        out["timestamp"] = value["timestamp"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "ingestion_time" in value:
-        out["ingestionTime"] = value["ingestion_time"]
-    if "event_id" in value:
-        out["eventId"] = value["event_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FilteredLogEvent:
     out: FilteredLogEvent = {}  # type: ignore[typeddict-item]
     if data.get("logStreamName") is not None:

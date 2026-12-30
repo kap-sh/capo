@@ -48,53 +48,6 @@ class ComputeNodeExecutionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeNodeExecutionDetails) -> dict:
-    out: dict = {}
-    out["computeNodeName"] = value["compute_node_name"]
-    out["taskName"] = value["task_name"]
-    out["taskArn"] = value["task_arn"]
-    out["taskVersion"] = value["task_version"]
-    if "attempt_number" in value:
-        out["attemptNumber"] = value["attempt_number"]
-    import capo_iotsitewise.types.compute_node_name_list
-
-    out["dependsOn"] = capo_iotsitewise.types.compute_node_name_list.serialize_json(
-        value["depends_on"]
-    )
-    import capo_iotsitewise.types.compute_node_execution_status
-
-    out["status"] = capo_iotsitewise.types.compute_node_execution_status.serialize_json(
-        value["status"]
-    )
-    if "start_time" in value:
-        import capo_iotsitewise.types.timestamp
-
-        out["startTime"] = capo_iotsitewise.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_iotsitewise.types.timestamp
-
-        out["endTime"] = capo_iotsitewise.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "execution_environment_variables" in value:
-        import capo_iotsitewise.types.execution_environment_variables_map
-
-        out["executionEnvironmentVariables"] = (
-            capo_iotsitewise.types.execution_environment_variables_map.serialize_json(
-                value["execution_environment_variables"]
-            )
-        )
-    if "execution_mounts" in value:
-        import capo_iotsitewise.types.mount_list
-
-        out["executionMounts"] = capo_iotsitewise.types.mount_list.serialize_json(
-            value["execution_mounts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ComputeNodeExecutionDetails:
     out: ComputeNodeExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("computeNodeName") is not None:

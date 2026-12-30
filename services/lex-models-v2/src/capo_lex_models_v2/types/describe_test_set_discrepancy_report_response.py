@@ -46,61 +46,6 @@ class DescribeTestSetDiscrepancyReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTestSetDiscrepancyReportResponse) -> dict:
-    out: dict = {}
-    if "test_set_discrepancy_report_id" in value:
-        out["testSetDiscrepancyReportId"] = value["test_set_discrepancy_report_id"]
-    if "test_set_id" in value:
-        out["testSetId"] = value["test_set_id"]
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "target" in value:
-        import capo_lex_models_v2.types.test_set_discrepancy_report_resource_target
-
-        out["target"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_report_resource_target.serialize_json(
-                value["target"]
-            )
-        )
-    if "test_set_discrepancy_report_status" in value:
-        import capo_lex_models_v2.types.test_set_discrepancy_report_status
-
-        out["testSetDiscrepancyReportStatus"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_report_status.serialize_json(
-                value["test_set_discrepancy_report_status"]
-            )
-        )
-    if "last_updated_data_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDataTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_data_time"]
-        )
-    if "test_set_discrepancy_top_errors" in value:
-        import capo_lex_models_v2.types.test_set_discrepancy_errors
-
-        out["testSetDiscrepancyTopErrors"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_errors.serialize_json(
-                value["test_set_discrepancy_top_errors"]
-            )
-        )
-    if "test_set_discrepancy_raw_output_url" in value:
-        out["testSetDiscrepancyRawOutputUrl"] = value[
-            "test_set_discrepancy_raw_output_url"
-        ]
-    if "failure_reasons" in value:
-        import capo_lex_models_v2.types.failure_reasons
-
-        out["failureReasons"] = capo_lex_models_v2.types.failure_reasons.serialize_json(
-            value["failure_reasons"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTestSetDiscrepancyReportResponse:
     out: DescribeTestSetDiscrepancyReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("testSetDiscrepancyReportId") is not None:

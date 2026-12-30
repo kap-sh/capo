@@ -35,47 +35,6 @@ class PhysicalEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhysicalEndpoint) -> dict:
-    out: dict = {}
-    if "aws_location" in value:
-        import capo_datazone.types.aws_location
-
-        out["awsLocation"] = capo_datazone.types.aws_location.serialize_json(
-            value["aws_location"]
-        )
-    if "glue_connection_name" in value:
-        out["glueConnectionName"] = value["glue_connection_name"]
-    if "glue_connection_names" in value:
-        import capo_datazone.types.glue_connection_names
-
-        out["glueConnectionNames"] = (
-            capo_datazone.types.glue_connection_names.serialize_json(
-                value["glue_connection_names"]
-            )
-        )
-    if "glue_connection" in value:
-        import capo_datazone.types.glue_connection
-
-        out["glueConnection"] = capo_datazone.types.glue_connection.serialize_json(
-            value["glue_connection"]
-        )
-    if "enable_trusted_identity_propagation" in value:
-        out["enableTrustedIdentityPropagation"] = value[
-            "enable_trusted_identity_propagation"
-        ]
-    if "host" in value:
-        out["host"] = value["host"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "protocol" in value:
-        import capo_datazone.types.protocol
-
-        out["protocol"] = capo_datazone.types.protocol.serialize_json(value["protocol"])
-    if "stage" in value:
-        out["stage"] = value["stage"]
-    return out
-
-
 def deserialize_json(data: dict) -> PhysicalEndpoint:
     out: PhysicalEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("awsLocation") is not None:

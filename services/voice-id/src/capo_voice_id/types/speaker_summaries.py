@@ -9,15 +9,6 @@ SpeakerSummaries: TypeAlias = list["capo_voice_id.types.speaker_summary.SpeakerS
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SpeakerSummaries) -> list:
-    import capo_voice_id.types.speaker_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_voice_id.types.speaker_summary.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> SpeakerSummaries:
     import capo_voice_id.types.speaker_summary
 

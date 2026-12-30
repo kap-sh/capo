@@ -14,17 +14,6 @@ class DeleteConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection" in value:
-        import capo_apprunner.types.connection
-
-        out["Connection"] = capo_apprunner.types.connection.serialize_aws_json_1_0(
-            value["connection"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteConnectionResponse:
     out: DeleteConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:

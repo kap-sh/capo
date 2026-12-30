@@ -25,19 +25,6 @@ class InstanceAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceAssociation) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "association_version" in value:
-        out["AssociationVersion"] = value["association_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceAssociation:
     out: InstanceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:

@@ -17,19 +17,6 @@ class ListTagsForDeliveryStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForDeliveryStreamOutput) -> dict:
-    out: dict = {}
-    import capo_firehose.types.list_tags_for_delivery_stream_output_tag_list
-
-    out["Tags"] = (
-        capo_firehose.types.list_tags_for_delivery_stream_output_tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    )
-    out["HasMoreTags"] = value["has_more_tags"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTagsForDeliveryStreamOutput:
     out: ListTagsForDeliveryStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

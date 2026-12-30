@@ -36,39 +36,6 @@ class PipelineDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineDetail) -> dict:
-    out: dict = {}
-    if "active_input_attachment_name" in value:
-        out["activeInputAttachmentName"] = value["active_input_attachment_name"]
-    if "active_input_switch_action_name" in value:
-        out["activeInputSwitchActionName"] = value["active_input_switch_action_name"]
-    if "active_motion_graphics_action_name" in value:
-        out["activeMotionGraphicsActionName"] = value[
-            "active_motion_graphics_action_name"
-        ]
-    if "active_motion_graphics_uri" in value:
-        out["activeMotionGraphicsUri"] = value["active_motion_graphics_uri"]
-    if "pipeline_id" in value:
-        out["pipelineId"] = value["pipeline_id"]
-    if "channel_engine_version" in value:
-        import capo_medialive.types.channel_engine_version_response
-
-        out["channelEngineVersion"] = (
-            capo_medialive.types.channel_engine_version_response.serialize_json(
-                value["channel_engine_version"]
-            )
-        )
-    if "media_connect_router_output_connection_map" in value:
-        import capo_medialive.types.media_connect_router_output_connections
-
-        out["mediaConnectRouterOutputConnectionMap"] = (
-            capo_medialive.types.media_connect_router_output_connections.serialize_json(
-                value["media_connect_router_output_connection_map"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PipelineDetail:
     out: PipelineDetail = {}  # type: ignore[typeddict-item]
     if data.get("activeInputAttachmentName") is not None:

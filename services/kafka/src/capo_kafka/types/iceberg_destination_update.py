@@ -19,10 +19,3 @@ def serialize_json(value: IcebergDestinationUpdate) -> dict:
     if "data_freshness_in_seconds" in value:
         out["dataFreshnessInSeconds"] = value["data_freshness_in_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> IcebergDestinationUpdate:
-    out: IcebergDestinationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("dataFreshnessInSeconds") is not None:
-        out["data_freshness_in_seconds"] = data["dataFreshnessInSeconds"]
-    return out

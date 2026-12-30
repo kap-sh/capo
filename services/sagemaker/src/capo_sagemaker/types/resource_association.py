@@ -21,27 +21,6 @@ class ResourceAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceAssociation) -> dict:
-    out: dict = {}
-    if "target_resource" in value:
-        import capo_sagemaker.types.sage_maker_resource_name
-
-        out["TargetResource"] = (
-            capo_sagemaker.types.sage_maker_resource_name.serialize_aws_json_1_1(
-                value["target_resource"]
-            )
-        )
-    if "status" in value:
-        import capo_sagemaker.types.resource_association_status
-
-        out["Status"] = (
-            capo_sagemaker.types.resource_association_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceAssociation:
     out: ResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("TargetResource") is not None:

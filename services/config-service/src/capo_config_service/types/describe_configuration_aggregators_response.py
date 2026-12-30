@@ -19,21 +19,6 @@ class DescribeConfigurationAggregatorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigurationAggregatorsResponse) -> dict:
-    out: dict = {}
-    if "configuration_aggregators" in value:
-        import capo_config_service.types.configuration_aggregator_list
-
-        out["ConfigurationAggregators"] = (
-            capo_config_service.types.configuration_aggregator_list.serialize_aws_json_1_1(
-                value["configuration_aggregators"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationAggregatorsResponse:
     out: DescribeConfigurationAggregatorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationAggregators") is not None:

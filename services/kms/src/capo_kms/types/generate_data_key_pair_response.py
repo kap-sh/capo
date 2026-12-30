@@ -35,51 +35,6 @@ class GenerateDataKeyPairResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateDataKeyPairResponse) -> dict:
-    out: dict = {}
-    if "private_key_ciphertext_blob" in value:
-        import capo_kms.types.ciphertext_type
-
-        out["PrivateKeyCiphertextBlob"] = (
-            capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-                value["private_key_ciphertext_blob"]
-            )
-        )
-    if "private_key_plaintext" in value:
-        import capo_kms.types.plaintext_type
-
-        out["PrivateKeyPlaintext"] = (
-            capo_kms.types.plaintext_type.serialize_aws_json_1_1(
-                value["private_key_plaintext"]
-            )
-        )
-    if "public_key" in value:
-        import capo_kms.types.public_key_type
-
-        out["PublicKey"] = capo_kms.types.public_key_type.serialize_aws_json_1_1(
-            value["public_key"]
-        )
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "key_pair_spec" in value:
-        import capo_kms.types.data_key_pair_spec
-
-        out["KeyPairSpec"] = capo_kms.types.data_key_pair_spec.serialize_aws_json_1_1(
-            value["key_pair_spec"]
-        )
-    if "ciphertext_for_recipient" in value:
-        import capo_kms.types.ciphertext_type
-
-        out["CiphertextForRecipient"] = (
-            capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-                value["ciphertext_for_recipient"]
-            )
-        )
-    if "key_material_id" in value:
-        out["KeyMaterialId"] = value["key_material_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyPairResponse:
     out: GenerateDataKeyPairResponse = {}  # type: ignore[typeddict-item]
     if data.get("PrivateKeyCiphertextBlob") is not None:

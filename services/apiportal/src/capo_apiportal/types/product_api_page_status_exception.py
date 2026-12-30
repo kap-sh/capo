@@ -18,21 +18,6 @@ class ProductApiPageStatusException(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProductApiPageStatusException) -> dict:
-    out: dict = {}
-    if "exception" in value:
-        import capo_apiportal.types.product_api_page_status_exception_type
-
-        out["exception"] = (
-            capo_apiportal.types.product_api_page_status_exception_type.serialize_json(
-                value["exception"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProductApiPageStatusException:
     out: ProductApiPageStatusException = {}  # type: ignore[typeddict-item]
     if data.get("exception") is not None:

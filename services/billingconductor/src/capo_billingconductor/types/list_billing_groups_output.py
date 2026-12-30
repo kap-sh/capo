@@ -19,21 +19,6 @@ class ListBillingGroupsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBillingGroupsOutput) -> dict:
-    out: dict = {}
-    if "billing_groups" in value:
-        import capo_billingconductor.types.billing_group_list
-
-        out["BillingGroups"] = (
-            capo_billingconductor.types.billing_group_list.serialize_json(
-                value["billing_groups"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBillingGroupsOutput:
     out: ListBillingGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BillingGroups") is not None:

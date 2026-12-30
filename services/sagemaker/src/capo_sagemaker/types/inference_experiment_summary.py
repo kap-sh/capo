@@ -51,61 +51,6 @@ class InferenceExperimentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceExperimentSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_sagemaker.types.inference_experiment_type
-
-        out["Type"] = (
-            capo_sagemaker.types.inference_experiment_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "schedule" in value:
-        import capo_sagemaker.types.inference_experiment_schedule
-
-        out["Schedule"] = (
-            capo_sagemaker.types.inference_experiment_schedule.serialize_aws_json_1_1(
-                value["schedule"]
-            )
-        )
-    if "status" in value:
-        import capo_sagemaker.types.inference_experiment_status
-
-        out["Status"] = (
-            capo_sagemaker.types.inference_experiment_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "completion_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CompletionTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["completion_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InferenceExperimentSummary:
     out: InferenceExperimentSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

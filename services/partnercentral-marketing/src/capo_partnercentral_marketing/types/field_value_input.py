@@ -33,23 +33,6 @@ def serialize_cbor(value: FieldValueInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> FieldValueInput:
-    out: FieldValueInput = {}  # type: ignore[typeddict-item]
-    if data.get("FieldId") is not None:
-        out["field_id"] = data["FieldId"]
-    else:
-        out["field_id"] = ""
-    if data.get("Value") is not None:
-        import capo_partnercentral_marketing.types.template_field_value
-
-        out["value"] = (
-            capo_partnercentral_marketing.types.template_field_value.deserialize_cbor(
-                data["Value"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: FieldValueInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:

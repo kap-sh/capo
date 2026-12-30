@@ -53,36 +53,3 @@ def serialize_json(value: UpdateTrafficDistributionRequest) -> dict:
             value["channels_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTrafficDistributionRequest:
-    out: UpdateTrafficDistributionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("TelephonyConfig") is not None:
-        import capo_connect.types.telephony_config
-
-        out["telephony_config"] = capo_connect.types.telephony_config.deserialize_json(
-            data["TelephonyConfig"]
-        )
-    if data.get("SignInConfig") is not None:
-        import capo_connect.types.sign_in_config
-
-        out["sign_in_config"] = capo_connect.types.sign_in_config.deserialize_json(
-            data["SignInConfig"]
-        )
-    if data.get("AgentConfig") is not None:
-        import capo_connect.types.agent_config
-
-        out["agent_config"] = capo_connect.types.agent_config.deserialize_json(
-            data["AgentConfig"]
-        )
-    if data.get("ChannelsConfig") is not None:
-        import capo_connect.types.channels_config
-
-        out["channels_config"] = capo_connect.types.channels_config.deserialize_json(
-            data["ChannelsConfig"]
-        )
-    return out

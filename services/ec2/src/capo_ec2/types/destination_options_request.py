@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.destination_file_format
@@ -47,27 +45,3 @@ def serialize_ec2_query(
                 "true" if value["per_hour_partition"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> DestinationOptionsRequest:
-    out: DestinationOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_file_format = el.find("FileFormat")
-    if child_file_format is not None:
-        import capo_ec2.types.destination_file_format
-
-        out["file_format"] = (
-            capo_ec2.types.destination_file_format.deserialize_ec2_query(
-                child_file_format
-            )
-        )
-    child_hive_compatible_partitions = el.find("HiveCompatiblePartitions")
-    if child_hive_compatible_partitions is not None:
-        out["hive_compatible_partitions"] = (
-            child_hive_compatible_partitions.text or ""
-        ).lower() == "true"
-    child_per_hour_partition = el.find("PerHourPartition")
-    if child_per_hour_partition is not None:
-        out["per_hour_partition"] = (
-            child_per_hour_partition.text or ""
-        ).lower() == "true"
-    return out

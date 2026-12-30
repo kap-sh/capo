@@ -23,22 +23,6 @@ class CalculateRouteMatrixResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRouteMatrixResponse) -> dict:
-    out: dict = {}
-    out["ErrorCount"] = value["error_count"]
-    import capo_geo_routes.types.route_matrix
-
-    out["RouteMatrix"] = capo_geo_routes.types.route_matrix.serialize_json(
-        value["route_matrix"]
-    )
-    import capo_geo_routes.types.route_matrix_boundary
-
-    out["RoutingBoundary"] = capo_geo_routes.types.route_matrix_boundary.serialize_json(
-        value["routing_boundary"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
     out: CalculateRouteMatrixResponse = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCount") is not None:

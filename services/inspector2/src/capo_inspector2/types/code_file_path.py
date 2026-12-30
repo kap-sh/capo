@@ -20,15 +20,6 @@ class CodeFilePath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeFilePath) -> dict:
-    out: dict = {}
-    out["fileName"] = value["file_name"]
-    out["filePath"] = value["file_path"]
-    out["startLine"] = value["start_line"]
-    out["endLine"] = value["end_line"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeFilePath:
     out: CodeFilePath = {}  # type: ignore[typeddict-item]
     if data.get("fileName") is not None:

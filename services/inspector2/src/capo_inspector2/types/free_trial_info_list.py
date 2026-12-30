@@ -11,15 +11,6 @@ FreeTrialInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeTrialInfoList) -> list:
-    import capo_inspector2.types.free_trial_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector2.types.free_trial_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FreeTrialInfoList:
     import capo_inspector2.types.free_trial_info
 

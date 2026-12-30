@@ -19,20 +19,6 @@ class ListSupportPermitsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSupportPermitsOutput) -> dict:
-    out: dict = {}
-    import capo_supportauthz.types.support_permit_summaries
-
-    out["supportPermits"] = (
-        capo_supportauthz.types.support_permit_summaries.serialize_json(
-            value["support_permits"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSupportPermitsOutput:
     out: ListSupportPermitsOutput = {}  # type: ignore[typeddict-item]
     if data.get("supportPermits") is not None:

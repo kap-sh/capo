@@ -15,16 +15,6 @@ class UpdateMembershipOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMembershipOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.membership
-
-    out["membership"] = capo_cleanrooms.types.membership.serialize_json(
-        value["membership"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateMembershipOutput:
     out: UpdateMembershipOutput = {}  # type: ignore[typeddict-item]
     if data.get("membership") is not None:

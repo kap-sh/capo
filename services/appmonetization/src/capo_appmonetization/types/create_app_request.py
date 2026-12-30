@@ -50,28 +50,3 @@ def serialize_json(value: CreateAppRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateAppRequest:
-    out: CreateAppRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_appmonetization.types.tag_map
-
-        out["tags"] = capo_appmonetization.types.tag_map.deserialize_json(data["tags"])
-    if data.get("costTracking") is not None:
-        import capo_appmonetization.types.cost_tracking_configuration
-
-        out["cost_tracking"] = (
-            capo_appmonetization.types.cost_tracking_configuration.deserialize_json(
-                data["costTracking"]
-            )
-        )
-    return out

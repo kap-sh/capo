@@ -43,43 +43,6 @@ class VoiceProfileDomain(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceProfileDomain) -> dict:
-    out: dict = {}
-    if "voice_profile_domain_id" in value:
-        out["VoiceProfileDomainId"] = value["voice_profile_domain_id"]
-    if "voice_profile_domain_arn" in value:
-        out["VoiceProfileDomainArn"] = value["voice_profile_domain_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "server_side_encryption_configuration" in value:
-        import capo_chime_sdk_voice.types.server_side_encryption_configuration
-
-        out["ServerSideEncryptionConfiguration"] = (
-            capo_chime_sdk_voice.types.server_side_encryption_configuration.serialize_json(
-                value["server_side_encryption_configuration"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VoiceProfileDomain:
     out: VoiceProfileDomain = {}  # type: ignore[typeddict-item]
     if data.get("VoiceProfileDomainId") is not None:

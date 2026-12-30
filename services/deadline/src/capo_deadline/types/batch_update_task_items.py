@@ -18,14 +18,3 @@ def serialize_json(value: BatchUpdateTaskItems) -> list:
     for item in value:
         out.append(capo_deadline.types.batch_update_task_item.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> BatchUpdateTaskItems:
-    import capo_deadline.types.batch_update_task_item
-
-    out: BatchUpdateTaskItems = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_deadline.types.batch_update_task_item.deserialize_json(item))
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_personalize.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_personalize.types.arn
     import capo_personalize.types.boolean
@@ -61,45 +59,6 @@ def serialize_aws_json_1_1(value: CreateDatasetImportJobRequest) -> dict:
         out["publishAttributionMetricsToS3"] = value[
             "publish_attribution_metrics_to_s3"
         ]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetImportJobRequest:
-    out: CreateDatasetImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("datasetArn") is not None:
-        out["dataset_arn"] = data["datasetArn"]
-    else:
-        out["dataset_arn"] = ""
-    if data.get("dataSource") is not None:
-        import capo_personalize.types.data_source
-
-        out["data_source"] = (
-            capo_personalize.types.data_source.deserialize_aws_json_1_1(
-                data["dataSource"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateDatasetImportJobRequest.data_source required")
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
-    if data.get("importMode") is not None:
-        import capo_personalize.types.import_mode
-
-        out["import_mode"] = (
-            capo_personalize.types.import_mode.deserialize_aws_json_1_1(
-                data["importMode"]
-            )
-        )
-    if data.get("publishAttributionMetricsToS3") is not None:
-        out["publish_attribution_metrics_to_s3"] = data["publishAttributionMetricsToS3"]
     return out
 
 

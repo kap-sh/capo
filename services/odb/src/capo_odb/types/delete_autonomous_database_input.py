@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteAutonomousDatabaseInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteAutonomousDatabaseInput:
-    out: DeleteAutonomousDatabaseInput = {}  # type: ignore[typeddict-item]
-    if data.get("autonomousDatabaseId") is not None:
-        out["autonomous_database_id"] = data["autonomousDatabaseId"]
-    else:
-        out["autonomous_database_id"] = ""
-    return out

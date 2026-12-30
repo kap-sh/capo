@@ -38,51 +38,6 @@ class IdentityResolutionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityResolutionJob) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "status" in value:
-        import capo_customer_profiles.types.identity_resolution_job_status
-
-        out["Status"] = (
-            capo_customer_profiles.types.identity_resolution_job_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "job_start_time" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["JobStartTime"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["job_start_time"]
-        )
-    if "job_end_time" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["JobEndTime"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["job_end_time"]
-        )
-    if "job_stats" in value:
-        import capo_customer_profiles.types.job_stats
-
-        out["JobStats"] = capo_customer_profiles.types.job_stats.serialize_json(
-            value["job_stats"]
-        )
-    if "exporting_location" in value:
-        import capo_customer_profiles.types.exporting_location
-
-        out["ExportingLocation"] = (
-            capo_customer_profiles.types.exporting_location.serialize_json(
-                value["exporting_location"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityResolutionJob:
     out: IdentityResolutionJob = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

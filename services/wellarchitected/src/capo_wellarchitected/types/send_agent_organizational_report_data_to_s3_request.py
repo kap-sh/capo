@@ -35,35 +35,3 @@ def serialize_json(value: SendAgentOrganizationalReportDataToS3Request) -> dict:
     out["bucketArn"] = value["bucket_arn"]
     out["objectKey"] = value["object_key"]
     return out
-
-
-def deserialize_json(data: dict) -> SendAgentOrganizationalReportDataToS3Request:
-    out: SendAgentOrganizationalReportDataToS3Request = {}  # type: ignore[typeddict-item]
-    if data.get("reportId") is not None:
-        out["report_id"] = data["reportId"]
-    else:
-        out["report_id"] = ""
-    if data.get("format") is not None:
-        import capo_wellarchitected.types.organizational_report_format
-
-        out["format"] = (
-            capo_wellarchitected.types.organizational_report_format.deserialize_json(
-                data["format"]
-            )
-        )
-    else:
-        import typing
-
-        out["format"] = typing.cast(
-            "capo_wellarchitected.types.organizational_report_format.OrganizationalReportFormat",
-            "",
-        )
-    if data.get("bucketArn") is not None:
-        out["bucket_arn"] = data["bucketArn"]
-    else:
-        out["bucket_arn"] = ""
-    if data.get("objectKey") is not None:
-        out["object_key"] = data["objectKey"]
-    else:
-        out["object_key"] = ""
-    return out

@@ -33,36 +33,3 @@ def serialize_json(value: ClipTimestampRange) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> ClipTimestampRange:
-    out: ClipTimestampRange = {}  # type: ignore[typeddict-item]
-    if data.get("StartTimestamp") is not None:
-        import capo_kinesis_video_archived_media.types.timestamp
-
-        out["start_timestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.deserialize_json(
-                data["StartTimestamp"]
-            )
-        )
-    else:
-        import datetime
-
-        out["start_timestamp"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("EndTimestamp") is not None:
-        import capo_kinesis_video_archived_media.types.timestamp
-
-        out["end_timestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.deserialize_json(
-                data["EndTimestamp"]
-            )
-        )
-    else:
-        import datetime
-
-        out["end_timestamp"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

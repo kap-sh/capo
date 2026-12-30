@@ -31,34 +31,6 @@ class StaleSecurityGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: StaleSecurityGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "group_id" in value:
-        pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-    if "group_name" in value:
-        pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
-    if "stale_ip_permissions" in value:
-        import capo_ec2.types.stale_ip_permission_set
-
-        capo_ec2.types.stale_ip_permission_set.serialize_ec2_query(
-            value["stale_ip_permissions"], pairs, f"{key_prefix}StaleIpPermissions"
-        )
-    if "stale_ip_permissions_egress" in value:
-        import capo_ec2.types.stale_ip_permission_set
-
-        capo_ec2.types.stale_ip_permission_set.serialize_ec2_query(
-            value["stale_ip_permissions_egress"],
-            pairs,
-            f"{key_prefix}StaleIpPermissionsEgress",
-        )
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> StaleSecurityGroup:
     out: StaleSecurityGroup = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")

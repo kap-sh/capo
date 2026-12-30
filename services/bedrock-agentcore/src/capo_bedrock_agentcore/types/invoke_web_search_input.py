@@ -48,34 +48,3 @@ def serialize_json(value: InvokeWebSearchInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> InvokeWebSearchInput:
-    out: InvokeWebSearchInput = {}  # type: ignore[typeddict-item]
-    if data.get("webSearchId") is not None:
-        out["web_search_id"] = data["webSearchId"]
-    else:
-        out["web_search_id"] = ""
-    if data.get("searchQuery") is not None:
-        out["search_query"] = data["searchQuery"]
-    else:
-        out["search_query"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        import capo_bedrock_agentcore.types.web_search_filters
-
-        out["filters"] = (
-            capo_bedrock_agentcore.types.web_search_filters.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("userLocation") is not None:
-        import capo_bedrock_agentcore.types.web_search_user_location
-
-        out["user_location"] = (
-            capo_bedrock_agentcore.types.web_search_user_location.deserialize_json(
-                data["userLocation"]
-            )
-        )
-    return out

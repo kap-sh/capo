@@ -57,34 +57,3 @@ def serialize_aws_json_1_0(value: DatastoreFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DatastoreFilter:
-    out: DatastoreFilter = {}  # type: ignore[typeddict-item]
-    if data.get("DatastoreName") is not None:
-        out["datastore_name"] = data["DatastoreName"]
-    if data.get("DatastoreStatus") is not None:
-        import capo_healthlake.types.datastore_status
-
-        out["datastore_status"] = (
-            capo_healthlake.types.datastore_status.deserialize_aws_json_1_0(
-                data["DatastoreStatus"]
-            )
-        )
-    if data.get("CreatedBefore") is not None:
-        import capo_healthlake.types.health_lake_timestamp
-
-        out["created_before"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
-                data["CreatedBefore"]
-            )
-        )
-    if data.get("CreatedAfter") is not None:
-        import capo_healthlake.types.health_lake_timestamp
-
-        out["created_after"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
-                data["CreatedAfter"]
-            )
-        )
-    return out

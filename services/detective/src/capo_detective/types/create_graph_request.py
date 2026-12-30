@@ -21,12 +21,3 @@ def serialize_json(value: CreateGraphRequest) -> dict:
 
         out["Tags"] = capo_detective.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateGraphRequest:
-    out: CreateGraphRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Tags") is not None:
-        import capo_detective.types.tag_map
-
-        out["tags"] = capo_detective.types.tag_map.deserialize_json(data["Tags"])
-    return out

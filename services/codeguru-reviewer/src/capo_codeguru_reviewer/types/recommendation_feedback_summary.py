@@ -22,21 +22,6 @@ class RecommendationFeedbackSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationFeedbackSummary) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "reactions" in value:
-        import capo_codeguru_reviewer.types.reactions
-
-        out["Reactions"] = capo_codeguru_reviewer.types.reactions.serialize_json(
-            value["reactions"]
-        )
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationFeedbackSummary:
     out: RecommendationFeedbackSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:

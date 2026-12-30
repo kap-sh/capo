@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appflow.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appflow.types.client_token
     import capo_appflow.types.connection_mode
@@ -64,57 +62,6 @@ def serialize_json(value: CreateConnectorProfileRequest) -> dict:
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateConnectorProfileRequest:
-    out: CreateConnectorProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectorProfileName") is not None:
-        out["connector_profile_name"] = data["connectorProfileName"]
-    else:
-        out["connector_profile_name"] = ""
-    if data.get("kmsArn") is not None:
-        out["kms_arn"] = data["kmsArn"]
-    if data.get("connectorType") is not None:
-        import capo_appflow.types.connector_type
-
-        out["connector_type"] = capo_appflow.types.connector_type.deserialize_json(
-            data["connectorType"]
-        )
-    else:
-        import typing
-
-        out["connector_type"] = typing.cast(
-            "capo_appflow.types.connector_type.ConnectorType", ""
-        )
-    if data.get("connectorLabel") is not None:
-        out["connector_label"] = data["connectorLabel"]
-    if data.get("connectionMode") is not None:
-        import capo_appflow.types.connection_mode
-
-        out["connection_mode"] = capo_appflow.types.connection_mode.deserialize_json(
-            data["connectionMode"]
-        )
-    else:
-        import typing
-
-        out["connection_mode"] = typing.cast(
-            "capo_appflow.types.connection_mode.ConnectionMode", ""
-        )
-    if data.get("connectorProfileConfig") is not None:
-        import capo_appflow.types.connector_profile_config
-
-        out["connector_profile_config"] = (
-            capo_appflow.types.connector_profile_config.deserialize_json(
-                data["connectorProfileConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateConnectorProfileRequest.connector_profile_config required"
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

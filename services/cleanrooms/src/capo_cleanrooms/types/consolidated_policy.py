@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanrooms.errors import DeserializationError, SerializationError
+from capo_cleanrooms.errors import DeserializationError
 from capo_cleanrooms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ ConsolidatedPolicy: TypeAlias = ConsolidatedPolicyV1Member | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsolidatedPolicy) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ConsolidatedPolicy: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "v1" in value:
-        import capo_cleanrooms.types.consolidated_policy_v1
-
-        return {
-            "v1": capo_cleanrooms.types.consolidated_policy_v1.serialize_json(
-                value["v1"]
-            )
-        }
-    else:
-        raise SerializationError("ConsolidatedPolicy: no variant present")
-
-
 def deserialize_json(data: dict) -> ConsolidatedPolicy:
     if data.get("v1") is not None:
         import capo_cleanrooms.types.consolidated_policy_v1

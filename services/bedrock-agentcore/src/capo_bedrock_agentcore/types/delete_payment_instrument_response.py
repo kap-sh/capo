@@ -16,18 +16,6 @@ class DeletePaymentInstrumentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePaymentInstrumentResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.payment_instrument_status
-
-    out["status"] = (
-        capo_bedrock_agentcore.types.payment_instrument_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeletePaymentInstrumentResponse:
     out: DeletePaymentInstrumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

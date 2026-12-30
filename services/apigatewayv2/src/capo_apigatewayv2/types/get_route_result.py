@@ -61,61 +61,6 @@ class GetRouteResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRouteResult) -> dict:
-    out: dict = {}
-    if "api_gateway_managed" in value:
-        out["apiGatewayManaged"] = value["api_gateway_managed"]
-    if "api_key_required" in value:
-        out["apiKeyRequired"] = value["api_key_required"]
-    if "authorization_scopes" in value:
-        import capo_apigatewayv2.types.authorization_scopes
-
-        out["authorizationScopes"] = (
-            capo_apigatewayv2.types.authorization_scopes.serialize_json(
-                value["authorization_scopes"]
-            )
-        )
-    if "authorization_type" in value:
-        import capo_apigatewayv2.types.authorization_type
-
-        out["authorizationType"] = (
-            capo_apigatewayv2.types.authorization_type.serialize_json(
-                value["authorization_type"]
-            )
-        )
-    if "authorizer_id" in value:
-        out["authorizerId"] = value["authorizer_id"]
-    if "model_selection_expression" in value:
-        out["modelSelectionExpression"] = value["model_selection_expression"]
-    if "operation_name" in value:
-        out["operationName"] = value["operation_name"]
-    if "request_models" in value:
-        import capo_apigatewayv2.types.route_models
-
-        out["requestModels"] = capo_apigatewayv2.types.route_models.serialize_json(
-            value["request_models"]
-        )
-    if "request_parameters" in value:
-        import capo_apigatewayv2.types.route_parameters
-
-        out["requestParameters"] = (
-            capo_apigatewayv2.types.route_parameters.serialize_json(
-                value["request_parameters"]
-            )
-        )
-    if "route_id" in value:
-        out["routeId"] = value["route_id"]
-    if "route_key" in value:
-        out["routeKey"] = value["route_key"]
-    if "route_response_selection_expression" in value:
-        out["routeResponseSelectionExpression"] = value[
-            "route_response_selection_expression"
-        ]
-    if "target" in value:
-        out["target"] = value["target"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRouteResult:
     out: GetRouteResult = {}  # type: ignore[typeddict-item]
     if data.get("apiGatewayManaged") is not None:

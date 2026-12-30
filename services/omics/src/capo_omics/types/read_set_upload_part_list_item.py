@@ -26,27 +26,6 @@ class ReadSetUploadPartListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadSetUploadPartListItem) -> dict:
-    out: dict = {}
-    out["partNumber"] = value["part_number"]
-    out["partSize"] = value["part_size"]
-    out["partSource"] = value["part_source"]
-    out["checksum"] = value["checksum"]
-    if "creation_time" in value:
-        import capo_omics._protocol.serialize
-
-        out["creationTime"] = capo_omics._protocol.serialize.fmt_date_time(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_omics._protocol.serialize
-
-        out["lastUpdatedTime"] = capo_omics._protocol.serialize.fmt_date_time(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReadSetUploadPartListItem:
     out: ReadSetUploadPartListItem = {}  # type: ignore[typeddict-item]
     if data.get("partNumber") is not None:

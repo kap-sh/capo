@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseBackupInput) -> dict:
     if "retention_period_in_days" in value:
         out["retentionPeriodInDays"] = value["retention_period_in_days"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateAutonomousDatabaseBackupInput:
-    out: UpdateAutonomousDatabaseBackupInput = {}  # type: ignore[typeddict-item]
-    if data.get("autonomousDatabaseBackupId") is not None:
-        out["autonomous_database_backup_id"] = data["autonomousDatabaseBackupId"]
-    else:
-        out["autonomous_database_backup_id"] = ""
-    if data.get("retentionPeriodInDays") is not None:
-        out["retention_period_in_days"] = data["retentionPeriodInDays"]
-    return out

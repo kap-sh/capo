@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DescribeInferenceSchedulerRequest) -> dict:
     out: dict = {}
     out["InferenceSchedulerName"] = value["inference_scheduler_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerRequest:
-    out: DescribeInferenceSchedulerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InferenceSchedulerName") is not None:
-        out["inference_scheduler_name"] = data["InferenceSchedulerName"]
-    else:
-        out["inference_scheduler_name"] = ""
-    return out

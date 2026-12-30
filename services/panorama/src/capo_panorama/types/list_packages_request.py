@@ -20,14 +20,3 @@ class ListPackagesRequest(TypedDict, closed=True):
 def serialize_json(value: ListPackagesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListPackagesRequest:
-    out: ListPackagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    else:
-        out["max_results"] = 0
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

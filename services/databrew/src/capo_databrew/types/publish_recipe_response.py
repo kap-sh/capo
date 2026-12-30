@@ -14,12 +14,6 @@ class PublishRecipeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishRecipeResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> PublishRecipeResponse:
     out: PublishRecipeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

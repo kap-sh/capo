@@ -26,35 +26,6 @@ class EnvironmentWebConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentWebConfig) -> dict:
-    out: dict = {}
-    if "access_log_config" in value:
-        import capo_amplifygen3.types.access_log_config
-
-        out["AccessLogConfig"] = (
-            capo_amplifygen3.types.access_log_config.serialize_json(
-                value["access_log_config"]
-            )
-        )
-    if "environment_alias_config" in value:
-        import capo_amplifygen3.types.environment_alias_config
-
-        out["EnvironmentAliasConfig"] = (
-            capo_amplifygen3.types.environment_alias_config.serialize_json(
-                value["environment_alias_config"]
-            )
-        )
-    if "skew_protection_config" in value:
-        import capo_amplifygen3.types.skew_protection_config
-
-        out["SkewProtectionConfig"] = (
-            capo_amplifygen3.types.skew_protection_config.serialize_json(
-                value["skew_protection_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentWebConfig:
     out: EnvironmentWebConfig = {}  # type: ignore[typeddict-item]
     if data.get("AccessLogConfig") is not None:

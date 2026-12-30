@@ -11,8 +11,3 @@ class GetResourcesSummaryInput(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: GetResourcesSummaryInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetResourcesSummaryInput:
-    out: GetResourcesSummaryInput = {}  # type: ignore[typeddict-item]
-    return out

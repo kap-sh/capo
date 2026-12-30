@@ -20,21 +20,6 @@ class JobEventDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobEventDetails) -> dict:
-    out: dict = {}
-    if "event_type" in value:
-        out["eventType"] = value["event_type"]
-    if "time_of_event" in value:
-        import capo_braket._protocol.serialize
-
-        out["timeOfEvent"] = capo_braket._protocol.serialize.fmt_date_time(
-            value["time_of_event"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobEventDetails:
     out: JobEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("eventType") is not None:

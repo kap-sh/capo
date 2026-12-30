@@ -14,17 +14,6 @@ class DeleteSdiSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSdiSourceResponse) -> dict:
-    out: dict = {}
-    if "sdi_source" in value:
-        import capo_medialive.types.sdi_source
-
-        out["sdiSource"] = capo_medialive.types.sdi_source.serialize_json(
-            value["sdi_source"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteSdiSourceResponse:
     out: DeleteSdiSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("sdiSource") is not None:

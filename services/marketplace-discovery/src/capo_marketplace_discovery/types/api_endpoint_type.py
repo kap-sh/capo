@@ -10,9 +10,5 @@ ApiEndpointType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiEndpointType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ApiEndpointType:
     return cast(ApiEndpointType, data)

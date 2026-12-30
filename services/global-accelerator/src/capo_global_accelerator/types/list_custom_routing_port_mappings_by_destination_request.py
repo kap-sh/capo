@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> ListCustomRoutingPortMappingsByDestinationRequest:
-    out: ListCustomRoutingPortMappingsByDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    else:
-        out["endpoint_id"] = ""
-    if data.get("DestinationAddress") is not None:
-        out["destination_address"] = data["DestinationAddress"]
-    else:
-        out["destination_address"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

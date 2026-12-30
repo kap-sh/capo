@@ -38,54 +38,6 @@ class OdbPeeringConnectionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OdbPeeringConnectionSummary) -> dict:
-    out: dict = {}
-    out["odbPeeringConnectionId"] = value["odb_peering_connection_id"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "status" in value:
-        import capo_odb.types.resource_status
-
-        out["status"] = capo_odb.types.resource_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "odb_peering_connection_arn" in value:
-        out["odbPeeringConnectionArn"] = value["odb_peering_connection_arn"]
-    if "odb_network_arn" in value:
-        out["odbNetworkArn"] = value["odb_network_arn"]
-    if "peer_network_arn" in value:
-        out["peerNetworkArn"] = value["peer_network_arn"]
-    if "odb_peering_connection_type" in value:
-        out["odbPeeringConnectionType"] = value["odb_peering_connection_type"]
-    if "peer_network_cidrs" in value:
-        import capo_odb.types.peered_cidr_list
-
-        out["peerNetworkCidrs"] = (
-            capo_odb.types.peered_cidr_list.serialize_aws_json_1_0(
-                value["peer_network_cidrs"]
-            )
-        )
-    if "created_at" in value:
-        import capo_odb._protocol.serialize
-
-        out["createdAt"] = capo_odb._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "percent_progress" in value:
-        out["percentProgress"] = (
-            "NaN"
-            if value["percent_progress"] != value["percent_progress"]
-            else "Infinity"
-            if value["percent_progress"] == float("inf")
-            else "-Infinity"
-            if value["percent_progress"] == float("-inf")
-            else value["percent_progress"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OdbPeeringConnectionSummary:
     out: OdbPeeringConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("odbPeeringConnectionId") is not None:

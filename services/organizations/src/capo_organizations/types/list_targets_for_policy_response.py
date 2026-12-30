@@ -17,19 +17,6 @@ class ListTargetsForPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTargetsForPolicyResponse) -> dict:
-    out: dict = {}
-    if "targets" in value:
-        import capo_organizations.types.policy_targets
-
-        out["Targets"] = capo_organizations.types.policy_targets.serialize_aws_json_1_1(
-            value["targets"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTargetsForPolicyResponse:
     out: ListTargetsForPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Targets") is not None:

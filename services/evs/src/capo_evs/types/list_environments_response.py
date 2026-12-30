@@ -19,21 +19,6 @@ class ListEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnvironmentsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "environment_summaries" in value:
-        import capo_evs.types.environment_summary_list
-
-        out["environmentSummaries"] = (
-            capo_evs.types.environment_summary_list.serialize_aws_json_1_0(
-                value["environment_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentsResponse:
     out: ListEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

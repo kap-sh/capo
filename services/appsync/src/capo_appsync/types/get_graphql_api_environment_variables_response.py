@@ -16,19 +16,6 @@ class GetGraphqlApiEnvironmentVariablesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGraphqlApiEnvironmentVariablesResponse) -> dict:
-    out: dict = {}
-    if "environment_variables" in value:
-        import capo_appsync.types.environment_variable_map
-
-        out["environmentVariables"] = (
-            capo_appsync.types.environment_variable_map.serialize_json(
-                value["environment_variables"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetGraphqlApiEnvironmentVariablesResponse:
     out: GetGraphqlApiEnvironmentVariablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("environmentVariables") is not None:

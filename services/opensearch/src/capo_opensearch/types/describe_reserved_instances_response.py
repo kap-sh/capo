@@ -19,21 +19,6 @@ class DescribeReservedInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReservedInstancesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "reserved_instances" in value:
-        import capo_opensearch.types.reserved_instance_list
-
-        out["ReservedInstances"] = (
-            capo_opensearch.types.reserved_instance_list.serialize_json(
-                value["reserved_instances"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeReservedInstancesResponse:
     out: DescribeReservedInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

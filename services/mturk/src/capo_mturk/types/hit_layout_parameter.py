@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: HITLayoutParameter) -> dict:
     out["Name"] = value["name"]
     out["Value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> HITLayoutParameter:
-    out: HITLayoutParameter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out

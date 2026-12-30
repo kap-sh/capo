@@ -30,22 +30,3 @@ def serialize_json(value: DownlinkAwsGroundStationAgentEndpoint) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> DownlinkAwsGroundStationAgentEndpoint:
-    out: DownlinkAwsGroundStationAgentEndpoint = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("dataflowDetails") is not None:
-        import capo_groundstation.types.downlink_dataflow_details
-
-        out["dataflow_details"] = (
-            capo_groundstation.types.downlink_dataflow_details.deserialize_json(
-                data["dataflowDetails"]
-            )
-        )
-    else:
-        out["dataflow_details"] = {"$unknown": {"name": ""}}
-    return out

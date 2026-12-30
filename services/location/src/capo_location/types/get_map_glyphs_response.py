@@ -13,15 +13,6 @@ class GetMapGlyphsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMapGlyphsResponse) -> dict:
-    out: dict = {}
-    if "blob" in value:
-        import capo_location.types._prelude.blob
-
-        out["Blob"] = capo_location.types._prelude.blob.serialize_json(value["blob"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetMapGlyphsResponse:
     out: GetMapGlyphsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blob") is not None:

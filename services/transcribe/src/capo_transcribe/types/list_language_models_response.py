@@ -17,19 +17,6 @@ class ListLanguageModelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLanguageModelsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "models" in value:
-        import capo_transcribe.types.models
-
-        out["Models"] = capo_transcribe.types.models.serialize_aws_json_1_1(
-            value["models"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListLanguageModelsResponse:
     out: ListLanguageModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListLanguageModelsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLanguageModelsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "models" in value:
-        import capo_transcribe.types.models
-
-        out["Models"] = capo_transcribe.types.models.serialize_cbor(value["models"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListLanguageModelsResponse:
     out: ListLanguageModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

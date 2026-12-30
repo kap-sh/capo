@@ -13,17 +13,6 @@ DetailsMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: DetailsMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_machine_learning.types.details_attributes
-
-        out[
-            capo_machine_learning.types.details_attributes.serialize_aws_json_1_1(key)
-        ] = value
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetailsMap:
     out: DetailsMap = {}
     for key, value in data.items():

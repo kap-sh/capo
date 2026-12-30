@@ -24,25 +24,6 @@ class GetActivationCredentialsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetActivationCredentialsOutput) -> dict:
-    out: dict = {}
-    if "image" in value:
-        out["Image"] = value["image"]
-    if "aws_ova_image_root_certificate_download_url" in value:
-        out["AwsOvaImageRootCertificateDownloadUrl"] = value[
-            "aws_ova_image_root_certificate_download_url"
-        ]
-    import capo_backup_external.types._prelude.timestamp
-
-    out["ActivationTokenExpiresAt"] = (
-        capo_backup_external.types._prelude.timestamp.serialize_json(
-            value["activation_token_expires_at"]
-        )
-    )
-    out["ActivationToken"] = value["activation_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetActivationCredentialsOutput:
     out: GetActivationCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Image") is not None:

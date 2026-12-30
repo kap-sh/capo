@@ -18,17 +18,6 @@ def serialize_json(value: ItemList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> ItemList:
-    import capo_personalize_events.types.item
-
-    out: ItemList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_personalize_events.types.item.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: ItemList) -> list[Any]:
     import capo_personalize_events.types.item
 

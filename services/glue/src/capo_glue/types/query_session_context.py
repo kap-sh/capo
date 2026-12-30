@@ -50,28 +50,3 @@ def serialize_aws_json_1_1(value: QuerySessionContext) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> QuerySessionContext:
-    out: QuerySessionContext = {}  # type: ignore[typeddict-item]
-    if data.get("QueryId") is not None:
-        out["query_id"] = data["QueryId"]
-    if data.get("QueryStartTime") is not None:
-        import capo_glue.types.timestamp
-
-        out["query_start_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
-            data["QueryStartTime"]
-        )
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("QueryAuthorizationId") is not None:
-        out["query_authorization_id"] = data["QueryAuthorizationId"]
-    if data.get("AdditionalContext") is not None:
-        import capo_glue.types.additional_context_map
-
-        out["additional_context"] = (
-            capo_glue.types.additional_context_map.deserialize_aws_json_1_1(
-                data["AdditionalContext"]
-            )
-        )
-    return out

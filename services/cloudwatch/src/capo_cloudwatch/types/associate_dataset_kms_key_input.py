@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.dataset_identifier
     import capo_cloudwatch.types.kms_key_arn
@@ -30,15 +28,6 @@ def serialize_aws_json_1_0(value: AssociateDatasetKmsKeyInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AssociateDatasetKmsKeyInput:
-    out: AssociateDatasetKmsKeyInput = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetIdentifier") is not None:
-        out["dataset_identifier"] = data["DatasetIdentifier"]
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: AssociateDatasetKmsKeyInput, pairs: list[tuple[str, str]], prefix: str
@@ -52,17 +41,6 @@ def serialize_query(
         pairs.append((f"{key_prefix}KmsKeyArn", str(value["kms_key_arn"])))
 
 
-def deserialize_query(el: Element) -> AssociateDatasetKmsKeyInput:
-    out: AssociateDatasetKmsKeyInput = {}  # type: ignore[typeddict-item]
-    child_dataset_identifier = el.find("DatasetIdentifier")
-    if child_dataset_identifier is not None:
-        out["dataset_identifier"] = str(child_dataset_identifier.text or "")
-    child_kms_key_arn = el.find("KmsKeyArn")
-    if child_kms_key_arn is not None:
-        out["kms_key_arn"] = str(child_kms_key_arn.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AssociateDatasetKmsKeyInput) -> dict:
     out: dict = {}
@@ -70,13 +48,4 @@ def serialize_cbor(value: AssociateDatasetKmsKeyInput) -> dict:
         out["DatasetIdentifier"] = value["dataset_identifier"]
     if "kms_key_arn" in value:
         out["KmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> AssociateDatasetKmsKeyInput:
-    out: AssociateDatasetKmsKeyInput = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetIdentifier") is not None:
-        out["dataset_identifier"] = data["DatasetIdentifier"]
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
     return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.instance_id
@@ -78,56 +76,6 @@ def serialize_ec2_query(
         capo_ec2.types.tag_specification_list.serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> CreateMacSystemIntegrityProtectionModificationTaskRequest:
-    out: CreateMacSystemIntegrityProtectionModificationTaskRequest = {}  # type: ignore[typeddict-item]
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_instance_id = el.find("InstanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_mac_credentials = el.find("MacCredentials")
-    if child_mac_credentials is not None:
-        out["mac_credentials"] = str(child_mac_credentials.text or "")
-    child_mac_system_integrity_protection_configuration = el.find(
-        "MacSystemIntegrityProtectionConfiguration"
-    )
-    if child_mac_system_integrity_protection_configuration is not None:
-        import capo_ec2.types.mac_system_integrity_protection_configuration_request
-
-        out["mac_system_integrity_protection_configuration"] = (
-            capo_ec2.types.mac_system_integrity_protection_configuration_request.deserialize_ec2_query(
-                child_mac_system_integrity_protection_configuration
-            )
-        )
-    child_mac_system_integrity_protection_status = el.find(
-        "MacSystemIntegrityProtectionStatus"
-    )
-    if child_mac_system_integrity_protection_status is not None:
-        import capo_ec2.types.mac_system_integrity_protection_setting_status
-
-        out["mac_system_integrity_protection_status"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
-                child_mac_system_integrity_protection_status
-            )
-        )
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    return out
 
 
 def redact_sensitive(

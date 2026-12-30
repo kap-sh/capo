@@ -21,25 +21,6 @@ class BatchDeleteBillScenarioUsageModificationError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: BatchDeleteBillScenarioUsageModificationError,
-) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "error_code" in value:
-        import capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_error_code
-
-        out["errorCode"] = (
-            capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_error_code.serialize_aws_json_1_0(
-                value["error_code"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> BatchDeleteBillScenarioUsageModificationError:

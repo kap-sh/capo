@@ -63,28 +63,3 @@ def serialize_json(value: CreateServiceRequest) -> dict:
     if "max_request_duration_seconds" in value:
         out["maxRequestDurationSeconds"] = value["max_request_duration_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateServiceRequest:
-    out: CreateServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("tags") is not None:
-        import capo_vpc_lattice.types.tag_map
-
-        out["tags"] = capo_vpc_lattice.types.tag_map.deserialize_json(data["tags"])
-    if data.get("customDomainName") is not None:
-        out["custom_domain_name"] = data["customDomainName"]
-    if data.get("certificateArn") is not None:
-        out["certificate_arn"] = data["certificateArn"]
-    if data.get("authType") is not None:
-        out["auth_type"] = data["authType"]
-    if data.get("idleTimeoutSeconds") is not None:
-        out["idle_timeout_seconds"] = data["idleTimeoutSeconds"]
-    if data.get("maxRequestDurationSeconds") is not None:
-        out["max_request_duration_seconds"] = data["maxRequestDurationSeconds"]
-    return out

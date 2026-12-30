@@ -54,33 +54,6 @@ def serialize_aws_json_1_1(value: UpdateEntitlementRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateEntitlementRequest:
-    out: UpdateEntitlementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("StackName") is not None:
-        out["stack_name"] = data["StackName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AppVisibility") is not None:
-        import capo_appstream.types.app_visibility
-
-        out["app_visibility"] = (
-            capo_appstream.types.app_visibility.deserialize_aws_json_1_1(
-                data["AppVisibility"]
-            )
-        )
-    if data.get("Attributes") is not None:
-        import capo_appstream.types.entitlement_attribute_list
-
-        out["attributes"] = (
-            capo_appstream.types.entitlement_attribute_list.deserialize_aws_json_1_1(
-                data["Attributes"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateEntitlementRequest) -> dict:
     out: dict = {}
@@ -102,31 +75,6 @@ def serialize_cbor(value: UpdateEntitlementRequest) -> dict:
         out["Attributes"] = (
             capo_appstream.types.entitlement_attribute_list.serialize_cbor(
                 value["attributes"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateEntitlementRequest:
-    out: UpdateEntitlementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("StackName") is not None:
-        out["stack_name"] = data["StackName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AppVisibility") is not None:
-        import capo_appstream.types.app_visibility
-
-        out["app_visibility"] = capo_appstream.types.app_visibility.deserialize_cbor(
-            data["AppVisibility"]
-        )
-    if data.get("Attributes") is not None:
-        import capo_appstream.types.entitlement_attribute_list
-
-        out["attributes"] = (
-            capo_appstream.types.entitlement_attribute_list.deserialize_cbor(
-                data["Attributes"]
             )
         )
     return out

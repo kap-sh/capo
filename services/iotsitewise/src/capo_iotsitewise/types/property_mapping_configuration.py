@@ -35,22 +35,3 @@ def serialize_json(value: PropertyMappingConfiguration) -> dict:
             value["overrides"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> PropertyMappingConfiguration:
-    out: PropertyMappingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("matchByPropertyName") is not None:
-        out["match_by_property_name"] = data["matchByPropertyName"]
-    else:
-        out["match_by_property_name"] = False
-    if data.get("createMissingProperty") is not None:
-        out["create_missing_property"] = data["createMissingProperty"]
-    else:
-        out["create_missing_property"] = False
-    if data.get("overrides") is not None:
-        import capo_iotsitewise.types.property_mappings
-
-        out["overrides"] = capo_iotsitewise.types.property_mappings.deserialize_json(
-            data["overrides"]
-        )
-    return out

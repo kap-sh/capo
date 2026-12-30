@@ -40,20 +40,3 @@ def serialize_aws_json_1_1(value: GetRecordsInput) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRecordsInput:
-    out: GetRecordsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ShardIterator") is not None:
-        out["shard_iterator"] = data["ShardIterator"]
-    else:
-        out["shard_iterator"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

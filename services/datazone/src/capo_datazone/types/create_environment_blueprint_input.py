@@ -66,47 +66,6 @@ def serialize_json(value: CreateEnvironmentBlueprintInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateEnvironmentBlueprintInput:
-    out: CreateEnvironmentBlueprintInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("provisioningProperties") is not None:
-        import capo_datazone.types.provisioning_properties
-
-        out["provisioning_properties"] = (
-            capo_datazone.types.provisioning_properties.deserialize_json(
-                data["provisioningProperties"]
-            )
-        )
-    else:
-        out["provisioning_properties"] = {"$unknown": {"name": ""}}
-    if data.get("userParameters") is not None:
-        import capo_datazone.types.custom_parameter_list
-
-        out["user_parameters"] = (
-            capo_datazone.types.custom_parameter_list.deserialize_json(
-                data["userParameters"]
-            )
-        )
-    if data.get("blueprintCategory") is not None:
-        import capo_datazone.types.blueprint_category
-
-        out["blueprint_category"] = (
-            capo_datazone.types.blueprint_category.deserialize_json(
-                data["blueprintCategory"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateEnvironmentBlueprintInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

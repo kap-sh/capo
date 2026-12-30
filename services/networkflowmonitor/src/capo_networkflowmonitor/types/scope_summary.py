@@ -20,18 +20,6 @@ class ScopeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeSummary) -> dict:
-    out: dict = {}
-    out["scopeId"] = value["scope_id"]
-    import capo_networkflowmonitor.types.scope_status
-
-    out["status"] = capo_networkflowmonitor.types.scope_status.serialize_json(
-        value["status"]
-    )
-    out["scopeArn"] = value["scope_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScopeSummary:
     out: ScopeSummary = {}  # type: ignore[typeddict-item]
     if data.get("scopeId") is not None:

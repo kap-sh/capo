@@ -22,26 +22,8 @@ def serialize_aws_json_1_1(value: StopTrainingEntityRecognizerRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StopTrainingEntityRecognizerRequest:
-    out: StopTrainingEntityRecognizerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EntityRecognizerArn") is not None:
-        out["entity_recognizer_arn"] = data["EntityRecognizerArn"]
-    else:
-        out["entity_recognizer_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StopTrainingEntityRecognizerRequest) -> dict:
     out: dict = {}
     out["EntityRecognizerArn"] = value["entity_recognizer_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> StopTrainingEntityRecognizerRequest:
-    out: StopTrainingEntityRecognizerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EntityRecognizerArn") is not None:
-        out["entity_recognizer_arn"] = data["EntityRecognizerArn"]
-    else:
-        out["entity_recognizer_arn"] = ""
     return out

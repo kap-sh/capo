@@ -11,17 +11,6 @@ EntityTypeInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityTypeInfoList) -> list:
-    import capo_bedrock_data_automation.types.entity_type_info
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_data_automation.types.entity_type_info.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EntityTypeInfoList:
     import capo_bedrock_data_automation.types.entity_type_info
 

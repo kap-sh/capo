@@ -32,32 +32,6 @@ class ServerCertificateMetadata(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ServerCertificateMetadata, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Path", str(value["path"])))
-    pairs.append(
-        (f"{key_prefix}ServerCertificateName", str(value["server_certificate_name"]))
-    )
-    pairs.append(
-        (f"{key_prefix}ServerCertificateId", str(value["server_certificate_id"]))
-    )
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    if "upload_date" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["upload_date"], pairs, f"{key_prefix}UploadDate"
-        )
-    if "expiration" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["expiration"], pairs, f"{key_prefix}Expiration"
-        )
-
-
 def deserialize_query(el: Element) -> ServerCertificateMetadata:
     out: ServerCertificateMetadata = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")

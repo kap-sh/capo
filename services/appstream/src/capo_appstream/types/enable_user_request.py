@@ -34,21 +34,6 @@ def serialize_aws_json_1_1(value: EnableUserRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EnableUserRequest:
-    out: EnableUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    if data.get("AuthenticationType") is not None:
-        import capo_appstream.types.authentication_type
-
-        out["authentication_type"] = (
-            capo_appstream.types.authentication_type.deserialize_aws_json_1_1(
-                data["AuthenticationType"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: EnableUserRequest) -> dict:
     out: dict = {}
@@ -60,21 +45,6 @@ def serialize_cbor(value: EnableUserRequest) -> dict:
         out["AuthenticationType"] = (
             capo_appstream.types.authentication_type.serialize_cbor(
                 value["authentication_type"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> EnableUserRequest:
-    out: EnableUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    if data.get("AuthenticationType") is not None:
-        import capo_appstream.types.authentication_type
-
-        out["authentication_type"] = (
-            capo_appstream.types.authentication_type.deserialize_cbor(
-                data["AuthenticationType"]
             )
         )
     return out

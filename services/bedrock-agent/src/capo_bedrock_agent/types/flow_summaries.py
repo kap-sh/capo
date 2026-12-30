@@ -9,15 +9,6 @@ FlowSummaries: TypeAlias = list["capo_bedrock_agent.types.flow_summary.FlowSumma
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowSummaries) -> list:
-    import capo_bedrock_agent.types.flow_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock_agent.types.flow_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FlowSummaries:
     import capo_bedrock_agent.types.flow_summary
 

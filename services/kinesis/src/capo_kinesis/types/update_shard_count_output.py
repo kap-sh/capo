@@ -26,19 +26,6 @@ class UpdateShardCountOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateShardCountOutput) -> dict:
-    out: dict = {}
-    if "stream_name" in value:
-        out["StreamName"] = value["stream_name"]
-    if "current_shard_count" in value:
-        out["CurrentShardCount"] = value["current_shard_count"]
-    if "target_shard_count" in value:
-        out["TargetShardCount"] = value["target_shard_count"]
-    if "stream_arn" in value:
-        out["StreamARN"] = value["stream_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateShardCountOutput:
     out: UpdateShardCountOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:

@@ -17,20 +17,6 @@ class GetEstimatedCarbonEmissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEstimatedCarbonEmissionsResponse) -> dict:
-    out: dict = {}
-    import capo_sustainability.types.estimated_carbon_emissions_list
-
-    out["Results"] = (
-        capo_sustainability.types.estimated_carbon_emissions_list.serialize_json(
-            value["results"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetEstimatedCarbonEmissionsResponse:
     out: GetEstimatedCarbonEmissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

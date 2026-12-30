@@ -43,20 +43,3 @@ def serialize_aws_json_1_1(value: CreateExperimentRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateExperimentRequest:
-    out: CreateExperimentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ExperimentName") is not None:
-        out["experiment_name"] = data["ExperimentName"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

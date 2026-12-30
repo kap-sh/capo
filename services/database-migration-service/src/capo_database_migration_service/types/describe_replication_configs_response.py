@@ -19,21 +19,6 @@ class DescribeReplicationConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReplicationConfigsResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "replication_configs" in value:
-        import capo_database_migration_service.types.replication_config_list
-
-        out["ReplicationConfigs"] = (
-            capo_database_migration_service.types.replication_config_list.serialize_aws_json_1_1(
-                value["replication_configs"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationConfigsResponse:
     out: DescribeReplicationConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

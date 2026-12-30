@@ -60,47 +60,6 @@ class ReadSetListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadSetListItem) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["sequenceStoreId"] = value["sequence_store_id"]
-    if "subject_id" in value:
-        out["subjectId"] = value["subject_id"]
-    if "sample_id" in value:
-        out["sampleId"] = value["sample_id"]
-    out["status"] = value["status"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "reference_arn" in value:
-        out["referenceArn"] = value["reference_arn"]
-    out["fileType"] = value["file_type"]
-    if "sequence_information" in value:
-        import capo_omics.types.sequence_information
-
-        out["sequenceInformation"] = (
-            capo_omics.types.sequence_information.serialize_json(
-                value["sequence_information"]
-            )
-        )
-    import capo_omics._protocol.serialize
-
-    out["creationTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "creation_type" in value:
-        out["creationType"] = value["creation_type"]
-    if "etag" in value:
-        import capo_omics.types.e_tag
-
-        out["etag"] = capo_omics.types.e_tag.serialize_json(value["etag"])
-    return out
-
-
 def deserialize_json(data: dict) -> ReadSetListItem:
     out: ReadSetListItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

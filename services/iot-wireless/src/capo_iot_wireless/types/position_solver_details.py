@@ -16,17 +16,6 @@ class PositionSolverDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PositionSolverDetails) -> dict:
-    out: dict = {}
-    if "semtech_gnss" in value:
-        import capo_iot_wireless.types.semtech_gnss_detail
-
-        out["SemtechGnss"] = capo_iot_wireless.types.semtech_gnss_detail.serialize_json(
-            value["semtech_gnss"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PositionSolverDetails:
     out: PositionSolverDetails = {}  # type: ignore[typeddict-item]
     if data.get("SemtechGnss") is not None:

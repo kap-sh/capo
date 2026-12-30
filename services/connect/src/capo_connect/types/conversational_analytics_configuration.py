@@ -40,53 +40,6 @@ class ConversationalAnalyticsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationalAnalyticsConfiguration) -> dict:
-    out: dict = {}
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "language_locale" in value:
-        out["LanguageLocale"] = value["language_locale"]
-    if "language_locales" in value:
-        import capo_connect.types.language_locales
-
-        out["LanguageLocales"] = capo_connect.types.language_locales.serialize_json(
-            value["language_locales"]
-        )
-    if "channel_configuration" in value:
-        import capo_connect.types.contact_lens_channel_configuration
-
-        out["ChannelConfiguration"] = (
-            capo_connect.types.contact_lens_channel_configuration.serialize_json(
-                value["channel_configuration"]
-            )
-        )
-    if "redaction_configuration" in value:
-        import capo_connect.types.contact_lens_redaction_configuration
-
-        out["RedactionConfiguration"] = (
-            capo_connect.types.contact_lens_redaction_configuration.serialize_json(
-                value["redaction_configuration"]
-            )
-        )
-    if "summary_configuration" in value:
-        import capo_connect.types.contact_lens_summary_configuration
-
-        out["SummaryConfiguration"] = (
-            capo_connect.types.contact_lens_summary_configuration.serialize_json(
-                value["summary_configuration"]
-            )
-        )
-    if "sentiment_configuration" in value:
-        import capo_connect.types.contact_lens_sentiment_configuration
-
-        out["SentimentConfiguration"] = (
-            capo_connect.types.contact_lens_sentiment_configuration.serialize_json(
-                value["sentiment_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConversationalAnalyticsConfiguration:
     out: ConversationalAnalyticsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:

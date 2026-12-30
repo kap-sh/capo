@@ -63,36 +63,3 @@ def serialize_json(value: UpdateResiliencyPolicyRequest) -> dict:
             value["policy"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateResiliencyPolicyRequest:
-    out: UpdateResiliencyPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("policyName") is not None:
-        out["policy_name"] = data["policyName"]
-    if data.get("policyDescription") is not None:
-        out["policy_description"] = data["policyDescription"]
-    if data.get("dataLocationConstraint") is not None:
-        import capo_resiliencehub.types.data_location_constraint
-
-        out["data_location_constraint"] = (
-            capo_resiliencehub.types.data_location_constraint.deserialize_json(
-                data["dataLocationConstraint"]
-            )
-        )
-    if data.get("tier") is not None:
-        import capo_resiliencehub.types.resiliency_policy_tier
-
-        out["tier"] = capo_resiliencehub.types.resiliency_policy_tier.deserialize_json(
-            data["tier"]
-        )
-    if data.get("policy") is not None:
-        import capo_resiliencehub.types.disruption_policy
-
-        out["policy"] = capo_resiliencehub.types.disruption_policy.deserialize_json(
-            data["policy"]
-        )
-    return out

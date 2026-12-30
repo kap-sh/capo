@@ -20,27 +20,6 @@ class ExportErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportErrorDetails) -> dict:
-    out: dict = {}
-    if "export_results" in value:
-        import capo_sagemaker_geospatial.types.export_error_details_output
-
-        out["ExportResults"] = (
-            capo_sagemaker_geospatial.types.export_error_details_output.serialize_json(
-                value["export_results"]
-            )
-        )
-    if "export_source_images" in value:
-        import capo_sagemaker_geospatial.types.export_error_details_output
-
-        out["ExportSourceImages"] = (
-            capo_sagemaker_geospatial.types.export_error_details_output.serialize_json(
-                value["export_source_images"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExportErrorDetails:
     out: ExportErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("ExportResults") is not None:

@@ -23,14 +23,3 @@ def serialize_json(value: UpdateExperimentTemplateStopConditionInput) -> dict:
     if "value" in value:
         out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateExperimentTemplateStopConditionInput:
-    out: UpdateExperimentTemplateStopConditionInput = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        out["source"] = data["source"]
-    else:
-        out["source"] = ""
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    return out

@@ -19,19 +19,6 @@ class DescribeSharedResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSharedResourcesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "shared_resources" in value:
-        import capo_mq.types.__list_of_shared_resource
-
-        out["sharedResources"] = capo_mq.types.__list_of_shared_resource.serialize_json(
-            value["shared_resources"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeSharedResourcesResponse:
     out: DescribeSharedResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

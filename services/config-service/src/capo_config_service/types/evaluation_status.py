@@ -21,20 +21,6 @@ class EvaluationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationStatus) -> dict:
-    out: dict = {}
-    import capo_config_service.types.resource_evaluation_status
-
-    out["Status"] = (
-        capo_config_service.types.resource_evaluation_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EvaluationStatus:
     out: EvaluationStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

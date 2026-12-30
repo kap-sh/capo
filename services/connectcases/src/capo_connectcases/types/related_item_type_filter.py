@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connectcases.errors import DeserializationError, SerializationError
+from capo_connectcases.errors import SerializationError
 from capo_connectcases.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -101,58 +101,6 @@ def serialize_json(value: RelatedItemTypeFilter) -> dict:
         }
     else:
         raise SerializationError("RelatedItemTypeFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> RelatedItemTypeFilter:
-    if data.get("contact") is not None:
-        import capo_connectcases.types.contact_filter
-
-        return {
-            "contact": capo_connectcases.types.contact_filter.deserialize_json(
-                data["contact"]
-            )
-        }
-    elif data.get("comment") is not None:
-        import capo_connectcases.types.comment_filter
-
-        return {
-            "comment": capo_connectcases.types.comment_filter.deserialize_json(
-                data["comment"]
-            )
-        }
-    elif data.get("file") is not None:
-        import capo_connectcases.types.file_filter
-
-        return {
-            "file": capo_connectcases.types.file_filter.deserialize_json(data["file"])
-        }
-    elif data.get("sla") is not None:
-        import capo_connectcases.types.sla_filter
-
-        return {"sla": capo_connectcases.types.sla_filter.deserialize_json(data["sla"])}
-    elif data.get("connectCase") is not None:
-        import capo_connectcases.types.connect_case_filter
-
-        return {
-            "connectCase": capo_connectcases.types.connect_case_filter.deserialize_json(
-                data["connectCase"]
-            )
-        }
-    elif data.get("custom") is not None:
-        import capo_connectcases.types.custom_filter
-
-        return {
-            "custom": capo_connectcases.types.custom_filter.deserialize_json(
-                data["custom"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("RelatedItemTypeFilter: no recognized variant key")
 
 
 def redact_sensitive(value: RelatedItemTypeFilter) -> dict[str, Any]:

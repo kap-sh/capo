@@ -23,14 +23,3 @@ def serialize_json(value: ListImportsRequestFilters) -> dict:
             value["import_i_ds"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListImportsRequestFilters:
-    out: ListImportsRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("importIDs") is not None:
-        import capo_mgn.types.import_i_ds_filter
-
-        out["import_i_ds"] = capo_mgn.types.import_i_ds_filter.deserialize_json(
-            data["importIDs"]
-        )
-    return out

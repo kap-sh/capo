@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent_runtime._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agent_runtime._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.citation
@@ -27,33 +27,6 @@ class CitationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CitationEvent) -> dict:
-    out: dict = {}
-    if "citation" in value:
-        import capo_bedrock_agent_runtime.types.citation
-
-        out["citation"] = capo_bedrock_agent_runtime.types.citation.serialize_json(
-            value["citation"]
-        )
-    if "generated_response_part" in value:
-        import capo_bedrock_agent_runtime.types.generated_response_part
-
-        out["generatedResponsePart"] = (
-            capo_bedrock_agent_runtime.types.generated_response_part.serialize_json(
-                value["generated_response_part"]
-            )
-        )
-    if "retrieved_references" in value:
-        import capo_bedrock_agent_runtime.types.retrieved_references
-
-        out["retrievedReferences"] = (
-            capo_bedrock_agent_runtime.types.retrieved_references.serialize_json(
-                value["retrieved_references"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CitationEvent:
     out: CitationEvent = {}  # type: ignore[typeddict-item]
     if data.get("citation") is not None:
@@ -79,17 +52,6 @@ def deserialize_json(data: dict) -> CitationEvent:
             )
         )
     return out
-
-
-def serialize_event_json(value: CitationEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "citation",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> CitationEvent:

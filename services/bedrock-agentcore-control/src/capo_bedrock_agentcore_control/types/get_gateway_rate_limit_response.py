@@ -40,48 +40,6 @@ class GetGatewayRateLimitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGatewayRateLimitResponse) -> dict:
-    out: dict = {}
-    out["rateLimitId"] = value["rate_limit_id"]
-    out["gatewayIdentifier"] = value["gateway_identifier"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.dimension_keys
-
-    out["dimensionKeys"] = (
-        capo_bedrock_agentcore_control.types.dimension_keys.serialize_json(
-            value["dimension_keys"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.limit_entries
-
-    out["entries"] = capo_bedrock_agentcore_control.types.limit_entries.serialize_json(
-        value["entries"]
-    )
-    import capo_bedrock_agentcore_control.types.gateway_rate_limit_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.gateway_rate_limit_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetGatewayRateLimitResponse:
     out: GetGatewayRateLimitResponse = {}  # type: ignore[typeddict-item]
     if data.get("rateLimitId") is not None:

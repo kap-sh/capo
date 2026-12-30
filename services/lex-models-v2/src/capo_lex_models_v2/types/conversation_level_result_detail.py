@@ -20,26 +20,6 @@ class ConversationLevelResultDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationLevelResultDetail) -> dict:
-    out: dict = {}
-    import capo_lex_models_v2.types.test_result_match_status
-
-    out["endToEndResult"] = (
-        capo_lex_models_v2.types.test_result_match_status.serialize_json(
-            value["end_to_end_result"]
-        )
-    )
-    if "speech_transcription_result" in value:
-        import capo_lex_models_v2.types.test_result_match_status
-
-        out["speechTranscriptionResult"] = (
-            capo_lex_models_v2.types.test_result_match_status.serialize_json(
-                value["speech_transcription_result"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConversationLevelResultDetail:
     out: ConversationLevelResultDetail = {}  # type: ignore[typeddict-item]
     if data.get("endToEndResult") is not None:

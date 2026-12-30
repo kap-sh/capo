@@ -9,15 +9,6 @@ RegionLimitList: TypeAlias = list["capo_amplifygen3.types.region_limit.RegionLim
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionLimitList) -> list:
-    import capo_amplifygen3.types.region_limit
-
-    out: list = []
-    for item in value:
-        out.append(capo_amplifygen3.types.region_limit.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RegionLimitList:
     import capo_amplifygen3.types.region_limit
 

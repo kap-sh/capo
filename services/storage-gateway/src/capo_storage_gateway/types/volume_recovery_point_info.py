@@ -22,17 +22,6 @@ class VolumeRecoveryPointInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VolumeRecoveryPointInfo) -> dict:
-    out: dict = {}
-    if "volume_arn" in value:
-        out["VolumeARN"] = value["volume_arn"]
-    out["VolumeSizeInBytes"] = value.get("volume_size_in_bytes", 0)
-    out["VolumeUsageInBytes"] = value.get("volume_usage_in_bytes", 0)
-    if "volume_recovery_point_time" in value:
-        out["VolumeRecoveryPointTime"] = value["volume_recovery_point_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VolumeRecoveryPointInfo:
     out: VolumeRecoveryPointInfo = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:

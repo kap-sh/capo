@@ -25,31 +25,6 @@ class ModificationReservationUpdate(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModificationReservationUpdate, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "new_commitment_end_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["new_commitment_end_date"], pairs, f"{key_prefix}NewCommitmentEndDate"
-        )
-    if "new_start_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["new_start_date"], pairs, f"{key_prefix}NewStartDate"
-        )
-    if "new_commitment_duration" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NewCommitmentDuration",
-                str(value["new_commitment_duration"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModificationReservationUpdate:
     out: ModificationReservationUpdate = {}  # type: ignore[typeddict-item]
     child_new_commitment_end_date = el.find("newCommitmentEndDate")

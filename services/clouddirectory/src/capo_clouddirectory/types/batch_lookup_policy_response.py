@@ -19,21 +19,6 @@ class BatchLookupPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchLookupPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy_to_path_list" in value:
-        import capo_clouddirectory.types.policy_to_path_list
-
-        out["PolicyToPathList"] = (
-            capo_clouddirectory.types.policy_to_path_list.serialize_json(
-                value["policy_to_path_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchLookupPolicyResponse:
     out: BatchLookupPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyToPathList") is not None:

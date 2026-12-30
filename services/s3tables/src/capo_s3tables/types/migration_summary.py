@@ -40,35 +40,6 @@ class MigrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationSummary) -> dict:
-    out: dict = {}
-    out["migrationId"] = value["migration_id"]
-    out["tableBucketARN"] = value["table_bucket_arn"]
-    out["namespace"] = value["namespace"]
-    if "table_arn" in value:
-        out["tableARN"] = value["table_arn"]
-    out["name"] = value["name"]
-    import capo_s3tables.types.migration_type
-
-    out["type"] = capo_s3tables.types.migration_type.serialize_json(value["type"])
-    import capo_s3tables.types.migration_state
-
-    out["state"] = capo_s3tables.types.migration_state.serialize_json(value["state"])
-    if "has_valid_plan" in value:
-        out["hasValidPlan"] = value["has_valid_plan"]
-    import capo_s3tables._protocol.serialize
-
-    out["createdAt"] = capo_s3tables._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_s3tables._protocol.serialize
-
-    out["stateUpdatedAt"] = capo_s3tables._protocol.serialize.fmt_date_time(
-        value["state_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MigrationSummary:
     out: MigrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:

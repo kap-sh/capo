@@ -21,25 +21,6 @@ class SupportedEmailDomainsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedEmailDomainsStatus) -> dict:
-    out: dict = {}
-    if "enabled" in value:
-        import capo_repostspace.types.feature_enable_status
-
-        out["enabled"] = capo_repostspace.types.feature_enable_status.serialize_json(
-            value["enabled"]
-        )
-    if "allowed_domains" in value:
-        import capo_repostspace.types.allowed_domains_list
-
-        out["allowedDomains"] = (
-            capo_repostspace.types.allowed_domains_list.serialize_json(
-                value["allowed_domains"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SupportedEmailDomainsStatus:
     out: SupportedEmailDomainsStatus = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:

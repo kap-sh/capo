@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.s3_bucket
     import capo_elastic_load_balancing_v2.types.s3_key
@@ -60,28 +58,3 @@ def serialize_query(
                 str(value["ca_certificates_bundle_s3_object_version"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyTrustStoreInput:
-    out: ModifyTrustStoreInput = {}  # type: ignore[typeddict-item]
-    child_trust_store_arn = el.find("TrustStoreArn")
-    if child_trust_store_arn is not None:
-        out["trust_store_arn"] = str(child_trust_store_arn.text or "")
-    child_ca_certificates_bundle_s3_bucket = el.find("CaCertificatesBundleS3Bucket")
-    if child_ca_certificates_bundle_s3_bucket is not None:
-        out["ca_certificates_bundle_s3_bucket"] = str(
-            child_ca_certificates_bundle_s3_bucket.text or ""
-        )
-    child_ca_certificates_bundle_s3_key = el.find("CaCertificatesBundleS3Key")
-    if child_ca_certificates_bundle_s3_key is not None:
-        out["ca_certificates_bundle_s3_key"] = str(
-            child_ca_certificates_bundle_s3_key.text or ""
-        )
-    child_ca_certificates_bundle_s3_object_version = el.find(
-        "CaCertificatesBundleS3ObjectVersion"
-    )
-    if child_ca_certificates_bundle_s3_object_version is not None:
-        out["ca_certificates_bundle_s3_object_version"] = str(
-            child_ca_certificates_bundle_s3_object_version.text or ""
-        )
-    return out

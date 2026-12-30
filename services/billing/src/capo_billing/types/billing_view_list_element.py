@@ -37,37 +37,6 @@ class BillingViewListElement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingViewListElement) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "owner_account_id" in value:
-        out["ownerAccountId"] = value["owner_account_id"]
-    if "source_account_id" in value:
-        out["sourceAccountId"] = value["source_account_id"]
-    if "billing_view_type" in value:
-        import capo_billing.types.billing_view_type
-
-        out["billingViewType"] = (
-            capo_billing.types.billing_view_type.serialize_aws_json_1_0(
-                value["billing_view_type"]
-            )
-        )
-    if "health_status" in value:
-        import capo_billing.types.billing_view_health_status
-
-        out["healthStatus"] = (
-            capo_billing.types.billing_view_health_status.serialize_aws_json_1_0(
-                value["health_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillingViewListElement:
     out: BillingViewListElement = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

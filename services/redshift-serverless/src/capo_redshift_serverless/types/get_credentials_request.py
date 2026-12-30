@@ -37,16 +37,3 @@ def serialize_aws_json_1_1(value: GetCredentialsRequest) -> dict:
     if "custom_domain_name" in value:
         out["customDomainName"] = value["custom_domain_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCredentialsRequest:
-    out: GetCredentialsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dbName") is not None:
-        out["db_name"] = data["dbName"]
-    if data.get("durationSeconds") is not None:
-        out["duration_seconds"] = data["durationSeconds"]
-    if data.get("workgroupName") is not None:
-        out["workgroup_name"] = data["workgroupName"]
-    if data.get("customDomainName") is not None:
-        out["custom_domain_name"] = data["customDomainName"]
-    return out

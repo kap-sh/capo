@@ -19,26 +19,6 @@ class MatchScoreDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchScoreDetails) -> dict:
-    out: dict = {}
-    out["Overall"] = (
-        "NaN"
-        if value.get("overall", 0) != value.get("overall", 0)
-        else "Infinity"
-        if value.get("overall", 0) == float("inf")
-        else "-Infinity"
-        if value.get("overall", 0) == float("-inf")
-        else value.get("overall", 0)
-    )
-    if "components" in value:
-        import capo_geo_places.types.component_match_scores
-
-        out["Components"] = capo_geo_places.types.component_match_scores.serialize_json(
-            value["components"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MatchScoreDetails:
     out: MatchScoreDetails = {}  # type: ignore[typeddict-item]
     if data.get("Overall") is not None:

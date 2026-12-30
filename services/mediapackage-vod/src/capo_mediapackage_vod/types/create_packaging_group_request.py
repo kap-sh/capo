@@ -47,30 +47,3 @@ def serialize_json(value: CreatePackagingGroupRequest) -> dict:
 
         out["tags"] = capo_mediapackage_vod.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePackagingGroupRequest:
-    out: CreatePackagingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("authorization") is not None:
-        import capo_mediapackage_vod.types.authorization
-
-        out["authorization"] = (
-            capo_mediapackage_vod.types.authorization.deserialize_json(
-                data["authorization"]
-            )
-        )
-    if data.get("egressAccessLogs") is not None:
-        import capo_mediapackage_vod.types.egress_access_logs
-
-        out["egress_access_logs"] = (
-            capo_mediapackage_vod.types.egress_access_logs.deserialize_json(
-                data["egressAccessLogs"]
-            )
-        )
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("tags") is not None:
-        import capo_mediapackage_vod.types.tags
-
-        out["tags"] = capo_mediapackage_vod.types.tags.deserialize_json(data["tags"])
-    return out

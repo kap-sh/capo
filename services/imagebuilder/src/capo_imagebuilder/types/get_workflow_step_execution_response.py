@@ -93,61 +93,6 @@ class GetWorkflowStepExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkflowStepExecutionResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "step_execution_id" in value:
-        out["stepExecutionId"] = value["step_execution_id"]
-    if "workflow_build_version_arn" in value:
-        out["workflowBuildVersionArn"] = value["workflow_build_version_arn"]
-    if "workflow_execution_id" in value:
-        out["workflowExecutionId"] = value["workflow_execution_id"]
-    if "image_build_version_arn" in value:
-        out["imageBuildVersionArn"] = value["image_build_version_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "action" in value:
-        out["action"] = value["action"]
-    if "status" in value:
-        import capo_imagebuilder.types.workflow_step_execution_status
-
-        out["status"] = (
-            capo_imagebuilder.types.workflow_step_execution_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "rollback_status" in value:
-        import capo_imagebuilder.types.workflow_step_execution_rollback_status
-
-        out["rollbackStatus"] = (
-            capo_imagebuilder.types.workflow_step_execution_rollback_status.serialize_json(
-                value["rollback_status"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "inputs" in value:
-        out["inputs"] = value["inputs"]
-    if "outputs" in value:
-        out["outputs"] = value["outputs"]
-    if "start_time" in value:
-        out["startTime"] = value["start_time"]
-    if "end_time" in value:
-        out["endTime"] = value["end_time"]
-    if "on_failure" in value:
-        out["onFailure"] = value["on_failure"]
-    if "timeout_seconds" in value:
-        out["timeoutSeconds"] = value["timeout_seconds"]
-    if "attempt_number" in value:
-        out["attemptNumber"] = value["attempt_number"]
-    if "max_attempts" in value:
-        out["maxAttempts"] = value["max_attempts"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkflowStepExecutionResponse:
     out: GetWorkflowStepExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

@@ -42,22 +42,3 @@ def serialize_aws_json_1_1(value: DescribeExportTasksRequest) -> dict:
     if "limit" in value:
         out["limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeExportTasksRequest:
-    out: DescribeExportTasksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    if data.get("statusCode") is not None:
-        import capo_cloudwatch_logs.types.export_task_status_code
-
-        out["status_code"] = (
-            capo_cloudwatch_logs.types.export_task_status_code.deserialize_aws_json_1_1(
-                data["statusCode"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

@@ -19,21 +19,6 @@ class ListCoreNetworksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoreNetworksResponse) -> dict:
-    out: dict = {}
-    if "core_networks" in value:
-        import capo_networkmanager.types.core_network_summary_list
-
-        out["CoreNetworks"] = (
-            capo_networkmanager.types.core_network_summary_list.serialize_json(
-                value["core_networks"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCoreNetworksResponse:
     out: ListCoreNetworksResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworks") is not None:

@@ -64,53 +64,6 @@ class GetExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExportResponse) -> dict:
-    out: dict = {}
-    out["exportArn"] = value["export_arn"]
-    out["clientToken"] = value["client_token"]
-    import capo_simpledbv2.types.export_status
-
-    out["exportStatus"] = capo_simpledbv2.types.export_status.serialize_json(
-        value["export_status"]
-    )
-    out["domainName"] = value["domain_name"]
-    import capo_simpledbv2.types.requested_at
-
-    out["requestedAt"] = capo_simpledbv2.types.requested_at.serialize_json(
-        value["requested_at"]
-    )
-    out["s3Bucket"] = value["s3_bucket"]
-    if "s3_key_prefix" in value:
-        out["s3KeyPrefix"] = value["s3_key_prefix"]
-    if "s3_sse_algorithm" in value:
-        import capo_simpledbv2.types.s3_sse_algorithm
-
-        out["s3SseAlgorithm"] = capo_simpledbv2.types.s3_sse_algorithm.serialize_json(
-            value["s3_sse_algorithm"]
-        )
-    if "s3_sse_kms_key_id" in value:
-        out["s3SseKmsKeyId"] = value["s3_sse_kms_key_id"]
-    if "s3_bucket_owner" in value:
-        out["s3BucketOwner"] = value["s3_bucket_owner"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "export_manifest" in value:
-        out["exportManifest"] = value["export_manifest"]
-    if "items_count" in value:
-        out["itemsCount"] = value["items_count"]
-    if "export_data_cutoff_time" in value:
-        import capo_simpledbv2.types.export_data_cutoff_time
-
-        out["exportDataCutoffTime"] = (
-            capo_simpledbv2.types.export_data_cutoff_time.serialize_json(
-                value["export_data_cutoff_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetExportResponse:
     out: GetExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportArn") is not None:

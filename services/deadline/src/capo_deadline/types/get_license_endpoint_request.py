@@ -17,12 +17,3 @@ class GetLicenseEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: GetLicenseEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLicenseEndpointRequest:
-    out: GetLicenseEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("licenseEndpointId") is not None:
-        out["license_endpoint_id"] = data["licenseEndpointId"]
-    else:
-        out["license_endpoint_id"] = ""
-    return out

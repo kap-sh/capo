@@ -11,9 +11,5 @@ ColombiaResponsabilidadesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColombiaResponsabilidadesList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ColombiaResponsabilidadesList:
     return [item for item in data if item is not None]

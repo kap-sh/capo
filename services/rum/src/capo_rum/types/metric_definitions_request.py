@@ -18,14 +18,3 @@ def serialize_json(value: MetricDefinitionsRequest) -> list:
     for item in value:
         out.append(capo_rum.types.metric_definition_request.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> MetricDefinitionsRequest:
-    import capo_rum.types.metric_definition_request
-
-    out: MetricDefinitionsRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_rum.types.metric_definition_request.deserialize_json(item))
-    return out

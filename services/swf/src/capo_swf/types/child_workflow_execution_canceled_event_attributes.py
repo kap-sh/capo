@@ -27,27 +27,6 @@ class ChildWorkflowExecutionCanceledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: ChildWorkflowExecutionCanceledEventAttributes,
-) -> dict:
-    out: dict = {}
-    import capo_swf.types.workflow_execution
-
-    out["workflowExecution"] = capo_swf.types.workflow_execution.serialize_aws_json_1_0(
-        value["workflow_execution"]
-    )
-    import capo_swf.types.workflow_type
-
-    out["workflowType"] = capo_swf.types.workflow_type.serialize_aws_json_1_0(
-        value["workflow_type"]
-    )
-    if "details" in value:
-        out["details"] = value["details"]
-    out["initiatedEventId"] = value.get("initiated_event_id", 0)
-    out["startedEventId"] = value.get("started_event_id", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ChildWorkflowExecutionCanceledEventAttributes:

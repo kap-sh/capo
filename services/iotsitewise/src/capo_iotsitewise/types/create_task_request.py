@@ -48,37 +48,6 @@ def serialize_json(value: CreateTaskRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateTaskRequest:
-    out: CreateTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("taskName") is not None:
-        out["task_name"] = data["taskName"]
-    else:
-        out["task_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("taskConfiguration") is not None:
-        import capo_iotsitewise.types.task_configuration
-
-        out["task_configuration"] = (
-            capo_iotsitewise.types.task_configuration.deserialize_json(
-                data["taskConfiguration"]
-            )
-        )
-    else:
-        out["task_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_iotsitewise.types.tag_map
-
-        out["tags"] = capo_iotsitewise.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_configuration" in value:

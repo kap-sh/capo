@@ -17,18 +17,6 @@ class ListRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRulesResponse) -> dict:
-    out: dict = {}
-    import capo_vpc_lattice.types.rule_summary_list
-
-    out["items"] = capo_vpc_lattice.types.rule_summary_list.serialize_json(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRulesResponse:
     out: ListRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

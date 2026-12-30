@@ -17,13 +17,6 @@ class LogGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogGroupSummary) -> dict:
-    out: dict = {}
-    out["logType"] = value["log_type"]
-    out["logGroupName"] = value["log_group_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> LogGroupSummary:
     out: LogGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("logType") is not None:

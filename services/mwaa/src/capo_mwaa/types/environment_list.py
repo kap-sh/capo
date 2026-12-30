@@ -9,9 +9,5 @@ EnvironmentList: TypeAlias = list["capo_mwaa.types.environment_name.EnvironmentN
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> EnvironmentList:
     return [item for item in data if item is not None]

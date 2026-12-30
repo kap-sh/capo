@@ -46,24 +46,3 @@ def serialize_json(value: StopProductSubscriptionRequest) -> dict:
     if "domain" in value:
         out["Domain"] = value["domain"]
     return out
-
-
-def deserialize_json(data: dict) -> StopProductSubscriptionRequest:
-    out: StopProductSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    if data.get("IdentityProvider") is not None:
-        import capo_license_manager_user_subscriptions.types.identity_provider
-
-        out["identity_provider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.deserialize_json(
-                data["IdentityProvider"]
-            )
-        )
-    if data.get("Product") is not None:
-        out["product"] = data["Product"]
-    if data.get("ProductUserArn") is not None:
-        out["product_user_arn"] = data["ProductUserArn"]
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    return out

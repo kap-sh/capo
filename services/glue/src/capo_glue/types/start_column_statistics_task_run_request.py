@@ -57,34 +57,3 @@ def serialize_aws_json_1_1(value: StartColumnStatisticsTaskRunRequest) -> dict:
     if "security_configuration" in value:
         out["SecurityConfiguration"] = value["security_configuration"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartColumnStatisticsTaskRunRequest:
-    out: StartColumnStatisticsTaskRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("ColumnNameList") is not None:
-        import capo_glue.types.column_name_list
-
-        out["column_name_list"] = (
-            capo_glue.types.column_name_list.deserialize_aws_json_1_1(
-                data["ColumnNameList"]
-            )
-        )
-    if data.get("Role") is not None:
-        out["role"] = data["Role"]
-    else:
-        out["role"] = ""
-    if data.get("SampleSize") is not None:
-        out["sample_size"] = float(data["SampleSize"])
-    if data.get("CatalogID") is not None:
-        out["catalog_id"] = data["CatalogID"]
-    if data.get("SecurityConfiguration") is not None:
-        out["security_configuration"] = data["SecurityConfiguration"]
-    return out

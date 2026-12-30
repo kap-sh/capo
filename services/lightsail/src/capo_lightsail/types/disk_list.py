@@ -9,15 +9,6 @@ DiskList: TypeAlias = list["capo_lightsail.types.disk.Disk"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiskList) -> list:
-    import capo_lightsail.types.disk
-
-    out: list = []
-    for item in value:
-        out.append(capo_lightsail.types.disk.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DiskList:
     import capo_lightsail.types.disk
 

@@ -11,8 +11,3 @@ class DescribeStorageConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeStorageConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeStorageConfigurationRequest:
-    out: DescribeStorageConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

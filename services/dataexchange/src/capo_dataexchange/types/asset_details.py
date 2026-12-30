@@ -36,51 +36,6 @@ class AssetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetDetails) -> dict:
-    out: dict = {}
-    if "s3_snapshot_asset" in value:
-        import capo_dataexchange.types.s3_snapshot_asset
-
-        out["S3SnapshotAsset"] = (
-            capo_dataexchange.types.s3_snapshot_asset.serialize_json(
-                value["s3_snapshot_asset"]
-            )
-        )
-    if "redshift_data_share_asset" in value:
-        import capo_dataexchange.types.redshift_data_share_asset
-
-        out["RedshiftDataShareAsset"] = (
-            capo_dataexchange.types.redshift_data_share_asset.serialize_json(
-                value["redshift_data_share_asset"]
-            )
-        )
-    if "api_gateway_api_asset" in value:
-        import capo_dataexchange.types.api_gateway_api_asset
-
-        out["ApiGatewayApiAsset"] = (
-            capo_dataexchange.types.api_gateway_api_asset.serialize_json(
-                value["api_gateway_api_asset"]
-            )
-        )
-    if "s3_data_access_asset" in value:
-        import capo_dataexchange.types.s3_data_access_asset
-
-        out["S3DataAccessAsset"] = (
-            capo_dataexchange.types.s3_data_access_asset.serialize_json(
-                value["s3_data_access_asset"]
-            )
-        )
-    if "lake_formation_data_permission_asset" in value:
-        import capo_dataexchange.types.lake_formation_data_permission_asset
-
-        out["LakeFormationDataPermissionAsset"] = (
-            capo_dataexchange.types.lake_formation_data_permission_asset.serialize_json(
-                value["lake_formation_data_permission_asset"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetDetails:
     out: AssetDetails = {}  # type: ignore[typeddict-item]
     if data.get("S3SnapshotAsset") is not None:

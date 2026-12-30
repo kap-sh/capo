@@ -26,24 +26,3 @@ def serialize_aws_json_1_1(value: AssociationFilter) -> dict:
     )
     out["value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociationFilter:
-    out: AssociationFilter = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        import capo_ssm.types.association_filter_key
-
-        out["key"] = capo_ssm.types.association_filter_key.deserialize_aws_json_1_1(
-            data["key"]
-        )
-    else:
-        import typing
-
-        out["key"] = typing.cast(
-            "capo_ssm.types.association_filter_key.AssociationFilterKey", ""
-        )
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    return out

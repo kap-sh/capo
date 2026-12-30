@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auditmanager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_auditmanager.types.assessment_description
     import capo_auditmanager.types.assessment_name
@@ -58,37 +56,6 @@ def serialize_json(value: UpdateAssessmentRequest) -> dict:
         import capo_auditmanager.types.roles
 
         out["roles"] = capo_auditmanager.types.roles.serialize_json(value["roles"])
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateAssessmentRequest:
-    out: UpdateAssessmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentId") is not None:
-        out["assessment_id"] = data["assessmentId"]
-    else:
-        out["assessment_id"] = ""
-    if data.get("assessmentName") is not None:
-        out["assessment_name"] = data["assessmentName"]
-    if data.get("assessmentDescription") is not None:
-        out["assessment_description"] = data["assessmentDescription"]
-    if data.get("scope") is not None:
-        import capo_auditmanager.types.scope
-
-        out["scope"] = capo_auditmanager.types.scope.deserialize_json(data["scope"])
-    else:
-        raise DeserializationError("UpdateAssessmentRequest.scope required")
-    if data.get("assessmentReportsDestination") is not None:
-        import capo_auditmanager.types.assessment_reports_destination
-
-        out["assessment_reports_destination"] = (
-            capo_auditmanager.types.assessment_reports_destination.deserialize_json(
-                data["assessmentReportsDestination"]
-            )
-        )
-    if data.get("roles") is not None:
-        import capo_auditmanager.types.roles
-
-        out["roles"] = capo_auditmanager.types.roles.deserialize_json(data["roles"])
     return out
 
 

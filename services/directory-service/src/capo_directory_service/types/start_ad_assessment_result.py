@@ -16,13 +16,6 @@ class StartADAssessmentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartADAssessmentResult) -> dict:
-    out: dict = {}
-    if "assessment_id" in value:
-        out["AssessmentId"] = value["assessment_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartADAssessmentResult:
     out: StartADAssessmentResult = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartADAssessmentResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartADAssessmentResult) -> dict:
-    out: dict = {}
-    if "assessment_id" in value:
-        out["AssessmentId"] = value["assessment_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartADAssessmentResult:
     out: StartADAssessmentResult = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:

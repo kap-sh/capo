@@ -22,14 +22,3 @@ def serialize_xml(value: CompletedMultipartUpload, parent: Element, tag: str) ->
         import capo_s3.types.completed_part_list
 
         capo_s3.types.completed_part_list.serialize_xml_flat(value["parts"], el, "Part")
-
-
-def deserialize_xml(el: Element) -> CompletedMultipartUpload:
-    out: CompletedMultipartUpload = {}  # type: ignore[typeddict-item]
-    if el.find("Part") is not None:
-        import capo_s3.types.completed_part_list
-
-        out["parts"] = capo_s3.types.completed_part_list.deserialize_xml_flat(
-            el, "Part"
-        )
-    return out

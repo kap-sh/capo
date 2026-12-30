@@ -17,15 +17,6 @@ class AssetBundleImportSourceDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportSourceDescription) -> dict:
-    out: dict = {}
-    if "body" in value:
-        out["Body"] = value["body"]
-    if "s3_uri" in value:
-        out["S3Uri"] = value["s3_uri"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssetBundleImportSourceDescription:
     out: AssetBundleImportSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:

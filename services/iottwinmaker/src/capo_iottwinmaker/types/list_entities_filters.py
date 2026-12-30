@@ -18,14 +18,3 @@ def serialize_json(value: ListEntitiesFilters) -> list:
     for item in value:
         out.append(capo_iottwinmaker.types.list_entities_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ListEntitiesFilters:
-    import capo_iottwinmaker.types.list_entities_filter
-
-    out: ListEntitiesFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iottwinmaker.types.list_entities_filter.deserialize_json(item))
-    return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeletePolicyStoreInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeletePolicyStoreInput:
-    out: DeletePolicyStoreInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    return out

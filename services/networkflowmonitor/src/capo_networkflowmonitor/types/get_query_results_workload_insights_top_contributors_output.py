@@ -18,21 +18,6 @@ class GetQueryResultsWorkloadInsightsTopContributorsOutput(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryResultsWorkloadInsightsTopContributorsOutput) -> dict:
-    out: dict = {}
-    if "top_contributors" in value:
-        import capo_networkflowmonitor.types.workload_insights_top_contributors_row_list
-
-        out["topContributors"] = (
-            capo_networkflowmonitor.types.workload_insights_top_contributors_row_list.serialize_json(
-                value["top_contributors"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> GetQueryResultsWorkloadInsightsTopContributorsOutput:

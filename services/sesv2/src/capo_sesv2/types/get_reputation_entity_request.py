@@ -24,26 +24,3 @@ class GetReputationEntityRequest(TypedDict, closed=True):
 def serialize_json(value: GetReputationEntityRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetReputationEntityRequest:
-    out: GetReputationEntityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ReputationEntityReference") is not None:
-        out["reputation_entity_reference"] = data["ReputationEntityReference"]
-    else:
-        out["reputation_entity_reference"] = ""
-    if data.get("ReputationEntityType") is not None:
-        import capo_sesv2.types.reputation_entity_type
-
-        out["reputation_entity_type"] = (
-            capo_sesv2.types.reputation_entity_type.deserialize_json(
-                data["ReputationEntityType"]
-            )
-        )
-    else:
-        import typing
-
-        out["reputation_entity_type"] = typing.cast(
-            "capo_sesv2.types.reputation_entity_type.ReputationEntityType", ""
-        )
-    return out

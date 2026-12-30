@@ -30,18 +30,3 @@ def serialize_json(value: CoverageFilterCondition) -> dict:
             value["not_equals"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CoverageFilterCondition:
-    out: CoverageFilterCondition = {}  # type: ignore[typeddict-item]
-    if data.get("equals") is not None:
-        import capo_guardduty.types.equals
-
-        out["equals"] = capo_guardduty.types.equals.deserialize_json(data["equals"])
-    if data.get("notEquals") is not None:
-        import capo_guardduty.types.not_equals
-
-        out["not_equals"] = capo_guardduty.types.not_equals.deserialize_json(
-            data["notEquals"]
-        )
-    return out

@@ -52,32 +52,3 @@ def serialize_json(value: UpdateContentRequest) -> dict:
     if "upload_id" in value:
         out["uploadId"] = value["upload_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateContentRequest:
-    out: UpdateContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("contentId") is not None:
-        out["content_id"] = data["contentId"]
-    else:
-        out["content_id"] = ""
-    if data.get("revisionId") is not None:
-        out["revision_id"] = data["revisionId"]
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("overrideLinkOutUri") is not None:
-        out["override_link_out_uri"] = data["overrideLinkOutUri"]
-    if data.get("removeOverrideLinkOutUri") is not None:
-        out["remove_override_link_out_uri"] = data["removeOverrideLinkOutUri"]
-    if data.get("metadata") is not None:
-        import capo_qconnect.types.content_metadata
-
-        out["metadata"] = capo_qconnect.types.content_metadata.deserialize_json(
-            data["metadata"]
-        )
-    if data.get("uploadId") is not None:
-        out["upload_id"] = data["uploadId"]
-    return out

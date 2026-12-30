@@ -38,36 +38,6 @@ class DescribeGeofenceCollectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGeofenceCollectionResponse) -> dict:
-    out: dict = {}
-    out["CollectionName"] = value["collection_name"]
-    out["CollectionArn"] = value["collection_arn"]
-    out["Description"] = value["description"]
-    if "pricing_plan" in value:
-        out["PricingPlan"] = value["pricing_plan"]
-    if "pricing_plan_data_source" in value:
-        out["PricingPlanDataSource"] = value["pricing_plan_data_source"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "tags" in value:
-        import capo_location.types.tag_map
-
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    if "geofence_count" in value:
-        out["GeofenceCount"] = value["geofence_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeGeofenceCollectionResponse:
     out: DescribeGeofenceCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectionName") is not None:

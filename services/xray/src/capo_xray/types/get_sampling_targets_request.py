@@ -37,26 +37,3 @@ def serialize_json(value: GetSamplingTargetsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetSamplingTargetsRequest:
-    out: GetSamplingTargetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SamplingStatisticsDocuments") is not None:
-        import capo_xray.types.sampling_statistics_document_list
-
-        out["sampling_statistics_documents"] = (
-            capo_xray.types.sampling_statistics_document_list.deserialize_json(
-                data["SamplingStatisticsDocuments"]
-            )
-        )
-    else:
-        out["sampling_statistics_documents"] = []
-    if data.get("SamplingBoostStatisticsDocuments") is not None:
-        import capo_xray.types.sampling_boost_statistics_document_list
-
-        out["sampling_boost_statistics_documents"] = (
-            capo_xray.types.sampling_boost_statistics_document_list.deserialize_json(
-                data["SamplingBoostStatisticsDocuments"]
-            )
-        )
-    return out

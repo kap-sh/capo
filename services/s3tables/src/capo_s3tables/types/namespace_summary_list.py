@@ -11,15 +11,6 @@ NamespaceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamespaceSummaryList) -> list:
-    import capo_s3tables.types.namespace_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_s3tables.types.namespace_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> NamespaceSummaryList:
     import capo_s3tables.types.namespace_summary
 

@@ -33,28 +33,3 @@ def serialize_json(value: TestRoleRequest) -> dict:
         value["topics"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> TestRoleRequest:
-    out: TestRoleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Role") is not None:
-        out["role"] = data["Role"]
-    else:
-        out["role"] = ""
-    if data.get("InputBucket") is not None:
-        out["input_bucket"] = data["InputBucket"]
-    else:
-        out["input_bucket"] = ""
-    if data.get("OutputBucket") is not None:
-        out["output_bucket"] = data["OutputBucket"]
-    else:
-        out["output_bucket"] = ""
-    if data.get("Topics") is not None:
-        import capo_elastic_transcoder.types.sns_topics
-
-        out["topics"] = capo_elastic_transcoder.types.sns_topics.deserialize_json(
-            data["Topics"]
-        )
-    else:
-        out["topics"] = []
-    return out

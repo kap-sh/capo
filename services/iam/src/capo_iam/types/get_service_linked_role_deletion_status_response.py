@@ -21,25 +21,6 @@ class GetServiceLinkedRoleDeletionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetServiceLinkedRoleDeletionStatusResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.deletion_task_status_type
-
-    capo_iam.types.deletion_task_status_type.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-    if "reason" in value:
-        import capo_iam.types.deletion_task_failure_reason_type
-
-        capo_iam.types.deletion_task_failure_reason_type.serialize_query(
-            value["reason"], pairs, f"{key_prefix}Reason"
-        )
-
-
 def deserialize_query(el: Element) -> GetServiceLinkedRoleDeletionStatusResponse:
     out: GetServiceLinkedRoleDeletionStatusResponse = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

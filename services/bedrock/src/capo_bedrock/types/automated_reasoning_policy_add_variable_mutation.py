@@ -16,18 +16,6 @@ class AutomatedReasoningPolicyAddVariableMutation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAddVariableMutation) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_definition_variable
-
-    out["variable"] = (
-        capo_bedrock.types.automated_reasoning_policy_definition_variable.serialize_json(
-            value["variable"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyAddVariableMutation:
     out: AutomatedReasoningPolicyAddVariableMutation = {}  # type: ignore[typeddict-item]
     if data.get("variable") is not None:

@@ -17,13 +17,6 @@ class CreateEngagementInvitationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEngagementInvitationResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateEngagementInvitationResponse:
     out: CreateEngagementInvitationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

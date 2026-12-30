@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#InputImageFormat``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 InputImageFormat: TypeAlias = Literal[
     "png",
@@ -13,7 +13,3 @@ InputImageFormat: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: InputImageFormat) -> str:
     return value
-
-
-def deserialize_json(data: str) -> InputImageFormat:
-    return cast(InputImageFormat, data)

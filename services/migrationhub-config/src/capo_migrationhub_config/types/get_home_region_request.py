@@ -11,8 +11,3 @@ class GetHomeRegionRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: GetHomeRegionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetHomeRegionRequest:
-    out: GetHomeRegionRequest = {}  # type: ignore[typeddict-item]
-    return out

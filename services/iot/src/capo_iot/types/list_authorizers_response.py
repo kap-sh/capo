@@ -17,19 +17,6 @@ class ListAuthorizersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAuthorizersResponse) -> dict:
-    out: dict = {}
-    if "authorizers" in value:
-        import capo_iot.types.authorizers
-
-        out["authorizers"] = capo_iot.types.authorizers.serialize_json(
-            value["authorizers"]
-        )
-    if "next_marker" in value:
-        out["nextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAuthorizersResponse:
     out: ListAuthorizersResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorizers") is not None:

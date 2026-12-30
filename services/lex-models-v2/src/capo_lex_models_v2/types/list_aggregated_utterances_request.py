@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_models_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lex_models_v2.types.aggregated_utterances_filters
     import capo_lex_models_v2.types.aggregated_utterances_sort_by
@@ -78,53 +76,4 @@ def serialize_json(value: ListAggregatedUtterancesRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListAggregatedUtterancesRequest:
-    out: ListAggregatedUtterancesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("botAliasId") is not None:
-        out["bot_alias_id"] = data["botAliasId"]
-    if data.get("botVersion") is not None:
-        out["bot_version"] = data["botVersion"]
-    if data.get("localeId") is not None:
-        out["locale_id"] = data["localeId"]
-    else:
-        out["locale_id"] = ""
-    if data.get("aggregationDuration") is not None:
-        import capo_lex_models_v2.types.utterance_aggregation_duration
-
-        out["aggregation_duration"] = (
-            capo_lex_models_v2.types.utterance_aggregation_duration.deserialize_json(
-                data["aggregationDuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ListAggregatedUtterancesRequest.aggregation_duration required"
-        )
-    if data.get("sortBy") is not None:
-        import capo_lex_models_v2.types.aggregated_utterances_sort_by
-
-        out["sort_by"] = (
-            capo_lex_models_v2.types.aggregated_utterances_sort_by.deserialize_json(
-                data["sortBy"]
-            )
-        )
-    if data.get("filters") is not None:
-        import capo_lex_models_v2.types.aggregated_utterances_filters
-
-        out["filters"] = (
-            capo_lex_models_v2.types.aggregated_utterances_filters.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

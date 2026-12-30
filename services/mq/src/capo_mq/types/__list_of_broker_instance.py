@@ -9,15 +9,6 @@ __listOfBrokerInstance: TypeAlias = list["capo_mq.types.broker_instance.BrokerIn
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfBrokerInstance) -> list:
-    import capo_mq.types.broker_instance
-
-    out: list = []
-    for item in value:
-        out.append(capo_mq.types.broker_instance.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfBrokerInstance:
     import capo_mq.types.broker_instance
 

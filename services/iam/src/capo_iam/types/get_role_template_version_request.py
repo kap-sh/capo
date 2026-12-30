@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.minor_version_type
@@ -26,16 +24,3 @@ def serialize_query(
     pairs.append((f"{key_prefix}TemplateArn", str(value["template_arn"])))
     if "minor_version" in value:
         pairs.append((f"{key_prefix}MinorVersion", str(value["minor_version"])))
-
-
-def deserialize_query(el: Element) -> GetRoleTemplateVersionRequest:
-    out: GetRoleTemplateVersionRequest = {}  # type: ignore[typeddict-item]
-    child_template_arn = el.find("TemplateArn")
-    if child_template_arn is not None:
-        out["template_arn"] = str(child_template_arn.text or "")
-    else:
-        out["template_arn"] = ""
-    child_minor_version = el.find("MinorVersion")
-    if child_minor_version is not None:
-        out["minor_version"] = int(child_minor_version.text or "")
-    return out

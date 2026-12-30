@@ -22,15 +22,6 @@ class RetrieveResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveResult) -> dict:
-    out: dict = {}
-    out["associationId"] = value["association_id"]
-    out["sourceId"] = value["source_id"]
-    out["referenceType"] = value["reference_type"]
-    out["contentText"] = value["content_text"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetrieveResult:
     out: RetrieveResult = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:

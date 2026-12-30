@@ -26,29 +26,6 @@ class AssessmentFramework(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentFramework) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "metadata" in value:
-        import capo_auditmanager.types.framework_metadata
-
-        out["metadata"] = capo_auditmanager.types.framework_metadata.serialize_json(
-            value["metadata"]
-        )
-    if "control_sets" in value:
-        import capo_auditmanager.types.assessment_control_sets
-
-        out["controlSets"] = (
-            capo_auditmanager.types.assessment_control_sets.serialize_json(
-                value["control_sets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentFramework:
     out: AssessmentFramework = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

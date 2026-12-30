@@ -11,15 +11,6 @@ __listOfAvailabilityZone: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfAvailabilityZone) -> list:
-    import capo_mq.types.availability_zone
-
-    out: list = []
-    for item in value:
-        out.append(capo_mq.types.availability_zone.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfAvailabilityZone:
     import capo_mq.types.availability_zone
 

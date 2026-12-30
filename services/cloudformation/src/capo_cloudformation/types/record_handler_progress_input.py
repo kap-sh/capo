@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.client_request_token
     import capo_cloudformation.types.client_token
@@ -79,47 +77,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}ClientRequestToken", str(value["client_request_token"]))
         )
-
-
-def deserialize_query(el: Element) -> RecordHandlerProgressInput:
-    out: RecordHandlerProgressInput = {}  # type: ignore[typeddict-item]
-    child_bearer_token = el.find("BearerToken")
-    if child_bearer_token is not None:
-        out["bearer_token"] = str(child_bearer_token.text or "")
-    child_operation_status = el.find("OperationStatus")
-    if child_operation_status is not None:
-        import capo_cloudformation.types.operation_status
-
-        out["operation_status"] = (
-            capo_cloudformation.types.operation_status.deserialize_query(
-                child_operation_status
-            )
-        )
-    child_current_operation_status = el.find("CurrentOperationStatus")
-    if child_current_operation_status is not None:
-        import capo_cloudformation.types.operation_status
-
-        out["current_operation_status"] = (
-            capo_cloudformation.types.operation_status.deserialize_query(
-                child_current_operation_status
-            )
-        )
-    child_status_message = el.find("StatusMessage")
-    if child_status_message is not None:
-        out["status_message"] = str(child_status_message.text or "")
-    child_error_code = el.find("ErrorCode")
-    if child_error_code is not None:
-        import capo_cloudformation.types.handler_error_code
-
-        out["error_code"] = (
-            capo_cloudformation.types.handler_error_code.deserialize_query(
-                child_error_code
-            )
-        )
-    child_resource_model = el.find("ResourceModel")
-    if child_resource_model is not None:
-        out["resource_model"] = str(child_resource_model.text or "")
-    child_client_request_token = el.find("ClientRequestToken")
-    if child_client_request_token is not None:
-        out["client_request_token"] = str(child_client_request_token.text or "")
-    return out

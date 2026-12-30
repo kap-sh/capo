@@ -28,24 +28,3 @@ def serialize_aws_json_1_1(value: GetEventRequest) -> dict:
     out["EventId"] = value["event_id"]
     out["WebAclArn"] = value["web_acl_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetEventRequest:
-    out: GetEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("EventId") is not None:
-        out["event_id"] = data["EventId"]
-    else:
-        out["event_id"] = ""
-    if data.get("WebAclArn") is not None:
-        out["web_acl_arn"] = data["WebAclArn"]
-    else:
-        out["web_acl_arn"] = ""
-    return out

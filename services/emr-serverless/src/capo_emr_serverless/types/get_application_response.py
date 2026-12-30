@@ -16,16 +16,6 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplicationResponse) -> dict:
-    out: dict = {}
-    import capo_emr_serverless.types.application
-
-    out["application"] = capo_emr_serverless.types.application.serialize_json(
-        value["application"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("application") is not None:

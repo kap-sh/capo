@@ -26,35 +26,6 @@ class AutomatedReasoningCheckInvalidFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningCheckInvalidFinding) -> dict:
-    out: dict = {}
-    if "translation" in value:
-        import capo_bedrock.types.automated_reasoning_check_translation
-
-        out["translation"] = (
-            capo_bedrock.types.automated_reasoning_check_translation.serialize_json(
-                value["translation"]
-            )
-        )
-    if "contradicting_rules" in value:
-        import capo_bedrock.types.automated_reasoning_check_rule_list
-
-        out["contradictingRules"] = (
-            capo_bedrock.types.automated_reasoning_check_rule_list.serialize_json(
-                value["contradicting_rules"]
-            )
-        )
-    if "logic_warning" in value:
-        import capo_bedrock.types.automated_reasoning_check_logic_warning
-
-        out["logicWarning"] = (
-            capo_bedrock.types.automated_reasoning_check_logic_warning.serialize_json(
-                value["logic_warning"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningCheckInvalidFinding:
     out: AutomatedReasoningCheckInvalidFinding = {}  # type: ignore[typeddict-item]
     if data.get("translation") is not None:

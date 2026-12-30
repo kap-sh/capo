@@ -18,16 +18,3 @@ def serialize_aws_json_1_1(value: DeleteFileEntries) -> list:
     for item in value:
         out.append(capo_codecommit.types.delete_file_entry.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> DeleteFileEntries:
-    import capo_codecommit.types.delete_file_entry
-
-    out: DeleteFileEntries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_codecommit.types.delete_file_entry.deserialize_aws_json_1_1(item)
-        )
-    return out

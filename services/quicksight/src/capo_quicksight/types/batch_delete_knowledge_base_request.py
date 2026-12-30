@@ -27,22 +27,3 @@ def serialize_json(value: BatchDeleteKnowledgeBaseRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteKnowledgeBaseRequest:
-    out: BatchDeleteKnowledgeBaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("KnowledgeBaseIds") is not None:
-        import capo_quicksight.types.batch_delete_knowledge_base_request_knowledge_base_ids_list
-
-        out["knowledge_base_ids"] = (
-            capo_quicksight.types.batch_delete_knowledge_base_request_knowledge_base_ids_list.deserialize_json(
-                data["KnowledgeBaseIds"]
-            )
-        )
-    else:
-        out["knowledge_base_ids"] = []
-    return out

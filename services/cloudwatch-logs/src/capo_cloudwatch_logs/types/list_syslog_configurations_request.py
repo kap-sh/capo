@@ -40,16 +40,3 @@ def serialize_aws_json_1_1(value: ListSyslogConfigurationsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSyslogConfigurationsRequest:
-    out: ListSyslogConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupIdentifier") is not None:
-        out["log_group_identifier"] = data["logGroupIdentifier"]
-    if data.get("vpcEndpointId") is not None:
-        out["vpc_endpoint_id"] = data["vpcEndpointId"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

@@ -30,26 +30,3 @@ def serialize_aws_json_1_1(value: UpdateIPSetRequest) -> dict:
         value["updates"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateIPSetRequest:
-    out: UpdateIPSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IPSetId") is not None:
-        out["ip_set_id"] = data["IPSetId"]
-    else:
-        out["ip_set_id"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    if data.get("Updates") is not None:
-        import capo_waf_regional.types.ip_set_updates
-
-        out["updates"] = (
-            capo_waf_regional.types.ip_set_updates.deserialize_aws_json_1_1(
-                data["Updates"]
-            )
-        )
-    else:
-        out["updates"] = []
-    return out

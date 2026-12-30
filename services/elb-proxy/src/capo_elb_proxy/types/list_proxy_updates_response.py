@@ -17,18 +17,6 @@ class ListProxyUpdatesResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProxyUpdatesResponse) -> dict:
-    out: dict = {}
-    import capo_elb_proxy.types.proxy_update_summary_list
-
-    out["items"] = capo_elb_proxy.types.proxy_update_summary_list.serialize_cbor(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListProxyUpdatesResponse:
     out: ListProxyUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

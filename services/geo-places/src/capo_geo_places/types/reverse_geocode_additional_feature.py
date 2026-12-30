@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geoplaces#ReverseGeocodeAdditionalFeature``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ReverseGeocodeAdditionalFeature: TypeAlias = Literal[
     "TimeZone",
@@ -12,7 +12,3 @@ ReverseGeocodeAdditionalFeature: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ReverseGeocodeAdditionalFeature) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ReverseGeocodeAdditionalFeature:
-    return cast(ReverseGeocodeAdditionalFeature, data)

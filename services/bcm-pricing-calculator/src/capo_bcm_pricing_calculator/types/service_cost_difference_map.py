@@ -11,19 +11,6 @@ ServiceCostDifferenceMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: ServiceCostDifferenceMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_bcm_pricing_calculator.types.cost_difference
-
-        out[key] = (
-            capo_bcm_pricing_calculator.types.cost_difference.serialize_aws_json_1_0(
-                value
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceCostDifferenceMap:
     out: ServiceCostDifferenceMap = {}
     for key, value in data.items():

@@ -17,17 +17,6 @@ class BusinessSupportServiceSpend(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessSupportServiceSpend) -> dict:
-    out: dict = {}
-    out["contributingService"] = value["contributing_service"]
-    out["itemType"] = value["item_type"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["chargeAmount"] = value["charge_amount"]
-    out["currency"] = value["currency"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BusinessSupportServiceSpend:
     out: BusinessSupportServiceSpend = {}  # type: ignore[typeddict-item]
     if data.get("contributingService") is not None:

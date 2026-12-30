@@ -46,47 +46,6 @@ class InfrastructureConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfrastructureConfigurationSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "date_created" in value:
-        out["dateCreated"] = value["date_created"]
-    if "date_updated" in value:
-        out["dateUpdated"] = value["date_updated"]
-    if "resource_tags" in value:
-        import capo_imagebuilder.types.resource_tag_map
-
-        out["resourceTags"] = capo_imagebuilder.types.resource_tag_map.serialize_json(
-            value["resource_tags"]
-        )
-    if "tags" in value:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
-    if "instance_types" in value:
-        import capo_imagebuilder.types.instance_type_list
-
-        out["instanceTypes"] = (
-            capo_imagebuilder.types.instance_type_list.serialize_json(
-                value["instance_types"]
-            )
-        )
-    if "instance_profile_name" in value:
-        out["instanceProfileName"] = value["instance_profile_name"]
-    if "placement" in value:
-        import capo_imagebuilder.types.placement
-
-        out["placement"] = capo_imagebuilder.types.placement.serialize_json(
-            value["placement"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InfrastructureConfigurationSummary:
     out: InfrastructureConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

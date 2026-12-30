@@ -14,18 +14,6 @@ class AutomatedReasoningPolicyStatementLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyStatementLocation) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_line_number_list
-
-    out["lines"] = (
-        capo_bedrock.types.automated_reasoning_policy_line_number_list.serialize_json(
-            value["lines"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyStatementLocation:
     out: AutomatedReasoningPolicyStatementLocation = {}  # type: ignore[typeddict-item]
     if data.get("lines") is not None:

@@ -18,21 +18,6 @@ class AwsEksMetadataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEksMetadataDetails) -> dict:
-    out: dict = {}
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "workload_info_list" in value:
-        import capo_inspector2.types.aws_eks_workload_info_list
-
-        out["workloadInfoList"] = (
-            capo_inspector2.types.aws_eks_workload_info_list.serialize_json(
-                value["workload_info_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AwsEksMetadataDetails:
     out: AwsEksMetadataDetails = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:

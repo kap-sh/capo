@@ -23,29 +23,6 @@ class WindowsAuditLogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WindowsAuditLogConfiguration) -> dict:
-    out: dict = {}
-    if "file_access_audit_log_level" in value:
-        import capo_fsx.types.windows_access_audit_log_level
-
-        out["FileAccessAuditLogLevel"] = (
-            capo_fsx.types.windows_access_audit_log_level.serialize_aws_json_1_1(
-                value["file_access_audit_log_level"]
-            )
-        )
-    if "file_share_access_audit_log_level" in value:
-        import capo_fsx.types.windows_access_audit_log_level
-
-        out["FileShareAccessAuditLogLevel"] = (
-            capo_fsx.types.windows_access_audit_log_level.serialize_aws_json_1_1(
-                value["file_share_access_audit_log_level"]
-            )
-        )
-    if "audit_log_destination" in value:
-        out["AuditLogDestination"] = value["audit_log_destination"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WindowsAuditLogConfiguration:
     out: WindowsAuditLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FileAccessAuditLogLevel") is not None:

@@ -19,20 +19,6 @@ class ReceiptRuleSetMetadata(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReceiptRuleSetMetadata, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "created_timestamp" in value:
-        import capo_ses.types.timestamp
-
-        capo_ses.types.timestamp.serialize_query(
-            value["created_timestamp"], pairs, f"{key_prefix}CreatedTimestamp"
-        )
-
-
 def deserialize_query(el: Element) -> ReceiptRuleSetMetadata:
     out: ReceiptRuleSetMetadata = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

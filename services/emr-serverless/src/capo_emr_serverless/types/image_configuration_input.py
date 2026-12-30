@@ -25,14 +25,3 @@ def serialize_json(value: ImageConfigurationInput) -> dict:
             "application_level_digest_resolution"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> ImageConfigurationInput:
-    out: ImageConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("imageUri") is not None:
-        out["image_uri"] = data["imageUri"]
-    if data.get("applicationLevelDigestResolution") is not None:
-        out["application_level_digest_resolution"] = data[
-            "applicationLevelDigestResolution"
-        ]
-    return out

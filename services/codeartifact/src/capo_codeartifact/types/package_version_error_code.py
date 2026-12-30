@@ -13,9 +13,5 @@ PackageVersionErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PackageVersionErrorCode:
     return cast(PackageVersionErrorCode, data)

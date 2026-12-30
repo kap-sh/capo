@@ -11,17 +11,6 @@ CodeReviewSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeReviewSummaries) -> list:
-    import capo_codeguru_reviewer.types.code_review_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codeguru_reviewer.types.code_review_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CodeReviewSummaries:
     import capo_codeguru_reviewer.types.code_review_summary
 

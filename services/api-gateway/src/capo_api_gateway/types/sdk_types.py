@@ -14,17 +14,6 @@ class SdkTypes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SdkTypes) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_api_gateway.types.list_of_sdk_type
-
-        out["item"] = capo_api_gateway.types.list_of_sdk_type.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SdkTypes:
     out: SdkTypes = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:

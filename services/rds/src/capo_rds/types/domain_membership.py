@@ -29,30 +29,6 @@ class DomainMembership(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DomainMembership, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "domain" in value:
-        pairs.append((f"{key_prefix}Domain", str(value["domain"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "fqdn" in value:
-        pairs.append((f"{key_prefix}FQDN", str(value["fqdn"])))
-    if "iam_role_name" in value:
-        pairs.append((f"{key_prefix}IAMRoleName", str(value["iam_role_name"])))
-    if "ou" in value:
-        pairs.append((f"{key_prefix}OU", str(value["ou"])))
-    if "auth_secret_arn" in value:
-        pairs.append((f"{key_prefix}AuthSecretArn", str(value["auth_secret_arn"])))
-    if "dns_ips" in value:
-        import capo_rds.types.string_list
-
-        capo_rds.types.string_list.serialize_query(
-            value["dns_ips"], pairs, f"{key_prefix}DnsIps"
-        )
-
-
 def deserialize_query(el: Element) -> DomainMembership:
     out: DomainMembership = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")

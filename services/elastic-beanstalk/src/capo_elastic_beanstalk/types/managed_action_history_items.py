@@ -13,20 +13,6 @@ ManagedActionHistoryItems: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ManagedActionHistoryItems, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.managed_action_history_item
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.managed_action_history_item.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ManagedActionHistoryItems:
     import capo_elastic_beanstalk.types.managed_action_history_item
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> ManagedActionHistoryItems:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: ManagedActionHistoryItems, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.managed_action_history_item
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.managed_action_history_item.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ManagedActionHistoryItems:

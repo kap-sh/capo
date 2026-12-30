@@ -29,20 +29,3 @@ def serialize_json(value: MigrationOutputConfiguration) -> dict:
             value["prefixes"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> MigrationOutputConfiguration:
-    out: MigrationOutputConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("bucket") is not None:
-        out["bucket"] = data["bucket"]
-    else:
-        out["bucket"] = ""
-    if data.get("prefixes") is not None:
-        import capo_s3tables.types.migration_report_prefixes
-
-        out["prefixes"] = (
-            capo_s3tables.types.migration_report_prefixes.deserialize_json(
-                data["prefixes"]
-            )
-        )
-    return out

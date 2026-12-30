@@ -25,29 +25,6 @@ class GetBackendStorageResourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackendStorageResourceConfig) -> dict:
-    out: dict = {}
-    if "bucket_name" in value:
-        out["bucketName"] = value["bucket_name"]
-    if "imported" in value:
-        out["imported"] = value["imported"]
-    if "permissions" in value:
-        import capo_amplifybackend.types.backend_storage_permissions
-
-        out["permissions"] = (
-            capo_amplifybackend.types.backend_storage_permissions.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "service_name" in value:
-        import capo_amplifybackend.types.service_name
-
-        out["serviceName"] = capo_amplifybackend.types.service_name.serialize_json(
-            value["service_name"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetBackendStorageResourceConfig:
     out: GetBackendStorageResourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:

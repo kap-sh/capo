@@ -24,23 +24,6 @@ class CreateRoleAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRoleAssociationResponse) -> dict:
-    out: dict = {}
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "role_type" in value:
-        out["roleType"] = value["role_type"]
-    if "principal" in value:
-        import capo_redshift_serverless.types.principal_output
-
-        out["principal"] = (
-            capo_redshift_serverless.types.principal_output.serialize_aws_json_1_1(
-                value["principal"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateRoleAssociationResponse:
     out: CreateRoleAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:

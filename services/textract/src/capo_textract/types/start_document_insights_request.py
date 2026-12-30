@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_textract.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_textract.types.blueprint_items
     import capo_textract.types.encryption_configuration
@@ -85,65 +83,6 @@ def serialize_aws_json_1_1(value: StartDocumentInsightsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartDocumentInsightsRequest:
-    out: StartDocumentInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputConfiguration") is not None:
-        import capo_textract.types.input_configuration
-
-        out["input_configuration"] = (
-            capo_textract.types.input_configuration.deserialize_aws_json_1_1(
-                data["InputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartDocumentInsightsRequest.input_configuration required"
-        )
-    if data.get("OutputConfiguration") is not None:
-        import capo_textract.types.output_configuration
-
-        out["output_configuration"] = (
-            capo_textract.types.output_configuration.deserialize_aws_json_1_1(
-                data["OutputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartDocumentInsightsRequest.output_configuration required"
-        )
-    if data.get("ProjectArn") is not None:
-        out["project_arn"] = data["ProjectArn"]
-    if data.get("Blueprints") is not None:
-        import capo_textract.types.blueprint_items
-
-        out["blueprints"] = (
-            capo_textract.types.blueprint_items.deserialize_aws_json_1_1(
-                data["Blueprints"]
-            )
-        )
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_textract.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_aws_json_1_1(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("NotificationConfiguration") is not None:
-        import capo_textract.types.notification_configuration
-
-        out["notification_configuration"] = (
-            capo_textract.types.notification_configuration.deserialize_aws_json_1_1(
-                data["NotificationConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_textract.types.tag_map
-
-        out["tags"] = capo_textract.types.tag_map.deserialize_aws_json_1_1(data["Tags"])
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StartDocumentInsightsRequest) -> dict:
     out: dict = {}
@@ -187,61 +126,4 @@ def serialize_cbor(value: StartDocumentInsightsRequest) -> dict:
         import capo_textract.types.tag_map
 
         out["Tags"] = capo_textract.types.tag_map.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartDocumentInsightsRequest:
-    out: StartDocumentInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputConfiguration") is not None:
-        import capo_textract.types.input_configuration
-
-        out["input_configuration"] = (
-            capo_textract.types.input_configuration.deserialize_cbor(
-                data["InputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartDocumentInsightsRequest.input_configuration required"
-        )
-    if data.get("OutputConfiguration") is not None:
-        import capo_textract.types.output_configuration
-
-        out["output_configuration"] = (
-            capo_textract.types.output_configuration.deserialize_cbor(
-                data["OutputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartDocumentInsightsRequest.output_configuration required"
-        )
-    if data.get("ProjectArn") is not None:
-        out["project_arn"] = data["ProjectArn"]
-    if data.get("Blueprints") is not None:
-        import capo_textract.types.blueprint_items
-
-        out["blueprints"] = capo_textract.types.blueprint_items.deserialize_cbor(
-            data["Blueprints"]
-        )
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_textract.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_cbor(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("NotificationConfiguration") is not None:
-        import capo_textract.types.notification_configuration
-
-        out["notification_configuration"] = (
-            capo_textract.types.notification_configuration.deserialize_cbor(
-                data["NotificationConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_textract.types.tag_map
-
-        out["tags"] = capo_textract.types.tag_map.deserialize_cbor(data["Tags"])
     return out

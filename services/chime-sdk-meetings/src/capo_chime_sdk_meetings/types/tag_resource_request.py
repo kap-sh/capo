@@ -26,20 +26,3 @@ def serialize_json(value: TagResourceRequest) -> dict:
 
     out["Tags"] = capo_chime_sdk_meetings.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_meetings.types.tag_list
-
-        out["tags"] = capo_chime_sdk_meetings.types.tag_list.deserialize_json(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = []
-    return out

@@ -11,8 +11,3 @@ class AutoToolChoice(TypedDict, closed=True):
 def serialize_json(value: AutoToolChoice) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> AutoToolChoice:
-    out: AutoToolChoice = {}  # type: ignore[typeddict-item]
-    return out

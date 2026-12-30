@@ -21,18 +21,6 @@ class DescribeDBLogFilesDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDBLogFilesDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "log_file_name" in value:
-        pairs.append((f"{key_prefix}LogFileName", str(value["log_file_name"])))
-    if "last_written" in value:
-        pairs.append((f"{key_prefix}LastWritten", str(value["last_written"])))
-    if "size" in value:
-        pairs.append((f"{key_prefix}Size", str(value["size"])))
-
-
 def deserialize_query(el: Element) -> DescribeDBLogFilesDetails:
     out: DescribeDBLogFilesDetails = {}  # type: ignore[typeddict-item]
     child_log_file_name = el.find("LogFileName")

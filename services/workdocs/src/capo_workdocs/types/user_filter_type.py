@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workdocs#UserFilterType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UserFilterType: TypeAlias = Literal[
     "ALL",
@@ -11,7 +11,3 @@ UserFilterType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UserFilterType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UserFilterType:
-    return cast(UserFilterType, data)

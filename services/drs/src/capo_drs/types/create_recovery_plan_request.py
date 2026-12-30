@@ -39,23 +39,6 @@ def serialize_json(value: CreateRecoveryPlanRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRecoveryPlanRequest:
-    out: CreateRecoveryPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateRecoveryPlanRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

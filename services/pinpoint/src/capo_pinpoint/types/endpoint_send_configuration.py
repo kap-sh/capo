@@ -49,28 +49,3 @@ def serialize_json(value: EndpointSendConfiguration) -> dict:
     if "title_override" in value:
         out["TitleOverride"] = value["title_override"]
     return out
-
-
-def deserialize_json(data: dict) -> EndpointSendConfiguration:
-    out: EndpointSendConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("BodyOverride") is not None:
-        out["body_override"] = data["BodyOverride"]
-    if data.get("Context") is not None:
-        import capo_pinpoint.types.map_of__string
-
-        out["context"] = capo_pinpoint.types.map_of__string.deserialize_json(
-            data["Context"]
-        )
-    if data.get("RawContent") is not None:
-        out["raw_content"] = data["RawContent"]
-    if data.get("Substitutions") is not None:
-        import capo_pinpoint.types.map_of_list_of__string
-
-        out["substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.deserialize_json(
-                data["Substitutions"]
-            )
-        )
-    if data.get("TitleOverride") is not None:
-        out["title_override"] = data["TitleOverride"]
-    return out

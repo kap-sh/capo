@@ -22,18 +22,3 @@ def serialize_json(value: MemberAccountEc2DeepInspectionStatusList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> MemberAccountEc2DeepInspectionStatusList:
-    import capo_inspector2.types.member_account_ec2_deep_inspection_status
-
-    out: MemberAccountEc2DeepInspectionStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_inspector2.types.member_account_ec2_deep_inspection_status.deserialize_json(
-                item
-            )
-        )
-    return out

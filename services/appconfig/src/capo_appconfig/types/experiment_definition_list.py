@@ -11,17 +11,6 @@ ExperimentDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentDefinitionList) -> list:
-    import capo_appconfig.types.experiment_definition_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_appconfig.types.experiment_definition_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ExperimentDefinitionList:
     import capo_appconfig.types.experiment_definition_summary
 

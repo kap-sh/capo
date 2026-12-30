@@ -28,31 +28,6 @@ class PutCodeBindingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutCodeBindingResponse) -> dict:
-    out: dict = {}
-    if "creation_date" in value:
-        import capo_schemas.types.__timestamp_iso8601
-
-        out["CreationDate"] = capo_schemas.types.__timestamp_iso8601.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified" in value:
-        import capo_schemas.types.__timestamp_iso8601
-
-        out["LastModified"] = capo_schemas.types.__timestamp_iso8601.serialize_json(
-            value["last_modified"]
-        )
-    if "schema_version" in value:
-        out["SchemaVersion"] = value["schema_version"]
-    if "status" in value:
-        import capo_schemas.types.code_generation_status
-
-        out["Status"] = capo_schemas.types.code_generation_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutCodeBindingResponse:
     out: PutCodeBindingResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationDate") is not None:

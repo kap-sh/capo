@@ -59,32 +59,3 @@ def serialize_json(value: CreateDeviceProfileRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateDeviceProfileRequest:
-    out: CreateDeviceProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("LoRaWAN") is not None:
-        import capo_iot_wireless.types.lo_ra_wan_device_profile
-
-        out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_device_profile.deserialize_json(
-                data["LoRaWAN"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_iot_wireless.types.tag_list
-
-        out["tags"] = capo_iot_wireless.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Sidewalk") is not None:
-        import capo_iot_wireless.types.sidewalk_create_device_profile
-
-        out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_create_device_profile.deserialize_json(
-                data["Sidewalk"]
-            )
-        )
-    return out

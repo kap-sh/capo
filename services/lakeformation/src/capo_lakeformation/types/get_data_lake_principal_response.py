@@ -14,13 +14,6 @@ class GetDataLakePrincipalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataLakePrincipalResponse) -> dict:
-    out: dict = {}
-    if "identity" in value:
-        out["Identity"] = value["identity"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataLakePrincipalResponse:
     out: GetDataLakePrincipalResponse = {}  # type: ignore[typeddict-item]
     if data.get("Identity") is not None:

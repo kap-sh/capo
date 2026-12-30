@@ -31,22 +31,6 @@ class GetApplicationVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplicationVersionResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["applicationVersion"] = value["application_version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["definitionContent"] = value["definition_content"]
-    out["status"] = value["status"]
-    import capo_m2.types.timestamp
-
-    out["creationTime"] = capo_m2.types.timestamp.serialize_json(value["creation_time"])
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetApplicationVersionResponse:
     out: GetApplicationVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

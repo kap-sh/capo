@@ -18,16 +18,3 @@ def serialize_json(value: WorkflowSortCriteriaList) -> list:
     for item in value:
         out.append(capo_codecatalyst.types.workflow_sort_criteria.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> WorkflowSortCriteriaList:
-    import capo_codecatalyst.types.workflow_sort_criteria
-
-    out: WorkflowSortCriteriaList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_codecatalyst.types.workflow_sort_criteria.deserialize_json(item)
-        )
-    return out

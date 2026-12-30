@@ -10,9 +10,5 @@ InstanceSnapshotState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceSnapshotState) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> InstanceSnapshotState:
     return cast(InstanceSnapshotState, data)

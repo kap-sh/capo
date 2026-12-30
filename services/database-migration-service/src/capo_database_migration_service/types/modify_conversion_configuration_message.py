@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: ModifyConversionConfigurationMessage) -> dict:
     out["MigrationProjectIdentifier"] = value["migration_project_identifier"]
     out["ConversionConfiguration"] = value["conversion_configuration"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModifyConversionConfigurationMessage:
-    out: ModifyConversionConfigurationMessage = {}  # type: ignore[typeddict-item]
-    if data.get("MigrationProjectIdentifier") is not None:
-        out["migration_project_identifier"] = data["MigrationProjectIdentifier"]
-    else:
-        out["migration_project_identifier"] = ""
-    if data.get("ConversionConfiguration") is not None:
-        out["conversion_configuration"] = data["ConversionConfiguration"]
-    else:
-        out["conversion_configuration"] = ""
-    return out

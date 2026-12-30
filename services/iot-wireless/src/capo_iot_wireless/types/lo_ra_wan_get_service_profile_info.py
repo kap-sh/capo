@@ -92,47 +92,6 @@ class LoRaWANGetServiceProfileInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANGetServiceProfileInfo) -> dict:
-    out: dict = {}
-    if "ul_rate" in value:
-        out["UlRate"] = value["ul_rate"]
-    if "ul_bucket_size" in value:
-        out["UlBucketSize"] = value["ul_bucket_size"]
-    if "ul_rate_policy" in value:
-        out["UlRatePolicy"] = value["ul_rate_policy"]
-    if "dl_rate" in value:
-        out["DlRate"] = value["dl_rate"]
-    if "dl_bucket_size" in value:
-        out["DlBucketSize"] = value["dl_bucket_size"]
-    if "dl_rate_policy" in value:
-        out["DlRatePolicy"] = value["dl_rate_policy"]
-    out["AddGwMetadata"] = value.get("add_gw_metadata", False)
-    if "dev_status_req_freq" in value:
-        out["DevStatusReqFreq"] = value["dev_status_req_freq"]
-    out["ReportDevStatusBattery"] = value.get("report_dev_status_battery", False)
-    out["ReportDevStatusMargin"] = value.get("report_dev_status_margin", False)
-    out["DrMin"] = value.get("dr_min", 0)
-    out["DrMax"] = value.get("dr_max", 0)
-    if "channel_mask" in value:
-        out["ChannelMask"] = value["channel_mask"]
-    out["PrAllowed"] = value.get("pr_allowed", False)
-    out["HrAllowed"] = value.get("hr_allowed", False)
-    out["RaAllowed"] = value.get("ra_allowed", False)
-    out["NwkGeoLoc"] = value.get("nwk_geo_loc", False)
-    out["TargetPer"] = value.get("target_per", 0)
-    if "min_gw_diversity" in value:
-        out["MinGwDiversity"] = value["min_gw_diversity"]
-    if "tx_power_index_min" in value:
-        out["TxPowerIndexMin"] = value["tx_power_index_min"]
-    if "tx_power_index_max" in value:
-        out["TxPowerIndexMax"] = value["tx_power_index_max"]
-    if "nb_trans_min" in value:
-        out["NbTransMin"] = value["nb_trans_min"]
-    if "nb_trans_max" in value:
-        out["NbTransMax"] = value["nb_trans_max"]
-    return out
-
-
 def deserialize_json(data: dict) -> LoRaWANGetServiceProfileInfo:
     out: LoRaWANGetServiceProfileInfo = {}  # type: ignore[typeddict-item]
     if data.get("UlRate") is not None:

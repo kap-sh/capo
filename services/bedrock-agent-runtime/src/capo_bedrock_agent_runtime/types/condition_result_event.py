@@ -22,24 +22,6 @@ class ConditionResultEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionResultEvent) -> dict:
-    out: dict = {}
-    out["nodeName"] = value["node_name"]
-    import capo_bedrock_agent_runtime.types.date_timestamp
-
-    out["timestamp"] = capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
-        value["timestamp"]
-    )
-    import capo_bedrock_agent_runtime.types.satisfied_conditions
-
-    out["satisfiedConditions"] = (
-        capo_bedrock_agent_runtime.types.satisfied_conditions.serialize_json(
-            value["satisfied_conditions"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConditionResultEvent:
     out: ConditionResultEvent = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:

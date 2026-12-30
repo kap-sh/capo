@@ -11,17 +11,6 @@ DataReplicationInfoReplicatedDisks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataReplicationInfoReplicatedDisks) -> list:
-    import capo_mgn.types.data_replication_info_replicated_disk
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mgn.types.data_replication_info_replicated_disk.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DataReplicationInfoReplicatedDisks:
     import capo_mgn.types.data_replication_info_replicated_disk
 

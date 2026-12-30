@@ -9,15 +9,6 @@ StreamKeyList: TypeAlias = list["capo_ivs.types.stream_key_summary.StreamKeySumm
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamKeyList) -> list:
-    import capo_ivs.types.stream_key_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_ivs.types.stream_key_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> StreamKeyList:
     import capo_ivs.types.stream_key_summary
 

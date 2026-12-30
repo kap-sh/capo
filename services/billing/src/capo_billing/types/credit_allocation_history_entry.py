@@ -31,23 +31,6 @@ class CreditAllocationHistoryEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreditAllocationHistoryEntry) -> dict:
-    out: dict = {}
-    out["creditId"] = value["credit_id"]
-    import capo_billing.types.amount
-
-    out["creditAmount"] = capo_billing.types.amount.serialize_aws_json_1_0(
-        value["credit_amount"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["accountId"] = value["account_id"]
-    out["appliedServiceName"] = value["applied_service_name"]
-    out["billingMonth"] = value["billing_month"]
-    out["isEstimatedBill"] = value["is_estimated_bill"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreditAllocationHistoryEntry:
     out: CreditAllocationHistoryEntry = {}  # type: ignore[typeddict-item]
     if data.get("creditId") is not None:

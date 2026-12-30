@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_observabilityadmin.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_observabilityadmin.types.centralization_rule
     import capo_observabilityadmin.types.rule_identifier
@@ -27,25 +25,4 @@ def serialize_json(value: UpdateCentralizationRuleForOrganizationInput) -> dict:
     out["Rule"] = capo_observabilityadmin.types.centralization_rule.serialize_json(
         value["rule"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateCentralizationRuleForOrganizationInput:
-    out: UpdateCentralizationRuleForOrganizationInput = {}  # type: ignore[typeddict-item]
-    if data.get("RuleIdentifier") is not None:
-        out["rule_identifier"] = data["RuleIdentifier"]
-    else:
-        out["rule_identifier"] = ""
-    if data.get("Rule") is not None:
-        import capo_observabilityadmin.types.centralization_rule
-
-        out["rule"] = (
-            capo_observabilityadmin.types.centralization_rule.deserialize_json(
-                data["Rule"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateCentralizationRuleForOrganizationInput.rule required"
-        )
     return out

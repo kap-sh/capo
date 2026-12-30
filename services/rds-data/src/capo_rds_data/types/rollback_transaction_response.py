@@ -16,13 +16,6 @@ class RollbackTransactionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RollbackTransactionResponse) -> dict:
-    out: dict = {}
-    if "transaction_status" in value:
-        out["transactionStatus"] = value["transaction_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> RollbackTransactionResponse:
     out: RollbackTransactionResponse = {}  # type: ignore[typeddict-item]
     if data.get("transactionStatus") is not None:

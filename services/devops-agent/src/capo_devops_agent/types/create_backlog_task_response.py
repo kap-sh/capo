@@ -16,14 +16,6 @@ class CreateBacklogTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBacklogTaskResponse) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.task
-
-    out["task"] = capo_devops_agent.types.task.serialize_json(value["task"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBacklogTaskResponse:
     out: CreateBacklogTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("task") is not None:

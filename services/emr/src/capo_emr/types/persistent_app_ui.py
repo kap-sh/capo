@@ -38,43 +38,6 @@ class PersistentAppUI(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PersistentAppUI) -> dict:
-    out: dict = {}
-    if "persistent_app_ui_id" in value:
-        out["PersistentAppUIId"] = value["persistent_app_ui_id"]
-    if "persistent_app_ui_type_list" in value:
-        import capo_emr.types.persistent_app_ui_type_list
-
-        out["PersistentAppUITypeList"] = (
-            capo_emr.types.persistent_app_ui_type_list.serialize_aws_json_1_1(
-                value["persistent_app_ui_type_list"]
-            )
-        )
-    if "persistent_app_ui_status" in value:
-        out["PersistentAppUIStatus"] = value["persistent_app_ui_status"]
-    if "author_id" in value:
-        out["AuthorId"] = value["author_id"]
-    if "creation_time" in value:
-        import capo_emr.types.date
-
-        out["CreationTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_emr.types.date
-
-        out["LastModifiedTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "last_state_change_reason" in value:
-        out["LastStateChangeReason"] = value["last_state_change_reason"]
-    if "tags" in value:
-        import capo_emr.types.tag_list
-
-        out["Tags"] = capo_emr.types.tag_list.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PersistentAppUI:
     out: PersistentAppUI = {}  # type: ignore[typeddict-item]
     if data.get("PersistentAppUIId") is not None:

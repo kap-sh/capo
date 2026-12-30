@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DescribeAlgorithmInput) -> dict:
     if "algorithm_name" in value:
         out["AlgorithmName"] = value["algorithm_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmInput:
-    out: DescribeAlgorithmInput = {}  # type: ignore[typeddict-item]
-    if data.get("AlgorithmName") is not None:
-        out["algorithm_name"] = data["AlgorithmName"]
-    return out

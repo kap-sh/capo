@@ -56,33 +56,6 @@ def serialize_aws_json_1_1(value: UpdateVocabularyFilterRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateVocabularyFilterRequest:
-    out: UpdateVocabularyFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VocabularyFilterName") is not None:
-        out["vocabulary_filter_name"] = data["VocabularyFilterName"]
-    else:
-        out["vocabulary_filter_name"] = ""
-    if data.get("Words") is not None:
-        import capo_transcribe.types.words
-
-        out["words"] = capo_transcribe.types.words.deserialize_aws_json_1_1(
-            data["Words"]
-        )
-    if data.get("VocabularyFilterFileUri") is not None:
-        out["vocabulary_filter_file_uri"] = data["VocabularyFilterFileUri"]
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_transcribe.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_aws_json_1_1(
-                data["EncryptionConfiguration"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateVocabularyFilterRequest) -> dict:
     out: dict = {}
@@ -101,31 +74,6 @@ def serialize_cbor(value: UpdateVocabularyFilterRequest) -> dict:
         out["EncryptionConfiguration"] = (
             capo_transcribe.types.encryption_configuration.serialize_cbor(
                 value["encryption_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateVocabularyFilterRequest:
-    out: UpdateVocabularyFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VocabularyFilterName") is not None:
-        out["vocabulary_filter_name"] = data["VocabularyFilterName"]
-    else:
-        out["vocabulary_filter_name"] = ""
-    if data.get("Words") is not None:
-        import capo_transcribe.types.words
-
-        out["words"] = capo_transcribe.types.words.deserialize_cbor(data["Words"])
-    if data.get("VocabularyFilterFileUri") is not None:
-        out["vocabulary_filter_file_uri"] = data["VocabularyFilterFileUri"]
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_transcribe.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_cbor(
-                data["EncryptionConfiguration"]
             )
         )
     return out

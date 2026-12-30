@@ -17,15 +17,6 @@ class AttachVolumeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachVolumeOutput) -> dict:
-    out: dict = {}
-    if "volume_arn" in value:
-        out["VolumeARN"] = value["volume_arn"]
-    if "target_arn" in value:
-        out["TargetARN"] = value["target_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AttachVolumeOutput:
     out: AttachVolumeOutput = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:

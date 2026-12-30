@@ -21,24 +21,6 @@ class ResourcePendingMaintenanceActions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ResourcePendingMaintenanceActions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}ResourceIdentifier", str(value["resource_identifier"]))
-        )
-    if "pending_maintenance_action_details" in value:
-        import capo_neptune.types.pending_maintenance_action_details
-
-        capo_neptune.types.pending_maintenance_action_details.serialize_query(
-            value["pending_maintenance_action_details"],
-            pairs,
-            f"{key_prefix}PendingMaintenanceActionDetails",
-        )
-
-
 def deserialize_query(el: Element) -> ResourcePendingMaintenanceActions:
     out: ResourcePendingMaintenanceActions = {}  # type: ignore[typeddict-item]
     child_resource_identifier = el.find("ResourceIdentifier")

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean
     import capo_rds.types.boolean_optional
@@ -89,46 +87,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}IncludeAll", "true" if value["include_all"] else "false")
         )
-
-
-def deserialize_query(el: Element) -> DescribeDBEngineVersionsMessage:
-    out: DescribeDBEngineVersionsMessage = {}  # type: ignore[typeddict-item]
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_engine_version = el.find("EngineVersion")
-    if child_engine_version is not None:
-        out["engine_version"] = str(child_engine_version.text or "")
-    child_db_parameter_group_family = el.find("DBParameterGroupFamily")
-    if child_db_parameter_group_family is not None:
-        out["db_parameter_group_family"] = str(
-            child_db_parameter_group_family.text or ""
-        )
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_default_only = el.find("DefaultOnly")
-    if child_default_only is not None:
-        out["default_only"] = (child_default_only.text or "").lower() == "true"
-    child_list_supported_character_sets = el.find("ListSupportedCharacterSets")
-    if child_list_supported_character_sets is not None:
-        out["list_supported_character_sets"] = (
-            child_list_supported_character_sets.text or ""
-        ).lower() == "true"
-    child_list_supported_timezones = el.find("ListSupportedTimezones")
-    if child_list_supported_timezones is not None:
-        out["list_supported_timezones"] = (
-            child_list_supported_timezones.text or ""
-        ).lower() == "true"
-    child_include_all = el.find("IncludeAll")
-    if child_include_all is not None:
-        out["include_all"] = (child_include_all.text or "").lower() == "true"
-    return out

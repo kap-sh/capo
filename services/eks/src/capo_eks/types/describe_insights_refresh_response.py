@@ -22,27 +22,6 @@ class DescribeInsightsRefreshResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInsightsRefreshResponse) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "status" in value:
-        import capo_eks.types.insights_refresh_status
-
-        out["status"] = capo_eks.types.insights_refresh_status.serialize_json(
-            value["status"]
-        )
-    if "started_at" in value:
-        import capo_eks.types.timestamp
-
-        out["startedAt"] = capo_eks.types.timestamp.serialize_json(value["started_at"])
-    if "ended_at" in value:
-        import capo_eks.types.timestamp
-
-        out["endedAt"] = capo_eks.types.timestamp.serialize_json(value["ended_at"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeInsightsRefreshResponse:
     out: DescribeInsightsRefreshResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

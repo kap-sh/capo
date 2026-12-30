@@ -18,21 +18,6 @@ class DescribeBudgetPerformanceHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBudgetPerformanceHistoryResponse) -> dict:
-    out: dict = {}
-    if "budget_performance_history" in value:
-        import capo_budgets.types.budget_performance_history
-
-        out["BudgetPerformanceHistory"] = (
-            capo_budgets.types.budget_performance_history.serialize_aws_json_1_1(
-                value["budget_performance_history"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetPerformanceHistoryResponse:
     out: DescribeBudgetPerformanceHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("BudgetPerformanceHistory") is not None:

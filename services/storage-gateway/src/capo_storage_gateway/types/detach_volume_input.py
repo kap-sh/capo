@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DetachVolumeInput) -> dict:
     if "force_detach" in value:
         out["ForceDetach"] = value["force_detach"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetachVolumeInput:
-    out: DetachVolumeInput = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeARN") is not None:
-        out["volume_arn"] = data["VolumeARN"]
-    else:
-        out["volume_arn"] = ""
-    if data.get("ForceDetach") is not None:
-        out["force_detach"] = data["ForceDetach"]
-    return out

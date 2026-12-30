@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: ListIntegrationTablePropertiesRequest) -> dict
     if "max_records" in value:
         out["MaxRecords"] = value["max_records"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListIntegrationTablePropertiesRequest:
-    out: ListIntegrationTablePropertiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("Filters") is not None:
-        import capo_glue.types.integration_table_properties_filter_list
-
-        out["filters"] = (
-            capo_glue.types.integration_table_properties_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    return out

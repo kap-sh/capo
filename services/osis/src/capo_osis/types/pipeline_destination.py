@@ -16,15 +16,6 @@ class PipelineDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineDestination) -> dict:
-    out: dict = {}
-    if "service_name" in value:
-        out["ServiceName"] = value["service_name"]
-    if "endpoint" in value:
-        out["Endpoint"] = value["endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> PipelineDestination:
     out: PipelineDestination = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:

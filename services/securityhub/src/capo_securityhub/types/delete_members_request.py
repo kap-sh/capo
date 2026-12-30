@@ -23,14 +23,3 @@ def serialize_json(value: DeleteMembersRequest) -> dict:
             value["account_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMembersRequest:
-    out: DeleteMembersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountIds") is not None:
-        import capo_securityhub.types.account_id_list
-
-        out["account_ids"] = capo_securityhub.types.account_id_list.deserialize_json(
-            data["AccountIds"]
-        )
-    return out

@@ -13,9 +13,5 @@ DkimStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DkimStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DkimStatus:
     return cast(DkimStatus, data)

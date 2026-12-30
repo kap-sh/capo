@@ -16,16 +16,6 @@ class GetPermissionSetOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPermissionSetOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.permission_set_detail
-
-    out["permissionSet"] = capo_assurance.types.permission_set_detail.serialize_cbor(
-        value["permission_set"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetPermissionSetOutput:
     out: GetPermissionSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("permissionSet") is not None:

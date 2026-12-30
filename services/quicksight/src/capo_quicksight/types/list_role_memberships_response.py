@@ -22,21 +22,6 @@ class ListRoleMembershipsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRoleMembershipsResponse) -> dict:
-    out: dict = {}
-    if "members_list" in value:
-        import capo_quicksight.types.groups_list
-
-        out["MembersList"] = capo_quicksight.types.groups_list.serialize_json(
-            value["members_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRoleMembershipsResponse:
     out: ListRoleMembershipsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MembersList") is not None:

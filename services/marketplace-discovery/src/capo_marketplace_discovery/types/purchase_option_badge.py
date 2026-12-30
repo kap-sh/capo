@@ -17,19 +17,6 @@ class PurchaseOptionBadge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseOptionBadge) -> dict:
-    out: dict = {}
-    out["displayName"] = value["display_name"]
-    import capo_marketplace_discovery.types.purchase_option_badge_type
-
-    out["badgeType"] = (
-        capo_marketplace_discovery.types.purchase_option_badge_type.serialize_json(
-            value["badge_type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PurchaseOptionBadge:
     out: PurchaseOptionBadge = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

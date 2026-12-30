@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_eventbridge.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eventbridge.types.connection_http_parameters
     import capo_eventbridge.types.connection_o_auth_http_method
@@ -52,50 +50,6 @@ def serialize_aws_json_1_1(value: CreateConnectionOAuthRequestParameters) -> dic
         out["OAuthHttpParameters"] = (
             capo_eventbridge.types.connection_http_parameters.serialize_aws_json_1_1(
                 value["o_auth_http_parameters"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectionOAuthRequestParameters:
-    out: CreateConnectionOAuthRequestParameters = {}  # type: ignore[typeddict-item]
-    if data.get("ClientParameters") is not None:
-        import capo_eventbridge.types.create_connection_o_auth_client_request_parameters
-
-        out["client_parameters"] = (
-            capo_eventbridge.types.create_connection_o_auth_client_request_parameters.deserialize_aws_json_1_1(
-                data["ClientParameters"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateConnectionOAuthRequestParameters.client_parameters required"
-        )
-    if data.get("AuthorizationEndpoint") is not None:
-        out["authorization_endpoint"] = data["AuthorizationEndpoint"]
-    else:
-        out["authorization_endpoint"] = ""
-    if data.get("HttpMethod") is not None:
-        import capo_eventbridge.types.connection_o_auth_http_method
-
-        out["http_method"] = (
-            capo_eventbridge.types.connection_o_auth_http_method.deserialize_aws_json_1_1(
-                data["HttpMethod"]
-            )
-        )
-    else:
-        import typing
-
-        out["http_method"] = typing.cast(
-            "capo_eventbridge.types.connection_o_auth_http_method.ConnectionOAuthHttpMethod",
-            "",
-        )
-    if data.get("OAuthHttpParameters") is not None:
-        import capo_eventbridge.types.connection_http_parameters
-
-        out["o_auth_http_parameters"] = (
-            capo_eventbridge.types.connection_http_parameters.deserialize_aws_json_1_1(
-                data["OAuthHttpParameters"]
             )
         )
     return out

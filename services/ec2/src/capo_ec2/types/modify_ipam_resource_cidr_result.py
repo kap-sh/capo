@@ -18,18 +18,6 @@ class ModifyIpamResourceCidrResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyIpamResourceCidrResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_resource_cidr" in value:
-        import capo_ec2.types.ipam_resource_cidr
-
-        capo_ec2.types.ipam_resource_cidr.serialize_ec2_query(
-            value["ipam_resource_cidr"], pairs, f"{key_prefix}IpamResourceCidr"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyIpamResourceCidrResult:
     out: ModifyIpamResourceCidrResult = {}  # type: ignore[typeddict-item]
     child_ipam_resource_cidr = el.find("ipamResourceCidr")

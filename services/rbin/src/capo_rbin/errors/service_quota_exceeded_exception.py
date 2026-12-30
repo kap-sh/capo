@@ -21,21 +21,6 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason" in value:
-        import capo_rbin.types.service_quota_exceeded_exception_reason
-
-        out["Reason"] = (
-            capo_rbin.types.service_quota_exceeded_exception_reason.serialize_json(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

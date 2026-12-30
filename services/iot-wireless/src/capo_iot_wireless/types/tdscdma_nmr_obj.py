@@ -37,22 +37,3 @@ def serialize_json(value: TdscdmaNmrObj) -> dict:
     if "path_loss" in value:
         out["PathLoss"] = value["path_loss"]
     return out
-
-
-def deserialize_json(data: dict) -> TdscdmaNmrObj:
-    out: TdscdmaNmrObj = {}  # type: ignore[typeddict-item]
-    if data.get("Uarfcn") is not None:
-        out["uarfcn"] = data["Uarfcn"]
-    else:
-        out["uarfcn"] = 0
-    if data.get("CellParams") is not None:
-        out["cell_params"] = data["CellParams"]
-    else:
-        out["cell_params"] = 0
-    if data.get("UtranCid") is not None:
-        out["utran_cid"] = data["UtranCid"]
-    if data.get("Rscp") is not None:
-        out["rscp"] = data["Rscp"]
-    if data.get("PathLoss") is not None:
-        out["path_loss"] = data["PathLoss"]
-    return out

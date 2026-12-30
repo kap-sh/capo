@@ -11,8 +11,3 @@ class DescribeEventConfigurationsRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeEventConfigurationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeEventConfigurationsRequest:
-    out: DescribeEventConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -39,26 +39,3 @@ def serialize_json(value: CreateUserRequest) -> dict:
     if "replication_user" in value:
         out["replicationUser"] = value["replication_user"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BrokerId") is not None:
-        out["broker_id"] = data["BrokerId"]
-    else:
-        out["broker_id"] = ""
-    if data.get("consoleAccess") is not None:
-        out["console_access"] = data["consoleAccess"]
-    if data.get("groups") is not None:
-        import capo_mq.types.__list_of__string
-
-        out["groups"] = capo_mq.types.__list_of__string.deserialize_json(data["groups"])
-    if data.get("password") is not None:
-        out["password"] = data["password"]
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("replicationUser") is not None:
-        out["replication_user"] = data["replicationUser"]
-    return out

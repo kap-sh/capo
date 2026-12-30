@@ -17,21 +17,6 @@ class GetManagedRuleSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetManagedRuleSetResponse) -> dict:
-    out: dict = {}
-    if "managed_rule_set" in value:
-        import capo_wafv2.types.managed_rule_set
-
-        out["ManagedRuleSet"] = (
-            capo_wafv2.types.managed_rule_set.serialize_aws_json_1_1(
-                value["managed_rule_set"]
-            )
-        )
-    if "lock_token" in value:
-        out["LockToken"] = value["lock_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetManagedRuleSetResponse:
     out: GetManagedRuleSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedRuleSet") is not None:

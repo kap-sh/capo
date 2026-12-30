@@ -25,29 +25,6 @@ class ListQueueQuickConnectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueueQuickConnectsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "quick_connect_summary_list" in value:
-        import capo_connect.types.quick_connect_summary_list
-
-        out["QuickConnectSummaryList"] = (
-            capo_connect.types.quick_connect_summary_list.serialize_json(
-                value["quick_connect_summary_list"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQueueQuickConnectsResponse:
     out: ListQueueQuickConnectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -93,61 +93,6 @@ def serialize_json(value: UpdateSubscriptionTargetInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateSubscriptionTargetInput:
-    out: UpdateSubscriptionTargetInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("environmentIdentifier") is not None:
-        out["environment_identifier"] = data["environmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("authorizedPrincipals") is not None:
-        import capo_datazone.types.authorized_principal_identifiers
-
-        out["authorized_principals"] = (
-            capo_datazone.types.authorized_principal_identifiers.deserialize_json(
-                data["authorizedPrincipals"]
-            )
-        )
-    if data.get("applicableAssetTypes") is not None:
-        import capo_datazone.types.applicable_asset_types
-
-        out["applicable_asset_types"] = (
-            capo_datazone.types.applicable_asset_types.deserialize_json(
-                data["applicableAssetTypes"]
-            )
-        )
-    if data.get("subscriptionTargetConfig") is not None:
-        import capo_datazone.types.subscription_target_forms
-
-        out["subscription_target_config"] = (
-            capo_datazone.types.subscription_target_forms.deserialize_json(
-                data["subscriptionTargetConfig"]
-            )
-        )
-    if data.get("manageAccessRole") is not None:
-        out["manage_access_role"] = data["manageAccessRole"]
-    if data.get("provider") is not None:
-        out["provider"] = data["provider"]
-    if data.get("subscriptionGrantCreationMode") is not None:
-        import capo_datazone.types.subscription_grant_creation_mode
-
-        out["subscription_grant_creation_mode"] = (
-            capo_datazone.types.subscription_grant_creation_mode.deserialize_json(
-                data["subscriptionGrantCreationMode"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateSubscriptionTargetInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

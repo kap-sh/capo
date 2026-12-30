@@ -34,35 +34,6 @@ class ProjectPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectPolicy) -> dict:
-    out: dict = {}
-    if "project_arn" in value:
-        out["ProjectArn"] = value["project_arn"]
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    if "policy_revision_id" in value:
-        out["PolicyRevisionId"] = value["policy_revision_id"]
-    if "policy_document" in value:
-        out["PolicyDocument"] = value["policy_document"]
-    if "creation_timestamp" in value:
-        import capo_rekognition.types.date_time
-
-        out["CreationTimestamp"] = (
-            capo_rekognition.types.date_time.serialize_aws_json_1_1(
-                value["creation_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_rekognition.types.date_time
-
-        out["LastUpdatedTimestamp"] = (
-            capo_rekognition.types.date_time.serialize_aws_json_1_1(
-                value["last_updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProjectPolicy:
     out: ProjectPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:

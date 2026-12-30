@@ -18,16 +18,3 @@ def serialize_aws_json_1_1(value: BootstrapActionConfigList) -> list:
     for item in value:
         out.append(capo_emr.types.bootstrap_action_config.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> BootstrapActionConfigList:
-    import capo_emr.types.bootstrap_action_config
-
-    out: BootstrapActionConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_emr.types.bootstrap_action_config.deserialize_aws_json_1_1(item)
-        )
-    return out

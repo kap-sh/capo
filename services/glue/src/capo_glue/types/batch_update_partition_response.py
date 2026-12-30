@@ -16,19 +16,6 @@ class BatchUpdatePartitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchUpdatePartitionResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_glue.types.batch_update_partition_failure_list
-
-        out["Errors"] = (
-            capo_glue.types.batch_update_partition_failure_list.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchUpdatePartitionResponse:
     out: BatchUpdatePartitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

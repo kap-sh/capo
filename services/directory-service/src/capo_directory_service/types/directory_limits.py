@@ -42,38 +42,6 @@ class DirectoryLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryLimits) -> dict:
-    out: dict = {}
-    if "cloud_only_directories_limit" in value:
-        out["CloudOnlyDirectoriesLimit"] = value["cloud_only_directories_limit"]
-    if "cloud_only_directories_current_count" in value:
-        out["CloudOnlyDirectoriesCurrentCount"] = value[
-            "cloud_only_directories_current_count"
-        ]
-    out["CloudOnlyDirectoriesLimitReached"] = value.get(
-        "cloud_only_directories_limit_reached", False
-    )
-    if "cloud_only_microsoft_ad_limit" in value:
-        out["CloudOnlyMicrosoftADLimit"] = value["cloud_only_microsoft_ad_limit"]
-    if "cloud_only_microsoft_ad_current_count" in value:
-        out["CloudOnlyMicrosoftADCurrentCount"] = value[
-            "cloud_only_microsoft_ad_current_count"
-        ]
-    out["CloudOnlyMicrosoftADLimitReached"] = value.get(
-        "cloud_only_microsoft_ad_limit_reached", False
-    )
-    if "connected_directories_limit" in value:
-        out["ConnectedDirectoriesLimit"] = value["connected_directories_limit"]
-    if "connected_directories_current_count" in value:
-        out["ConnectedDirectoriesCurrentCount"] = value[
-            "connected_directories_current_count"
-        ]
-    out["ConnectedDirectoriesLimitReached"] = value.get(
-        "connected_directories_limit_reached", False
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DirectoryLimits:
     out: DirectoryLimits = {}  # type: ignore[typeddict-item]
     if data.get("CloudOnlyDirectoriesLimit") is not None:
@@ -116,38 +84,6 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryLimits:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryLimits) -> dict:
-    out: dict = {}
-    if "cloud_only_directories_limit" in value:
-        out["CloudOnlyDirectoriesLimit"] = value["cloud_only_directories_limit"]
-    if "cloud_only_directories_current_count" in value:
-        out["CloudOnlyDirectoriesCurrentCount"] = value[
-            "cloud_only_directories_current_count"
-        ]
-    out["CloudOnlyDirectoriesLimitReached"] = value.get(
-        "cloud_only_directories_limit_reached", False
-    )
-    if "cloud_only_microsoft_ad_limit" in value:
-        out["CloudOnlyMicrosoftADLimit"] = value["cloud_only_microsoft_ad_limit"]
-    if "cloud_only_microsoft_ad_current_count" in value:
-        out["CloudOnlyMicrosoftADCurrentCount"] = value[
-            "cloud_only_microsoft_ad_current_count"
-        ]
-    out["CloudOnlyMicrosoftADLimitReached"] = value.get(
-        "cloud_only_microsoft_ad_limit_reached", False
-    )
-    if "connected_directories_limit" in value:
-        out["ConnectedDirectoriesLimit"] = value["connected_directories_limit"]
-    if "connected_directories_current_count" in value:
-        out["ConnectedDirectoriesCurrentCount"] = value[
-            "connected_directories_current_count"
-        ]
-    out["ConnectedDirectoriesLimitReached"] = value.get(
-        "connected_directories_limit_reached", False
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DirectoryLimits:
     out: DirectoryLimits = {}  # type: ignore[typeddict-item]
     if data.get("CloudOnlyDirectoriesLimit") is not None:

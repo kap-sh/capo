@@ -31,20 +31,6 @@ class WaveAggregatedStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaveAggregatedStatus) -> dict:
-    out: dict = {}
-    if "last_update_date_time" in value:
-        out["lastUpdateDateTime"] = value["last_update_date_time"]
-    if "replication_started_date_time" in value:
-        out["replicationStartedDateTime"] = value["replication_started_date_time"]
-    if "health_status" in value:
-        out["healthStatus"] = value["health_status"]
-    if "progress_status" in value:
-        out["progressStatus"] = value["progress_status"]
-    out["totalApplications"] = value.get("total_applications", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> WaveAggregatedStatus:
     out: WaveAggregatedStatus = {}  # type: ignore[typeddict-item]
     if data.get("lastUpdateDateTime") is not None:

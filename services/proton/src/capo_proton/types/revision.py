@@ -25,16 +25,6 @@ class Revision(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Revision) -> dict:
-    out: dict = {}
-    out["repositoryName"] = value["repository_name"]
-    out["repositoryProvider"] = value["repository_provider"]
-    out["sha"] = value["sha"]
-    out["directory"] = value["directory"]
-    out["branch"] = value["branch"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Revision:
     out: Revision = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

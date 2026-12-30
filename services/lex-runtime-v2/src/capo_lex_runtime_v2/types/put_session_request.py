@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_runtime_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lex_runtime_v2.types.bot_alias_identifier
     import capo_lex_runtime_v2.types.bot_identifier
@@ -57,49 +55,6 @@ def serialize_json(value: PutSessionRequest) -> dict:
 
         out["requestAttributes"] = capo_lex_runtime_v2.types.string_map.serialize_json(
             value["request_attributes"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> PutSessionRequest:
-    out: PutSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("botAliasId") is not None:
-        out["bot_alias_id"] = data["botAliasId"]
-    else:
-        out["bot_alias_id"] = ""
-    if data.get("localeId") is not None:
-        out["locale_id"] = data["localeId"]
-    else:
-        out["locale_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("messages") is not None:
-        import capo_lex_runtime_v2.types.messages
-
-        out["messages"] = capo_lex_runtime_v2.types.messages.deserialize_json(
-            data["messages"]
-        )
-    if data.get("sessionState") is not None:
-        import capo_lex_runtime_v2.types.session_state
-
-        out["session_state"] = capo_lex_runtime_v2.types.session_state.deserialize_json(
-            data["sessionState"]
-        )
-    else:
-        raise DeserializationError("PutSessionRequest.session_state required")
-    if data.get("requestAttributes") is not None:
-        import capo_lex_runtime_v2.types.string_map
-
-        out["request_attributes"] = (
-            capo_lex_runtime_v2.types.string_map.deserialize_json(
-                data["requestAttributes"]
-            )
         )
     return out
 

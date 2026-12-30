@@ -62,55 +62,6 @@ class RegistryRecordSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordSummary) -> dict:
-    out: dict = {}
-    out["registryArn"] = value["registry_arn"]
-    out["recordArn"] = value["record_arn"]
-    out["recordId"] = value["record_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    import capo_agent_registry.types.record_type
-
-    out["recordType"] = capo_agent_registry.types.record_type.serialize_json(
-        value["record_type"]
-    )
-    import capo_agent_registry.types.descriptors
-
-    out["descriptors"] = capo_agent_registry.types.descriptors.serialize_json(
-        value["descriptors"]
-    )
-    out["recordVersion"] = value["record_version"]
-    import capo_agent_registry.types.registry_record_status
-
-    out["status"] = capo_agent_registry.types.registry_record_status.serialize_json(
-        value["status"]
-    )
-    import capo_agent_registry.types.date_timestamp
-
-    out["createdAt"] = capo_agent_registry.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_agent_registry.types.date_timestamp
-
-    out["updatedAt"] = capo_agent_registry.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "custom_metadata" in value:
-        out["customMetadata"] = value["custom_metadata"]
-    if "artifact" in value:
-        import capo_agent_registry.types.registry_record_artifact_download
-
-        out["artifact"] = (
-            capo_agent_registry.types.registry_record_artifact_download.serialize_json(
-                value["artifact"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RegistryRecordSummary:
     out: RegistryRecordSummary = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:

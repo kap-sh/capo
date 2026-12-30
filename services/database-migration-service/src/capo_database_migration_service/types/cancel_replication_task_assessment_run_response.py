@@ -16,19 +16,6 @@ class CancelReplicationTaskAssessmentRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelReplicationTaskAssessmentRunResponse) -> dict:
-    out: dict = {}
-    if "replication_task_assessment_run" in value:
-        import capo_database_migration_service.types.replication_task_assessment_run
-
-        out["ReplicationTaskAssessmentRun"] = (
-            capo_database_migration_service.types.replication_task_assessment_run.serialize_aws_json_1_1(
-                value["replication_task_assessment_run"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelReplicationTaskAssessmentRunResponse:
     out: CancelReplicationTaskAssessmentRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskAssessmentRun") is not None:

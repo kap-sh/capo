@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.glue#ConnectorOAuth2GrantType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ConnectorOAuth2GrantType: TypeAlias = Literal[
     "CLIENT_CREDENTIALS",
@@ -12,7 +12,3 @@ ConnectorOAuth2GrantType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ConnectorOAuth2GrantType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ConnectorOAuth2GrantType:
-    return cast(ConnectorOAuth2GrantType, data)

@@ -41,32 +41,6 @@ class EnvironmentTemplateVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnvironmentTemplateVersionSummary) -> dict:
-    out: dict = {}
-    out["templateName"] = value["template_name"]
-    out["majorVersion"] = value["major_version"]
-    out["minorVersion"] = value["minor_version"]
-    if "recommended_minor_version" in value:
-        out["recommendedMinorVersion"] = value["recommended_minor_version"]
-    out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["arn"] = value["arn"]
-    import capo_proton.types._prelude.timestamp
-
-    out["createdAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_proton.types._prelude.timestamp
-
-    out["lastModifiedAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["last_modified_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EnvironmentTemplateVersionSummary:
     out: EnvironmentTemplateVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:

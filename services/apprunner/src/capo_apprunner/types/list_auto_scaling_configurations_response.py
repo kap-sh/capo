@@ -17,20 +17,6 @@ class ListAutoScalingConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutoScalingConfigurationsResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.auto_scaling_configuration_summary_list
-
-    out["AutoScalingConfigurationSummaryList"] = (
-        capo_apprunner.types.auto_scaling_configuration_summary_list.serialize_aws_json_1_0(
-            value["auto_scaling_configuration_summary_list"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAutoScalingConfigurationsResponse:
     out: ListAutoScalingConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoScalingConfigurationSummaryList") is not None:

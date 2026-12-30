@@ -22,14 +22,3 @@ class GetDatasetRequest(TypedDict, closed=True):
 def serialize_json(value: GetDatasetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDatasetRequest:
-    out: GetDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("datasetVersion") is not None:
-        out["dataset_version"] = data["datasetVersion"]
-    return out

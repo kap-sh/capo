@@ -40,24 +40,3 @@ def serialize_json(value: KubeControllerManagerConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> KubeControllerManagerConfigRequest:
-    out: KubeControllerManagerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("podGcControllerConfig") is not None:
-        import capo_eks.types.pod_gc_controller_config_request
-
-        out["pod_gc_controller_config"] = (
-            capo_eks.types.pod_gc_controller_config_request.deserialize_json(
-                data["podGcControllerConfig"]
-            )
-        )
-    if data.get("horizontalPodAutoscalerControllerConfig") is not None:
-        import capo_eks.types.horizontal_pod_autoscaler_controller_config_request
-
-        out["horizontal_pod_autoscaler_controller_config"] = (
-            capo_eks.types.horizontal_pod_autoscaler_controller_config_request.deserialize_json(
-                data["horizontalPodAutoscalerControllerConfig"]
-            )
-        )
-    return out

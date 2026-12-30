@@ -61,33 +61,6 @@ class MaintenanceWindowIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowIdentity) -> dict:
-    out: dict = {}
-    if "window_id" in value:
-        out["WindowId"] = value["window_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    out["Enabled"] = value.get("enabled", False)
-    if "duration" in value:
-        out["Duration"] = value["duration"]
-    out["Cutoff"] = value.get("cutoff", 0)
-    if "schedule" in value:
-        out["Schedule"] = value["schedule"]
-    if "schedule_timezone" in value:
-        out["ScheduleTimezone"] = value["schedule_timezone"]
-    if "schedule_offset" in value:
-        out["ScheduleOffset"] = value["schedule_offset"]
-    if "end_date" in value:
-        out["EndDate"] = value["end_date"]
-    if "start_date" in value:
-        out["StartDate"] = value["start_date"]
-    if "next_execution_time" in value:
-        out["NextExecutionTime"] = value["next_execution_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowIdentity:
     out: MaintenanceWindowIdentity = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:

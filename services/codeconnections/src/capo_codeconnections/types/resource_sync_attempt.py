@@ -30,41 +30,6 @@ class ResourceSyncAttempt(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceSyncAttempt) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.resource_sync_event_list
-
-    out["Events"] = (
-        capo_codeconnections.types.resource_sync_event_list.serialize_aws_json_1_0(
-            value["events"]
-        )
-    )
-    import capo_codeconnections.types.revision
-
-    out["InitialRevision"] = capo_codeconnections.types.revision.serialize_aws_json_1_0(
-        value["initial_revision"]
-    )
-    import capo_codeconnections.types.timestamp
-
-    out["StartedAt"] = capo_codeconnections.types.timestamp.serialize_aws_json_1_0(
-        value["started_at"]
-    )
-    import capo_codeconnections.types.resource_sync_status
-
-    out["Status"] = (
-        capo_codeconnections.types.resource_sync_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_codeconnections.types.revision
-
-    out["TargetRevision"] = capo_codeconnections.types.revision.serialize_aws_json_1_0(
-        value["target_revision"]
-    )
-    out["Target"] = value["target"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
     out: ResourceSyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
@@ -131,37 +96,6 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceSyncAttempt) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.resource_sync_event_list
-
-    out["Events"] = capo_codeconnections.types.resource_sync_event_list.serialize_cbor(
-        value["events"]
-    )
-    import capo_codeconnections.types.revision
-
-    out["InitialRevision"] = capo_codeconnections.types.revision.serialize_cbor(
-        value["initial_revision"]
-    )
-    import capo_codeconnections.types.timestamp
-
-    out["StartedAt"] = capo_codeconnections.types.timestamp.serialize_cbor(
-        value["started_at"]
-    )
-    import capo_codeconnections.types.resource_sync_status
-
-    out["Status"] = capo_codeconnections.types.resource_sync_status.serialize_cbor(
-        value["status"]
-    )
-    import capo_codeconnections.types.revision
-
-    out["TargetRevision"] = capo_codeconnections.types.revision.serialize_cbor(
-        value["target_revision"]
-    )
-    out["Target"] = value["target"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceSyncAttempt:
     out: ResourceSyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:

@@ -38,24 +38,3 @@ def serialize_json(value: ListDiscoverableRegistryRecordsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListDiscoverableRegistryRecordsRequest:
-    out: ListDiscoverableRegistryRecordsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    else:
-        out["registry_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filters") is not None:
-        import capo_agent_registry.types.registry_record_filter_list
-
-        out["filters"] = (
-            capo_agent_registry.types.registry_record_filter_list.deserialize_json(
-                data["filters"]
-            )
-        )
-    return out

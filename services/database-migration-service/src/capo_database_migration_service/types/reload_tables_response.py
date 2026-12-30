@@ -16,13 +16,6 @@ class ReloadTablesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReloadTablesResponse) -> dict:
-    out: dict = {}
-    if "replication_task_arn" in value:
-        out["ReplicationTaskArn"] = value["replication_task_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReloadTablesResponse:
     out: ReloadTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskArn") is not None:

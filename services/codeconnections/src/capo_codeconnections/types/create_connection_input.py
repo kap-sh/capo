@@ -50,33 +50,6 @@ def serialize_aws_json_1_0(value: CreateConnectionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateConnectionInput:
-    out: CreateConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ProviderType") is not None:
-        import capo_codeconnections.types.provider_type
-
-        out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_aws_json_1_0(
-                data["ProviderType"]
-            )
-        )
-    if data.get("ConnectionName") is not None:
-        out["connection_name"] = data["ConnectionName"]
-    else:
-        out["connection_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_codeconnections.types.tag_list
-
-        out["tags"] = capo_codeconnections.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("HostArn") is not None:
-        out["host_arn"] = data["HostArn"]
-    if data.get("ProviderEndpoint") is not None:
-        out["provider_endpoint"] = data["ProviderEndpoint"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateConnectionInput) -> dict:
     out: dict = {}
@@ -95,29 +68,4 @@ def serialize_cbor(value: CreateConnectionInput) -> dict:
         out["HostArn"] = value["host_arn"]
     if "provider_endpoint" in value:
         out["ProviderEndpoint"] = value["provider_endpoint"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateConnectionInput:
-    out: CreateConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ProviderType") is not None:
-        import capo_codeconnections.types.provider_type
-
-        out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_cbor(
-                data["ProviderType"]
-            )
-        )
-    if data.get("ConnectionName") is not None:
-        out["connection_name"] = data["ConnectionName"]
-    else:
-        out["connection_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_codeconnections.types.tag_list
-
-        out["tags"] = capo_codeconnections.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("HostArn") is not None:
-        out["host_arn"] = data["HostArn"]
-    if data.get("ProviderEndpoint") is not None:
-        out["provider_endpoint"] = data["ProviderEndpoint"]
     return out

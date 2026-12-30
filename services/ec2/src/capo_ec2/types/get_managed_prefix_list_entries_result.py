@@ -19,20 +19,6 @@ class GetManagedPrefixListEntriesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetManagedPrefixListEntriesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "entries" in value:
-        import capo_ec2.types.prefix_list_entry_set
-
-        capo_ec2.types.prefix_list_entry_set.serialize_ec2_query(
-            value["entries"], pairs, f"{key_prefix}EntrySet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetManagedPrefixListEntriesResult:
     out: GetManagedPrefixListEntriesResult = {}  # type: ignore[typeddict-item]
     child_entries = el.find("entrySet")

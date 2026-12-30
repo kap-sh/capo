@@ -11,19 +11,6 @@ DataProviderList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataProviderList) -> list:
-    import capo_database_migration_service.types.data_provider
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_database_migration_service.types.data_provider.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DataProviderList:
     import capo_database_migration_service.types.data_provider
 

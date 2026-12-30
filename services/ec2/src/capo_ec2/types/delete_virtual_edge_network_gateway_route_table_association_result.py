@@ -23,24 +23,6 @@ class DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_gateway_route_table_association" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_table_association
-
-        capo_ec2.types.virtual_edge_network_gateway_route_table_association.serialize_ec2_query(
-            value["virtual_edge_network_gateway_route_table_association"],
-            pairs,
-            f"{key_prefix}VirtualEdgeNetworkGatewayRouteTableAssociation",
-        )
-    if "client_token" in value:
-        pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult:

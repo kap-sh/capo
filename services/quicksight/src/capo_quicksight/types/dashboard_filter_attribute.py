@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#DashboardFilterAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DashboardFilterAttribute: TypeAlias = Literal[
     "QUICKSIGHT_USER",
@@ -16,7 +16,3 @@ DashboardFilterAttribute: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DashboardFilterAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DashboardFilterAttribute:
-    return cast(DashboardFilterAttribute, data)

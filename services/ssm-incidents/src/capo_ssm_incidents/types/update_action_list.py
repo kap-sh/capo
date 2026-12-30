@@ -20,18 +20,3 @@ def serialize_json(value: UpdateActionList) -> list:
             capo_ssm_incidents.types.update_replication_set_action.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> UpdateActionList:
-    import capo_ssm_incidents.types.update_replication_set_action
-
-    out: UpdateActionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ssm_incidents.types.update_replication_set_action.deserialize_json(
-                item
-            )
-        )
-    return out

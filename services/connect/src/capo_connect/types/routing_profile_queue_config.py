@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.delay
     import capo_connect.types.priority
@@ -33,27 +31,4 @@ def serialize_json(value: RoutingProfileQueueConfig) -> dict:
     )
     out["Priority"] = value["priority"]
     out["Delay"] = value["delay"]
-    return out
-
-
-def deserialize_json(data: dict) -> RoutingProfileQueueConfig:
-    out: RoutingProfileQueueConfig = {}  # type: ignore[typeddict-item]
-    if data.get("QueueReference") is not None:
-        import capo_connect.types.routing_profile_queue_reference
-
-        out["queue_reference"] = (
-            capo_connect.types.routing_profile_queue_reference.deserialize_json(
-                data["QueueReference"]
-            )
-        )
-    else:
-        raise DeserializationError("RoutingProfileQueueConfig.queue_reference required")
-    if data.get("Priority") is not None:
-        out["priority"] = data["Priority"]
-    else:
-        out["priority"] = 0
-    if data.get("Delay") is not None:
-        out["delay"] = data["Delay"]
-    else:
-        out["delay"] = 0
     return out

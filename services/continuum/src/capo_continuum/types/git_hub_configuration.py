@@ -43,23 +43,6 @@ def serialize_json(value: GitHubConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GitHubConfiguration:
-    out: GitHubConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("authorization") is not None:
-        import capo_continuum.types.git_hub_authorization_configuration
-
-        out["authorization"] = (
-            capo_continuum.types.git_hub_authorization_configuration.deserialize_json(
-                data["authorization"]
-            )
-        )
-    if data.get("organizationName") is not None:
-        out["organization_name"] = data["organizationName"]
-    if data.get("accessToken") is not None:
-        out["access_token"] = data["accessToken"]
-    return out
-
-
 def redact_sensitive(value: GitHubConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization" in value:

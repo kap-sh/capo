@@ -25,32 +25,6 @@ class AgenticRetrieveResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRetrieveResponse) -> dict:
-    out: dict = {}
-    import capo_context.types.retrieved_context_list
-
-    out["retrievedContext"] = capo_context.types.retrieved_context_list.serialize_cbor(
-        value["retrieved_context"]
-    )
-    if "answer" in value:
-        out["answer"] = value["answer"]
-    if "citations" in value:
-        import capo_context.types.citation_list
-
-        out["citations"] = capo_context.types.citation_list.serialize_cbor(
-            value["citations"]
-        )
-    if "authorization_required" in value:
-        import capo_context.types.authorization_required
-
-        out["authorizationRequired"] = (
-            capo_context.types.authorization_required.serialize_cbor(
-                value["authorization_required"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticRetrieveResponse:
     out: AgenticRetrieveResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievedContext") is not None:

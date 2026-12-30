@@ -24,26 +24,6 @@ class PerformanceStatusSummary(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PerformanceStatusSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_ec2.types.summary_status
-
-        capo_ec2.types.summary_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "impaired_since" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["impaired_since"], pairs, f"{key_prefix}ImpairedSince"
-        )
-    if "remediation" in value:
-        pairs.append((f"{key_prefix}Remediation", str(value["remediation"])))
-
-
 def deserialize_ec2_query(el: Element) -> PerformanceStatusSummary:
     out: PerformanceStatusSummary = {}  # type: ignore[typeddict-item]
     child_status = el.find("status")

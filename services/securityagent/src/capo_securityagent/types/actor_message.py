@@ -30,23 +30,6 @@ class ActorMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActorMessage) -> dict:
-    out: dict = {}
-    if "sender" in value:
-        out["sender"] = value["sender"]
-    if "subject" in value:
-        out["subject"] = value["subject"]
-    if "body" in value:
-        out["body"] = value["body"]
-    if "received_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["receivedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["received_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ActorMessage:
     out: ActorMessage = {}  # type: ignore[typeddict-item]
     if data.get("sender") is not None:

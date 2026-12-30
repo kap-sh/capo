@@ -11,15 +11,6 @@ AuditFindings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditFindings) -> list:
-    import capo_application_signals.types.audit_finding
-
-    out: list = []
-    for item in value:
-        out.append(capo_application_signals.types.audit_finding.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AuditFindings:
     import capo_application_signals.types.audit_finding
 

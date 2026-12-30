@@ -37,32 +37,6 @@ class SearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSummary) -> dict:
-    out: dict = {}
-    out["searchId"] = value["search_id"]
-    out["workspaceName"] = value["workspace_name"]
-    import capo_iotsitewise.types.search_status
-
-    out["status"] = capo_iotsitewise.types.search_status.serialize_json(value["status"])
-    out["queryStatement"] = value["query_statement"]
-    import capo_iotsitewise.types.search_type
-
-    out["searchType"] = capo_iotsitewise.types.search_type.serialize_json(
-        value["search_type"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "started_at" in value:
-        import capo_iotsitewise.types._prelude.timestamp
-
-        out["startedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchSummary:
     out: SearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("searchId") is not None:

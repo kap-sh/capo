@@ -45,24 +45,3 @@ def serialize_json(value: CreatePaymentSessionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreatePaymentSessionRequest:
-    out: CreatePaymentSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerArn") is not None:
-        out["payment_manager_arn"] = data["paymentManagerArn"]
-    else:
-        out["payment_manager_arn"] = ""
-    if data.get("limits") is not None:
-        import capo_bedrock_agentcore.types.session_limits
-
-        out["limits"] = capo_bedrock_agentcore.types.session_limits.deserialize_json(
-            data["limits"]
-        )
-    if data.get("expiryTimeInMinutes") is not None:
-        out["expiry_time_in_minutes"] = data["expiryTimeInMinutes"]
-    else:
-        out["expiry_time_in_minutes"] = 0
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_agent_discovery.errors import DeserializationError, SerializationError
+from capo_agent_discovery.errors import DeserializationError
 from capo_agent_discovery.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -26,19 +26,6 @@ Identifier: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Identifier) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"Identifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "domain" in value:
-        return {"domain": value["domain"]}
-    elif "uri" in value:
-        return {"uri": value["uri"]}
-    else:
-        raise SerializationError("Identifier: no variant present")
-
-
 def deserialize_json(data: dict) -> Identifier:
     if data.get("domain") is not None:
         return {"domain": data["domain"]}

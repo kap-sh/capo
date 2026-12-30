@@ -23,23 +23,6 @@ class UpdateBrowserStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrowserStreamResponse) -> dict:
-    out: dict = {}
-    out["browserIdentifier"] = value["browser_identifier"]
-    out["sessionId"] = value["session_id"]
-    import capo_bedrock_agentcore.types.browser_session_stream
-
-    out["streams"] = capo_bedrock_agentcore.types.browser_session_stream.serialize_json(
-        value["streams"]
-    )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBrowserStreamResponse:
     out: UpdateBrowserStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserIdentifier") is not None:

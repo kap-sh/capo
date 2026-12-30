@@ -21,12 +21,3 @@ def serialize_json(value: HorizontalPodAutoscalerControllerConfigRequest) -> dic
             "horizontal_pod_autoscaler_sync_period"
         ]
     return out
-
-
-def deserialize_json(data: dict) -> HorizontalPodAutoscalerControllerConfigRequest:
-    out: HorizontalPodAutoscalerControllerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("horizontalPodAutoscalerSyncPeriod") is not None:
-        out["horizontal_pod_autoscaler_sync_period"] = data[
-            "horizontalPodAutoscalerSyncPeriod"
-        ]
-    return out

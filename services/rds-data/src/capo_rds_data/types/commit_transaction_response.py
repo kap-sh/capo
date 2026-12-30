@@ -16,13 +16,6 @@ class CommitTransactionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommitTransactionResponse) -> dict:
-    out: dict = {}
-    if "transaction_status" in value:
-        out["transactionStatus"] = value["transaction_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> CommitTransactionResponse:
     out: CommitTransactionResponse = {}  # type: ignore[typeddict-item]
     if data.get("transactionStatus") is not None:

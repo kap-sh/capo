@@ -16,18 +16,6 @@ class ModifyIpamScopeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyIpamScopeResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_scope" in value:
-        import capo_ec2.types.ipam_scope
-
-        capo_ec2.types.ipam_scope.serialize_ec2_query(
-            value["ipam_scope"], pairs, f"{key_prefix}IpamScope"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyIpamScopeResult:
     out: ModifyIpamScopeResult = {}  # type: ignore[typeddict-item]
     child_ipam_scope = el.find("ipamScope")

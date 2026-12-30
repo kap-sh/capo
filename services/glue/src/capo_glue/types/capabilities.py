@@ -24,32 +24,6 @@ class Capabilities(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Capabilities) -> dict:
-    out: dict = {}
-    import capo_glue.types.authentication_types
-
-    out["SupportedAuthenticationTypes"] = (
-        capo_glue.types.authentication_types.serialize_aws_json_1_1(
-            value["supported_authentication_types"]
-        )
-    )
-    import capo_glue.types.data_operations
-
-    out["SupportedDataOperations"] = (
-        capo_glue.types.data_operations.serialize_aws_json_1_1(
-            value["supported_data_operations"]
-        )
-    )
-    import capo_glue.types.compute_environments
-
-    out["SupportedComputeEnvironments"] = (
-        capo_glue.types.compute_environments.serialize_aws_json_1_1(
-            value["supported_compute_environments"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Capabilities:
     out: Capabilities = {}  # type: ignore[typeddict-item]
     if data.get("SupportedAuthenticationTypes") is not None:

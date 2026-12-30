@@ -22,23 +22,6 @@ class DescribeStreamStorageConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeStreamStorageConfigurationOutput) -> dict:
-    out: dict = {}
-    if "stream_name" in value:
-        out["StreamName"] = value["stream_name"]
-    if "stream_arn" in value:
-        out["StreamARN"] = value["stream_arn"]
-    if "stream_storage_configuration" in value:
-        import capo_kinesis_video.types.stream_storage_configuration
-
-        out["StreamStorageConfiguration"] = (
-            capo_kinesis_video.types.stream_storage_configuration.serialize_json(
-                value["stream_storage_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeStreamStorageConfigurationOutput:
     out: DescribeStreamStorageConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:

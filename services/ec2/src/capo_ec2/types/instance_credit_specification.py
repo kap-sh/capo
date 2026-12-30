@@ -18,16 +18,6 @@ class InstanceCreditSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceCreditSpecification, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "cpu_credits" in value:
-        pairs.append((f"{key_prefix}CpuCredits", str(value["cpu_credits"])))
-
-
 def deserialize_ec2_query(el: Element) -> InstanceCreditSpecification:
     out: InstanceCreditSpecification = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

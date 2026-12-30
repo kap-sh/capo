@@ -19,19 +19,6 @@ class IntegrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "status" in value:
-        import capo_observabilityadmin.types.integration_status
-
-        out["Status"] = capo_observabilityadmin.types.integration_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IntegrationSummary:
     out: IntegrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

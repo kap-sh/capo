@@ -46,55 +46,6 @@ class ResiliencyPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResiliencyPolicy) -> dict:
-    out: dict = {}
-    if "policy_arn" in value:
-        out["policyArn"] = value["policy_arn"]
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "policy_description" in value:
-        out["policyDescription"] = value["policy_description"]
-    if "data_location_constraint" in value:
-        import capo_resiliencehub.types.data_location_constraint
-
-        out["dataLocationConstraint"] = (
-            capo_resiliencehub.types.data_location_constraint.serialize_json(
-                value["data_location_constraint"]
-            )
-        )
-    if "tier" in value:
-        import capo_resiliencehub.types.resiliency_policy_tier
-
-        out["tier"] = capo_resiliencehub.types.resiliency_policy_tier.serialize_json(
-            value["tier"]
-        )
-    if "estimated_cost_tier" in value:
-        import capo_resiliencehub.types.estimated_cost_tier
-
-        out["estimatedCostTier"] = (
-            capo_resiliencehub.types.estimated_cost_tier.serialize_json(
-                value["estimated_cost_tier"]
-            )
-        )
-    if "policy" in value:
-        import capo_resiliencehub.types.disruption_policy
-
-        out["policy"] = capo_resiliencehub.types.disruption_policy.serialize_json(
-            value["policy"]
-        )
-    if "creation_time" in value:
-        import capo_resiliencehub.types.time_stamp
-
-        out["creationTime"] = capo_resiliencehub.types.time_stamp.serialize_json(
-            value["creation_time"]
-        )
-    if "tags" in value:
-        import capo_resiliencehub.types.tag_map
-
-        out["tags"] = capo_resiliencehub.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ResiliencyPolicy:
     out: ResiliencyPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

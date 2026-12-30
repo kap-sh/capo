@@ -19,21 +19,6 @@ class GetCertificatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCertificatesResult) -> dict:
-    out: dict = {}
-    if "certificates" in value:
-        import capo_lightsail.types.certificate_summary_list
-
-        out["certificates"] = (
-            capo_lightsail.types.certificate_summary_list.serialize_aws_json_1_1(
-                value["certificates"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCertificatesResult:
     out: GetCertificatesResult = {}  # type: ignore[typeddict-item]
     if data.get("certificates") is not None:

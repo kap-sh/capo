@@ -19,21 +19,6 @@ class ListConstraintsForPortfolioOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListConstraintsForPortfolioOutput) -> dict:
-    out: dict = {}
-    if "constraint_details" in value:
-        import capo_service_catalog.types.constraint_details
-
-        out["ConstraintDetails"] = (
-            capo_service_catalog.types.constraint_details.serialize_aws_json_1_1(
-                value["constraint_details"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListConstraintsForPortfolioOutput:
     out: ListConstraintsForPortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintDetails") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListConstraintsForPortfolioOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListConstraintsForPortfolioOutput) -> dict:
-    out: dict = {}
-    if "constraint_details" in value:
-        import capo_service_catalog.types.constraint_details
-
-        out["ConstraintDetails"] = (
-            capo_service_catalog.types.constraint_details.serialize_cbor(
-                value["constraint_details"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListConstraintsForPortfolioOutput:
     out: ListConstraintsForPortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintDetails") is not None:

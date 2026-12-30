@@ -10,9 +10,5 @@ ActionPriority: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionPriority) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ActionPriority:
     return cast(ActionPriority, data)

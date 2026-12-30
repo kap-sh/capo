@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteHapgRequest) -> dict:
     out: dict = {}
     out["HapgArn"] = value["hapg_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteHapgRequest:
-    out: DeleteHapgRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HapgArn") is not None:
-        out["hapg_arn"] = data["HapgArn"]
-    else:
-        out["hapg_arn"] = ""
-    return out

@@ -24,24 +24,6 @@ class EcrPublicFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcrPublicFulfillmentOption) -> dict:
-    out: dict = {}
-    out["fulfillmentOptionId"] = value["fulfillment_option_id"]
-    import capo_marketplace_discovery.types.fulfillment_option_type
-
-    out["fulfillmentOptionType"] = (
-        capo_marketplace_discovery.types.fulfillment_option_type.serialize_json(
-            value["fulfillment_option_type"]
-        )
-    )
-    out["fulfillmentOptionDisplayName"] = value["fulfillment_option_display_name"]
-    if "usage_instructions" in value:
-        out["usageInstructions"] = value["usage_instructions"]
-    if "fulfillment_url" in value:
-        out["fulfillmentUrl"] = value["fulfillment_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> EcrPublicFulfillmentOption:
     out: EcrPublicFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:

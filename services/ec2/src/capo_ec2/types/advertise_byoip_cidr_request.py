@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -37,20 +35,3 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}NetworkBorderGroup", str(value["network_border_group"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> AdvertiseByoipCidrRequest:
-    out: AdvertiseByoipCidrRequest = {}  # type: ignore[typeddict-item]
-    child_cidr = el.find("Cidr")
-    if child_cidr is not None:
-        out["cidr"] = str(child_cidr.text or "")
-    child_asn = el.find("Asn")
-    if child_asn is not None:
-        out["asn"] = str(child_asn.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_network_border_group = el.find("NetworkBorderGroup")
-    if child_network_border_group is not None:
-        out["network_border_group"] = str(child_network_border_group.text or "")
-    return out

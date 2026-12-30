@@ -14,17 +14,6 @@ class DescribeAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccountResponse) -> dict:
-    out: dict = {}
-    if "account" in value:
-        import capo_organizations.types.account
-
-        out["Account"] = capo_organizations.types.account.serialize_aws_json_1_1(
-            value["account"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAccountResponse:
     out: DescribeAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:

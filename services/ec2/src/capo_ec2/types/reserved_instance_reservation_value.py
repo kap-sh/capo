@@ -19,22 +19,6 @@ class ReservedInstanceReservationValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ReservedInstanceReservationValue, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reservation_value" in value:
-        import capo_ec2.types.reservation_value
-
-        capo_ec2.types.reservation_value.serialize_ec2_query(
-            value["reservation_value"], pairs, f"{key_prefix}ReservationValue"
-        )
-    if "reserved_instance_id" in value:
-        pairs.append(
-            (f"{key_prefix}ReservedInstanceId", str(value["reserved_instance_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ReservedInstanceReservationValue:
     out: ReservedInstanceReservationValue = {}  # type: ignore[typeddict-item]
     child_reservation_value = el.find("reservationValue")

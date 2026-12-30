@@ -38,24 +38,3 @@ def serialize_aws_json_1_0(
     if "control" in value:
         out["control"] = value["control"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> SignalExternalWorkflowExecutionDecisionAttributes:
-    out: SignalExternalWorkflowExecutionDecisionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("runId") is not None:
-        out["run_id"] = data["runId"]
-    if data.get("signalName") is not None:
-        out["signal_name"] = data["signalName"]
-    else:
-        out["signal_name"] = ""
-    if data.get("input") is not None:
-        out["input"] = data["input"]
-    if data.get("control") is not None:
-        out["control"] = data["control"]
-    return out

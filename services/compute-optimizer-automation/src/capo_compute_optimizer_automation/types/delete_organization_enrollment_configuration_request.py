@@ -47,35 +47,6 @@ def serialize_aws_json_1_0(
     return out
 
 
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> DeleteOrganizationEnrollmentConfigurationRequest:
-    out: DeleteOrganizationEnrollmentConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("target") is not None:
-        import capo_compute_optimizer_automation.types.organization_target
-
-        out["target"] = (
-            capo_compute_optimizer_automation.types.organization_target.deserialize_aws_json_1_0(
-                data["target"]
-            )
-        )
-    else:
-        out["target"] = {"$unknown": {"name": ""}}
-    if data.get("configurationTypes") is not None:
-        import capo_compute_optimizer_automation.types.organization_enrollment_configuration_types
-
-        out["configuration_types"] = (
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration_types.deserialize_aws_json_1_0(
-                data["configurationTypes"]
-            )
-        )
-    else:
-        out["configuration_types"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteOrganizationEnrollmentConfigurationRequest) -> dict:
     out: dict = {}
@@ -95,31 +66,4 @@ def serialize_cbor(value: DeleteOrganizationEnrollmentConfigurationRequest) -> d
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteOrganizationEnrollmentConfigurationRequest:
-    out: DeleteOrganizationEnrollmentConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("target") is not None:
-        import capo_compute_optimizer_automation.types.organization_target
-
-        out["target"] = (
-            capo_compute_optimizer_automation.types.organization_target.deserialize_cbor(
-                data["target"]
-            )
-        )
-    else:
-        out["target"] = {"$unknown": {"name": ""}}
-    if data.get("configurationTypes") is not None:
-        import capo_compute_optimizer_automation.types.organization_enrollment_configuration_types
-
-        out["configuration_types"] = (
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration_types.deserialize_cbor(
-                data["configurationTypes"]
-            )
-        )
-    else:
-        out["configuration_types"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

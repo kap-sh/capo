@@ -9,15 +9,6 @@ RuleDetailList: TypeAlias = list["capo_frauddetector.types.rule_detail.RuleDetai
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleDetailList) -> list:
-    import capo_frauddetector.types.rule_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_frauddetector.types.rule_detail.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> RuleDetailList:
     import capo_frauddetector.types.rule_detail
 

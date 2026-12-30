@@ -103,67 +103,6 @@ def serialize_aws_json_1_0(value: CreateBenefitApplicationInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateBenefitApplicationInput:
-    out: CreateBenefitApplicationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("BenefitIdentifier") is not None:
-        out["benefit_identifier"] = data["BenefitIdentifier"]
-    else:
-        out["benefit_identifier"] = ""
-    if data.get("FulfillmentTypes") is not None:
-        import capo_partnercentral_benefits.types.fulfillment_types
-
-        out["fulfillment_types"] = (
-            capo_partnercentral_benefits.types.fulfillment_types.deserialize_aws_json_1_0(
-                data["FulfillmentTypes"]
-            )
-        )
-    if data.get("BenefitApplicationDetails") is not None:
-        out["benefit_application_details"] = data["BenefitApplicationDetails"]
-    if data.get("Tags") is not None:
-        import capo_partnercentral_benefits.types.tags
-
-        out["tags"] = capo_partnercentral_benefits.types.tags.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("AssociatedResources") is not None:
-        import capo_partnercentral_benefits.types.arns
-
-        out["associated_resources"] = (
-            capo_partnercentral_benefits.types.arns.deserialize_aws_json_1_0(
-                data["AssociatedResources"]
-            )
-        )
-    if data.get("PartnerContacts") is not None:
-        import capo_partnercentral_benefits.types.contacts
-
-        out["partner_contacts"] = (
-            capo_partnercentral_benefits.types.contacts.deserialize_aws_json_1_0(
-                data["PartnerContacts"]
-            )
-        )
-    if data.get("FileDetails") is not None:
-        import capo_partnercentral_benefits.types.file_input_details
-
-        out["file_details"] = (
-            capo_partnercentral_benefits.types.file_input_details.deserialize_aws_json_1_0(
-                data["FileDetails"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateBenefitApplicationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partner_contacts" in value:

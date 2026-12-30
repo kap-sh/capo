@@ -78,53 +78,6 @@ def serialize_aws_json_1_1(value: ConfirmForgotPasswordRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfirmForgotPasswordRequest:
-    out: ConfirmForgotPasswordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("SecretHash") is not None:
-        out["secret_hash"] = data["SecretHash"]
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("ConfirmationCode") is not None:
-        out["confirmation_code"] = data["ConfirmationCode"]
-    else:
-        out["confirmation_code"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    if data.get("AnalyticsMetadata") is not None:
-        import capo_cognito_identity_provider.types.analytics_metadata_type
-
-        out["analytics_metadata"] = (
-            capo_cognito_identity_provider.types.analytics_metadata_type.deserialize_aws_json_1_1(
-                data["AnalyticsMetadata"]
-            )
-        )
-    if data.get("UserContextData") is not None:
-        import capo_cognito_identity_provider.types.user_context_data_type
-
-        out["user_context_data"] = (
-            capo_cognito_identity_provider.types.user_context_data_type.deserialize_aws_json_1_1(
-                data["UserContextData"]
-            )
-        )
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ConfirmForgotPasswordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:

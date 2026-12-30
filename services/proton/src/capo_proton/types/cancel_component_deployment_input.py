@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: CancelComponentDeploymentInput) -> dict:
     out: dict = {}
     out["componentName"] = value["component_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CancelComponentDeploymentInput:
-    out: CancelComponentDeploymentInput = {}  # type: ignore[typeddict-item]
-    if data.get("componentName") is not None:
-        out["component_name"] = data["componentName"]
-    else:
-        out["component_name"] = ""
-    return out

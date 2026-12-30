@@ -9,15 +9,6 @@ ReservedNodeList: TypeAlias = list["capo_memorydb.types.reserved_node.ReservedNo
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservedNodeList) -> list:
-    import capo_memorydb.types.reserved_node
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.reserved_node.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ReservedNodeList:
     import capo_memorydb.types.reserved_node
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> ReservedNodeList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReservedNodeList) -> list:
-    import capo_memorydb.types.reserved_node
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.reserved_node.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ReservedNodeList:
     import capo_memorydb.types.reserved_node
 

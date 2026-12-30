@@ -43,29 +43,6 @@ def serialize_json(value: StartSpeakerSearchTaskRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartSpeakerSearchTaskRequest:
-    out: StartSpeakerSearchTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("VoiceProfileDomainArn") is not None:
-        out["voice_profile_domain_arn"] = data["VoiceProfileDomainArn"]
-    else:
-        out["voice_profile_domain_arn"] = ""
-    if data.get("KinesisVideoStreamSourceTaskConfiguration") is not None:
-        import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration
-
-        out["kinesis_video_stream_source_task_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration.deserialize_json(
-                data["KinesisVideoStreamSourceTaskConfiguration"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out
-
-
 def redact_sensitive(value: StartSpeakerSearchTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice_profile_domain_arn" in value:

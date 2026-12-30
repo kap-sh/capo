@@ -20,24 +20,6 @@ class RoadSnapNotice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoadSnapNotice) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.road_snap_notice_code
-
-    out["Code"] = capo_geo_routes.types.road_snap_notice_code.serialize_json(
-        value["code"]
-    )
-    out["Title"] = value["title"]
-    import capo_geo_routes.types.road_snap_trace_point_index_list
-
-    out["TracePointIndexes"] = (
-        capo_geo_routes.types.road_snap_trace_point_index_list.serialize_json(
-            value["trace_point_indexes"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RoadSnapNotice:
     out: RoadSnapNotice = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

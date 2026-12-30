@@ -33,40 +33,6 @@ class DescribeAccountLimitsAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeAccountLimitsAnswer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "max_number_of_auto_scaling_groups" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxNumberOfAutoScalingGroups",
-                str(value["max_number_of_auto_scaling_groups"]),
-            )
-        )
-    if "max_number_of_launch_configurations" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxNumberOfLaunchConfigurations",
-                str(value["max_number_of_launch_configurations"]),
-            )
-        )
-    if "number_of_auto_scaling_groups" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NumberOfAutoScalingGroups",
-                str(value["number_of_auto_scaling_groups"]),
-            )
-        )
-    if "number_of_launch_configurations" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NumberOfLaunchConfigurations",
-                str(value["number_of_launch_configurations"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> DescribeAccountLimitsAnswer:
     out: DescribeAccountLimitsAnswer = {}  # type: ignore[typeddict-item]
     child_max_number_of_auto_scaling_groups = el.find("MaxNumberOfAutoScalingGroups")

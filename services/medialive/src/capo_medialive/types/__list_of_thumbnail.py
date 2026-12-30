@@ -9,15 +9,6 @@ __listOfThumbnail: TypeAlias = list["capo_medialive.types.thumbnail.Thumbnail"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfThumbnail) -> list:
-    import capo_medialive.types.thumbnail
-
-    out: list = []
-    for item in value:
-        out.append(capo_medialive.types.thumbnail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfThumbnail:
     import capo_medialive.types.thumbnail
 

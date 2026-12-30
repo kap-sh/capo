@@ -27,16 +27,3 @@ def serialize_json(value: UpdateEventSourcesConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEventSourcesConfigRequest:
-    out: UpdateEventSourcesConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventSources") is not None:
-        import capo_devops_guru.types.event_sources_config
-
-        out["event_sources"] = (
-            capo_devops_guru.types.event_sources_config.deserialize_json(
-                data["EventSources"]
-            )
-        )
-    return out

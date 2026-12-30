@@ -22,30 +22,6 @@ class QueryOutputVector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryOutputVector) -> dict:
-    out: dict = {}
-    if "distance" in value:
-        out["distance"] = (
-            "NaN"
-            if value["distance"] != value["distance"]
-            else "Infinity"
-            if value["distance"] == float("inf")
-            else "-Infinity"
-            if value["distance"] == float("-inf")
-            else value["distance"]
-        )
-    if "scores" in value:
-        import capo_s3vectors.types.query_scores
-
-        out["scores"] = capo_s3vectors.types.query_scores.serialize_json(
-            value["scores"]
-        )
-    out["key"] = value["key"]
-    if "metadata" in value:
-        out["metadata"] = value["metadata"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryOutputVector:
     out: QueryOutputVector = {}  # type: ignore[typeddict-item]
     if data.get("distance") is not None:

@@ -47,43 +47,6 @@ class AssessmentFrameworkMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentFrameworkMetadata) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "type" in value:
-        import capo_auditmanager.types.framework_type
-
-        out["type"] = capo_auditmanager.types.framework_type.serialize_json(
-            value["type"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "logo" in value:
-        out["logo"] = value["logo"]
-    if "compliance_type" in value:
-        out["complianceType"] = value["compliance_type"]
-    out["controlsCount"] = value.get("controls_count", 0)
-    out["controlSetsCount"] = value.get("control_sets_count", 0)
-    if "created_at" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["createdAt"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["lastUpdatedAt"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentFrameworkMetadata:
     out: AssessmentFrameworkMetadata = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

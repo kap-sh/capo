@@ -21,20 +21,3 @@ class GetSubscriptionDefinitionVersionRequest(TypedDict, closed=True):
 def serialize_json(value: GetSubscriptionDefinitionVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSubscriptionDefinitionVersionRequest:
-    out: GetSubscriptionDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("SubscriptionDefinitionId") is not None:
-        out["subscription_definition_id"] = data["SubscriptionDefinitionId"]
-    else:
-        out["subscription_definition_id"] = ""
-    if data.get("SubscriptionDefinitionVersionId") is not None:
-        out["subscription_definition_version_id"] = data[
-            "SubscriptionDefinitionVersionId"
-        ]
-    else:
-        out["subscription_definition_version_id"] = ""
-    return out

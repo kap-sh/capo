@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_managedblockchain_query.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_managedblockchain_query.types.blockchain_instant
     import capo_managedblockchain_query.types.owner_identifier
@@ -50,39 +48,6 @@ def serialize_json(value: GetTokenBalanceInput) -> dict:
         out["atBlockchainInstant"] = (
             capo_managedblockchain_query.types.blockchain_instant.serialize_json(
                 value["at_blockchain_instant"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> GetTokenBalanceInput:
-    out: GetTokenBalanceInput = {}  # type: ignore[typeddict-item]
-    if data.get("tokenIdentifier") is not None:
-        import capo_managedblockchain_query.types.token_identifier
-
-        out["token_identifier"] = (
-            capo_managedblockchain_query.types.token_identifier.deserialize_json(
-                data["tokenIdentifier"]
-            )
-        )
-    else:
-        raise DeserializationError("GetTokenBalanceInput.token_identifier required")
-    if data.get("ownerIdentifier") is not None:
-        import capo_managedblockchain_query.types.owner_identifier
-
-        out["owner_identifier"] = (
-            capo_managedblockchain_query.types.owner_identifier.deserialize_json(
-                data["ownerIdentifier"]
-            )
-        )
-    else:
-        raise DeserializationError("GetTokenBalanceInput.owner_identifier required")
-    if data.get("atBlockchainInstant") is not None:
-        import capo_managedblockchain_query.types.blockchain_instant
-
-        out["at_blockchain_instant"] = (
-            capo_managedblockchain_query.types.blockchain_instant.deserialize_json(
-                data["atBlockchainInstant"]
             )
         )
     return out

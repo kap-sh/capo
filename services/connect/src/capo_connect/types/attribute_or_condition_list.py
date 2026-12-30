@@ -18,14 +18,3 @@ def serialize_json(value: AttributeOrConditionList) -> list:
     for item in value:
         out.append(capo_connect.types.attribute_and_condition.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AttributeOrConditionList:
-    import capo_connect.types.attribute_and_condition
-
-    out: AttributeOrConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.attribute_and_condition.deserialize_json(item))
-    return out

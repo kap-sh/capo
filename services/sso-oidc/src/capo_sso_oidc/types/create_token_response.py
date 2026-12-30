@@ -26,20 +26,6 @@ class CreateTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTokenResponse) -> dict:
-    out: dict = {}
-    if "access_token" in value:
-        out["accessToken"] = value["access_token"]
-    if "token_type" in value:
-        out["tokenType"] = value["token_type"]
-    out["expiresIn"] = value.get("expires_in", 0)
-    if "refresh_token" in value:
-        out["refreshToken"] = value["refresh_token"]
-    if "id_token" in value:
-        out["idToken"] = value["id_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTokenResponse:
     out: CreateTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:

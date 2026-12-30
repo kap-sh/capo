@@ -57,39 +57,6 @@ def serialize_aws_json_1_1(value: CreateWhatIfForecastRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateWhatIfForecastRequest:
-    out: CreateWhatIfForecastRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WhatIfForecastName") is not None:
-        out["what_if_forecast_name"] = data["WhatIfForecastName"]
-    else:
-        out["what_if_forecast_name"] = ""
-    if data.get("WhatIfAnalysisArn") is not None:
-        out["what_if_analysis_arn"] = data["WhatIfAnalysisArn"]
-    else:
-        out["what_if_analysis_arn"] = ""
-    if data.get("TimeSeriesTransformations") is not None:
-        import capo_forecast.types.time_series_transformations
-
-        out["time_series_transformations"] = (
-            capo_forecast.types.time_series_transformations.deserialize_aws_json_1_1(
-                data["TimeSeriesTransformations"]
-            )
-        )
-    if data.get("TimeSeriesReplacementsDataSource") is not None:
-        import capo_forecast.types.time_series_replacements_data_source
-
-        out["time_series_replacements_data_source"] = (
-            capo_forecast.types.time_series_replacements_data_source.deserialize_aws_json_1_1(
-                data["TimeSeriesReplacementsDataSource"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_forecast.types.tags
-
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateWhatIfForecastRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

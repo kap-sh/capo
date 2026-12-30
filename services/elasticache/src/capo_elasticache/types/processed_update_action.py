@@ -25,28 +25,6 @@ class ProcessedUpdateAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ProcessedUpdateAction, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "replication_group_id" in value:
-        pairs.append(
-            (f"{key_prefix}ReplicationGroupId", str(value["replication_group_id"]))
-        )
-    if "cache_cluster_id" in value:
-        pairs.append((f"{key_prefix}CacheClusterId", str(value["cache_cluster_id"])))
-    if "service_update_name" in value:
-        pairs.append(
-            (f"{key_prefix}ServiceUpdateName", str(value["service_update_name"]))
-        )
-    if "update_action_status" in value:
-        import capo_elasticache.types.update_action_status
-
-        capo_elasticache.types.update_action_status.serialize_query(
-            value["update_action_status"], pairs, f"{key_prefix}UpdateActionStatus"
-        )
-
-
 def deserialize_query(el: Element) -> ProcessedUpdateAction:
     out: ProcessedUpdateAction = {}  # type: ignore[typeddict-item]
     child_replication_group_id = el.find("ReplicationGroupId")

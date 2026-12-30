@@ -20,12 +20,3 @@ class AttachPrincipalPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: AttachPrincipalPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> AttachPrincipalPolicyRequest:
-    out: AttachPrincipalPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyName") is not None:
-        out["policy_name"] = data["policyName"]
-    else:
-        out["policy_name"] = ""
-    return out

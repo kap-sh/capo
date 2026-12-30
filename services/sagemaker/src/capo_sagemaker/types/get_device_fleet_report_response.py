@@ -41,53 +41,6 @@ class GetDeviceFleetReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeviceFleetReportResponse) -> dict:
-    out: dict = {}
-    if "device_fleet_arn" in value:
-        out["DeviceFleetArn"] = value["device_fleet_arn"]
-    if "device_fleet_name" in value:
-        out["DeviceFleetName"] = value["device_fleet_name"]
-    if "output_config" in value:
-        import capo_sagemaker.types.edge_output_config
-
-        out["OutputConfig"] = (
-            capo_sagemaker.types.edge_output_config.serialize_aws_json_1_1(
-                value["output_config"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "report_generated" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["ReportGenerated"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["report_generated"]
-        )
-    if "device_stats" in value:
-        import capo_sagemaker.types.device_stats
-
-        out["DeviceStats"] = capo_sagemaker.types.device_stats.serialize_aws_json_1_1(
-            value["device_stats"]
-        )
-    if "agent_versions" in value:
-        import capo_sagemaker.types.agent_versions
-
-        out["AgentVersions"] = (
-            capo_sagemaker.types.agent_versions.serialize_aws_json_1_1(
-                value["agent_versions"]
-            )
-        )
-    if "model_stats" in value:
-        import capo_sagemaker.types.edge_model_stats
-
-        out["ModelStats"] = (
-            capo_sagemaker.types.edge_model_stats.serialize_aws_json_1_1(
-                value["model_stats"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDeviceFleetReportResponse:
     out: GetDeviceFleetReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceFleetArn") is not None:

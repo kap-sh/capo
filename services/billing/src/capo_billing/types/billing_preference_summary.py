@@ -29,32 +29,6 @@ class BillingPreferenceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingPreferenceSummary) -> dict:
-    out: dict = {}
-    import capo_billing.types.billing_feature
-
-    out["feature"] = capo_billing.types.billing_feature.serialize_aws_json_1_0(
-        value["feature"]
-    )
-    out["key"] = value["key"]
-    import capo_billing.types.preference_value
-
-    out["value"] = capo_billing.types.preference_value.serialize_aws_json_1_0(
-        value["value"]
-    )
-    if "account_name" in value:
-        out["accountName"] = value["account_name"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "billing_period" in value:
-        import capo_billing.types.billing_period
-
-        out["billingPeriod"] = capo_billing.types.billing_period.serialize_aws_json_1_0(
-            value["billing_period"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillingPreferenceSummary:
     out: BillingPreferenceSummary = {}  # type: ignore[typeddict-item]
     if data.get("feature") is not None:

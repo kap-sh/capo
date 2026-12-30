@@ -38,57 +38,6 @@ class DescribedExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribedExecution) -> dict:
-    out: dict = {}
-    if "execution_id" in value:
-        out["ExecutionId"] = value["execution_id"]
-    if "initial_file_location" in value:
-        import capo_transfer.types.file_location
-
-        out["InitialFileLocation"] = (
-            capo_transfer.types.file_location.serialize_aws_json_1_1(
-                value["initial_file_location"]
-            )
-        )
-    if "service_metadata" in value:
-        import capo_transfer.types.service_metadata
-
-        out["ServiceMetadata"] = (
-            capo_transfer.types.service_metadata.serialize_aws_json_1_1(
-                value["service_metadata"]
-            )
-        )
-    if "execution_role" in value:
-        out["ExecutionRole"] = value["execution_role"]
-    if "logging_configuration" in value:
-        import capo_transfer.types.logging_configuration
-
-        out["LoggingConfiguration"] = (
-            capo_transfer.types.logging_configuration.serialize_aws_json_1_1(
-                value["logging_configuration"]
-            )
-        )
-    if "posix_profile" in value:
-        import capo_transfer.types.posix_profile
-
-        out["PosixProfile"] = capo_transfer.types.posix_profile.serialize_aws_json_1_1(
-            value["posix_profile"]
-        )
-    if "status" in value:
-        import capo_transfer.types.execution_status
-
-        out["Status"] = capo_transfer.types.execution_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "results" in value:
-        import capo_transfer.types.execution_results
-
-        out["Results"] = capo_transfer.types.execution_results.serialize_aws_json_1_1(
-            value["results"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribedExecution:
     out: DescribedExecution = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionId") is not None:

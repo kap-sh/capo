@@ -27,16 +27,3 @@ class ListAgentRuntimeVersionsByCapacityProviderInput(TypedDict, closed=True):
 def serialize_json(value: ListAgentRuntimeVersionsByCapacityProviderInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAgentRuntimeVersionsByCapacityProviderInput:
-    out: ListAgentRuntimeVersionsByCapacityProviderInput = {}  # type: ignore[typeddict-item]
-    if data.get("capacityProviderId") is not None:
-        out["capacity_provider_id"] = data["capacityProviderId"]
-    else:
-        out["capacity_provider_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

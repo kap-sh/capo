@@ -23,32 +23,6 @@ class ListRealtimeContactAnalysisSegmentsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRealtimeContactAnalysisSegmentsV2Response) -> dict:
-    out: dict = {}
-    import capo_connect.types.real_time_contact_analysis_supported_channel
-
-    out["Channel"] = (
-        capo_connect.types.real_time_contact_analysis_supported_channel.serialize_json(
-            value["channel"]
-        )
-    )
-    import capo_connect.types.real_time_contact_analysis_status
-
-    out["Status"] = capo_connect.types.real_time_contact_analysis_status.serialize_json(
-        value["status"]
-    )
-    import capo_connect.types.realtime_contact_analysis_segments
-
-    out["Segments"] = (
-        capo_connect.types.realtime_contact_analysis_segments.serialize_json(
-            value["segments"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRealtimeContactAnalysisSegmentsV2Response:
     out: ListRealtimeContactAnalysisSegmentsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Channel") is not None:

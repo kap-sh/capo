@@ -43,40 +43,6 @@ class DataLakeDataset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeDataset) -> dict:
-    out: dict = {}
-    out["instanceId"] = value["instance_id"]
-    out["namespace"] = value["namespace"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_supplychain.types.data_lake_dataset_schema
-
-    out["schema"] = capo_supplychain.types.data_lake_dataset_schema.serialize_json(
-        value["schema"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "partition_spec" in value:
-        import capo_supplychain.types.data_lake_dataset_partition_spec
-
-        out["partitionSpec"] = (
-            capo_supplychain.types.data_lake_dataset_partition_spec.serialize_json(
-                value["partition_spec"]
-            )
-        )
-    import capo_supplychain.types._prelude.timestamp
-
-    out["createdTime"] = capo_supplychain.types._prelude.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_supplychain.types._prelude.timestamp
-
-    out["lastModifiedTime"] = capo_supplychain.types._prelude.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataLakeDataset:
     out: DataLakeDataset = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

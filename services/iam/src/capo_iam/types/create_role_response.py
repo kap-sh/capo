@@ -17,15 +17,6 @@ class CreateRoleResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateRoleResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.role
-
-    capo_iam.types.role.serialize_query(value["role"], pairs, f"{key_prefix}Role")
-
-
 def deserialize_query(el: Element) -> CreateRoleResponse:
     out: CreateRoleResponse = {}  # type: ignore[typeddict-item]
     child_role = el.find("Role")

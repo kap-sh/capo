@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(value: ApplicationMaintenanceConfigurationUpdate) -> 
         "application_maintenance_window_start_time_update"
     ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ApplicationMaintenanceConfigurationUpdate:
-    out: ApplicationMaintenanceConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationMaintenanceWindowStartTimeUpdate") is not None:
-        out["application_maintenance_window_start_time_update"] = data[
-            "ApplicationMaintenanceWindowStartTimeUpdate"
-        ]
-    else:
-        out["application_maintenance_window_start_time_update"] = ""
-    return out

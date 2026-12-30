@@ -44,37 +44,3 @@ def serialize_json(value: PermissionCondition) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PermissionCondition:
-    out: PermissionCondition = {}  # type: ignore[typeddict-item]
-    if data.get("conditionOperator") is not None:
-        import capo_qbusiness.types.permission_condition_operator
-
-        out["condition_operator"] = (
-            capo_qbusiness.types.permission_condition_operator.deserialize_json(
-                data["conditionOperator"]
-            )
-        )
-    else:
-        import typing
-
-        out["condition_operator"] = typing.cast(
-            "capo_qbusiness.types.permission_condition_operator.PermissionConditionOperator",
-            "",
-        )
-    if data.get("conditionKey") is not None:
-        out["condition_key"] = data["conditionKey"]
-    else:
-        out["condition_key"] = ""
-    if data.get("conditionValues") is not None:
-        import capo_qbusiness.types.permission_condition_values
-
-        out["condition_values"] = (
-            capo_qbusiness.types.permission_condition_values.deserialize_json(
-                data["conditionValues"]
-            )
-        )
-    else:
-        out["condition_values"] = []
-    return out

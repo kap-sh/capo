@@ -16,19 +16,6 @@ class DescribeDocumentClassifierResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDocumentClassifierResponse) -> dict:
-    out: dict = {}
-    if "document_classifier_properties" in value:
-        import capo_comprehend.types.document_classifier_properties
-
-        out["DocumentClassifierProperties"] = (
-            capo_comprehend.types.document_classifier_properties.serialize_aws_json_1_1(
-                value["document_classifier_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDocumentClassifierResponse:
     out: DescribeDocumentClassifierResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierProperties") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDocumentClassifierResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeDocumentClassifierResponse) -> dict:
-    out: dict = {}
-    if "document_classifier_properties" in value:
-        import capo_comprehend.types.document_classifier_properties
-
-        out["DocumentClassifierProperties"] = (
-            capo_comprehend.types.document_classifier_properties.serialize_cbor(
-                value["document_classifier_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeDocumentClassifierResponse:
     out: DescribeDocumentClassifierResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierProperties") is not None:

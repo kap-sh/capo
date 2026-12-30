@@ -11,17 +11,6 @@ ActiveIAMPolicyAssignmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveIAMPolicyAssignmentList) -> list:
-    import capo_quicksight.types.active_iam_policy_assignment
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_quicksight.types.active_iam_policy_assignment.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ActiveIAMPolicyAssignmentList:
     import capo_quicksight.types.active_iam_policy_assignment
 

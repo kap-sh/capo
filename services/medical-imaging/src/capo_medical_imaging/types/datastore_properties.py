@@ -41,44 +41,6 @@ class DatastoreProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatastoreProperties) -> dict:
-    out: dict = {}
-    out["datastoreId"] = value["datastore_id"]
-    out["datastoreName"] = value["datastore_name"]
-    import capo_medical_imaging.types.datastore_status
-
-    out["datastoreStatus"] = capo_medical_imaging.types.datastore_status.serialize_json(
-        value["datastore_status"]
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "lambda_authorizer_arn" in value:
-        out["lambdaAuthorizerArn"] = value["lambda_authorizer_arn"]
-    if "lossless_storage_format" in value:
-        import capo_medical_imaging.types.lossless_storage_format
-
-        out["losslessStorageFormat"] = (
-            capo_medical_imaging.types.lossless_storage_format.serialize_json(
-                value["lossless_storage_format"]
-            )
-        )
-    if "datastore_arn" in value:
-        out["datastoreArn"] = value["datastore_arn"]
-    if "created_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["createdAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_medical_imaging.types.date
-
-        out["updatedAt"] = capo_medical_imaging.types.date.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DatastoreProperties:
     out: DatastoreProperties = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:

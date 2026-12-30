@@ -11,19 +11,6 @@ ValidationExceptionFields: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidationExceptionFields) -> list:
-    import capo_mwaa_serverless.types.validation_exception_field
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mwaa_serverless.types.validation_exception_field.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ValidationExceptionFields:
     import capo_mwaa_serverless.types.validation_exception_field
 

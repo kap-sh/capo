@@ -43,28 +43,3 @@ def serialize_aws_json_1_0(value: ReplicaAutoScalingUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingUpdate:
-    out: ReplicaAutoScalingUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("RegionName") is not None:
-        out["region_name"] = data["RegionName"]
-    else:
-        out["region_name"] = ""
-    if data.get("ReplicaGlobalSecondaryIndexUpdates") is not None:
-        import capo_dynamodb.types.replica_global_secondary_index_auto_scaling_update_list
-
-        out["replica_global_secondary_index_updates"] = (
-            capo_dynamodb.types.replica_global_secondary_index_auto_scaling_update_list.deserialize_aws_json_1_0(
-                data["ReplicaGlobalSecondaryIndexUpdates"]
-            )
-        )
-    if data.get("ReplicaProvisionedReadCapacityAutoScalingUpdate") is not None:
-        import capo_dynamodb.types.auto_scaling_settings_update
-
-        out["replica_provisioned_read_capacity_auto_scaling_update"] = (
-            capo_dynamodb.types.auto_scaling_settings_update.deserialize_aws_json_1_0(
-                data["ReplicaProvisionedReadCapacityAutoScalingUpdate"]
-            )
-        )
-    return out

@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: ListChannelsInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListChannelsInput:
-    out: ListChannelsInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamFilter") is not None:
-        import capo_kinesis.types.stream_filter_list
-
-        out["stream_filter"] = (
-            capo_kinesis.types.stream_filter_list.deserialize_aws_json_1_1(
-                data["StreamFilter"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

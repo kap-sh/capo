@@ -34,45 +34,6 @@ class DeploymentLifecycleHookDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentLifecycleHookDetail) -> dict:
-    out: dict = {}
-    if "hook_id" in value:
-        out["hookId"] = value["hook_id"]
-    if "target_type" in value:
-        import capo_ecs.types.deployment_lifecycle_hook_target_type
-
-        out["targetType"] = (
-            capo_ecs.types.deployment_lifecycle_hook_target_type.serialize_aws_json_1_1(
-                value["target_type"]
-            )
-        )
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "status" in value:
-        import capo_ecs.types.deployment_lifecycle_hook_status
-
-        out["status"] = (
-            capo_ecs.types.deployment_lifecycle_hook_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "expires_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["expiresAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["expires_at"]
-        )
-    if "timeout_action" in value:
-        import capo_ecs.types.deployment_lifecycle_hook_action
-
-        out["timeoutAction"] = (
-            capo_ecs.types.deployment_lifecycle_hook_action.serialize_aws_json_1_1(
-                value["timeout_action"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeploymentLifecycleHookDetail:
     out: DeploymentLifecycleHookDetail = {}  # type: ignore[typeddict-item]
     if data.get("hookId") is not None:

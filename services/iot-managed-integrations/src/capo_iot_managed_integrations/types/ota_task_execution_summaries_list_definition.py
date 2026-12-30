@@ -11,19 +11,6 @@ OtaTaskExecutionSummariesListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaTaskExecutionSummariesListDefinition) -> list:
-    import capo_iot_managed_integrations.types.ota_task_execution_summaries
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iot_managed_integrations.types.ota_task_execution_summaries.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> OtaTaskExecutionSummariesListDefinition:
     import capo_iot_managed_integrations.types.ota_task_execution_summaries
 

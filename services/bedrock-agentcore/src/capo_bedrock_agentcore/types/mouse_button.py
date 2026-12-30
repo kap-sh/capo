@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#MouseButton``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The mouse button to use for a browser mouse action.</p>"""
 MouseButton: TypeAlias = Literal[
@@ -13,7 +13,3 @@ MouseButton: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MouseButton) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MouseButton:
-    return cast(MouseButton, data)

@@ -16,17 +16,6 @@ class GetAcmeExternalAccountBindingCredentialsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetAcmeExternalAccountBindingCredentialsResponse,
-) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "mac_key" in value:
-        out["MacKey"] = value["mac_key"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetAcmeExternalAccountBindingCredentialsResponse:

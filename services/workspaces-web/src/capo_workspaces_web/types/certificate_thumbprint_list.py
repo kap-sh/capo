@@ -13,7 +13,3 @@ CertificateThumbprintList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: CertificateThumbprintList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> CertificateThumbprintList:
-    return [item for item in data if item is not None]

@@ -17,18 +17,6 @@ class UpdateProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProjectResponse) -> dict:
-    out: dict = {}
-    if "last_modified_date" in value:
-        import capo_databrew.types.date
-
-        out["LastModifiedDate"] = capo_databrew.types.date.serialize_json(
-            value["last_modified_date"]
-        )
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateProjectResponse:
     out: UpdateProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("LastModifiedDate") is not None:

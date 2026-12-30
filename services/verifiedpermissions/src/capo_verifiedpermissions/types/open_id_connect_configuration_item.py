@@ -27,29 +27,6 @@ class OpenIdConnectConfigurationItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpenIdConnectConfigurationItem) -> dict:
-    out: dict = {}
-    out["issuer"] = value["issuer"]
-    if "entity_id_prefix" in value:
-        out["entityIdPrefix"] = value["entity_id_prefix"]
-    if "group_configuration" in value:
-        import capo_verifiedpermissions.types.open_id_connect_group_configuration_item
-
-        out["groupConfiguration"] = (
-            capo_verifiedpermissions.types.open_id_connect_group_configuration_item.serialize_aws_json_1_0(
-                value["group_configuration"]
-            )
-        )
-    import capo_verifiedpermissions.types.open_id_connect_token_selection_item
-
-    out["tokenSelection"] = (
-        capo_verifiedpermissions.types.open_id_connect_token_selection_item.serialize_aws_json_1_0(
-            value["token_selection"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectConfigurationItem:
     out: OpenIdConnectConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("issuer") is not None:

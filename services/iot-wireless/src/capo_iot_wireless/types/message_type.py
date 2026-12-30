@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotwireless#MessageType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Sidewalk device message type. Default value is <code>CUSTOM_COMMAND_ID_NOTIFY</code>.</p>"""
 MessageType: TypeAlias = Literal[
@@ -14,7 +14,3 @@ MessageType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MessageType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MessageType:
-    return cast(MessageType, data)

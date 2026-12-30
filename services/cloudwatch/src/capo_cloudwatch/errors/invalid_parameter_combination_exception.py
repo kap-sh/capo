@@ -20,13 +20,6 @@ class InvalidParameterCombinationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvalidParameterCombinationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvalidParameterCombinationException_:
     out: InvalidParameterCombinationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -35,16 +28,6 @@ def deserialize_aws_json_1_0(data: dict) -> InvalidParameterCombinationException
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InvalidParameterCombinationException_,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> InvalidParameterCombinationException_:
     out: InvalidParameterCombinationException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
@@ -54,13 +37,6 @@ def deserialize_query(el: Element) -> InvalidParameterCombinationException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidParameterCombinationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidParameterCombinationException_:
     out: InvalidParameterCombinationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

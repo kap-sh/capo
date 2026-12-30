@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.allowed_capabilities
     import capo_connect.types.attributes
@@ -86,65 +84,6 @@ def serialize_json(value: StartWebRTCContactRequest) -> dict:
 
         out["SegmentAttributes"] = capo_connect.types.segment_attributes.serialize_json(
             value["segment_attributes"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> StartWebRTCContactRequest:
-    out: StartWebRTCContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Attributes") is not None:
-        import capo_connect.types.attributes
-
-        out["attributes"] = capo_connect.types.attributes.deserialize_json(
-            data["Attributes"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ContactFlowId") is not None:
-        out["contact_flow_id"] = data["ContactFlowId"]
-    else:
-        out["contact_flow_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("AllowedCapabilities") is not None:
-        import capo_connect.types.allowed_capabilities
-
-        out["allowed_capabilities"] = (
-            capo_connect.types.allowed_capabilities.deserialize_json(
-                data["AllowedCapabilities"]
-            )
-        )
-    if data.get("ParticipantDetails") is not None:
-        import capo_connect.types.participant_details
-
-        out["participant_details"] = (
-            capo_connect.types.participant_details.deserialize_json(
-                data["ParticipantDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartWebRTCContactRequest.participant_details required"
-        )
-    if data.get("RelatedContactId") is not None:
-        out["related_contact_id"] = data["RelatedContactId"]
-    if data.get("References") is not None:
-        import capo_connect.types.contact_references
-
-        out["references"] = capo_connect.types.contact_references.deserialize_json(
-            data["References"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SegmentAttributes") is not None:
-        import capo_connect.types.segment_attributes
-
-        out["segment_attributes"] = (
-            capo_connect.types.segment_attributes.deserialize_json(
-                data["SegmentAttributes"]
-            )
         )
     return out
 

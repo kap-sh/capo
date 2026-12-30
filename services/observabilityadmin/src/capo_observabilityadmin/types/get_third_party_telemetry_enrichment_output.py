@@ -33,36 +33,6 @@ class GetThirdPartyTelemetryEnrichmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetThirdPartyTelemetryEnrichmentOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    import capo_observabilityadmin.types.third_party_telemetry_enrichment_status
-
-    out["Status"] = (
-        capo_observabilityadmin.types.third_party_telemetry_enrichment_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    import capo_observabilityadmin.types.telemetry_source_configuration_output
-
-    out["TelemetrySourceConfiguration"] = (
-        capo_observabilityadmin.types.telemetry_source_configuration_output.serialize_json(
-            value["telemetry_source_configuration"]
-        )
-    )
-    if "tags" in value:
-        import capo_observabilityadmin.types.tag_map_output
-
-        out["Tags"] = capo_observabilityadmin.types.tag_map_output.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetThirdPartyTelemetryEnrichmentOutput:
     out: GetThirdPartyTelemetryEnrichmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

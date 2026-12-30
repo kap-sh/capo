@@ -27,37 +27,6 @@ class ClusterOperationScalingDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterOperationScalingDetails) -> dict:
-    out: dict = {}
-    if "instance_group_name" in value:
-        out["InstanceGroupName"] = value["instance_group_name"]
-    if "status" in value:
-        import capo_sagemaker.types.cluster_operation_status
-
-        out["Status"] = (
-            capo_sagemaker.types.cluster_operation_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "original" in value:
-        import capo_sagemaker.types.cluster_operation_scaling_configuration
-
-        out["Original"] = (
-            capo_sagemaker.types.cluster_operation_scaling_configuration.serialize_aws_json_1_1(
-                value["original"]
-            )
-        )
-    if "desired" in value:
-        import capo_sagemaker.types.cluster_operation_scaling_configuration
-
-        out["Desired"] = (
-            capo_sagemaker.types.cluster_operation_scaling_configuration.serialize_aws_json_1_1(
-                value["desired"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterOperationScalingDetails:
     out: ClusterOperationScalingDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroupName") is not None:

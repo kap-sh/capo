@@ -36,38 +36,6 @@ class GetDomainVerificationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDomainVerificationResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["domainName"] = value["domain_name"]
-    out["status"] = value["status"]
-    if "txt_method_config" in value:
-        import capo_vpc_lattice.types.txt_method_config
-
-        out["txtMethodConfig"] = (
-            capo_vpc_lattice.types.txt_method_config.serialize_json(
-                value["txt_method_config"]
-            )
-        )
-    import capo_vpc_lattice.types.timestamp
-
-    out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "last_verified_time" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastVerifiedTime"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_verified_time"]
-        )
-    if "tags" in value:
-        import capo_vpc_lattice.types.tag_map
-
-        out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetDomainVerificationResponse:
     out: GetDomainVerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

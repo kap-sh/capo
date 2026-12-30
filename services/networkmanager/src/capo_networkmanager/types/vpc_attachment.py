@@ -20,29 +20,6 @@ class VpcAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcAttachment) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_networkmanager.types.attachment
-
-        out["Attachment"] = capo_networkmanager.types.attachment.serialize_json(
-            value["attachment"]
-        )
-    if "subnet_arns" in value:
-        import capo_networkmanager.types.subnet_arn_list
-
-        out["SubnetArns"] = capo_networkmanager.types.subnet_arn_list.serialize_json(
-            value["subnet_arns"]
-        )
-    if "options" in value:
-        import capo_networkmanager.types.vpc_options
-
-        out["Options"] = capo_networkmanager.types.vpc_options.serialize_json(
-            value["options"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VpcAttachment:
     out: VpcAttachment = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:

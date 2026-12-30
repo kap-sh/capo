@@ -24,25 +24,6 @@ class ServiceHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceHealth) -> dict:
-    out: dict = {}
-    if "service_name" in value:
-        import capo_devops_guru.types.service_name
-
-        out["ServiceName"] = capo_devops_guru.types.service_name.serialize_json(
-            value["service_name"]
-        )
-    if "insight" in value:
-        import capo_devops_guru.types.service_insight_health
-
-        out["Insight"] = capo_devops_guru.types.service_insight_health.serialize_json(
-            value["insight"]
-        )
-    if "analyzed_resource_count" in value:
-        out["AnalyzedResourceCount"] = value["analyzed_resource_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceHealth:
     out: ServiceHealth = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:

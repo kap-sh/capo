@@ -21,20 +21,6 @@ class GetRouterInputSourceMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRouterInputSourceMetadataResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_mediaconnect.types.router_input_source_metadata_details
-
-    out["sourceMetadataDetails"] = (
-        capo_mediaconnect.types.router_input_source_metadata_details.serialize_json(
-            value["source_metadata_details"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRouterInputSourceMetadataResponse:
     out: GetRouterInputSourceMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -11,17 +11,6 @@ ToolResultBlocksDelta: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolResultBlocksDelta) -> list:
-    import capo_bedrock_runtime.types.tool_result_block_delta
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_runtime.types.tool_result_block_delta.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ToolResultBlocksDelta:
     import capo_bedrock_runtime.types.tool_result_block_delta
 

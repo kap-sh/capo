@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.enabled
     import capo_ses.types.identity
@@ -27,18 +25,3 @@ def serialize_query(
     pairs.append(
         (f"{key_prefix}DkimEnabled", "true" if value["dkim_enabled"] else "false")
     )
-
-
-def deserialize_query(el: Element) -> SetIdentityDkimEnabledRequest:
-    out: SetIdentityDkimEnabledRequest = {}  # type: ignore[typeddict-item]
-    child_identity = el.find("Identity")
-    if child_identity is not None:
-        out["identity"] = str(child_identity.text or "")
-    else:
-        out["identity"] = ""
-    child_dkim_enabled = el.find("DkimEnabled")
-    if child_dkim_enabled is not None:
-        out["dkim_enabled"] = (child_dkim_enabled.text or "").lower() == "true"
-    else:
-        out["dkim_enabled"] = False
-    return out

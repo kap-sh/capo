@@ -58,34 +58,3 @@ def serialize_aws_json_1_1(value: DescribeEventsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventsRequest:
-    out: DescribeEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceName") is not None:
-        out["source_name"] = data["SourceName"]
-    if data.get("SourceType") is not None:
-        import capo_dax.types.source_type
-
-        out["source_type"] = capo_dax.types.source_type.deserialize_aws_json_1_1(
-            data["SourceType"]
-        )
-    if data.get("StartTime") is not None:
-        import capo_dax.types.t_stamp
-
-        out["start_time"] = capo_dax.types.t_stamp.deserialize_aws_json_1_1(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_dax.types.t_stamp
-
-        out["end_time"] = capo_dax.types.t_stamp.deserialize_aws_json_1_1(
-            data["EndTime"]
-        )
-    if data.get("Duration") is not None:
-        out["duration"] = data["Duration"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

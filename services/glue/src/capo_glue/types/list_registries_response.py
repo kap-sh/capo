@@ -21,21 +21,6 @@ class ListRegistriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRegistriesResponse) -> dict:
-    out: dict = {}
-    if "registries" in value:
-        import capo_glue.types.registry_list_definition
-
-        out["Registries"] = (
-            capo_glue.types.registry_list_definition.serialize_aws_json_1_1(
-                value["registries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListRegistriesResponse:
     out: ListRegistriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Registries") is not None:

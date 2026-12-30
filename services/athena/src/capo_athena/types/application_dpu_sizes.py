@@ -19,21 +19,6 @@ class ApplicationDPUSizes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationDPUSizes) -> dict:
-    out: dict = {}
-    if "application_runtime_id" in value:
-        out["ApplicationRuntimeId"] = value["application_runtime_id"]
-    if "supported_dpu_sizes" in value:
-        import capo_athena.types.supported_dpu_size_list
-
-        out["SupportedDPUSizes"] = (
-            capo_athena.types.supported_dpu_size_list.serialize_json(
-                value["supported_dpu_sizes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationDPUSizes:
     out: ApplicationDPUSizes = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationRuntimeId") is not None:

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DescribeResourceRequest) -> dict:
     out["OrganizationId"] = value["organization_id"]
     out["ResourceId"] = value["resource_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeResourceRequest:
-    out: DescribeResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    return out

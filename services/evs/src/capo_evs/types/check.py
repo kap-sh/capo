@@ -23,29 +23,6 @@ class Check(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Check) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_evs.types.check_type
-
-        out["type"] = capo_evs.types.check_type.serialize_aws_json_1_0(value["type"])
-    if "id" in value:
-        out["id"] = value["id"]
-    if "result" in value:
-        import capo_evs.types.check_result
-
-        out["result"] = capo_evs.types.check_result.serialize_aws_json_1_0(
-            value["result"]
-        )
-    if "impaired_since" in value:
-        import capo_evs.types._prelude.timestamp
-
-        out["impairedSince"] = capo_evs.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["impaired_since"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Check:
     out: Check = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

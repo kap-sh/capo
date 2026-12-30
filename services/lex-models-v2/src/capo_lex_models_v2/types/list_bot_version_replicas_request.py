@@ -43,28 +43,3 @@ def serialize_json(value: ListBotVersionReplicasRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListBotVersionReplicasRequest:
-    out: ListBotVersionReplicasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("replicaRegion") is not None:
-        out["replica_region"] = data["replicaRegion"]
-    else:
-        out["replica_region"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("sortBy") is not None:
-        import capo_lex_models_v2.types.bot_version_replica_sort_by
-
-        out["sort_by"] = (
-            capo_lex_models_v2.types.bot_version_replica_sort_by.deserialize_json(
-                data["sortBy"]
-            )
-        )
-    return out

@@ -32,18 +32,3 @@ def serialize_json(value: PutFindingsPublicationConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutFindingsPublicationConfigurationRequest:
-    out: PutFindingsPublicationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("securityHubConfiguration") is not None:
-        import capo_macie2.types.security_hub_configuration
-
-        out["security_hub_configuration"] = (
-            capo_macie2.types.security_hub_configuration.deserialize_json(
-                data["securityHubConfiguration"]
-            )
-        )
-    return out

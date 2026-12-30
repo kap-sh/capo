@@ -28,23 +28,6 @@ class CreateAnalysisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnalysisResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "analysis_id" in value:
-        out["AnalysisId"] = value["analysis_id"]
-    if "creation_status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["CreationStatus"] = capo_quicksight.types.resource_status.serialize_json(
-            value["creation_status"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAnalysisResponse:
     out: CreateAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

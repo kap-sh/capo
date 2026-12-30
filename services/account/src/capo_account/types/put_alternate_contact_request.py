@@ -43,33 +43,6 @@ def serialize_json(value: PutAlternateContactRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutAlternateContactRequest:
-    out: PutAlternateContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Title") is not None:
-        out["title"] = data["Title"]
-    else:
-        out["title"] = ""
-    if data.get("EmailAddress") is not None:
-        out["email_address"] = data["EmailAddress"]
-    else:
-        out["email_address"] = ""
-    if data.get("PhoneNumber") is not None:
-        out["phone_number"] = data["PhoneNumber"]
-    else:
-        out["phone_number"] = ""
-    if data.get("AlternateContactType") is not None:
-        out["alternate_contact_type"] = data["AlternateContactType"]
-    else:
-        out["alternate_contact_type"] = ""
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    return out
-
-
 def redact_sensitive(value: PutAlternateContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

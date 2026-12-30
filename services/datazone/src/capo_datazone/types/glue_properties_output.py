@@ -16,19 +16,6 @@ class GluePropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GluePropertiesOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_datazone.types.connection_status
-
-        out["status"] = capo_datazone.types.connection_status.serialize_json(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GluePropertiesOutput:
     out: GluePropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

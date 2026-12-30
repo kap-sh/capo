@@ -38,24 +38,3 @@ def serialize_aws_json_1_0(value: QueryComputeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> QueryComputeRequest:
-    out: QueryComputeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ComputeMode") is not None:
-        import capo_timestream_query.types.compute_mode
-
-        out["compute_mode"] = (
-            capo_timestream_query.types.compute_mode.deserialize_aws_json_1_0(
-                data["ComputeMode"]
-            )
-        )
-    if data.get("ProvisionedCapacity") is not None:
-        import capo_timestream_query.types.provisioned_capacity_request
-
-        out["provisioned_capacity"] = (
-            capo_timestream_query.types.provisioned_capacity_request.deserialize_aws_json_1_0(
-                data["ProvisionedCapacity"]
-            )
-        )
-    return out

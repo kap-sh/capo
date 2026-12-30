@@ -26,24 +26,6 @@ class PolicyDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PolicyDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "policy_name" in value:
-        pairs.append((f"{key_prefix}PolicyName", str(value["policy_name"])))
-    if "policy_type_name" in value:
-        pairs.append((f"{key_prefix}PolicyTypeName", str(value["policy_type_name"])))
-    if "policy_attribute_descriptions" in value:
-        import capo_elastic_load_balancing.types.policy_attribute_descriptions
-
-        capo_elastic_load_balancing.types.policy_attribute_descriptions.serialize_query(
-            value["policy_attribute_descriptions"],
-            pairs,
-            f"{key_prefix}PolicyAttributeDescriptions",
-        )
-
-
 def deserialize_query(el: Element) -> PolicyDescription:
     out: PolicyDescription = {}  # type: ignore[typeddict-item]
     child_policy_name = el.find("PolicyName")

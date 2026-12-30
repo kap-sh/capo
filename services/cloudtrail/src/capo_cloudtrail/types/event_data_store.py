@@ -49,51 +49,6 @@ class EventDataStore(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventDataStore) -> dict:
-    out: dict = {}
-    if "event_data_store_arn" in value:
-        out["EventDataStoreArn"] = value["event_data_store_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "termination_protection_enabled" in value:
-        out["TerminationProtectionEnabled"] = value["termination_protection_enabled"]
-    if "status" in value:
-        import capo_cloudtrail.types.event_data_store_status
-
-        out["Status"] = (
-            capo_cloudtrail.types.event_data_store_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "advanced_event_selectors" in value:
-        import capo_cloudtrail.types.advanced_event_selectors
-
-        out["AdvancedEventSelectors"] = (
-            capo_cloudtrail.types.advanced_event_selectors.serialize_aws_json_1_1(
-                value["advanced_event_selectors"]
-            )
-        )
-    if "multi_region_enabled" in value:
-        out["MultiRegionEnabled"] = value["multi_region_enabled"]
-    if "organization_enabled" in value:
-        out["OrganizationEnabled"] = value["organization_enabled"]
-    if "retention_period" in value:
-        out["RetentionPeriod"] = value["retention_period"]
-    if "created_timestamp" in value:
-        import capo_cloudtrail.types.date
-
-        out["CreatedTimestamp"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["created_timestamp"]
-        )
-    if "updated_timestamp" in value:
-        import capo_cloudtrail.types.date
-
-        out["UpdatedTimestamp"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["updated_timestamp"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventDataStore:
     out: EventDataStore = {}  # type: ignore[typeddict-item]
     if data.get("EventDataStoreArn") is not None:

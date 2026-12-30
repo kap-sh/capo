@@ -43,34 +43,6 @@ _ResponseStream: TypeAlias = (
 ResponseStream: TypeAlias = AnyIterator[_ResponseStream]
 
 
-def serialize_event_json(value: _ResponseStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(f"ResponseStream: cannot serialize unknown event {name!r}")
-        case {"PayloadPart": payload}:
-            import capo_sagemaker_runtime.types.payload_part
-
-            return capo_sagemaker_runtime.types.payload_part.serialize_event_json(
-                payload
-            )
-        case {"ModelStreamError": payload}:
-            import capo_sagemaker_runtime.errors.model_stream_error
-
-            return (
-                capo_sagemaker_runtime.errors.model_stream_error.serialize_event_json(
-                    payload
-                )
-            )
-        case {"InternalStreamFailure": payload}:
-            import capo_sagemaker_runtime.errors.internal_stream_failure
-
-            return capo_sagemaker_runtime.errors.internal_stream_failure.serialize_event_json(
-                payload
-            )
-        case _:
-            raise ValueError(f"ResponseStream: unrecognized variant {value!r}")
-
-
 def deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _ResponseStream:

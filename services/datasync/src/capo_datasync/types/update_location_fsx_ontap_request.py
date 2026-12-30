@@ -38,25 +38,6 @@ def serialize_aws_json_1_1(value: UpdateLocationFsxOntapRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateLocationFsxOntapRequest:
-    out: UpdateLocationFsxOntapRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LocationArn") is not None:
-        out["location_arn"] = data["LocationArn"]
-    else:
-        out["location_arn"] = ""
-    if data.get("Protocol") is not None:
-        import capo_datasync.types.fsx_update_protocol
-
-        out["protocol"] = (
-            capo_datasync.types.fsx_update_protocol.deserialize_aws_json_1_1(
-                data["Protocol"]
-            )
-        )
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateLocationFsxOntapRequest) -> dict:
     out: dict = {}
@@ -69,23 +50,6 @@ def serialize_cbor(value: UpdateLocationFsxOntapRequest) -> dict:
         )
     if "subdirectory" in value:
         out["Subdirectory"] = value["subdirectory"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateLocationFsxOntapRequest:
-    out: UpdateLocationFsxOntapRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LocationArn") is not None:
-        out["location_arn"] = data["LocationArn"]
-    else:
-        out["location_arn"] = ""
-    if data.get("Protocol") is not None:
-        import capo_datasync.types.fsx_update_protocol
-
-        out["protocol"] = capo_datasync.types.fsx_update_protocol.deserialize_cbor(
-            data["Protocol"]
-        )
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
     return out
 
 

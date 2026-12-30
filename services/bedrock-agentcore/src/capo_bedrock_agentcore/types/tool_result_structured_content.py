@@ -24,35 +24,6 @@ class ToolResultStructuredContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolResultStructuredContent) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "task_status" in value:
-        import capo_bedrock_agentcore.types.task_status
-
-        out["taskStatus"] = capo_bedrock_agentcore.types.task_status.serialize_json(
-            value["task_status"]
-        )
-    if "stdout" in value:
-        out["stdout"] = value["stdout"]
-    if "stderr" in value:
-        out["stderr"] = value["stderr"]
-    if "exit_code" in value:
-        out["exitCode"] = value["exit_code"]
-    if "execution_time" in value:
-        out["executionTime"] = (
-            "NaN"
-            if value["execution_time"] != value["execution_time"]
-            else "Infinity"
-            if value["execution_time"] == float("inf")
-            else "-Infinity"
-            if value["execution_time"] == float("-inf")
-            else value["execution_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ToolResultStructuredContent:
     out: ToolResultStructuredContent = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

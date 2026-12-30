@@ -28,19 +28,6 @@ class ComponentState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ComponentState) -> dict:
-    out: dict = {}
-    if "service_name" in value:
-        out["serviceName"] = value["service_name"]
-    if "service_instance_name" in value:
-        out["serviceInstanceName"] = value["service_instance_name"]
-    if "service_spec" in value:
-        out["serviceSpec"] = value["service_spec"]
-    if "template_file" in value:
-        out["templateFile"] = value["template_file"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ComponentState:
     out: ComponentState = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:

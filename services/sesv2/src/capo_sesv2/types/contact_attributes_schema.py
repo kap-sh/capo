@@ -20,14 +20,3 @@ def serialize_json(input_to_serialize: ContactAttributesSchema) -> dict:
 
         out[key] = capo_sesv2.types.contact_attribute_type.serialize_json(value)
     return out
-
-
-def deserialize_json(data: dict) -> ContactAttributesSchema:
-    out: ContactAttributesSchema = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_sesv2.types.contact_attribute_type
-
-        out[key] = capo_sesv2.types.contact_attribute_type.deserialize_json(value)
-    return out

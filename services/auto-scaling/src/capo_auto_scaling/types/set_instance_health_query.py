@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.should_respect_grace_period
     import capo_auto_scaling.types.xml_string_max_len19
@@ -43,19 +41,3 @@ def serialize_query(
                 "true" if value["should_respect_grace_period"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> SetInstanceHealthQuery:
-    out: SetInstanceHealthQuery = {}  # type: ignore[typeddict-item]
-    child_instance_id = el.find("InstanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_health_status = el.find("HealthStatus")
-    if child_health_status is not None:
-        out["health_status"] = str(child_health_status.text or "")
-    child_should_respect_grace_period = el.find("ShouldRespectGracePeriod")
-    if child_should_respect_grace_period is not None:
-        out["should_respect_grace_period"] = (
-            child_should_respect_grace_period.text or ""
-        ).lower() == "true"
-    return out

@@ -17,19 +17,6 @@ class GetImagePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImagePipelineResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "image_pipeline" in value:
-        import capo_imagebuilder.types.image_pipeline
-
-        out["imagePipeline"] = capo_imagebuilder.types.image_pipeline.serialize_json(
-            value["image_pipeline"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetImagePipelineResponse:
     out: GetImagePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

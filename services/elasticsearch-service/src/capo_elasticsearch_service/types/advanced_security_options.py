@@ -32,33 +32,6 @@ class AdvancedSecurityOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedSecurityOptions) -> dict:
-    out: dict = {}
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "internal_user_database_enabled" in value:
-        out["InternalUserDatabaseEnabled"] = value["internal_user_database_enabled"]
-    if "saml_options" in value:
-        import capo_elasticsearch_service.types.saml_options_output
-
-        out["SAMLOptions"] = (
-            capo_elasticsearch_service.types.saml_options_output.serialize_json(
-                value["saml_options"]
-            )
-        )
-    if "anonymous_auth_disable_date" in value:
-        import capo_elasticsearch_service.types.disable_timestamp
-
-        out["AnonymousAuthDisableDate"] = (
-            capo_elasticsearch_service.types.disable_timestamp.serialize_json(
-                value["anonymous_auth_disable_date"]
-            )
-        )
-    if "anonymous_auth_enabled" in value:
-        out["AnonymousAuthEnabled"] = value["anonymous_auth_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> AdvancedSecurityOptions:
     out: AdvancedSecurityOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:

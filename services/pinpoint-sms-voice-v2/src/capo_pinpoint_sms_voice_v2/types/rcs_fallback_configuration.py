@@ -45,24 +45,3 @@ def serialize_aws_json_1_0(value: RcsFallbackConfiguration) -> dict:
     if "origination_identity" in value:
         out["OriginationIdentity"] = value["origination_identity"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsFallbackConfiguration:
-    out: RcsFallbackConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Channel") is not None:
-        out["channel"] = data["Channel"]
-    else:
-        out["channel"] = ""
-    if data.get("MessageBody") is not None:
-        out["message_body"] = data["MessageBody"]
-    if data.get("MediaUrls") is not None:
-        import capo_pinpoint_sms_voice_v2.types.media_url_list
-
-        out["media_urls"] = (
-            capo_pinpoint_sms_voice_v2.types.media_url_list.deserialize_aws_json_1_0(
-                data["MediaUrls"]
-            )
-        )
-    if data.get("OriginationIdentity") is not None:
-        out["origination_identity"] = data["OriginationIdentity"]
-    return out

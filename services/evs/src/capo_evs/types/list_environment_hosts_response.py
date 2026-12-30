@@ -17,19 +17,6 @@ class ListEnvironmentHostsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnvironmentHostsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "environment_hosts" in value:
-        import capo_evs.types.host_list
-
-        out["environmentHosts"] = capo_evs.types.host_list.serialize_aws_json_1_0(
-            value["environment_hosts"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentHostsResponse:
     out: ListEnvironmentHostsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

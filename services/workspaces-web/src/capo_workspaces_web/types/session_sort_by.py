@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workspacesweb#SessionSortBy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SessionSortBy: TypeAlias = Literal[
     "StartTimeAscending",
@@ -11,7 +11,3 @@ SessionSortBy: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SessionSortBy) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SessionSortBy:
-    return cast(SessionSortBy, data)

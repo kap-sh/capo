@@ -12,10 +12,3 @@ class ListGremlinQueriesInput(TypedDict, closed=True):
 def serialize_json(value: ListGremlinQueriesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListGremlinQueriesInput:
-    out: ListGremlinQueriesInput = {}  # type: ignore[typeddict-item]
-    if data.get("includeWaiting") is not None:
-        out["include_waiting"] = data["includeWaiting"]
-    return out

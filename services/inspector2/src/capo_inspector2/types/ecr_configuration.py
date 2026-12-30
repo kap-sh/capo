@@ -32,16 +32,3 @@ def serialize_json(value: EcrConfiguration) -> dict:
     if "pull_date_rescan_mode" in value:
         out["pullDateRescanMode"] = value["pull_date_rescan_mode"]
     return out
-
-
-def deserialize_json(data: dict) -> EcrConfiguration:
-    out: EcrConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("rescanDuration") is not None:
-        out["rescan_duration"] = data["rescanDuration"]
-    else:
-        out["rescan_duration"] = ""
-    if data.get("pullDateRescanDuration") is not None:
-        out["pull_date_rescan_duration"] = data["pullDateRescanDuration"]
-    if data.get("pullDateRescanMode") is not None:
-        out["pull_date_rescan_mode"] = data["pullDateRescanMode"]
-    return out

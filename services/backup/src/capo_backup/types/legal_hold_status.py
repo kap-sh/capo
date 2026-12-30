@@ -11,9 +11,5 @@ LegalHoldStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LegalHoldStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LegalHoldStatus:
     return cast(LegalHoldStatus, data)

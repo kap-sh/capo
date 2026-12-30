@@ -11,17 +11,6 @@ ListGroupResourcesItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupResourcesItemList) -> list:
-    import capo_resource_groups.types.list_group_resources_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_resource_groups.types.list_group_resources_item.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ListGroupResourcesItemList:
     import capo_resource_groups.types.list_group_resources_item
 

@@ -19,21 +19,6 @@ class ListCertificateAuthoritiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCertificateAuthoritiesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "certificate_authorities" in value:
-        import capo_acm_pca.types.certificate_authorities
-
-        out["CertificateAuthorities"] = (
-            capo_acm_pca.types.certificate_authorities.serialize_aws_json_1_1(
-                value["certificate_authorities"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCertificateAuthoritiesResponse:
     out: ListCertificateAuthoritiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListCertificateAuthoritiesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCertificateAuthoritiesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "certificate_authorities" in value:
-        import capo_acm_pca.types.certificate_authorities
-
-        out["CertificateAuthorities"] = (
-            capo_acm_pca.types.certificate_authorities.serialize_cbor(
-                value["certificate_authorities"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListCertificateAuthoritiesResponse:
     out: ListCertificateAuthoritiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

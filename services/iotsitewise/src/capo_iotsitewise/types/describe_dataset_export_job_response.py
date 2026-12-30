@@ -44,44 +44,6 @@ class DescribeDatasetExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDatasetExportJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["workspaceName"] = value["workspace_name"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    import capo_iotsitewise.types.dataset_export_job_status
-
-    out["status"] = capo_iotsitewise.types.dataset_export_job_status.serialize_json(
-        value["status"]
-    )
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["startedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["started_at"]
-    )
-    if "completed_at" in value:
-        import capo_iotsitewise.types._prelude.timestamp
-
-        out["completedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["completed_at"]
-        )
-    out["destinationS3Uri"] = value["destination_s3_uri"]
-    import capo_iotsitewise.types.export_error_report_location
-
-    out["errorReportLocation"] = (
-        capo_iotsitewise.types.export_error_report_location.serialize_json(
-            value["error_report_location"]
-        )
-    )
-    import capo_iotsitewise.types.processing_input
-
-    out["input"] = capo_iotsitewise.types.processing_input.serialize_json(
-        value["input"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDatasetExportJobResponse:
     out: DescribeDatasetExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

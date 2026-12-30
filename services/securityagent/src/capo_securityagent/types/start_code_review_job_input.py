@@ -29,22 +29,3 @@ def serialize_json(value: StartCodeReviewJobInput) -> dict:
             value["diff_source"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartCodeReviewJobInput:
-    out: StartCodeReviewJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("codeReviewId") is not None:
-        out["code_review_id"] = data["codeReviewId"]
-    else:
-        out["code_review_id"] = ""
-    if data.get("diffSource") is not None:
-        import capo_securityagent.types.diff_source
-
-        out["diff_source"] = capo_securityagent.types.diff_source.deserialize_json(
-            data["diffSource"]
-        )
-    return out

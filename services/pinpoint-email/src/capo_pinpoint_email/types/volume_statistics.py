@@ -20,19 +20,6 @@ class VolumeStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VolumeStatistics) -> dict:
-    out: dict = {}
-    if "inbox_raw_count" in value:
-        out["InboxRawCount"] = value["inbox_raw_count"]
-    if "spam_raw_count" in value:
-        out["SpamRawCount"] = value["spam_raw_count"]
-    if "projected_inbox" in value:
-        out["ProjectedInbox"] = value["projected_inbox"]
-    if "projected_spam" in value:
-        out["ProjectedSpam"] = value["projected_spam"]
-    return out
-
-
 def deserialize_json(data: dict) -> VolumeStatistics:
     out: VolumeStatistics = {}  # type: ignore[typeddict-item]
     if data.get("InboxRawCount") is not None:

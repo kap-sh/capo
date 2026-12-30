@@ -22,16 +22,3 @@ def serialize_json(input_to_serialize: TaskPropertiesMap) -> dict:
             capo_customer_profiles.types.operator_properties_keys.serialize_json(key)
         ] = value
     return out
-
-
-def deserialize_json(data: dict) -> TaskPropertiesMap:
-    out: TaskPropertiesMap = {}
-    for key, value in data.items():
-        import capo_customer_profiles.types.operator_properties_keys
-
-        if value is None:
-            continue
-        out[
-            capo_customer_profiles.types.operator_properties_keys.deserialize_json(key)
-        ] = value
-    return out

@@ -20,17 +20,6 @@ class PutSigningProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSigningProfileResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "profile_version" in value:
-        out["profileVersion"] = value["profile_version"]
-    if "profile_version_arn" in value:
-        out["profileVersionArn"] = value["profile_version_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutSigningProfileResponse:
     out: PutSigningProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

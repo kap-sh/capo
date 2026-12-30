@@ -26,29 +26,6 @@ class CodeRemediationTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeRemediationTaskDetails) -> dict:
-    out: dict = {}
-    if "repo_name" in value:
-        out["repoName"] = value["repo_name"]
-    if "code_diff_link" in value:
-        out["codeDiffLink"] = value["code_diff_link"]
-    if "pull_request_link" in value:
-        out["pullRequestLink"] = value["pull_request_link"]
-    if "status" in value:
-        import capo_securityagent.types.code_remediation_job_status
-
-        out["status"] = (
-            capo_securityagent.types.code_remediation_job_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeRemediationTaskDetails:
     out: CodeRemediationTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("repoName") is not None:

@@ -14,14 +14,6 @@ class SqlRow(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SqlRow) -> dict:
-    out: dict = {}
-    import capo_context.types.sql_value_list
-
-    out["values"] = capo_context.types.sql_value_list.serialize_cbor(value["values"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> SqlRow:
     out: SqlRow = {}  # type: ignore[typeddict-item]
     if data.get("values") is not None:

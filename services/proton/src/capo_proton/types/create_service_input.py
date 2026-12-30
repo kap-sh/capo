@@ -66,41 +66,6 @@ def serialize_aws_json_1_0(value: CreateServiceInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateServiceInput:
-    out: CreateServiceInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("templateMajorVersion") is not None:
-        out["template_major_version"] = data["templateMajorVersion"]
-    else:
-        out["template_major_version"] = ""
-    if data.get("templateMinorVersion") is not None:
-        out["template_minor_version"] = data["templateMinorVersion"]
-    if data.get("spec") is not None:
-        out["spec"] = data["spec"]
-    else:
-        out["spec"] = ""
-    if data.get("repositoryConnectionArn") is not None:
-        out["repository_connection_arn"] = data["repositoryConnectionArn"]
-    if data.get("repositoryId") is not None:
-        out["repository_id"] = data["repositoryId"]
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    if data.get("tags") is not None:
-        import capo_proton.types.tag_list
-
-        out["tags"] = capo_proton.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateServiceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

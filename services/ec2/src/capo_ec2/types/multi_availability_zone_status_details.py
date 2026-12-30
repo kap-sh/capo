@@ -29,30 +29,6 @@ class MultiAvailabilityZoneStatusDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MultiAvailabilityZoneStatusDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "replication_data_state" in value:
-        import capo_ec2.types.replication_data_state
-
-        capo_ec2.types.replication_data_state.serialize_ec2_query(
-            value["replication_data_state"], pairs, f"{key_prefix}ReplicationDataState"
-        )
-    if "failover_readiness" in value:
-        import capo_ec2.types.failover_readiness
-
-        capo_ec2.types.failover_readiness.serialize_ec2_query(
-            value["failover_readiness"], pairs, f"{key_prefix}FailoverReadiness"
-        )
-    if "catchup_progress" in value:
-        pairs.append((f"{key_prefix}CatchupProgress", str(value["catchup_progress"])))
-    if "catchup_total_bytes" in value:
-        pairs.append(
-            (f"{key_prefix}CatchupTotalBytes", str(value["catchup_total_bytes"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> MultiAvailabilityZoneStatusDetails:
     out: MultiAvailabilityZoneStatusDetails = {}  # type: ignore[typeddict-item]
     child_replication_data_state = el.find("replicationDataState")

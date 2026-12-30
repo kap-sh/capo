@@ -9,9 +9,5 @@ SnapStartOptimizationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapStartOptimizationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SnapStartOptimizationStatus:
     return cast(SnapStartOptimizationStatus, data)

@@ -13,17 +13,6 @@ class MessageBody(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessageBody) -> dict:
-    out: dict = {}
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "html" in value:
-        out["Html"] = value["html"]
-    if "message_malformed" in value:
-        out["MessageMalformed"] = value["message_malformed"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MessageBody:
     out: MessageBody = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
@@ -36,17 +25,6 @@ def deserialize_aws_json_1_0(data: dict) -> MessageBody:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MessageBody) -> dict:
-    out: dict = {}
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "html" in value:
-        out["Html"] = value["html"]
-    if "message_malformed" in value:
-        out["MessageMalformed"] = value["message_malformed"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MessageBody:
     out: MessageBody = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:

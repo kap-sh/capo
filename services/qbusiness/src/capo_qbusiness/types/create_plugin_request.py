@@ -70,53 +70,6 @@ def serialize_json(value: CreatePluginRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePluginRequest:
-    out: CreatePluginRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("type") is not None:
-        import capo_qbusiness.types.plugin_type
-
-        out["type"] = capo_qbusiness.types.plugin_type.deserialize_json(data["type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_qbusiness.types.plugin_type.PluginType", "")
-    if data.get("authConfiguration") is not None:
-        import capo_qbusiness.types.plugin_auth_configuration
-
-        out["auth_configuration"] = (
-            capo_qbusiness.types.plugin_auth_configuration.deserialize_json(
-                data["authConfiguration"]
-            )
-        )
-    else:
-        out["auth_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("serverUrl") is not None:
-        out["server_url"] = data["serverUrl"]
-    if data.get("customPluginConfiguration") is not None:
-        import capo_qbusiness.types.custom_plugin_configuration
-
-        out["custom_plugin_configuration"] = (
-            capo_qbusiness.types.custom_plugin_configuration.deserialize_json(
-                data["customPluginConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_qbusiness.types.tags
-
-        out["tags"] = capo_qbusiness.types.tags.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreatePluginRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_plugin_configuration" in value:

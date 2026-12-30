@@ -22,20 +22,3 @@ def serialize_json(value: PutAccountPreferencesRequest) -> dict:
         value["resource_id_type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutAccountPreferencesRequest:
-    out: PutAccountPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceIdType") is not None:
-        import capo_efs.types.resource_id_type
-
-        out["resource_id_type"] = capo_efs.types.resource_id_type.deserialize_json(
-            data["ResourceIdType"]
-        )
-    else:
-        import typing
-
-        out["resource_id_type"] = typing.cast(
-            "capo_efs.types.resource_id_type.ResourceIdType", ""
-        )
-    return out

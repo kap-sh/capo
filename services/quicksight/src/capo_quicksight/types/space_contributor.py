@@ -19,24 +19,6 @@ class SpaceContributor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceContributor) -> dict:
-    out: dict = {}
-    if "user_name" in value:
-        out["userName"] = value["user_name"]
-    out["rawFileSizeBytes"] = value["raw_file_size_bytes"]
-    if "percentage" in value:
-        out["percentage"] = (
-            "NaN"
-            if value["percentage"] != value["percentage"]
-            else "Infinity"
-            if value["percentage"] == float("inf")
-            else "-Infinity"
-            if value["percentage"] == float("-inf")
-            else value["percentage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SpaceContributor:
     out: SpaceContributor = {}  # type: ignore[typeddict-item]
     if data.get("userName") is not None:

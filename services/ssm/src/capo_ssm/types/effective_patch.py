@@ -17,21 +17,6 @@ class EffectivePatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EffectivePatch) -> dict:
-    out: dict = {}
-    if "patch" in value:
-        import capo_ssm.types.patch
-
-        out["Patch"] = capo_ssm.types.patch.serialize_aws_json_1_1(value["patch"])
-    if "patch_status" in value:
-        import capo_ssm.types.patch_status
-
-        out["PatchStatus"] = capo_ssm.types.patch_status.serialize_aws_json_1_1(
-            value["patch_status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EffectivePatch:
     out: EffectivePatch = {}  # type: ignore[typeddict-item]
     if data.get("Patch") is not None:

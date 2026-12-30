@@ -30,21 +30,6 @@ def serialize_json(value: SampleWithResponseStreamRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SampleWithResponseStreamRequest:
-    out: SampleWithResponseStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Body") is not None:
-        import capo_sagemakerjobruntime.types.inference_request_body
-
-        out["body"] = (
-            capo_sagemakerjobruntime.types.inference_request_body.deserialize_json(
-                data["Body"]
-            )
-        )
-    else:
-        out["body"] = b""
-    return out
-
-
 def redact_sensitive(value: SampleWithResponseStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

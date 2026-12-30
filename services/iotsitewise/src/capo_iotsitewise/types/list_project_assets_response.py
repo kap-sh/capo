@@ -17,18 +17,6 @@ class ListProjectAssetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProjectAssetsResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.asset_i_ds
-
-    out["assetIds"] = capo_iotsitewise.types.asset_i_ds.serialize_json(
-        value["asset_ids"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProjectAssetsResponse:
     out: ListProjectAssetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetIds") is not None:

@@ -30,18 +30,3 @@ def serialize_json(value: SearchCriteria) -> dict:
 
         out["sort"] = capo_medical_imaging.types.sort.serialize_json(value["sort"])
     return out
-
-
-def deserialize_json(data: dict) -> SearchCriteria:
-    out: SearchCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_medical_imaging.types.search_filters
-
-        out["filters"] = capo_medical_imaging.types.search_filters.deserialize_json(
-            data["filters"]
-        )
-    if data.get("sort") is not None:
-        import capo_medical_imaging.types.sort
-
-        out["sort"] = capo_medical_imaging.types.sort.deserialize_json(data["sort"])
-    return out

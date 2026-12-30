@@ -22,33 +22,6 @@ class ReservedNodeConfigurationOption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReservedNodeConfigurationOption, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source_reserved_node" in value:
-        import capo_redshift.types.reserved_node
-
-        capo_redshift.types.reserved_node.serialize_query(
-            value["source_reserved_node"], pairs, f"{key_prefix}SourceReservedNode"
-        )
-    if "target_reserved_node_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TargetReservedNodeCount",
-                str(value["target_reserved_node_count"]),
-            )
-        )
-    if "target_reserved_node_offering" in value:
-        import capo_redshift.types.reserved_node_offering
-
-        capo_redshift.types.reserved_node_offering.serialize_query(
-            value["target_reserved_node_offering"],
-            pairs,
-            f"{key_prefix}TargetReservedNodeOffering",
-        )
-
-
 def deserialize_query(el: Element) -> ReservedNodeConfigurationOption:
     out: ReservedNodeConfigurationOption = {}  # type: ignore[typeddict-item]
     child_source_reserved_node = el.find("SourceReservedNode")

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.qbusiness#MessageUsefulnessReason``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MessageUsefulnessReason: TypeAlias = Literal[
     "NOT_FACTUALLY_CORRECT",
@@ -21,7 +21,3 @@ MessageUsefulnessReason: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MessageUsefulnessReason) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MessageUsefulnessReason:
-    return cast(MessageUsefulnessReason, data)

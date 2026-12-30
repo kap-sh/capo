@@ -100,67 +100,6 @@ def serialize_json(value: PlanOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PlanOptions:
-    out: PlanOptions = {}  # type: ignore[typeddict-item]
-    if data.get("pricingModelPreference") is not None:
-        import capo_appmonetization.types.pricing_model
-
-        out["pricing_model_preference"] = (
-            capo_appmonetization.types.pricing_model.deserialize_json(
-                data["pricingModelPreference"]
-            )
-        )
-    if data.get("freeTierInclusion") is not None:
-        import capo_appmonetization.types.plan_inclusion
-
-        out["free_tier_inclusion"] = (
-            capo_appmonetization.types.plan_inclusion.deserialize_json(
-                data["freeTierInclusion"]
-            )
-        )
-    if data.get("maxTierInclusion") is not None:
-        import capo_appmonetization.types.plan_inclusion
-
-        out["max_tier_inclusion"] = (
-            capo_appmonetization.types.plan_inclusion.deserialize_json(
-                data["maxTierInclusion"]
-            )
-        )
-    if data.get("annualPlanInclusion") is not None:
-        import capo_appmonetization.types.plan_inclusion
-
-        out["annual_plan_inclusion"] = (
-            capo_appmonetization.types.plan_inclusion.deserialize_json(
-                data["annualPlanInclusion"]
-            )
-        )
-    if data.get("creditPackInclusion") is not None:
-        import capo_appmonetization.types.plan_inclusion
-
-        out["credit_pack_inclusion"] = (
-            capo_appmonetization.types.plan_inclusion.deserialize_json(
-                data["creditPackInclusion"]
-            )
-        )
-    if data.get("planPrices") is not None:
-        import capo_appmonetization.types.plan_price_list
-
-        out["plan_prices"] = (
-            capo_appmonetization.types.plan_price_list.deserialize_json(
-                data["planPrices"]
-            )
-        )
-    if data.get("publishedPrice") is not None:
-        import capo_appmonetization.types.published_price
-
-        out["published_price"] = (
-            capo_appmonetization.types.published_price.deserialize_json(
-                data["publishedPrice"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: PlanOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plan_prices" in value:

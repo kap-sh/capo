@@ -40,36 +40,3 @@ def serialize_json(value: SamplingBoostStatisticsDocument) -> dict:
     out["TotalCount"] = value.get("total_count", 0)
     out["SampledAnomalyCount"] = value.get("sampled_anomaly_count", 0)
     return out
-
-
-def deserialize_json(data: dict) -> SamplingBoostStatisticsDocument:
-    out: SamplingBoostStatisticsDocument = {}  # type: ignore[typeddict-item]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    else:
-        out["rule_name"] = ""
-    if data.get("ServiceName") is not None:
-        out["service_name"] = data["ServiceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("Timestamp") is not None:
-        import capo_xray.types.timestamp
-
-        out["timestamp"] = capo_xray.types.timestamp.deserialize_json(data["Timestamp"])
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("AnomalyCount") is not None:
-        out["anomaly_count"] = data["AnomalyCount"]
-    else:
-        out["anomaly_count"] = 0
-    if data.get("TotalCount") is not None:
-        out["total_count"] = data["TotalCount"]
-    else:
-        out["total_count"] = 0
-    if data.get("SampledAnomalyCount") is not None:
-        out["sampled_anomaly_count"] = data["SampledAnomalyCount"]
-    else:
-        out["sampled_anomaly_count"] = 0
-    return out

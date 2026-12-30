@@ -18,14 +18,3 @@ def serialize_json(value: CustomFieldsFilterList) -> list:
     for item in value:
         out.append(capo_connectcases.types.custom_fields_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> CustomFieldsFilterList:
-    import capo_connectcases.types.custom_fields_filter
-
-    out: CustomFieldsFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connectcases.types.custom_fields_filter.deserialize_json(item))
-    return out

@@ -36,36 +36,6 @@ class FindingSummaryV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingSummaryV2) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.timestamp
-
-    out["analyzedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["analyzed_at"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["createdAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "error" in value:
-        out["error"] = value["error"]
-    out["id"] = value["id"]
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    out["resourceType"] = value["resource_type"]
-    out["resourceOwnerAccount"] = value["resource_owner_account"]
-    out["status"] = value["status"]
-    import capo_accessanalyzer.types.timestamp
-
-    out["updatedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingSummaryV2:
     out: FindingSummaryV2 = {}  # type: ignore[typeddict-item]
     if data.get("analyzedAt") is not None:

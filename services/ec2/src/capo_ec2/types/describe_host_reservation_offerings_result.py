@@ -19,22 +19,6 @@ class DescribeHostReservationOfferingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeHostReservationOfferingsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "offering_set" in value:
-        import capo_ec2.types.host_offering_set
-
-        capo_ec2.types.host_offering_set.serialize_ec2_query(
-            value["offering_set"], pairs, f"{key_prefix}OfferingSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeHostReservationOfferingsResult:
     out: DescribeHostReservationOfferingsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

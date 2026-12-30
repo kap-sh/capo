@@ -18,16 +18,5 @@ def serialize_json(value: MetadataFormInputs) -> list:
     return out
 
 
-def deserialize_json(data: list) -> MetadataFormInputs:
-    import capo_datazone.types.form_input
-
-    out: MetadataFormInputs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_datazone.types.form_input.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: MetadataFormInputs) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

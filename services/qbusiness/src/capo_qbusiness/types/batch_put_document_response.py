@@ -16,17 +16,6 @@ class BatchPutDocumentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutDocumentResponse) -> dict:
-    out: dict = {}
-    if "failed_documents" in value:
-        import capo_qbusiness.types.failed_documents
-
-        out["failedDocuments"] = capo_qbusiness.types.failed_documents.serialize_json(
-            value["failed_documents"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutDocumentResponse:
     out: BatchPutDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("failedDocuments") is not None:

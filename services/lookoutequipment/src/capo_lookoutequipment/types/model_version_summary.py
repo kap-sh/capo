@@ -41,49 +41,6 @@ class ModelVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ModelVersionSummary) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    if "model_version" in value:
-        out["ModelVersion"] = value["model_version"]
-    if "model_version_arn" in value:
-        out["ModelVersionArn"] = value["model_version_arn"]
-    if "created_at" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["CreatedAt"] = capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "status" in value:
-        import capo_lookoutequipment.types.model_version_status
-
-        out["Status"] = (
-            capo_lookoutequipment.types.model_version_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "source_type" in value:
-        import capo_lookoutequipment.types.model_version_source_type
-
-        out["SourceType"] = (
-            capo_lookoutequipment.types.model_version_source_type.serialize_aws_json_1_0(
-                value["source_type"]
-            )
-        )
-    if "model_quality" in value:
-        import capo_lookoutequipment.types.model_quality
-
-        out["ModelQuality"] = (
-            capo_lookoutequipment.types.model_quality.serialize_aws_json_1_0(
-                value["model_quality"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ModelVersionSummary:
     out: ModelVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

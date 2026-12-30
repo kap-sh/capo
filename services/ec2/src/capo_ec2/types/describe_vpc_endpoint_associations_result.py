@@ -21,24 +21,6 @@ class DescribeVpcEndpointAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpcEndpointAssociationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_endpoint_associations" in value:
-        import capo_ec2.types.vpc_endpoint_association_set
-
-        capo_ec2.types.vpc_endpoint_association_set.serialize_ec2_query(
-            value["vpc_endpoint_associations"],
-            pairs,
-            f"{key_prefix}VpcEndpointAssociationSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeVpcEndpointAssociationsResult:
     out: DescribeVpcEndpointAssociationsResult = {}  # type: ignore[typeddict-item]
     child_vpc_endpoint_associations = el.find("vpcEndpointAssociationSet")

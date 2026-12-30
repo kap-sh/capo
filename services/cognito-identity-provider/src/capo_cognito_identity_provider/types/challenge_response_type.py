@@ -21,27 +21,6 @@ class ChallengeResponseType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChallengeResponseType) -> dict:
-    out: dict = {}
-    if "challenge_name" in value:
-        import capo_cognito_identity_provider.types.challenge_name
-
-        out["ChallengeName"] = (
-            capo_cognito_identity_provider.types.challenge_name.serialize_aws_json_1_1(
-                value["challenge_name"]
-            )
-        )
-    if "challenge_response" in value:
-        import capo_cognito_identity_provider.types.challenge_response
-
-        out["ChallengeResponse"] = (
-            capo_cognito_identity_provider.types.challenge_response.serialize_aws_json_1_1(
-                value["challenge_response"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ChallengeResponseType:
     out: ChallengeResponseType = {}  # type: ignore[typeddict-item]
     if data.get("ChallengeName") is not None:

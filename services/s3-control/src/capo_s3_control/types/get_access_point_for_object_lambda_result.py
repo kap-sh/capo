@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.creation_date
@@ -31,34 +31,6 @@ class GetAccessPointForObjectLambdaResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetAccessPointForObjectLambdaResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "name" in value:
-        SubElement(el, "Name").text = str(value["name"])
-    if "public_access_block_configuration" in value:
-        import capo_s3_control.types.public_access_block_configuration
-
-        capo_s3_control.types.public_access_block_configuration.serialize_xml(
-            value["public_access_block_configuration"],
-            el,
-            "PublicAccessBlockConfiguration",
-        )
-    if "creation_date" in value:
-        import capo_s3_control.types.creation_date
-
-        capo_s3_control.types.creation_date.serialize_xml(
-            value["creation_date"], el, "CreationDate"
-        )
-    if "alias" in value:
-        import capo_s3_control.types.object_lambda_access_point_alias
-
-        capo_s3_control.types.object_lambda_access_point_alias.serialize_xml(
-            value["alias"], el, "Alias"
-        )
-
-
 def deserialize_xml(el: Element) -> GetAccessPointForObjectLambdaResult:
     out: GetAccessPointForObjectLambdaResult = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

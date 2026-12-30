@@ -17,19 +17,6 @@ class GetTableReplicationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableReplicationStatusResponse) -> dict:
-    out: dict = {}
-    out["sourceTableArn"] = value["source_table_arn"]
-    import capo_s3tables.types.replication_destination_statuses
-
-    out["destinations"] = (
-        capo_s3tables.types.replication_destination_statuses.serialize_json(
-            value["destinations"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableReplicationStatusResponse:
     out: GetTableReplicationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceTableArn") is not None:

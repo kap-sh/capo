@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.metrics
     import capo_auto_scaling.types.xml_string_max_len255
@@ -35,18 +33,3 @@ def serialize_query(
         capo_auto_scaling.types.metrics.serialize_query(
             value["metrics"], pairs, f"{key_prefix}Metrics"
         )
-
-
-def deserialize_query(el: Element) -> DisableMetricsCollectionQuery:
-    out: DisableMetricsCollectionQuery = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_metrics = el.find("Metrics")
-    if child_metrics is not None:
-        import capo_auto_scaling.types.metrics
-
-        out["metrics"] = capo_auto_scaling.types.metrics.deserialize_query(
-            child_metrics
-        )
-    return out

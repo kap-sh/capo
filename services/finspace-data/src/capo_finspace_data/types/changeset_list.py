@@ -11,15 +11,6 @@ ChangesetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangesetList) -> list:
-    import capo_finspace_data.types.changeset_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_finspace_data.types.changeset_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ChangesetList:
     import capo_finspace_data.types.changeset_summary
 

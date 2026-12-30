@@ -19,14 +19,6 @@ class ImplementationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImplementationSummary) -> dict:
-    out: dict = {}
-    out["Type"] = value["type"]
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImplementationSummary:
     out: ImplementationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

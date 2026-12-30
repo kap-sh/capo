@@ -17,20 +17,6 @@ class ListInboundInvitationsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListInboundInvitationsOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.inbound_invitation_summary_list
-
-    out["invitationSummaries"] = (
-        capo_assurance.types.inbound_invitation_summary_list.serialize_cbor(
-            value["invitation_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListInboundInvitationsOutput:
     out: ListInboundInvitationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("invitationSummaries") is not None:

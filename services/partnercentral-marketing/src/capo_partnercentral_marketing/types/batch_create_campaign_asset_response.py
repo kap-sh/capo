@@ -19,26 +19,6 @@ class BatchCreateCampaignAssetResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateCampaignAssetResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_marketing.types.batch_create_campaign_asset_errors
-
-    out["Errors"] = (
-        capo_partnercentral_marketing.types.batch_create_campaign_asset_errors.serialize_cbor(
-            value["errors"]
-        )
-    )
-    if "successful" in value:
-        import capo_partnercentral_marketing.types.batch_create_campaign_asset_results
-
-        out["Successful"] = (
-            capo_partnercentral_marketing.types.batch_create_campaign_asset_results.serialize_cbor(
-                value["successful"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchCreateCampaignAssetResponse:
     out: BatchCreateCampaignAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

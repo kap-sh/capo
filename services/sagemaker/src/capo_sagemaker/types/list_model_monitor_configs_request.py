@@ -44,22 +44,3 @@ def serialize_aws_json_1_1(value: ListModelMonitorConfigsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListModelMonitorConfigsRequest:
-    out: ListModelMonitorConfigsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TargetType") is not None:
-        import capo_sagemaker.types.model_monitor_target_type
-
-        out["target_type"] = (
-            capo_sagemaker.types.model_monitor_target_type.deserialize_aws_json_1_1(
-                data["TargetType"]
-            )
-        )
-    if data.get("TargetName") is not None:
-        out["target_name"] = data["TargetName"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

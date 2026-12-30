@@ -22,27 +22,6 @@ class ValidateStateMachineDefinitionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidateStateMachineDefinitionOutput) -> dict:
-    out: dict = {}
-    import capo_sfn.types.validate_state_machine_definition_result_code
-
-    out["result"] = (
-        capo_sfn.types.validate_state_machine_definition_result_code.serialize_aws_json_1_0(
-            value["result"]
-        )
-    )
-    import capo_sfn.types.validate_state_machine_definition_diagnostic_list
-
-    out["diagnostics"] = (
-        capo_sfn.types.validate_state_machine_definition_diagnostic_list.serialize_aws_json_1_0(
-            value["diagnostics"]
-        )
-    )
-    if "truncated" in value:
-        out["truncated"] = value["truncated"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ValidateStateMachineDefinitionOutput:
     out: ValidateStateMachineDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:

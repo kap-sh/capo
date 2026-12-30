@@ -16,16 +16,6 @@ class SampleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleResponse) -> dict:
-    out: dict = {}
-    import capo_sagemakerjobruntime.types.inference_response_body
-
-    out["Body"] = capo_sagemakerjobruntime.types.inference_response_body.serialize_json(
-        value["body"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SampleResponse:
     out: SampleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:

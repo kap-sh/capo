@@ -17,15 +17,6 @@ class UpdateFleetPortSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFleetPortSettingsOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateFleetPortSettingsOutput:
     out: UpdateFleetPortSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateFleetPortSettingsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFleetPortSettingsOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateFleetPortSettingsOutput:
     out: UpdateFleetPortSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

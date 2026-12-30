@@ -58,67 +58,6 @@ class DeleteGlobalResolverOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGlobalResolverOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["clientToken"] = value["client_token"]
-    out["dnsName"] = value["dns_name"]
-    if "observability_region" in value:
-        out["observabilityRegion"] = value["observability_region"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_route53globalresolver.types.regions
-
-    out["regions"] = capo_route53globalresolver.types.regions.serialize_json(
-        value["regions"]
-    )
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["createdAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["updatedAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["updated_at"]
-        )
-    )
-    import capo_route53globalresolver.types.cr_resource_status
-
-    out["status"] = capo_route53globalresolver.types.cr_resource_status.serialize_json(
-        value["status"]
-    )
-    import capo_route53globalresolver.types.i_pv4_addresses
-
-    out["ipv4Addresses"] = (
-        capo_route53globalresolver.types.i_pv4_addresses.serialize_json(
-            value["ipv4_addresses"]
-        )
-    )
-    if "ipv6_addresses" in value:
-        import capo_route53globalresolver.types.i_pv6_addresses
-
-        out["ipv6Addresses"] = (
-            capo_route53globalresolver.types.i_pv6_addresses.serialize_json(
-                value["ipv6_addresses"]
-            )
-        )
-    if "ip_address_type" in value:
-        import capo_route53globalresolver.types.global_resolver_ip_address_type
-
-        out["ipAddressType"] = (
-            capo_route53globalresolver.types.global_resolver_ip_address_type.serialize_json(
-                value["ip_address_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteGlobalResolverOutput:
     out: DeleteGlobalResolverOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

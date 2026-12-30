@@ -32,21 +32,6 @@ class CustomVerificationEmailTemplateMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomVerificationEmailTemplateMetadata) -> dict:
-    out: dict = {}
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "from_email_address" in value:
-        out["FromEmailAddress"] = value["from_email_address"]
-    if "template_subject" in value:
-        out["TemplateSubject"] = value["template_subject"]
-    if "success_redirection_url" in value:
-        out["SuccessRedirectionURL"] = value["success_redirection_url"]
-    if "failure_redirection_url" in value:
-        out["FailureRedirectionURL"] = value["failure_redirection_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> CustomVerificationEmailTemplateMetadata:
     out: CustomVerificationEmailTemplateMetadata = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:

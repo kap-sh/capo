@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.servicediscovery#CustomHealthStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CustomHealthStatus: TypeAlias = Literal[
     "HEALTHY",
@@ -13,14 +13,6 @@ def serialize_aws_json_1_1(value: CustomHealthStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CustomHealthStatus:
-    return cast(CustomHealthStatus, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CustomHealthStatus) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> CustomHealthStatus:
-    return cast(CustomHealthStatus, data)

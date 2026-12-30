@@ -30,35 +30,6 @@ class StateTemplateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StateTemplateSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "signal_catalog_arn" in value:
-        out["signalCatalogArn"] = value["signal_catalog_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "creation_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["creationTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["lastModificationTime"] = (
-            capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-                value["last_modification_time"]
-            )
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StateTemplateSummary:
     out: StateTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

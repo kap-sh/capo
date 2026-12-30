@@ -10,9 +10,5 @@ MultiplexAlertState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexAlertState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MultiplexAlertState:
     return cast(MultiplexAlertState, data)

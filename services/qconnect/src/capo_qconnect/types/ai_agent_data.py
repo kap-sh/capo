@@ -54,47 +54,6 @@ class AIAgentData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIAgentData) -> dict:
-    out: dict = {}
-    out["assistantId"] = value["assistant_id"]
-    out["assistantArn"] = value["assistant_arn"]
-    out["aiAgentId"] = value["ai_agent_id"]
-    out["aiAgentArn"] = value["ai_agent_arn"]
-    out["name"] = value["name"]
-    out["type"] = value["type"]
-    import capo_qconnect.types.ai_agent_configuration
-
-    out["configuration"] = capo_qconnect.types.ai_agent_configuration.serialize_json(
-        value["configuration"]
-    )
-    if "modified_time" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["modifiedTime"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-            value["modified_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["lastModifiedTime"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["lastModifiedRegion"] = value["last_modified_region"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["visibilityStatus"] = value["visibility_status"]
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    if "origin" in value:
-        out["origin"] = value["origin"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> AIAgentData:
     out: AIAgentData = {}  # type: ignore[typeddict-item]
     if data.get("assistantId") is not None:

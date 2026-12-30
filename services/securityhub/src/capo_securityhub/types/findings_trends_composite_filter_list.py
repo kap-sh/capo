@@ -20,18 +20,3 @@ def serialize_json(value: FindingsTrendsCompositeFilterList) -> list:
             capo_securityhub.types.findings_trends_composite_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> FindingsTrendsCompositeFilterList:
-    import capo_securityhub.types.findings_trends_composite_filter
-
-    out: FindingsTrendsCompositeFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityhub.types.findings_trends_composite_filter.deserialize_json(
-                item
-            )
-        )
-    return out

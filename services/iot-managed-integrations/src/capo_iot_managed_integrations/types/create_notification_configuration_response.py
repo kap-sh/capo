@@ -14,19 +14,6 @@ class CreateNotificationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotificationConfigurationResponse) -> dict:
-    out: dict = {}
-    if "event_type" in value:
-        import capo_iot_managed_integrations.types.event_type
-
-        out["EventType"] = (
-            capo_iot_managed_integrations.types.event_type.serialize_json(
-                value["event_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNotificationConfigurationResponse:
     out: CreateNotificationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventType") is not None:

@@ -41,37 +41,6 @@ def serialize_json(value: UpdateImageSetMetadataRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateImageSetMetadataRequest:
-    out: UpdateImageSetMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datastoreId") is not None:
-        out["datastore_id"] = data["datastoreId"]
-    else:
-        out["datastore_id"] = ""
-    if data.get("imageSetId") is not None:
-        out["image_set_id"] = data["imageSetId"]
-    else:
-        out["image_set_id"] = ""
-    if data.get("latestVersionId") is not None:
-        out["latest_version_id"] = data["latestVersionId"]
-    else:
-        out["latest_version_id"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    if data.get("includeStudyImageSets") is not None:
-        out["include_study_image_sets"] = data["includeStudyImageSets"]
-    if data.get("updateImageSetMetadataUpdates") is not None:
-        import capo_medical_imaging.types.metadata_updates
-
-        out["update_image_set_metadata_updates"] = (
-            capo_medical_imaging.types.metadata_updates.deserialize_json(
-                data["updateImageSetMetadataUpdates"]
-            )
-        )
-    else:
-        out["update_image_set_metadata_updates"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: UpdateImageSetMetadataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_image_set_metadata_updates" in value:

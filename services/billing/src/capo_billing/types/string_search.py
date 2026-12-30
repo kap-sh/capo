@@ -26,26 +26,3 @@ def serialize_aws_json_1_0(value: StringSearch) -> dict:
     )
     out["searchValue"] = value["search_value"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StringSearch:
-    out: StringSearch = {}  # type: ignore[typeddict-item]
-    if data.get("searchOption") is not None:
-        import capo_billing.types.search_option
-
-        out["search_option"] = (
-            capo_billing.types.search_option.deserialize_aws_json_1_0(
-                data["searchOption"]
-            )
-        )
-    else:
-        import typing
-
-        out["search_option"] = typing.cast(
-            "capo_billing.types.search_option.SearchOption", ""
-        )
-    if data.get("searchValue") is not None:
-        out["search_value"] = data["searchValue"]
-    else:
-        out["search_value"] = ""
-    return out

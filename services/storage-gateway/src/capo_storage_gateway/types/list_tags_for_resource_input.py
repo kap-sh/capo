@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: ListTagsForResourceInput) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceInput:
-    out: ListTagsForResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

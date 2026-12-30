@@ -24,29 +24,6 @@ class RouteServerRouteInstallationDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RouteServerRouteInstallationDetail, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "route_table_id" in value:
-        pairs.append((f"{key_prefix}RouteTableId", str(value["route_table_id"])))
-    if "route_installation_status" in value:
-        import capo_ec2.types.route_server_route_installation_status
-
-        capo_ec2.types.route_server_route_installation_status.serialize_ec2_query(
-            value["route_installation_status"],
-            pairs,
-            f"{key_prefix}RouteInstallationStatus",
-        )
-    if "route_installation_status_reason" in value:
-        pairs.append(
-            (
-                f"{key_prefix}RouteInstallationStatusReason",
-                str(value["route_installation_status_reason"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RouteServerRouteInstallationDetail:
     out: RouteServerRouteInstallationDetail = {}  # type: ignore[typeddict-item]
     child_route_table_id = el.find("routeTableId")

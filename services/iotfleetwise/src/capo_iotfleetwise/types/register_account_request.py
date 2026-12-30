@@ -37,24 +37,3 @@ def serialize_aws_json_1_0(value: RegisterAccountRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RegisterAccountRequest:
-    out: RegisterAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("timestreamResources") is not None:
-        import capo_iotfleetwise.types.timestream_resources
-
-        out["timestream_resources"] = (
-            capo_iotfleetwise.types.timestream_resources.deserialize_aws_json_1_0(
-                data["timestreamResources"]
-            )
-        )
-    if data.get("iamResources") is not None:
-        import capo_iotfleetwise.types.iam_resources
-
-        out["iam_resources"] = (
-            capo_iotfleetwise.types.iam_resources.deserialize_aws_json_1_0(
-                data["iamResources"]
-            )
-        )
-    return out

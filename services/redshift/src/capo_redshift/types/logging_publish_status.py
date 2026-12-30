@@ -18,18 +18,6 @@ class LoggingPublishStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LoggingPublishStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "s3_tables" in value:
-        import capo_redshift.types.s3_table_publish_status
-
-        capo_redshift.types.s3_table_publish_status.serialize_query(
-            value["s3_tables"], pairs, f"{key_prefix}S3Tables"
-        )
-
-
 def deserialize_query(el: Element) -> LoggingPublishStatus:
     out: LoggingPublishStatus = {}  # type: ignore[typeddict-item]
     child_s3_tables = el.find("S3Tables")

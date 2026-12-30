@@ -14,12 +14,6 @@ class EnvironmentEnterSessionActionDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentEnterSessionActionDefinitionSummary) -> dict:
-    out: dict = {}
-    out["environmentId"] = value["environment_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentEnterSessionActionDefinitionSummary:
     out: EnvironmentEnterSessionActionDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

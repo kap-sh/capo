@@ -49,32 +49,6 @@ class ConfiguredAudienceModelAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredAudienceModelAssociation) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["configuredAudienceModelArn"] = value["configured_audience_model_arn"]
-    out["membershipId"] = value["membership_id"]
-    out["membershipArn"] = value["membership_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    out["collaborationArn"] = value["collaboration_arn"]
-    out["name"] = value["name"]
-    out["manageResourcePolicies"] = value["manage_resource_policies"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfiguredAudienceModelAssociation:
     out: ConfiguredAudienceModelAssociation = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

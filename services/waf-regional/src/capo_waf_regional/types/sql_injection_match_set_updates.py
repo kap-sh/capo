@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: SqlInjectionMatchSetUpdates) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> SqlInjectionMatchSetUpdates:
-    import capo_waf_regional.types.sql_injection_match_set_update
-
-    out: SqlInjectionMatchSetUpdates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_waf_regional.types.sql_injection_match_set_update.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

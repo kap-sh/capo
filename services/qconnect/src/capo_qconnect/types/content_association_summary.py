@@ -38,29 +38,6 @@ class ContentAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentAssociationSummary) -> dict:
-    out: dict = {}
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["contentId"] = value["content_id"]
-    out["contentArn"] = value["content_arn"]
-    out["contentAssociationId"] = value["content_association_id"]
-    out["contentAssociationArn"] = value["content_association_arn"]
-    out["associationType"] = value["association_type"]
-    import capo_qconnect.types.content_association_contents
-
-    out["associationData"] = (
-        capo_qconnect.types.content_association_contents.serialize_json(
-            value["association_data"]
-        )
-    )
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ContentAssociationSummary:
     out: ContentAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:

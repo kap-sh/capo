@@ -42,49 +42,6 @@ class PipelineSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineSummary) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_osis.types.pipeline_status
-
-        out["Status"] = capo_osis.types.pipeline_status.serialize_json(value["status"])
-    if "status_reason" in value:
-        import capo_osis.types.pipeline_status_reason
-
-        out["StatusReason"] = capo_osis.types.pipeline_status_reason.serialize_json(
-            value["status_reason"]
-        )
-    if "pipeline_name" in value:
-        out["PipelineName"] = value["pipeline_name"]
-    if "pipeline_arn" in value:
-        out["PipelineArn"] = value["pipeline_arn"]
-    if "min_units" in value:
-        out["MinUnits"] = value["min_units"]
-    if "max_units" in value:
-        out["MaxUnits"] = value["max_units"]
-    if "created_at" in value:
-        import capo_osis.types.timestamp
-
-        out["CreatedAt"] = capo_osis.types.timestamp.serialize_json(value["created_at"])
-    if "last_updated_at" in value:
-        import capo_osis.types.timestamp
-
-        out["LastUpdatedAt"] = capo_osis.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "destinations" in value:
-        import capo_osis.types.pipeline_destination_list
-
-        out["Destinations"] = capo_osis.types.pipeline_destination_list.serialize_json(
-            value["destinations"]
-        )
-    if "tags" in value:
-        import capo_osis.types.tag_list
-
-        out["Tags"] = capo_osis.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> PipelineSummary:
     out: PipelineSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

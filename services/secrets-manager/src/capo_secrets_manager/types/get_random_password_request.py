@@ -70,24 +70,3 @@ def serialize_aws_json_1_1(value: GetRandomPasswordRequest) -> dict:
     if "require_each_included_type" in value:
         out["RequireEachIncludedType"] = value["require_each_included_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRandomPasswordRequest:
-    out: GetRandomPasswordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PasswordLength") is not None:
-        out["password_length"] = data["PasswordLength"]
-    if data.get("ExcludeCharacters") is not None:
-        out["exclude_characters"] = data["ExcludeCharacters"]
-    if data.get("ExcludeNumbers") is not None:
-        out["exclude_numbers"] = data["ExcludeNumbers"]
-    if data.get("ExcludePunctuation") is not None:
-        out["exclude_punctuation"] = data["ExcludePunctuation"]
-    if data.get("ExcludeUppercase") is not None:
-        out["exclude_uppercase"] = data["ExcludeUppercase"]
-    if data.get("ExcludeLowercase") is not None:
-        out["exclude_lowercase"] = data["ExcludeLowercase"]
-    if data.get("IncludeSpace") is not None:
-        out["include_space"] = data["IncludeSpace"]
-    if data.get("RequireEachIncludedType") is not None:
-        out["require_each_included_type"] = data["RequireEachIncludedType"]
-    return out

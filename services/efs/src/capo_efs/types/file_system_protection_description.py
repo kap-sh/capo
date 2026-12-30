@@ -16,19 +16,6 @@ class FileSystemProtectionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSystemProtectionDescription) -> dict:
-    out: dict = {}
-    if "replication_overwrite_protection" in value:
-        import capo_efs.types.replication_overwrite_protection
-
-        out["ReplicationOverwriteProtection"] = (
-            capo_efs.types.replication_overwrite_protection.serialize_json(
-                value["replication_overwrite_protection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FileSystemProtectionDescription:
     out: FileSystemProtectionDescription = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationOverwriteProtection") is not None:

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent_runtime._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agent_runtime._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.caller_chain
@@ -33,35 +33,6 @@ class InlineAgentTracePart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineAgentTracePart) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "trace" in value:
-        import capo_bedrock_agent_runtime.types.trace
-
-        out["trace"] = capo_bedrock_agent_runtime.types.trace.serialize_json(
-            value["trace"]
-        )
-    if "caller_chain" in value:
-        import capo_bedrock_agent_runtime.types.caller_chain
-
-        out["callerChain"] = (
-            capo_bedrock_agent_runtime.types.caller_chain.serialize_json(
-                value["caller_chain"]
-            )
-        )
-    if "event_time" in value:
-        import capo_bedrock_agent_runtime._protocol.serialize
-
-        out["eventTime"] = capo_bedrock_agent_runtime._protocol.serialize.fmt_date_time(
-            value["event_time"]
-        )
-    if "collaborator_name" in value:
-        out["collaboratorName"] = value["collaborator_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> InlineAgentTracePart:
     out: InlineAgentTracePart = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
@@ -89,17 +60,6 @@ def deserialize_json(data: dict) -> InlineAgentTracePart:
     if data.get("collaboratorName") is not None:
         out["collaborator_name"] = data["collaboratorName"]
     return out
-
-
-def serialize_event_json(value: InlineAgentTracePart) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "trace",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> InlineAgentTracePart:

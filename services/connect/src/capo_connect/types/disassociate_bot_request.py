@@ -37,24 +37,3 @@ def serialize_json(value: DisassociateBotRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateBotRequest:
-    out: DisassociateBotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("LexBot") is not None:
-        import capo_connect.types.lex_bot
-
-        out["lex_bot"] = capo_connect.types.lex_bot.deserialize_json(data["LexBot"])
-    if data.get("LexV2Bot") is not None:
-        import capo_connect.types.lex_v2_bot
-
-        out["lex_v2_bot"] = capo_connect.types.lex_v2_bot.deserialize_json(
-            data["LexV2Bot"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

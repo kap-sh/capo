@@ -41,23 +41,6 @@ def serialize_aws_json_1_1(value: ListConstraintsForPortfolioInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListConstraintsForPortfolioInput:
-    out: ListConstraintsForPortfolioInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListConstraintsForPortfolioInput) -> dict:
     out: dict = {}
@@ -70,21 +53,4 @@ def serialize_cbor(value: ListConstraintsForPortfolioInput) -> dict:
         out["PageSize"] = value["page_size"]
     if "page_token" in value:
         out["PageToken"] = value["page_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListConstraintsForPortfolioInput:
-    out: ListConstraintsForPortfolioInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
     return out

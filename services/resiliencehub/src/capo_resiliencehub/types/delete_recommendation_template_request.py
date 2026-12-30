@@ -23,14 +23,3 @@ def serialize_json(value: DeleteRecommendationTemplateRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRecommendationTemplateRequest:
-    out: DeleteRecommendationTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recommendationTemplateArn") is not None:
-        out["recommendation_template_arn"] = data["recommendationTemplateArn"]
-    else:
-        out["recommendation_template_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -21,27 +21,6 @@ class GetQueryResultsMonitorTopContributorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryResultsMonitorTopContributorsOutput) -> dict:
-    out: dict = {}
-    if "unit" in value:
-        import capo_networkflowmonitor.types.metric_unit
-
-        out["unit"] = capo_networkflowmonitor.types.metric_unit.serialize_json(
-            value["unit"]
-        )
-    if "top_contributors" in value:
-        import capo_networkflowmonitor.types.monitor_top_contributors_row_list
-
-        out["topContributors"] = (
-            capo_networkflowmonitor.types.monitor_top_contributors_row_list.serialize_json(
-                value["top_contributors"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetQueryResultsMonitorTopContributorsOutput:
     out: GetQueryResultsMonitorTopContributorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:

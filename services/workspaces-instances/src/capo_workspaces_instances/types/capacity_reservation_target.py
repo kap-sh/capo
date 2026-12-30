@@ -32,17 +32,6 @@ def serialize_aws_json_1_0(value: CapacityReservationTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CapacityReservationTarget:
-    out: CapacityReservationTarget = {}  # type: ignore[typeddict-item]
-    if data.get("CapacityReservationId") is not None:
-        out["capacity_reservation_id"] = data["CapacityReservationId"]
-    if data.get("CapacityReservationResourceGroupArn") is not None:
-        out["capacity_reservation_resource_group_arn"] = data[
-            "CapacityReservationResourceGroupArn"
-        ]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CapacityReservationTarget) -> dict:
     out: dict = {}
@@ -51,16 +40,5 @@ def serialize_cbor(value: CapacityReservationTarget) -> dict:
     if "capacity_reservation_resource_group_arn" in value:
         out["CapacityReservationResourceGroupArn"] = value[
             "capacity_reservation_resource_group_arn"
-        ]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CapacityReservationTarget:
-    out: CapacityReservationTarget = {}  # type: ignore[typeddict-item]
-    if data.get("CapacityReservationId") is not None:
-        out["capacity_reservation_id"] = data["CapacityReservationId"]
-    if data.get("CapacityReservationResourceGroupArn") is not None:
-        out["capacity_reservation_resource_group_arn"] = data[
-            "CapacityReservationResourceGroupArn"
         ]
     return out

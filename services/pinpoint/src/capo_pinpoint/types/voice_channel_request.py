@@ -19,10 +19,3 @@ def serialize_json(value: VoiceChannelRequest) -> dict:
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> VoiceChannelRequest:
-    out: VoiceChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    return out

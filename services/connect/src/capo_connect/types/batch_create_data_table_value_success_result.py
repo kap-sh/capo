@@ -25,23 +25,6 @@ class BatchCreateDataTableValueSuccessResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateDataTableValueSuccessResult) -> dict:
-    out: dict = {}
-    import capo_connect.types.primary_values_set
-
-    out["PrimaryValues"] = capo_connect.types.primary_values_set.serialize_json(
-        value["primary_values"]
-    )
-    out["AttributeName"] = value["attribute_name"]
-    out["RecordId"] = value["record_id"]
-    import capo_connect.types.data_table_lock_version
-
-    out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
-        value["lock_version"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateDataTableValueSuccessResult:
     out: BatchCreateDataTableValueSuccessResult = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryValues") is not None:

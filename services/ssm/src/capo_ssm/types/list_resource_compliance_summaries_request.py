@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: ListResourceComplianceSummariesRequest) -> dic
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListResourceComplianceSummariesRequest:
-    out: ListResourceComplianceSummariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_ssm.types.compliance_string_filter_list
-
-        out["filters"] = (
-            capo_ssm.types.compliance_string_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -25,17 +25,6 @@ class ModelErrorException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelErrorException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "original_status_code" in value:
-        out["originalStatusCode"] = value["original_status_code"]
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelErrorException_:
     out: ModelErrorException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

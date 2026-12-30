@@ -29,35 +29,6 @@ class InstanceGroupMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceGroupMetadata) -> dict:
-    out: dict = {}
-    if "failure_message" in value:
-        out["FailureMessage"] = value["failure_message"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    if "capacity_reservation" in value:
-        import capo_sagemaker.types.capacity_reservation
-
-        out["CapacityReservation"] = (
-            capo_sagemaker.types.capacity_reservation.serialize_aws_json_1_1(
-                value["capacity_reservation"]
-            )
-        )
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "security_group_ids" in value:
-        import capo_sagemaker.types.security_group_ids
-
-        out["SecurityGroupIds"] = (
-            capo_sagemaker.types.security_group_ids.serialize_aws_json_1_1(
-                value["security_group_ids"]
-            )
-        )
-    if "ami_override" in value:
-        out["AmiOverride"] = value["ami_override"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceGroupMetadata:
     out: InstanceGroupMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FailureMessage") is not None:

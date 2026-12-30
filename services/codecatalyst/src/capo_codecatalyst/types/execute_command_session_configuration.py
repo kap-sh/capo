@@ -30,20 +30,3 @@ def serialize_json(value: ExecuteCommandSessionConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ExecuteCommandSessionConfiguration:
-    out: ExecuteCommandSessionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("command") is not None:
-        out["command"] = data["command"]
-    else:
-        out["command"] = ""
-    if data.get("arguments") is not None:
-        import capo_codecatalyst.types.execute_command_session_configuration_arguments
-
-        out["arguments"] = (
-            capo_codecatalyst.types.execute_command_session_configuration_arguments.deserialize_json(
-                data["arguments"]
-            )
-        )
-    return out

@@ -18,37 +18,6 @@ class QueryScores(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryScores) -> dict:
-    out: dict = {}
-    if "fused" in value:
-        out["fused"] = (
-            "NaN"
-            if value["fused"] != value["fused"]
-            else "Infinity"
-            if value["fused"] == float("inf")
-            else "-Infinity"
-            if value["fused"] == float("-inf")
-            else value["fused"]
-        )
-    if "bm25_scores" in value:
-        import capo_s3vectors.types.bm25_score_list
-
-        out["bm25Scores"] = capo_s3vectors.types.bm25_score_list.serialize_json(
-            value["bm25_scores"]
-        )
-    if "vector_distance" in value:
-        out["vectorDistance"] = (
-            "NaN"
-            if value["vector_distance"] != value["vector_distance"]
-            else "Infinity"
-            if value["vector_distance"] == float("inf")
-            else "-Infinity"
-            if value["vector_distance"] == float("-inf")
-            else value["vector_distance"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueryScores:
     out: QueryScores = {}  # type: ignore[typeddict-item]
     if data.get("fused") is not None:

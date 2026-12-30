@@ -19,21 +19,6 @@ class ListPhoneNumberOrdersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPhoneNumberOrdersResponse) -> dict:
-    out: dict = {}
-    if "phone_number_orders" in value:
-        import capo_chime_sdk_voice.types.phone_number_order_list
-
-        out["PhoneNumberOrders"] = (
-            capo_chime_sdk_voice.types.phone_number_order_list.serialize_json(
-                value["phone_number_orders"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPhoneNumberOrdersResponse:
     out: ListPhoneNumberOrdersResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberOrders") is not None:

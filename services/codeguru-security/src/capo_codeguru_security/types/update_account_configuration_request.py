@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_codeguru_security.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_codeguru_security.types.encryption_config
 
@@ -25,21 +23,4 @@ def serialize_json(value: UpdateAccountConfigurationRequest) -> dict:
             value["encryption_config"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateAccountConfigurationRequest:
-    out: UpdateAccountConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("encryptionConfig") is not None:
-        import capo_codeguru_security.types.encryption_config
-
-        out["encryption_config"] = (
-            capo_codeguru_security.types.encryption_config.deserialize_json(
-                data["encryptionConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateAccountConfigurationRequest.encryption_config required"
-        )
     return out

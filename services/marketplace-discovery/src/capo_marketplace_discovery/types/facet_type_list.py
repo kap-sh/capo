@@ -20,16 +20,3 @@ def serialize_json(value: FacetTypeList) -> list:
             capo_marketplace_discovery.types.search_facet_type.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> FacetTypeList:
-    import capo_marketplace_discovery.types.search_facet_type
-
-    out: FacetTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_discovery.types.search_facet_type.deserialize_json(item)
-        )
-    return out

@@ -26,28 +26,3 @@ class GetUserRequest(TypedDict, closed=True):
 def serialize_json(value: GetUserRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetUserRequest:
-    out: GetUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("startTime") is not None:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(
-            float(data["startTime"]), tz=datetime.timezone.utc
-        )
-    if data.get("endTime") is not None:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(
-            float(data["endTime"]), tz=datetime.timezone.utc
-        )
-    return out

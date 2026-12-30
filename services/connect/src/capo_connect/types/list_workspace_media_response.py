@@ -14,15 +14,6 @@ class ListWorkspaceMediaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkspaceMediaResponse) -> dict:
-    out: dict = {}
-    if "media" in value:
-        import capo_connect.types.media_list
-
-        out["Media"] = capo_connect.types.media_list.serialize_json(value["media"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListWorkspaceMediaResponse:
     out: ListWorkspaceMediaResponse = {}  # type: ignore[typeddict-item]
     if data.get("Media") is not None:

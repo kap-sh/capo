@@ -11,7 +11,3 @@ StringFilterList: TypeAlias = list["capo_deadline.types.string_filter.StringFilt
 # --- restJson1 ser/de ---
 def serialize_json(value: StringFilterList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> StringFilterList:
-    return [item for item in data if item is not None]

@@ -25,33 +25,6 @@ class OrganizationalUnitInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrganizationalUnitInfo) -> dict:
-    out: dict = {}
-    out["organizationalUnitId"] = value["organizational_unit_id"]
-    import capo_compute_optimizer_automation.types.auto_enroll_member_accounts
-
-    out["autoEnrollMemberAccounts"] = (
-        capo_compute_optimizer_automation.types.auto_enroll_member_accounts.serialize_aws_json_1_0(
-            value["auto_enroll_member_accounts"]
-        )
-    )
-    import capo_compute_optimizer_automation.types.organization_rule_mode
-
-    out["organizationRuleMode"] = (
-        capo_compute_optimizer_automation.types.organization_rule_mode.serialize_aws_json_1_0(
-            value["organization_rule_mode"]
-        )
-    )
-    import capo_compute_optimizer_automation.types.organization_rule_mode_source
-
-    out["organizationRuleModeSource"] = (
-        capo_compute_optimizer_automation.types.organization_rule_mode_source.serialize_aws_json_1_0(
-            value["organization_rule_mode_source"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitInfo:
     out: OrganizationalUnitInfo = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnitId") is not None:
@@ -104,33 +77,6 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationalUnitInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationalUnitInfo) -> dict:
-    out: dict = {}
-    out["organizationalUnitId"] = value["organizational_unit_id"]
-    import capo_compute_optimizer_automation.types.auto_enroll_member_accounts
-
-    out["autoEnrollMemberAccounts"] = (
-        capo_compute_optimizer_automation.types.auto_enroll_member_accounts.serialize_cbor(
-            value["auto_enroll_member_accounts"]
-        )
-    )
-    import capo_compute_optimizer_automation.types.organization_rule_mode
-
-    out["organizationRuleMode"] = (
-        capo_compute_optimizer_automation.types.organization_rule_mode.serialize_cbor(
-            value["organization_rule_mode"]
-        )
-    )
-    import capo_compute_optimizer_automation.types.organization_rule_mode_source
-
-    out["organizationRuleModeSource"] = (
-        capo_compute_optimizer_automation.types.organization_rule_mode_source.serialize_cbor(
-            value["organization_rule_mode_source"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationalUnitInfo:
     out: OrganizationalUnitInfo = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnitId") is not None:

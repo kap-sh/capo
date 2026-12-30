@@ -18,17 +18,6 @@ class HlsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsConfiguration) -> dict:
-    out: dict = {}
-    if "manifest_endpoint_prefix" in value:
-        out["ManifestEndpointPrefix"] = value["manifest_endpoint_prefix"]
-    if "dual_stack_manifest_endpoint_prefix" in value:
-        out["DualStackManifestEndpointPrefix"] = value[
-            "dual_stack_manifest_endpoint_prefix"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> HlsConfiguration:
     out: HlsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestEndpointPrefix") is not None:

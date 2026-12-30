@@ -18,15 +18,6 @@ class TerminateRecommendationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TerminateRecommendationDetail) -> dict:
-    out: dict = {}
-    if "estimated_monthly_savings" in value:
-        out["EstimatedMonthlySavings"] = value["estimated_monthly_savings"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TerminateRecommendationDetail:
     out: TerminateRecommendationDetail = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedMonthlySavings") is not None:

@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: DataSourceSyncJobMetricTarget) -> dict:
     if "data_source_sync_job_id" in value:
         out["DataSourceSyncJobId"] = value["data_source_sync_job_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DataSourceSyncJobMetricTarget:
-    out: DataSourceSyncJobMetricTarget = {}  # type: ignore[typeddict-item]
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    else:
-        out["data_source_id"] = ""
-    if data.get("DataSourceSyncJobId") is not None:
-        out["data_source_sync_job_id"] = data["DataSourceSyncJobId"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_firehose.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_firehose.types.database_column_list
     import capo_firehose.types.database_endpoint
@@ -106,95 +104,4 @@ def serialize_aws_json_1_1(value: DatabaseSourceConfiguration) -> dict:
             value["database_source_vpc_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceConfiguration:
-    out: DatabaseSourceConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_firehose.types.database_type
-
-        out["type"] = capo_firehose.types.database_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_firehose.types.database_type.DatabaseType", "")
-    if data.get("Endpoint") is not None:
-        out["endpoint"] = data["Endpoint"]
-    else:
-        out["endpoint"] = ""
-    if data.get("Port") is not None:
-        out["port"] = data["Port"]
-    else:
-        out["port"] = 0
-    if data.get("SSLMode") is not None:
-        import capo_firehose.types.ssl_mode
-
-        out["ssl_mode"] = capo_firehose.types.ssl_mode.deserialize_aws_json_1_1(
-            data["SSLMode"]
-        )
-    if data.get("Databases") is not None:
-        import capo_firehose.types.database_list
-
-        out["databases"] = capo_firehose.types.database_list.deserialize_aws_json_1_1(
-            data["Databases"]
-        )
-    else:
-        raise DeserializationError("DatabaseSourceConfiguration.databases required")
-    if data.get("Tables") is not None:
-        import capo_firehose.types.database_table_list
-
-        out["tables"] = (
-            capo_firehose.types.database_table_list.deserialize_aws_json_1_1(
-                data["Tables"]
-            )
-        )
-    else:
-        raise DeserializationError("DatabaseSourceConfiguration.tables required")
-    if data.get("Columns") is not None:
-        import capo_firehose.types.database_column_list
-
-        out["columns"] = (
-            capo_firehose.types.database_column_list.deserialize_aws_json_1_1(
-                data["Columns"]
-            )
-        )
-    if data.get("SurrogateKeys") is not None:
-        import capo_firehose.types.database_surrogate_key_list
-
-        out["surrogate_keys"] = (
-            capo_firehose.types.database_surrogate_key_list.deserialize_aws_json_1_1(
-                data["SurrogateKeys"]
-            )
-        )
-    if data.get("SnapshotWatermarkTable") is not None:
-        out["snapshot_watermark_table"] = data["SnapshotWatermarkTable"]
-    else:
-        out["snapshot_watermark_table"] = ""
-    if data.get("DatabaseSourceAuthenticationConfiguration") is not None:
-        import capo_firehose.types.database_source_authentication_configuration
-
-        out["database_source_authentication_configuration"] = (
-            capo_firehose.types.database_source_authentication_configuration.deserialize_aws_json_1_1(
-                data["DatabaseSourceAuthenticationConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "DatabaseSourceConfiguration.database_source_authentication_configuration required"
-        )
-    if data.get("DatabaseSourceVPCConfiguration") is not None:
-        import capo_firehose.types.database_source_vpc_configuration
-
-        out["database_source_vpc_configuration"] = (
-            capo_firehose.types.database_source_vpc_configuration.deserialize_aws_json_1_1(
-                data["DatabaseSourceVPCConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "DatabaseSourceConfiguration.database_source_vpc_configuration required"
-        )
     return out

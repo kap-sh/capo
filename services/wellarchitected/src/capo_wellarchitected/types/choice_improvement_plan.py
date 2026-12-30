@@ -20,17 +20,6 @@ class ChoiceImprovementPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChoiceImprovementPlan) -> dict:
-    out: dict = {}
-    if "choice_id" in value:
-        out["ChoiceId"] = value["choice_id"]
-    if "display_text" in value:
-        out["DisplayText"] = value["display_text"]
-    if "improvement_plan_url" in value:
-        out["ImprovementPlanUrl"] = value["improvement_plan_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChoiceImprovementPlan:
     out: ChoiceImprovementPlan = {}  # type: ignore[typeddict-item]
     if data.get("ChoiceId") is not None:

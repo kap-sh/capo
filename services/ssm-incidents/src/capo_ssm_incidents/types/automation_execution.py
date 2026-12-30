@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_ssm_incidents.errors import DeserializationError, SerializationError
+from capo_ssm_incidents.errors import DeserializationError
 from capo_ssm_incidents.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,17 +21,6 @@ AutomationExecution: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationExecution) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AutomationExecution: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "ssmExecutionArn" in value:
-        return {"ssmExecutionArn": value["ssmExecutionArn"]}
-    else:
-        raise SerializationError("AutomationExecution: no variant present")
-
-
 def deserialize_json(data: dict) -> AutomationExecution:
     if data.get("ssmExecutionArn") is not None:
         return {"ssmExecutionArn": data["ssmExecutionArn"]}

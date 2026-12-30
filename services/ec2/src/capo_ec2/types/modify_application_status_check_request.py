@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.aggregation_status_enum
     import capo_ec2.types.application_status_check_id
@@ -138,89 +136,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyApplicationStatusCheckRequest:
-    out: ModifyApplicationStatusCheckRequest = {}  # type: ignore[typeddict-item]
-    child_application_status_check_id = el.find("ApplicationStatusCheckId")
-    if child_application_status_check_id is not None:
-        out["application_status_check_id"] = str(
-            child_application_status_check_id.text or ""
-        )
-    child_aggregation = el.find("Aggregation")
-    if child_aggregation is not None:
-        import capo_ec2.types.aggregation_status_enum
-
-        out["aggregation"] = (
-            capo_ec2.types.aggregation_status_enum.deserialize_ec2_query(
-                child_aggregation
-            )
-        )
-    child_health_check_paths = el.find("HealthCheckPath")
-    if child_health_check_paths is not None:
-        import capo_ec2.types.health_check_path_request_list
-
-        out["health_check_paths"] = (
-            capo_ec2.types.health_check_path_request_list.deserialize_ec2_query(
-                child_health_check_paths
-            )
-        )
-    child_protocol = el.find("Protocol")
-    if child_protocol is not None:
-        import capo_ec2.types.network_protocol_enum
-
-        out["protocol"] = capo_ec2.types.network_protocol_enum.deserialize_ec2_query(
-            child_protocol
-        )
-    child_port = el.find("Port")
-    if child_port is not None:
-        out["port"] = int(child_port.text or "")
-    child_path = el.find("Path")
-    if child_path is not None:
-        out["path"] = str(child_path.text or "")
-    child_device_index = el.find("DeviceIndex")
-    if child_device_index is not None:
-        out["device_index"] = int(child_device_index.text or "")
-    child_ip_version = el.find("IpVersion")
-    if child_ip_version is not None:
-        import capo_ec2.types.ip_version_enum
-
-        out["ip_version"] = capo_ec2.types.ip_version_enum.deserialize_ec2_query(
-            child_ip_version
-        )
-    child_ip_scope = el.find("IpScope")
-    if child_ip_scope is not None:
-        import capo_ec2.types.ip_scope_enum
-
-        out["ip_scope"] = capo_ec2.types.ip_scope_enum.deserialize_ec2_query(
-            child_ip_scope
-        )
-    child_interval = el.find("Interval")
-    if child_interval is not None:
-        out["interval"] = int(child_interval.text or "")
-    child_timeout = el.find("Timeout")
-    if child_timeout is not None:
-        out["timeout"] = int(child_timeout.text or "")
-    child_failure_threshold = el.find("FailureThreshold")
-    if child_failure_threshold is not None:
-        out["failure_threshold"] = int(child_failure_threshold.text or "")
-    child_success_threshold = el.find("SuccessThreshold")
-    if child_success_threshold is not None:
-        out["success_threshold"] = int(child_success_threshold.text or "")
-    child_status_code_matcher = el.find("StatusCodeMatcher")
-    if child_status_code_matcher is not None:
-        out["status_code_matcher"] = str(child_status_code_matcher.text or "")
-    child_initialization_grace_period_seconds = el.find(
-        "InitializationGracePeriodSeconds"
-    )
-    if child_initialization_grace_period_seconds is not None:
-        out["initialization_grace_period_seconds"] = int(
-            child_initialization_grace_period_seconds.text or ""
-        )
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

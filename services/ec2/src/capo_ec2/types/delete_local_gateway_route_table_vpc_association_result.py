@@ -18,22 +18,6 @@ class DeleteLocalGatewayRouteTableVpcAssociationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteLocalGatewayRouteTableVpcAssociationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "local_gateway_route_table_vpc_association" in value:
-        import capo_ec2.types.local_gateway_route_table_vpc_association
-
-        capo_ec2.types.local_gateway_route_table_vpc_association.serialize_ec2_query(
-            value["local_gateway_route_table_vpc_association"],
-            pairs,
-            f"{key_prefix}LocalGatewayRouteTableVpcAssociation",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DeleteLocalGatewayRouteTableVpcAssociationResult:

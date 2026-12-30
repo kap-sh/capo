@@ -19,21 +19,6 @@ class DescribeAccountPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccountPoliciesResponse) -> dict:
-    out: dict = {}
-    if "account_policies" in value:
-        import capo_cloudwatch_logs.types.account_policies
-
-        out["accountPolicies"] = (
-            capo_cloudwatch_logs.types.account_policies.serialize_aws_json_1_1(
-                value["account_policies"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAccountPoliciesResponse:
     out: DescribeAccountPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountPolicies") is not None:

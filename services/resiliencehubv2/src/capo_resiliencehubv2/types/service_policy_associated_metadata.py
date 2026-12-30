@@ -22,25 +22,6 @@ class ServicePolicyAssociatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServicePolicyAssociatedMetadata) -> dict:
-    out: dict = {}
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "policy_arn" in value:
-        out["policyArn"] = value["policy_arn"]
-    if "policy_owner_account_id" in value:
-        out["policyOwnerAccountId"] = value["policy_owner_account_id"]
-    if "policy_source" in value:
-        import capo_resiliencehubv2.types.policy_value_source
-
-        out["policySource"] = (
-            capo_resiliencehubv2.types.policy_value_source.serialize_json(
-                value["policy_source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServicePolicyAssociatedMetadata:
     out: ServicePolicyAssociatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:

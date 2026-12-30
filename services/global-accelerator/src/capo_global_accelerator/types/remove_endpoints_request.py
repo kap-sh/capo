@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: RemoveEndpointsRequest) -> dict:
     )
     out["EndpointGroupArn"] = value["endpoint_group_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveEndpointsRequest:
-    out: RemoveEndpointsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointIdentifiers") is not None:
-        import capo_global_accelerator.types.endpoint_identifiers
-
-        out["endpoint_identifiers"] = (
-            capo_global_accelerator.types.endpoint_identifiers.deserialize_aws_json_1_1(
-                data["EndpointIdentifiers"]
-            )
-        )
-    else:
-        out["endpoint_identifiers"] = []
-    if data.get("EndpointGroupArn") is not None:
-        out["endpoint_group_arn"] = data["EndpointGroupArn"]
-    else:
-        out["endpoint_group_arn"] = ""
-    return out

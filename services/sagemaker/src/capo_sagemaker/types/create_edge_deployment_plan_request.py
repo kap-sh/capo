@@ -56,32 +56,3 @@ def serialize_aws_json_1_1(value: CreateEdgeDeploymentPlanRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateEdgeDeploymentPlanRequest:
-    out: CreateEdgeDeploymentPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EdgeDeploymentPlanName") is not None:
-        out["edge_deployment_plan_name"] = data["EdgeDeploymentPlanName"]
-    if data.get("ModelConfigs") is not None:
-        import capo_sagemaker.types.edge_deployment_model_configs
-
-        out["model_configs"] = (
-            capo_sagemaker.types.edge_deployment_model_configs.deserialize_aws_json_1_1(
-                data["ModelConfigs"]
-            )
-        )
-    if data.get("DeviceFleetName") is not None:
-        out["device_fleet_name"] = data["DeviceFleetName"]
-    if data.get("Stages") is not None:
-        import capo_sagemaker.types.deployment_stages
-
-        out["stages"] = capo_sagemaker.types.deployment_stages.deserialize_aws_json_1_1(
-            data["Stages"]
-        )
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

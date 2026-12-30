@@ -23,26 +23,6 @@ class DescribeMetricCollectionTypesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeMetricCollectionTypesAnswer,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metrics" in value:
-        import capo_auto_scaling.types.metric_collection_types
-
-        capo_auto_scaling.types.metric_collection_types.serialize_query(
-            value["metrics"], pairs, f"{key_prefix}Metrics"
-        )
-    if "granularities" in value:
-        import capo_auto_scaling.types.metric_granularity_types
-
-        capo_auto_scaling.types.metric_granularity_types.serialize_query(
-            value["granularities"], pairs, f"{key_prefix}Granularities"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeMetricCollectionTypesAnswer:
     out: DescribeMetricCollectionTypesAnswer = {}  # type: ignore[typeddict-item]
     child_metrics = el.find("Metrics")

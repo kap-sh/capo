@@ -14,17 +14,6 @@ class DescribeContactFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeContactFlowResponse) -> dict:
-    out: dict = {}
-    if "contact_flow" in value:
-        import capo_connect.types.contact_flow
-
-        out["ContactFlow"] = capo_connect.types.contact_flow.serialize_json(
-            value["contact_flow"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeContactFlowResponse:
     out: DescribeContactFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactFlow") is not None:

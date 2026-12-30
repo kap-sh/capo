@@ -33,31 +33,6 @@ class CoreNetworkEndpointDnsIpItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkEndpointDnsIpItem) -> dict:
-    out: dict = {}
-    if "ipv4_address" in value:
-        out["ipv4Address"] = value["ipv4_address"]
-    if "ipv6_address" in value:
-        out["ipv6Address"] = value["ipv6_address"]
-    out["dnsLabel"] = value["dns_label"]
-    if "dns_name" in value:
-        out["dnsName"] = value["dns_name"]
-    import capo_route53globalresolver.types.region_scope_type
-
-    out["regionScope"] = (
-        capo_route53globalresolver.types.region_scope_type.serialize_json(
-            value["region_scope"]
-        )
-    )
-    if "regions" in value:
-        import capo_route53globalresolver.types.regions
-
-        out["regions"] = capo_route53globalresolver.types.regions.serialize_json(
-            value["regions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoreNetworkEndpointDnsIpItem:
     out: CoreNetworkEndpointDnsIpItem = {}  # type: ignore[typeddict-item]
     if data.get("ipv4Address") is not None:

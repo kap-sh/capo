@@ -8,13 +8,6 @@ class DeleteOrganizationEnrollmentConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: DeleteOrganizationEnrollmentConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> DeleteOrganizationEnrollmentConfigurationResponse:
@@ -23,11 +16,6 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteOrganizationEnrollmentConfigurationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteOrganizationEnrollmentConfigurationResponse:
     out: DeleteOrganizationEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

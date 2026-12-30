@@ -86,68 +86,6 @@ def serialize_json(value: VerifyPinDataInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VerifyPinDataInput:
-    out: VerifyPinDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("VerificationKeyIdentifier") is not None:
-        out["verification_key_identifier"] = data["VerificationKeyIdentifier"]
-    else:
-        out["verification_key_identifier"] = ""
-    if data.get("EncryptionKeyIdentifier") is not None:
-        out["encryption_key_identifier"] = data["EncryptionKeyIdentifier"]
-    else:
-        out["encryption_key_identifier"] = ""
-    if data.get("VerificationAttributes") is not None:
-        import capo_payment_cryptography_data.types.pin_verification_attributes
-
-        out["verification_attributes"] = (
-            capo_payment_cryptography_data.types.pin_verification_attributes.deserialize_json(
-                data["VerificationAttributes"]
-            )
-        )
-    else:
-        out["verification_attributes"] = {"$unknown": {"name": ""}}
-    if data.get("EncryptedPinBlock") is not None:
-        out["encrypted_pin_block"] = data["EncryptedPinBlock"]
-    else:
-        out["encrypted_pin_block"] = ""
-    if data.get("PrimaryAccountNumber") is not None:
-        out["primary_account_number"] = data["PrimaryAccountNumber"]
-    if data.get("PinBlockFormat") is not None:
-        import capo_payment_cryptography_data.types.pin_block_format_for_pin_data
-
-        out["pin_block_format"] = (
-            capo_payment_cryptography_data.types.pin_block_format_for_pin_data.deserialize_json(
-                data["PinBlockFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["pin_block_format"] = typing.cast(
-            "capo_payment_cryptography_data.types.pin_block_format_for_pin_data.PinBlockFormatForPinData",
-            "",
-        )
-    if data.get("PinDataLength") is not None:
-        out["pin_data_length"] = data["PinDataLength"]
-    if data.get("DukptAttributes") is not None:
-        import capo_payment_cryptography_data.types.dukpt_attributes
-
-        out["dukpt_attributes"] = (
-            capo_payment_cryptography_data.types.dukpt_attributes.deserialize_json(
-                data["DukptAttributes"]
-            )
-        )
-    if data.get("EncryptionWrappedKey") is not None:
-        import capo_payment_cryptography_data.types.wrapped_key
-
-        out["encryption_wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.deserialize_json(
-                data["EncryptionWrappedKey"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: VerifyPinDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "verification_attributes" in value:

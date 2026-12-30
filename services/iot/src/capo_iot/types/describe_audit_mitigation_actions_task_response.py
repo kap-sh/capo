@@ -41,57 +41,6 @@ class DescribeAuditMitigationActionsTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAuditMitigationActionsTaskResponse) -> dict:
-    out: dict = {}
-    if "task_status" in value:
-        import capo_iot.types.audit_mitigation_actions_task_status
-
-        out["taskStatus"] = (
-            capo_iot.types.audit_mitigation_actions_task_status.serialize_json(
-                value["task_status"]
-            )
-        )
-    if "start_time" in value:
-        import capo_iot.types.timestamp
-
-        out["startTime"] = capo_iot.types.timestamp.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_iot.types.timestamp
-
-        out["endTime"] = capo_iot.types.timestamp.serialize_json(value["end_time"])
-    if "task_statistics" in value:
-        import capo_iot.types.audit_mitigation_actions_task_statistics
-
-        out["taskStatistics"] = (
-            capo_iot.types.audit_mitigation_actions_task_statistics.serialize_json(
-                value["task_statistics"]
-            )
-        )
-    if "target" in value:
-        import capo_iot.types.audit_mitigation_actions_task_target
-
-        out["target"] = (
-            capo_iot.types.audit_mitigation_actions_task_target.serialize_json(
-                value["target"]
-            )
-        )
-    if "audit_check_to_actions_mapping" in value:
-        import capo_iot.types.audit_check_to_actions_mapping
-
-        out["auditCheckToActionsMapping"] = (
-            capo_iot.types.audit_check_to_actions_mapping.serialize_json(
-                value["audit_check_to_actions_mapping"]
-            )
-        )
-    if "actions_definition" in value:
-        import capo_iot.types.mitigation_action_list
-
-        out["actionsDefinition"] = capo_iot.types.mitigation_action_list.serialize_json(
-            value["actions_definition"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAuditMitigationActionsTaskResponse:
     out: DescribeAuditMitigationActionsTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskStatus") is not None:

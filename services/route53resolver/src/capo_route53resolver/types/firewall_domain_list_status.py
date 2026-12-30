@@ -12,9 +12,5 @@ FirewallDomainListStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallDomainListStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> FirewallDomainListStatus:
     return cast(FirewallDomainListStatus, data)

@@ -23,9 +23,5 @@ DeploymentStatusReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentStatusReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DeploymentStatusReasonCode:
     return cast(DeploymentStatusReasonCode, data)

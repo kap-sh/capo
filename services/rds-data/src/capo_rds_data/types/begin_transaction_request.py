@@ -30,20 +30,3 @@ def serialize_json(value: BeginTransactionRequest) -> dict:
     if "schema" in value:
         out["schema"] = value["schema"]
     return out
-
-
-def deserialize_json(data: dict) -> BeginTransactionRequest:
-    out: BeginTransactionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("secretArn") is not None:
-        out["secret_arn"] = data["secretArn"]
-    else:
-        out["secret_arn"] = ""
-    if data.get("database") is not None:
-        out["database"] = data["database"]
-    if data.get("schema") is not None:
-        out["schema"] = data["schema"]
-    return out

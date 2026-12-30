@@ -12,9 +12,5 @@ AssetState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AssetState:
     return cast(AssetState, data)

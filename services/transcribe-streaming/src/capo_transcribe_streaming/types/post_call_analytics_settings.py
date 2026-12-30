@@ -40,26 +40,3 @@ def serialize_json(value: PostCallAnalyticsSettings) -> dict:
     if "output_encryption_kms_key_id" in value:
         out["OutputEncryptionKMSKeyId"] = value["output_encryption_kms_key_id"]
     return out
-
-
-def deserialize_json(data: dict) -> PostCallAnalyticsSettings:
-    out: PostCallAnalyticsSettings = {}  # type: ignore[typeddict-item]
-    if data.get("OutputLocation") is not None:
-        out["output_location"] = data["OutputLocation"]
-    else:
-        out["output_location"] = ""
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("ContentRedactionOutput") is not None:
-        import capo_transcribe_streaming.types.content_redaction_output
-
-        out["content_redaction_output"] = (
-            capo_transcribe_streaming.types.content_redaction_output.deserialize_json(
-                data["ContentRedactionOutput"]
-            )
-        )
-    if data.get("OutputEncryptionKMSKeyId") is not None:
-        out["output_encryption_kms_key_id"] = data["OutputEncryptionKMSKeyId"]
-    return out

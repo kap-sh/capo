@@ -18,13 +18,6 @@ class GetPublicKeyCertificateOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPublicKeyCertificateOutput) -> dict:
-    out: dict = {}
-    out["KeyCertificate"] = value["key_certificate"]
-    out["KeyCertificateChain"] = value["key_certificate_chain"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPublicKeyCertificateOutput:
     out: GetPublicKeyCertificateOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyCertificate") is not None:

@@ -19,21 +19,6 @@ class GetCalendarStateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCalendarStateResponse) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_ssm.types.calendar_state
-
-        out["State"] = capo_ssm.types.calendar_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "at_time" in value:
-        out["AtTime"] = value["at_time"]
-    if "next_transition_time" in value:
-        out["NextTransitionTime"] = value["next_transition_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCalendarStateResponse:
     out: GetCalendarStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

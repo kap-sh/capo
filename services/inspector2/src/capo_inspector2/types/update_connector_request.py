@@ -38,22 +38,3 @@ def serialize_json(value: UpdateConnectorRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConnectorRequest:
-    out: UpdateConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectorArn") is not None:
-        out["connector_arn"] = data["connectorArn"]
-    else:
-        out["connector_arn"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("providerDetail") is not None:
-        import capo_inspector2.types.provider_detail_update
-
-        out["provider_detail"] = (
-            capo_inspector2.types.provider_detail_update.deserialize_json(
-                data["providerDetail"]
-            )
-        )
-    return out

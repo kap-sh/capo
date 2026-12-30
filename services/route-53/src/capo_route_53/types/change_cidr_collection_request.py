@@ -35,25 +35,3 @@ def serialize_xml(
     capo_route_53.types.cidr_collection_changes.serialize_xml(
         value["changes"], el, "Changes"
     )
-
-
-def deserialize_xml(el: Element) -> ChangeCidrCollectionRequest:
-    out: ChangeCidrCollectionRequest = {}  # type: ignore[typeddict-item]
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    child_collection_version = el.find("CollectionVersion")
-    if child_collection_version is not None:
-        out["collection_version"] = int(child_collection_version.text or "")
-    child_changes = el.find("Changes")
-    if child_changes is not None:
-        import capo_route_53.types.cidr_collection_changes
-
-        out["changes"] = capo_route_53.types.cidr_collection_changes.deserialize_xml(
-            child_changes
-        )
-    else:
-        out["changes"] = []
-    return out

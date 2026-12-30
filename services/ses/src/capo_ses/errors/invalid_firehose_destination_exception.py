@@ -27,24 +27,6 @@ class InvalidFirehoseDestinationException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InvalidFirehoseDestinationException_,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "configuration_set_name" in value:
-        pairs.append(
-            (f"{key_prefix}ConfigurationSetName", str(value["configuration_set_name"]))
-        )
-    if "event_destination_name" in value:
-        pairs.append(
-            (f"{key_prefix}EventDestinationName", str(value["event_destination_name"]))
-        )
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> InvalidFirehoseDestinationException_:
     out: InvalidFirehoseDestinationException_ = {}  # type: ignore[typeddict-item]
     child_configuration_set_name = el.find("ConfigurationSetName")

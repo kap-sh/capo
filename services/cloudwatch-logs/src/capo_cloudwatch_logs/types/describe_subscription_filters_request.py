@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: DescribeSubscriptionFiltersRequest) -> dict:
     if "limit" in value:
         out["limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSubscriptionFiltersRequest:
-    out: DescribeSubscriptionFiltersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    else:
-        out["log_group_name"] = ""
-    if data.get("filterNamePrefix") is not None:
-        out["filter_name_prefix"] = data["filterNamePrefix"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: CreateSnapmirrorSource) -> dict:
     if "path" in value:
         out["Path"] = value["path"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapmirrorSource:
-    out: CreateSnapmirrorSource = {}  # type: ignore[typeddict-item]
-    if data.get("Path") is not None:
-        out["path"] = data["Path"]
-    return out

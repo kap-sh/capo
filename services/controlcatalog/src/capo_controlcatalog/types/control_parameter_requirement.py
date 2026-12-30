@@ -9,9 +9,5 @@ ControlParameterRequirement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlParameterRequirement) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ControlParameterRequirement:
     return cast(ControlParameterRequirement, data)

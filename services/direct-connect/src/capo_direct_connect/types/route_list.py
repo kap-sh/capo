@@ -9,15 +9,6 @@ RouteList: TypeAlias = list["capo_direct_connect.types.route.Route"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RouteList) -> list:
-    import capo_direct_connect.types.route
-
-    out: list = []
-    for item in value:
-        out.append(capo_direct_connect.types.route.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> RouteList:
     import capo_direct_connect.types.route
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> RouteList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RouteList) -> list:
-    import capo_direct_connect.types.route
-
-    out: list = []
-    for item in value:
-        out.append(capo_direct_connect.types.route.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> RouteList:
     import capo_direct_connect.types.route
 

@@ -32,16 +32,3 @@ def serialize_json(value: UpdateIngestConfigurationRequest) -> dict:
     if "redundant_ingest" in value:
         out["redundantIngest"] = value["redundant_ingest"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIngestConfigurationRequest:
-    out: UpdateIngestConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("stageArn") is not None:
-        out["stage_arn"] = data["stageArn"]
-    if data.get("redundantIngest") is not None:
-        out["redundant_ingest"] = data["redundantIngest"]
-    return out

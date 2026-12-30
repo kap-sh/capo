@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agentcore._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.harness_conversation_role
@@ -19,16 +19,6 @@ class HarnessMessageStartEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessMessageStartEvent) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.harness_conversation_role
-
-    out["role"] = capo_bedrock_agentcore.types.harness_conversation_role.serialize_json(
-        value["role"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessMessageStartEvent:
     out: HarnessMessageStartEvent = {}  # type: ignore[typeddict-item]
     if data.get("role") is not None:
@@ -47,17 +37,6 @@ def deserialize_json(data: dict) -> HarnessMessageStartEvent:
             "",
         )
     return out
-
-
-def serialize_event_json(value: HarnessMessageStartEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "messageStart",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> HarnessMessageStartEvent:

@@ -17,17 +17,6 @@ class GetAccountPasswordPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetAccountPasswordPolicyResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.password_policy
-
-    capo_iam.types.password_policy.serialize_query(
-        value["password_policy"], pairs, f"{key_prefix}PasswordPolicy"
-    )
-
-
 def deserialize_query(el: Element) -> GetAccountPasswordPolicyResponse:
     out: GetAccountPasswordPolicyResponse = {}  # type: ignore[typeddict-item]
     child_password_policy = el.find("PasswordPolicy")

@@ -23,14 +23,3 @@ def serialize_json(value: UnshareApplicationRequest) -> dict:
     if "organization_id" in value:
         out["organizationId"] = value["organization_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UnshareApplicationRequest:
-    out: UnshareApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("organizationId") is not None:
-        out["organization_id"] = data["organizationId"]
-    return out

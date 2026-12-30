@@ -11,8 +11,3 @@ class ResourceConfig(TypedDict, closed=True):
 def serialize_json(value: ResourceConfig) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ResourceConfig:
-    out: ResourceConfig = {}  # type: ignore[typeddict-item]
-    return out

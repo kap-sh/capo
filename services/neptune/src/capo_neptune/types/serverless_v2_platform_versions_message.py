@@ -21,24 +21,6 @@ class ServerlessV2PlatformVersionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ServerlessV2PlatformVersionsMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "serverless_v2_platform_versions" in value:
-        import capo_neptune.types.serverless_v2_platform_version_list
-
-        capo_neptune.types.serverless_v2_platform_version_list.serialize_query(
-            value["serverless_v2_platform_versions"],
-            pairs,
-            f"{key_prefix}ServerlessV2PlatformVersions",
-        )
-
-
 def deserialize_query(el: Element) -> ServerlessV2PlatformVersionsMessage:
     out: ServerlessV2PlatformVersionsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

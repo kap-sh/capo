@@ -21,24 +21,6 @@ class DescribeDBMajorEngineVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDBMajorEngineVersionsResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_major_engine_versions" in value:
-        import capo_rds.types.db_major_engine_versions_list
-
-        capo_rds.types.db_major_engine_versions_list.serialize_query(
-            value["db_major_engine_versions"],
-            pairs,
-            f"{key_prefix}DBMajorEngineVersions",
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeDBMajorEngineVersionsResponse:
     out: DescribeDBMajorEngineVersionsResponse = {}  # type: ignore[typeddict-item]
     child_db_major_engine_versions = el.find("DBMajorEngineVersions")

@@ -18,21 +18,6 @@ class FederatedAuthentication(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FederatedAuthentication, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "saml_provider_arn" in value:
-        pairs.append((f"{key_prefix}SamlProviderArn", str(value["saml_provider_arn"])))
-    if "self_service_saml_provider_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SelfServiceSamlProviderArn",
-                str(value["self_service_saml_provider_arn"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> FederatedAuthentication:
     out: FederatedAuthentication = {}  # type: ignore[typeddict-item]
     child_saml_provider_arn = el.find("samlProviderArn")

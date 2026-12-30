@@ -34,37 +34,6 @@ class GetUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUserResponse) -> dict:
-    out: dict = {}
-    out["Username"] = value["username"]
-    import capo_cognito_identity_provider.types.attribute_list_type
-
-    out["UserAttributes"] = (
-        capo_cognito_identity_provider.types.attribute_list_type.serialize_aws_json_1_1(
-            value["user_attributes"]
-        )
-    )
-    if "mfa_options" in value:
-        import capo_cognito_identity_provider.types.mfa_option_list_type
-
-        out["MFAOptions"] = (
-            capo_cognito_identity_provider.types.mfa_option_list_type.serialize_aws_json_1_1(
-                value["mfa_options"]
-            )
-        )
-    if "preferred_mfa_setting" in value:
-        out["PreferredMfaSetting"] = value["preferred_mfa_setting"]
-    if "user_mfa_setting_list" in value:
-        import capo_cognito_identity_provider.types.user_mfa_setting_list_type
-
-        out["UserMFASettingList"] = (
-            capo_cognito_identity_provider.types.user_mfa_setting_list_type.serialize_aws_json_1_1(
-                value["user_mfa_setting_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetUserResponse:
     out: GetUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:

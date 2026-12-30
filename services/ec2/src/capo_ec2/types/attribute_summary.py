@@ -28,38 +28,6 @@ class AttributeSummary(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AttributeSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "attribute_name" in value:
-        pairs.append((f"{key_prefix}AttributeName", str(value["attribute_name"])))
-    if "most_frequent_value" in value:
-        pairs.append(
-            (f"{key_prefix}MostFrequentValue", str(value["most_frequent_value"]))
-        )
-    if "number_of_matched_accounts" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NumberOfMatchedAccounts",
-                str(value["number_of_matched_accounts"]),
-            )
-        )
-    if "number_of_unmatched_accounts" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NumberOfUnmatchedAccounts",
-                str(value["number_of_unmatched_accounts"]),
-            )
-        )
-    if "regional_summaries" in value:
-        import capo_ec2.types.regional_summary_list
-
-        capo_ec2.types.regional_summary_list.serialize_ec2_query(
-            value["regional_summaries"], pairs, f"{key_prefix}RegionalSummarySet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AttributeSummary:
     out: AttributeSummary = {}  # type: ignore[typeddict-item]
     child_attribute_name = el.find("attributeName")

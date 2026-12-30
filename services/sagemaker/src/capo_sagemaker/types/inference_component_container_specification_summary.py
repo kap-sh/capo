@@ -24,39 +24,6 @@ class InferenceComponentContainerSpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: InferenceComponentContainerSpecificationSummary,
-) -> dict:
-    out: dict = {}
-    if "deployed_image" in value:
-        import capo_sagemaker.types.deployed_image
-
-        out["DeployedImage"] = (
-            capo_sagemaker.types.deployed_image.serialize_aws_json_1_1(
-                value["deployed_image"]
-            )
-        )
-    if "artifact_url" in value:
-        out["ArtifactUrl"] = value["artifact_url"]
-    if "environment" in value:
-        import capo_sagemaker.types.environment_map
-
-        out["Environment"] = (
-            capo_sagemaker.types.environment_map.serialize_aws_json_1_1(
-                value["environment"]
-            )
-        )
-    if "container_metrics_config" in value:
-        import capo_sagemaker.types.container_metrics_config
-
-        out["ContainerMetricsConfig"] = (
-            capo_sagemaker.types.container_metrics_config.serialize_aws_json_1_1(
-                value["container_metrics_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> InferenceComponentContainerSpecificationSummary:

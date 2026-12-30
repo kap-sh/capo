@@ -35,47 +35,6 @@ class BrokerInstanceOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerInstanceOption) -> dict:
-    out: dict = {}
-    if "availability_zones" in value:
-        import capo_mq.types.__list_of_availability_zone
-
-        out["availabilityZones"] = (
-            capo_mq.types.__list_of_availability_zone.serialize_json(
-                value["availability_zones"]
-            )
-        )
-    if "engine_type" in value:
-        import capo_mq.types.engine_type
-
-        out["engineType"] = capo_mq.types.engine_type.serialize_json(
-            value["engine_type"]
-        )
-    if "host_instance_type" in value:
-        out["hostInstanceType"] = value["host_instance_type"]
-    if "storage_type" in value:
-        import capo_mq.types.broker_storage_type
-
-        out["storageType"] = capo_mq.types.broker_storage_type.serialize_json(
-            value["storage_type"]
-        )
-    if "supported_deployment_modes" in value:
-        import capo_mq.types.__list_of_deployment_mode
-
-        out["supportedDeploymentModes"] = (
-            capo_mq.types.__list_of_deployment_mode.serialize_json(
-                value["supported_deployment_modes"]
-            )
-        )
-    if "supported_engine_versions" in value:
-        import capo_mq.types.__list_of__string
-
-        out["supportedEngineVersions"] = capo_mq.types.__list_of__string.serialize_json(
-            value["supported_engine_versions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BrokerInstanceOption:
     out: BrokerInstanceOption = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZones") is not None:

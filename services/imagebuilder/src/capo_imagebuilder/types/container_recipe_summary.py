@@ -38,39 +38,6 @@ class ContainerRecipeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerRecipeSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "container_type" in value:
-        import capo_imagebuilder.types.container_type
-
-        out["containerType"] = capo_imagebuilder.types.container_type.serialize_json(
-            value["container_type"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "platform" in value:
-        import capo_imagebuilder.types.platform
-
-        out["platform"] = capo_imagebuilder.types.platform.serialize_json(
-            value["platform"]
-        )
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "parent_image" in value:
-        out["parentImage"] = value["parent_image"]
-    if "date_created" in value:
-        out["dateCreated"] = value["date_created"]
-    if "instance_image" in value:
-        out["instanceImage"] = value["instance_image"]
-    if "tags" in value:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ContainerRecipeSummary:
     out: ContainerRecipeSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

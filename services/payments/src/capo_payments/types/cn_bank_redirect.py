@@ -14,13 +14,6 @@ class CnBankRedirect(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CnBankRedirect) -> dict:
-    out: dict = {}
-    if "bank_code" in value:
-        out["bankCode"] = value["bank_code"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CnBankRedirect:
     out: CnBankRedirect = {}  # type: ignore[typeddict-item]
     if data.get("bankCode") is not None:

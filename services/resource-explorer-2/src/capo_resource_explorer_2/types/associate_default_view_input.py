@@ -13,12 +13,3 @@ def serialize_json(value: AssociateDefaultViewInput) -> dict:
     out: dict = {}
     out["ViewArn"] = value["view_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateDefaultViewInput:
-    out: AssociateDefaultViewInput = {}  # type: ignore[typeddict-item]
-    if data.get("ViewArn") is not None:
-        out["view_arn"] = data["ViewArn"]
-    else:
-        out["view_arn"] = ""
-    return out

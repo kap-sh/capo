@@ -52,36 +52,3 @@ def serialize_json(value: CreateFargateProfileRequest) -> dict:
 
         out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateFargateProfileRequest:
-    out: CreateFargateProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fargateProfileName") is not None:
-        out["fargate_profile_name"] = data["fargateProfileName"]
-    else:
-        out["fargate_profile_name"] = ""
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("podExecutionRoleArn") is not None:
-        out["pod_execution_role_arn"] = data["podExecutionRoleArn"]
-    else:
-        out["pod_execution_role_arn"] = ""
-    if data.get("subnets") is not None:
-        import capo_eks.types.string_list
-
-        out["subnets"] = capo_eks.types.string_list.deserialize_json(data["subnets"])
-    if data.get("selectors") is not None:
-        import capo_eks.types.fargate_profile_selectors
-
-        out["selectors"] = capo_eks.types.fargate_profile_selectors.deserialize_json(
-            data["selectors"]
-        )
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("tags") is not None:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
-    return out

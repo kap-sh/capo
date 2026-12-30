@@ -22,16 +22,3 @@ def serialize_json(value: MeasuredConversion) -> dict:
     out["payingUsers"] = value["paying_users"]
     out["users"] = value["users"]
     return out
-
-
-def deserialize_json(data: dict) -> MeasuredConversion:
-    out: MeasuredConversion = {}  # type: ignore[typeddict-item]
-    if data.get("payingUsers") is not None:
-        out["paying_users"] = data["payingUsers"]
-    else:
-        out["paying_users"] = 0
-    if data.get("users") is not None:
-        out["users"] = data["users"]
-    else:
-        out["users"] = 0
-    return out

@@ -21,20 +21,6 @@ class SMSSandboxPhoneNumber(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SMSSandboxPhoneNumber, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "phone_number" in value:
-        pairs.append((f"{key_prefix}PhoneNumber", str(value["phone_number"])))
-    if "status" in value:
-        import capo_sns.types.sms_sandbox_phone_number_verification_status
-
-        capo_sns.types.sms_sandbox_phone_number_verification_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_query(el: Element) -> SMSSandboxPhoneNumber:
     out: SMSSandboxPhoneNumber = {}  # type: ignore[typeddict-item]
     child_phone_number = el.find("PhoneNumber")

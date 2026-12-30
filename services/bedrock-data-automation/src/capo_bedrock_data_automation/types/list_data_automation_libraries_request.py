@@ -36,20 +36,3 @@ def serialize_json(value: ListDataAutomationLibrariesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListDataAutomationLibrariesRequest:
-    out: ListDataAutomationLibrariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("projectFilter") is not None:
-        import capo_bedrock_data_automation.types.data_automation_project_filter
-
-        out["project_filter"] = (
-            capo_bedrock_data_automation.types.data_automation_project_filter.deserialize_json(
-                data["projectFilter"]
-            )
-        )
-    return out

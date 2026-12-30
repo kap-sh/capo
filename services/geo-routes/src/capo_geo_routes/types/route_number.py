@@ -20,20 +20,6 @@ class RouteNumber(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteNumber) -> dict:
-    out: dict = {}
-    if "direction" in value:
-        import capo_geo_routes.types.route_direction
-
-        out["Direction"] = capo_geo_routes.types.route_direction.serialize_json(
-            value["direction"]
-        )
-    if "language" in value:
-        out["Language"] = value["language"]
-    out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteNumber:
     out: RouteNumber = {}  # type: ignore[typeddict-item]
     if data.get("Direction") is not None:

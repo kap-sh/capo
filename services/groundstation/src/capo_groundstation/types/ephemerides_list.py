@@ -11,15 +11,6 @@ EphemeridesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemeridesList) -> list:
-    import capo_groundstation.types.ephemeris_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_groundstation.types.ephemeris_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EphemeridesList:
     import capo_groundstation.types.ephemeris_item
 

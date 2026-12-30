@@ -19,12 +19,3 @@ class DeleteMembershipInput(TypedDict, closed=True):
 def serialize_json(value: DeleteMembershipInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMembershipInput:
-    out: DeleteMembershipInput = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    return out

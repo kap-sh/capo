@@ -16,19 +16,6 @@ class BatchAssociateUserStackResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchAssociateUserStackResult) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_appstream.types.user_stack_association_error_list
-
-        out["errors"] = (
-            capo_appstream.types.user_stack_association_error_list.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchAssociateUserStackResult:
     out: BatchAssociateUserStackResult = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchAssociateUserStackResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchAssociateUserStackResult) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_appstream.types.user_stack_association_error_list
-
-        out["errors"] = (
-            capo_appstream.types.user_stack_association_error_list.serialize_cbor(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchAssociateUserStackResult:
     out: BatchAssociateUserStackResult = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:

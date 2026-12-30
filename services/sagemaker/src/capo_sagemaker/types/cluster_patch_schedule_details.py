@@ -14,17 +14,6 @@ class ClusterPatchScheduleDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterPatchScheduleDetails) -> dict:
-    out: dict = {}
-    if "next_patch_date" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["NextPatchDate"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["next_patch_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterPatchScheduleDetails:
     out: ClusterPatchScheduleDetails = {}  # type: ignore[typeddict-item]
     if data.get("NextPatchDate") is not None:

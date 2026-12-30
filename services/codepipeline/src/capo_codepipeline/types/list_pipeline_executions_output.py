@@ -19,21 +19,6 @@ class ListPipelineExecutionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPipelineExecutionsOutput) -> dict:
-    out: dict = {}
-    if "pipeline_execution_summaries" in value:
-        import capo_codepipeline.types.pipeline_execution_summary_list
-
-        out["pipelineExecutionSummaries"] = (
-            capo_codepipeline.types.pipeline_execution_summary_list.serialize_aws_json_1_1(
-                value["pipeline_execution_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPipelineExecutionsOutput:
     out: ListPipelineExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionSummaries") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListPipelineExecutionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPipelineExecutionsOutput) -> dict:
-    out: dict = {}
-    if "pipeline_execution_summaries" in value:
-        import capo_codepipeline.types.pipeline_execution_summary_list
-
-        out["pipelineExecutionSummaries"] = (
-            capo_codepipeline.types.pipeline_execution_summary_list.serialize_cbor(
-                value["pipeline_execution_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListPipelineExecutionsOutput:
     out: ListPipelineExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionSummaries") is not None:

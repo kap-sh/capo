@@ -14,17 +14,6 @@ class GetAssessmentFrameworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssessmentFrameworkResponse) -> dict:
-    out: dict = {}
-    if "framework" in value:
-        import capo_auditmanager.types.framework
-
-        out["framework"] = capo_auditmanager.types.framework.serialize_json(
-            value["framework"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssessmentFrameworkResponse:
     out: GetAssessmentFrameworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:

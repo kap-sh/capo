@@ -11,8 +11,3 @@ class DisassociateFromAdministratorAccountRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateFromAdministratorAccountRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateFromAdministratorAccountRequest:
-    out: DisassociateFromAdministratorAccountRequest = {}  # type: ignore[typeddict-item]
-    return out

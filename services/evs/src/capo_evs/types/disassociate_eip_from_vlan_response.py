@@ -13,15 +13,6 @@ class DisassociateEipFromVlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateEipFromVlanResponse) -> dict:
-    out: dict = {}
-    if "vlan" in value:
-        import capo_evs.types.vlan
-
-        out["vlan"] = capo_evs.types.vlan.serialize_aws_json_1_0(value["vlan"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DisassociateEipFromVlanResponse:
     out: DisassociateEipFromVlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("vlan") is not None:

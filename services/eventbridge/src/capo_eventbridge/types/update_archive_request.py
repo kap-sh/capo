@@ -42,20 +42,3 @@ def serialize_aws_json_1_1(value: UpdateArchiveRequest) -> dict:
     if "kms_key_identifier" in value:
         out["KmsKeyIdentifier"] = value["kms_key_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateArchiveRequest:
-    out: UpdateArchiveRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ArchiveName") is not None:
-        out["archive_name"] = data["ArchiveName"]
-    else:
-        out["archive_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EventPattern") is not None:
-        out["event_pattern"] = data["EventPattern"]
-    if data.get("RetentionDays") is not None:
-        out["retention_days"] = data["RetentionDays"]
-    if data.get("KmsKeyIdentifier") is not None:
-        out["kms_key_identifier"] = data["KmsKeyIdentifier"]
-    return out

@@ -36,22 +36,3 @@ def serialize_json(value: UpdatePackageGroupRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePackageGroupRequest:
-    out: UpdatePackageGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("domainOwner") is not None:
-        out["domain_owner"] = data["domainOwner"]
-    if data.get("packageGroup") is not None:
-        out["package_group"] = data["packageGroup"]
-    else:
-        out["package_group"] = ""
-    if data.get("contactInfo") is not None:
-        out["contact_info"] = data["contactInfo"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

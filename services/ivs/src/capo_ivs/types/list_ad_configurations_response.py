@@ -17,18 +17,6 @@ class ListAdConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAdConfigurationsResponse) -> dict:
-    out: dict = {}
-    import capo_ivs.types.ad_configuration_list
-
-    out["adConfigurations"] = capo_ivs.types.ad_configuration_list.serialize_json(
-        value["ad_configurations"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAdConfigurationsResponse:
     out: ListAdConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("adConfigurations") is not None:

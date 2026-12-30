@@ -32,33 +32,6 @@ class ConfigurationTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationTag) -> dict:
-    out: dict = {}
-    if "configuration_type" in value:
-        import capo_application_discovery_service.types.configuration_item_type
-
-        out["configurationType"] = (
-            capo_application_discovery_service.types.configuration_item_type.serialize_aws_json_1_1(
-                value["configuration_type"]
-            )
-        )
-    if "configuration_id" in value:
-        out["configurationId"] = value["configuration_id"]
-    if "key" in value:
-        out["key"] = value["key"]
-    if "value" in value:
-        out["value"] = value["value"]
-    if "time_of_creation" in value:
-        import capo_application_discovery_service.types.time_stamp
-
-        out["timeOfCreation"] = (
-            capo_application_discovery_service.types.time_stamp.serialize_aws_json_1_1(
-                value["time_of_creation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfigurationTag:
     out: ConfigurationTag = {}  # type: ignore[typeddict-item]
     if data.get("configurationType") is not None:

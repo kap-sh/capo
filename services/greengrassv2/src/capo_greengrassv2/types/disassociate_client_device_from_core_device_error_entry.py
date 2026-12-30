@@ -19,17 +19,6 @@ class DisassociateClientDeviceFromCoreDeviceErrorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateClientDeviceFromCoreDeviceErrorEntry) -> dict:
-    out: dict = {}
-    if "thing_name" in value:
-        out["thingName"] = value["thing_name"]
-    if "code" in value:
-        out["code"] = value["code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateClientDeviceFromCoreDeviceErrorEntry:
     out: DisassociateClientDeviceFromCoreDeviceErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("thingName") is not None:

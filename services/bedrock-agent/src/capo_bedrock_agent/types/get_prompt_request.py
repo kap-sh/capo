@@ -23,20 +23,3 @@ class GetPromptRequest(TypedDict, closed=True):
 def serialize_json(value: GetPromptRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPromptRequest:
-    out: GetPromptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("promptIdentifier") is not None:
-        out["prompt_identifier"] = data["promptIdentifier"]
-    else:
-        out["prompt_identifier"] = ""
-    if data.get("promptVersion") is not None:
-        out["prompt_version"] = data["promptVersion"]
-    if data.get("includedData") is not None:
-        import capo_bedrock_agent.types.included_data
-
-        out["included_data"] = capo_bedrock_agent.types.included_data.deserialize_json(
-            data["includedData"]
-        )
-    return out

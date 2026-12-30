@@ -24,25 +24,6 @@ class AgenticRetrieveMemoryRetrieveDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryRetrieveDetails) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_message_content
-
-    out["inputQuery"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_message_content.serialize_json(
-            value["input_query"]
-        )
-    )
-    out["memoryId"] = value["memory_id"]
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "namespace_path" in value:
-        out["namespacePath"] = value["namespace_path"]
-    if "strategy_id" in value:
-        out["strategyId"] = value["strategy_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveMemoryRetrieveDetails:
     out: AgenticRetrieveMemoryRetrieveDetails = {}  # type: ignore[typeddict-item]
     if data.get("inputQuery") is not None:

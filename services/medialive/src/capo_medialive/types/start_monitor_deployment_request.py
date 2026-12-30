@@ -21,14 +21,3 @@ def serialize_json(value: StartMonitorDeploymentRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_json(data: dict) -> StartMonitorDeploymentRequest:
-    out: StartMonitorDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

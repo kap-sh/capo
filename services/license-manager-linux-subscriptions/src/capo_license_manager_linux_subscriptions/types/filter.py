@@ -38,20 +38,3 @@ def serialize_json(value: Filter) -> dict:
     if "operator" in value:
         out["Operator"] = value["operator"]
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Values") is not None:
-        import capo_license_manager_linux_subscriptions.types.string_list
-
-        out["values"] = (
-            capo_license_manager_linux_subscriptions.types.string_list.deserialize_json(
-                data["Values"]
-            )
-        )
-    if data.get("Operator") is not None:
-        out["operator"] = data["Operator"]
-    return out

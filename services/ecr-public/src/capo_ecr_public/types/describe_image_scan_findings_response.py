@@ -33,38 +33,6 @@ class DescribeImageScanFindingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImageScanFindingsResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "image_id" in value:
-        import capo_ecr_public.types.image_identifier
-
-        out["imageId"] = capo_ecr_public.types.image_identifier.serialize_aws_json_1_1(
-            value["image_id"]
-        )
-    import capo_ecr_public.types.image_scan_status
-
-    out["imageScanStatus"] = (
-        capo_ecr_public.types.image_scan_status.serialize_aws_json_1_1(
-            value["image_scan_status"]
-        )
-    )
-    if "image_scan_findings" in value:
-        import capo_ecr_public.types.image_scan_findings
-
-        out["imageScanFindings"] = (
-            capo_ecr_public.types.image_scan_findings.serialize_aws_json_1_1(
-                value["image_scan_findings"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeImageScanFindingsResponse:
     out: DescribeImageScanFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

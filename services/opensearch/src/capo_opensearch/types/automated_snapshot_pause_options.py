@@ -22,28 +22,6 @@ class AutomatedSnapshotPauseOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedSnapshotPauseOptions) -> dict:
-    out: dict = {}
-    out["Enabled"] = value["enabled"]
-    if "start_time" in value:
-        import capo_opensearch.types.timestamp
-
-        out["StartTime"] = capo_opensearch.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_opensearch.types.timestamp
-
-        out["EndTime"] = capo_opensearch.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "state" in value:
-        import capo_opensearch.types.pause_state
-
-        out["State"] = capo_opensearch.types.pause_state.serialize_json(value["state"])
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedSnapshotPauseOptions:
     out: AutomatedSnapshotPauseOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:

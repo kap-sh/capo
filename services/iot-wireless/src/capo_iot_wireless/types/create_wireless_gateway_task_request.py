@@ -23,18 +23,3 @@ def serialize_json(value: CreateWirelessGatewayTaskRequest) -> dict:
         "wireless_gateway_task_definition_id"
     ]
     return out
-
-
-def deserialize_json(data: dict) -> CreateWirelessGatewayTaskRequest:
-    out: CreateWirelessGatewayTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("WirelessGatewayTaskDefinitionId") is not None:
-        out["wireless_gateway_task_definition_id"] = data[
-            "WirelessGatewayTaskDefinitionId"
-        ]
-    else:
-        out["wireless_gateway_task_definition_id"] = ""
-    return out

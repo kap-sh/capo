@@ -17,19 +17,6 @@ class DescribeProductsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeProductsV2Response) -> dict:
-    out: dict = {}
-    if "products_v2" in value:
-        import capo_securityhub.types.products_v2_list
-
-        out["ProductsV2"] = capo_securityhub.types.products_v2_list.serialize_json(
-            value["products_v2"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeProductsV2Response:
     out: DescribeProductsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ProductsV2") is not None:

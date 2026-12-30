@@ -11,17 +11,6 @@ ImageReferenceList: TypeAlias = list["capo_ec2.types.image_reference.ImageRefere
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ImageReferenceList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.image_reference
-
-        capo_ec2.types.image_reference.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> ImageReferenceList:
     import capo_ec2.types.image_reference
 

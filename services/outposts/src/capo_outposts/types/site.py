@@ -45,43 +45,6 @@ class Site(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Site) -> dict:
-    out: dict = {}
-    if "site_id" in value:
-        out["SiteId"] = value["site_id"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_outposts.types.tag_map
-
-        out["Tags"] = capo_outposts.types.tag_map.serialize_json(value["tags"])
-    if "site_arn" in value:
-        out["SiteArn"] = value["site_arn"]
-    if "notes" in value:
-        out["Notes"] = value["notes"]
-    if "operating_address_country_code" in value:
-        out["OperatingAddressCountryCode"] = value["operating_address_country_code"]
-    if "operating_address_state_or_region" in value:
-        out["OperatingAddressStateOrRegion"] = value[
-            "operating_address_state_or_region"
-        ]
-    if "operating_address_city" in value:
-        out["OperatingAddressCity"] = value["operating_address_city"]
-    if "rack_physical_properties" in value:
-        import capo_outposts.types.rack_physical_properties
-
-        out["RackPhysicalProperties"] = (
-            capo_outposts.types.rack_physical_properties.serialize_json(
-                value["rack_physical_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Site:
     out: Site = {}  # type: ignore[typeddict-item]
     if data.get("SiteId") is not None:

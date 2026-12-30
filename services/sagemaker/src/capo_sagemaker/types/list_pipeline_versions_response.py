@@ -19,21 +19,6 @@ class ListPipelineVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPipelineVersionsResponse) -> dict:
-    out: dict = {}
-    if "pipeline_version_summaries" in value:
-        import capo_sagemaker.types.pipeline_version_summary_list
-
-        out["PipelineVersionSummaries"] = (
-            capo_sagemaker.types.pipeline_version_summary_list.serialize_aws_json_1_1(
-                value["pipeline_version_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPipelineVersionsResponse:
     out: ListPipelineVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PipelineVersionSummaries") is not None:

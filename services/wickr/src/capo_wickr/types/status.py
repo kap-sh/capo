@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wickr#Status``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Status: TypeAlias = Literal[
     "DISABLED",
@@ -12,7 +12,3 @@ Status: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Status) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Status:
-    return cast(Status, data)

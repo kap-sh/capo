@@ -19,23 +19,6 @@ class EcsCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsCluster) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_guardduty.types.ecs_cluster_status
-
-        out["status"] = capo_guardduty.types.ecs_cluster_status.serialize_json(
-            value["status"]
-        )
-    if "ec2_instance_uids" in value:
-        import capo_guardduty.types.ec2_instance_uids
-
-        out["ec2InstanceUids"] = capo_guardduty.types.ec2_instance_uids.serialize_json(
-            value["ec2_instance_uids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EcsCluster:
     out: EcsCluster = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

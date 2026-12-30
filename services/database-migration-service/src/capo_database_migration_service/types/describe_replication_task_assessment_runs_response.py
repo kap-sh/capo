@@ -19,23 +19,6 @@ class DescribeReplicationTaskAssessmentRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeReplicationTaskAssessmentRunsResponse,
-) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "replication_task_assessment_runs" in value:
-        import capo_database_migration_service.types.replication_task_assessment_run_list
-
-        out["ReplicationTaskAssessmentRuns"] = (
-            capo_database_migration_service.types.replication_task_assessment_run_list.serialize_aws_json_1_1(
-                value["replication_task_assessment_runs"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeReplicationTaskAssessmentRunsResponse:

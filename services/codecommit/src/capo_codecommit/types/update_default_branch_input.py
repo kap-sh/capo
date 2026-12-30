@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdateDefaultBranchInput) -> dict:
     out["repositoryName"] = value["repository_name"]
     out["defaultBranchName"] = value["default_branch_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDefaultBranchInput:
-    out: UpdateDefaultBranchInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("defaultBranchName") is not None:
-        out["default_branch_name"] = data["defaultBranchName"]
-    else:
-        out["default_branch_name"] = ""
-    return out

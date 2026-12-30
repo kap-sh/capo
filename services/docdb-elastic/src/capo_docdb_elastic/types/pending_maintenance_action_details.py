@@ -19,22 +19,6 @@ class PendingMaintenanceActionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingMaintenanceActionDetails) -> dict:
-    out: dict = {}
-    out["action"] = value["action"]
-    if "auto_applied_after_date" in value:
-        out["autoAppliedAfterDate"] = value["auto_applied_after_date"]
-    if "forced_apply_date" in value:
-        out["forcedApplyDate"] = value["forced_apply_date"]
-    if "opt_in_status" in value:
-        out["optInStatus"] = value["opt_in_status"]
-    if "current_apply_date" in value:
-        out["currentApplyDate"] = value["current_apply_date"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> PendingMaintenanceActionDetails:
     out: PendingMaintenanceActionDetails = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

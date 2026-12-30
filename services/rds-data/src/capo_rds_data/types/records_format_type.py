@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.rdsdata#RecordsFormatType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RecordsFormatType: TypeAlias = Literal[
     "NONE",
@@ -11,7 +11,3 @@ RecordsFormatType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RecordsFormatType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RecordsFormatType:
-    return cast(RecordsFormatType, data)

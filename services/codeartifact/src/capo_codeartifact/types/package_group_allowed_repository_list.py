@@ -22,18 +22,3 @@ def serialize_json(value: PackageGroupAllowedRepositoryList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> PackageGroupAllowedRepositoryList:
-    import capo_codeartifact.types.package_group_allowed_repository
-
-    out: PackageGroupAllowedRepositoryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_codeartifact.types.package_group_allowed_repository.deserialize_json(
-                item
-            )
-        )
-    return out

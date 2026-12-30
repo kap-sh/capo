@@ -54,57 +54,6 @@ class PackageVersionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageVersionDescription) -> dict:
-    out: dict = {}
-    if "format" in value:
-        import capo_codeartifact.types.package_format
-
-        out["format"] = capo_codeartifact.types.package_format.serialize_json(
-            value["format"]
-        )
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "package_name" in value:
-        out["packageName"] = value["package_name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    if "home_page" in value:
-        out["homePage"] = value["home_page"]
-    if "source_code_repository" in value:
-        out["sourceCodeRepository"] = value["source_code_repository"]
-    if "published_time" in value:
-        import capo_codeartifact.types.timestamp
-
-        out["publishedTime"] = capo_codeartifact.types.timestamp.serialize_json(
-            value["published_time"]
-        )
-    if "licenses" in value:
-        import capo_codeartifact.types.license_info_list
-
-        out["licenses"] = capo_codeartifact.types.license_info_list.serialize_json(
-            value["licenses"]
-        )
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "status" in value:
-        import capo_codeartifact.types.package_version_status
-
-        out["status"] = capo_codeartifact.types.package_version_status.serialize_json(
-            value["status"]
-        )
-    if "origin" in value:
-        import capo_codeartifact.types.package_version_origin
-
-        out["origin"] = capo_codeartifact.types.package_version_origin.serialize_json(
-            value["origin"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageVersionDescription:
     out: PackageVersionDescription = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:

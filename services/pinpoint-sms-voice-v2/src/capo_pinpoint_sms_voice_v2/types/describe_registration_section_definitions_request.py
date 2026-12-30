@@ -45,26 +45,3 @@ def serialize_aws_json_1_0(
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> DescribeRegistrationSectionDefinitionsRequest:
-    out: DescribeRegistrationSectionDefinitionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegistrationType") is not None:
-        out["registration_type"] = data["RegistrationType"]
-    else:
-        out["registration_type"] = ""
-    if data.get("SectionPaths") is not None:
-        import capo_pinpoint_sms_voice_v2.types.section_path_list
-
-        out["section_paths"] = (
-            capo_pinpoint_sms_voice_v2.types.section_path_list.deserialize_aws_json_1_0(
-                data["SectionPaths"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.fleet_http_tokens_state
     import capo_ec2.types.fleet_instance_metadata_endpoint_state
@@ -51,31 +49,3 @@ def serialize_ec2_query(
         capo_ec2.types.fleet_instance_metadata_endpoint_state.serialize_ec2_query(
             value["http_endpoint"], pairs, f"{key_prefix}HttpEndpoint"
         )
-
-
-def deserialize_ec2_query(el: Element) -> FleetInstanceMetadataOptionsRequest:
-    out: FleetInstanceMetadataOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_http_tokens = el.find("HttpTokens")
-    if child_http_tokens is not None:
-        import capo_ec2.types.fleet_http_tokens_state
-
-        out["http_tokens"] = (
-            capo_ec2.types.fleet_http_tokens_state.deserialize_ec2_query(
-                child_http_tokens
-            )
-        )
-    child_http_put_response_hop_limit = el.find("HttpPutResponseHopLimit")
-    if child_http_put_response_hop_limit is not None:
-        out["http_put_response_hop_limit"] = int(
-            child_http_put_response_hop_limit.text or ""
-        )
-    child_http_endpoint = el.find("HttpEndpoint")
-    if child_http_endpoint is not None:
-        import capo_ec2.types.fleet_instance_metadata_endpoint_state
-
-        out["http_endpoint"] = (
-            capo_ec2.types.fleet_instance_metadata_endpoint_state.deserialize_ec2_query(
-                child_http_endpoint
-            )
-        )
-    return out

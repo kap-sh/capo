@@ -22,17 +22,6 @@ class PendingModifiedRelationalDatabaseValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PendingModifiedRelationalDatabaseValues) -> dict:
-    out: dict = {}
-    if "master_user_password" in value:
-        out["masterUserPassword"] = value["master_user_password"]
-    if "engine_version" in value:
-        out["engineVersion"] = value["engine_version"]
-    if "backup_retention_enabled" in value:
-        out["backupRetentionEnabled"] = value["backup_retention_enabled"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PendingModifiedRelationalDatabaseValues:
     out: PendingModifiedRelationalDatabaseValues = {}  # type: ignore[typeddict-item]
     if data.get("masterUserPassword") is not None:

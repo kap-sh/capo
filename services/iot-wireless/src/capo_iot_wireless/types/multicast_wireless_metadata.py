@@ -26,16 +26,3 @@ def serialize_json(value: MulticastWirelessMetadata) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> MulticastWirelessMetadata:
-    out: MulticastWirelessMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("LoRaWAN") is not None:
-        import capo_iot_wireless.types.lo_ra_wan_multicast_metadata
-
-        out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_multicast_metadata.deserialize_json(
-                data["LoRaWAN"]
-            )
-        )
-    return out

@@ -16,18 +16,6 @@ class ListClustersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListClustersResponse) -> dict:
-    out: dict = {}
-    import capo_pcs.types.cluster_list
-
-    out["clusters"] = capo_pcs.types.cluster_list.serialize_aws_json_1_0(
-        value["clusters"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListClustersResponse:
     out: ListClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusters") is not None:

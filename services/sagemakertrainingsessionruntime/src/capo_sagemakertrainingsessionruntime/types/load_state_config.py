@@ -16,16 +16,3 @@ def serialize_json(value: LoadStateConfig) -> dict:
     out["modelPackageArn"] = value["model_package_arn"]
     out["loadOptimizer"] = value["load_optimizer"]
     return out
-
-
-def deserialize_json(data: dict) -> LoadStateConfig:
-    out: LoadStateConfig = {}  # type: ignore[typeddict-item]
-    if data.get("modelPackageArn") is not None:
-        out["model_package_arn"] = data["modelPackageArn"]
-    else:
-        out["model_package_arn"] = ""
-    if data.get("loadOptimizer") is not None:
-        out["load_optimizer"] = data["loadOptimizer"]
-    else:
-        out["load_optimizer"] = False
-    return out

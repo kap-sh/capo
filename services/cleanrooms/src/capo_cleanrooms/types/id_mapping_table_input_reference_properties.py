@@ -14,18 +14,6 @@ class IdMappingTableInputReferenceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingTableInputReferenceProperties) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.id_mapping_table_input_source_list
-
-    out["idMappingTableInputSource"] = (
-        capo_cleanrooms.types.id_mapping_table_input_source_list.serialize_json(
-            value["id_mapping_table_input_source"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IdMappingTableInputReferenceProperties:
     out: IdMappingTableInputReferenceProperties = {}  # type: ignore[typeddict-item]
     if data.get("idMappingTableInputSource") is not None:

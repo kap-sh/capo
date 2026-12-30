@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: SourceFileSpecifier) -> dict:
     out["filePath"] = value["file_path"]
     out["isMove"] = value.get("is_move", False)
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SourceFileSpecifier:
-    out: SourceFileSpecifier = {}  # type: ignore[typeddict-item]
-    if data.get("filePath") is not None:
-        out["file_path"] = data["filePath"]
-    else:
-        out["file_path"] = ""
-    if data.get("isMove") is not None:
-        out["is_move"] = data["isMove"]
-    else:
-        out["is_move"] = False
-    return out

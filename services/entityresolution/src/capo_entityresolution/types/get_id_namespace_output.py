@@ -45,52 +45,6 @@ class GetIdNamespaceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdNamespaceOutput) -> dict:
-    out: dict = {}
-    out["idNamespaceName"] = value["id_namespace_name"]
-    out["idNamespaceArn"] = value["id_namespace_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "input_source_config" in value:
-        import capo_entityresolution.types.id_namespace_input_source_config
-
-        out["inputSourceConfig"] = (
-            capo_entityresolution.types.id_namespace_input_source_config.serialize_json(
-                value["input_source_config"]
-            )
-        )
-    if "id_mapping_workflow_properties" in value:
-        import capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list
-
-        out["idMappingWorkflowProperties"] = (
-            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list.serialize_json(
-                value["id_mapping_workflow_properties"]
-            )
-        )
-    import capo_entityresolution.types.id_namespace_type
-
-    out["type"] = capo_entityresolution.types.id_namespace_type.serialize_json(
-        value["type"]
-    )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    import capo_entityresolution.types._prelude.timestamp
-
-    out["createdAt"] = capo_entityresolution.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_entityresolution.types._prelude.timestamp
-
-    out["updatedAt"] = capo_entityresolution.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "tags" in value:
-        import capo_entityresolution.types.tag_map
-
-        out["tags"] = capo_entityresolution.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetIdNamespaceOutput:
     out: GetIdNamespaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("idNamespaceName") is not None:

@@ -28,38 +28,6 @@ class GetCampaignAssetActivationTaskResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCampaignAssetActivationTaskResponse) -> dict:
-    out: dict = {}
-    out["CampaignId"] = value["campaign_id"]
-    out["TaskId"] = value["task_id"]
-    import capo_partnercentral_marketing.types.campaign_asset_activation_task_status
-
-    out["TaskStatus"] = (
-        capo_partnercentral_marketing.types.campaign_asset_activation_task_status.serialize_cbor(
-            value["task_status"]
-        )
-    )
-    import capo_partnercentral_marketing.types.timestamp
-
-    out["StartedAt"] = capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-        value["started_at"]
-    )
-    if "ended_at" in value:
-        import capo_partnercentral_marketing.types.timestamp
-
-        out["EndedAt"] = capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-            value["ended_at"]
-        )
-    import capo_partnercentral_marketing.types.campaign_asset_activation_outcomes
-
-    out["Assets"] = (
-        capo_partnercentral_marketing.types.campaign_asset_activation_outcomes.serialize_cbor(
-            value["assets"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetCampaignAssetActivationTaskResponse:
     out: GetCampaignAssetActivationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("CampaignId") is not None:

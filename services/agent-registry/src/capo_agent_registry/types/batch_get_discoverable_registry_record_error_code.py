@@ -10,9 +10,5 @@ BatchGetDiscoverableRegistryRecordErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetDiscoverableRegistryRecordErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BatchGetDiscoverableRegistryRecordErrorCode:
     return cast(BatchGetDiscoverableRegistryRecordErrorCode, data)

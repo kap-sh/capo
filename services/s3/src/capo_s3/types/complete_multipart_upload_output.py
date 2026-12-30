@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.bucket_key_enabled
@@ -81,46 +81,6 @@ class CompleteMultipartUploadOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: CompleteMultipartUploadOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "location" in value:
-        SubElement(el, "Location").text = str(value["location"])
-    if "bucket" in value:
-        SubElement(el, "Bucket").text = str(value["bucket"])
-    if "key" in value:
-        SubElement(el, "Key").text = str(value["key"])
-    if "e_tag" in value:
-        SubElement(el, "ETag").text = str(value["e_tag"])
-    if "checksum_crc32" in value:
-        SubElement(el, "ChecksumCRC32").text = str(value["checksum_crc32"])
-    if "checksum_crc32_c" in value:
-        SubElement(el, "ChecksumCRC32C").text = str(value["checksum_crc32_c"])
-    if "checksum_crc64_nvme" in value:
-        SubElement(el, "ChecksumCRC64NVME").text = str(value["checksum_crc64_nvme"])
-    if "checksum_sha1" in value:
-        SubElement(el, "ChecksumSHA1").text = str(value["checksum_sha1"])
-    if "checksum_sha256" in value:
-        SubElement(el, "ChecksumSHA256").text = str(value["checksum_sha256"])
-    if "checksum_sha512" in value:
-        SubElement(el, "ChecksumSHA512").text = str(value["checksum_sha512"])
-    if "checksum_md5" in value:
-        SubElement(el, "ChecksumMD5").text = str(value["checksum_md5"])
-    if "checksum_xxhash64" in value:
-        SubElement(el, "ChecksumXXHASH64").text = str(value["checksum_xxhash64"])
-    if "checksum_xxhash3" in value:
-        SubElement(el, "ChecksumXXHASH3").text = str(value["checksum_xxhash3"])
-    if "checksum_xxhash128" in value:
-        SubElement(el, "ChecksumXXHASH128").text = str(value["checksum_xxhash128"])
-    if "checksum_type" in value:
-        import capo_s3.types.checksum_type
-
-        capo_s3.types.checksum_type.serialize_xml(
-            value["checksum_type"], el, "ChecksumType"
-        )
-
-
 def deserialize_xml(el: Element) -> CompleteMultipartUploadOutput:
     out: CompleteMultipartUploadOutput = {}  # type: ignore[typeddict-item]
     child_location = el.find("Location")

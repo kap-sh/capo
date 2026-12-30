@@ -17,19 +17,6 @@ class ListReportsForReportGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReportsForReportGroupOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "reports" in value:
-        import capo_codebuild.types.report_arns
-
-        out["reports"] = capo_codebuild.types.report_arns.serialize_aws_json_1_1(
-            value["reports"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListReportsForReportGroupOutput:
     out: ListReportsForReportGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListReportsForReportGroupOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListReportsForReportGroupOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "reports" in value:
-        import capo_codebuild.types.report_arns
-
-        out["reports"] = capo_codebuild.types.report_arns.serialize_cbor(
-            value["reports"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListReportsForReportGroupOutput:
     out: ListReportsForReportGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

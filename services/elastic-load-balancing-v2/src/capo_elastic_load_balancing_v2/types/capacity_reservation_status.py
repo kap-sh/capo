@@ -21,20 +21,6 @@ class CapacityReservationStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CapacityReservationStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "code" in value:
-        import capo_elastic_load_balancing_v2.types.capacity_reservation_state_enum
-
-        capo_elastic_load_balancing_v2.types.capacity_reservation_state_enum.serialize_query(
-            value["code"], pairs, f"{key_prefix}Code"
-        )
-    if "reason" in value:
-        pairs.append((f"{key_prefix}Reason", str(value["reason"])))
-
-
 def deserialize_query(el: Element) -> CapacityReservationStatus:
     out: CapacityReservationStatus = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")

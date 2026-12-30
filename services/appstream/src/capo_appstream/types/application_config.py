@@ -50,25 +50,6 @@ def serialize_aws_json_1_1(value: ApplicationConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ApplicationConfig:
-    out: ApplicationConfig = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("AbsoluteAppPath") is not None:
-        out["absolute_app_path"] = data["AbsoluteAppPath"]
-    if data.get("AbsoluteIconPath") is not None:
-        out["absolute_icon_path"] = data["AbsoluteIconPath"]
-    if data.get("AbsoluteManifestPath") is not None:
-        out["absolute_manifest_path"] = data["AbsoluteManifestPath"]
-    if data.get("WorkingDirectory") is not None:
-        out["working_directory"] = data["WorkingDirectory"]
-    if data.get("LaunchParameters") is not None:
-        out["launch_parameters"] = data["LaunchParameters"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ApplicationConfig) -> dict:
     out: dict = {}
@@ -86,23 +67,4 @@ def serialize_cbor(value: ApplicationConfig) -> dict:
         out["WorkingDirectory"] = value["working_directory"]
     if "launch_parameters" in value:
         out["LaunchParameters"] = value["launch_parameters"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ApplicationConfig:
-    out: ApplicationConfig = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("AbsoluteAppPath") is not None:
-        out["absolute_app_path"] = data["AbsoluteAppPath"]
-    if data.get("AbsoluteIconPath") is not None:
-        out["absolute_icon_path"] = data["AbsoluteIconPath"]
-    if data.get("AbsoluteManifestPath") is not None:
-        out["absolute_manifest_path"] = data["AbsoluteManifestPath"]
-    if data.get("WorkingDirectory") is not None:
-        out["working_directory"] = data["WorkingDirectory"]
-    if data.get("LaunchParameters") is not None:
-        out["launch_parameters"] = data["LaunchParameters"]
     return out

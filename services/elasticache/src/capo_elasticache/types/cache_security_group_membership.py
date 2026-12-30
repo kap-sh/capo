@@ -18,21 +18,6 @@ class CacheSecurityGroupMembership(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CacheSecurityGroupMembership, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cache_security_group_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CacheSecurityGroupName",
-                str(value["cache_security_group_name"]),
-            )
-        )
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_query(el: Element) -> CacheSecurityGroupMembership:
     out: CacheSecurityGroupMembership = {}  # type: ignore[typeddict-item]
     child_cache_security_group_name = el.find("CacheSecurityGroupName")

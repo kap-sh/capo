@@ -25,25 +25,6 @@ class BatchGetRepositoriesError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetRepositoriesError) -> dict:
-    out: dict = {}
-    if "repository_id" in value:
-        out["repositoryId"] = value["repository_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "error_code" in value:
-        import capo_codecommit.types.batch_get_repositories_error_code_enum
-
-        out["errorCode"] = (
-            capo_codecommit.types.batch_get_repositories_error_code_enum.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetRepositoriesError:
     out: BatchGetRepositoriesError = {}  # type: ignore[typeddict-item]
     if data.get("repositoryId") is not None:

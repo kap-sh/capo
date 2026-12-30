@@ -16,19 +16,6 @@ class GetLinkedWhatsAppBusinessAccountOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLinkedWhatsAppBusinessAccountOutput) -> dict:
-    out: dict = {}
-    if "account" in value:
-        import capo_socialmessaging.types.linked_whats_app_business_account
-
-        out["account"] = (
-            capo_socialmessaging.types.linked_whats_app_business_account.serialize_json(
-                value["account"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLinkedWhatsAppBusinessAccountOutput:
     out: GetLinkedWhatsAppBusinessAccountOutput = {}  # type: ignore[typeddict-item]
     if data.get("account") is not None:

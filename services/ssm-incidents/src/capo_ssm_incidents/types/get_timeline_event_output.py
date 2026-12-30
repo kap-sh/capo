@@ -16,16 +16,6 @@ class GetTimelineEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTimelineEventOutput) -> dict:
-    out: dict = {}
-    import capo_ssm_incidents.types.timeline_event
-
-    out["event"] = capo_ssm_incidents.types.timeline_event.serialize_json(
-        value["event"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTimelineEventOutput:
     out: GetTimelineEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:

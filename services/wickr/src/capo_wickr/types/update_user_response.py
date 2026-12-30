@@ -42,38 +42,6 @@ class UpdateUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserResponse) -> dict:
-    out: dict = {}
-    out["userId"] = value["user_id"]
-    out["networkId"] = value["network_id"]
-    if "security_group_ids" in value:
-        import capo_wickr.types.security_group_id_list
-
-        out["securityGroupIds"] = (
-            capo_wickr.types.security_group_id_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "first_name" in value:
-        out["firstName"] = value["first_name"]
-    if "last_name" in value:
-        out["lastName"] = value["last_name"]
-    if "middle_name" in value:
-        out["middleName"] = value["middle_name"]
-    out["suspended"] = value["suspended"]
-    if "modified" in value:
-        out["modified"] = value["modified"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "invite_code" in value:
-        out["inviteCode"] = value["invite_code"]
-    if "invite_expiration" in value:
-        out["inviteExpiration"] = value["invite_expiration"]
-    if "code_validation" in value:
-        out["codeValidation"] = value["code_validation"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateUserResponse:
     out: UpdateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

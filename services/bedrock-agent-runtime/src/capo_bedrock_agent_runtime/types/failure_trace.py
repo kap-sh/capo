@@ -24,23 +24,6 @@ class FailureTrace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureTrace) -> dict:
-    out: dict = {}
-    if "trace_id" in value:
-        out["traceId"] = value["trace_id"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "metadata" in value:
-        import capo_bedrock_agent_runtime.types.metadata
-
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FailureTrace:
     out: FailureTrace = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:

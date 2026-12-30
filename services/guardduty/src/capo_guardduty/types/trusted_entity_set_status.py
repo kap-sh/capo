@@ -14,9 +14,5 @@ TrustedEntitySetStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedEntitySetStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TrustedEntitySetStatus:
     return cast(TrustedEntitySetStatus, data)

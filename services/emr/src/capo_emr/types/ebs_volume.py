@@ -16,15 +16,6 @@ class EbsVolume(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EbsVolume) -> dict:
-    out: dict = {}
-    if "device" in value:
-        out["Device"] = value["device"]
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EbsVolume:
     out: EbsVolume = {}  # type: ignore[typeddict-item]
     if data.get("Device") is not None:

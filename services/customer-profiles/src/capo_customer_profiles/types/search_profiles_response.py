@@ -17,19 +17,6 @@ class SearchProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchProfilesResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_customer_profiles.types.profile_list
-
-        out["Items"] = capo_customer_profiles.types.profile_list.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchProfilesResponse:
     out: SearchProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

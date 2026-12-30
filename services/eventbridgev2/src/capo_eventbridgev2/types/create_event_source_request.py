@@ -53,37 +53,6 @@ def serialize_cbor(value: CreateEventSourceRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CreateEventSourceRequest:
-    out: CreateEventSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("EventBusArn") is not None:
-        out["event_bus_arn"] = data["EventBusArn"]
-    else:
-        out["event_bus_arn"] = ""
-    if data.get("Configuration") is not None:
-        import capo_eventbridgev2.types.event_source_configuration
-
-        out["configuration"] = (
-            capo_eventbridgev2.types.event_source_configuration.deserialize_cbor(
-                data["Configuration"]
-            )
-        )
-    else:
-        out["configuration"] = {"$unknown": {"name": ""}}
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_eventbridgev2.types.tag_map
-
-        out["tags"] = capo_eventbridgev2.types.tag_map.deserialize_cbor(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateEventSourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:

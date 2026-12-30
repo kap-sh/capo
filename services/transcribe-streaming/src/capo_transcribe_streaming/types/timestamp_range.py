@@ -16,15 +16,6 @@ class TimestampRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimestampRange) -> dict:
-    out: dict = {}
-    if "begin_offset_millis" in value:
-        out["BeginOffsetMillis"] = value["begin_offset_millis"]
-    if "end_offset_millis" in value:
-        out["EndOffsetMillis"] = value["end_offset_millis"]
-    return out
-
-
 def deserialize_json(data: dict) -> TimestampRange:
     out: TimestampRange = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffsetMillis") is not None:

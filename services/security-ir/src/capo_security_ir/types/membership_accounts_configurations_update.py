@@ -43,26 +43,3 @@ def serialize_json(value: MembershipAccountsConfigurationsUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> MembershipAccountsConfigurationsUpdate:
-    out: MembershipAccountsConfigurationsUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("coverEntireOrganization") is not None:
-        out["cover_entire_organization"] = data["coverEntireOrganization"]
-    if data.get("organizationalUnitsToAdd") is not None:
-        import capo_security_ir.types.organizational_units
-
-        out["organizational_units_to_add"] = (
-            capo_security_ir.types.organizational_units.deserialize_json(
-                data["organizationalUnitsToAdd"]
-            )
-        )
-    if data.get("organizationalUnitsToRemove") is not None:
-        import capo_security_ir.types.organizational_units
-
-        out["organizational_units_to_remove"] = (
-            capo_security_ir.types.organizational_units.deserialize_json(
-                data["organizationalUnitsToRemove"]
-            )
-        )
-    return out

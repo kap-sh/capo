@@ -24,29 +24,6 @@ class GetContainerRecipeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContainerRecipeResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "container_recipe" in value:
-        import capo_imagebuilder.types.container_recipe
-
-        out["containerRecipe"] = (
-            capo_imagebuilder.types.container_recipe.serialize_json(
-                value["container_recipe"]
-            )
-        )
-    if "latest_version_references" in value:
-        import capo_imagebuilder.types.latest_version_references
-
-        out["latestVersionReferences"] = (
-            capo_imagebuilder.types.latest_version_references.serialize_json(
-                value["latest_version_references"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetContainerRecipeResponse:
     out: GetContainerRecipeResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

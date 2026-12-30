@@ -24,23 +24,6 @@ class ChannelFlowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelFlowSummary) -> dict:
-    out: dict = {}
-    if "channel_flow_arn" in value:
-        out["ChannelFlowArn"] = value["channel_flow_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "processors" in value:
-        import capo_chime_sdk_messaging.types.processor_list
-
-        out["Processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.serialize_json(
-                value["processors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelFlowSummary:
     out: ChannelFlowSummary = {}  # type: ignore[typeddict-item]
     if data.get("ChannelFlowArn") is not None:

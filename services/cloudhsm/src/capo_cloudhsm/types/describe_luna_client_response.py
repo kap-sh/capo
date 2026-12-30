@@ -28,21 +28,6 @@ class DescribeLunaClientResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLunaClientResponse) -> dict:
-    out: dict = {}
-    if "client_arn" in value:
-        out["ClientArn"] = value["client_arn"]
-    if "certificate" in value:
-        out["Certificate"] = value["certificate"]
-    if "certificate_fingerprint" in value:
-        out["CertificateFingerprint"] = value["certificate_fingerprint"]
-    if "last_modified_timestamp" in value:
-        out["LastModifiedTimestamp"] = value["last_modified_timestamp"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeLunaClientResponse:
     out: DescribeLunaClientResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientArn") is not None:

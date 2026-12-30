@@ -20,16 +20,3 @@ class AssumeQueueRoleForUserRequest(TypedDict, closed=True):
 def serialize_json(value: AssumeQueueRoleForUserRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> AssumeQueueRoleForUserRequest:
-    out: AssumeQueueRoleForUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("queueId") is not None:
-        out["queue_id"] = data["queueId"]
-    else:
-        out["queue_id"] = ""
-    return out

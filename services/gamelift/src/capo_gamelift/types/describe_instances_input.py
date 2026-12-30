@@ -45,21 +45,6 @@ def serialize_aws_json_1_1(value: DescribeInstancesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstancesInput:
-    out: DescribeInstancesInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeInstancesInput) -> dict:
     out: dict = {}
@@ -73,19 +58,4 @@ def serialize_cbor(value: DescribeInstancesInput) -> dict:
         out["NextToken"] = value["next_token"]
     if "location" in value:
         out["Location"] = value["location"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeInstancesInput:
-    out: DescribeInstancesInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
     return out

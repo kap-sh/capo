@@ -11,8 +11,3 @@ class DisableMacieRequest(TypedDict, closed=True):
 def serialize_json(value: DisableMacieRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisableMacieRequest:
-    out: DisableMacieRequest = {}  # type: ignore[typeddict-item]
-    return out

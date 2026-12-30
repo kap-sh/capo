@@ -27,16 +27,3 @@ def serialize_json(value: PrincipalOfferTargetAgreementIntentFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PrincipalOfferTargetAgreementIntentFilter:
-    out: PrincipalOfferTargetAgreementIntentFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ValueList") is not None:
-        import capo_marketplace_catalog.types.principal_offer_target_agreement_intent_filter_value_list
-
-        out["value_list"] = (
-            capo_marketplace_catalog.types.principal_offer_target_agreement_intent_filter_value_list.deserialize_json(
-                data["ValueList"]
-            )
-        )
-    return out

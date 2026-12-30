@@ -11,19 +11,6 @@ ProjectContinuousIntegrationScanConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectContinuousIntegrationScanConfigurationList) -> list:
-    import capo_inspector2.types.project_continuous_integration_scan_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_inspector2.types.project_continuous_integration_scan_configuration.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProjectContinuousIntegrationScanConfigurationList:
     import capo_inspector2.types.project_continuous_integration_scan_configuration
 

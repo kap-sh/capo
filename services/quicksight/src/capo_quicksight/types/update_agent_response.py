@@ -39,52 +39,6 @@ class UpdateAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["AgentId"] = value["agent_id"]
-    import capo_quicksight.types.agent_status
-
-    out["AgentStatus"] = capo_quicksight.types.agent_status.serialize_json(
-        value["agent_status"]
-    )
-    if "failed_to_add_spaces" in value:
-        import capo_quicksight.types.failed_to_update_association_list
-
-        out["FailedToAddSpaces"] = (
-            capo_quicksight.types.failed_to_update_association_list.serialize_json(
-                value["failed_to_add_spaces"]
-            )
-        )
-    if "failed_to_remove_spaces" in value:
-        import capo_quicksight.types.failed_to_update_association_list
-
-        out["FailedToRemoveSpaces"] = (
-            capo_quicksight.types.failed_to_update_association_list.serialize_json(
-                value["failed_to_remove_spaces"]
-            )
-        )
-    if "failed_to_add_action_connectors" in value:
-        import capo_quicksight.types.failed_to_update_association_list
-
-        out["FailedToAddActionConnectors"] = (
-            capo_quicksight.types.failed_to_update_association_list.serialize_json(
-                value["failed_to_add_action_connectors"]
-            )
-        )
-    if "failed_to_remove_action_connectors" in value:
-        import capo_quicksight.types.failed_to_update_association_list
-
-        out["FailedToRemoveActionConnectors"] = (
-            capo_quicksight.types.failed_to_update_association_list.serialize_json(
-                value["failed_to_remove_action_connectors"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentResponse:
     out: UpdateAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

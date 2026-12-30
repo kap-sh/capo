@@ -20,16 +20,3 @@ class DeleteMeteredProductRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteMeteredProductRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMeteredProductRequest:
-    out: DeleteMeteredProductRequest = {}  # type: ignore[typeddict-item]
-    if data.get("licenseEndpointId") is not None:
-        out["license_endpoint_id"] = data["licenseEndpointId"]
-    else:
-        out["license_endpoint_id"] = ""
-    if data.get("productId") is not None:
-        out["product_id"] = data["productId"]
-    else:
-        out["product_id"] = ""
-    return out

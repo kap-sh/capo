@@ -40,30 +40,3 @@ def serialize_aws_json_1_1(value: DescribeBudgetActionHistoriesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetActionHistoriesRequest:
-    out: DescribeBudgetActionHistoriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BudgetName") is not None:
-        out["budget_name"] = data["BudgetName"]
-    else:
-        out["budget_name"] = ""
-    if data.get("ActionId") is not None:
-        out["action_id"] = data["ActionId"]
-    else:
-        out["action_id"] = ""
-    if data.get("TimePeriod") is not None:
-        import capo_budgets.types.time_period
-
-        out["time_period"] = capo_budgets.types.time_period.deserialize_aws_json_1_1(
-            data["TimePeriod"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

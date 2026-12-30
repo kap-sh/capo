@@ -37,30 +37,3 @@ def serialize_aws_json_1_1(value: CreateCustomRoutingEndpointGroupRequest) -> di
     )
     out["IdempotencyToken"] = value["idempotency_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCustomRoutingEndpointGroupRequest:
-    out: CreateCustomRoutingEndpointGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ListenerArn") is not None:
-        out["listener_arn"] = data["ListenerArn"]
-    else:
-        out["listener_arn"] = ""
-    if data.get("EndpointGroupRegion") is not None:
-        out["endpoint_group_region"] = data["EndpointGroupRegion"]
-    else:
-        out["endpoint_group_region"] = ""
-    if data.get("DestinationConfigurations") is not None:
-        import capo_global_accelerator.types.custom_routing_destination_configurations
-
-        out["destination_configurations"] = (
-            capo_global_accelerator.types.custom_routing_destination_configurations.deserialize_aws_json_1_1(
-                data["DestinationConfigurations"]
-            )
-        )
-    else:
-        out["destination_configurations"] = []
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    else:
-        out["idempotency_token"] = ""
-    return out

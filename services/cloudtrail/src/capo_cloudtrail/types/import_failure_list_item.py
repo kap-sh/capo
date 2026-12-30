@@ -26,31 +26,6 @@ class ImportFailureListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportFailureListItem) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "status" in value:
-        import capo_cloudtrail.types.import_failure_status
-
-        out["Status"] = (
-            capo_cloudtrail.types.import_failure_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "error_type" in value:
-        out["ErrorType"] = value["error_type"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "last_updated_time" in value:
-        import capo_cloudtrail.types.date
-
-        out["LastUpdatedTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImportFailureListItem:
     out: ImportFailureListItem = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:

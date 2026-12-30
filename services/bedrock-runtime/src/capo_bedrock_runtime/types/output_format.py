@@ -36,33 +36,6 @@ def serialize_json(value: OutputFormat) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OutputFormat:
-    out: OutputFormat = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_runtime.types.output_format_type
-
-        out["type"] = capo_bedrock_runtime.types.output_format_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_runtime.types.output_format_type.OutputFormatType", ""
-        )
-    if data.get("structure") is not None:
-        import capo_bedrock_runtime.types.output_format_structure
-
-        out["structure"] = (
-            capo_bedrock_runtime.types.output_format_structure.deserialize_json(
-                data["structure"]
-            )
-        )
-    else:
-        out["structure"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: OutputFormat) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "structure" in value:

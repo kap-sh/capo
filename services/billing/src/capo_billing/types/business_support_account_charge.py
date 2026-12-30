@@ -35,39 +35,6 @@ class BusinessSupportAccountCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessSupportAccountCharge) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["supportPlanName"] = value["support_plan_name"]
-    out["totalCharge"] = value["total_charge"]
-    out["totalUsageBasis"] = value["total_usage_basis"]
-    if "tier_charges" in value:
-        import capo_billing.types.business_support_tier_charge_list
-
-        out["tierCharges"] = (
-            capo_billing.types.business_support_tier_charge_list.serialize_aws_json_1_0(
-                value["tier_charges"]
-            )
-        )
-    if "support_discount" in value:
-        import capo_billing.types.business_support_discount
-
-        out["supportDiscount"] = (
-            capo_billing.types.business_support_discount.serialize_aws_json_1_0(
-                value["support_discount"]
-            )
-        )
-    if "support_eligible_spend_by_service" in value:
-        import capo_billing.types.business_support_service_spend_list
-
-        out["supportEligibleSpendByService"] = (
-            capo_billing.types.business_support_service_spend_list.serialize_aws_json_1_0(
-                value["support_eligible_spend_by_service"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BusinessSupportAccountCharge:
     out: BusinessSupportAccountCharge = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

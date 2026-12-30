@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.xray#SamplingStrategyName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SamplingStrategyName: TypeAlias = Literal[
     "PartialScan",
@@ -11,7 +11,3 @@ SamplingStrategyName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SamplingStrategyName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SamplingStrategyName:
-    return cast(SamplingStrategyName, data)

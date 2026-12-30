@@ -25,39 +25,6 @@ class SearchFacesByImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchFacesByImageResponse) -> dict:
-    out: dict = {}
-    if "searched_face_bounding_box" in value:
-        import capo_rekognition.types.bounding_box
-
-        out["SearchedFaceBoundingBox"] = (
-            capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-                value["searched_face_bounding_box"]
-            )
-        )
-    if "searched_face_confidence" in value:
-        out["SearchedFaceConfidence"] = (
-            "NaN"
-            if value["searched_face_confidence"] != value["searched_face_confidence"]
-            else "Infinity"
-            if value["searched_face_confidence"] == float("inf")
-            else "-Infinity"
-            if value["searched_face_confidence"] == float("-inf")
-            else value["searched_face_confidence"]
-        )
-    if "face_matches" in value:
-        import capo_rekognition.types.face_match_list
-
-        out["FaceMatches"] = (
-            capo_rekognition.types.face_match_list.serialize_aws_json_1_1(
-                value["face_matches"]
-            )
-        )
-    if "face_model_version" in value:
-        out["FaceModelVersion"] = value["face_model_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchFacesByImageResponse:
     out: SearchFacesByImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("SearchedFaceBoundingBox") is not None:

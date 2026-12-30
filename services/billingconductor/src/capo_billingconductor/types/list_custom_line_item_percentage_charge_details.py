@@ -14,20 +14,6 @@ class ListCustomLineItemPercentageChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomLineItemPercentageChargeDetails) -> dict:
-    out: dict = {}
-    out["PercentageValue"] = (
-        "NaN"
-        if value["percentage_value"] != value["percentage_value"]
-        else "Infinity"
-        if value["percentage_value"] == float("inf")
-        else "-Infinity"
-        if value["percentage_value"] == float("-inf")
-        else value["percentage_value"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCustomLineItemPercentageChargeDetails:
     out: ListCustomLineItemPercentageChargeDetails = {}  # type: ignore[typeddict-item]
     if data.get("PercentageValue") is not None:

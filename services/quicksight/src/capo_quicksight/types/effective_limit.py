@@ -26,26 +26,6 @@ class EffectiveLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EffectiveLimit) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.resource_type
-
-    out["resourceType"] = capo_quicksight.types.resource_type.serialize_json(
-        value["resource_type"]
-    )
-    out["limitValue"] = value["limit_value"]
-    import capo_quicksight.types.limit_unit
-
-    out["limitUnit"] = capo_quicksight.types.limit_unit.serialize_json(
-        value["limit_unit"]
-    )
-    import capo_quicksight.types.limit_source
-
-    out["source"] = capo_quicksight.types.limit_source.serialize_json(value["source"])
-    out["profileId"] = value["profile_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> EffectiveLimit:
     out: EffectiveLimit = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

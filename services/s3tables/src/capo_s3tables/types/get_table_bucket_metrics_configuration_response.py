@@ -16,14 +16,6 @@ class GetTableBucketMetricsConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketMetricsConfigurationResponse) -> dict:
-    out: dict = {}
-    out["tableBucketARN"] = value["table_bucket_arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableBucketMetricsConfigurationResponse:
     out: GetTableBucketMetricsConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("tableBucketARN") is not None:

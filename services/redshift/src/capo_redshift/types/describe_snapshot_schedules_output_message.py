@@ -21,22 +21,6 @@ class DescribeSnapshotSchedulesOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeSnapshotSchedulesOutputMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "snapshot_schedules" in value:
-        import capo_redshift.types.snapshot_schedule_list
-
-        capo_redshift.types.snapshot_schedule_list.serialize_query(
-            value["snapshot_schedules"], pairs, f"{key_prefix}SnapshotSchedules"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeSnapshotSchedulesOutputMessage:
     out: DescribeSnapshotSchedulesOutputMessage = {}  # type: ignore[typeddict-item]
     child_snapshot_schedules = el.find("SnapshotSchedules")

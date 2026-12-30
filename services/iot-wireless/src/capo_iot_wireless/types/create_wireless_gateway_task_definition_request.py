@@ -52,28 +52,3 @@ def serialize_json(value: CreateWirelessGatewayTaskDefinitionRequest) -> dict:
 
         out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateWirelessGatewayTaskDefinitionRequest:
-    out: CreateWirelessGatewayTaskDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutoCreateTasks") is not None:
-        out["auto_create_tasks"] = data["AutoCreateTasks"]
-    else:
-        out["auto_create_tasks"] = False
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Update") is not None:
-        import capo_iot_wireless.types.update_wireless_gateway_task_create
-
-        out["update"] = (
-            capo_iot_wireless.types.update_wireless_gateway_task_create.deserialize_json(
-                data["Update"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_iot_wireless.types.tag_list
-
-        out["tags"] = capo_iot_wireless.types.tag_list.deserialize_json(data["Tags"])
-    return out

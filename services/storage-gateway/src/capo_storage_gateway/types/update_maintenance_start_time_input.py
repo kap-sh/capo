@@ -52,28 +52,3 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceStartTimeInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateMaintenanceStartTimeInput:
-    out: UpdateMaintenanceStartTimeInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("HourOfDay") is not None:
-        out["hour_of_day"] = data["HourOfDay"]
-    if data.get("MinuteOfHour") is not None:
-        out["minute_of_hour"] = data["MinuteOfHour"]
-    if data.get("DayOfWeek") is not None:
-        out["day_of_week"] = data["DayOfWeek"]
-    if data.get("DayOfMonth") is not None:
-        out["day_of_month"] = data["DayOfMonth"]
-    if data.get("SoftwareUpdatePreferences") is not None:
-        import capo_storage_gateway.types.software_update_preferences
-
-        out["software_update_preferences"] = (
-            capo_storage_gateway.types.software_update_preferences.deserialize_aws_json_1_1(
-                data["SoftwareUpdatePreferences"]
-            )
-        )
-    return out

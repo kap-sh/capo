@@ -24,23 +24,3 @@ def serialize_aws_json_1_1(value: SendContactMethodVerificationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SendContactMethodVerificationRequest:
-    out: SendContactMethodVerificationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("protocol") is not None:
-        import capo_lightsail.types.contact_method_verification_protocol
-
-        out["protocol"] = (
-            capo_lightsail.types.contact_method_verification_protocol.deserialize_aws_json_1_1(
-                data["protocol"]
-            )
-        )
-    else:
-        import typing
-
-        out["protocol"] = typing.cast(
-            "capo_lightsail.types.contact_method_verification_protocol.ContactMethodVerificationProtocol",
-            "",
-        )
-    return out

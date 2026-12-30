@@ -30,16 +30,3 @@ def serialize_json(value: SearchResourcesCriteriaBlock) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchResourcesCriteriaBlock:
-    out: SearchResourcesCriteriaBlock = {}  # type: ignore[typeddict-item]
-    if data.get("and") is not None:
-        import capo_macie2.types.__list_of_search_resources_criteria
-
-        out["and"] = (
-            capo_macie2.types.__list_of_search_resources_criteria.deserialize_json(
-                data["and"]
-            )
-        )
-    return out

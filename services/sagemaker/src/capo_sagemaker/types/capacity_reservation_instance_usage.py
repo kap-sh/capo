@@ -24,23 +24,6 @@ class CapacityReservationInstanceUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityReservationInstanceUsage) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "in_use_instance_count" in value:
-        out["InUseInstanceCount"] = value["in_use_instance_count"]
-    if "resources_usage" in value:
-        import capo_sagemaker.types.capacity_reservation_resource_usage_set
-
-        out["ResourcesUsage"] = (
-            capo_sagemaker.types.capacity_reservation_resource_usage_set.serialize_aws_json_1_1(
-                value["resources_usage"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CapacityReservationInstanceUsage:
     out: CapacityReservationInstanceUsage = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

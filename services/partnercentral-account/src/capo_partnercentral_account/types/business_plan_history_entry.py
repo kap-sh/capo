@@ -48,60 +48,6 @@ class BusinessPlanHistoryEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessPlanHistoryEntry) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_partnercentral_account.types.business_plan_history_scope
-
-    out["Scope"] = (
-        capo_partnercentral_account.types.business_plan_history_scope.serialize_aws_json_1_0(
-            value["scope"]
-        )
-    )
-    import capo_partnercentral_account.types.business_plan_history_action
-
-    out["Action"] = (
-        capo_partnercentral_account.types.business_plan_history_action.serialize_aws_json_1_0(
-            value["action"]
-        )
-    )
-    out["PlanId"] = value["plan_id"]
-    out["PlanArn"] = value["plan_arn"]
-    if "plan_item_id" in value:
-        out["PlanItemId"] = value["plan_item_id"]
-    out["Catalog"] = value["catalog"]
-    if "type" in value:
-        import capo_partnercentral_account.types.business_plan_item_type
-
-        out["Type"] = (
-            capo_partnercentral_account.types.business_plan_item_type.serialize_aws_json_1_0(
-                value["type"]
-            )
-        )
-    import capo_partnercentral_account.types.business_plan_history_change_actor
-
-    out["ChangedBy"] = (
-        capo_partnercentral_account.types.business_plan_history_change_actor.serialize_aws_json_1_0(
-            value["changed_by"]
-        )
-    )
-    import capo_partnercentral_account.types.date_time
-
-    out["ChangedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["changed_at"]
-        )
-    )
-    import capo_partnercentral_account.types.business_plan_history_attribute_change_list
-
-    out["Changes"] = (
-        capo_partnercentral_account.types.business_plan_history_attribute_change_list.serialize_aws_json_1_0(
-            value["changes"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryEntry:
     out: BusinessPlanHistoryEntry = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

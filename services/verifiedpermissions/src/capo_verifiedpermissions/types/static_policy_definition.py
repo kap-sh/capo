@@ -27,17 +27,6 @@ def serialize_aws_json_1_0(value: StaticPolicyDefinition) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StaticPolicyDefinition:
-    out: StaticPolicyDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("statement") is not None:
-        out["statement"] = data["statement"]
-    else:
-        out["statement"] = ""
-    return out
-
-
 def redact_sensitive(value: StaticPolicyDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

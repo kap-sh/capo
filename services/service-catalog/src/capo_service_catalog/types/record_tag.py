@@ -17,15 +17,6 @@ class RecordTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordTag) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecordTag:
     out: RecordTag = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> RecordTag:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RecordTag) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RecordTag:
     out: RecordTag = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

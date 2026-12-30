@@ -19,21 +19,6 @@ class ListAIBenchmarkJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAIBenchmarkJobsResponse) -> dict:
-    out: dict = {}
-    if "ai_benchmark_jobs" in value:
-        import capo_sagemaker.types.ai_benchmark_job_summary_list
-
-        out["AIBenchmarkJobs"] = (
-            capo_sagemaker.types.ai_benchmark_job_summary_list.serialize_aws_json_1_1(
-                value["ai_benchmark_jobs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAIBenchmarkJobsResponse:
     out: ListAIBenchmarkJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIBenchmarkJobs") is not None:

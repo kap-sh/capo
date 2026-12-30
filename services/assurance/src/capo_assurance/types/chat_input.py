@@ -36,23 +36,6 @@ def serialize_cbor(value: ChatInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ChatInput:
-    out: ChatInput = {}  # type: ignore[typeddict-item]
-    if data.get("message") is not None:
-        out["message"] = data["message"]
-    else:
-        out["message"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("expectedSequenceNumber") is not None:
-        out["expected_sequence_number"] = data["expectedSequenceNumber"]
-    return out
-
-
 def redact_sensitive(value: ChatInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:

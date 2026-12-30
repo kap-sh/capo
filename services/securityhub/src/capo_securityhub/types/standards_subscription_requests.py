@@ -20,16 +20,3 @@ def serialize_json(value: StandardsSubscriptionRequests) -> list:
             capo_securityhub.types.standards_subscription_request.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> StandardsSubscriptionRequests:
-    import capo_securityhub.types.standards_subscription_request
-
-    out: StandardsSubscriptionRequests = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityhub.types.standards_subscription_request.deserialize_json(item)
-        )
-    return out

@@ -21,18 +21,6 @@ class CreateOneTimeDeepLinkCodeOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateOneTimeDeepLinkCodeOutput) -> dict:
-    out: dict = {}
-    out["code"] = value["code"]
-    out["deepLinkUrl"] = value["deep_link_url"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["expiresAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["expires_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateOneTimeDeepLinkCodeOutput:
     out: CreateOneTimeDeepLinkCodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

@@ -34,31 +34,6 @@ class ImageLayerAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageLayerAggregationResponse) -> dict:
-    out: dict = {}
-    out["repository"] = value["repository"]
-    out["resourceId"] = value["resource_id"]
-    out["layerHash"] = value["layer_hash"]
-    out["accountId"] = value["account_id"]
-    if "cloud_provider" in value:
-        out["cloudProvider"] = value["cloud_provider"]
-    if "cloud_account_id" in value:
-        out["cloudAccountId"] = value["cloud_account_id"]
-    if "cloud_org_id" in value:
-        out["cloudOrgId"] = value["cloud_org_id"]
-    if "cloud_region" in value:
-        out["cloudRegion"] = value["cloud_region"]
-    if "cloud_partition" in value:
-        out["cloudPartition"] = value["cloud_partition"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImageLayerAggregationResponse:
     out: ImageLayerAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("repository") is not None:

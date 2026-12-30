@@ -16,16 +16,6 @@ class GetKnowledgeBaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetKnowledgeBaseResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent.types.knowledge_base
-
-    out["knowledgeBase"] = capo_bedrock_agent.types.knowledge_base.serialize_json(
-        value["knowledge_base"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetKnowledgeBaseResponse:
     out: GetKnowledgeBaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBase") is not None:

@@ -17,18 +17,6 @@ class ListProfilesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProfilesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_transfer.types.listed_profiles
-
-    out["Profiles"] = capo_transfer.types.listed_profiles.serialize_aws_json_1_1(
-        value["profiles"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListProfilesResponse:
     out: ListProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

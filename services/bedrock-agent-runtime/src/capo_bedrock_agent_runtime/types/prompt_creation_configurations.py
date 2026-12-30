@@ -21,16 +21,3 @@ def serialize_json(value: PromptCreationConfigurations) -> dict:
         "exclude_previous_thinking_steps", False
     )
     return out
-
-
-def deserialize_json(data: dict) -> PromptCreationConfigurations:
-    out: PromptCreationConfigurations = {}  # type: ignore[typeddict-item]
-    if data.get("previousConversationTurnsToInclude") is not None:
-        out["previous_conversation_turns_to_include"] = data[
-            "previousConversationTurnsToInclude"
-        ]
-    if data.get("excludePreviousThinkingSteps") is not None:
-        out["exclude_previous_thinking_steps"] = data["excludePreviousThinkingSteps"]
-    else:
-        out["exclude_previous_thinking_steps"] = False
-    return out

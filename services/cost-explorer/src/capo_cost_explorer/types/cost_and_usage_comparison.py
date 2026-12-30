@@ -20,27 +20,6 @@ class CostAndUsageComparison(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostAndUsageComparison) -> dict:
-    out: dict = {}
-    if "cost_and_usage_selector" in value:
-        import capo_cost_explorer.types.expression
-
-        out["CostAndUsageSelector"] = (
-            capo_cost_explorer.types.expression.serialize_aws_json_1_1(
-                value["cost_and_usage_selector"]
-            )
-        )
-    if "metrics" in value:
-        import capo_cost_explorer.types.comparison_metrics
-
-        out["Metrics"] = (
-            capo_cost_explorer.types.comparison_metrics.serialize_aws_json_1_1(
-                value["metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CostAndUsageComparison:
     out: CostAndUsageComparison = {}  # type: ignore[typeddict-item]
     if data.get("CostAndUsageSelector") is not None:

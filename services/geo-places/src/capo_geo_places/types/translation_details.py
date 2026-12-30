@@ -20,35 +20,6 @@ class TranslationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslationDetails) -> dict:
-    out: dict = {}
-    if "locality" in value:
-        import capo_geo_places.types.admin_names_list
-
-        out["Locality"] = capo_geo_places.types.admin_names_list.serialize_json(
-            value["locality"]
-        )
-    if "region" in value:
-        import capo_geo_places.types.admin_names_list
-
-        out["Region"] = capo_geo_places.types.admin_names_list.serialize_json(
-            value["region"]
-        )
-    if "district" in value:
-        import capo_geo_places.types.admin_names_list
-
-        out["District"] = capo_geo_places.types.admin_names_list.serialize_json(
-            value["district"]
-        )
-    if "sub_region" in value:
-        import capo_geo_places.types.admin_names_list
-
-        out["SubRegion"] = capo_geo_places.types.admin_names_list.serialize_json(
-            value["sub_region"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TranslationDetails:
     out: TranslationDetails = {}  # type: ignore[typeddict-item]
     if data.get("Locality") is not None:

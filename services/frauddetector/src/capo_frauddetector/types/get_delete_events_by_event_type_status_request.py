@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetDeleteEventsByEventTypeStatusRequest) -> di
     out: dict = {}
     out["eventTypeName"] = value["event_type_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDeleteEventsByEventTypeStatusRequest:
-    out: GetDeleteEventsByEventTypeStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventTypeName") is not None:
-        out["event_type_name"] = data["eventTypeName"]
-    else:
-        out["event_type_name"] = ""
-    return out

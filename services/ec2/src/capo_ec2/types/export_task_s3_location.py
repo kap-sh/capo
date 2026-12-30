@@ -18,16 +18,6 @@ class ExportTaskS3Location(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ExportTaskS3Location, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "s3_bucket" in value:
-        pairs.append((f"{key_prefix}S3Bucket", str(value["s3_bucket"])))
-    if "s3_prefix" in value:
-        pairs.append((f"{key_prefix}S3Prefix", str(value["s3_prefix"])))
-
-
 def deserialize_ec2_query(el: Element) -> ExportTaskS3Location:
     out: ExportTaskS3Location = {}  # type: ignore[typeddict-item]
     child_s3_bucket = el.find("s3Bucket")

@@ -26,25 +26,6 @@ class PreparedStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreparedStatement) -> dict:
-    out: dict = {}
-    if "statement_name" in value:
-        out["StatementName"] = value["statement_name"]
-    if "query_statement" in value:
-        out["QueryStatement"] = value["query_statement"]
-    if "work_group_name" in value:
-        out["WorkGroupName"] = value["work_group_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "last_modified_time" in value:
-        import capo_athena.types.date
-
-        out["LastModifiedTime"] = capo_athena.types.date.serialize_json(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PreparedStatement:
     out: PreparedStatement = {}  # type: ignore[typeddict-item]
     if data.get("StatementName") is not None:

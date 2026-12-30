@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.integer_optional
     import capo_redshift.types.string
@@ -54,33 +52,3 @@ def serialize_query(
         capo_redshift.types.tag_value_list.serialize_query(
             value["tag_values"], pairs, f"{key_prefix}TagValues"
         )
-
-
-def deserialize_query(el: Element) -> DescribeHsmConfigurationsMessage:
-    out: DescribeHsmConfigurationsMessage = {}  # type: ignore[typeddict-item]
-    child_hsm_configuration_identifier = el.find("HsmConfigurationIdentifier")
-    if child_hsm_configuration_identifier is not None:
-        out["hsm_configuration_identifier"] = str(
-            child_hsm_configuration_identifier.text or ""
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_tag_keys = el.find("TagKeys")
-    if child_tag_keys is not None:
-        import capo_redshift.types.tag_key_list
-
-        out["tag_keys"] = capo_redshift.types.tag_key_list.deserialize_query(
-            child_tag_keys
-        )
-    child_tag_values = el.find("TagValues")
-    if child_tag_values is not None:
-        import capo_redshift.types.tag_value_list
-
-        out["tag_values"] = capo_redshift.types.tag_value_list.deserialize_query(
-            child_tag_values
-        )
-    return out

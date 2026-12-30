@@ -54,51 +54,6 @@ class DomainAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainAssociation) -> dict:
-    out: dict = {}
-    out["domainAssociationArn"] = value["domain_association_arn"]
-    out["domainName"] = value["domain_name"]
-    out["enableAutoSubDomain"] = value["enable_auto_sub_domain"]
-    if "auto_sub_domain_creation_patterns" in value:
-        import capo_amplify.types.auto_sub_domain_creation_patterns
-
-        out["autoSubDomainCreationPatterns"] = (
-            capo_amplify.types.auto_sub_domain_creation_patterns.serialize_json(
-                value["auto_sub_domain_creation_patterns"]
-            )
-        )
-    if "auto_sub_domain_iam_role" in value:
-        out["autoSubDomainIAMRole"] = value["auto_sub_domain_iam_role"]
-    import capo_amplify.types.domain_status
-
-    out["domainStatus"] = capo_amplify.types.domain_status.serialize_json(
-        value["domain_status"]
-    )
-    if "update_status" in value:
-        import capo_amplify.types.update_status
-
-        out["updateStatus"] = capo_amplify.types.update_status.serialize_json(
-            value["update_status"]
-        )
-    out["statusReason"] = value["status_reason"]
-    if "certificate_verification_dns_record" in value:
-        out["certificateVerificationDNSRecord"] = value[
-            "certificate_verification_dns_record"
-        ]
-    import capo_amplify.types.sub_domains
-
-    out["subDomains"] = capo_amplify.types.sub_domains.serialize_json(
-        value["sub_domains"]
-    )
-    if "certificate" in value:
-        import capo_amplify.types.certificate
-
-        out["certificate"] = capo_amplify.types.certificate.serialize_json(
-            value["certificate"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DomainAssociation:
     out: DomainAssociation = {}  # type: ignore[typeddict-item]
     if data.get("domainAssociationArn") is not None:

@@ -46,46 +46,6 @@ class EvaluationSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationSearchSummary) -> dict:
-    out: dict = {}
-    out["EvaluationId"] = value["evaluation_id"]
-    out["EvaluationArn"] = value["evaluation_arn"]
-    if "evaluation_form_id" in value:
-        out["EvaluationFormId"] = value["evaluation_form_id"]
-    out["EvaluationFormVersion"] = value["evaluation_form_version"]
-    if "evaluation_form_title" in value:
-        out["EvaluationFormTitle"] = value["evaluation_form_title"]
-    import capo_connect.types.evaluation_search_metadata
-
-    out["Metadata"] = capo_connect.types.evaluation_search_metadata.serialize_json(
-        value["metadata"]
-    )
-    import capo_connect.types.evaluation_status
-
-    out["Status"] = capo_connect.types.evaluation_status.serialize_json(value["status"])
-    if "evaluation_type" in value:
-        import capo_connect.types.evaluation_type
-
-        out["EvaluationType"] = capo_connect.types.evaluation_type.serialize_json(
-            value["evaluation_type"]
-        )
-    import capo_connect.types.timestamp
-
-    out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_connect.types.timestamp
-
-    out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationSearchSummary:
     out: EvaluationSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:

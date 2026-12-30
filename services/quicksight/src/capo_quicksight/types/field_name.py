@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#FieldName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FieldName: TypeAlias = Literal[
     "assetName",
@@ -14,7 +14,3 @@ FieldName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FieldName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FieldName:
-    return cast(FieldName, data)

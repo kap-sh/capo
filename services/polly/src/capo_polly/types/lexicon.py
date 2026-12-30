@@ -17,15 +17,6 @@ class Lexicon(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Lexicon) -> dict:
-    out: dict = {}
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Lexicon:
     out: Lexicon = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:

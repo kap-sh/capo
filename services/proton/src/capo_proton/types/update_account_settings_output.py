@@ -16,16 +16,6 @@ class UpdateAccountSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAccountSettingsOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.account_settings
-
-    out["accountSettings"] = capo_proton.types.account_settings.serialize_aws_json_1_0(
-        value["account_settings"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateAccountSettingsOutput:
     out: UpdateAccountSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountSettings") is not None:

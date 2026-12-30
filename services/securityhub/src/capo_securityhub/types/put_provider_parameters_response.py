@@ -17,15 +17,6 @@ class PutProviderParametersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProviderParametersResponse) -> dict:
-    out: dict = {}
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    if "error" in value:
-        out["Error"] = value["error"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutProviderParametersResponse:
     out: PutProviderParametersResponse = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:

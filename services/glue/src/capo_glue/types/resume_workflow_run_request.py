@@ -30,24 +30,3 @@ def serialize_aws_json_1_1(value: ResumeWorkflowRunRequest) -> dict:
         value["node_ids"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResumeWorkflowRunRequest:
-    out: ResumeWorkflowRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RunId") is not None:
-        out["run_id"] = data["RunId"]
-    else:
-        out["run_id"] = ""
-    if data.get("NodeIds") is not None:
-        import capo_glue.types.node_id_list
-
-        out["node_ids"] = capo_glue.types.node_id_list.deserialize_aws_json_1_1(
-            data["NodeIds"]
-        )
-    else:
-        out["node_ids"] = []
-    return out

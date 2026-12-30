@@ -26,14 +26,3 @@ def serialize_xml(
         SubElement(el, "DistributionId").text = str(value["distribution_id"])
     if "connection_group_id" in value:
         SubElement(el, "ConnectionGroupId").text = str(value["connection_group_id"])
-
-
-def deserialize_xml(el: Element) -> DistributionTenantAssociationFilter:
-    out: DistributionTenantAssociationFilter = {}  # type: ignore[typeddict-item]
-    child_distribution_id = el.find("DistributionId")
-    if child_distribution_id is not None:
-        out["distribution_id"] = str(child_distribution_id.text or "")
-    child_connection_group_id = el.find("ConnectionGroupId")
-    if child_connection_group_id is not None:
-        out["connection_group_id"] = str(child_connection_group_id.text or "")
-    return out

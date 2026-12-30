@@ -38,41 +38,6 @@ def serialize_json(value: DialRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DialRequest:
-    out: DialRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("phoneNumber") is not None:
-        out["phone_number"] = data["phoneNumber"]
-    else:
-        out["phone_number"] = ""
-    if data.get("expirationTime") is not None:
-        import capo_connectcampaigns.types.time_stamp
-
-        out["expiration_time"] = (
-            capo_connectcampaigns.types.time_stamp.deserialize_json(
-                data["expirationTime"]
-            )
-        )
-    else:
-        import datetime
-
-        out["expiration_time"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("attributes") is not None:
-        import capo_connectcampaigns.types.attributes
-
-        out["attributes"] = capo_connectcampaigns.types.attributes.deserialize_json(
-            data["attributes"]
-        )
-    else:
-        out["attributes"] = {}
-    return out
-
-
 def redact_sensitive(value: DialRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:

@@ -22,29 +22,6 @@ class ByoipCidr(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ByoipCidr) -> dict:
-    out: dict = {}
-    if "cidr" in value:
-        out["Cidr"] = value["cidr"]
-    if "state" in value:
-        import capo_global_accelerator.types.byoip_cidr_state
-
-        out["State"] = (
-            capo_global_accelerator.types.byoip_cidr_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "events" in value:
-        import capo_global_accelerator.types.byoip_cidr_events
-
-        out["Events"] = (
-            capo_global_accelerator.types.byoip_cidr_events.serialize_aws_json_1_1(
-                value["events"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ByoipCidr:
     out: ByoipCidr = {}  # type: ignore[typeddict-item]
     if data.get("Cidr") is not None:

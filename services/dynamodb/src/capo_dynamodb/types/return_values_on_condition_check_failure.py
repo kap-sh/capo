@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.dynamodb#ReturnValuesOnConditionCheckFailure``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ReturnValuesOnConditionCheckFailure: TypeAlias = Literal[
     "ALL_OLD",
@@ -11,7 +11,3 @@ ReturnValuesOnConditionCheckFailure: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: ReturnValuesOnConditionCheckFailure) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> ReturnValuesOnConditionCheckFailure:
-    return cast(ReturnValuesOnConditionCheckFailure, data)

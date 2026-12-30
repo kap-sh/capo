@@ -16,19 +16,6 @@ class BatchGetFlowAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFlowAssociationResponse) -> dict:
-    out: dict = {}
-    if "flow_association_summary_list" in value:
-        import capo_connect.types.flow_association_summary_list
-
-        out["FlowAssociationSummaryList"] = (
-            capo_connect.types.flow_association_summary_list.serialize_json(
-                value["flow_association_summary_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetFlowAssociationResponse:
     out: BatchGetFlowAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowAssociationSummaryList") is not None:

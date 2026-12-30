@@ -22,18 +22,3 @@ def serialize_json(value: BatchGetOfferRequestEntryList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> BatchGetOfferRequestEntryList:
-    import capo_marketplace_discovery.types.batch_get_offer_request_entry
-
-    out: BatchGetOfferRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_discovery.types.batch_get_offer_request_entry.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -27,14 +27,3 @@ def serialize_aws_json_1_0(value: DeleteInvoiceUnitRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteInvoiceUnitRequest:
-    out: DeleteInvoiceUnitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InvoiceUnitArn") is not None:
-        out["invoice_unit_arn"] = data["InvoiceUnitArn"]
-    else:
-        out["invoice_unit_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -39,24 +39,3 @@ def serialize_aws_json_1_0(value: LastModifiedDate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> LastModifiedDate:
-    out: LastModifiedDate = {}  # type: ignore[typeddict-item]
-    if data.get("AfterLastModifiedDate") is not None:
-        import capo_partnercentral_selling.types.date_time
-
-        out["after_last_modified_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
-                data["AfterLastModifiedDate"]
-            )
-        )
-    if data.get("BeforeLastModifiedDate") is not None:
-        import capo_partnercentral_selling.types.date_time
-
-        out["before_last_modified_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
-                data["BeforeLastModifiedDate"]
-            )
-        )
-    return out

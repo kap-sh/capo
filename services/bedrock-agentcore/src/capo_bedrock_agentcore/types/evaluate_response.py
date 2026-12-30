@@ -16,18 +16,6 @@ class EvaluateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluateResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.evaluation_results
-
-    out["evaluationResults"] = (
-        capo_bedrock_agentcore.types.evaluation_results.serialize_json(
-            value["evaluation_results"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluateResponse:
     out: EvaluateResponse = {}  # type: ignore[typeddict-item]
     if data.get("evaluationResults") is not None:

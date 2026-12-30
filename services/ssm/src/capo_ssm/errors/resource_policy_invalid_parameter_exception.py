@@ -20,21 +20,6 @@ class ResourcePolicyInvalidParameterException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourcePolicyInvalidParameterException_) -> dict:
-    out: dict = {}
-    if "parameter_names" in value:
-        import capo_ssm.types.resource_policy_parameter_names_list
-
-        out["ParameterNames"] = (
-            capo_ssm.types.resource_policy_parameter_names_list.serialize_aws_json_1_1(
-                value["parameter_names"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourcePolicyInvalidParameterException_:
     out: ResourcePolicyInvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("ParameterNames") is not None:

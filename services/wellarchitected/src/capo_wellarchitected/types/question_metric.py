@@ -20,23 +20,6 @@ class QuestionMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuestionMetric) -> dict:
-    out: dict = {}
-    if "question_id" in value:
-        out["QuestionId"] = value["question_id"]
-    if "risk" in value:
-        import capo_wellarchitected.types.risk
-
-        out["Risk"] = capo_wellarchitected.types.risk.serialize_json(value["risk"])
-    if "best_practices" in value:
-        import capo_wellarchitected.types.best_practices
-
-        out["BestPractices"] = capo_wellarchitected.types.best_practices.serialize_json(
-            value["best_practices"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuestionMetric:
     out: QuestionMetric = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:

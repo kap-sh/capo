@@ -23,21 +23,6 @@ class ListFlowsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFlowsOutput) -> dict:
-    out: dict = {}
-    if "flow_summary_list" in value:
-        import capo_quicksight.types.flow_summary_list
-
-        out["FlowSummaryList"] = capo_quicksight.types.flow_summary_list.serialize_json(
-            value["flow_summary_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFlowsOutput:
     out: ListFlowsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FlowSummaryList") is not None:

@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: StopAIBenchmarkJobRequest) -> dict:
     if "ai_benchmark_job_name" in value:
         out["AIBenchmarkJobName"] = value["ai_benchmark_job_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopAIBenchmarkJobRequest:
-    out: StopAIBenchmarkJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AIBenchmarkJobName") is not None:
-        out["ai_benchmark_job_name"] = data["AIBenchmarkJobName"]
-    return out

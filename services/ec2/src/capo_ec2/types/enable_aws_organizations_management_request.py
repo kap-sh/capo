@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.aws_organizations_feature_list
     import capo_ec2.types.boolean
@@ -35,20 +33,3 @@ def serialize_ec2_query(
         capo_ec2.types.aws_organizations_feature_list.serialize_ec2_query(
             value["features"], pairs, f"{key_prefix}Feature"
         )
-
-
-def deserialize_ec2_query(el: Element) -> EnableAwsOrganizationsManagementRequest:
-    out: EnableAwsOrganizationsManagementRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_features = el.find("Feature")
-    if child_features is not None:
-        import capo_ec2.types.aws_organizations_feature_list
-
-        out["features"] = (
-            capo_ec2.types.aws_organizations_feature_list.deserialize_ec2_query(
-                child_features
-            )
-        )
-    return out

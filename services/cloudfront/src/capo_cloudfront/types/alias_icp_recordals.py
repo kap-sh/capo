@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.alias_icp_recordal
@@ -13,16 +13,6 @@ AliasICPRecordals: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AliasICPRecordals, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    for item in value:
-        import capo_cloudfront.types.alias_icp_recordal
-
-        capo_cloudfront.types.alias_icp_recordal.serialize_xml(
-            item, el, "AliasICPRecordal"
-        )
-
-
 def deserialize_xml(el: Element) -> AliasICPRecordals:
     import capo_cloudfront.types.alias_icp_recordal
 
@@ -30,14 +20,6 @@ def deserialize_xml(el: Element) -> AliasICPRecordals:
     for child in el.findall("AliasICPRecordal"):
         out.append(capo_cloudfront.types.alias_icp_recordal.deserialize_xml(child))
     return out
-
-
-def serialize_xml_flat(value: AliasICPRecordals, parent: Element, tag: str) -> None:
-    """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
-    for item in value:
-        import capo_cloudfront.types.alias_icp_recordal
-
-        capo_cloudfront.types.alias_icp_recordal.serialize_xml(item, parent, tag)
 
 
 def deserialize_xml_flat(parent: Element, tag: str) -> AliasICPRecordals:

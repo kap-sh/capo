@@ -11,8 +11,3 @@ class GetSettingsInput(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: GetSettingsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetSettingsInput:
-    out: GetSettingsInput = {}  # type: ignore[typeddict-item]
-    return out

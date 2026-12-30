@@ -37,37 +37,6 @@ class CreateKxScalingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxScalingGroupResponse) -> dict:
-    out: dict = {}
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "scaling_group_name" in value:
-        out["scalingGroupName"] = value["scaling_group_name"]
-    if "host_type" in value:
-        out["hostType"] = value["host_type"]
-    if "availability_zone_id" in value:
-        out["availabilityZoneId"] = value["availability_zone_id"]
-    if "status" in value:
-        import capo_finspace.types.kx_scaling_group_status
-
-        out["status"] = capo_finspace.types.kx_scaling_group_status.serialize_json(
-            value["status"]
-        )
-    if "last_modified_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["lastModifiedTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["last_modified_timestamp"]
-        )
-    if "created_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createdTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateKxScalingGroupResponse:
     out: CreateKxScalingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

@@ -46,33 +46,6 @@ class GenerateMacEmvPinChangeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateMacEmvPinChangeOutput) -> dict:
-    out: dict = {}
-    out["NewPinPekArn"] = value["new_pin_pek_arn"]
-    out["SecureMessagingIntegrityKeyArn"] = value["secure_messaging_integrity_key_arn"]
-    out["SecureMessagingConfidentialityKeyArn"] = value[
-        "secure_messaging_confidentiality_key_arn"
-    ]
-    out["Mac"] = value["mac"]
-    out["EncryptedPinBlock"] = value["encrypted_pin_block"]
-    out["NewPinPekKeyCheckValue"] = value["new_pin_pek_key_check_value"]
-    out["SecureMessagingIntegrityKeyCheckValue"] = value[
-        "secure_messaging_integrity_key_check_value"
-    ]
-    out["SecureMessagingConfidentialityKeyCheckValue"] = value[
-        "secure_messaging_confidentiality_key_check_value"
-    ]
-    if "visa_amex_derivation_outputs" in value:
-        import capo_payment_cryptography_data.types.visa_amex_derivation_outputs
-
-        out["VisaAmexDerivationOutputs"] = (
-            capo_payment_cryptography_data.types.visa_amex_derivation_outputs.serialize_json(
-                value["visa_amex_derivation_outputs"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GenerateMacEmvPinChangeOutput:
     out: GenerateMacEmvPinChangeOutput = {}  # type: ignore[typeddict-item]
     if data.get("NewPinPekArn") is not None:

@@ -37,38 +37,6 @@ class PolicyExceptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyExceptionSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["policyArn"] = value["policy_arn"]
-    import capo_continuum.types.rule_id_list
-
-    out["ruleIds"] = capo_continuum.types.rule_id_list.serialize_json(value["rule_ids"])
-    import capo_continuum.types.exception_status
-
-    out["status"] = capo_continuum.types.exception_status.serialize_json(
-        value["status"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["expiresAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["expires_at"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyExceptionSummary:
     out: PolicyExceptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

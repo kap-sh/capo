@@ -20,25 +20,6 @@ class DescribeAttachmentUploadStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAttachmentUploadStatusResponse) -> dict:
-    out: dict = {}
-    import capo_support.types.upload_status
-
-    out["uploadStatus"] = capo_support.types.upload_status.serialize_aws_json_1_1(
-        value["upload_status"]
-    )
-    out["fileName"] = value["file_name"]
-    if "upload_progress" in value:
-        import capo_support.types.upload_progress
-
-        out["uploadProgress"] = (
-            capo_support.types.upload_progress.serialize_aws_json_1_1(
-                value["upload_progress"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAttachmentUploadStatusResponse:
     out: DescribeAttachmentUploadStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("uploadStatus") is not None:

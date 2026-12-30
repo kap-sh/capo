@@ -23,18 +23,3 @@ def serialize_json(value: SetCognitoEventsRequest) -> dict:
 
     out["Events"] = capo_cognito_sync.types.events.serialize_json(value["events"])
     return out
-
-
-def deserialize_json(data: dict) -> SetCognitoEventsRequest:
-    out: SetCognitoEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    if data.get("Events") is not None:
-        import capo_cognito_sync.types.events
-
-        out["events"] = capo_cognito_sync.types.events.deserialize_json(data["Events"])
-    else:
-        out["events"] = {}
-    return out

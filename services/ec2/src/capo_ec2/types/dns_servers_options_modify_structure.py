@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.value_string_list
@@ -31,20 +29,3 @@ def serialize_ec2_query(
         )
     if "enabled" in value:
         pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> DnsServersOptionsModifyStructure:
-    out: DnsServersOptionsModifyStructure = {}  # type: ignore[typeddict-item]
-    child_custom_dns_servers = el.find("CustomDnsServers")
-    if child_custom_dns_servers is not None:
-        import capo_ec2.types.value_string_list
-
-        out["custom_dns_servers"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_custom_dns_servers
-            )
-        )
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    return out

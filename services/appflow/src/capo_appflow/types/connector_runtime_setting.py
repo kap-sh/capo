@@ -38,30 +38,6 @@ class ConnectorRuntimeSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorRuntimeSetting) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "data_type" in value:
-        out["dataType"] = value["data_type"]
-    out["isRequired"] = value.get("is_required", False)
-    if "label" in value:
-        out["label"] = value["label"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "scope" in value:
-        out["scope"] = value["scope"]
-    if "connector_supplied_value_options" in value:
-        import capo_appflow.types.connector_supplied_value_option_list
-
-        out["connectorSuppliedValueOptions"] = (
-            capo_appflow.types.connector_supplied_value_option_list.serialize_json(
-                value["connector_supplied_value_options"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorRuntimeSetting:
     out: ConnectorRuntimeSetting = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

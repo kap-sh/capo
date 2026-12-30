@@ -34,18 +34,3 @@ def serialize_json(value: PermissionGroupParams) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PermissionGroupParams:
-    out: PermissionGroupParams = {}  # type: ignore[typeddict-item]
-    if data.get("permissionGroupId") is not None:
-        out["permission_group_id"] = data["permissionGroupId"]
-    if data.get("datasetPermissions") is not None:
-        import capo_finspace_data.types.resource_permissions_list
-
-        out["dataset_permissions"] = (
-            capo_finspace_data.types.resource_permissions_list.deserialize_json(
-                data["datasetPermissions"]
-            )
-        )
-    return out

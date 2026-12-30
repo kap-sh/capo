@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.capacity_reservation_fleet_id_set
@@ -37,20 +35,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}CapacityReservationFleetId",
         )
-
-
-def deserialize_ec2_query(el: Element) -> CancelCapacityReservationFleetsRequest:
-    out: CancelCapacityReservationFleetsRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_capacity_reservation_fleet_ids = el.find("CapacityReservationFleetId")
-    if child_capacity_reservation_fleet_ids is not None:
-        import capo_ec2.types.capacity_reservation_fleet_id_set
-
-        out["capacity_reservation_fleet_ids"] = (
-            capo_ec2.types.capacity_reservation_fleet_id_set.deserialize_ec2_query(
-                child_capacity_reservation_fleet_ids
-            )
-        )
-    return out

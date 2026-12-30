@@ -14,17 +14,6 @@ class GetFailureModeFindingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFailureModeFindingResponse) -> dict:
-    out: dict = {}
-    if "finding" in value:
-        import capo_resiliencehubv2.types.finding
-
-        out["finding"] = capo_resiliencehubv2.types.finding.serialize_json(
-            value["finding"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFailureModeFindingResponse:
     out: GetFailureModeFindingResponse = {}  # type: ignore[typeddict-item]
     if data.get("finding") is not None:

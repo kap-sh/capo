@@ -16,18 +16,6 @@ class GetCollaborationAnalysisTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCollaborationAnalysisTemplateOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.collaboration_analysis_template
-
-    out["collaborationAnalysisTemplate"] = (
-        capo_cleanrooms.types.collaboration_analysis_template.serialize_json(
-            value["collaboration_analysis_template"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCollaborationAnalysisTemplateOutput:
     out: GetCollaborationAnalysisTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("collaborationAnalysisTemplate") is not None:

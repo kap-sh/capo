@@ -11,15 +11,6 @@ UserSettingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserSettingsList) -> list:
-    import capo_workspaces_web.types.user_settings_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces_web.types.user_settings_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UserSettingsList:
     import capo_workspaces_web.types.user_settings_summary
 

@@ -65,32 +65,3 @@ def serialize_aws_json_1_1(value: CreateDataRepositoryAssociationRequest) -> dic
 
         out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDataRepositoryAssociationRequest:
-    out: CreateDataRepositoryAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    if data.get("FileSystemPath") is not None:
-        out["file_system_path"] = data["FileSystemPath"]
-    if data.get("DataRepositoryPath") is not None:
-        out["data_repository_path"] = data["DataRepositoryPath"]
-    if data.get("BatchImportMetaDataOnCreate") is not None:
-        out["batch_import_meta_data_on_create"] = data["BatchImportMetaDataOnCreate"]
-    if data.get("ImportedFileChunkSize") is not None:
-        out["imported_file_chunk_size"] = data["ImportedFileChunkSize"]
-    if data.get("S3") is not None:
-        import capo_fsx.types.s3_data_repository_configuration
-
-        out["s3"] = (
-            capo_fsx.types.s3_data_repository_configuration.deserialize_aws_json_1_1(
-                data["S3"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_fsx.types.tags
-
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    return out

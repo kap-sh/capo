@@ -11,7 +11,3 @@ ContactTagKeys: TypeAlias = list["capo_connect.types.contact_tag_key.ContactTagK
 # --- restJson1 ser/de ---
 def serialize_json(value: ContactTagKeys) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ContactTagKeys:
-    return [item for item in data if item is not None]

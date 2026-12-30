@@ -20,16 +20,3 @@ class DeleteLinkRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteLinkRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteLinkRequest:
-    out: DeleteLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("LinkId") is not None:
-        out["link_id"] = data["LinkId"]
-    else:
-        out["link_id"] = ""
-    return out

@@ -18,14 +18,3 @@ def serialize_json(value: ReservationTypeFilterList) -> list:
     for item in value:
         out.append(capo_groundstation.types.reservation_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ReservationTypeFilterList:
-    import capo_groundstation.types.reservation_type
-
-    out: ReservationTypeFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_groundstation.types.reservation_type.deserialize_json(item))
-    return out

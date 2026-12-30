@@ -40,22 +40,3 @@ def serialize_json(value: CreateCustomDetectionRuleAssociationRequest) -> dict:
 
         out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateCustomDetectionRuleAssociationRequest:
-    out: CreateCustomDetectionRuleAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ruleId") is not None:
-        out["rule_id"] = data["ruleId"]
-    if data.get("mode") is not None:
-        import capo_guardduty.types.association_mode
-
-        out["mode"] = capo_guardduty.types.association_mode.deserialize_json(
-            data["mode"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_guardduty.types.tag_map
-
-        out["tags"] = capo_guardduty.types.tag_map.deserialize_json(data["tags"])
-    return out

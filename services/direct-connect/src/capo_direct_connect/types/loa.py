@@ -19,27 +19,6 @@ class Loa(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Loa) -> dict:
-    out: dict = {}
-    if "loa_content" in value:
-        import capo_direct_connect.types.loa_content
-
-        out["loaContent"] = (
-            capo_direct_connect.types.loa_content.serialize_aws_json_1_1(
-                value["loa_content"]
-            )
-        )
-    if "loa_content_type" in value:
-        import capo_direct_connect.types.loa_content_type
-
-        out["loaContentType"] = (
-            capo_direct_connect.types.loa_content_type.serialize_aws_json_1_1(
-                value["loa_content_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Loa:
     out: Loa = {}  # type: ignore[typeddict-item]
     if data.get("loaContent") is not None:
@@ -62,25 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> Loa:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Loa) -> dict:
-    out: dict = {}
-    if "loa_content" in value:
-        import capo_direct_connect.types.loa_content
-
-        out["loaContent"] = capo_direct_connect.types.loa_content.serialize_cbor(
-            value["loa_content"]
-        )
-    if "loa_content_type" in value:
-        import capo_direct_connect.types.loa_content_type
-
-        out["loaContentType"] = (
-            capo_direct_connect.types.loa_content_type.serialize_cbor(
-                value["loa_content_type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Loa:
     out: Loa = {}  # type: ignore[typeddict-item]
     if data.get("loaContent") is not None:

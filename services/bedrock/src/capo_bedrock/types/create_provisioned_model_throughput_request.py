@@ -55,34 +55,3 @@ def serialize_json(value: CreateProvisionedModelThroughputRequest) -> dict:
 
         out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateProvisionedModelThroughputRequest:
-    out: CreateProvisionedModelThroughputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("modelUnits") is not None:
-        out["model_units"] = data["modelUnits"]
-    else:
-        out["model_units"] = 0
-    if data.get("provisionedModelName") is not None:
-        out["provisioned_model_name"] = data["provisionedModelName"]
-    else:
-        out["provisioned_model_name"] = ""
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("commitmentDuration") is not None:
-        import capo_bedrock.types.commitment_duration
-
-        out["commitment_duration"] = (
-            capo_bedrock.types.commitment_duration.deserialize_json(
-                data["commitmentDuration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_bedrock.types.tag_list
-
-        out["tags"] = capo_bedrock.types.tag_list.deserialize_json(data["tags"])
-    return out

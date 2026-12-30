@@ -14,18 +14,6 @@ class GetAutoshiftObserverNotificationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAutoshiftObserverNotificationStatusResponse) -> dict:
-    out: dict = {}
-    import capo_arc_zonal_shift.types.autoshift_observer_notification_status
-
-    out["status"] = (
-        capo_arc_zonal_shift.types.autoshift_observer_notification_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAutoshiftObserverNotificationStatusResponse:
     out: GetAutoshiftObserverNotificationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

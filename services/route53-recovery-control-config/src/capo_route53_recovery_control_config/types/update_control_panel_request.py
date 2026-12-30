@@ -28,12 +28,3 @@ def serialize_json(value: UpdateControlPanelRequest) -> dict:
     if "control_panel_name" in value:
         out["ControlPanelName"] = value["control_panel_name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateControlPanelRequest:
-    out: UpdateControlPanelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ControlPanelArn") is not None:
-        out["control_panel_arn"] = data["ControlPanelArn"]
-    if data.get("ControlPanelName") is not None:
-        out["control_panel_name"] = data["ControlPanelName"]
-    return out

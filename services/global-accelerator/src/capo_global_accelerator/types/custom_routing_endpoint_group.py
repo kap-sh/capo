@@ -30,31 +30,6 @@ class CustomRoutingEndpointGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomRoutingEndpointGroup) -> dict:
-    out: dict = {}
-    if "endpoint_group_arn" in value:
-        out["EndpointGroupArn"] = value["endpoint_group_arn"]
-    if "endpoint_group_region" in value:
-        out["EndpointGroupRegion"] = value["endpoint_group_region"]
-    if "destination_descriptions" in value:
-        import capo_global_accelerator.types.custom_routing_destination_descriptions
-
-        out["DestinationDescriptions"] = (
-            capo_global_accelerator.types.custom_routing_destination_descriptions.serialize_aws_json_1_1(
-                value["destination_descriptions"]
-            )
-        )
-    if "endpoint_descriptions" in value:
-        import capo_global_accelerator.types.custom_routing_endpoint_descriptions
-
-        out["EndpointDescriptions"] = (
-            capo_global_accelerator.types.custom_routing_endpoint_descriptions.serialize_aws_json_1_1(
-                value["endpoint_descriptions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomRoutingEndpointGroup:
     out: CustomRoutingEndpointGroup = {}  # type: ignore[typeddict-item]
     if data.get("EndpointGroupArn") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.databasemigrationservice#AssessmentReportType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AssessmentReportType: TypeAlias = Literal[
     "pdf",
@@ -11,7 +11,3 @@ AssessmentReportType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: AssessmentReportType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> AssessmentReportType:
-    return cast(AssessmentReportType, data)

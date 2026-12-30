@@ -44,29 +44,6 @@ class VulnerablePackage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VulnerablePackage) -> dict:
-    out: dict = {}
-    if "arch" in value:
-        out["arch"] = value["arch"]
-    if "epoch" in value:
-        out["epoch"] = value["epoch"]
-    if "file_path" in value:
-        out["filePath"] = value["file_path"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "package_manager" in value:
-        out["packageManager"] = value["package_manager"]
-    if "release" in value:
-        out["release"] = value["release"]
-    if "source_layer_hash" in value:
-        out["sourceLayerHash"] = value["source_layer_hash"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "fixed_in_version" in value:
-        out["fixedInVersion"] = value["fixed_in_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VulnerablePackage:
     out: VulnerablePackage = {}  # type: ignore[typeddict-item]
     if data.get("arch") is not None:

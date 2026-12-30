@@ -24,26 +24,6 @@ class AgenticRuntimeState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticRuntimeState) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_runtime_status
-
-    out["Status"] = capo_workspaces.types.agentic_runtime_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "error_code" in value:
-        import capo_workspaces.types.agentic_runtime_error_code
-
-        out["ErrorCode"] = (
-            capo_workspaces.types.agentic_runtime_error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgenticRuntimeState:
     out: AgenticRuntimeState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -74,26 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticRuntimeState:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRuntimeState) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_runtime_status
-
-    out["Status"] = capo_workspaces.types.agentic_runtime_status.serialize_cbor(
-        value["status"]
-    )
-    if "error_code" in value:
-        import capo_workspaces.types.agentic_runtime_error_code
-
-        out["ErrorCode"] = (
-            capo_workspaces.types.agentic_runtime_error_code.serialize_cbor(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticRuntimeState:
     out: AgenticRuntimeState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

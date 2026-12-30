@@ -25,19 +25,6 @@ def serialize_xml(
         )
 
 
-def deserialize_xml(el: Element) -> ResourceRecordSetProtectionKeyBatch:
-    import capo_route_53.types.resource_record_set_protection_key
-
-    out: ResourceRecordSetProtectionKeyBatch = []
-    for child in el.findall("ResourceRecordSetProtectionKey"):
-        out.append(
-            capo_route_53.types.resource_record_set_protection_key.deserialize_xml(
-                child
-            )
-        )
-    return out
-
-
 def serialize_xml_flat(
     value: ResourceRecordSetProtectionKeyBatch, parent: Element, tag: str
 ) -> None:
@@ -48,18 +35,3 @@ def serialize_xml_flat(
         capo_route_53.types.resource_record_set_protection_key.serialize_xml(
             item, parent, tag
         )
-
-
-def deserialize_xml_flat(
-    parent: Element, tag: str
-) -> ResourceRecordSetProtectionKeyBatch:
-    import capo_route_53.types.resource_record_set_protection_key
-
-    out: ResourceRecordSetProtectionKeyBatch = []
-    for child in parent.findall(tag):
-        out.append(
-            capo_route_53.types.resource_record_set_protection_key.deserialize_xml(
-                child
-            )
-        )
-    return out

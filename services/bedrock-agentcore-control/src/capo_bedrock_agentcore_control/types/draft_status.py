@@ -10,9 +10,5 @@ DraftStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DraftStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DraftStatus:
     return cast(DraftStatus, data)

@@ -19,15 +19,6 @@ class PutContainerRecipePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutContainerRecipePolicyResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "container_recipe_arn" in value:
-        out["containerRecipeArn"] = value["container_recipe_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutContainerRecipePolicyResponse:
     out: PutContainerRecipePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

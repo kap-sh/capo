@@ -8,11 +8,6 @@ class SendOutboundEmailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendOutboundEmailResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> SendOutboundEmailResponse:
     out: SendOutboundEmailResponse = {}  # type: ignore[typeddict-item]
     return out

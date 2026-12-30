@@ -23,16 +23,3 @@ class GetPackageVersionHistoryRequest(TypedDict, closed=True):
 def serialize_json(value: GetPackageVersionHistoryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPackageVersionHistoryRequest:
-    out: GetPackageVersionHistoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PackageID") is not None:
-        out["package_id"] = data["PackageID"]
-    else:
-        out["package_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

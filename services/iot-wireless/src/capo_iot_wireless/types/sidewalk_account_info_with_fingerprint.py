@@ -20,17 +20,6 @@ class SidewalkAccountInfoWithFingerprint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkAccountInfoWithFingerprint) -> dict:
-    out: dict = {}
-    if "amazon_id" in value:
-        out["AmazonId"] = value["amazon_id"]
-    if "fingerprint" in value:
-        out["Fingerprint"] = value["fingerprint"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SidewalkAccountInfoWithFingerprint:
     out: SidewalkAccountInfoWithFingerprint = {}  # type: ignore[typeddict-item]
     if data.get("AmazonId") is not None:

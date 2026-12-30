@@ -17,19 +17,6 @@ class ErrorReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ErrorReason) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        import capo_service_quotas.types.error_code
-
-        out["ErrorCode"] = capo_service_quotas.types.error_code.serialize_aws_json_1_1(
-            value["error_code"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ErrorReason:
     out: ErrorReason = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

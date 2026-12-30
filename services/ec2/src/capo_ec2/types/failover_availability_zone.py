@@ -23,18 +23,6 @@ class FailoverAvailabilityZone(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FailoverAvailabilityZone, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> FailoverAvailabilityZone:
     out: FailoverAvailabilityZone = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")

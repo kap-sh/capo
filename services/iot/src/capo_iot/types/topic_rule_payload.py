@@ -48,30 +48,3 @@ def serialize_json(value: TopicRulePayload) -> dict:
 
         out["errorAction"] = capo_iot.types.action.serialize_json(value["error_action"])
     return out
-
-
-def deserialize_json(data: dict) -> TopicRulePayload:
-    out: TopicRulePayload = {}  # type: ignore[typeddict-item]
-    if data.get("sql") is not None:
-        out["sql"] = data["sql"]
-    else:
-        out["sql"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("actions") is not None:
-        import capo_iot.types.action_list
-
-        out["actions"] = capo_iot.types.action_list.deserialize_json(data["actions"])
-    else:
-        out["actions"] = []
-    if data.get("ruleDisabled") is not None:
-        out["rule_disabled"] = data["ruleDisabled"]
-    if data.get("awsIotSqlVersion") is not None:
-        out["aws_iot_sql_version"] = data["awsIotSqlVersion"]
-    if data.get("errorAction") is not None:
-        import capo_iot.types.action
-
-        out["error_action"] = capo_iot.types.action.deserialize_json(
-            data["errorAction"]
-        )
-    return out

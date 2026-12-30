@@ -65,34 +65,3 @@ def serialize_json(value: ListPhoneNumbersV2Request) -> dict:
     if "phone_number_prefix" in value:
         out["PhoneNumberPrefix"] = value["phone_number_prefix"]
     return out
-
-
-def deserialize_json(data: dict) -> ListPhoneNumbersV2Request:
-    out: ListPhoneNumbersV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("TargetArn") is not None:
-        out["target_arn"] = data["TargetArn"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PhoneNumberCountryCodes") is not None:
-        import capo_connect.types.phone_number_country_codes
-
-        out["phone_number_country_codes"] = (
-            capo_connect.types.phone_number_country_codes.deserialize_json(
-                data["PhoneNumberCountryCodes"]
-            )
-        )
-    if data.get("PhoneNumberTypes") is not None:
-        import capo_connect.types.phone_number_types
-
-        out["phone_number_types"] = (
-            capo_connect.types.phone_number_types.deserialize_json(
-                data["PhoneNumberTypes"]
-            )
-        )
-    if data.get("PhoneNumberPrefix") is not None:
-        out["phone_number_prefix"] = data["PhoneNumberPrefix"]
-    return out

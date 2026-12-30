@@ -43,65 +43,6 @@ class ApiFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiFulfillmentOption) -> dict:
-    out: dict = {}
-    out["fulfillmentOptionId"] = value["fulfillment_option_id"]
-    import capo_marketplace_discovery.types.fulfillment_option_type
-
-    out["fulfillmentOptionType"] = (
-        capo_marketplace_discovery.types.fulfillment_option_type.serialize_json(
-            value["fulfillment_option_type"]
-        )
-    )
-    out["fulfillmentOptionDisplayName"] = value["fulfillment_option_display_name"]
-    if "usage_instructions" in value:
-        out["usageInstructions"] = value["usage_instructions"]
-    import capo_marketplace_discovery.types.aws_supported_service_list
-
-    out["awsSupportedServices"] = (
-        capo_marketplace_discovery.types.aws_supported_service_list.serialize_json(
-            value["aws_supported_services"]
-        )
-    )
-    if "available_from_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["availableFromTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["available_from_time"]
-            )
-        )
-    if "api_type" in value:
-        import capo_marketplace_discovery.types.api_type
-
-        out["apiType"] = capo_marketplace_discovery.types.api_type.serialize_json(
-            value["api_type"]
-        )
-    if "quick_launch" in value:
-        import capo_marketplace_discovery.types.api_quick_launch_status
-
-        out["quickLaunch"] = (
-            capo_marketplace_discovery.types.api_quick_launch_status.serialize_json(
-                value["quick_launch"]
-            )
-        )
-    import capo_marketplace_discovery.types.api_endpoint_list
-
-    out["endpoints"] = (
-        capo_marketplace_discovery.types.api_endpoint_list.serialize_json(
-            value.get("endpoints", [])
-        )
-    )
-    import capo_marketplace_discovery.types.api_access_configuration_list
-
-    out["accessModels"] = (
-        capo_marketplace_discovery.types.api_access_configuration_list.serialize_json(
-            value.get("access_models", [])
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ApiFulfillmentOption:
     out: ApiFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:

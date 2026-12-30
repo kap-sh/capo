@@ -50,39 +50,6 @@ class ActivityTaskScheduledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActivityTaskScheduledEventAttributes) -> dict:
-    out: dict = {}
-    import capo_swf.types.activity_type
-
-    out["activityType"] = capo_swf.types.activity_type.serialize_aws_json_1_0(
-        value["activity_type"]
-    )
-    out["activityId"] = value["activity_id"]
-    if "input" in value:
-        out["input"] = value["input"]
-    if "control" in value:
-        out["control"] = value["control"]
-    if "schedule_to_start_timeout" in value:
-        out["scheduleToStartTimeout"] = value["schedule_to_start_timeout"]
-    if "schedule_to_close_timeout" in value:
-        out["scheduleToCloseTimeout"] = value["schedule_to_close_timeout"]
-    if "start_to_close_timeout" in value:
-        out["startToCloseTimeout"] = value["start_to_close_timeout"]
-    import capo_swf.types.task_list
-
-    out["taskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
-        value["task_list"]
-    )
-    if "task_priority" in value:
-        out["taskPriority"] = value["task_priority"]
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    if "heartbeat_timeout" in value:
-        out["heartbeatTimeout"] = value["heartbeat_timeout"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ActivityTaskScheduledEventAttributes:
     out: ActivityTaskScheduledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("activityType") is not None:

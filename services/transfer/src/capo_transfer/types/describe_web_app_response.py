@@ -16,16 +16,6 @@ class DescribeWebAppResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWebAppResponse) -> dict:
-    out: dict = {}
-    import capo_transfer.types.described_web_app
-
-    out["WebApp"] = capo_transfer.types.described_web_app.serialize_aws_json_1_1(
-        value["web_app"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWebAppResponse:
     out: DescribeWebAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebApp") is not None:

@@ -19,19 +19,6 @@ class ListCapabilitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCapabilitiesResponse) -> dict:
-    out: dict = {}
-    if "capabilities" in value:
-        import capo_eks.types.capability_summary_list
-
-        out["capabilities"] = capo_eks.types.capability_summary_list.serialize_json(
-            value["capabilities"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCapabilitiesResponse:
     out: ListCapabilitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("capabilities") is not None:

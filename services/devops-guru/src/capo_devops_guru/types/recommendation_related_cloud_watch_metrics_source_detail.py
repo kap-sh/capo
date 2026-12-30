@@ -21,15 +21,6 @@ class RecommendationRelatedCloudWatchMetricsSourceDetail(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationRelatedCloudWatchMetricsSourceDetail) -> dict:
-    out: dict = {}
-    if "metric_name" in value:
-        out["MetricName"] = value["metric_name"]
-    if "namespace" in value:
-        out["Namespace"] = value["namespace"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationRelatedCloudWatchMetricsSourceDetail:
     out: RecommendationRelatedCloudWatchMetricsSourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:

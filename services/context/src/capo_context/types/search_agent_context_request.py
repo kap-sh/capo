@@ -49,43 +49,6 @@ def serialize_cbor(value: SearchAgentContextRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SearchAgentContextRequest:
-    out: SearchAgentContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("query") is not None:
-        out["query"] = data["query"]
-    else:
-        out["query"] = ""
-    if data.get("filter") is not None:
-        import capo_context.types.search_filter
-
-        out["filter"] = capo_context.types.search_filter.deserialize_cbor(
-            data["filter"]
-        )
-    if data.get("searchType") is not None:
-        import capo_context.types.search_agent_context_type
-
-        out["search_type"] = (
-            capo_context.types.search_agent_context_type.deserialize_cbor(
-                data["searchType"]
-            )
-        )
-    else:
-        import typing
-
-        out["search_type"] = typing.cast(
-            "capo_context.types.search_agent_context_type.SearchAgentContextType", ""
-        )
-    return out
-
-
 def redact_sensitive(value: SearchAgentContextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:

@@ -47,39 +47,6 @@ class Application(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Application) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationID"] = value["application_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "is_archived" in value:
-        out["isArchived"] = value["is_archived"]
-    if "application_aggregated_status" in value:
-        import capo_mgn.types.application_aggregated_status
-
-        out["applicationAggregatedStatus"] = (
-            capo_mgn.types.application_aggregated_status.serialize_json(
-                value["application_aggregated_status"]
-            )
-        )
-    if "creation_date_time" in value:
-        out["creationDateTime"] = value["creation_date_time"]
-    if "last_modified_date_time" in value:
-        out["lastModifiedDateTime"] = value["last_modified_date_time"]
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    if "wave_id" in value:
-        out["waveID"] = value["wave_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("applicationID") is not None:

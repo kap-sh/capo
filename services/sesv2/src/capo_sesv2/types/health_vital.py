@@ -28,32 +28,6 @@ class HealthVital(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HealthVital) -> dict:
-    out: dict = {}
-    import capo_sesv2.types.health_vital_name
-
-    out["VitalName"] = capo_sesv2.types.health_vital_name.serialize_json(
-        value["vital_name"]
-    )
-    import capo_sesv2.types.health_status
-
-    out["Status"] = capo_sesv2.types.health_status.serialize_json(value["status"])
-    if "reason" in value:
-        import capo_sesv2.types.health_status_reason
-
-        out["Reason"] = capo_sesv2.types.health_status_reason.serialize_json(
-            value["reason"]
-        )
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "max_score" in value:
-        out["MaxScore"] = value["max_score"]
-    import capo_sesv2.types.health_issue_list
-
-    out["Issues"] = capo_sesv2.types.health_issue_list.serialize_json(value["issues"])
-    return out
-
-
 def deserialize_json(data: dict) -> HealthVital:
     out: HealthVital = {}  # type: ignore[typeddict-item]
     if data.get("VitalName") is not None:

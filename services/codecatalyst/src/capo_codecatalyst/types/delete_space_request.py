@@ -17,12 +17,3 @@ class DeleteSpaceRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSpaceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSpaceRequest:
-    out: DeleteSpaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

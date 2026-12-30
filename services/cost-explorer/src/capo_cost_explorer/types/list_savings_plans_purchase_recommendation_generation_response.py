@@ -21,23 +21,6 @@ class ListSavingsPlansPurchaseRecommendationGenerationResponse(TypedDict, closed
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListSavingsPlansPurchaseRecommendationGenerationResponse,
-) -> dict:
-    out: dict = {}
-    if "generation_summary_list" in value:
-        import capo_cost_explorer.types.generation_summary_list
-
-        out["GenerationSummaryList"] = (
-            capo_cost_explorer.types.generation_summary_list.serialize_aws_json_1_1(
-                value["generation_summary_list"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListSavingsPlansPurchaseRecommendationGenerationResponse:

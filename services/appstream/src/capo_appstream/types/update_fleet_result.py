@@ -14,15 +14,6 @@ class UpdateFleetResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFleetResult) -> dict:
-    out: dict = {}
-    if "fleet" in value:
-        import capo_appstream.types.fleet
-
-        out["Fleet"] = capo_appstream.types.fleet.serialize_aws_json_1_1(value["fleet"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateFleetResult:
     out: UpdateFleetResult = {}  # type: ignore[typeddict-item]
     if data.get("Fleet") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateFleetResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFleetResult) -> dict:
-    out: dict = {}
-    if "fleet" in value:
-        import capo_appstream.types.fleet
-
-        out["Fleet"] = capo_appstream.types.fleet.serialize_cbor(value["fleet"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateFleetResult:
     out: UpdateFleetResult = {}  # type: ignore[typeddict-item]
     if data.get("Fleet") is not None:

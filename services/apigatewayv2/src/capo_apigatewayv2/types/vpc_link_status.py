@@ -13,9 +13,5 @@ VpcLinkStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcLinkStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> VpcLinkStatus:
     return cast(VpcLinkStatus, data)

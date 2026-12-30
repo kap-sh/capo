@@ -20,14 +20,5 @@ def serialize_json(input_to_serialize: CustomerTypeDescriptionMap) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomerTypeDescriptionMap:
-    out: CustomerTypeDescriptionMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out
-
-
 def redact_sensitive(value: CustomerTypeDescriptionMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

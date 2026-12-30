@@ -30,38 +30,6 @@ class AnalysisTransitGatewayPolicyTableEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AnalysisTransitGatewayPolicyTableEntry,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rule_number" in value:
-        pairs.append((f"{key_prefix}RuleNumber", str(value["rule_number"])))
-    if "protocol" in value:
-        pairs.append((f"{key_prefix}Protocol", str(value["protocol"])))
-    if "source_cidr" in value:
-        pairs.append((f"{key_prefix}SourceCidr", str(value["source_cidr"])))
-    if "destination_cidr" in value:
-        pairs.append((f"{key_prefix}DestinationCidr", str(value["destination_cidr"])))
-    if "source_port_range" in value:
-        import capo_ec2.types.port_range
-
-        capo_ec2.types.port_range.serialize_ec2_query(
-            value["source_port_range"], pairs, f"{key_prefix}SourcePortRange"
-        )
-    if "destination_port_range" in value:
-        import capo_ec2.types.port_range
-
-        capo_ec2.types.port_range.serialize_ec2_query(
-            value["destination_port_range"], pairs, f"{key_prefix}DestinationPortRange"
-        )
-    if "target_route_table_id" in value:
-        pairs.append(
-            (f"{key_prefix}TargetRouteTableId", str(value["target_route_table_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AnalysisTransitGatewayPolicyTableEntry:
     out: AnalysisTransitGatewayPolicyTableEntry = {}  # type: ignore[typeddict-item]
     child_rule_number = el.find("ruleNumber")

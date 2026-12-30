@@ -19,20 +19,6 @@ class ListBatchJobExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBatchJobExecutionsResponse) -> dict:
-    out: dict = {}
-    import capo_m2.types.batch_job_execution_summary_list
-
-    out["batchJobExecutions"] = (
-        capo_m2.types.batch_job_execution_summary_list.serialize_json(
-            value["batch_job_executions"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBatchJobExecutionsResponse:
     out: ListBatchJobExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchJobExecutions") is not None:

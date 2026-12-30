@@ -34,37 +34,6 @@ class AggregatedUtterancesSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregatedUtterancesSummary) -> dict:
-    out: dict = {}
-    if "utterance" in value:
-        out["utterance"] = value["utterance"]
-    if "hit_count" in value:
-        out["hitCount"] = value["hit_count"]
-    if "missed_count" in value:
-        out["missedCount"] = value["missed_count"]
-    if "utterance_first_recorded_in_aggregation_duration" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["utteranceFirstRecordedInAggregationDuration"] = (
-            capo_lex_models_v2.types.timestamp.serialize_json(
-                value["utterance_first_recorded_in_aggregation_duration"]
-            )
-        )
-    if "utterance_last_recorded_in_aggregation_duration" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["utteranceLastRecordedInAggregationDuration"] = (
-            capo_lex_models_v2.types.timestamp.serialize_json(
-                value["utterance_last_recorded_in_aggregation_duration"]
-            )
-        )
-    if "contains_data_from_deleted_resources" in value:
-        out["containsDataFromDeletedResources"] = value[
-            "contains_data_from_deleted_resources"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> AggregatedUtterancesSummary:
     out: AggregatedUtterancesSummary = {}  # type: ignore[typeddict-item]
     if data.get("utterance") is not None:

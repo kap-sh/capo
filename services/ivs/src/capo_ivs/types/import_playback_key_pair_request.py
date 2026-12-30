@@ -32,18 +32,3 @@ def serialize_json(value: ImportPlaybackKeyPairRequest) -> dict:
 
         out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> ImportPlaybackKeyPairRequest:
-    out: ImportPlaybackKeyPairRequest = {}  # type: ignore[typeddict-item]
-    if data.get("publicKeyMaterial") is not None:
-        out["public_key_material"] = data["publicKeyMaterial"]
-    else:
-        out["public_key_material"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("tags") is not None:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
-    return out

@@ -15,18 +15,6 @@ class CopyOptionGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CopyOptionGroupResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "option_group" in value:
-        import capo_rds.types.option_group
-
-        capo_rds.types.option_group.serialize_query(
-            value["option_group"], pairs, f"{key_prefix}OptionGroup"
-        )
-
-
 def deserialize_query(el: Element) -> CopyOptionGroupResult:
     out: CopyOptionGroupResult = {}  # type: ignore[typeddict-item]
     child_option_group = el.find("OptionGroup")

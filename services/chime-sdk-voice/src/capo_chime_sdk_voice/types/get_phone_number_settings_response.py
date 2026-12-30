@@ -19,21 +19,6 @@ class GetPhoneNumberSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPhoneNumberSettingsResponse) -> dict:
-    out: dict = {}
-    if "calling_name" in value:
-        out["CallingName"] = value["calling_name"]
-    if "calling_name_updated_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["CallingNameUpdatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["calling_name_updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPhoneNumberSettingsResponse:
     out: GetPhoneNumberSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CallingName") is not None:

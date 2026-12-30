@@ -16,17 +16,6 @@ class GetVpcAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVpcAttachmentResponse) -> dict:
-    out: dict = {}
-    if "vpc_attachment" in value:
-        import capo_networkmanager.types.vpc_attachment
-
-        out["VpcAttachment"] = capo_networkmanager.types.vpc_attachment.serialize_json(
-            value["vpc_attachment"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetVpcAttachmentResponse:
     out: GetVpcAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcAttachment") is not None:

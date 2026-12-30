@@ -22,23 +22,6 @@ class DescribeLogPatternResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLogPatternResponse) -> dict:
-    out: dict = {}
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "log_pattern" in value:
-        import capo_application_insights.types.log_pattern
-
-        out["LogPattern"] = (
-            capo_application_insights.types.log_pattern.serialize_aws_json_1_1(
-                value["log_pattern"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeLogPatternResponse:
     out: DescribeLogPatternResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:
@@ -57,21 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLogPatternResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeLogPatternResponse) -> dict:
-    out: dict = {}
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "log_pattern" in value:
-        import capo_application_insights.types.log_pattern
-
-        out["LogPattern"] = capo_application_insights.types.log_pattern.serialize_cbor(
-            value["log_pattern"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeLogPatternResponse:
     out: DescribeLogPatternResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:

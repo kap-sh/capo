@@ -11,17 +11,6 @@ StateMachineAliasList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StateMachineAliasList) -> list:
-    import capo_sfn.types.state_machine_alias_list_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_sfn.types.state_machine_alias_list_item.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> StateMachineAliasList:
     import capo_sfn.types.state_machine_alias_list_item
 

@@ -41,25 +41,6 @@ def serialize_json(value: UpdateCapacityProviderInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateCapacityProviderInput:
-    out: UpdateCapacityProviderInput = {}  # type: ignore[typeddict-item]
-    if data.get("capacityProviderId") is not None:
-        out["capacity_provider_id"] = data["capacityProviderId"]
-    else:
-        out["capacity_provider_id"] = ""
-    if data.get("description") is not None:
-        import capo_bedrock_agentcore_control.types.updated_description
-
-        out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.deserialize_json(
-                data["description"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateCapacityProviderInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

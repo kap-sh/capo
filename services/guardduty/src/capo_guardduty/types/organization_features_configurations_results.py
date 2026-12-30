@@ -11,19 +11,6 @@ OrganizationFeaturesConfigurationsResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationFeaturesConfigurationsResults) -> list:
-    import capo_guardduty.types.organization_feature_configuration_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_guardduty.types.organization_feature_configuration_result.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> OrganizationFeaturesConfigurationsResults:
     import capo_guardduty.types.organization_feature_configuration_result
 

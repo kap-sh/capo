@@ -9,9 +9,5 @@ Aliases: TypeAlias = list["capo_workmail.types.email_address.EmailAddress"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Aliases) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> Aliases:
     return [item for item in data if item is not None]

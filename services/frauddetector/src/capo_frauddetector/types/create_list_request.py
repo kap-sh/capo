@@ -48,33 +48,6 @@ def serialize_aws_json_1_1(value: CreateListRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateListRequest:
-    out: CreateListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("elements") is not None:
-        import capo_frauddetector.types.elements_list
-
-        out["elements"] = (
-            capo_frauddetector.types.elements_list.deserialize_aws_json_1_1(
-                data["elements"]
-            )
-        )
-    if data.get("variableType") is not None:
-        out["variable_type"] = data["variableType"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_frauddetector.types.tag_list
-
-        out["tags"] = capo_frauddetector.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateListRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "elements" in value:

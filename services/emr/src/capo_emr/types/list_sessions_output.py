@@ -17,19 +17,6 @@ class ListSessionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSessionsOutput) -> dict:
-    out: dict = {}
-    if "sessions" in value:
-        import capo_emr.types.session_list
-
-        out["Sessions"] = capo_emr.types.session_list.serialize_aws_json_1_1(
-            value["sessions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSessionsOutput:
     out: ListSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Sessions") is not None:

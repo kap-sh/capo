@@ -47,52 +47,6 @@ class ApplicationDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ApplicationDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "application_arn" in value:
-        pairs.append((f"{key_prefix}ApplicationArn", str(value["application_arn"])))
-    if "application_name" in value:
-        pairs.append((f"{key_prefix}ApplicationName", str(value["application_name"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "date_created" in value:
-        import capo_elastic_beanstalk.types.creation_date
-
-        capo_elastic_beanstalk.types.creation_date.serialize_query(
-            value["date_created"], pairs, f"{key_prefix}DateCreated"
-        )
-    if "date_updated" in value:
-        import capo_elastic_beanstalk.types.update_date
-
-        capo_elastic_beanstalk.types.update_date.serialize_query(
-            value["date_updated"], pairs, f"{key_prefix}DateUpdated"
-        )
-    if "versions" in value:
-        import capo_elastic_beanstalk.types.version_labels_list
-
-        capo_elastic_beanstalk.types.version_labels_list.serialize_query(
-            value["versions"], pairs, f"{key_prefix}Versions"
-        )
-    if "configuration_templates" in value:
-        import capo_elastic_beanstalk.types.configuration_template_names_list
-
-        capo_elastic_beanstalk.types.configuration_template_names_list.serialize_query(
-            value["configuration_templates"],
-            pairs,
-            f"{key_prefix}ConfigurationTemplates",
-        )
-    if "resource_lifecycle_config" in value:
-        import capo_elastic_beanstalk.types.application_resource_lifecycle_config
-
-        capo_elastic_beanstalk.types.application_resource_lifecycle_config.serialize_query(
-            value["resource_lifecycle_config"],
-            pairs,
-            f"{key_prefix}ResourceLifecycleConfig",
-        )
-
-
 def deserialize_query(el: Element) -> ApplicationDescription:
     out: ApplicationDescription = {}  # type: ignore[typeddict-item]
     child_application_arn = el.find("ApplicationArn")

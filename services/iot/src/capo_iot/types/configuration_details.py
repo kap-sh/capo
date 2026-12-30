@@ -22,21 +22,6 @@ class ConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationDetails) -> dict:
-    out: dict = {}
-    if "configuration_status" in value:
-        import capo_iot.types.configuration_status
-
-        out["configurationStatus"] = capo_iot.types.configuration_status.serialize_json(
-            value["configuration_status"]
-        )
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationDetails:
     out: ConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("configurationStatus") is not None:

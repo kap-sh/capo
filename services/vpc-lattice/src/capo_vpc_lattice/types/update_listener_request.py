@@ -28,24 +28,3 @@ def serialize_json(value: UpdateListenerRequest) -> dict:
         value["default_action"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateListenerRequest:
-    out: UpdateListenerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceIdentifier") is not None:
-        out["service_identifier"] = data["serviceIdentifier"]
-    else:
-        out["service_identifier"] = ""
-    if data.get("listenerIdentifier") is not None:
-        out["listener_identifier"] = data["listenerIdentifier"]
-    else:
-        out["listener_identifier"] = ""
-    if data.get("defaultAction") is not None:
-        import capo_vpc_lattice.types.rule_action
-
-        out["default_action"] = capo_vpc_lattice.types.rule_action.deserialize_json(
-            data["defaultAction"]
-        )
-    else:
-        out["default_action"] = {"$unknown": {"name": ""}}
-    return out

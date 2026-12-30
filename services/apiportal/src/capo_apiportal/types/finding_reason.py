@@ -27,9 +27,5 @@ FindingReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FindingReason:
     return cast(FindingReason, data)

@@ -19,21 +19,6 @@ class ListLoggingConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLoggingConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "logging_configurations" in value:
-        import capo_wafv2.types.logging_configurations
-
-        out["LoggingConfigurations"] = (
-            capo_wafv2.types.logging_configurations.serialize_aws_json_1_1(
-                value["logging_configurations"]
-            )
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListLoggingConfigurationsResponse:
     out: ListLoggingConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LoggingConfigurations") is not None:

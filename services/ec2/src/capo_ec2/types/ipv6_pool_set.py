@@ -11,17 +11,6 @@ Ipv6PoolSet: TypeAlias = list["capo_ec2.types.ipv6_pool.Ipv6Pool"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: Ipv6PoolSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.ipv6_pool
-
-        capo_ec2.types.ipv6_pool.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> Ipv6PoolSet:
     import capo_ec2.types.ipv6_pool
 

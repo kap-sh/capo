@@ -8,11 +8,6 @@ class DisassociatePermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociatePermissionResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociatePermissionResponse:
     out: DisassociatePermissionResponse = {}  # type: ignore[typeddict-item]
     return out

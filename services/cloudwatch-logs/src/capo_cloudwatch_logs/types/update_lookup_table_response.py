@@ -17,15 +17,6 @@ class UpdateLookupTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLookupTableResponse) -> dict:
-    out: dict = {}
-    if "lookup_table_arn" in value:
-        out["lookupTableArn"] = value["lookup_table_arn"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateLookupTableResponse:
     out: UpdateLookupTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("lookupTableArn") is not None:

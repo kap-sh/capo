@@ -18,16 +18,6 @@ class GetConsoleScreenshotResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetConsoleScreenshotResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "image_data" in value:
-        pairs.append((f"{key_prefix}ImageData", str(value["image_data"])))
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetConsoleScreenshotResult:
     out: GetConsoleScreenshotResult = {}  # type: ignore[typeddict-item]
     child_image_data = el.find("imageData")

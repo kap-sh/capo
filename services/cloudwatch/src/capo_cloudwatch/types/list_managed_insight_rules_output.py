@@ -21,21 +21,6 @@ class ListManagedInsightRulesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListManagedInsightRulesOutput) -> dict:
-    out: dict = {}
-    if "managed_rules" in value:
-        import capo_cloudwatch.types.managed_rule_descriptions
-
-        out["ManagedRules"] = (
-            capo_cloudwatch.types.managed_rule_descriptions.serialize_aws_json_1_0(
-                value["managed_rules"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListManagedInsightRulesOutput:
     out: ListManagedInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagedRules") is not None:
@@ -52,20 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListManagedInsightRulesOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListManagedInsightRulesOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "managed_rules" in value:
-        import capo_cloudwatch.types.managed_rule_descriptions
-
-        capo_cloudwatch.types.managed_rule_descriptions.serialize_query(
-            value["managed_rules"], pairs, f"{key_prefix}ManagedRules"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> ListManagedInsightRulesOutput:
     out: ListManagedInsightRulesOutput = {}  # type: ignore[typeddict-item]
     child_managed_rules = el.find("ManagedRules")
@@ -84,21 +55,6 @@ def deserialize_query(el: Element) -> ListManagedInsightRulesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListManagedInsightRulesOutput) -> dict:
-    out: dict = {}
-    if "managed_rules" in value:
-        import capo_cloudwatch.types.managed_rule_descriptions
-
-        out["ManagedRules"] = (
-            capo_cloudwatch.types.managed_rule_descriptions.serialize_cbor(
-                value["managed_rules"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListManagedInsightRulesOutput:
     out: ListManagedInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagedRules") is not None:

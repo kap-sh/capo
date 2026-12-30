@@ -33,30 +33,3 @@ def serialize_json(value: UpdateIngestionDestinationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIngestionDestinationRequest:
-    out: UpdateIngestionDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appBundleIdentifier") is not None:
-        out["app_bundle_identifier"] = data["appBundleIdentifier"]
-    else:
-        out["app_bundle_identifier"] = ""
-    if data.get("ingestionIdentifier") is not None:
-        out["ingestion_identifier"] = data["ingestionIdentifier"]
-    else:
-        out["ingestion_identifier"] = ""
-    if data.get("ingestionDestinationIdentifier") is not None:
-        out["ingestion_destination_identifier"] = data["ingestionDestinationIdentifier"]
-    else:
-        out["ingestion_destination_identifier"] = ""
-    if data.get("destinationConfiguration") is not None:
-        import capo_appfabric.types.destination_configuration
-
-        out["destination_configuration"] = (
-            capo_appfabric.types.destination_configuration.deserialize_json(
-                data["destinationConfiguration"]
-            )
-        )
-    else:
-        out["destination_configuration"] = {"$unknown": {"name": ""}}
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_networkmanager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_networkmanager.types.bandwidth
     import capo_networkmanager.types.constrained_string
@@ -54,35 +52,4 @@ def serialize_json(value: CreateLinkRequest) -> dict:
         import capo_networkmanager.types.tag_list
 
         out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateLinkRequest:
-    out: CreateLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    if data.get("Bandwidth") is not None:
-        import capo_networkmanager.types.bandwidth
-
-        out["bandwidth"] = capo_networkmanager.types.bandwidth.deserialize_json(
-            data["Bandwidth"]
-        )
-    else:
-        raise DeserializationError("CreateLinkRequest.bandwidth required")
-    if data.get("Provider") is not None:
-        out["provider"] = data["Provider"]
-    if data.get("SiteId") is not None:
-        out["site_id"] = data["SiteId"]
-    else:
-        out["site_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_networkmanager.types.tag_list
-
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
     return out

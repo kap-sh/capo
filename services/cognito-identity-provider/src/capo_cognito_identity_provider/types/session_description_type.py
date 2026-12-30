@@ -57,55 +57,6 @@ class SessionDescriptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionDescriptionType) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "session_type" in value:
-        import capo_cognito_identity_provider.types.session_type_type
-
-        out["SessionType"] = (
-            capo_cognito_identity_provider.types.session_type_type.serialize_aws_json_1_1(
-                value["session_type"]
-            )
-        )
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "create_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CreateDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["create_date"]
-            )
-        )
-    if "last_active_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["LastActiveDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["last_active_date"]
-            )
-        )
-    if "device_type" in value:
-        out["DeviceType"] = value["device_type"]
-    if "last_ip_address" in value:
-        out["LastIPAddress"] = value["last_ip_address"]
-    if "last_location" in value:
-        import capo_cognito_identity_provider.types.session_location_type
-
-        out["LastLocation"] = (
-            capo_cognito_identity_provider.types.session_location_type.serialize_aws_json_1_1(
-                value["last_location"]
-            )
-        )
-    if "origin_session_id" in value:
-        out["OriginSessionId"] = value["origin_session_id"]
-    if "is_current_session" in value:
-        out["IsCurrentSession"] = value["is_current_session"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SessionDescriptionType:
     out: SessionDescriptionType = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

@@ -17,23 +17,6 @@ class GetDecryptedAPIKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDecryptedAPIKeyResponse) -> dict:
-    out: dict = {}
-    if "token_domains" in value:
-        import capo_wafv2.types.token_domains
-
-        out["TokenDomains"] = capo_wafv2.types.token_domains.serialize_aws_json_1_1(
-            value["token_domains"]
-        )
-    if "creation_timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["CreationTimestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["creation_timestamp"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDecryptedAPIKeyResponse:
     out: GetDecryptedAPIKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TokenDomains") is not None:

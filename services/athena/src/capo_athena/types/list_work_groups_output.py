@@ -17,19 +17,6 @@ class ListWorkGroupsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkGroupsOutput) -> dict:
-    out: dict = {}
-    if "work_groups" in value:
-        import capo_athena.types.work_groups_list
-
-        out["WorkGroups"] = capo_athena.types.work_groups_list.serialize_json(
-            value["work_groups"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListWorkGroupsOutput:
     out: ListWorkGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkGroups") is not None:

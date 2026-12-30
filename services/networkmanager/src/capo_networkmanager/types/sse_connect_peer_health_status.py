@@ -9,9 +9,5 @@ SseConnectPeerHealthStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseConnectPeerHealthStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SseConnectPeerHealthStatus:
     return cast(SseConnectPeerHealthStatus, data)

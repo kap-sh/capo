@@ -11,15 +11,6 @@ ResourceGatewayList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceGatewayList) -> list:
-    import capo_vpc_lattice.types.resource_gateway_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_vpc_lattice.types.resource_gateway_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ResourceGatewayList:
     import capo_vpc_lattice.types.resource_gateway_summary
 

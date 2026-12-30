@@ -22,25 +22,6 @@ class ListSigningCertificatesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListSigningCertificatesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.certificate_list_type
-
-    capo_iam.types.certificate_list_type.serialize_query(
-        value["certificates"], pairs, f"{key_prefix}Certificates"
-    )
-    pairs.append(
-        (
-            f"{key_prefix}IsTruncated",
-            "true" if value.get("is_truncated", False) else "false",
-        )
-    )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> ListSigningCertificatesResponse:
     out: ListSigningCertificatesResponse = {}  # type: ignore[typeddict-item]
     child_certificates = el.find("Certificates")

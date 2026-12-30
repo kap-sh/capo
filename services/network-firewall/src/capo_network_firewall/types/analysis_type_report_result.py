@@ -35,45 +35,6 @@ class AnalysisTypeReportResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AnalysisTypeReportResult) -> dict:
-    out: dict = {}
-    if "protocol" in value:
-        out["Protocol"] = value["protocol"]
-    if "first_accessed" in value:
-        import capo_network_firewall.types.first_accessed
-
-        out["FirstAccessed"] = (
-            capo_network_firewall.types.first_accessed.serialize_aws_json_1_0(
-                value["first_accessed"]
-            )
-        )
-    if "last_accessed" in value:
-        import capo_network_firewall.types.last_accessed
-
-        out["LastAccessed"] = (
-            capo_network_firewall.types.last_accessed.serialize_aws_json_1_0(
-                value["last_accessed"]
-            )
-        )
-    if "domain" in value:
-        out["Domain"] = value["domain"]
-    if "hits" in value:
-        import capo_network_firewall.types.hits
-
-        out["Hits"] = capo_network_firewall.types.hits.serialize_aws_json_1_0(
-            value["hits"]
-        )
-    if "unique_sources" in value:
-        import capo_network_firewall.types.unique_sources
-
-        out["UniqueSources"] = (
-            capo_network_firewall.types.unique_sources.serialize_aws_json_1_0(
-                value["unique_sources"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AnalysisTypeReportResult:
     out: AnalysisTypeReportResult = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:
@@ -114,41 +75,6 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisTypeReportResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnalysisTypeReportResult) -> dict:
-    out: dict = {}
-    if "protocol" in value:
-        out["Protocol"] = value["protocol"]
-    if "first_accessed" in value:
-        import capo_network_firewall.types.first_accessed
-
-        out["FirstAccessed"] = (
-            capo_network_firewall.types.first_accessed.serialize_cbor(
-                value["first_accessed"]
-            )
-        )
-    if "last_accessed" in value:
-        import capo_network_firewall.types.last_accessed
-
-        out["LastAccessed"] = capo_network_firewall.types.last_accessed.serialize_cbor(
-            value["last_accessed"]
-        )
-    if "domain" in value:
-        out["Domain"] = value["domain"]
-    if "hits" in value:
-        import capo_network_firewall.types.hits
-
-        out["Hits"] = capo_network_firewall.types.hits.serialize_cbor(value["hits"])
-    if "unique_sources" in value:
-        import capo_network_firewall.types.unique_sources
-
-        out["UniqueSources"] = (
-            capo_network_firewall.types.unique_sources.serialize_cbor(
-                value["unique_sources"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AnalysisTypeReportResult:
     out: AnalysisTypeReportResult = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:

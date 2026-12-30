@@ -25,29 +25,6 @@ class GetTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTableResponse) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "table_properties" in value:
-        import capo_bcm_data_exports.types.table_properties
-
-        out["TableProperties"] = (
-            capo_bcm_data_exports.types.table_properties.serialize_aws_json_1_1(
-                value["table_properties"]
-            )
-        )
-    if "schema" in value:
-        import capo_bcm_data_exports.types.column_list
-
-        out["Schema"] = capo_bcm_data_exports.types.column_list.serialize_aws_json_1_1(
-            value["schema"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTableResponse:
     out: GetTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

@@ -26,31 +26,6 @@ class CalculationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculationStatus) -> dict:
-    out: dict = {}
-    if "submission_date_time" in value:
-        import capo_athena.types.date
-
-        out["SubmissionDateTime"] = capo_athena.types.date.serialize_json(
-            value["submission_date_time"]
-        )
-    if "completion_date_time" in value:
-        import capo_athena.types.date
-
-        out["CompletionDateTime"] = capo_athena.types.date.serialize_json(
-            value["completion_date_time"]
-        )
-    if "state" in value:
-        import capo_athena.types.calculation_execution_state
-
-        out["State"] = capo_athena.types.calculation_execution_state.serialize_json(
-            value["state"]
-        )
-    if "state_change_reason" in value:
-        out["StateChangeReason"] = value["state_change_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> CalculationStatus:
     out: CalculationStatus = {}  # type: ignore[typeddict-item]
     if data.get("SubmissionDateTime") is not None:

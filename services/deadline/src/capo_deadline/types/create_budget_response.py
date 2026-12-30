@@ -14,12 +14,6 @@ class CreateBudgetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBudgetResponse) -> dict:
-    out: dict = {}
-    out["budgetId"] = value["budget_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBudgetResponse:
     out: CreateBudgetResponse = {}  # type: ignore[typeddict-item]
     if data.get("budgetId") is not None:

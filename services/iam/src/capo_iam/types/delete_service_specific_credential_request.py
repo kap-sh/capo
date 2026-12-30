@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.service_specific_credential_id
     import capo_iam.types.user_name_type
@@ -35,18 +33,3 @@ def serialize_query(
             str(value["service_specific_credential_id"]),
         )
     )
-
-
-def deserialize_query(el: Element) -> DeleteServiceSpecificCredentialRequest:
-    out: DeleteServiceSpecificCredentialRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    child_service_specific_credential_id = el.find("ServiceSpecificCredentialId")
-    if child_service_specific_credential_id is not None:
-        out["service_specific_credential_id"] = str(
-            child_service_specific_credential_id.text or ""
-        )
-    else:
-        out["service_specific_credential_id"] = ""
-    return out

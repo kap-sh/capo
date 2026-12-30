@@ -21,23 +21,6 @@ class IndexStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IndexStatistics) -> dict:
-    out: dict = {}
-    import capo_kendra.types.faq_statistics
-
-    out["FaqStatistics"] = capo_kendra.types.faq_statistics.serialize_aws_json_1_1(
-        value["faq_statistics"]
-    )
-    import capo_kendra.types.text_document_statistics
-
-    out["TextDocumentStatistics"] = (
-        capo_kendra.types.text_document_statistics.serialize_aws_json_1_1(
-            value["text_document_statistics"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IndexStatistics:
     out: IndexStatistics = {}  # type: ignore[typeddict-item]
     if data.get("FaqStatistics") is not None:

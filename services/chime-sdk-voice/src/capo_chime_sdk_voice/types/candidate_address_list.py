@@ -11,15 +11,6 @@ CandidateAddressList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CandidateAddressList) -> list:
-    import capo_chime_sdk_voice.types.candidate_address
-
-    out: list = []
-    for item in value:
-        out.append(capo_chime_sdk_voice.types.candidate_address.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CandidateAddressList:
     import capo_chime_sdk_voice.types.candidate_address
 

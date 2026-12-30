@@ -18,18 +18,6 @@ class ApplicationDescriptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ApplicationDescriptionsMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "applications" in value:
-        import capo_elastic_beanstalk.types.application_description_list
-
-        capo_elastic_beanstalk.types.application_description_list.serialize_query(
-            value["applications"], pairs, f"{key_prefix}Applications"
-        )
-
-
 def deserialize_query(el: Element) -> ApplicationDescriptionsMessage:
     out: ApplicationDescriptionsMessage = {}  # type: ignore[typeddict-item]
     child_applications = el.find("Applications")

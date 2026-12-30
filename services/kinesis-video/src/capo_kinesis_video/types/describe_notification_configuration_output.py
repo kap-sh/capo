@@ -16,19 +16,6 @@ class DescribeNotificationConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeNotificationConfigurationOutput) -> dict:
-    out: dict = {}
-    if "notification_configuration" in value:
-        import capo_kinesis_video.types.notification_configuration
-
-        out["NotificationConfiguration"] = (
-            capo_kinesis_video.types.notification_configuration.serialize_json(
-                value["notification_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeNotificationConfigurationOutput:
     out: DescribeNotificationConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotificationConfiguration") is not None:

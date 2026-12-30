@@ -42,28 +42,3 @@ def serialize_json(value: CreateAnnotationStoreVersionRequest) -> dict:
 
         out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateAnnotationStoreVersionRequest:
-    out: CreateAnnotationStoreVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("versionName") is not None:
-        out["version_name"] = data["versionName"]
-    else:
-        out["version_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("versionOptions") is not None:
-        import capo_omics.types.version_options
-
-        out["version_options"] = capo_omics.types.version_options.deserialize_json(
-            data["versionOptions"]
-        )
-    if data.get("tags") is not None:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
-    return out

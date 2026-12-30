@@ -7,9 +7,5 @@ InsightType: TypeAlias = Literal["FAILURE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InsightType:
     return cast(InsightType, data)

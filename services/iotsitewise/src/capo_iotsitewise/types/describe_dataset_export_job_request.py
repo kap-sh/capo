@@ -20,16 +20,3 @@ class DescribeDatasetExportJobRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeDatasetExportJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeDatasetExportJobRequest:
-    out: DescribeDatasetExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    return out

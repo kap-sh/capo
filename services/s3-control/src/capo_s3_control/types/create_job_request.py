@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3_control._protocol.xml import Element, SubElement
-from capo_s3_control.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3_control.types.account_id
@@ -90,68 +89,3 @@ def serialize_xml(value: CreateJobRequest, parent: Element, tag: str) -> None:
         capo_s3_control.types.job_manifest_generator.serialize_xml(
             value["manifest_generator"], el, "ManifestGenerator"
         )
-
-
-def deserialize_xml(el: Element) -> CreateJobRequest:
-    out: CreateJobRequest = {}  # type: ignore[typeddict-item]
-    child_confirmation_required = el.find("ConfirmationRequired")
-    if child_confirmation_required is not None:
-        out["confirmation_required"] = (
-            child_confirmation_required.text or ""
-        ).lower() == "true"
-    child_operation = el.find("Operation")
-    if child_operation is not None:
-        import capo_s3_control.types.job_operation
-
-        out["operation"] = capo_s3_control.types.job_operation.deserialize_xml(
-            child_operation
-        )
-    else:
-        raise DeserializationError("CreateJobRequest.operation required")
-    child_report = el.find("Report")
-    if child_report is not None:
-        import capo_s3_control.types.job_report
-
-        out["report"] = capo_s3_control.types.job_report.deserialize_xml(child_report)
-    else:
-        raise DeserializationError("CreateJobRequest.report required")
-    child_client_request_token = el.find("ClientRequestToken")
-    if child_client_request_token is not None:
-        out["client_request_token"] = str(child_client_request_token.text or "")
-    else:
-        out["client_request_token"] = ""
-    child_manifest = el.find("Manifest")
-    if child_manifest is not None:
-        import capo_s3_control.types.job_manifest
-
-        out["manifest"] = capo_s3_control.types.job_manifest.deserialize_xml(
-            child_manifest
-        )
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_priority = el.find("Priority")
-    if child_priority is not None:
-        out["priority"] = int(child_priority.text or "")
-    else:
-        out["priority"] = 0
-    child_role_arn = el.find("RoleArn")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    else:
-        out["role_arn"] = ""
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_s3_control.types.s3_tag_set
-
-        out["tags"] = capo_s3_control.types.s3_tag_set.deserialize_xml(child_tags)
-    child_manifest_generator = el.find("ManifestGenerator")
-    if child_manifest_generator is not None:
-        import capo_s3_control.types.job_manifest_generator
-
-        out["manifest_generator"] = (
-            capo_s3_control.types.job_manifest_generator.deserialize_xml(
-                child_manifest_generator
-            )
-        )
-    return out

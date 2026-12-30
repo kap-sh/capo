@@ -44,38 +44,6 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["ownerId"] = value["owner_id"]
-    out["name"] = value["name"]
-    import capo_inspector2.types.filter_criteria
-
-    out["criteria"] = capo_inspector2.types.filter_criteria.serialize_json(
-        value["criteria"]
-    )
-    out["action"] = value["action"]
-    import capo_inspector2.types.date_time_timestamp
-
-    out["createdAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_inspector2.types.date_time_timestamp
-
-    out["updatedAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

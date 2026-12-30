@@ -75,56 +75,6 @@ def serialize_json(value: UpdateAutomatedReasoningPolicyTestCaseRequest) -> dict
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAutomatedReasoningPolicyTestCaseRequest:
-    out: UpdateAutomatedReasoningPolicyTestCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("testCaseId") is not None:
-        out["test_case_id"] = data["testCaseId"]
-    else:
-        out["test_case_id"] = ""
-    if data.get("guardContent") is not None:
-        out["guard_content"] = data["guardContent"]
-    else:
-        out["guard_content"] = ""
-    if data.get("queryContent") is not None:
-        out["query_content"] = data["queryContent"]
-    if data.get("lastUpdatedAt") is not None:
-        import capo_bedrock.types.timestamp
-
-        out["last_updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
-            data["lastUpdatedAt"]
-        )
-    else:
-        import datetime
-
-        out["last_updated_at"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("expectedAggregatedFindingsResult") is not None:
-        import capo_bedrock.types.automated_reasoning_check_result
-
-        out["expected_aggregated_findings_result"] = (
-            capo_bedrock.types.automated_reasoning_check_result.deserialize_json(
-                data["expectedAggregatedFindingsResult"]
-            )
-        )
-    else:
-        import typing
-
-        out["expected_aggregated_findings_result"] = typing.cast(
-            "capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult",
-            "",
-        )
-    if data.get("confidenceThreshold") is not None:
-        out["confidence_threshold"] = float(data["confidenceThreshold"])
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    return out
-
-
 def redact_sensitive(
     value: UpdateAutomatedReasoningPolicyTestCaseRequest,
 ) -> dict[str, Any]:

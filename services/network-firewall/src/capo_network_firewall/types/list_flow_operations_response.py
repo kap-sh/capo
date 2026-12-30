@@ -21,21 +21,6 @@ class ListFlowOperationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFlowOperationsResponse) -> dict:
-    out: dict = {}
-    if "flow_operations" in value:
-        import capo_network_firewall.types.flow_operations
-
-        out["FlowOperations"] = (
-            capo_network_firewall.types.flow_operations.serialize_aws_json_1_0(
-                value["flow_operations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationsResponse:
     out: ListFlowOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowOperations") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFlowOperationsResponse) -> dict:
-    out: dict = {}
-    if "flow_operations" in value:
-        import capo_network_firewall.types.flow_operations
-
-        out["FlowOperations"] = (
-            capo_network_firewall.types.flow_operations.serialize_cbor(
-                value["flow_operations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListFlowOperationsResponse:
     out: ListFlowOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowOperations") is not None:

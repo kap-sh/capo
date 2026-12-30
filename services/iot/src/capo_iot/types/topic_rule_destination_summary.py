@@ -45,57 +45,6 @@ class TopicRuleDestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicRuleDestinationSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_iot.types.topic_rule_destination_status
-
-        out["status"] = capo_iot.types.topic_rule_destination_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_iot.types.created_at_date
-
-        out["createdAt"] = capo_iot.types.created_at_date.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_iot.types.last_updated_at_date
-
-        out["lastUpdatedAt"] = capo_iot.types.last_updated_at_date.serialize_json(
-            value["last_updated_at"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "http_url_summary" in value:
-        import capo_iot.types.http_url_destination_summary
-
-        out["httpUrlSummary"] = (
-            capo_iot.types.http_url_destination_summary.serialize_json(
-                value["http_url_summary"]
-            )
-        )
-    if "vpc_destination_summary" in value:
-        import capo_iot.types.vpc_destination_summary
-
-        out["vpcDestinationSummary"] = (
-            capo_iot.types.vpc_destination_summary.serialize_json(
-                value["vpc_destination_summary"]
-            )
-        )
-    if "influx_db_summary" in value:
-        import capo_iot.types.influx_db_destination_summary
-
-        out["influxDBSummary"] = (
-            capo_iot.types.influx_db_destination_summary.serialize_json(
-                value["influx_db_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TopicRuleDestinationSummary:
     out: TopicRuleDestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

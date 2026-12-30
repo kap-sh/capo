@@ -19,21 +19,6 @@ class DescribeEngineVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEngineVersionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "engine_versions" in value:
-        import capo_memorydb.types.engine_version_info_list
-
-        out["EngineVersions"] = (
-            capo_memorydb.types.engine_version_info_list.serialize_aws_json_1_1(
-                value["engine_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEngineVersionsResponse:
     out: DescribeEngineVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEngineVersionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEngineVersionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "engine_versions" in value:
-        import capo_memorydb.types.engine_version_info_list
-
-        out["EngineVersions"] = (
-            capo_memorydb.types.engine_version_info_list.serialize_cbor(
-                value["engine_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeEngineVersionsResponse:
     out: DescribeEngineVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

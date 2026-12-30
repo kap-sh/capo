@@ -36,27 +36,6 @@ def serialize_json(value: InvokeRestApiRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeRestApiRequest:
-    out: InvokeRestApiRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Path") is not None:
-        out["path"] = data["Path"]
-    else:
-        out["path"] = ""
-    if data.get("Method") is not None:
-        out["method"] = data["Method"]
-    else:
-        out["method"] = ""
-    if data.get("QueryParameters") is not None:
-        out["query_parameters"] = data["QueryParameters"]
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    return out
-
-
 def redact_sensitive(value: InvokeRestApiRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

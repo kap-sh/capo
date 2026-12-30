@@ -15,9 +15,5 @@ def serialize_json(value: UnknownCostList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> UnknownCostList:
-    return [item for item in data if item is not None]
-
-
 def redact_sensitive(value: UnknownCostList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

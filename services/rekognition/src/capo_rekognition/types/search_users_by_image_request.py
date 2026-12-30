@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.collection_id
     import capo_rekognition.types.image
@@ -51,35 +49,6 @@ def serialize_aws_json_1_1(value: SearchUsersByImageRequest) -> dict:
         out["QualityFilter"] = (
             capo_rekognition.types.quality_filter.serialize_aws_json_1_1(
                 value["quality_filter"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchUsersByImageRequest:
-    out: SearchUsersByImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionId") is not None:
-        out["collection_id"] = data["CollectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("Image") is not None:
-        import capo_rekognition.types.image
-
-        out["image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["Image"]
-        )
-    else:
-        raise DeserializationError("SearchUsersByImageRequest.image required")
-    if data.get("UserMatchThreshold") is not None:
-        out["user_match_threshold"] = float(data["UserMatchThreshold"])
-    if data.get("MaxUsers") is not None:
-        out["max_users"] = data["MaxUsers"]
-    if data.get("QualityFilter") is not None:
-        import capo_rekognition.types.quality_filter
-
-        out["quality_filter"] = (
-            capo_rekognition.types.quality_filter.deserialize_aws_json_1_1(
-                data["QualityFilter"]
             )
         )
     return out

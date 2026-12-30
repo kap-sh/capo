@@ -16,19 +16,6 @@ class RetrievedService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievedService) -> dict:
-    out: dict = {}
-    if "service" in value:
-        import capo_xray.types.service
-
-        out["Service"] = capo_xray.types.service.serialize_json(value["service"])
-    if "links" in value:
-        import capo_xray.types.links_list
-
-        out["Links"] = capo_xray.types.links_list.serialize_json(value["links"])
-    return out
-
-
 def deserialize_json(data: dict) -> RetrievedService:
     out: RetrievedService = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:

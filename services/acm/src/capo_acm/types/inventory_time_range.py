@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: InventoryTimeRange) -> dict:
             value["before"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InventoryTimeRange:
-    out: InventoryTimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("After") is not None:
-        import capo_acm.types._prelude.timestamp
-
-        out["after"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
-            data["After"]
-        )
-    if data.get("Before") is not None:
-        import capo_acm.types._prelude.timestamp
-
-        out["before"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
-            data["Before"]
-        )
-    return out

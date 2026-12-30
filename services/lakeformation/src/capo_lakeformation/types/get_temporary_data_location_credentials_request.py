@@ -53,32 +53,3 @@ def serialize_json(value: GetTemporaryDataLocationCredentialsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetTemporaryDataLocationCredentialsRequest:
-    out: GetTemporaryDataLocationCredentialsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DurationSeconds") is not None:
-        out["duration_seconds"] = data["DurationSeconds"]
-    if data.get("AuditContext") is not None:
-        import capo_lakeformation.types.audit_context
-
-        out["audit_context"] = capo_lakeformation.types.audit_context.deserialize_json(
-            data["AuditContext"]
-        )
-    if data.get("DataLocations") is not None:
-        import capo_lakeformation.types.path_string_list
-
-        out["data_locations"] = (
-            capo_lakeformation.types.path_string_list.deserialize_json(
-                data["DataLocations"]
-            )
-        )
-    if data.get("CredentialsScope") is not None:
-        import capo_lakeformation.types.credentials_scope
-
-        out["credentials_scope"] = (
-            capo_lakeformation.types.credentials_scope.deserialize_json(
-                data["CredentialsScope"]
-            )
-        )
-    return out

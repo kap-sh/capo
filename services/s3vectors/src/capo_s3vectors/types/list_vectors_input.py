@@ -67,26 +67,3 @@ def serialize_json(value: ListVectorsInput) -> dict:
     if "return_metadata" in value:
         out["returnMetadata"] = value["return_metadata"]
     return out
-
-
-def deserialize_json(data: dict) -> ListVectorsInput:
-    out: ListVectorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("indexArn") is not None:
-        out["index_arn"] = data["indexArn"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("segmentCount") is not None:
-        out["segment_count"] = data["segmentCount"]
-    if data.get("segmentIndex") is not None:
-        out["segment_index"] = data["segmentIndex"]
-    if data.get("returnData") is not None:
-        out["return_data"] = data["returnData"]
-    if data.get("returnMetadata") is not None:
-        out["return_metadata"] = data["returnMetadata"]
-    return out

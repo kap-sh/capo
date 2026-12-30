@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeletePipelineInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeletePipelineInput:
-    out: DeletePipelineInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    return out

@@ -46,43 +46,6 @@ def serialize_aws_json_1_1(value: SetupInstanceHttpsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SetupInstanceHttpsRequest:
-    out: SetupInstanceHttpsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceName") is not None:
-        out["instance_name"] = data["instanceName"]
-    else:
-        out["instance_name"] = ""
-    if data.get("emailAddress") is not None:
-        out["email_address"] = data["emailAddress"]
-    else:
-        out["email_address"] = ""
-    if data.get("domainNames") is not None:
-        import capo_lightsail.types.setup_domain_name_list
-
-        out["domain_names"] = (
-            capo_lightsail.types.setup_domain_name_list.deserialize_aws_json_1_1(
-                data["domainNames"]
-            )
-        )
-    else:
-        out["domain_names"] = []
-    if data.get("certificateProvider") is not None:
-        import capo_lightsail.types.certificate_provider
-
-        out["certificate_provider"] = (
-            capo_lightsail.types.certificate_provider.deserialize_aws_json_1_1(
-                data["certificateProvider"]
-            )
-        )
-    else:
-        import typing
-
-        out["certificate_provider"] = typing.cast(
-            "capo_lightsail.types.certificate_provider.CertificateProvider", ""
-        )
-    return out
-
-
 def redact_sensitive(value: SetupInstanceHttpsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:

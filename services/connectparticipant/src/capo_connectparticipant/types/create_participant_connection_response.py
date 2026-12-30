@@ -24,33 +24,6 @@ class CreateParticipantConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateParticipantConnectionResponse) -> dict:
-    out: dict = {}
-    if "websocket" in value:
-        import capo_connectparticipant.types.websocket
-
-        out["Websocket"] = capo_connectparticipant.types.websocket.serialize_json(
-            value["websocket"]
-        )
-    if "connection_credentials" in value:
-        import capo_connectparticipant.types.connection_credentials
-
-        out["ConnectionCredentials"] = (
-            capo_connectparticipant.types.connection_credentials.serialize_json(
-                value["connection_credentials"]
-            )
-        )
-    if "web_rtc_connection" in value:
-        import capo_connectparticipant.types.web_rtc_connection
-
-        out["WebRTCConnection"] = (
-            capo_connectparticipant.types.web_rtc_connection.serialize_json(
-                value["web_rtc_connection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateParticipantConnectionResponse:
     out: CreateParticipantConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Websocket") is not None:

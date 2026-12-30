@@ -21,25 +21,6 @@ class ClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterDetails) -> dict:
-    out: dict = {}
-    import capo_inspector2.types._prelude.timestamp
-
-    out["lastInUse"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-        value["last_in_use"]
-    )
-    if "running_unit_count" in value:
-        out["runningUnitCount"] = value["running_unit_count"]
-    if "stopped_unit_count" in value:
-        out["stoppedUnitCount"] = value["stopped_unit_count"]
-    import capo_inspector2.types.cluster_metadata
-
-    out["clusterMetadata"] = capo_inspector2.types.cluster_metadata.serialize_json(
-        value["cluster_metadata"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterDetails:
     out: ClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("lastInUse") is not None:

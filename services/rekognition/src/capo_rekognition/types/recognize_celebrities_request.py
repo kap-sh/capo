@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.image
 
@@ -21,17 +19,4 @@ def serialize_aws_json_1_1(value: RecognizeCelebritiesRequest) -> dict:
     import capo_rekognition.types.image
 
     out["Image"] = capo_rekognition.types.image.serialize_aws_json_1_1(value["image"])
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RecognizeCelebritiesRequest:
-    out: RecognizeCelebritiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Image") is not None:
-        import capo_rekognition.types.image
-
-        out["image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["Image"]
-        )
-    else:
-        raise DeserializationError("RecognizeCelebritiesRequest.image required")
     return out

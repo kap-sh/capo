@@ -43,32 +43,3 @@ def serialize_cbor(value: StartAssessmentReportExportInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> StartAssessmentReportExportInput:
-    out: StartAssessmentReportExportInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    else:
-        out["project"] = ""
-    if data.get("framework") is not None:
-        out["framework"] = data["framework"]
-    else:
-        out["framework"] = ""
-    if data.get("frameworkVersion") is not None:
-        out["framework_version"] = data["frameworkVersion"]
-    else:
-        out["framework_version"] = ""
-    if data.get("controlIds") is not None:
-        import capo_assurance.types.assessment_report_control_id_list
-
-        out["control_ids"] = (
-            capo_assurance.types.assessment_report_control_id_list.deserialize_cbor(
-                data["controlIds"]
-            )
-        )
-    return out

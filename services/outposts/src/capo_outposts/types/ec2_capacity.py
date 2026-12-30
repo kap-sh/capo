@@ -20,17 +20,6 @@ class EC2Capacity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EC2Capacity) -> dict:
-    out: dict = {}
-    if "family" in value:
-        out["Family"] = value["family"]
-    if "max_size" in value:
-        out["MaxSize"] = value["max_size"]
-    if "quantity" in value:
-        out["Quantity"] = value["quantity"]
-    return out
-
-
 def deserialize_json(data: dict) -> EC2Capacity:
     out: EC2Capacity = {}  # type: ignore[typeddict-item]
     if data.get("Family") is not None:

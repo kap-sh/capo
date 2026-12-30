@@ -21,15 +21,6 @@ class MediaPipelineSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPipelineSummary) -> dict:
-    out: dict = {}
-    if "media_pipeline_id" in value:
-        out["MediaPipelineId"] = value["media_pipeline_id"]
-    if "media_pipeline_arn" in value:
-        out["MediaPipelineArn"] = value["media_pipeline_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> MediaPipelineSummary:
     out: MediaPipelineSummary = {}  # type: ignore[typeddict-item]
     if data.get("MediaPipelineId") is not None:

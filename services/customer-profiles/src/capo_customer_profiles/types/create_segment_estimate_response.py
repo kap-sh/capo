@@ -20,15 +20,6 @@ class CreateSegmentEstimateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSegmentEstimateResponse) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "estimate_id" in value:
-        out["EstimateId"] = value["estimate_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSegmentEstimateResponse:
     out: CreateSegmentEstimateResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

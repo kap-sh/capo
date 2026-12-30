@@ -25,30 +25,6 @@ class AssetOwnershipTransfer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetOwnershipTransfer) -> dict:
-    out: dict = {}
-    import capo_datazone.types.asset_ownership_transfer_status
-
-    out["status"] = capo_datazone.types.asset_ownership_transfer_status.serialize_json(
-        value["status"]
-    )
-    out["sourceProjectId"] = value["source_project_id"]
-    out["targetProjectId"] = value["target_project_id"]
-    if "started_at" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["startedAt"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "updated_at" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["updatedAt"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetOwnershipTransfer:
     out: AssetOwnershipTransfer = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -30,30 +30,6 @@ class EvaluationFormValidationFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormValidationFinding) -> dict:
-    out: dict = {}
-    out["IssueCode"] = value["issue_code"]
-    if "items" in value:
-        import capo_connect.types.evaluation_form_validation_finding_item_list
-
-        out["Items"] = (
-            capo_connect.types.evaluation_form_validation_finding_item_list.serialize_json(
-                value["items"]
-            )
-        )
-    out["Description"] = value["description"]
-    if "suggestion" in value:
-        out["Suggestion"] = value["suggestion"]
-    import capo_connect.types.evaluation_form_validation_finding_severity
-
-    out["Severity"] = (
-        capo_connect.types.evaluation_form_validation_finding_severity.serialize_json(
-            value["severity"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationFormValidationFinding:
     out: EvaluationFormValidationFinding = {}  # type: ignore[typeddict-item]
     if data.get("IssueCode") is not None:

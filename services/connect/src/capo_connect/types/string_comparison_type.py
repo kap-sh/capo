@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#StringComparisonType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 StringComparisonType: TypeAlias = Literal[
     "STARTS_WITH",
@@ -12,7 +12,3 @@ StringComparisonType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: StringComparisonType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> StringComparisonType:
-    return cast(StringComparisonType, data)

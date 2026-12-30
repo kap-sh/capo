@@ -19,21 +19,6 @@ class ListFraudstersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFraudstersResponse) -> dict:
-    out: dict = {}
-    if "fraudster_summaries" in value:
-        import capo_voice_id.types.fraudster_summaries
-
-        out["FraudsterSummaries"] = (
-            capo_voice_id.types.fraudster_summaries.serialize_aws_json_1_0(
-                value["fraudster_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListFraudstersResponse:
     out: ListFraudstersResponse = {}  # type: ignore[typeddict-item]
     if data.get("FraudsterSummaries") is not None:

@@ -35,24 +35,3 @@ def serialize_json(value: CredentialPair) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CredentialPair:
-    out: CredentialPair = {}  # type: ignore[typeddict-item]
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    if data.get("AlternateDataSourceParameters") is not None:
-        import capo_quicksight.types.data_source_parameters_list
-
-        out["alternate_data_source_parameters"] = (
-            capo_quicksight.types.data_source_parameters_list.deserialize_json(
-                data["AlternateDataSourceParameters"]
-            )
-        )
-    return out

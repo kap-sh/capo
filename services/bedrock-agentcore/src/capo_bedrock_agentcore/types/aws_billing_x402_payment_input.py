@@ -37,27 +37,6 @@ def serialize_json(value: AwsBillingX402PaymentInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsBillingX402PaymentInput:
-    out: AwsBillingX402PaymentInput = {}  # type: ignore[typeddict-item]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    if data.get("payload") is not None:
-        out["payload"] = data["payload"]
-    else:
-        out["payload"] = None
-    if data.get("options") is not None:
-        import capo_bedrock_agentcore.types.aws_billing_payment_options
-
-        out["options"] = (
-            capo_bedrock_agentcore.types.aws_billing_payment_options.deserialize_json(
-                data["options"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AwsBillingX402PaymentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:

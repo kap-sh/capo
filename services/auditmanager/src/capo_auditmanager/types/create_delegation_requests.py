@@ -20,16 +20,3 @@ def serialize_json(value: CreateDelegationRequests) -> list:
             capo_auditmanager.types.create_delegation_request.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> CreateDelegationRequests:
-    import capo_auditmanager.types.create_delegation_request
-
-    out: CreateDelegationRequests = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_auditmanager.types.create_delegation_request.deserialize_json(item)
-        )
-    return out

@@ -3,7 +3,7 @@
 import zapros
 from typing_extensions import TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 from capo_s3.errors import ServiceError
 
 
@@ -12,10 +12,6 @@ class NotFound_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: NotFound_, parent: Element, tag: str) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> NotFound_:
     out: NotFound_ = {}  # type: ignore[typeddict-item]
     return out

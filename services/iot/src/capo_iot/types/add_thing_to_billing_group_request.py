@@ -36,16 +36,3 @@ def serialize_json(value: AddThingToBillingGroupRequest) -> dict:
     if "thing_arn" in value:
         out["thingArn"] = value["thing_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AddThingToBillingGroupRequest:
-    out: AddThingToBillingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("billingGroupName") is not None:
-        out["billing_group_name"] = data["billingGroupName"]
-    if data.get("billingGroupArn") is not None:
-        out["billing_group_arn"] = data["billingGroupArn"]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    if data.get("thingArn") is not None:
-        out["thing_arn"] = data["thingArn"]
-    return out

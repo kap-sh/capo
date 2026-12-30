@@ -39,28 +39,3 @@ def serialize_aws_json_1_1(value: SetIdentityPoolRolesInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetIdentityPoolRolesInput:
-    out: SetIdentityPoolRolesInput = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    if data.get("Roles") is not None:
-        import capo_cognito_identity.types.roles_map
-
-        out["roles"] = capo_cognito_identity.types.roles_map.deserialize_aws_json_1_1(
-            data["Roles"]
-        )
-    else:
-        out["roles"] = {}
-    if data.get("RoleMappings") is not None:
-        import capo_cognito_identity.types.role_mapping_map
-
-        out["role_mappings"] = (
-            capo_cognito_identity.types.role_mapping_map.deserialize_aws_json_1_1(
-                data["RoleMappings"]
-            )
-        )
-    return out

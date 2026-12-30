@@ -20,18 +20,6 @@ class CreatePlaceIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePlaceIndexResponse) -> dict:
-    out: dict = {}
-    out["IndexName"] = value["index_name"]
-    out["IndexArn"] = value["index_arn"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePlaceIndexResponse:
     out: CreatePlaceIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:

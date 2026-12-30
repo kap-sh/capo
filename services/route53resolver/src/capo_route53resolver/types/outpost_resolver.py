@@ -59,39 +59,6 @@ class OutpostResolver(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutpostResolver) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_time" in value:
-        out["CreationTime"] = value["creation_time"]
-    if "modification_time" in value:
-        out["ModificationTime"] = value["modification_time"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "instance_count" in value:
-        out["InstanceCount"] = value["instance_count"]
-    if "preferred_instance_type" in value:
-        out["PreferredInstanceType"] = value["preferred_instance_type"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_route53resolver.types.outpost_resolver_status
-
-        out["Status"] = (
-            capo_route53resolver.types.outpost_resolver_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "outpost_arn" in value:
-        out["OutpostArn"] = value["outpost_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OutpostResolver:
     out: OutpostResolver = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

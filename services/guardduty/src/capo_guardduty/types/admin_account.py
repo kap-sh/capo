@@ -17,19 +17,6 @@ class AdminAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminAccount) -> dict:
-    out: dict = {}
-    if "admin_account_id" in value:
-        out["adminAccountId"] = value["admin_account_id"]
-    if "admin_status" in value:
-        import capo_guardduty.types.admin_status
-
-        out["adminStatus"] = capo_guardduty.types.admin_status.serialize_json(
-            value["admin_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AdminAccount:
     out: AdminAccount = {}  # type: ignore[typeddict-item]
     if data.get("adminAccountId") is not None:

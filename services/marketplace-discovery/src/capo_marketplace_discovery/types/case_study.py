@@ -48,38 +48,6 @@ class CaseStudy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseStudy) -> dict:
-    out: dict = {}
-    out["caseStudyId"] = value["case_study_id"]
-    out["caseStudyName"] = value["case_study_name"]
-    out["shortDescription"] = value["short_description"]
-    if "engagement_dates" in value:
-        import capo_marketplace_discovery.types.engagement_dates
-
-        out["engagementDates"] = (
-            capo_marketplace_discovery.types.engagement_dates.serialize_json(
-                value["engagement_dates"]
-            )
-        )
-    if "challenge" in value:
-        out["challenge"] = value["challenge"]
-    if "resolution" in value:
-        out["resolution"] = value["resolution"]
-    if "implementation_approach" in value:
-        out["implementationApproach"] = value["implementation_approach"]
-    if "outcome" in value:
-        out["outcome"] = value["outcome"]
-    if "resources" in value:
-        import capo_marketplace_discovery.types.case_study_resource_list
-
-        out["resources"] = (
-            capo_marketplace_discovery.types.case_study_resource_list.serialize_json(
-                value["resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CaseStudy:
     out: CaseStudy = {}  # type: ignore[typeddict-item]
     if data.get("caseStudyId") is not None:

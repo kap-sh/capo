@@ -83,45 +83,6 @@ def serialize_aws_json_1_0(value: UpdateEnvironmentInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateEnvironmentInput:
-    out: UpdateEnvironmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("spec") is not None:
-        out["spec"] = data["spec"]
-    if data.get("templateMajorVersion") is not None:
-        out["template_major_version"] = data["templateMajorVersion"]
-    if data.get("templateMinorVersion") is not None:
-        out["template_minor_version"] = data["templateMinorVersion"]
-    if data.get("protonServiceRoleArn") is not None:
-        out["proton_service_role_arn"] = data["protonServiceRoleArn"]
-    if data.get("deploymentType") is not None:
-        out["deployment_type"] = data["deploymentType"]
-    else:
-        out["deployment_type"] = ""
-    if data.get("environmentAccountConnectionId") is not None:
-        out["environment_account_connection_id"] = data[
-            "environmentAccountConnectionId"
-        ]
-    if data.get("provisioningRepository") is not None:
-        import capo_proton.types.repository_branch_input
-
-        out["provisioning_repository"] = (
-            capo_proton.types.repository_branch_input.deserialize_aws_json_1_0(
-                data["provisioningRepository"]
-            )
-        )
-    if data.get("componentRoleArn") is not None:
-        out["component_role_arn"] = data["componentRoleArn"]
-    if data.get("codebuildRoleArn") is not None:
-        out["codebuild_role_arn"] = data["codebuildRoleArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateEnvironmentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

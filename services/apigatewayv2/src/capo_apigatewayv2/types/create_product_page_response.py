@@ -31,29 +31,6 @@ class CreateProductPageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProductPageResponse) -> dict:
-    out: dict = {}
-    if "display_content" in value:
-        import capo_apigatewayv2.types.display_content
-
-        out["displayContent"] = capo_apigatewayv2.types.display_content.serialize_json(
-            value["display_content"]
-        )
-    if "last_modified" in value:
-        import capo_apigatewayv2.types.__timestamp_iso8601
-
-        out["lastModified"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.serialize_json(
-                value["last_modified"]
-            )
-        )
-    if "product_page_arn" in value:
-        out["productPageArn"] = value["product_page_arn"]
-    if "product_page_id" in value:
-        out["productPageId"] = value["product_page_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProductPageResponse:
     out: CreateProductPageResponse = {}  # type: ignore[typeddict-item]
     if data.get("displayContent") is not None:

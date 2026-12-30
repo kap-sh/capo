@@ -41,59 +41,6 @@ class GetBackupPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackupPlanOutput) -> dict:
-    out: dict = {}
-    if "backup_plan" in value:
-        import capo_backup.types.backup_plan
-
-        out["BackupPlan"] = capo_backup.types.backup_plan.serialize_json(
-            value["backup_plan"]
-        )
-    if "backup_plan_id" in value:
-        out["BackupPlanId"] = value["backup_plan_id"]
-    if "backup_plan_arn" in value:
-        out["BackupPlanArn"] = value["backup_plan_arn"]
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "deletion_date" in value:
-        import capo_backup.types.timestamp
-
-        out["DeletionDate"] = capo_backup.types.timestamp.serialize_json(
-            value["deletion_date"]
-        )
-    if "last_execution_date" in value:
-        import capo_backup.types.timestamp
-
-        out["LastExecutionDate"] = capo_backup.types.timestamp.serialize_json(
-            value["last_execution_date"]
-        )
-    if "advanced_backup_settings" in value:
-        import capo_backup.types.advanced_backup_settings
-
-        out["AdvancedBackupSettings"] = (
-            capo_backup.types.advanced_backup_settings.serialize_json(
-                value["advanced_backup_settings"]
-            )
-        )
-    if "scheduled_runs_preview" in value:
-        import capo_backup.types.scheduled_runs_preview
-
-        out["ScheduledRunsPreview"] = (
-            capo_backup.types.scheduled_runs_preview.serialize_json(
-                value["scheduled_runs_preview"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetBackupPlanOutput:
     out: GetBackupPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlan") is not None:

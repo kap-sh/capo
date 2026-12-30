@@ -19,20 +19,6 @@ class MoveAddressToVpcResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MoveAddressToVpcResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "allocation_id" in value:
-        pairs.append((f"{key_prefix}AllocationId", str(value["allocation_id"])))
-    if "status" in value:
-        import capo_ec2.types.status
-
-        capo_ec2.types.status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> MoveAddressToVpcResult:
     out: MoveAddressToVpcResult = {}  # type: ignore[typeddict-item]
     child_allocation_id = el.find("allocationId")

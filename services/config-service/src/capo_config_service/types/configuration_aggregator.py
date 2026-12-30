@@ -46,53 +46,6 @@ class ConfigurationAggregator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationAggregator) -> dict:
-    out: dict = {}
-    if "configuration_aggregator_name" in value:
-        out["ConfigurationAggregatorName"] = value["configuration_aggregator_name"]
-    if "configuration_aggregator_arn" in value:
-        out["ConfigurationAggregatorArn"] = value["configuration_aggregator_arn"]
-    if "account_aggregation_sources" in value:
-        import capo_config_service.types.account_aggregation_source_list
-
-        out["AccountAggregationSources"] = (
-            capo_config_service.types.account_aggregation_source_list.serialize_aws_json_1_1(
-                value["account_aggregation_sources"]
-            )
-        )
-    if "organization_aggregation_source" in value:
-        import capo_config_service.types.organization_aggregation_source
-
-        out["OrganizationAggregationSource"] = (
-            capo_config_service.types.organization_aggregation_source.serialize_aws_json_1_1(
-                value["organization_aggregation_source"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_config_service.types.date
-
-        out["CreationTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_config_service.types.date
-
-        out["LastUpdatedTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "aggregator_filters" in value:
-        import capo_config_service.types.aggregator_filters
-
-        out["AggregatorFilters"] = (
-            capo_config_service.types.aggregator_filters.serialize_aws_json_1_1(
-                value["aggregator_filters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfigurationAggregator:
     out: ConfigurationAggregator = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationAggregatorName") is not None:

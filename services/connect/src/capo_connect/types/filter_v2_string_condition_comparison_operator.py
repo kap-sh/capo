@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#FilterV2StringConditionComparisonOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FilterV2StringConditionComparisonOperator: TypeAlias = Literal["NOT_EXISTS",]
 
@@ -8,7 +8,3 @@ FilterV2StringConditionComparisonOperator: TypeAlias = Literal["NOT_EXISTS",]
 # --- restJson1 ser/de ---
 def serialize_json(value: FilterV2StringConditionComparisonOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FilterV2StringConditionComparisonOperator:
-    return cast(FilterV2StringConditionComparisonOperator, data)

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_timestream_query.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_timestream_query.types.amazon_resource_name
     import capo_timestream_query.types.client_token
@@ -95,79 +93,6 @@ def serialize_aws_json_1_0(value: CreateScheduledQueryRequest) -> dict:
             value["error_report_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateScheduledQueryRequest:
-    out: CreateScheduledQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("QueryString") is not None:
-        out["query_string"] = data["QueryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("ScheduleConfiguration") is not None:
-        import capo_timestream_query.types.schedule_configuration
-
-        out["schedule_configuration"] = (
-            capo_timestream_query.types.schedule_configuration.deserialize_aws_json_1_0(
-                data["ScheduleConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateScheduledQueryRequest.schedule_configuration required"
-        )
-    if data.get("NotificationConfiguration") is not None:
-        import capo_timestream_query.types.notification_configuration
-
-        out["notification_configuration"] = (
-            capo_timestream_query.types.notification_configuration.deserialize_aws_json_1_0(
-                data["NotificationConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateScheduledQueryRequest.notification_configuration required"
-        )
-    if data.get("TargetConfiguration") is not None:
-        import capo_timestream_query.types.target_configuration
-
-        out["target_configuration"] = (
-            capo_timestream_query.types.target_configuration.deserialize_aws_json_1_0(
-                data["TargetConfiguration"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ScheduledQueryExecutionRoleArn") is not None:
-        out["scheduled_query_execution_role_arn"] = data[
-            "ScheduledQueryExecutionRoleArn"
-        ]
-    else:
-        out["scheduled_query_execution_role_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_timestream_query.types.tag_list
-
-        out["tags"] = capo_timestream_query.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("ErrorReportConfiguration") is not None:
-        import capo_timestream_query.types.error_report_configuration
-
-        out["error_report_configuration"] = (
-            capo_timestream_query.types.error_report_configuration.deserialize_aws_json_1_0(
-                data["ErrorReportConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateScheduledQueryRequest.error_report_configuration required"
-        )
     return out
 
 

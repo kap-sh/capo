@@ -14,12 +14,6 @@ class LinkTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkTarget) -> dict:
-    out: dict = {}
-    out["linkId"] = value["link_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> LinkTarget:
     out: LinkTarget = {}  # type: ignore[typeddict-item]
     if data.get("linkId") is not None:

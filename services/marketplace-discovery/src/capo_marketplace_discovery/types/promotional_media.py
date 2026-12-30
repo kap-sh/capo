@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_discovery.errors import DeserializationError, SerializationError
+from capo_marketplace_discovery.errors import DeserializationError
 from capo_marketplace_discovery.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ PromotionalMedia: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromotionalMedia) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PromotionalMedia: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "embeddedImage" in value:
-        import capo_marketplace_discovery.types.promotional_embedded_image
-
-        return {
-            "embeddedImage": capo_marketplace_discovery.types.promotional_embedded_image.serialize_json(
-                value["embeddedImage"]
-            )
-        }
-    elif "embeddedVideo" in value:
-        import capo_marketplace_discovery.types.promotional_embedded_video
-
-        return {
-            "embeddedVideo": capo_marketplace_discovery.types.promotional_embedded_video.serialize_json(
-                value["embeddedVideo"]
-            )
-        }
-    else:
-        raise SerializationError("PromotionalMedia: no variant present")
-
-
 def deserialize_json(data: dict) -> PromotionalMedia:
     if data.get("embeddedImage") is not None:
         import capo_marketplace_discovery.types.promotional_embedded_image

@@ -9,15 +9,6 @@ ReadSetList: TypeAlias = list["capo_omics.types.read_set_list_item.ReadSetListIt
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadSetList) -> list:
-    import capo_omics.types.read_set_list_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_omics.types.read_set_list_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ReadSetList:
     import capo_omics.types.read_set_list_item
 

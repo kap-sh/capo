@@ -20,27 +20,6 @@ class UpdateLanguageModelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLanguageModelResponse) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_status" in value:
-        import capo_transcribe.types.model_status
-
-        out["ModelStatus"] = capo_transcribe.types.model_status.serialize_aws_json_1_1(
-            value["model_status"]
-        )
-    if "last_modified_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastModifiedTime"] = (
-            capo_transcribe.types.date_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateLanguageModelResponse:
     out: UpdateLanguageModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
@@ -65,25 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateLanguageModelResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLanguageModelResponse) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_status" in value:
-        import capo_transcribe.types.model_status
-
-        out["ModelStatus"] = capo_transcribe.types.model_status.serialize_cbor(
-            value["model_status"]
-        )
-    if "last_modified_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastModifiedTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateLanguageModelResponse:
     out: UpdateLanguageModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

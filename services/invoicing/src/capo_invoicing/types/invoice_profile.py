@@ -37,29 +37,6 @@ class InvoiceProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvoiceProfile) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "receiver_name" in value:
-        out["ReceiverName"] = value["receiver_name"]
-    if "receiver_address" in value:
-        import capo_invoicing.types.receiver_address
-
-        out["ReceiverAddress"] = (
-            capo_invoicing.types.receiver_address.serialize_aws_json_1_0(
-                value["receiver_address"]
-            )
-        )
-    if "receiver_email" in value:
-        out["ReceiverEmail"] = value["receiver_email"]
-    if "issuer" in value:
-        out["Issuer"] = value["issuer"]
-    if "tax_registration_number" in value:
-        out["TaxRegistrationNumber"] = value["tax_registration_number"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvoiceProfile:
     out: InvoiceProfile = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

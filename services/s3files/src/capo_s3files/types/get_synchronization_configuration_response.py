@@ -21,25 +21,6 @@ class GetSynchronizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSynchronizationConfigurationResponse) -> dict:
-    out: dict = {}
-    if "latest_version_number" in value:
-        out["latestVersionNumber"] = value["latest_version_number"]
-    import capo_s3files.types.import_data_rule_list
-
-    out["importDataRules"] = capo_s3files.types.import_data_rule_list.serialize_json(
-        value["import_data_rules"]
-    )
-    import capo_s3files.types.expiration_data_rule_list
-
-    out["expirationDataRules"] = (
-        capo_s3files.types.expiration_data_rule_list.serialize_json(
-            value["expiration_data_rules"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSynchronizationConfigurationResponse:
     out: GetSynchronizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("latestVersionNumber") is not None:

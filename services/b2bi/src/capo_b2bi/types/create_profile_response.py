@@ -38,31 +38,6 @@ class CreateProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateProfileResponse) -> dict:
-    out: dict = {}
-    out["profileId"] = value["profile_id"]
-    out["profileArn"] = value["profile_arn"]
-    out["name"] = value["name"]
-    out["businessName"] = value["business_name"]
-    out["phone"] = value["phone"]
-    if "email" in value:
-        out["email"] = value["email"]
-    if "logging" in value:
-        import capo_b2bi.types.logging
-
-        out["logging"] = capo_b2bi.types.logging.serialize_aws_json_1_0(
-            value["logging"]
-        )
-    if "log_group_name" in value:
-        out["logGroupName"] = value["log_group_name"]
-    import capo_b2bi.types.created_date
-
-    out["createdAt"] = capo_b2bi.types.created_date.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateProfileResponse:
     out: CreateProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:

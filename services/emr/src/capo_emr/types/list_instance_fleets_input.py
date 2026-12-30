@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: ListInstanceFleetsInput) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListInstanceFleetsInput:
-    out: ListInstanceFleetsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

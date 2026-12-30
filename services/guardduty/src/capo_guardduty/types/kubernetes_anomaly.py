@@ -25,19 +25,6 @@ class KubernetesAnomaly(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesAnomaly) -> dict:
-    out: dict = {}
-    if "unusual_behavior" in value:
-        out["unusualBehavior"] = value["unusual_behavior"]
-    if "baseline_context" in value:
-        out["baselineContext"] = value["baseline_context"]
-    if "anomaly_score" in value:
-        out["anomalyScore"] = value["anomaly_score"]
-    if "training_period" in value:
-        out["trainingPeriod"] = value["training_period"]
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesAnomaly:
     out: KubernetesAnomaly = {}  # type: ignore[typeddict-item]
     if data.get("unusualBehavior") is not None:

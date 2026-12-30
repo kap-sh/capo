@@ -17,12 +17,3 @@ class DescribeGatewayRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeGatewayRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeGatewayRequest:
-    out: DescribeGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayArn") is not None:
-        out["gateway_arn"] = data["GatewayArn"]
-    else:
-        out["gateway_arn"] = ""
-    return out

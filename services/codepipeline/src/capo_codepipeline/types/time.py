@@ -16,14 +16,6 @@ def serialize_aws_json_1_1(value: Time) -> float:
     return value.timestamp()
 
 
-def deserialize_aws_json_1_1(data: float) -> Time:
-    return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: Time) -> Time:
     return value
-
-
-def deserialize_cbor(data: Time) -> Time:
-    return data

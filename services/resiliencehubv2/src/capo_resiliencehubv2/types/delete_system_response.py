@@ -13,12 +13,6 @@ class DeleteSystemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSystemResponse) -> dict:
-    out: dict = {}
-    out["systemArn"] = value["system_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteSystemResponse:
     out: DeleteSystemResponse = {}  # type: ignore[typeddict-item]
     if data.get("systemArn") is not None:

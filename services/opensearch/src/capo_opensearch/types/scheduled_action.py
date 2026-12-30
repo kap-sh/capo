@@ -36,39 +36,6 @@ class ScheduledAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduledAction) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_opensearch.types.action_type
-
-    out["Type"] = capo_opensearch.types.action_type.serialize_json(value["type"])
-    import capo_opensearch.types.action_severity
-
-    out["Severity"] = capo_opensearch.types.action_severity.serialize_json(
-        value["severity"]
-    )
-    out["ScheduledTime"] = value["scheduled_time"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "scheduled_by" in value:
-        import capo_opensearch.types.scheduled_by
-
-        out["ScheduledBy"] = capo_opensearch.types.scheduled_by.serialize_json(
-            value["scheduled_by"]
-        )
-    if "status" in value:
-        import capo_opensearch.types.action_status
-
-        out["Status"] = capo_opensearch.types.action_status.serialize_json(
-            value["status"]
-        )
-    if "mandatory" in value:
-        out["Mandatory"] = value["mandatory"]
-    if "cancellable" in value:
-        out["Cancellable"] = value["cancellable"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduledAction:
     out: ScheduledAction = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

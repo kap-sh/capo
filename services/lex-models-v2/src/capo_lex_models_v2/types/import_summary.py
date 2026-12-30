@@ -38,49 +38,6 @@ class ImportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportSummary) -> dict:
-    out: dict = {}
-    if "import_id" in value:
-        out["importId"] = value["import_id"]
-    if "imported_resource_id" in value:
-        out["importedResourceId"] = value["imported_resource_id"]
-    if "imported_resource_name" in value:
-        out["importedResourceName"] = value["imported_resource_name"]
-    if "import_status" in value:
-        import capo_lex_models_v2.types.import_status
-
-        out["importStatus"] = capo_lex_models_v2.types.import_status.serialize_json(
-            value["import_status"]
-        )
-    if "merge_strategy" in value:
-        import capo_lex_models_v2.types.merge_strategy
-
-        out["mergeStrategy"] = capo_lex_models_v2.types.merge_strategy.serialize_json(
-            value["merge_strategy"]
-        )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    if "imported_resource_type" in value:
-        import capo_lex_models_v2.types.import_resource_type
-
-        out["importedResourceType"] = (
-            capo_lex_models_v2.types.import_resource_type.serialize_json(
-                value["imported_resource_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportSummary:
     out: ImportSummary = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:

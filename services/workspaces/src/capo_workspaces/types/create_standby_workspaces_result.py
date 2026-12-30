@@ -21,27 +21,6 @@ class CreateStandbyWorkspacesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStandbyWorkspacesResult) -> dict:
-    out: dict = {}
-    if "failed_standby_requests" in value:
-        import capo_workspaces.types.failed_create_standby_workspaces_request_list
-
-        out["FailedStandbyRequests"] = (
-            capo_workspaces.types.failed_create_standby_workspaces_request_list.serialize_aws_json_1_1(
-                value["failed_standby_requests"]
-            )
-        )
-    if "pending_standby_requests" in value:
-        import capo_workspaces.types.pending_create_standby_workspaces_request_list
-
-        out["PendingStandbyRequests"] = (
-            capo_workspaces.types.pending_create_standby_workspaces_request_list.serialize_aws_json_1_1(
-                value["pending_standby_requests"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateStandbyWorkspacesResult:
     out: CreateStandbyWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedStandbyRequests") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateStandbyWorkspacesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateStandbyWorkspacesResult) -> dict:
-    out: dict = {}
-    if "failed_standby_requests" in value:
-        import capo_workspaces.types.failed_create_standby_workspaces_request_list
-
-        out["FailedStandbyRequests"] = (
-            capo_workspaces.types.failed_create_standby_workspaces_request_list.serialize_cbor(
-                value["failed_standby_requests"]
-            )
-        )
-    if "pending_standby_requests" in value:
-        import capo_workspaces.types.pending_create_standby_workspaces_request_list
-
-        out["PendingStandbyRequests"] = (
-            capo_workspaces.types.pending_create_standby_workspaces_request_list.serialize_cbor(
-                value["pending_standby_requests"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateStandbyWorkspacesResult:
     out: CreateStandbyWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedStandbyRequests") is not None:

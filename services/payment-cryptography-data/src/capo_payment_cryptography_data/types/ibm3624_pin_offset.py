@@ -34,27 +34,6 @@ def serialize_json(value: Ibm3624PinOffset) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Ibm3624PinOffset:
-    out: Ibm3624PinOffset = {}  # type: ignore[typeddict-item]
-    if data.get("EncryptedPinBlock") is not None:
-        out["encrypted_pin_block"] = data["EncryptedPinBlock"]
-    else:
-        out["encrypted_pin_block"] = ""
-    if data.get("DecimalizationTable") is not None:
-        out["decimalization_table"] = data["DecimalizationTable"]
-    else:
-        out["decimalization_table"] = ""
-    if data.get("PinValidationDataPadCharacter") is not None:
-        out["pin_validation_data_pad_character"] = data["PinValidationDataPadCharacter"]
-    else:
-        out["pin_validation_data_pad_character"] = ""
-    if data.get("PinValidationData") is not None:
-        out["pin_validation_data"] = data["PinValidationData"]
-    else:
-        out["pin_validation_data"] = ""
-    return out
-
-
 def redact_sensitive(value: Ibm3624PinOffset) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encrypted_pin_block" in value:

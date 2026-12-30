@@ -13,14 +13,6 @@ class TextValidation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TextValidation) -> dict:
-    out: dict = {}
-    out["MinLength"] = value["min_length"]
-    out["MaxLength"] = value["max_length"]
-    out["Pattern"] = value["pattern"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TextValidation:
     out: TextValidation = {}  # type: ignore[typeddict-item]
     if data.get("MinLength") is not None:

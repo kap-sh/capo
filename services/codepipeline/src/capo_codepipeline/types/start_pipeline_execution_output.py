@@ -16,13 +16,6 @@ class StartPipelineExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartPipelineExecutionOutput) -> dict:
-    out: dict = {}
-    if "pipeline_execution_id" in value:
-        out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartPipelineExecutionOutput:
     out: StartPipelineExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartPipelineExecutionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartPipelineExecutionOutput) -> dict:
-    out: dict = {}
-    if "pipeline_execution_id" in value:
-        out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartPipelineExecutionOutput:
     out: StartPipelineExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:

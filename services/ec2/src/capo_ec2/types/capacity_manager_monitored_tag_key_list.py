@@ -13,19 +13,6 @@ CapacityManagerMonitoredTagKeyList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityManagerMonitoredTagKeyList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.capacity_manager_monitored_tag_key
-
-        capo_ec2.types.capacity_manager_monitored_tag_key.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityManagerMonitoredTagKeyList:
     import capo_ec2.types.capacity_manager_monitored_tag_key
 

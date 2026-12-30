@@ -35,24 +35,3 @@ def serialize_json(value: UpdateSignalingChannelInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSignalingChannelInput:
-    out: UpdateSignalingChannelInput = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelARN") is not None:
-        out["channel_arn"] = data["ChannelARN"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("CurrentVersion") is not None:
-        out["current_version"] = data["CurrentVersion"]
-    else:
-        out["current_version"] = ""
-    if data.get("SingleMasterConfiguration") is not None:
-        import capo_kinesis_video.types.single_master_configuration
-
-        out["single_master_configuration"] = (
-            capo_kinesis_video.types.single_master_configuration.deserialize_json(
-                data["SingleMasterConfiguration"]
-            )
-        )
-    return out

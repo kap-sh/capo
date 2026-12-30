@@ -19,23 +19,6 @@ class DescribeEffectivePatchesForPatchBaselineResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeEffectivePatchesForPatchBaselineResult,
-) -> dict:
-    out: dict = {}
-    if "effective_patches" in value:
-        import capo_ssm.types.effective_patch_list
-
-        out["EffectivePatches"] = (
-            capo_ssm.types.effective_patch_list.serialize_aws_json_1_1(
-                value["effective_patches"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeEffectivePatchesForPatchBaselineResult:

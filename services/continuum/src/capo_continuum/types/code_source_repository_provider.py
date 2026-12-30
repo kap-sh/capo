@@ -11,9 +11,5 @@ CodeSourceRepositoryProvider: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSourceRepositoryProvider) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CodeSourceRepositoryProvider:
     return cast(CodeSourceRepositoryProvider, data)

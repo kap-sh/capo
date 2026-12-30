@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: GetDetectorVersionRequest) -> dict:
     out["detectorId"] = value["detector_id"]
     out["detectorVersionId"] = value["detector_version_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDetectorVersionRequest:
-    out: GetDetectorVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("detectorId") is not None:
-        out["detector_id"] = data["detectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("detectorVersionId") is not None:
-        out["detector_version_id"] = data["detectorVersionId"]
-    else:
-        out["detector_version_id"] = ""
-    return out

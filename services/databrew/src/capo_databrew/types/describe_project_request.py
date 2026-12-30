@@ -17,12 +17,3 @@ class DescribeProjectRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeProjectRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeProjectRequest:
-    out: DescribeProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

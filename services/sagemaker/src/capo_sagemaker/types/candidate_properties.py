@@ -21,27 +21,6 @@ class CandidateProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CandidateProperties) -> dict:
-    out: dict = {}
-    if "candidate_artifact_locations" in value:
-        import capo_sagemaker.types.candidate_artifact_locations
-
-        out["CandidateArtifactLocations"] = (
-            capo_sagemaker.types.candidate_artifact_locations.serialize_aws_json_1_1(
-                value["candidate_artifact_locations"]
-            )
-        )
-    if "candidate_metrics" in value:
-        import capo_sagemaker.types.metric_data_list
-
-        out["CandidateMetrics"] = (
-            capo_sagemaker.types.metric_data_list.serialize_aws_json_1_1(
-                value["candidate_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CandidateProperties:
     out: CandidateProperties = {}  # type: ignore[typeddict-item]
     if data.get("CandidateArtifactLocations") is not None:

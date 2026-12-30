@@ -19,16 +19,3 @@ class DeleteEventTriggerRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteEventTriggerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEventTriggerRequest:
-    out: DeleteEventTriggerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("EventTriggerName") is not None:
-        out["event_trigger_name"] = data["EventTriggerName"]
-    else:
-        out["event_trigger_name"] = ""
-    return out

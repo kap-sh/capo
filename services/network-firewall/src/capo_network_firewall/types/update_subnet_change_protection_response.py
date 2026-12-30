@@ -23,18 +23,6 @@ class UpdateSubnetChangeProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSubnetChangeProtectionResponse) -> dict:
-    out: dict = {}
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    out["SubnetChangeProtection"] = value.get("subnet_change_protection", False)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateSubnetChangeProtectionResponse:
     out: UpdateSubnetChangeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
@@ -51,18 +39,6 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateSubnetChangeProtectionResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSubnetChangeProtectionResponse) -> dict:
-    out: dict = {}
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    out["SubnetChangeProtection"] = value.get("subnet_change_protection", False)
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateSubnetChangeProtectionResponse:
     out: UpdateSubnetChangeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:

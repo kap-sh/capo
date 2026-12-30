@@ -22,28 +22,6 @@ class ScopeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeConfiguration) -> dict:
-    out: dict = {}
-    import capo_inspector2.types.scope_type
-
-    out["scopeType"] = capo_inspector2.types.scope_type.serialize_json(
-        value["scope_type"]
-    )
-    if "scope_values" in value:
-        import capo_inspector2.types.scope_value_list
-
-        out["scopeValues"] = capo_inspector2.types.scope_value_list.serialize_json(
-            value["scope_values"]
-        )
-    if "state" in value:
-        import capo_inspector2.types.scope_state
-
-        out["state"] = capo_inspector2.types.scope_state.serialize_json(value["state"])
-    if "state_reason" in value:
-        out["stateReason"] = value["state_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScopeConfiguration:
     out: ScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scopeType") is not None:

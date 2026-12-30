@@ -34,20 +34,3 @@ def serialize_json(
             )
         )
     return out
-
-
-def deserialize_json(
-    data: dict,
-) -> RegisteredUserQuickSightConsoleEmbeddingConfiguration:
-    out: RegisteredUserQuickSightConsoleEmbeddingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("InitialPath") is not None:
-        out["initial_path"] = data["InitialPath"]
-    if data.get("FeatureConfigurations") is not None:
-        import capo_quicksight.types.registered_user_console_feature_configurations
-
-        out["feature_configurations"] = (
-            capo_quicksight.types.registered_user_console_feature_configurations.deserialize_json(
-                data["FeatureConfigurations"]
-            )
-        )
-    return out

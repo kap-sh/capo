@@ -29,18 +29,6 @@ class ApplicationAggregatedStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationAggregatedStatus) -> dict:
-    out: dict = {}
-    if "last_update_date_time" in value:
-        out["lastUpdateDateTime"] = value["last_update_date_time"]
-    if "health_status" in value:
-        out["healthStatus"] = value["health_status"]
-    if "progress_status" in value:
-        out["progressStatus"] = value["progress_status"]
-    out["totalSourceServers"] = value.get("total_source_servers", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationAggregatedStatus:
     out: ApplicationAggregatedStatus = {}  # type: ignore[typeddict-item]
     if data.get("lastUpdateDateTime") is not None:

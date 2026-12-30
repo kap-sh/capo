@@ -38,23 +38,6 @@ def serialize_json(value: InputConfigInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputConfigInput:
-    out: InputConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("PreviousEarthObservationJobArn") is not None:
-        out["previous_earth_observation_job_arn"] = data[
-            "PreviousEarthObservationJobArn"
-        ]
-    if data.get("RasterDataCollectionQuery") is not None:
-        import capo_sagemaker_geospatial.types.raster_data_collection_query_input
-
-        out["raster_data_collection_query"] = (
-            capo_sagemaker_geospatial.types.raster_data_collection_query_input.deserialize_json(
-                data["RasterDataCollectionQuery"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: InputConfigInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "raster_data_collection_query" in value:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ecr.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ecr.types.image_identifier
     import capo_ecr.types.registry_id
@@ -41,37 +39,4 @@ def serialize_aws_json_1_1(value: UpdateImageStorageClassRequest) -> dict:
             value["target_storage_class"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateImageStorageClassRequest:
-    out: UpdateImageStorageClassRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("imageId") is not None:
-        import capo_ecr.types.image_identifier
-
-        out["image_id"] = capo_ecr.types.image_identifier.deserialize_aws_json_1_1(
-            data["imageId"]
-        )
-    else:
-        raise DeserializationError("UpdateImageStorageClassRequest.image_id required")
-    if data.get("targetStorageClass") is not None:
-        import capo_ecr.types.target_storage_class
-
-        out["target_storage_class"] = (
-            capo_ecr.types.target_storage_class.deserialize_aws_json_1_1(
-                data["targetStorageClass"]
-            )
-        )
-    else:
-        import typing
-
-        out["target_storage_class"] = typing.cast(
-            "capo_ecr.types.target_storage_class.TargetStorageClass", ""
-        )
     return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
 
@@ -26,15 +24,3 @@ def serialize_query(
             str(value["open_id_connect_provider_arn"]),
         )
     )
-
-
-def deserialize_query(el: Element) -> GetOpenIDConnectProviderRequest:
-    out: GetOpenIDConnectProviderRequest = {}  # type: ignore[typeddict-item]
-    child_open_id_connect_provider_arn = el.find("OpenIDConnectProviderArn")
-    if child_open_id_connect_provider_arn is not None:
-        out["open_id_connect_provider_arn"] = str(
-            child_open_id_connect_provider_arn.text or ""
-        )
-    else:
-        out["open_id_connect_provider_arn"] = ""
-    return out

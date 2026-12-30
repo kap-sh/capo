@@ -48,55 +48,6 @@ class PodIdentityAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PodIdentityAssociation) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "service_account" in value:
-        out["serviceAccount"] = value["service_account"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "association_arn" in value:
-        out["associationArn"] = value["association_arn"]
-    if "association_id" in value:
-        out["associationId"] = value["association_id"]
-    if "tags" in value:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
-    if "created_at" in value:
-        import capo_eks.types.timestamp
-
-        out["createdAt"] = capo_eks.types.timestamp.serialize_json(value["created_at"])
-    if "modified_at" in value:
-        import capo_eks.types.timestamp
-
-        out["modifiedAt"] = capo_eks.types.timestamp.serialize_json(
-            value["modified_at"]
-        )
-    if "owner_arn" in value:
-        out["ownerArn"] = value["owner_arn"]
-    if "disable_session_tags" in value:
-        out["disableSessionTags"] = value["disable_session_tags"]
-    if "target_role_arn" in value:
-        out["targetRoleArn"] = value["target_role_arn"]
-    if "external_id" in value:
-        out["externalId"] = value["external_id"]
-    if "policy" in value:
-        out["policy"] = value["policy"]
-    if "workload_identity_config" in value:
-        import capo_eks.types.workload_identity_config_response
-
-        out["workloadIdentityConfig"] = (
-            capo_eks.types.workload_identity_config_response.serialize_json(
-                value["workload_identity_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PodIdentityAssociation:
     out: PodIdentityAssociation = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:

@@ -28,31 +28,6 @@ class DomainSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_codeartifact.types.domain_status
-
-        out["status"] = capo_codeartifact.types.domain_status.serialize_json(
-            value["status"]
-        )
-    if "created_time" in value:
-        import capo_codeartifact.types.timestamp
-
-        out["createdTime"] = capo_codeartifact.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "encryption_key" in value:
-        out["encryptionKey"] = value["encryption_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -22,23 +22,6 @@ class UpdateManagedRuleSetVersionExpiryDateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: UpdateManagedRuleSetVersionExpiryDateResponse,
-) -> dict:
-    out: dict = {}
-    if "expiring_version" in value:
-        out["ExpiringVersion"] = value["expiring_version"]
-    if "expiry_timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["ExpiryTimestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["expiry_timestamp"]
-        )
-    if "next_lock_token" in value:
-        out["NextLockToken"] = value["next_lock_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> UpdateManagedRuleSetVersionExpiryDateResponse:

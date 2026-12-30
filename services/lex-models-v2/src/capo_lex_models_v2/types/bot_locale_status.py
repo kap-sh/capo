@@ -16,9 +16,5 @@ BotLocaleStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotLocaleStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BotLocaleStatus:
     return cast(BotLocaleStatus, data)

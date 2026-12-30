@@ -16,13 +16,6 @@ class ExperimentReportConfigurationCloudWatchDashboard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentReportConfigurationCloudWatchDashboard) -> dict:
-    out: dict = {}
-    if "dashboard_identifier" in value:
-        out["dashboardIdentifier"] = value["dashboard_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentReportConfigurationCloudWatchDashboard:
     out: ExperimentReportConfigurationCloudWatchDashboard = {}  # type: ignore[typeddict-item]
     if data.get("dashboardIdentifier") is not None:

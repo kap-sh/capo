@@ -43,49 +43,6 @@ class GetImportTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImportTaskOutput) -> dict:
-    out: dict = {}
-    if "graph_id" in value:
-        out["graphId"] = value["graph_id"]
-    out["taskId"] = value["task_id"]
-    out["source"] = value["source"]
-    if "format" in value:
-        import capo_neptune_graph.types.format
-
-        out["format"] = capo_neptune_graph.types.format.serialize_json(value["format"])
-    if "parquet_type" in value:
-        import capo_neptune_graph.types.parquet_type
-
-        out["parquetType"] = capo_neptune_graph.types.parquet_type.serialize_json(
-            value["parquet_type"]
-        )
-    out["roleArn"] = value["role_arn"]
-    import capo_neptune_graph.types.import_task_status
-
-    out["status"] = capo_neptune_graph.types.import_task_status.serialize_json(
-        value["status"]
-    )
-    if "import_options" in value:
-        import capo_neptune_graph.types.import_options
-
-        out["importOptions"] = capo_neptune_graph.types.import_options.serialize_json(
-            value["import_options"]
-        )
-    if "import_task_details" in value:
-        import capo_neptune_graph.types.import_task_details
-
-        out["importTaskDetails"] = (
-            capo_neptune_graph.types.import_task_details.serialize_json(
-                value["import_task_details"]
-            )
-        )
-    if "attempt_number" in value:
-        out["attemptNumber"] = value["attempt_number"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetImportTaskOutput:
     out: GetImportTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("graphId") is not None:

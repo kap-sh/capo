@@ -17,12 +17,3 @@ class GetApplicationRequest(TypedDict, closed=True):
 def serialize_json(value: GetApplicationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetApplicationRequest:
-    out: GetApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationArn") is not None:
-        out["application_arn"] = data["applicationArn"]
-    else:
-        out["application_arn"] = ""
-    return out

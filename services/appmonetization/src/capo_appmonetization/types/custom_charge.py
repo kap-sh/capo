@@ -42,28 +42,3 @@ def serialize_json(value: CustomCharge) -> dict:
     if "tax_code" in value:
         out["taxCode"] = value["tax_code"]
     return out
-
-
-def deserialize_json(data: dict) -> CustomCharge:
-    out: CustomCharge = {}  # type: ignore[typeddict-item]
-    if data.get("chargeId") is not None:
-        out["charge_id"] = data["chargeId"]
-    else:
-        out["charge_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    else:
-        out["description"] = ""
-    if data.get("amount") is not None:
-        out["amount"] = data["amount"]
-    else:
-        out["amount"] = ""
-    if data.get("currency") is not None:
-        out["currency"] = data["currency"]
-    else:
-        out["currency"] = ""
-    if data.get("metricId") is not None:
-        out["metric_id"] = data["metricId"]
-    if data.get("taxCode") is not None:
-        out["tax_code"] = data["taxCode"]
-    return out

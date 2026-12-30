@@ -52,33 +52,6 @@ def serialize_aws_json_1_0(value: CreateArchiveRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateArchiveRequest:
-    out: CreateArchiveRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ArchiveName") is not None:
-        out["archive_name"] = data["ArchiveName"]
-    else:
-        out["archive_name"] = ""
-    if data.get("Retention") is not None:
-        import capo_mailmanager.types.archive_retention
-
-        out["retention"] = (
-            capo_mailmanager.types.archive_retention.deserialize_aws_json_1_0(
-                data["Retention"]
-            )
-        )
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateArchiveRequest) -> dict:
     out: dict = {}
@@ -97,27 +70,4 @@ def serialize_cbor(value: CreateArchiveRequest) -> dict:
         import capo_mailmanager.types.tag_list
 
         out["Tags"] = capo_mailmanager.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateArchiveRequest:
-    out: CreateArchiveRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ArchiveName") is not None:
-        out["archive_name"] = data["ArchiveName"]
-    else:
-        out["archive_name"] = ""
-    if data.get("Retention") is not None:
-        import capo_mailmanager.types.archive_retention
-
-        out["retention"] = capo_mailmanager.types.archive_retention.deserialize_cbor(
-            data["Retention"]
-        )
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_cbor(data["Tags"])
     return out

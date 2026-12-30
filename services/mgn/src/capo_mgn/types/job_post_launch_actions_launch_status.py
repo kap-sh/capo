@@ -27,25 +27,6 @@ class JobPostLaunchActionsLaunchStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobPostLaunchActionsLaunchStatus) -> dict:
-    out: dict = {}
-    if "ssm_document" in value:
-        import capo_mgn.types.ssm_document
-
-        out["ssmDocument"] = capo_mgn.types.ssm_document.serialize_json(
-            value["ssm_document"]
-        )
-    if "ssm_document_type" in value:
-        out["ssmDocumentType"] = value["ssm_document_type"]
-    if "execution_id" in value:
-        out["executionID"] = value["execution_id"]
-    if "execution_status" in value:
-        out["executionStatus"] = value["execution_status"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobPostLaunchActionsLaunchStatus:
     out: JobPostLaunchActionsLaunchStatus = {}  # type: ignore[typeddict-item]
     if data.get("ssmDocument") is not None:

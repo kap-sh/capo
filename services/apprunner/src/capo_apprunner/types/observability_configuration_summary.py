@@ -24,20 +24,6 @@ class ObservabilityConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ObservabilityConfigurationSummary) -> dict:
-    out: dict = {}
-    if "observability_configuration_arn" in value:
-        out["ObservabilityConfigurationArn"] = value["observability_configuration_arn"]
-    if "observability_configuration_name" in value:
-        out["ObservabilityConfigurationName"] = value[
-            "observability_configuration_name"
-        ]
-    out["ObservabilityConfigurationRevision"] = value.get(
-        "observability_configuration_revision", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ObservabilityConfigurationSummary:
     out: ObservabilityConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ObservabilityConfigurationArn") is not None:

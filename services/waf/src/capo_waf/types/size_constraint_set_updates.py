@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: SizeConstraintSetUpdates) -> list:
             capo_waf.types.size_constraint_set_update.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> SizeConstraintSetUpdates:
-    import capo_waf.types.size_constraint_set_update
-
-    out: SizeConstraintSetUpdates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_waf.types.size_constraint_set_update.deserialize_aws_json_1_1(item)
-        )
-    return out

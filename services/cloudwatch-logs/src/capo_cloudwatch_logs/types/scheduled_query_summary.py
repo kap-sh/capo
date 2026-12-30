@@ -54,57 +54,6 @@ class ScheduledQuerySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduledQuerySummary) -> dict:
-    out: dict = {}
-    if "scheduled_query_arn" in value:
-        out["scheduledQueryArn"] = value["scheduled_query_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "state" in value:
-        import capo_cloudwatch_logs.types.scheduled_query_state
-
-        out["state"] = (
-            capo_cloudwatch_logs.types.scheduled_query_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "schedule_type" in value:
-        import capo_cloudwatch_logs.types.schedule_type
-
-        out["scheduleType"] = (
-            capo_cloudwatch_logs.types.schedule_type.serialize_aws_json_1_1(
-                value["schedule_type"]
-            )
-        )
-    if "last_triggered_time" in value:
-        out["lastTriggeredTime"] = value["last_triggered_time"]
-    if "last_execution_status" in value:
-        import capo_cloudwatch_logs.types.execution_status
-
-        out["lastExecutionStatus"] = (
-            capo_cloudwatch_logs.types.execution_status.serialize_aws_json_1_1(
-                value["last_execution_status"]
-            )
-        )
-    if "schedule_expression" in value:
-        out["scheduleExpression"] = value["schedule_expression"]
-    if "timezone" in value:
-        out["timezone"] = value["timezone"]
-    if "destination_configuration" in value:
-        import capo_cloudwatch_logs.types.destination_configuration
-
-        out["destinationConfiguration"] = (
-            capo_cloudwatch_logs.types.destination_configuration.serialize_aws_json_1_1(
-                value["destination_configuration"]
-            )
-        )
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScheduledQuerySummary:
     out: ScheduledQuerySummary = {}  # type: ignore[typeddict-item]
     if data.get("scheduledQueryArn") is not None:

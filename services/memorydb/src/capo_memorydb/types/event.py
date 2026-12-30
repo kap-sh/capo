@@ -22,25 +22,6 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Event) -> dict:
-    out: dict = {}
-    if "source_name" in value:
-        out["SourceName"] = value["source_name"]
-    if "source_type" in value:
-        import capo_memorydb.types.source_type
-
-        out["SourceType"] = capo_memorydb.types.source_type.serialize_aws_json_1_1(
-            value["source_type"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "date" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["Date"] = capo_memorydb.types.t_stamp.serialize_aws_json_1_1(value["date"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("SourceName") is not None:
@@ -61,25 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Event) -> dict:
-    out: dict = {}
-    if "source_name" in value:
-        out["SourceName"] = value["source_name"]
-    if "source_type" in value:
-        import capo_memorydb.types.source_type
-
-        out["SourceType"] = capo_memorydb.types.source_type.serialize_cbor(
-            value["source_type"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "date" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["Date"] = capo_memorydb.types.t_stamp.serialize_cbor(value["date"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("SourceName") is not None:

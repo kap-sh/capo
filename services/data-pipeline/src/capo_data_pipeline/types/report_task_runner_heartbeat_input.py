@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: ReportTaskRunnerHeartbeatInput) -> dict:
     if "hostname" in value:
         out["hostname"] = value["hostname"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReportTaskRunnerHeartbeatInput:
-    out: ReportTaskRunnerHeartbeatInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskrunnerId") is not None:
-        out["taskrunner_id"] = data["taskrunnerId"]
-    else:
-        out["taskrunner_id"] = ""
-    if data.get("workerGroup") is not None:
-        out["worker_group"] = data["workerGroup"]
-    if data.get("hostname") is not None:
-        out["hostname"] = data["hostname"]
-    return out

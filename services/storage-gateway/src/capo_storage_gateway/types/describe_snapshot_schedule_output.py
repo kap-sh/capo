@@ -31,27 +31,6 @@ class DescribeSnapshotScheduleOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSnapshotScheduleOutput) -> dict:
-    out: dict = {}
-    if "volume_arn" in value:
-        out["VolumeARN"] = value["volume_arn"]
-    if "start_at" in value:
-        out["StartAt"] = value["start_at"]
-    if "recurrence_in_hours" in value:
-        out["RecurrenceInHours"] = value["recurrence_in_hours"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "timezone" in value:
-        out["Timezone"] = value["timezone"]
-    if "tags" in value:
-        import capo_storage_gateway.types.tags
-
-        out["Tags"] = capo_storage_gateway.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotScheduleOutput:
     out: DescribeSnapshotScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:

@@ -44,26 +44,3 @@ def serialize_json(value: RouterSettings) -> dict:
     if "secret_arn" in value:
         out["secretArn"] = value["secret_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> RouterSettings:
-    out: RouterSettings = {}  # type: ignore[typeddict-item]
-    if data.get("destinations") is not None:
-        import capo_medialive.types.__list_of_router_destination_settings
-
-        out["destinations"] = (
-            capo_medialive.types.__list_of_router_destination_settings.deserialize_json(
-                data["destinations"]
-            )
-        )
-    if data.get("encryptionType") is not None:
-        import capo_medialive.types.router_encryption_type
-
-        out["encryption_type"] = (
-            capo_medialive.types.router_encryption_type.deserialize_json(
-                data["encryptionType"]
-            )
-        )
-    if data.get("secretArn") is not None:
-        out["secret_arn"] = data["secretArn"]
-    return out

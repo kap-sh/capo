@@ -14,12 +14,6 @@ class UnknownConnectionTargetFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnknownConnectionTargetFlowValidationDetails) -> dict:
-    out: dict = {}
-    out["connection"] = value["connection"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnknownConnectionTargetFlowValidationDetails:
     out: UnknownConnectionTargetFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:

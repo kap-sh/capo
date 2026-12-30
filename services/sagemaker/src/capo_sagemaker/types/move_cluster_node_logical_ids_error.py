@@ -24,23 +24,6 @@ class MoveClusterNodeLogicalIdsError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MoveClusterNodeLogicalIdsError) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_sagemaker.types.move_cluster_nodes_error_code
-
-        out["Code"] = (
-            capo_sagemaker.types.move_cluster_nodes_error_code.serialize_aws_json_1_1(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "node_logical_id" in value:
-        out["NodeLogicalId"] = value["node_logical_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MoveClusterNodeLogicalIdsError:
     out: MoveClusterNodeLogicalIdsError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

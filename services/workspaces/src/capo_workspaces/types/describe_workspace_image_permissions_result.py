@@ -22,23 +22,6 @@ class DescribeWorkspaceImagePermissionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspaceImagePermissionsResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "image_permissions" in value:
-        import capo_workspaces.types.image_permissions
-
-        out["ImagePermissions"] = (
-            capo_workspaces.types.image_permissions.serialize_aws_json_1_1(
-                value["image_permissions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceImagePermissionsResult:
     out: DescribeWorkspaceImagePermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceImagePermissionsRes
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspaceImagePermissionsResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "image_permissions" in value:
-        import capo_workspaces.types.image_permissions
-
-        out["ImagePermissions"] = (
-            capo_workspaces.types.image_permissions.serialize_cbor(
-                value["image_permissions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeWorkspaceImagePermissionsResult:
     out: DescribeWorkspaceImagePermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:

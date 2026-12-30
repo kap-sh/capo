@@ -16,13 +16,6 @@ class RetrieveDomainAuthCodeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetrieveDomainAuthCodeResponse) -> dict:
-    out: dict = {}
-    if "auth_code" in value:
-        out["AuthCode"] = value["auth_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RetrieveDomainAuthCodeResponse:
     out: RetrieveDomainAuthCodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthCode") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> RetrieveDomainAuthCodeResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetrieveDomainAuthCodeResponse) -> dict:
-    out: dict = {}
-    if "auth_code" in value:
-        out["AuthCode"] = value["auth_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RetrieveDomainAuthCodeResponse:
     out: RetrieveDomainAuthCodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthCode") is not None:

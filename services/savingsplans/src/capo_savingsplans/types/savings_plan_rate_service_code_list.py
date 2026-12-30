@@ -20,18 +20,3 @@ def serialize_json(value: SavingsPlanRateServiceCodeList) -> list:
             capo_savingsplans.types.savings_plan_rate_service_code.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SavingsPlanRateServiceCodeList:
-    import capo_savingsplans.types.savings_plan_rate_service_code
-
-    out: SavingsPlanRateServiceCodeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_savingsplans.types.savings_plan_rate_service_code.deserialize_json(
-                item
-            )
-        )
-    return out

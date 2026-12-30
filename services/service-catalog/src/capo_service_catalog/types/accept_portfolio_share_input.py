@@ -40,25 +40,6 @@ def serialize_aws_json_1_1(value: AcceptPortfolioShareInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AcceptPortfolioShareInput:
-    out: AcceptPortfolioShareInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("PortfolioShareType") is not None:
-        import capo_service_catalog.types.portfolio_share_type
-
-        out["portfolio_share_type"] = (
-            capo_service_catalog.types.portfolio_share_type.deserialize_aws_json_1_1(
-                data["PortfolioShareType"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AcceptPortfolioShareInput) -> dict:
     out: dict = {}
@@ -71,25 +52,6 @@ def serialize_cbor(value: AcceptPortfolioShareInput) -> dict:
         out["PortfolioShareType"] = (
             capo_service_catalog.types.portfolio_share_type.serialize_cbor(
                 value["portfolio_share_type"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> AcceptPortfolioShareInput:
-    out: AcceptPortfolioShareInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("PortfolioShareType") is not None:
-        import capo_service_catalog.types.portfolio_share_type
-
-        out["portfolio_share_type"] = (
-            capo_service_catalog.types.portfolio_share_type.deserialize_cbor(
-                data["PortfolioShareType"]
             )
         )
     return out

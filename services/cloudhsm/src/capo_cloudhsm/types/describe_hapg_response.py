@@ -38,59 +38,6 @@ class DescribeHapgResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHapgResponse) -> dict:
-    out: dict = {}
-    if "hapg_arn" in value:
-        out["HapgArn"] = value["hapg_arn"]
-    if "hapg_serial" in value:
-        out["HapgSerial"] = value["hapg_serial"]
-    if "hsms_last_action_failed" in value:
-        import capo_cloudhsm.types.hsm_list
-
-        out["HsmsLastActionFailed"] = (
-            capo_cloudhsm.types.hsm_list.serialize_aws_json_1_1(
-                value["hsms_last_action_failed"]
-            )
-        )
-    if "hsms_pending_deletion" in value:
-        import capo_cloudhsm.types.hsm_list
-
-        out["HsmsPendingDeletion"] = (
-            capo_cloudhsm.types.hsm_list.serialize_aws_json_1_1(
-                value["hsms_pending_deletion"]
-            )
-        )
-    if "hsms_pending_registration" in value:
-        import capo_cloudhsm.types.hsm_list
-
-        out["HsmsPendingRegistration"] = (
-            capo_cloudhsm.types.hsm_list.serialize_aws_json_1_1(
-                value["hsms_pending_registration"]
-            )
-        )
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "last_modified_timestamp" in value:
-        out["LastModifiedTimestamp"] = value["last_modified_timestamp"]
-    if "partition_serial_list" in value:
-        import capo_cloudhsm.types.partition_serial_list
-
-        out["PartitionSerialList"] = (
-            capo_cloudhsm.types.partition_serial_list.serialize_aws_json_1_1(
-                value["partition_serial_list"]
-            )
-        )
-    if "state" in value:
-        import capo_cloudhsm.types.cloud_hsm_object_state
-
-        out["State"] = (
-            capo_cloudhsm.types.cloud_hsm_object_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeHapgResponse:
     out: DescribeHapgResponse = {}  # type: ignore[typeddict-item]
     if data.get("HapgArn") is not None:

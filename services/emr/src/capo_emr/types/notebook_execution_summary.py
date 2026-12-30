@@ -40,43 +40,6 @@ class NotebookExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookExecutionSummary) -> dict:
-    out: dict = {}
-    if "notebook_execution_id" in value:
-        out["NotebookExecutionId"] = value["notebook_execution_id"]
-    if "editor_id" in value:
-        out["EditorId"] = value["editor_id"]
-    if "notebook_execution_name" in value:
-        out["NotebookExecutionName"] = value["notebook_execution_name"]
-    if "status" in value:
-        import capo_emr.types.notebook_execution_status
-
-        out["Status"] = capo_emr.types.notebook_execution_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "start_time" in value:
-        import capo_emr.types.date
-
-        out["StartTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_emr.types.date
-
-        out["EndTime"] = capo_emr.types.date.serialize_aws_json_1_1(value["end_time"])
-    if "notebook_s3_location" in value:
-        import capo_emr.types.notebook_s3_location_for_output
-
-        out["NotebookS3Location"] = (
-            capo_emr.types.notebook_s3_location_for_output.serialize_aws_json_1_1(
-                value["notebook_s3_location"]
-            )
-        )
-    if "execution_engine_id" in value:
-        out["ExecutionEngineId"] = value["execution_engine_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NotebookExecutionSummary:
     out: NotebookExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("NotebookExecutionId") is not None:

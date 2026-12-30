@@ -20,21 +20,6 @@ class PutObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutObjectResponse) -> dict:
-    out: dict = {}
-    if "content_sha256" in value:
-        out["ContentSHA256"] = value["content_sha256"]
-    if "e_tag" in value:
-        out["ETag"] = value["e_tag"]
-    if "storage_class" in value:
-        import capo_mediastore_data.types.storage_class
-
-        out["StorageClass"] = capo_mediastore_data.types.storage_class.serialize_json(
-            value["storage_class"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutObjectResponse:
     out: PutObjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContentSHA256") is not None:

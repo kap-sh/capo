@@ -18,20 +18,6 @@ class AmazonMachineImageRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonMachineImageRecommendation) -> dict:
-    out: dict = {}
-    out["instanceType"] = value["instance_type"]
-    if "security_groups" in value:
-        import capo_marketplace_discovery.types.amazon_machine_image_security_group_list
-
-        out["securityGroups"] = (
-            capo_marketplace_discovery.types.amazon_machine_image_security_group_list.serialize_json(
-                value["security_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AmazonMachineImageRecommendation:
     out: AmazonMachineImageRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("instanceType") is not None:

@@ -16,9 +16,5 @@ NatRuleState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NatRuleState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NatRuleState:
     return cast(NatRuleState, data)

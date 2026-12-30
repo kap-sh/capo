@@ -33,30 +33,3 @@ def serialize_json(value: PutFeedbackRequest) -> dict:
         value["content_feedback"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutFeedbackRequest:
-    out: PutFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("targetId") is not None:
-        out["target_id"] = data["targetId"]
-    else:
-        out["target_id"] = ""
-    if data.get("targetType") is not None:
-        out["target_type"] = data["targetType"]
-    else:
-        out["target_type"] = ""
-    if data.get("contentFeedback") is not None:
-        import capo_qconnect.types.content_feedback_data
-
-        out["content_feedback"] = (
-            capo_qconnect.types.content_feedback_data.deserialize_json(
-                data["contentFeedback"]
-            )
-        )
-    else:
-        out["content_feedback"] = {"$unknown": {"name": ""}}
-    return out

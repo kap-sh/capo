@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_iottwinmaker.errors import DeserializationError, SerializationError
+from capo_iottwinmaker.errors import SerializationError
 from capo_iottwinmaker.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -47,19 +47,3 @@ def serialize_json(value: ListEntitiesFilter) -> dict:
         return {"externalId": value["externalId"]}
     else:
         raise SerializationError("ListEntitiesFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> ListEntitiesFilter:
-    if data.get("parentEntityId") is not None:
-        return {"parentEntityId": data["parentEntityId"]}
-    elif data.get("componentTypeId") is not None:
-        return {"componentTypeId": data["componentTypeId"]}
-    elif data.get("externalId") is not None:
-        return {"externalId": data["externalId"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ListEntitiesFilter: no recognized variant key")

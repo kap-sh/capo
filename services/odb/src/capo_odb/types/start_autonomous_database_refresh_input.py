@@ -28,18 +28,3 @@ def serialize_aws_json_1_0(value: StartAutonomousDatabaseRefreshInput) -> dict:
             value["time_of_refresh_cutoff"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartAutonomousDatabaseRefreshInput:
-    out: StartAutonomousDatabaseRefreshInput = {}  # type: ignore[typeddict-item]
-    if data.get("autonomousDatabaseId") is not None:
-        out["autonomous_database_id"] = data["autonomousDatabaseId"]
-    else:
-        out["autonomous_database_id"] = ""
-    if data.get("timeOfRefreshCutoff") is not None:
-        import datetime
-
-        out["time_of_refresh_cutoff"] = datetime.datetime.fromisoformat(
-            data["timeOfRefreshCutoff"].replace("Z", "+00:00")
-        )
-    return out

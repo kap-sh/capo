@@ -54,58 +54,6 @@ class ComponentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "platform" in value:
-        import capo_imagebuilder.types.platform
-
-        out["platform"] = capo_imagebuilder.types.platform.serialize_json(
-            value["platform"]
-        )
-    if "supported_os_versions" in value:
-        import capo_imagebuilder.types.os_version_list
-
-        out["supportedOsVersions"] = (
-            capo_imagebuilder.types.os_version_list.serialize_json(
-                value["supported_os_versions"]
-            )
-        )
-    if "state" in value:
-        import capo_imagebuilder.types.component_state
-
-        out["state"] = capo_imagebuilder.types.component_state.serialize_json(
-            value["state"]
-        )
-    if "type" in value:
-        import capo_imagebuilder.types.component_type
-
-        out["type"] = capo_imagebuilder.types.component_type.serialize_json(
-            value["type"]
-        )
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "change_description" in value:
-        out["changeDescription"] = value["change_description"]
-    if "date_created" in value:
-        out["dateCreated"] = value["date_created"]
-    if "tags" in value:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
-    if "publisher" in value:
-        out["publisher"] = value["publisher"]
-    out["obfuscate"] = value.get("obfuscate", False)
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentSummary:
     out: ComponentSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -8,11 +8,6 @@ class UpdateLFTagResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLFTagResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateLFTagResponse:
     out: UpdateLFTagResponse = {}  # type: ignore[typeddict-item]
     return out

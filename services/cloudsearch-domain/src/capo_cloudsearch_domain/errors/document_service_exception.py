@@ -19,15 +19,6 @@ class DocumentServiceException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentServiceException_) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DocumentServiceException_:
     out: DocumentServiceException_ = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

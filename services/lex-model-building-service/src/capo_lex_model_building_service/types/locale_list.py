@@ -9,15 +9,6 @@ LocaleList: TypeAlias = list["capo_lex_model_building_service.types.locale.Local
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocaleList) -> list:
-    import capo_lex_model_building_service.types.locale
-
-    out: list = []
-    for item in value:
-        out.append(capo_lex_model_building_service.types.locale.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LocaleList:
     import capo_lex_model_building_service.types.locale
 

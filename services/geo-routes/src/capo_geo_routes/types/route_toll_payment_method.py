@@ -15,9 +15,5 @@ RouteTollPaymentMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTollPaymentMethod) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteTollPaymentMethod:
     return cast(RouteTollPaymentMethod, data)

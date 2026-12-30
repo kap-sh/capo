@@ -12,9 +12,5 @@ SignalBand: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalBand) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SignalBand:
     return cast(SignalBand, data)

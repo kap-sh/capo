@@ -16,19 +16,6 @@ class SnapshotAnonymousUserRedacted(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotAnonymousUserRedacted) -> dict:
-    out: dict = {}
-    if "row_level_permission_tag_keys" in value:
-        import capo_quicksight.types.session_tag_key_list
-
-        out["RowLevelPermissionTagKeys"] = (
-            capo_quicksight.types.session_tag_key_list.serialize_json(
-                value["row_level_permission_tag_keys"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SnapshotAnonymousUserRedacted:
     out: SnapshotAnonymousUserRedacted = {}  # type: ignore[typeddict-item]
     if data.get("RowLevelPermissionTagKeys") is not None:

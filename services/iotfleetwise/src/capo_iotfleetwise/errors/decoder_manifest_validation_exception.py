@@ -26,29 +26,6 @@ class DecoderManifestValidationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DecoderManifestValidationException_) -> dict:
-    out: dict = {}
-    if "invalid_signals" in value:
-        import capo_iotfleetwise.types.invalid_signal_decoders
-
-        out["invalidSignals"] = (
-            capo_iotfleetwise.types.invalid_signal_decoders.serialize_aws_json_1_0(
-                value["invalid_signals"]
-            )
-        )
-    if "invalid_network_interfaces" in value:
-        import capo_iotfleetwise.types.invalid_network_interfaces
-
-        out["invalidNetworkInterfaces"] = (
-            capo_iotfleetwise.types.invalid_network_interfaces.serialize_aws_json_1_0(
-                value["invalid_network_interfaces"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DecoderManifestValidationException_:
     out: DecoderManifestValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("invalidSignals") is not None:

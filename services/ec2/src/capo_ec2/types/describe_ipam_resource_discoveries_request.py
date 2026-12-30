@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.filter_list
@@ -56,31 +54,3 @@ def serialize_ec2_query(
         capo_ec2.types.filter_list.serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeIpamResourceDiscoveriesRequest:
-    out: DescribeIpamResourceDiscoveriesRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_resource_discovery_ids = el.find("IpamResourceDiscoveryId")
-    if child_ipam_resource_discovery_ids is not None:
-        import capo_ec2.types.value_string_list
-
-        out["ipam_resource_discovery_ids"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_ipam_resource_discovery_ids
-            )
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    return out

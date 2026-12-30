@@ -13,7 +13,3 @@ MetadataColumnsList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: MetadataColumnsList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> MetadataColumnsList:
-    return [item for item in data if item is not None]

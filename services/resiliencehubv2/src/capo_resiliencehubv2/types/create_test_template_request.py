@@ -70,67 +70,6 @@ def serialize_json(value: CreateTestTemplateRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateTestTemplateRequest:
-    out: CreateTestTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    else:
-        out["description"] = ""
-    if data.get("testBoundary") is not None:
-        import capo_resiliencehubv2.types.test_template_test_boundary
-
-        out["test_boundary"] = (
-            capo_resiliencehubv2.types.test_template_test_boundary.deserialize_json(
-                data["testBoundary"]
-            )
-        )
-    else:
-        import typing
-
-        out["test_boundary"] = typing.cast(
-            "capo_resiliencehubv2.types.test_template_test_boundary.TestTemplateTestBoundary",
-            "",
-        )
-    if data.get("evaluationCriteria") is not None:
-        import capo_resiliencehubv2.types.test_template_evaluation_criteria
-
-        out["evaluation_criteria"] = (
-            capo_resiliencehubv2.types.test_template_evaluation_criteria.deserialize_json(
-                data["evaluationCriteria"]
-            )
-        )
-    else:
-        import typing
-
-        out["evaluation_criteria"] = typing.cast(
-            "capo_resiliencehubv2.types.test_template_evaluation_criteria.TestTemplateEvaluationCriteria",
-            "",
-        )
-    if data.get("actions") is not None:
-        import capo_resiliencehubv2.types.test_template_action_inputs_list
-
-        out["actions"] = (
-            capo_resiliencehubv2.types.test_template_action_inputs_list.deserialize_json(
-                data["actions"]
-            )
-        )
-    else:
-        out["actions"] = []
-    if data.get("tags") is not None:
-        import capo_resiliencehubv2.types.tag_map
-
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
-    if data.get("sharingEnabled") is not None:
-        out["sharing_enabled"] = data["sharingEnabled"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateTestTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

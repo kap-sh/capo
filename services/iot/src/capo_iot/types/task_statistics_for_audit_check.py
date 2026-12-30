@@ -36,21 +36,6 @@ class TaskStatisticsForAuditCheck(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskStatisticsForAuditCheck) -> dict:
-    out: dict = {}
-    if "total_findings_count" in value:
-        out["totalFindingsCount"] = value["total_findings_count"]
-    if "failed_findings_count" in value:
-        out["failedFindingsCount"] = value["failed_findings_count"]
-    if "succeeded_findings_count" in value:
-        out["succeededFindingsCount"] = value["succeeded_findings_count"]
-    if "skipped_findings_count" in value:
-        out["skippedFindingsCount"] = value["skipped_findings_count"]
-    if "canceled_findings_count" in value:
-        out["canceledFindingsCount"] = value["canceled_findings_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> TaskStatisticsForAuditCheck:
     out: TaskStatisticsForAuditCheck = {}  # type: ignore[typeddict-item]
     if data.get("totalFindingsCount") is not None:

@@ -16,18 +16,6 @@ class ListHealthEventsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHealthEventsOutput) -> dict:
-    out: dict = {}
-    import capo_internetmonitor.types.health_event_list
-
-    out["HealthEvents"] = capo_internetmonitor.types.health_event_list.serialize_json(
-        value["health_events"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListHealthEventsOutput:
     out: ListHealthEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("HealthEvents") is not None:

@@ -26,35 +26,6 @@ class RouteAnalysisCompletion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAnalysisCompletion) -> dict:
-    out: dict = {}
-    if "result_code" in value:
-        import capo_networkmanager.types.route_analysis_completion_result_code
-
-        out["ResultCode"] = (
-            capo_networkmanager.types.route_analysis_completion_result_code.serialize_json(
-                value["result_code"]
-            )
-        )
-    if "reason_code" in value:
-        import capo_networkmanager.types.route_analysis_completion_reason_code
-
-        out["ReasonCode"] = (
-            capo_networkmanager.types.route_analysis_completion_reason_code.serialize_json(
-                value["reason_code"]
-            )
-        )
-    if "reason_context" in value:
-        import capo_networkmanager.types.reason_context_map
-
-        out["ReasonContext"] = (
-            capo_networkmanager.types.reason_context_map.serialize_json(
-                value["reason_context"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteAnalysisCompletion:
     out: RouteAnalysisCompletion = {}  # type: ignore[typeddict-item]
     if data.get("ResultCode") is not None:

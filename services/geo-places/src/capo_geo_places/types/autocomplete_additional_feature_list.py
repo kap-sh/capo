@@ -20,16 +20,3 @@ def serialize_json(value: AutocompleteAdditionalFeatureList) -> list:
             capo_geo_places.types.autocomplete_additional_feature.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AutocompleteAdditionalFeatureList:
-    import capo_geo_places.types.autocomplete_additional_feature
-
-    out: AutocompleteAdditionalFeatureList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_places.types.autocomplete_additional_feature.deserialize_json(item)
-        )
-    return out

@@ -17,23 +17,6 @@ class DescribeTaskSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTaskSetsResponse) -> dict:
-    out: dict = {}
-    if "task_sets" in value:
-        import capo_ecs.types.task_sets
-
-        out["taskSets"] = capo_ecs.types.task_sets.serialize_aws_json_1_1(
-            value["task_sets"]
-        )
-    if "failures" in value:
-        import capo_ecs.types.failures
-
-        out["failures"] = capo_ecs.types.failures.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTaskSetsResponse:
     out: DescribeTaskSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskSets") is not None:

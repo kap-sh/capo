@@ -18,14 +18,6 @@ class FpgaDeviceMemoryInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FpgaDeviceMemoryInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "size_in_mi_b" in value:
-        pairs.append((f"{key_prefix}SizeInMiB", str(value["size_in_mi_b"])))
-
-
 def deserialize_ec2_query(el: Element) -> FpgaDeviceMemoryInfo:
     out: FpgaDeviceMemoryInfo = {}  # type: ignore[typeddict-item]
     child_size_in_mi_b = el.find("sizeInMiB")

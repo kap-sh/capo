@@ -25,21 +25,6 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
-    data: dict,
-) -> UserPreferenceOverrideConsolidationConfigurationInput:
-    out: UserPreferenceOverrideConsolidationConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("appendToPrompt") is not None:
-        out["append_to_prompt"] = data["appendToPrompt"]
-    else:
-        out["append_to_prompt"] = ""
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    return out
-
-
 def redact_sensitive(
     value: UserPreferenceOverrideConsolidationConfigurationInput,
 ) -> dict[str, Any]:

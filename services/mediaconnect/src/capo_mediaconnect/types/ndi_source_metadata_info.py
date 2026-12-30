@@ -27,39 +27,6 @@ class NdiSourceMetadataInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NdiSourceMetadataInfo) -> dict:
-    out: dict = {}
-    if "active_source" in value:
-        import capo_mediaconnect.types.ndi_source_info
-
-        out["activeSource"] = capo_mediaconnect.types.ndi_source_info.serialize_json(
-            value["active_source"]
-        )
-    if "discovered_sources" in value:
-        import capo_mediaconnect.types.__list_of_ndi_source_info
-
-        out["discoveredSources"] = (
-            capo_mediaconnect.types.__list_of_ndi_source_info.serialize_json(
-                value["discovered_sources"]
-            )
-        )
-    if "media_info" in value:
-        import capo_mediaconnect.types.ndi_media_info
-
-        out["mediaInfo"] = capo_mediaconnect.types.ndi_media_info.serialize_json(
-            value["media_info"]
-        )
-    if "messages" in value:
-        import capo_mediaconnect.types.__list_of_message_detail
-
-        out["messages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.serialize_json(
-                value["messages"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NdiSourceMetadataInfo:
     out: NdiSourceMetadataInfo = {}  # type: ignore[typeddict-item]
     if data.get("activeSource") is not None:

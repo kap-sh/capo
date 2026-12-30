@@ -32,28 +32,3 @@ def serialize_aws_json_1_0(value: ResoldUnifiedOperations) -> dict:
     if "charge_account_id" in value:
         out["chargeAccountId"] = value["charge_account_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ResoldUnifiedOperations:
-    out: ResoldUnifiedOperations = {}  # type: ignore[typeddict-item]
-    if data.get("coverage") is not None:
-        import capo_partnercentral_channel.types.coverage
-
-        out["coverage"] = (
-            capo_partnercentral_channel.types.coverage.deserialize_aws_json_1_0(
-                data["coverage"]
-            )
-        )
-    else:
-        import typing
-
-        out["coverage"] = typing.cast(
-            "capo_partnercentral_channel.types.coverage.Coverage", ""
-        )
-    if data.get("tamLocation") is not None:
-        out["tam_location"] = data["tamLocation"]
-    else:
-        out["tam_location"] = ""
-    if data.get("chargeAccountId") is not None:
-        out["charge_account_id"] = data["chargeAccountId"]
-    return out

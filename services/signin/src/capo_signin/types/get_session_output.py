@@ -41,39 +41,6 @@ class GetSessionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionOutput) -> dict:
-    out: dict = {}
-    out["sessionArn"] = value["session_arn"]
-    out["principalArn"] = value["principal_arn"]
-    if "role" in value:
-        out["role"] = value["role"]
-    if "status" in value:
-        import capo_signin.types.session_status
-
-        out["status"] = capo_signin.types.session_status.serialize_json(value["status"])
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    if "client_type" in value:
-        import capo_signin.types.client_type
-
-        out["clientType"] = capo_signin.types.client_type.serialize_json(
-            value["client_type"]
-        )
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    out["issuedAt"] = value["issued_at"]
-    out["expiresAt"] = value["expires_at"]
-    if "last_used_at" in value:
-        out["lastUsedAt"] = value["last_used_at"]
-    if "issued_in_region" in value:
-        out["issuedInRegion"] = value["issued_in_region"]
-    if "origin_session_arn" in value:
-        out["originSessionArn"] = value["origin_session_arn"]
-    if "user_agent" in value:
-        out["userAgent"] = value["user_agent"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionOutput:
     out: GetSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:

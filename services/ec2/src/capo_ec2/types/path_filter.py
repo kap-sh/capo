@@ -25,30 +25,6 @@ class PathFilter(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PathFilter, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source_address" in value:
-        pairs.append((f"{key_prefix}SourceAddress", str(value["source_address"])))
-    if "source_port_range" in value:
-        import capo_ec2.types.filter_port_range
-
-        capo_ec2.types.filter_port_range.serialize_ec2_query(
-            value["source_port_range"], pairs, f"{key_prefix}SourcePortRange"
-        )
-    if "destination_address" in value:
-        pairs.append(
-            (f"{key_prefix}DestinationAddress", str(value["destination_address"]))
-        )
-    if "destination_port_range" in value:
-        import capo_ec2.types.filter_port_range
-
-        capo_ec2.types.filter_port_range.serialize_ec2_query(
-            value["destination_port_range"], pairs, f"{key_prefix}DestinationPortRange"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PathFilter:
     out: PathFilter = {}  # type: ignore[typeddict-item]
     child_source_address = el.find("sourceAddress")

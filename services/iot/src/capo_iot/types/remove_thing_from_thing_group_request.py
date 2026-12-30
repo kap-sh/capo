@@ -34,16 +34,3 @@ def serialize_json(value: RemoveThingFromThingGroupRequest) -> dict:
     if "thing_arn" in value:
         out["thingArn"] = value["thing_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> RemoveThingFromThingGroupRequest:
-    out: RemoveThingFromThingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingGroupName") is not None:
-        out["thing_group_name"] = data["thingGroupName"]
-    if data.get("thingGroupArn") is not None:
-        out["thing_group_arn"] = data["thingGroupArn"]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    if data.get("thingArn") is not None:
-        out["thing_arn"] = data["thingArn"]
-    return out

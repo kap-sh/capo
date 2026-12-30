@@ -39,35 +39,6 @@ class BatchJobExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchJobExecutionSummary) -> dict:
-    out: dict = {}
-    out["executionId"] = value["execution_id"]
-    out["applicationId"] = value["application_id"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "job_type" in value:
-        out["jobType"] = value["job_type"]
-    out["status"] = value["status"]
-    import capo_m2.types.timestamp
-
-    out["startTime"] = capo_m2.types.timestamp.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_m2.types.timestamp
-
-        out["endTime"] = capo_m2.types.timestamp.serialize_json(value["end_time"])
-    if "return_code" in value:
-        out["returnCode"] = value["return_code"]
-    if "batch_job_identifier" in value:
-        import capo_m2.types.batch_job_identifier
-
-        out["batchJobIdentifier"] = capo_m2.types.batch_job_identifier.serialize_json(
-            value["batch_job_identifier"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchJobExecutionSummary:
     out: BatchJobExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:

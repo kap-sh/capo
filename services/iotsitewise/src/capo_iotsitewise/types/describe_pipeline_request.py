@@ -23,18 +23,3 @@ class DescribePipelineRequest(TypedDict, closed=True):
 def serialize_json(value: DescribePipelineRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribePipelineRequest:
-    out: DescribePipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("pipelineName") is not None:
-        out["pipeline_name"] = data["pipelineName"]
-    else:
-        out["pipeline_name"] = ""
-    if data.get("pipelineVersion") is not None:
-        out["pipeline_version"] = data["pipelineVersion"]
-    return out

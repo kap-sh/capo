@@ -37,33 +37,6 @@ class GetCapacityReservationUsageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCapacityReservationUsageResponse) -> dict:
-    out: dict = {}
-    if "sm_capacity_reservation_id" in value:
-        out["SMCapacityReservationId"] = value["sm_capacity_reservation_id"]
-    if "total_instance_count" in value:
-        out["TotalInstanceCount"] = value["total_instance_count"]
-    if "available_instance_count" in value:
-        out["AvailableInstanceCount"] = value["available_instance_count"]
-    if "last_refresh_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastRefreshTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_refresh_time"]
-        )
-    if "instance_usage_set" in value:
-        import capo_sagemaker.types.capacity_reservation_instance_usage_set
-
-        out["InstanceUsageSet"] = (
-            capo_sagemaker.types.capacity_reservation_instance_usage_set.serialize_aws_json_1_1(
-                value["instance_usage_set"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCapacityReservationUsageResponse:
     out: GetCapacityReservationUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("SMCapacityReservationId") is not None:

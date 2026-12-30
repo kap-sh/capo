@@ -17,18 +17,6 @@ class ListFrameworksOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFrameworksOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.framework_summary_list
-
-    out["frameworks"] = capo_assurance.types.framework_summary_list.serialize_cbor(
-        value["frameworks"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListFrameworksOutput:
     out: ListFrameworksOutput = {}  # type: ignore[typeddict-item]
     if data.get("frameworks") is not None:

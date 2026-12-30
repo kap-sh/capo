@@ -70,55 +70,6 @@ def serialize_json(value: NewRelicApiKeyConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NewRelicApiKeyConfig:
-    out: NewRelicApiKeyConfig = {}  # type: ignore[typeddict-item]
-    if data.get("apiKey") is not None:
-        out["api_key"] = data["apiKey"]
-    else:
-        out["api_key"] = ""
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("region") is not None:
-        import capo_devops_agent.types.new_relic_region
-
-        out["region"] = capo_devops_agent.types.new_relic_region.deserialize_json(
-            data["region"]
-        )
-    else:
-        import typing
-
-        out["region"] = typing.cast(
-            "capo_devops_agent.types.new_relic_region.NewRelicRegion", ""
-        )
-    if data.get("applicationIds") is not None:
-        import capo_devops_agent.types.new_relic_application_ids
-
-        out["application_ids"] = (
-            capo_devops_agent.types.new_relic_application_ids.deserialize_json(
-                data["applicationIds"]
-            )
-        )
-    if data.get("entityGuids") is not None:
-        import capo_devops_agent.types.new_relic_entity_guids
-
-        out["entity_guids"] = (
-            capo_devops_agent.types.new_relic_entity_guids.deserialize_json(
-                data["entityGuids"]
-            )
-        )
-    if data.get("alertPolicyIds") is not None:
-        import capo_devops_agent.types.new_relic_alert_policy_ids
-
-        out["alert_policy_ids"] = (
-            capo_devops_agent.types.new_relic_alert_policy_ids.deserialize_json(
-                data["alertPolicyIds"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: NewRelicApiKeyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:

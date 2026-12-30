@@ -17,12 +17,3 @@ class StartServerlessDataRetentionBotDeviceRequest(TypedDict, closed=True):
 def serialize_json(value: StartServerlessDataRetentionBotDeviceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StartServerlessDataRetentionBotDeviceRequest:
-    out: StartServerlessDataRetentionBotDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    return out

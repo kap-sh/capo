@@ -40,50 +40,6 @@ class ConnectionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_context.types.connection_type
-
-        out["type"] = capo_context.types.connection_type.serialize_cbor(value["type"])
-    if "status" in value:
-        import capo_context.types.connection_status
-
-        out["status"] = capo_context.types.connection_status.serialize_cbor(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_context.types._prelude.timestamp
-
-        out["createdAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_context.types._prelude.timestamp
-
-        out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    if "data_source" in value:
-        import capo_context.types.data_source_reference
-
-        out["dataSource"] = capo_context.types.data_source_reference.serialize_cbor(
-            value["data_source"]
-        )
-    if "scope" in value:
-        import capo_context.types.data_source_scope
-
-        out["scope"] = capo_context.types.data_source_scope.serialize_cbor(
-            value["scope"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConnectionSummary:
     out: ConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

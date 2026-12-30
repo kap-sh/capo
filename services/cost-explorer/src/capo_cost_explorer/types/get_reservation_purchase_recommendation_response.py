@@ -26,29 +26,6 @@ class GetReservationPurchaseRecommendationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetReservationPurchaseRecommendationResponse) -> dict:
-    out: dict = {}
-    if "metadata" in value:
-        import capo_cost_explorer.types.reservation_purchase_recommendation_metadata
-
-        out["Metadata"] = (
-            capo_cost_explorer.types.reservation_purchase_recommendation_metadata.serialize_aws_json_1_1(
-                value["metadata"]
-            )
-        )
-    if "recommendations" in value:
-        import capo_cost_explorer.types.reservation_purchase_recommendations
-
-        out["Recommendations"] = (
-            capo_cost_explorer.types.reservation_purchase_recommendations.serialize_aws_json_1_1(
-                value["recommendations"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetReservationPurchaseRecommendationResponse:

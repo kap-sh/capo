@@ -19,21 +19,6 @@ class ListContactFlowModuleAliasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContactFlowModuleAliasesResponse) -> dict:
-    out: dict = {}
-    if "contact_flow_module_alias_summary_list" in value:
-        import capo_connect.types.contact_flow_module_alias_summary_list
-
-        out["ContactFlowModuleAliasSummaryList"] = (
-            capo_connect.types.contact_flow_module_alias_summary_list.serialize_json(
-                value["contact_flow_module_alias_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListContactFlowModuleAliasesResponse:
     out: ListContactFlowModuleAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactFlowModuleAliasSummaryList") is not None:

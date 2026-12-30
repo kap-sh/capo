@@ -17,17 +17,6 @@ class DeleteKnowledgeBaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKnowledgeBaseResponse) -> dict:
-    out: dict = {}
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    import capo_bedrock_agent.types.knowledge_base_status
-
-    out["status"] = capo_bedrock_agent.types.knowledge_base_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteKnowledgeBaseResponse:
     out: DeleteKnowledgeBaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:

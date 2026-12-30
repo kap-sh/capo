@@ -50,67 +50,6 @@ class IpamPrefixListResolver(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamPrefixListResolver, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "ipam_prefix_list_resolver_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamPrefixListResolverId",
-                str(value["ipam_prefix_list_resolver_id"]),
-            )
-        )
-    if "ipam_prefix_list_resolver_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamPrefixListResolverArn",
-                str(value["ipam_prefix_list_resolver_arn"]),
-            )
-        )
-    if "ipam_arn" in value:
-        pairs.append((f"{key_prefix}IpamArn", str(value["ipam_arn"])))
-    if "ipam_region" in value:
-        pairs.append((f"{key_prefix}IpamRegion", str(value["ipam_region"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "address_family" in value:
-        import capo_ec2.types.address_family
-
-        capo_ec2.types.address_family.serialize_ec2_query(
-            value["address_family"], pairs, f"{key_prefix}AddressFamily"
-        )
-    if "state" in value:
-        import capo_ec2.types.ipam_prefix_list_resolver_state
-
-        capo_ec2.types.ipam_prefix_list_resolver_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "last_version_creation_status" in value:
-        import capo_ec2.types.ipam_prefix_list_resolver_version_creation_status
-
-        capo_ec2.types.ipam_prefix_list_resolver_version_creation_status.serialize_ec2_query(
-            value["last_version_creation_status"],
-            pairs,
-            f"{key_prefix}LastVersionCreationStatus",
-        )
-    if "last_version_creation_status_message" in value:
-        pairs.append(
-            (
-                f"{key_prefix}LastVersionCreationStatusMessage",
-                str(value["last_version_creation_status_message"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamPrefixListResolver:
     out: IpamPrefixListResolver = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")

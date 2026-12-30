@@ -16,18 +16,6 @@ class RunScheduledInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RunScheduledInstancesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id_set" in value:
-        import capo_ec2.types.instance_id_set
-
-        capo_ec2.types.instance_id_set.serialize_ec2_query(
-            value["instance_id_set"], pairs, f"{key_prefix}InstanceIdSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RunScheduledInstancesResult:
     out: RunScheduledInstancesResult = {}  # type: ignore[typeddict-item]
     child_instance_id_set = el.find("instanceIdSet")

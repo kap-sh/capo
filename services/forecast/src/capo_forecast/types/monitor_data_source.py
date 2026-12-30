@@ -18,17 +18,6 @@ class MonitorDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitorDataSource) -> dict:
-    out: dict = {}
-    if "dataset_import_job_arn" in value:
-        out["DatasetImportJobArn"] = value["dataset_import_job_arn"]
-    if "forecast_arn" in value:
-        out["ForecastArn"] = value["forecast_arn"]
-    if "predictor_arn" in value:
-        out["PredictorArn"] = value["predictor_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MonitorDataSource:
     out: MonitorDataSource = {}  # type: ignore[typeddict-item]
     if data.get("DatasetImportJobArn") is not None:

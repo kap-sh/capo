@@ -22,18 +22,3 @@ def serialize_json(value: OfferTargetAgreementIntentFilterValueList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> OfferTargetAgreementIntentFilterValueList:
-    import capo_marketplace_catalog.types.offer_target_agreement_intent_string
-
-    out: OfferTargetAgreementIntentFilterValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_catalog.types.offer_target_agreement_intent_string.deserialize_json(
-                item
-            )
-        )
-    return out

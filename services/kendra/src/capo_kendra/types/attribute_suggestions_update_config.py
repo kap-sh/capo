@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: AttributeSuggestionsUpdateConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttributeSuggestionsUpdateConfig:
-    out: AttributeSuggestionsUpdateConfig = {}  # type: ignore[typeddict-item]
-    if data.get("SuggestableConfigList") is not None:
-        import capo_kendra.types.suggestable_config_list
-
-        out["suggestable_config_list"] = (
-            capo_kendra.types.suggestable_config_list.deserialize_aws_json_1_1(
-                data["SuggestableConfigList"]
-            )
-        )
-    if data.get("AttributeSuggestionsMode") is not None:
-        import capo_kendra.types.attribute_suggestions_mode
-
-        out["attribute_suggestions_mode"] = (
-            capo_kendra.types.attribute_suggestions_mode.deserialize_aws_json_1_1(
-                data["AttributeSuggestionsMode"]
-            )
-        )
-    return out

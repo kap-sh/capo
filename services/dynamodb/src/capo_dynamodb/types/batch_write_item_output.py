@@ -26,35 +26,6 @@ class BatchWriteItemOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchWriteItemOutput) -> dict:
-    out: dict = {}
-    if "unprocessed_items" in value:
-        import capo_dynamodb.types.batch_write_item_request_map
-
-        out["UnprocessedItems"] = (
-            capo_dynamodb.types.batch_write_item_request_map.serialize_aws_json_1_0(
-                value["unprocessed_items"]
-            )
-        )
-    if "item_collection_metrics" in value:
-        import capo_dynamodb.types.item_collection_metrics_per_table
-
-        out["ItemCollectionMetrics"] = (
-            capo_dynamodb.types.item_collection_metrics_per_table.serialize_aws_json_1_0(
-                value["item_collection_metrics"]
-            )
-        )
-    if "consumed_capacity" in value:
-        import capo_dynamodb.types.consumed_capacity_multiple
-
-        out["ConsumedCapacity"] = (
-            capo_dynamodb.types.consumed_capacity_multiple.serialize_aws_json_1_0(
-                value["consumed_capacity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchWriteItemOutput:
     out: BatchWriteItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("UnprocessedItems") is not None:

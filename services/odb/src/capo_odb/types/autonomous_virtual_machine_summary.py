@@ -39,41 +39,6 @@ class AutonomousVirtualMachineSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutonomousVirtualMachineSummary) -> dict:
-    out: dict = {}
-    if "autonomous_virtual_machine_id" in value:
-        out["autonomousVirtualMachineId"] = value["autonomous_virtual_machine_id"]
-    if "status" in value:
-        import capo_odb.types.resource_status
-
-        out["status"] = capo_odb.types.resource_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "vm_name" in value:
-        out["vmName"] = value["vm_name"]
-    if "db_server_id" in value:
-        out["dbServerId"] = value["db_server_id"]
-    if "db_server_display_name" in value:
-        out["dbServerDisplayName"] = value["db_server_display_name"]
-    if "cpu_core_count" in value:
-        out["cpuCoreCount"] = value["cpu_core_count"]
-    if "memory_size_in_g_bs" in value:
-        out["memorySizeInGBs"] = value["memory_size_in_g_bs"]
-    if "db_node_storage_size_in_g_bs" in value:
-        out["dbNodeStorageSizeInGBs"] = value["db_node_storage_size_in_g_bs"]
-    if "client_ip_address" in value:
-        out["clientIpAddress"] = value["client_ip_address"]
-    if "cloud_autonomous_vm_cluster_id" in value:
-        out["cloudAutonomousVmClusterId"] = value["cloud_autonomous_vm_cluster_id"]
-    if "ocid" in value:
-        out["ocid"] = value["ocid"]
-    if "oci_resource_anchor_name" in value:
-        out["ociResourceAnchorName"] = value["oci_resource_anchor_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutonomousVirtualMachineSummary:
     out: AutonomousVirtualMachineSummary = {}  # type: ignore[typeddict-item]
     if data.get("autonomousVirtualMachineId") is not None:

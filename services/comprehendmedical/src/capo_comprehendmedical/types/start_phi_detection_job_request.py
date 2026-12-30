@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_comprehendmedical.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_comprehendmedical.types.client_request_token_string
     import capo_comprehendmedical.types.iam_role_arn
@@ -71,59 +69,6 @@ def serialize_aws_json_1_1(value: StartPHIDetectionJobRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartPHIDetectionJobRequest:
-    out: StartPHIDetectionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputDataConfig") is not None:
-        import capo_comprehendmedical.types.input_data_config
-
-        out["input_data_config"] = (
-            capo_comprehendmedical.types.input_data_config.deserialize_aws_json_1_1(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPHIDetectionJobRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_comprehendmedical.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_comprehendmedical.types.output_data_config.deserialize_aws_json_1_1(
-                data["OutputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPHIDetectionJobRequest.output_data_config required"
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("KMSKey") is not None:
-        out["kms_key"] = data["KMSKey"]
-    if data.get("LanguageCode") is not None:
-        import capo_comprehendmedical.types.language_code
-
-        out["language_code"] = (
-            capo_comprehendmedical.types.language_code.deserialize_aws_json_1_1(
-                data["LanguageCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_comprehendmedical.types.language_code.LanguageCode", ""
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StartPHIDetectionJobRequest) -> dict:
     out: dict = {}
@@ -153,57 +98,4 @@ def serialize_cbor(value: StartPHIDetectionJobRequest) -> dict:
     out["LanguageCode"] = capo_comprehendmedical.types.language_code.serialize_cbor(
         value["language_code"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartPHIDetectionJobRequest:
-    out: StartPHIDetectionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputDataConfig") is not None:
-        import capo_comprehendmedical.types.input_data_config
-
-        out["input_data_config"] = (
-            capo_comprehendmedical.types.input_data_config.deserialize_cbor(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPHIDetectionJobRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_comprehendmedical.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_comprehendmedical.types.output_data_config.deserialize_cbor(
-                data["OutputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartPHIDetectionJobRequest.output_data_config required"
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("KMSKey") is not None:
-        out["kms_key"] = data["KMSKey"]
-    if data.get("LanguageCode") is not None:
-        import capo_comprehendmedical.types.language_code
-
-        out["language_code"] = (
-            capo_comprehendmedical.types.language_code.deserialize_cbor(
-                data["LanguageCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_comprehendmedical.types.language_code.LanguageCode", ""
-        )
     return out

@@ -13,9 +13,5 @@ HealthStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HealthStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> HealthStatus:
     return cast(HealthStatus, data)

@@ -19,12 +19,3 @@ class DeleteRegistryRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRegistryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRegistryRequest:
-    out: DeleteRegistryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    else:
-        out["registry_id"] = ""
-    return out

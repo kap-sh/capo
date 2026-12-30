@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_supportauthz.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_supportauthz.types.client_token
     import capo_supportauthz.types.description
@@ -57,39 +55,4 @@ def serialize_json(value: CreateSupportPermitInput) -> dict:
         import capo_supportauthz.types.tags
 
         out["tags"] = capo_supportauthz.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateSupportPermitInput:
-    out: CreateSupportPermitInput = {}  # type: ignore[typeddict-item]
-    if data.get("permit") is not None:
-        import capo_supportauthz.types.permit
-
-        out["permit"] = capo_supportauthz.types.permit.deserialize_json(data["permit"])
-    else:
-        raise DeserializationError("CreateSupportPermitInput.permit required")
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("signingKeyInfo") is not None:
-        import capo_supportauthz.types.signing_key_info
-
-        out["signing_key_info"] = (
-            capo_supportauthz.types.signing_key_info.deserialize_json(
-                data["signingKeyInfo"]
-            )
-        )
-    else:
-        out["signing_key_info"] = {"$unknown": {"name": ""}}
-    if data.get("supportCaseDisplayId") is not None:
-        out["support_case_display_id"] = data["supportCaseDisplayId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_supportauthz.types.tags
-
-        out["tags"] = capo_supportauthz.types.tags.deserialize_json(data["tags"])
     return out

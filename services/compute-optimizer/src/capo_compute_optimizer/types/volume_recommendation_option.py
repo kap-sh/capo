@@ -32,45 +32,6 @@ class VolumeRecommendationOption(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VolumeRecommendationOption) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_compute_optimizer.types.volume_configuration
-
-        out["configuration"] = (
-            capo_compute_optimizer.types.volume_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    out["performanceRisk"] = (
-        "NaN"
-        if value.get("performance_risk", 0) != value.get("performance_risk", 0)
-        else "Infinity"
-        if value.get("performance_risk", 0) == float("inf")
-        else "-Infinity"
-        if value.get("performance_risk", 0) == float("-inf")
-        else value.get("performance_risk", 0)
-    )
-    out["rank"] = value.get("rank", 0)
-    if "savings_opportunity" in value:
-        import capo_compute_optimizer.types.savings_opportunity
-
-        out["savingsOpportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.serialize_aws_json_1_0(
-                value["savings_opportunity"]
-            )
-        )
-    if "savings_opportunity_after_discounts" in value:
-        import capo_compute_optimizer.types.ebs_savings_opportunity_after_discounts
-
-        out["savingsOpportunityAfterDiscounts"] = (
-            capo_compute_optimizer.types.ebs_savings_opportunity_after_discounts.serialize_aws_json_1_0(
-                value["savings_opportunity_after_discounts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendationOption:
     out: VolumeRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
@@ -109,37 +70,6 @@ def deserialize_aws_json_1_0(data: dict) -> VolumeRecommendationOption:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VolumeRecommendationOption) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_compute_optimizer.types.volume_configuration
-
-        out["configuration"] = (
-            capo_compute_optimizer.types.volume_configuration.serialize_cbor(
-                value["configuration"]
-            )
-        )
-    out["performanceRisk"] = value.get("performance_risk", 0)
-    out["rank"] = value.get("rank", 0)
-    if "savings_opportunity" in value:
-        import capo_compute_optimizer.types.savings_opportunity
-
-        out["savingsOpportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.serialize_cbor(
-                value["savings_opportunity"]
-            )
-        )
-    if "savings_opportunity_after_discounts" in value:
-        import capo_compute_optimizer.types.ebs_savings_opportunity_after_discounts
-
-        out["savingsOpportunityAfterDiscounts"] = (
-            capo_compute_optimizer.types.ebs_savings_opportunity_after_discounts.serialize_cbor(
-                value["savings_opportunity_after_discounts"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> VolumeRecommendationOption:
     out: VolumeRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

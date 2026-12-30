@@ -33,29 +33,6 @@ def serialize_json(value: SendWhatsAppMessageInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendWhatsAppMessageInput:
-    out: SendWhatsAppMessageInput = {}  # type: ignore[typeddict-item]
-    if data.get("originationPhoneNumberId") is not None:
-        out["origination_phone_number_id"] = data["originationPhoneNumberId"]
-    else:
-        out["origination_phone_number_id"] = ""
-    if data.get("message") is not None:
-        import capo_socialmessaging.types.whats_app_message_blob
-
-        out["message"] = (
-            capo_socialmessaging.types.whats_app_message_blob.deserialize_json(
-                data["message"]
-            )
-        )
-    else:
-        out["message"] = b""
-    if data.get("metaApiVersion") is not None:
-        out["meta_api_version"] = data["metaApiVersion"]
-    else:
-        out["meta_api_version"] = ""
-    return out
-
-
 def redact_sensitive(value: SendWhatsAppMessageInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:

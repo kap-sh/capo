@@ -64,63 +64,6 @@ class InferenceRecommendationsJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceRecommendationsJob) -> dict:
-    out: dict = {}
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "job_description" in value:
-        out["JobDescription"] = value["job_description"]
-    if "job_type" in value:
-        import capo_sagemaker.types.recommendation_job_type
-
-        out["JobType"] = (
-            capo_sagemaker.types.recommendation_job_type.serialize_aws_json_1_1(
-                value["job_type"]
-            )
-        )
-    if "job_arn" in value:
-        out["JobArn"] = value["job_arn"]
-    if "status" in value:
-        import capo_sagemaker.types.recommendation_job_status
-
-        out["Status"] = (
-            capo_sagemaker.types.recommendation_job_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "completion_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CompletionTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["completion_time"]
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "sample_payload_url" in value:
-        out["SamplePayloadUrl"] = value["sample_payload_url"]
-    if "model_package_version_arn" in value:
-        out["ModelPackageVersionArn"] = value["model_package_version_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJob:
     out: InferenceRecommendationsJob = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:

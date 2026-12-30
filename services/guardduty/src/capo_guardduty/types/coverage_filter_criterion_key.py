@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.guardduty#CoverageFilterCriterionKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CoverageFilterCriterionKey: TypeAlias = Literal[
     "ACCOUNT_ID",
@@ -20,7 +20,3 @@ CoverageFilterCriterionKey: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CoverageFilterCriterionKey) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CoverageFilterCriterionKey:
-    return cast(CoverageFilterCriterionKey, data)

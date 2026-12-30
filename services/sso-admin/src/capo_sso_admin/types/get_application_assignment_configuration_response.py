@@ -14,14 +14,6 @@ class GetApplicationAssignmentConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetApplicationAssignmentConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    out["AssignmentRequired"] = value.get("assignment_required", True)
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetApplicationAssignmentConfigurationResponse:

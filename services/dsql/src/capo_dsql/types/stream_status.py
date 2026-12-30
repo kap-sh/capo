@@ -14,9 +14,5 @@ StreamStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> StreamStatus:
     return cast(StreamStatus, data)

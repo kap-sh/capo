@@ -19,15 +19,6 @@ class NotServiceResourceError_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotServiceResourceError_) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NotServiceResourceError_:
     out: NotServiceResourceError_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

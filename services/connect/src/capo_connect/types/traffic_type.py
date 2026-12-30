@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#TrafficType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TrafficType: TypeAlias = Literal[
     "GENERAL",
@@ -11,7 +11,3 @@ TrafficType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TrafficType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TrafficType:
-    return cast(TrafficType, data)

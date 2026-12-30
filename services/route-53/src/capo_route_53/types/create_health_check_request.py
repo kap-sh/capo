@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 from capo_route_53._protocol.xml import Element, SubElement
-from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_route_53.types.health_check_config
@@ -28,26 +27,3 @@ def serialize_xml(value: CreateHealthCheckRequest, parent: Element, tag: str) ->
     capo_route_53.types.health_check_config.serialize_xml(
         value["health_check_config"], el, "HealthCheckConfig"
     )
-
-
-def deserialize_xml(el: Element) -> CreateHealthCheckRequest:
-    out: CreateHealthCheckRequest = {}  # type: ignore[typeddict-item]
-    child_caller_reference = el.find("CallerReference")
-    if child_caller_reference is not None:
-        out["caller_reference"] = str(child_caller_reference.text or "")
-    else:
-        out["caller_reference"] = ""
-    child_health_check_config = el.find("HealthCheckConfig")
-    if child_health_check_config is not None:
-        import capo_route_53.types.health_check_config
-
-        out["health_check_config"] = (
-            capo_route_53.types.health_check_config.deserialize_xml(
-                child_health_check_config
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateHealthCheckRequest.health_check_config required"
-        )
-    return out

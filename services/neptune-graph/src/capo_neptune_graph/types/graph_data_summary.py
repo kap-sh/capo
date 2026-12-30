@@ -52,67 +52,6 @@ class GraphDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphDataSummary) -> dict:
-    out: dict = {}
-    if "num_nodes" in value:
-        out["numNodes"] = value["num_nodes"]
-    if "num_edges" in value:
-        out["numEdges"] = value["num_edges"]
-    if "num_node_labels" in value:
-        out["numNodeLabels"] = value["num_node_labels"]
-    if "num_edge_labels" in value:
-        out["numEdgeLabels"] = value["num_edge_labels"]
-    if "node_labels" in value:
-        import capo_neptune_graph.types.node_labels
-
-        out["nodeLabels"] = capo_neptune_graph.types.node_labels.serialize_json(
-            value["node_labels"]
-        )
-    if "edge_labels" in value:
-        import capo_neptune_graph.types.edge_labels
-
-        out["edgeLabels"] = capo_neptune_graph.types.edge_labels.serialize_json(
-            value["edge_labels"]
-        )
-    if "num_node_properties" in value:
-        out["numNodeProperties"] = value["num_node_properties"]
-    if "num_edge_properties" in value:
-        out["numEdgeProperties"] = value["num_edge_properties"]
-    if "node_properties" in value:
-        import capo_neptune_graph.types.long_valued_map_list
-
-        out["nodeProperties"] = (
-            capo_neptune_graph.types.long_valued_map_list.serialize_json(
-                value["node_properties"]
-            )
-        )
-    if "edge_properties" in value:
-        import capo_neptune_graph.types.long_valued_map_list
-
-        out["edgeProperties"] = (
-            capo_neptune_graph.types.long_valued_map_list.serialize_json(
-                value["edge_properties"]
-            )
-        )
-    if "total_node_property_values" in value:
-        out["totalNodePropertyValues"] = value["total_node_property_values"]
-    if "total_edge_property_values" in value:
-        out["totalEdgePropertyValues"] = value["total_edge_property_values"]
-    if "node_structures" in value:
-        import capo_neptune_graph.types.node_structures
-
-        out["nodeStructures"] = capo_neptune_graph.types.node_structures.serialize_json(
-            value["node_structures"]
-        )
-    if "edge_structures" in value:
-        import capo_neptune_graph.types.edge_structures
-
-        out["edgeStructures"] = capo_neptune_graph.types.edge_structures.serialize_json(
-            value["edge_structures"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GraphDataSummary:
     out: GraphDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("numNodes") is not None:

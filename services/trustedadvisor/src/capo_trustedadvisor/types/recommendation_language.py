@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.trustedadvisor#RecommendationLanguage``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RecommendationLanguage: TypeAlias = Literal[
     "en",
@@ -20,7 +20,3 @@ RecommendationLanguage: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RecommendationLanguage) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RecommendationLanguage:
-    return cast(RecommendationLanguage, data)

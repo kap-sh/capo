@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -46,32 +44,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
     if "client_token" in value:
         pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
-def deserialize_ec2_query(el: Element) -> UpdateCapacityManagerMonitoredTagKeysRequest:
-    out: UpdateCapacityManagerMonitoredTagKeysRequest = {}  # type: ignore[typeddict-item]
-    child_activate_tag_keys = el.find("ActivateTagKey")
-    if child_activate_tag_keys is not None:
-        import capo_ec2.types.value_string_list
-
-        out["activate_tag_keys"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_activate_tag_keys
-            )
-        )
-    child_deactivate_tag_keys = el.find("DeactivateTagKey")
-    if child_deactivate_tag_keys is not None:
-        import capo_ec2.types.value_string_list
-
-        out["deactivate_tag_keys"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_deactivate_tag_keys
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.attributes
     import capo_connect.types.chat_duration_in_minutes
@@ -154,105 +152,6 @@ def serialize_json(value: StartChatContactRequest) -> dict:
         out["ChatStreamingConfiguration"] = (
             capo_connect.types.chat_streaming_configuration.serialize_json(
                 value["chat_streaming_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> StartChatContactRequest:
-    out: StartChatContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactFlowId") is not None:
-        out["contact_flow_id"] = data["ContactFlowId"]
-    else:
-        out["contact_flow_id"] = ""
-    if data.get("Attributes") is not None:
-        import capo_connect.types.attributes
-
-        out["attributes"] = capo_connect.types.attributes.deserialize_json(
-            data["Attributes"]
-        )
-    if data.get("ParticipantDetails") is not None:
-        import capo_connect.types.participant_details
-
-        out["participant_details"] = (
-            capo_connect.types.participant_details.deserialize_json(
-                data["ParticipantDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartChatContactRequest.participant_details required"
-        )
-    if data.get("ParticipantConfiguration") is not None:
-        import capo_connect.types.participant_configuration
-
-        out["participant_configuration"] = (
-            capo_connect.types.participant_configuration.deserialize_json(
-                data["ParticipantConfiguration"]
-            )
-        )
-    if data.get("InitialMessage") is not None:
-        import capo_connect.types.chat_message
-
-        out["initial_message"] = capo_connect.types.chat_message.deserialize_json(
-            data["InitialMessage"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ChatDurationInMinutes") is not None:
-        out["chat_duration_in_minutes"] = data["ChatDurationInMinutes"]
-    if data.get("SupportedMessagingContentTypes") is not None:
-        import capo_connect.types.supported_messaging_content_types
-
-        out["supported_messaging_content_types"] = (
-            capo_connect.types.supported_messaging_content_types.deserialize_json(
-                data["SupportedMessagingContentTypes"]
-            )
-        )
-    if data.get("PersistentChat") is not None:
-        import capo_connect.types.persistent_chat
-
-        out["persistent_chat"] = capo_connect.types.persistent_chat.deserialize_json(
-            data["PersistentChat"]
-        )
-    if data.get("RelatedContactId") is not None:
-        out["related_contact_id"] = data["RelatedContactId"]
-    if data.get("SegmentAttributes") is not None:
-        import capo_connect.types.segment_attributes
-
-        out["segment_attributes"] = (
-            capo_connect.types.segment_attributes.deserialize_json(
-                data["SegmentAttributes"]
-            )
-        )
-    if data.get("CustomerId") is not None:
-        out["customer_id"] = data["CustomerId"]
-    if data.get("DisconnectOnCustomerExit") is not None:
-        import capo_connect.types.disconnect_on_customer_exit
-
-        out["disconnect_on_customer_exit"] = (
-            capo_connect.types.disconnect_on_customer_exit.deserialize_json(
-                data["DisconnectOnCustomerExit"]
-            )
-        )
-    if data.get("ConnectionTypes") is not None:
-        import capo_connect.types.connection_type_list
-
-        out["connection_types"] = (
-            capo_connect.types.connection_type_list.deserialize_json(
-                data["ConnectionTypes"]
-            )
-        )
-    if data.get("ChatStreamingConfiguration") is not None:
-        import capo_connect.types.chat_streaming_configuration
-
-        out["chat_streaming_configuration"] = (
-            capo_connect.types.chat_streaming_configuration.deserialize_json(
-                data["ChatStreamingConfiguration"]
             )
         )
     return out

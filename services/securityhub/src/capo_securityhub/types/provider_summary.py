@@ -25,33 +25,6 @@ class ProviderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderSummary) -> dict:
-    out: dict = {}
-    if "provider_name" in value:
-        import capo_securityhub.types.connector_provider_name
-
-        out["ProviderName"] = (
-            capo_securityhub.types.connector_provider_name.serialize_json(
-                value["provider_name"]
-            )
-        )
-    if "connector_status" in value:
-        import capo_securityhub.types.connector_status
-
-        out["ConnectorStatus"] = capo_securityhub.types.connector_status.serialize_json(
-            value["connector_status"]
-        )
-    if "provider_configuration" in value:
-        import capo_securityhub.types.provider_detail
-
-        out["ProviderConfiguration"] = (
-            capo_securityhub.types.provider_detail.serialize_json(
-                value["provider_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProviderSummary:
     out: ProviderSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProviderName") is not None:

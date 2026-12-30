@@ -8,11 +8,6 @@ class DeleteBotAnalyzerRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBotAnalyzerRecommendationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteBotAnalyzerRecommendationResponse:
     out: DeleteBotAnalyzerRecommendationResponse = {}  # type: ignore[typeddict-item]
     return out

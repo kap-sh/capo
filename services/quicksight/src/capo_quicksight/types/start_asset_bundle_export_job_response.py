@@ -25,17 +25,6 @@ class StartAssetBundleExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAssetBundleExportJobResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "asset_bundle_export_job_id" in value:
-        out["AssetBundleExportJobId"] = value["asset_bundle_export_job_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartAssetBundleExportJobResponse:
     out: StartAssetBundleExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotfleetwise#UpdateMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UpdateMode: TypeAlias = Literal[
     "Overwrite",
@@ -11,7 +11,3 @@ UpdateMode: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: UpdateMode) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> UpdateMode:
-    return cast(UpdateMode, data)

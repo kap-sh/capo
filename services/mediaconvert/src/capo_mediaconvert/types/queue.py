@@ -56,69 +56,6 @@ class Queue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Queue) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "concurrent_jobs" in value:
-        out["concurrentJobs"] = value["concurrent_jobs"]
-    if "created_at" in value:
-        import capo_mediaconvert.types.__timestamp_unix
-
-        out["createdAt"] = capo_mediaconvert.types.__timestamp_unix.serialize_json(
-            value["created_at"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "last_updated" in value:
-        import capo_mediaconvert.types.__timestamp_unix
-
-        out["lastUpdated"] = capo_mediaconvert.types.__timestamp_unix.serialize_json(
-            value["last_updated"]
-        )
-    if "maximum_concurrent_feeds" in value:
-        out["maximumConcurrentFeeds"] = value["maximum_concurrent_feeds"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "pricing_plan" in value:
-        import capo_mediaconvert.types.pricing_plan
-
-        out["pricingPlan"] = capo_mediaconvert.types.pricing_plan.serialize_json(
-            value["pricing_plan"]
-        )
-    if "progressing_jobs_count" in value:
-        out["progressingJobsCount"] = value["progressing_jobs_count"]
-    if "reservation_plan" in value:
-        import capo_mediaconvert.types.reservation_plan
-
-        out["reservationPlan"] = (
-            capo_mediaconvert.types.reservation_plan.serialize_json(
-                value["reservation_plan"]
-            )
-        )
-    if "service_overrides" in value:
-        import capo_mediaconvert.types.__list_of_service_override
-
-        out["serviceOverrides"] = (
-            capo_mediaconvert.types.__list_of_service_override.serialize_json(
-                value["service_overrides"]
-            )
-        )
-    if "status" in value:
-        import capo_mediaconvert.types.queue_status
-
-        out["status"] = capo_mediaconvert.types.queue_status.serialize_json(
-            value["status"]
-        )
-    if "submitted_jobs_count" in value:
-        out["submittedJobsCount"] = value["submitted_jobs_count"]
-    if "type" in value:
-        import capo_mediaconvert.types.type
-
-        out["type"] = capo_mediaconvert.types.type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> Queue:
     out: Queue = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

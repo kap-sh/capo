@@ -44,27 +44,6 @@ def serialize_json(value: UpdateDocumentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDocumentRequest:
-    out: UpdateDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentId") is not None:
-        out["document_id"] = data["DocumentId"]
-    else:
-        out["document_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ParentFolderId") is not None:
-        out["parent_folder_id"] = data["ParentFolderId"]
-    if data.get("ResourceState") is not None:
-        import capo_workdocs.types.resource_state_type
-
-        out["resource_state"] = (
-            capo_workdocs.types.resource_state_type.deserialize_json(
-                data["ResourceState"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateDocumentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

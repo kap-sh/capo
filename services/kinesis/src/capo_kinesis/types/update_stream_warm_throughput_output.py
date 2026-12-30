@@ -22,23 +22,6 @@ class UpdateStreamWarmThroughputOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateStreamWarmThroughputOutput) -> dict:
-    out: dict = {}
-    if "stream_arn" in value:
-        out["StreamARN"] = value["stream_arn"]
-    if "stream_name" in value:
-        out["StreamName"] = value["stream_name"]
-    if "warm_throughput" in value:
-        import capo_kinesis.types.warm_throughput_object
-
-        out["WarmThroughput"] = (
-            capo_kinesis.types.warm_throughput_object.serialize_aws_json_1_1(
-                value["warm_throughput"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateStreamWarmThroughputOutput:
     out: UpdateStreamWarmThroughputOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamARN") is not None:

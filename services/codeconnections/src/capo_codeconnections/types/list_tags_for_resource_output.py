@@ -14,17 +14,6 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTagsForResourceOutput) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_codeconnections.types.tag_list
-
-        out["Tags"] = capo_codeconnections.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTagsForResourceOutput) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_codeconnections.types.tag_list
-
-        out["Tags"] = capo_codeconnections.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

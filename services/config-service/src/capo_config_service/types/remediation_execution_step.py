@@ -26,35 +26,6 @@ class RemediationExecutionStep(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationExecutionStep) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "state" in value:
-        import capo_config_service.types.remediation_execution_step_state
-
-        out["State"] = (
-            capo_config_service.types.remediation_execution_step_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "start_time" in value:
-        import capo_config_service.types.date
-
-        out["StartTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "stop_time" in value:
-        import capo_config_service.types.date
-
-        out["StopTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["stop_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStep:
     out: RemediationExecutionStep = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

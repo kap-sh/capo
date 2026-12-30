@@ -19,15 +19,6 @@ class DeleteImportedKeyMaterialResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteImportedKeyMaterialResponse) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "key_material_id" in value:
-        out["KeyMaterialId"] = value["key_material_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteImportedKeyMaterialResponse:
     out: DeleteImportedKeyMaterialResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

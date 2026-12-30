@@ -47,35 +47,6 @@ def serialize_aws_json_1_1(value: ListServiceVersionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListServiceVersionsRequest:
-    out: ListServiceVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceName") is not None:
-        import capo_snowball.types.service_name
-
-        out["service_name"] = capo_snowball.types.service_name.deserialize_aws_json_1_1(
-            data["ServiceName"]
-        )
-    else:
-        import typing
-
-        out["service_name"] = typing.cast(
-            "capo_snowball.types.service_name.ServiceName", ""
-        )
-    if data.get("DependentServices") is not None:
-        import capo_snowball.types.dependent_service_list
-
-        out["dependent_services"] = (
-            capo_snowball.types.dependent_service_list.deserialize_aws_json_1_1(
-                data["DependentServices"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListServiceVersionsRequest) -> dict:
     out: dict = {}
@@ -96,33 +67,4 @@ def serialize_cbor(value: ListServiceVersionsRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListServiceVersionsRequest:
-    out: ListServiceVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceName") is not None:
-        import capo_snowball.types.service_name
-
-        out["service_name"] = capo_snowball.types.service_name.deserialize_cbor(
-            data["ServiceName"]
-        )
-    else:
-        import typing
-
-        out["service_name"] = typing.cast(
-            "capo_snowball.types.service_name.ServiceName", ""
-        )
-    if data.get("DependentServices") is not None:
-        import capo_snowball.types.dependent_service_list
-
-        out["dependent_services"] = (
-            capo_snowball.types.dependent_service_list.deserialize_cbor(
-                data["DependentServices"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

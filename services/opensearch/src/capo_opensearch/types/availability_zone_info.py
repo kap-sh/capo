@@ -35,27 +35,6 @@ class AvailabilityZoneInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailabilityZoneInfo) -> dict:
-    out: dict = {}
-    if "availability_zone_name" in value:
-        out["AvailabilityZoneName"] = value["availability_zone_name"]
-    if "zone_status" in value:
-        import capo_opensearch.types.zone_status
-
-        out["ZoneStatus"] = capo_opensearch.types.zone_status.serialize_json(
-            value["zone_status"]
-        )
-    if "configured_data_node_count" in value:
-        out["ConfiguredDataNodeCount"] = value["configured_data_node_count"]
-    if "available_data_node_count" in value:
-        out["AvailableDataNodeCount"] = value["available_data_node_count"]
-    if "total_shards" in value:
-        out["TotalShards"] = value["total_shards"]
-    if "total_un_assigned_shards" in value:
-        out["TotalUnAssignedShards"] = value["total_un_assigned_shards"]
-    return out
-
-
 def deserialize_json(data: dict) -> AvailabilityZoneInfo:
     out: AvailabilityZoneInfo = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZoneName") is not None:

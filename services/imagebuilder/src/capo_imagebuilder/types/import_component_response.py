@@ -22,17 +22,6 @@ class ImportComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportComponentResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "component_build_version_arn" in value:
-        out["componentBuildVersionArn"] = value["component_build_version_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportComponentResponse:
     out: ImportComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

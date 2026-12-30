@@ -9,15 +9,6 @@ ResolvedTargetList: TypeAlias = list["capo_fis.types.resolved_target.ResolvedTar
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolvedTargetList) -> list:
-    import capo_fis.types.resolved_target
-
-    out: list = []
-    for item in value:
-        out.append(capo_fis.types.resolved_target.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ResolvedTargetList:
     import capo_fis.types.resolved_target
 

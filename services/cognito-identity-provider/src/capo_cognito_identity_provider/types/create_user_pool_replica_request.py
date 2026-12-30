@@ -37,24 +37,3 @@ def serialize_aws_json_1_1(value: CreateUserPoolReplicaRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateUserPoolReplicaRequest:
-    out: CreateUserPoolReplicaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("RegionName") is not None:
-        out["region_name"] = data["RegionName"]
-    else:
-        out["region_name"] = ""
-    if data.get("UserPoolTags") is not None:
-        import capo_cognito_identity_provider.types.user_pool_tags_type
-
-        out["user_pool_tags"] = (
-            capo_cognito_identity_provider.types.user_pool_tags_type.deserialize_aws_json_1_1(
-                data["UserPoolTags"]
-            )
-        )
-    return out

@@ -14,17 +14,6 @@ class GetSupportedResourceTypesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSupportedResourceTypesOutput) -> dict:
-    out: dict = {}
-    if "resource_types" in value:
-        import capo_backup.types.resource_types
-
-        out["ResourceTypes"] = capo_backup.types.resource_types.serialize_json(
-            value["resource_types"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSupportedResourceTypesOutput:
     out: GetSupportedResourceTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceTypes") is not None:

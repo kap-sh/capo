@@ -25,29 +25,6 @@ class DatasetUpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetUpdateSummary) -> dict:
-    out: dict = {}
-    if "schema_arn" in value:
-        out["schemaArn"] = value["schema_arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetUpdateSummary:
     out: DatasetUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("schemaArn") is not None:

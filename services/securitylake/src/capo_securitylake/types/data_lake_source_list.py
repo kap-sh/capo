@@ -11,15 +11,6 @@ DataLakeSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeSourceList) -> list:
-    import capo_securitylake.types.data_lake_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_securitylake.types.data_lake_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataLakeSourceList:
     import capo_securitylake.types.data_lake_source
 

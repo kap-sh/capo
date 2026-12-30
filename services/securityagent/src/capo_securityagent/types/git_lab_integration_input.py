@@ -37,33 +37,6 @@ def serialize_json(value: GitLabIntegrationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GitLabIntegrationInput:
-    out: GitLabIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("accessToken") is not None:
-        out["access_token"] = data["accessToken"]
-    else:
-        out["access_token"] = ""
-    if data.get("targetUrl") is not None:
-        out["target_url"] = data["targetUrl"]
-    if data.get("tokenType") is not None:
-        import capo_securityagent.types.git_lab_token_type
-
-        out["token_type"] = (
-            capo_securityagent.types.git_lab_token_type.deserialize_json(
-                data["tokenType"]
-            )
-        )
-    else:
-        import typing
-
-        out["token_type"] = typing.cast(
-            "capo_securityagent.types.git_lab_token_type.GitLabTokenType", ""
-        )
-    if data.get("groupId") is not None:
-        out["group_id"] = data["groupId"]
-    return out
-
-
 def redact_sensitive(value: GitLabIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

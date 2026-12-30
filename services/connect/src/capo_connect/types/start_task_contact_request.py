@@ -105,65 +105,6 @@ def serialize_json(value: StartTaskContactRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartTaskContactRequest:
-    out: StartTaskContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("PreviousContactId") is not None:
-        out["previous_contact_id"] = data["PreviousContactId"]
-    if data.get("ContactFlowId") is not None:
-        out["contact_flow_id"] = data["ContactFlowId"]
-    if data.get("Attributes") is not None:
-        import capo_connect.types.attributes
-
-        out["attributes"] = capo_connect.types.attributes.deserialize_json(
-            data["Attributes"]
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("References") is not None:
-        import capo_connect.types.contact_references
-
-        out["references"] = capo_connect.types.contact_references.deserialize_json(
-            data["References"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ScheduledTime") is not None:
-        import capo_connect.types.timestamp
-
-        out["scheduled_time"] = capo_connect.types.timestamp.deserialize_json(
-            data["ScheduledTime"]
-        )
-    if data.get("TaskTemplateId") is not None:
-        out["task_template_id"] = data["TaskTemplateId"]
-    if data.get("QuickConnectId") is not None:
-        out["quick_connect_id"] = data["QuickConnectId"]
-    if data.get("RelatedContactId") is not None:
-        out["related_contact_id"] = data["RelatedContactId"]
-    if data.get("SegmentAttributes") is not None:
-        import capo_connect.types.segment_attributes
-
-        out["segment_attributes"] = (
-            capo_connect.types.segment_attributes.deserialize_json(
-                data["SegmentAttributes"]
-            )
-        )
-    if data.get("Attachments") is not None:
-        import capo_connect.types.task_attachments
-
-        out["attachments"] = capo_connect.types.task_attachments.deserialize_json(
-            data["Attachments"]
-        )
-    return out
-
-
 def redact_sensitive(value: StartTaskContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

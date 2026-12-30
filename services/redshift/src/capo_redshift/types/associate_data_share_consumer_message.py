@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean_optional
     import capo_redshift.types.string
@@ -48,25 +46,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}AllowWrites", "true" if value["allow_writes"] else "false")
         )
-
-
-def deserialize_query(el: Element) -> AssociateDataShareConsumerMessage:
-    out: AssociateDataShareConsumerMessage = {}  # type: ignore[typeddict-item]
-    child_data_share_arn = el.find("DataShareArn")
-    if child_data_share_arn is not None:
-        out["data_share_arn"] = str(child_data_share_arn.text or "")
-    child_associate_entire_account = el.find("AssociateEntireAccount")
-    if child_associate_entire_account is not None:
-        out["associate_entire_account"] = (
-            child_associate_entire_account.text or ""
-        ).lower() == "true"
-    child_consumer_arn = el.find("ConsumerArn")
-    if child_consumer_arn is not None:
-        out["consumer_arn"] = str(child_consumer_arn.text or "")
-    child_consumer_region = el.find("ConsumerRegion")
-    if child_consumer_region is not None:
-        out["consumer_region"] = str(child_consumer_region.text or "")
-    child_allow_writes = el.find("AllowWrites")
-    if child_allow_writes is not None:
-        out["allow_writes"] = (child_allow_writes.text or "").lower() == "true"
-    return out

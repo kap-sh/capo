@@ -19,21 +19,6 @@ class ReadinessCheckSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadinessCheckSummary) -> dict:
-    out: dict = {}
-    if "readiness" in value:
-        import capo_route53_recovery_readiness.types.readiness
-
-        out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.serialize_json(
-                value["readiness"]
-            )
-        )
-    if "readiness_check_name" in value:
-        out["readinessCheckName"] = value["readiness_check_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReadinessCheckSummary:
     out: ReadinessCheckSummary = {}  # type: ignore[typeddict-item]
     if data.get("readiness") is not None:

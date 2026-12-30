@@ -21,9 +21,5 @@ VideoMatrixCoefficients: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoMatrixCoefficients) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> VideoMatrixCoefficients:
     return cast(VideoMatrixCoefficients, data)

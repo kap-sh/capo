@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: FileInput) -> dict:
     if "business_use_case" in value:
         out["BusinessUseCase"] = value["business_use_case"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> FileInput:
-    out: FileInput = {}  # type: ignore[typeddict-item]
-    if data.get("FileURI") is not None:
-        out["file_uri"] = data["FileURI"]
-    else:
-        out["file_uri"] = ""
-    if data.get("BusinessUseCase") is not None:
-        out["business_use_case"] = data["BusinessUseCase"]
-    return out

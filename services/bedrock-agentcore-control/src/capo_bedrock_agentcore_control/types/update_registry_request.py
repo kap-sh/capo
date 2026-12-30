@@ -65,41 +65,6 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateRegistryRequest:
-    out: UpdateRegistryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    else:
-        out["registry_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        import capo_bedrock_agentcore_control.types.updated_description
-
-        out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.deserialize_json(
-                data["description"]
-            )
-        )
-    if data.get("authorizerConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.updated_authorizer_configuration
-
-        out["authorizer_configuration"] = (
-            capo_bedrock_agentcore_control.types.updated_authorizer_configuration.deserialize_json(
-                data["authorizerConfiguration"]
-            )
-        )
-    if data.get("approvalConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.updated_approval_configuration
-
-        out["approval_configuration"] = (
-            capo_bedrock_agentcore_control.types.updated_approval_configuration.deserialize_json(
-                data["approvalConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateRegistryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

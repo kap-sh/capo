@@ -23,17 +23,6 @@ class BatchStartViewerSessionRevocationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchStartViewerSessionRevocationError) -> dict:
-    out: dict = {}
-    out["channelArn"] = value["channel_arn"]
-    out["viewerId"] = value["viewer_id"]
-    if "code" in value:
-        out["code"] = value["code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchStartViewerSessionRevocationError:
     out: BatchStartViewerSessionRevocationError = {}  # type: ignore[typeddict-item]
     if data.get("channelArn") is not None:

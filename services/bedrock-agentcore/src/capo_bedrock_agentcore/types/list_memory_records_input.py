@@ -58,30 +58,3 @@ def serialize_json(value: ListMemoryRecordsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListMemoryRecordsInput:
-    out: ListMemoryRecordsInput = {}  # type: ignore[typeddict-item]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    if data.get("namespacePath") is not None:
-        out["namespace_path"] = data["namespacePath"]
-    if data.get("memoryStrategyId") is not None:
-        out["memory_strategy_id"] = data["memoryStrategyId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("metadataFilters") is not None:
-        import capo_bedrock_agentcore.types.memory_metadata_filter_list
-
-        out["metadata_filters"] = (
-            capo_bedrock_agentcore.types.memory_metadata_filter_list.deserialize_json(
-                data["metadataFilters"]
-            )
-        )
-    return out

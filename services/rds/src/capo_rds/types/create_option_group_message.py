@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
     import capo_rds.types.tag_list
@@ -50,25 +48,3 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateOptionGroupMessage:
-    out: CreateOptionGroupMessage = {}  # type: ignore[typeddict-item]
-    child_option_group_name = el.find("OptionGroupName")
-    if child_option_group_name is not None:
-        out["option_group_name"] = str(child_option_group_name.text or "")
-    child_engine_name = el.find("EngineName")
-    if child_engine_name is not None:
-        out["engine_name"] = str(child_engine_name.text or "")
-    child_major_engine_version = el.find("MajorEngineVersion")
-    if child_major_engine_version is not None:
-        out["major_engine_version"] = str(child_major_engine_version.text or "")
-    child_option_group_description = el.find("OptionGroupDescription")
-    if child_option_group_description is not None:
-        out["option_group_description"] = str(child_option_group_description.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out

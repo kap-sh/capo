@@ -19,15 +19,6 @@ class LabelingJobOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobOutput) -> dict:
-    out: dict = {}
-    if "output_dataset_s3_uri" in value:
-        out["OutputDatasetS3Uri"] = value["output_dataset_s3_uri"]
-    if "final_active_learning_model_arn" in value:
-        out["FinalActiveLearningModelArn"] = value["final_active_learning_model_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LabelingJobOutput:
     out: LabelingJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("OutputDatasetS3Uri") is not None:

@@ -15,16 +15,6 @@ class PutNotificationSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutNotificationSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_rolesanywhere.types.trust_anchor_detail
-
-    out["trustAnchor"] = capo_rolesanywhere.types.trust_anchor_detail.serialize_json(
-        value["trust_anchor"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PutNotificationSettingsResponse:
     out: PutNotificationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustAnchor") is not None:

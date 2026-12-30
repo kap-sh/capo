@@ -28,37 +28,6 @@ class ClusterOperationV2Summary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterOperationV2Summary) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "cluster_type" in value:
-        import capo_kafka.types.cluster_type
-
-        out["clusterType"] = capo_kafka.types.cluster_type.serialize_json(
-            value["cluster_type"]
-        )
-    if "start_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["startTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["endTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["end_time"]
-        )
-    if "operation_arn" in value:
-        out["operationArn"] = value["operation_arn"]
-    if "operation_state" in value:
-        out["operationState"] = value["operation_state"]
-    if "operation_type" in value:
-        out["operationType"] = value["operation_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterOperationV2Summary:
     out: ClusterOperationV2Summary = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:

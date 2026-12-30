@@ -46,50 +46,6 @@ class RoutingEndpointConfigurationInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RoutingEndpointConfigurationInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_subnet_ids" in value:
-        import capo_rds.types.subnet_identifier_list
-
-        capo_rds.types.subnet_identifier_list.serialize_query(
-            value["vpc_subnet_ids"], pairs, f"{key_prefix}VpcSubnetIds"
-        )
-    if "vpc_security_group_ids" in value:
-        import capo_rds.types.vpc_security_group_id_list
-
-        capo_rds.types.vpc_security_group_id_list.serialize_query(
-            value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
-        )
-    if "network_type" in value:
-        import capo_rds.types.endpoint_network_type
-
-        capo_rds.types.endpoint_network_type.serialize_query(
-            value["network_type"], pairs, f"{key_prefix}NetworkType"
-        )
-    if "status" in value:
-        import capo_rds.types.routing_endpoint_status
-
-        capo_rds.types.routing_endpoint_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "endpoint" in value:
-        pairs.append((f"{key_prefix}Endpoint", str(value["endpoint"])))
-    if "reader_endpoint" in value:
-        pairs.append((f"{key_prefix}ReaderEndpoint", str(value["reader_endpoint"])))
-    if "port" in value:
-        pairs.append((f"{key_prefix}Port", str(value["port"])))
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-    if "parameters" in value:
-        import capo_rds.types.routing_endpoint_configuration_parameter_map
-
-        capo_rds.types.routing_endpoint_configuration_parameter_map.serialize_query(
-            value["parameters"], pairs, f"{key_prefix}Parameters"
-        )
-
-
 def deserialize_query(el: Element) -> RoutingEndpointConfigurationInfo:
     out: RoutingEndpointConfigurationInfo = {}  # type: ignore[typeddict-item]
     child_vpc_subnet_ids = el.find("VpcSubnetIds")

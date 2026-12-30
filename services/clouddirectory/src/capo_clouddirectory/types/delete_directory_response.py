@@ -14,12 +14,6 @@ class DeleteDirectoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDirectoryResponse) -> dict:
-    out: dict = {}
-    out["DirectoryArn"] = value["directory_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteDirectoryResponse:
     out: DeleteDirectoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryArn") is not None:

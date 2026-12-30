@@ -17,12 +17,3 @@ class DeleteEventBridgeRuleTemplateRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteEventBridgeRuleTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEventBridgeRuleTemplateRequest:
-    out: DeleteEventBridgeRuleTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

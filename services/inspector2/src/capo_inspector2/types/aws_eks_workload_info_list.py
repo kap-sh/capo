@@ -11,15 +11,6 @@ AwsEksWorkloadInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEksWorkloadInfoList) -> list:
-    import capo_inspector2.types.aws_eks_workload_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector2.types.aws_eks_workload_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AwsEksWorkloadInfoList:
     import capo_inspector2.types.aws_eks_workload_info
 

@@ -21,25 +21,6 @@ class BatchGetAgenticConnectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAgenticConnectorResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_connector_detail_list
-
-    out["Connectors"] = (
-        capo_workspaces.types.agentic_connector_detail_list.serialize_aws_json_1_1(
-            value["connectors"]
-        )
-    )
-    import capo_workspaces.types.agentic_connector_error_list
-
-    out["Errors"] = (
-        capo_workspaces.types.agentic_connector_error_list.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticConnectorResult:
     out: BatchGetAgenticConnectorResult = {}  # type: ignore[typeddict-item]
     if data.get("Connectors") is not None:
@@ -66,23 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticConnectorResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetAgenticConnectorResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_connector_detail_list
-
-    out["Connectors"] = (
-        capo_workspaces.types.agentic_connector_detail_list.serialize_cbor(
-            value["connectors"]
-        )
-    )
-    import capo_workspaces.types.agentic_connector_error_list
-
-    out["Errors"] = capo_workspaces.types.agentic_connector_error_list.serialize_cbor(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetAgenticConnectorResult:
     out: BatchGetAgenticConnectorResult = {}  # type: ignore[typeddict-item]
     if data.get("Connectors") is not None:

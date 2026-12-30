@@ -33,45 +33,6 @@ class Edge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Edge) -> dict:
-    out: dict = {}
-    if "reference_id" in value:
-        out["ReferenceId"] = value["reference_id"]
-    if "start_time" in value:
-        import capo_xray.types.timestamp
-
-        out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_xray.types.timestamp
-
-        out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
-    if "summary_statistics" in value:
-        import capo_xray.types.edge_statistics
-
-        out["SummaryStatistics"] = capo_xray.types.edge_statistics.serialize_json(
-            value["summary_statistics"]
-        )
-    if "response_time_histogram" in value:
-        import capo_xray.types.histogram
-
-        out["ResponseTimeHistogram"] = capo_xray.types.histogram.serialize_json(
-            value["response_time_histogram"]
-        )
-    if "aliases" in value:
-        import capo_xray.types.alias_list
-
-        out["Aliases"] = capo_xray.types.alias_list.serialize_json(value["aliases"])
-    if "edge_type" in value:
-        out["EdgeType"] = value["edge_type"]
-    if "received_event_age_histogram" in value:
-        import capo_xray.types.histogram
-
-        out["ReceivedEventAgeHistogram"] = capo_xray.types.histogram.serialize_json(
-            value["received_event_age_histogram"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Edge:
     out: Edge = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceId") is not None:

@@ -35,27 +35,6 @@ def serialize_json(value: RegisterSubscriptionProviderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegisterSubscriptionProviderRequest:
-    out: RegisterSubscriptionProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubscriptionProviderSource") is not None:
-        out["subscription_provider_source"] = data["SubscriptionProviderSource"]
-    else:
-        out["subscription_provider_source"] = ""
-    if data.get("SecretArn") is not None:
-        out["secret_arn"] = data["SecretArn"]
-    else:
-        out["secret_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_license_manager_linux_subscriptions.types.tags
-
-        out["tags"] = (
-            capo_license_manager_linux_subscriptions.types.tags.deserialize_json(
-                data["Tags"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RegisterSubscriptionProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

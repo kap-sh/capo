@@ -33,20 +33,3 @@ def serialize_aws_json_1_1(value: ApplicationSnapshotConfigurationUpdate) -> dic
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ApplicationSnapshotConfigurationUpdate:
-    out: ApplicationSnapshotConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("SnapshotsEnabledUpdate") is not None:
-        out["snapshots_enabled_update"] = data["SnapshotsEnabledUpdate"]
-    else:
-        out["snapshots_enabled_update"] = False
-    if data.get("SnapshotModeUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.snapshot_mode
-
-        out["snapshot_mode_update"] = (
-            capo_kinesis_analytics_v2.types.snapshot_mode.deserialize_aws_json_1_1(
-                data["SnapshotModeUpdate"]
-            )
-        )
-    return out

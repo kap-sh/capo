@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteSubscriptionFilterRequest) -> dict:
     out["logGroupName"] = value["log_group_name"]
     out["filterName"] = value["filter_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteSubscriptionFilterRequest:
-    out: DeleteSubscriptionFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    else:
-        out["log_group_name"] = ""
-    if data.get("filterName") is not None:
-        out["filter_name"] = data["filterName"]
-    else:
-        out["filter_name"] = ""
-    return out

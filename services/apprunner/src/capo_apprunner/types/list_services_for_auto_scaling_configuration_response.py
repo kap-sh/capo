@@ -17,22 +17,6 @@ class ListServicesForAutoScalingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: ListServicesForAutoScalingConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.service_arn_list
-
-    out["ServiceArnList"] = (
-        capo_apprunner.types.service_arn_list.serialize_aws_json_1_0(
-            value["service_arn_list"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ListServicesForAutoScalingConfigurationResponse:

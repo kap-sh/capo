@@ -37,29 +37,6 @@ def serialize_json(value: WhatsAppChannelSubtypeParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WhatsAppChannelSubtypeParameters:
-    out: WhatsAppChannelSubtypeParameters = {}  # type: ignore[typeddict-item]
-    if data.get("destinationPhoneNumber") is not None:
-        out["destination_phone_number"] = data["destinationPhoneNumber"]
-    else:
-        out["destination_phone_number"] = ""
-    if data.get("connectSourcePhoneNumberArn") is not None:
-        out["connect_source_phone_number_arn"] = data["connectSourcePhoneNumberArn"]
-    if data.get("templateArn") is not None:
-        out["template_arn"] = data["templateArn"]
-    if data.get("templateParameters") is not None:
-        import capo_connectcampaignsv2.types.attributes
-
-        out["template_parameters"] = (
-            capo_connectcampaignsv2.types.attributes.deserialize_json(
-                data["templateParameters"]
-            )
-        )
-    else:
-        out["template_parameters"] = {}
-    return out
-
-
 def redact_sensitive(value: WhatsAppChannelSubtypeParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_phone_number" in value:

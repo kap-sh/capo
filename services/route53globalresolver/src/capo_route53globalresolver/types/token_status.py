@@ -10,9 +10,5 @@ TokenStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TokenStatus:
     return cast(TokenStatus, data)

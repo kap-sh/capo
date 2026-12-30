@@ -45,31 +45,6 @@ def serialize_json(value: AddResourcePermissionsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AddResourcePermissionsRequest:
-    out: AddResourcePermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("Principals") is not None:
-        import capo_workdocs.types.share_principal_list
-
-        out["principals"] = capo_workdocs.types.share_principal_list.deserialize_json(
-            data["Principals"]
-        )
-    else:
-        out["principals"] = []
-    if data.get("NotificationOptions") is not None:
-        import capo_workdocs.types.notification_options
-
-        out["notification_options"] = (
-            capo_workdocs.types.notification_options.deserialize_json(
-                data["NotificationOptions"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AddResourcePermissionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

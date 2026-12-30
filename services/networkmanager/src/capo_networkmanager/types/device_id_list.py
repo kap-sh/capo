@@ -11,7 +11,3 @@ DeviceIdList: TypeAlias = list["capo_networkmanager.types.device_id.DeviceId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: DeviceIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> DeviceIdList:
-    return [item for item in data if item is not None]

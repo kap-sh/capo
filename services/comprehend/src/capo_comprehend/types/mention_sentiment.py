@@ -16,25 +16,6 @@ class MentionSentiment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MentionSentiment) -> dict:
-    out: dict = {}
-    if "sentiment" in value:
-        import capo_comprehend.types.sentiment_type
-
-        out["Sentiment"] = capo_comprehend.types.sentiment_type.serialize_aws_json_1_1(
-            value["sentiment"]
-        )
-    if "sentiment_score" in value:
-        import capo_comprehend.types.sentiment_score
-
-        out["SentimentScore"] = (
-            capo_comprehend.types.sentiment_score.serialize_aws_json_1_1(
-                value["sentiment_score"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MentionSentiment:
     out: MentionSentiment = {}  # type: ignore[typeddict-item]
     if data.get("Sentiment") is not None:
@@ -57,23 +38,6 @@ def deserialize_aws_json_1_1(data: dict) -> MentionSentiment:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MentionSentiment) -> dict:
-    out: dict = {}
-    if "sentiment" in value:
-        import capo_comprehend.types.sentiment_type
-
-        out["Sentiment"] = capo_comprehend.types.sentiment_type.serialize_cbor(
-            value["sentiment"]
-        )
-    if "sentiment_score" in value:
-        import capo_comprehend.types.sentiment_score
-
-        out["SentimentScore"] = capo_comprehend.types.sentiment_score.serialize_cbor(
-            value["sentiment_score"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> MentionSentiment:
     out: MentionSentiment = {}  # type: ignore[typeddict-item]
     if data.get("Sentiment") is not None:

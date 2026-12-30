@@ -16,19 +16,6 @@ class GetSystemInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSystemInstanceResponse) -> dict:
-    out: dict = {}
-    if "description" in value:
-        import capo_iotthingsgraph.types.system_instance_description
-
-        out["description"] = (
-            capo_iotthingsgraph.types.system_instance_description.serialize_aws_json_1_1(
-                value["description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSystemInstanceResponse:
     out: GetSystemInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

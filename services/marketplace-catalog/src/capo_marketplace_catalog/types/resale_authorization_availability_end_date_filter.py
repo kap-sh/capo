@@ -40,24 +40,3 @@ def serialize_json(value: ResaleAuthorizationAvailabilityEndDateFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ResaleAuthorizationAvailabilityEndDateFilter:
-    out: ResaleAuthorizationAvailabilityEndDateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("DateRange") is not None:
-        import capo_marketplace_catalog.types.resale_authorization_availability_end_date_filter_date_range
-
-        out["date_range"] = (
-            capo_marketplace_catalog.types.resale_authorization_availability_end_date_filter_date_range.deserialize_json(
-                data["DateRange"]
-            )
-        )
-    if data.get("ValueList") is not None:
-        import capo_marketplace_catalog.types.resale_authorization_availability_end_date_filter_value_list
-
-        out["value_list"] = (
-            capo_marketplace_catalog.types.resale_authorization_availability_end_date_filter_value_list.deserialize_json(
-                data["ValueList"]
-            )
-        )
-    return out

@@ -69,64 +69,6 @@ class FirewallPolicyV2Response(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FirewallPolicyV2Response) -> dict:
-    out: dict = {}
-    out["FirewallPolicyV2Name"] = value["firewall_policy_v2_name"]
-    out["FirewallPolicyV2Arn"] = value["firewall_policy_v2_arn"]
-    out["FirewallPolicyV2Id"] = value["firewall_policy_v2_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "firewall_policy_v2_status" in value:
-        import capo_network_firewall.types.resource_status
-
-        out["FirewallPolicyV2Status"] = (
-            capo_network_firewall.types.resource_status.serialize_aws_json_1_0(
-                value["firewall_policy_v2_status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "tags" in value:
-        import capo_network_firewall.types.tag_list
-
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    if "consumed_firewall_rule_capacity" in value:
-        out["ConsumedFirewallRuleCapacity"] = value["consumed_firewall_rule_capacity"]
-    if "consumed_ips_rule_capacity" in value:
-        out["ConsumedIpsRuleCapacity"] = value["consumed_ips_rule_capacity"]
-    if "consumed_ips_domain_capacity" in value:
-        out["ConsumedIpsDomainCapacity"] = value["consumed_ips_domain_capacity"]
-    if "number_of_associations" in value:
-        out["NumberOfAssociations"] = value["number_of_associations"]
-    if "encryption_configuration" in value:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
-                value["encryption_configuration"]
-            )
-        )
-    if "errors" in value:
-        import capo_network_firewall.types.firewall_policy_errors
-
-        out["Errors"] = (
-            capo_network_firewall.types.firewall_policy_errors.serialize_aws_json_1_0(
-                value["errors"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_network_firewall.types.last_update_time
-
-        out["LastModifiedTime"] = (
-            capo_network_firewall.types.last_update_time.serialize_aws_json_1_0(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2Response:
     out: FirewallPolicyV2Response = {}  # type: ignore[typeddict-item]
     if data.get("FirewallPolicyV2Name") is not None:
@@ -195,62 +137,6 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2Response:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallPolicyV2Response) -> dict:
-    out: dict = {}
-    out["FirewallPolicyV2Name"] = value["firewall_policy_v2_name"]
-    out["FirewallPolicyV2Arn"] = value["firewall_policy_v2_arn"]
-    out["FirewallPolicyV2Id"] = value["firewall_policy_v2_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "firewall_policy_v2_status" in value:
-        import capo_network_firewall.types.resource_status
-
-        out["FirewallPolicyV2Status"] = (
-            capo_network_firewall.types.resource_status.serialize_cbor(
-                value["firewall_policy_v2_status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "tags" in value:
-        import capo_network_firewall.types.tag_list
-
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
-    if "consumed_firewall_rule_capacity" in value:
-        out["ConsumedFirewallRuleCapacity"] = value["consumed_firewall_rule_capacity"]
-    if "consumed_ips_rule_capacity" in value:
-        out["ConsumedIpsRuleCapacity"] = value["consumed_ips_rule_capacity"]
-    if "consumed_ips_domain_capacity" in value:
-        out["ConsumedIpsDomainCapacity"] = value["consumed_ips_domain_capacity"]
-    if "number_of_associations" in value:
-        out["NumberOfAssociations"] = value["number_of_associations"]
-    if "encryption_configuration" in value:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
-                value["encryption_configuration"]
-            )
-        )
-    if "errors" in value:
-        import capo_network_firewall.types.firewall_policy_errors
-
-        out["Errors"] = (
-            capo_network_firewall.types.firewall_policy_errors.serialize_cbor(
-                value["errors"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_network_firewall.types.last_update_time
-
-        out["LastModifiedTime"] = (
-            capo_network_firewall.types.last_update_time.serialize_cbor(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> FirewallPolicyV2Response:
     out: FirewallPolicyV2Response = {}  # type: ignore[typeddict-item]
     if data.get("FirewallPolicyV2Name") is not None:

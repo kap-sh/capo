@@ -18,14 +18,3 @@ def serialize_json(value: QueryConditionExpression) -> list:
     for item in value:
         out.append(capo_qconnect.types.query_condition.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> QueryConditionExpression:
-    import capo_qconnect.types.query_condition
-
-    out: QueryConditionExpression = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_qconnect.types.query_condition.deserialize_json(item))
-    return out

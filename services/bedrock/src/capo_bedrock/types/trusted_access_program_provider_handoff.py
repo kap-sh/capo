@@ -22,19 +22,6 @@ class TrustedAccessProgramProviderHandoff(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedAccessProgramProviderHandoff) -> dict:
-    out: dict = {}
-    if "enrollment_url" in value:
-        out["enrollmentUrl"] = value["enrollment_url"]
-    out["applicationToken"] = value["application_token"]
-    import capo_bedrock.types.timestamp
-
-    out["applicationTokenExpiresAt"] = capo_bedrock.types.timestamp.serialize_json(
-        value["application_token_expires_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TrustedAccessProgramProviderHandoff:
     out: TrustedAccessProgramProviderHandoff = {}  # type: ignore[typeddict-item]
     if data.get("enrollmentUrl") is not None:

@@ -16,13 +16,6 @@ class CvssScoreAdjustment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CvssScoreAdjustment) -> dict:
-    out: dict = {}
-    out["metric"] = value["metric"]
-    out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> CvssScoreAdjustment:
     out: CvssScoreAdjustment = {}  # type: ignore[typeddict-item]
     if data.get("metric") is not None:

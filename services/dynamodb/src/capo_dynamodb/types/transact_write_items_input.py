@@ -56,36 +56,3 @@ def serialize_aws_json_1_0(value: TransactWriteItemsInput) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TransactWriteItemsInput:
-    out: TransactWriteItemsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TransactItems") is not None:
-        import capo_dynamodb.types.transact_write_item_list
-
-        out["transact_items"] = (
-            capo_dynamodb.types.transact_write_item_list.deserialize_aws_json_1_0(
-                data["TransactItems"]
-            )
-        )
-    else:
-        out["transact_items"] = []
-    if data.get("ReturnConsumedCapacity") is not None:
-        import capo_dynamodb.types.return_consumed_capacity
-
-        out["return_consumed_capacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.deserialize_aws_json_1_0(
-                data["ReturnConsumedCapacity"]
-            )
-        )
-    if data.get("ReturnItemCollectionMetrics") is not None:
-        import capo_dynamodb.types.return_item_collection_metrics
-
-        out["return_item_collection_metrics"] = (
-            capo_dynamodb.types.return_item_collection_metrics.deserialize_aws_json_1_0(
-                data["ReturnItemCollectionMetrics"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

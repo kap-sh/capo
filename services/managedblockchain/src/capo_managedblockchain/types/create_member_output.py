@@ -16,13 +16,6 @@ class CreateMemberOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMemberOutput) -> dict:
-    out: dict = {}
-    if "member_id" in value:
-        out["MemberId"] = value["member_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMemberOutput:
     out: CreateMemberOutput = {}  # type: ignore[typeddict-item]
     if data.get("MemberId") is not None:

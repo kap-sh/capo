@@ -26,28 +26,6 @@ class ImportSnapshotResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ImportSnapshotResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "import_task_id" in value:
-        pairs.append((f"{key_prefix}ImportTaskId", str(value["import_task_id"])))
-    if "snapshot_task_detail" in value:
-        import capo_ec2.types.snapshot_task_detail
-
-        capo_ec2.types.snapshot_task_detail.serialize_ec2_query(
-            value["snapshot_task_detail"], pairs, f"{key_prefix}SnapshotTaskDetail"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ImportSnapshotResult:
     out: ImportSnapshotResult = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")

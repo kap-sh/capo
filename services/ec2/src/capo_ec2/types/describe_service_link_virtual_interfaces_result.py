@@ -21,24 +21,6 @@ class DescribeServiceLinkVirtualInterfacesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeServiceLinkVirtualInterfacesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "service_link_virtual_interfaces" in value:
-        import capo_ec2.types.service_link_virtual_interface_set
-
-        capo_ec2.types.service_link_virtual_interface_set.serialize_ec2_query(
-            value["service_link_virtual_interfaces"],
-            pairs,
-            f"{key_prefix}ServiceLinkVirtualInterfaceSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeServiceLinkVirtualInterfacesResult:
     out: DescribeServiceLinkVirtualInterfacesResult = {}  # type: ignore[typeddict-item]
     child_service_link_virtual_interfaces = el.find("serviceLinkVirtualInterfaceSet")

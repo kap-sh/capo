@@ -50,48 +50,6 @@ class PaymentManagerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentManagerSummary) -> dict:
-    out: dict = {}
-    out["paymentManagerArn"] = value["payment_manager_arn"]
-    out["paymentManagerId"] = value["payment_manager_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.payments_authorizer_type
-
-    out["authorizerType"] = (
-        capo_bedrock_agentcore_control.types.payments_authorizer_type.serialize_json(
-            value["authorizer_type"]
-        )
-    )
-    out["roleArn"] = value["role_arn"]
-    import capo_bedrock_agentcore_control.types.payment_manager_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.payment_manager_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "created_at" in value:
-        import capo_bedrock_agentcore_control.types.date_timestamp
-
-        out["createdAt"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["lastUpdatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PaymentManagerSummary:
     out: PaymentManagerSummary = {}  # type: ignore[typeddict-item]
     if data.get("paymentManagerArn") is not None:

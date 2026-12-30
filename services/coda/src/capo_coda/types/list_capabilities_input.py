@@ -53,36 +53,3 @@ def serialize_aws_json_1_0(value: ListCapabilitiesInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListCapabilitiesInput:
-    out: ListCapabilitiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("OwnerType") is not None:
-        import capo_coda.types.owner_type
-
-        out["owner_type"] = capo_coda.types.owner_type.deserialize_aws_json_1_0(
-            data["OwnerType"]
-        )
-    else:
-        import typing
-
-        out["owner_type"] = typing.cast("capo_coda.types.owner_type.OwnerType", "")
-    if data.get("Name") is not None:
-        import capo_coda.types.string_filter_list
-
-        out["name"] = capo_coda.types.string_filter_list.deserialize_aws_json_1_0(
-            data["Name"]
-        )
-    if data.get("Type") is not None:
-        import capo_coda.types.capability_type_filter_list
-
-        out["type"] = (
-            capo_coda.types.capability_type_filter_list.deserialize_aws_json_1_0(
-                data["Type"]
-            )
-        )
-    return out

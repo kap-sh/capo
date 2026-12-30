@@ -20,12 +20,3 @@ class ListFindingAggregatorsRequest(TypedDict, closed=True):
 def serialize_json(value: ListFindingAggregatorsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListFindingAggregatorsRequest:
-    out: ListFindingAggregatorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

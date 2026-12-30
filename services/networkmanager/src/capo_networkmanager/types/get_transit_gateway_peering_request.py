@@ -17,12 +17,3 @@ class GetTransitGatewayPeeringRequest(TypedDict, closed=True):
 def serialize_json(value: GetTransitGatewayPeeringRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTransitGatewayPeeringRequest:
-    out: GetTransitGatewayPeeringRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PeeringId") is not None:
-        out["peering_id"] = data["PeeringId"]
-    else:
-        out["peering_id"] = ""
-    return out

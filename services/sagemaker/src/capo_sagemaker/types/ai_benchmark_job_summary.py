@@ -35,37 +35,6 @@ class AIBenchmarkJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIBenchmarkJobSummary) -> dict:
-    out: dict = {}
-    if "ai_benchmark_job_name" in value:
-        out["AIBenchmarkJobName"] = value["ai_benchmark_job_name"]
-    if "ai_benchmark_job_arn" in value:
-        out["AIBenchmarkJobArn"] = value["ai_benchmark_job_arn"]
-    if "ai_benchmark_job_status" in value:
-        import capo_sagemaker.types.ai_benchmark_job_status
-
-        out["AIBenchmarkJobStatus"] = (
-            capo_sagemaker.types.ai_benchmark_job_status.serialize_aws_json_1_1(
-                value["ai_benchmark_job_status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "ai_workload_config_name" in value:
-        out["AIWorkloadConfigName"] = value["ai_workload_config_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkJobSummary:
     out: AIBenchmarkJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("AIBenchmarkJobName") is not None:

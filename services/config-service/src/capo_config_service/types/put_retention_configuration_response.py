@@ -16,19 +16,6 @@ class PutRetentionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRetentionConfigurationResponse) -> dict:
-    out: dict = {}
-    if "retention_configuration" in value:
-        import capo_config_service.types.retention_configuration
-
-        out["RetentionConfiguration"] = (
-            capo_config_service.types.retention_configuration.serialize_aws_json_1_1(
-                value["retention_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutRetentionConfigurationResponse:
     out: PutRetentionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RetentionConfiguration") is not None:

@@ -27,16 +27,3 @@ def serialize_json(value: AsymmetricEncryptionAttributes) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AsymmetricEncryptionAttributes:
-    out: AsymmetricEncryptionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("PaddingType") is not None:
-        import capo_payment_cryptography_data.types.padding_type
-
-        out["padding_type"] = (
-            capo_payment_cryptography_data.types.padding_type.deserialize_json(
-                data["PaddingType"]
-            )
-        )
-    return out

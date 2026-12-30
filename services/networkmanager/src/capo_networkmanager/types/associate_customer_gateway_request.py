@@ -32,22 +32,3 @@ def serialize_json(value: AssociateCustomerGatewayRequest) -> dict:
     if "link_id" in value:
         out["LinkId"] = value["link_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateCustomerGatewayRequest:
-    out: AssociateCustomerGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CustomerGatewayArn") is not None:
-        out["customer_gateway_arn"] = data["CustomerGatewayArn"]
-    else:
-        out["customer_gateway_arn"] = ""
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("DeviceId") is not None:
-        out["device_id"] = data["DeviceId"]
-    else:
-        out["device_id"] = ""
-    if data.get("LinkId") is not None:
-        out["link_id"] = data["LinkId"]
-    return out

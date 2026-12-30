@@ -23,25 +23,6 @@ class IngestionJobStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionJobStatistics) -> dict:
-    out: dict = {}
-    out["numberOfDocumentsScanned"] = value.get("number_of_documents_scanned", 0)
-    out["numberOfMetadataDocumentsScanned"] = value.get(
-        "number_of_metadata_documents_scanned", 0
-    )
-    out["numberOfNewDocumentsIndexed"] = value.get("number_of_new_documents_indexed", 0)
-    out["numberOfModifiedDocumentsIndexed"] = value.get(
-        "number_of_modified_documents_indexed", 0
-    )
-    out["numberOfMetadataDocumentsModified"] = value.get(
-        "number_of_metadata_documents_modified", 0
-    )
-    out["numberOfDocumentsDeleted"] = value.get("number_of_documents_deleted", 0)
-    out["numberOfDocumentsFailed"] = value.get("number_of_documents_failed", 0)
-    out["numberOfDocumentsSkipped"] = value.get("number_of_documents_skipped", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> IngestionJobStatistics:
     out: IngestionJobStatistics = {}  # type: ignore[typeddict-item]
     if data.get("numberOfDocumentsScanned") is not None:

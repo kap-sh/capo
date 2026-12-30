@@ -56,38 +56,3 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
             value["schema"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateTableRequest:
-    out: UpdateTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("RetentionProperties") is not None:
-        import capo_timestream_write.types.retention_properties
-
-        out["retention_properties"] = (
-            capo_timestream_write.types.retention_properties.deserialize_aws_json_1_0(
-                data["RetentionProperties"]
-            )
-        )
-    if data.get("MagneticStoreWriteProperties") is not None:
-        import capo_timestream_write.types.magnetic_store_write_properties
-
-        out["magnetic_store_write_properties"] = (
-            capo_timestream_write.types.magnetic_store_write_properties.deserialize_aws_json_1_0(
-                data["MagneticStoreWriteProperties"]
-            )
-        )
-    if data.get("Schema") is not None:
-        import capo_timestream_write.types.schema
-
-        out["schema"] = capo_timestream_write.types.schema.deserialize_aws_json_1_0(
-            data["Schema"]
-        )
-    return out

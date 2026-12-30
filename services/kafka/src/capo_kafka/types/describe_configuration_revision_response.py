@@ -27,29 +27,6 @@ class DescribeConfigurationRevisionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeConfigurationRevisionResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "server_properties" in value:
-        import capo_kafka.types.__blob
-
-        out["serverProperties"] = capo_kafka.types.__blob.serialize_json(
-            value["server_properties"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeConfigurationRevisionResponse:
     out: DescribeConfigurationRevisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

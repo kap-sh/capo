@@ -16,19 +16,6 @@ class CustomTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomTemplateResponse) -> dict:
-    out: dict = {}
-    if "template_type" in value:
-        import capo_connecthealth.types.custom_template_base
-
-        out["templateType"] = (
-            capo_connecthealth.types.custom_template_base.serialize_json(
-                value["template_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CustomTemplateResponse:
     out: CustomTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateType") is not None:

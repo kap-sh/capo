@@ -21,24 +21,6 @@ class WarningDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: WarningDetail, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "type" in value:
-        import capo_cloudformation.types.warning_type
-
-        capo_cloudformation.types.warning_type.serialize_query(
-            value["type"], pairs, f"{key_prefix}Type"
-        )
-    if "properties" in value:
-        import capo_cloudformation.types.warning_properties
-
-        capo_cloudformation.types.warning_properties.serialize_query(
-            value["properties"], pairs, f"{key_prefix}Properties"
-        )
-
-
 def deserialize_query(el: Element) -> WarningDetail:
     out: WarningDetail = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")

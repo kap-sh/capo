@@ -30,21 +30,6 @@ def serialize_json(value: UpdateNetworkRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateNetworkRequest:
-    out: UpdateNetworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("networkName") is not None:
-        out["network_name"] = data["networkName"]
-    else:
-        out["network_name"] = ""
-    if data.get("encryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["encryptionKeyArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateNetworkRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

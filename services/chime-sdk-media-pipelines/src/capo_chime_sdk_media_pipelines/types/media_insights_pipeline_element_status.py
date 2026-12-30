@@ -21,27 +21,6 @@ class MediaInsightsPipelineElementStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaInsightsPipelineElementStatus) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element_type
-
-        out["Type"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "status" in value:
-        import capo_chime_sdk_media_pipelines.types.media_pipeline_element_status
-
-        out["Status"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_element_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MediaInsightsPipelineElementStatus:
     out: MediaInsightsPipelineElementStatus = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

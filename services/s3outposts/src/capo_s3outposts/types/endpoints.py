@@ -9,15 +9,6 @@ Endpoints: TypeAlias = list["capo_s3outposts.types.endpoint.Endpoint"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Endpoints) -> list:
-    import capo_s3outposts.types.endpoint
-
-    out: list = []
-    for item in value:
-        out.append(capo_s3outposts.types.endpoint.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Endpoints:
     import capo_s3outposts.types.endpoint
 

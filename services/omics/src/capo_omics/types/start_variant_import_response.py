@@ -14,12 +14,6 @@ class StartVariantImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartVariantImportResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartVariantImportResponse:
     out: StartVariantImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError, SerializationError
+from capo_verifiedpermissions.errors import DeserializationError
 from capo_verifiedpermissions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -29,25 +29,6 @@ EncryptionState: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionState) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"EncryptionState: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "kmsEncryptionState" in value:
-        import capo_verifiedpermissions.types.kms_encryption_state
-
-        return {
-            "kmsEncryptionState": capo_verifiedpermissions.types.kms_encryption_state.serialize_aws_json_1_0(
-                value["kmsEncryptionState"]
-            )
-        }
-    elif "default" in value:
-        return {"default": {}}
-    else:
-        raise SerializationError("EncryptionState: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> EncryptionState:
     if data.get("kmsEncryptionState") is not None:
         import capo_verifiedpermissions.types.kms_encryption_state

@@ -16,17 +16,6 @@ class CreateMultiplexProgramResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMultiplexProgramResponse) -> dict:
-    out: dict = {}
-    if "multiplex_program" in value:
-        import capo_medialive.types.multiplex_program
-
-        out["multiplexProgram"] = capo_medialive.types.multiplex_program.serialize_json(
-            value["multiplex_program"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMultiplexProgramResponse:
     out: CreateMultiplexProgramResponse = {}  # type: ignore[typeddict-item]
     if data.get("multiplexProgram") is not None:

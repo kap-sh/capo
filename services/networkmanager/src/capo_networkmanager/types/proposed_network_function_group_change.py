@@ -24,19 +24,6 @@ class ProposedNetworkFunctionGroupChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProposedNetworkFunctionGroupChange) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    if "attachment_policy_rule_number" in value:
-        out["AttachmentPolicyRuleNumber"] = value["attachment_policy_rule_number"]
-    if "network_function_group_name" in value:
-        out["NetworkFunctionGroupName"] = value["network_function_group_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProposedNetworkFunctionGroupChange:
     out: ProposedNetworkFunctionGroupChange = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

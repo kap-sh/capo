@@ -16,19 +16,6 @@ class GetRemoteAccessSessionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRemoteAccessSessionResult) -> dict:
-    out: dict = {}
-    if "remote_access_session" in value:
-        import capo_device_farm.types.remote_access_session
-
-        out["remoteAccessSession"] = (
-            capo_device_farm.types.remote_access_session.serialize_aws_json_1_1(
-                value["remote_access_session"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRemoteAccessSessionResult:
     out: GetRemoteAccessSessionResult = {}  # type: ignore[typeddict-item]
     if data.get("remoteAccessSession") is not None:

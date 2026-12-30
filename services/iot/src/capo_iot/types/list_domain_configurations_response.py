@@ -19,21 +19,6 @@ class ListDomainConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDomainConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "domain_configurations" in value:
-        import capo_iot.types.domain_configurations
-
-        out["domainConfigurations"] = (
-            capo_iot.types.domain_configurations.serialize_json(
-                value["domain_configurations"]
-            )
-        )
-    if "next_marker" in value:
-        out["nextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDomainConfigurationsResponse:
     out: ListDomainConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainConfigurations") is not None:

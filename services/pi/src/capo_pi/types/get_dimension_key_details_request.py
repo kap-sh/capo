@@ -48,41 +48,6 @@ def serialize_aws_json_1_1(value: GetDimensionKeyDetailsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetDimensionKeyDetailsRequest:
-    out: GetDimensionKeyDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceType") is not None:
-        import capo_pi.types.service_type
-
-        out["service_type"] = capo_pi.types.service_type.deserialize_aws_json_1_1(
-            data["ServiceType"]
-        )
-    else:
-        import typing
-
-        out["service_type"] = typing.cast("capo_pi.types.service_type.ServiceType", "")
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    else:
-        out["group"] = ""
-    if data.get("GroupIdentifier") is not None:
-        out["group_identifier"] = data["GroupIdentifier"]
-    else:
-        out["group_identifier"] = ""
-    if data.get("RequestedDimensions") is not None:
-        import capo_pi.types.requested_dimension_list
-
-        out["requested_dimensions"] = (
-            capo_pi.types.requested_dimension_list.deserialize_aws_json_1_1(
-                data["RequestedDimensions"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetDimensionKeyDetailsRequest) -> dict:
     out: dict = {}
@@ -100,41 +65,6 @@ def serialize_cbor(value: GetDimensionKeyDetailsRequest) -> dict:
         out["RequestedDimensions"] = (
             capo_pi.types.requested_dimension_list.serialize_cbor(
                 value["requested_dimensions"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetDimensionKeyDetailsRequest:
-    out: GetDimensionKeyDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceType") is not None:
-        import capo_pi.types.service_type
-
-        out["service_type"] = capo_pi.types.service_type.deserialize_cbor(
-            data["ServiceType"]
-        )
-    else:
-        import typing
-
-        out["service_type"] = typing.cast("capo_pi.types.service_type.ServiceType", "")
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    else:
-        out["group"] = ""
-    if data.get("GroupIdentifier") is not None:
-        out["group_identifier"] = data["GroupIdentifier"]
-    else:
-        out["group_identifier"] = ""
-    if data.get("RequestedDimensions") is not None:
-        import capo_pi.types.requested_dimension_list
-
-        out["requested_dimensions"] = (
-            capo_pi.types.requested_dimension_list.deserialize_cbor(
-                data["RequestedDimensions"]
             )
         )
     return out

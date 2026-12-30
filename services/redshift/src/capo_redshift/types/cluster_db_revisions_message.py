@@ -21,20 +21,6 @@ class ClusterDbRevisionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterDbRevisionsMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "cluster_db_revisions" in value:
-        import capo_redshift.types.cluster_db_revisions_list
-
-        capo_redshift.types.cluster_db_revisions_list.serialize_query(
-            value["cluster_db_revisions"], pairs, f"{key_prefix}ClusterDbRevisions"
-        )
-
-
 def deserialize_query(el: Element) -> ClusterDbRevisionsMessage:
     out: ClusterDbRevisionsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

@@ -21,16 +21,6 @@ class NeuronDeviceCoreInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NeuronDeviceCoreInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "count" in value:
-        pairs.append((f"{key_prefix}Count", str(value["count"])))
-    if "version" in value:
-        pairs.append((f"{key_prefix}Version", str(value["version"])))
-
-
 def deserialize_ec2_query(el: Element) -> NeuronDeviceCoreInfo:
     out: NeuronDeviceCoreInfo = {}  # type: ignore[typeddict-item]
     child_count = el.find("count")

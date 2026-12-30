@@ -34,34 +34,6 @@ class GetContactChannelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContactChannelResult) -> dict:
-    out: dict = {}
-    out["ContactArn"] = value["contact_arn"]
-    out["ContactChannelArn"] = value["contact_channel_arn"]
-    out["Name"] = value["name"]
-    import capo_ssm_contacts.types.channel_type
-
-    out["Type"] = capo_ssm_contacts.types.channel_type.serialize_aws_json_1_1(
-        value["type"]
-    )
-    import capo_ssm_contacts.types.contact_channel_address
-
-    out["DeliveryAddress"] = (
-        capo_ssm_contacts.types.contact_channel_address.serialize_aws_json_1_1(
-            value["delivery_address"]
-        )
-    )
-    if "activation_status" in value:
-        import capo_ssm_contacts.types.activation_status
-
-        out["ActivationStatus"] = (
-            capo_ssm_contacts.types.activation_status.serialize_aws_json_1_1(
-                value["activation_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContactChannelResult:
     out: GetContactChannelResult = {}  # type: ignore[typeddict-item]
     if data.get("ContactArn") is not None:

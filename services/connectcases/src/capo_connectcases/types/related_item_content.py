@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connectcases.errors import DeserializationError, SerializationError
+from capo_connectcases.errors import DeserializationError
 from capo_connectcases.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -52,57 +52,6 @@ RelatedItemContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedItemContent) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"RelatedItemContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "contact" in value:
-        import capo_connectcases.types.contact_content
-
-        return {
-            "contact": capo_connectcases.types.contact_content.serialize_json(
-                value["contact"]
-            )
-        }
-    elif "comment" in value:
-        import capo_connectcases.types.comment_content
-
-        return {
-            "comment": capo_connectcases.types.comment_content.serialize_json(
-                value["comment"]
-            )
-        }
-    elif "file" in value:
-        import capo_connectcases.types.file_content
-
-        return {
-            "file": capo_connectcases.types.file_content.serialize_json(value["file"])
-        }
-    elif "sla" in value:
-        import capo_connectcases.types.sla_content
-
-        return {"sla": capo_connectcases.types.sla_content.serialize_json(value["sla"])}
-    elif "connectCase" in value:
-        import capo_connectcases.types.connect_case_content
-
-        return {
-            "connectCase": capo_connectcases.types.connect_case_content.serialize_json(
-                value["connectCase"]
-            )
-        }
-    elif "custom" in value:
-        import capo_connectcases.types.custom_content
-
-        return {
-            "custom": capo_connectcases.types.custom_content.serialize_json(
-                value["custom"]
-            )
-        }
-    else:
-        raise SerializationError("RelatedItemContent: no variant present")
-
-
 def deserialize_json(data: dict) -> RelatedItemContent:
     if data.get("contact") is not None:
         import capo_connectcases.types.contact_content

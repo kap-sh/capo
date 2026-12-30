@@ -33,17 +33,6 @@ def serialize_aws_json_1_1(value: ListPortfoliosInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListPortfoliosInput:
-    out: ListPortfoliosInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListPortfoliosInput) -> dict:
     out: dict = {}
@@ -53,15 +42,4 @@ def serialize_cbor(value: ListPortfoliosInput) -> dict:
         out["PageToken"] = value["page_token"]
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListPortfoliosInput:
-    out: ListPortfoliosInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
     return out

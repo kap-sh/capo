@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.encryption_context_map
     import capo_redshift.types.integration_description
@@ -68,37 +66,3 @@ def serialize_query(
         )
     if "description" in value:
         pairs.append((f"{key_prefix}Description", str(value["description"])))
-
-
-def deserialize_query(el: Element) -> CreateIntegrationMessage:
-    out: CreateIntegrationMessage = {}  # type: ignore[typeddict-item]
-    child_source_arn = el.find("SourceArn")
-    if child_source_arn is not None:
-        out["source_arn"] = str(child_source_arn.text or "")
-    child_target_arn = el.find("TargetArn")
-    if child_target_arn is not None:
-        out["target_arn"] = str(child_target_arn.text or "")
-    child_integration_name = el.find("IntegrationName")
-    if child_integration_name is not None:
-        out["integration_name"] = str(child_integration_name.text or "")
-    child_kms_key_id = el.find("KMSKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_tag_list = el.find("TagList")
-    if child_tag_list is not None:
-        import capo_redshift.types.tag_list
-
-        out["tag_list"] = capo_redshift.types.tag_list.deserialize_query(child_tag_list)
-    child_additional_encryption_context = el.find("AdditionalEncryptionContext")
-    if child_additional_encryption_context is not None:
-        import capo_redshift.types.encryption_context_map
-
-        out["additional_encryption_context"] = (
-            capo_redshift.types.encryption_context_map.deserialize_query(
-                child_additional_encryption_context
-            )
-        )
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    return out

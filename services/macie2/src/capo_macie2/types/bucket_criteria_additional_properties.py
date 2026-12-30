@@ -49,26 +49,3 @@ def serialize_json(value: BucketCriteriaAdditionalProperties) -> dict:
     if "prefix" in value:
         out["prefix"] = value["prefix"]
     return out
-
-
-def deserialize_json(data: dict) -> BucketCriteriaAdditionalProperties:
-    out: BucketCriteriaAdditionalProperties = {}  # type: ignore[typeddict-item]
-    if data.get("eq") is not None:
-        import capo_macie2.types.__list_of__string
-
-        out["eq"] = capo_macie2.types.__list_of__string.deserialize_json(data["eq"])
-    if data.get("gt") is not None:
-        out["gt"] = data["gt"]
-    if data.get("gte") is not None:
-        out["gte"] = data["gte"]
-    if data.get("lt") is not None:
-        out["lt"] = data["lt"]
-    if data.get("lte") is not None:
-        out["lte"] = data["lte"]
-    if data.get("neq") is not None:
-        import capo_macie2.types.__list_of__string
-
-        out["neq"] = capo_macie2.types.__list_of__string.deserialize_json(data["neq"])
-    if data.get("prefix") is not None:
-        out["prefix"] = data["prefix"]
-    return out

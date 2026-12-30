@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopReplicationMessage) -> dict:
     out: dict = {}
     out["ReplicationConfigArn"] = value["replication_config_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopReplicationMessage:
-    out: StopReplicationMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationConfigArn") is not None:
-        out["replication_config_arn"] = data["ReplicationConfigArn"]
-    else:
-        out["replication_config_arn"] = ""
-    return out

@@ -30,22 +30,3 @@ def serialize_json(value: AssociateTransitGatewayConnectPeerRequest) -> dict:
     if "link_id" in value:
         out["LinkId"] = value["link_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateTransitGatewayConnectPeerRequest:
-    out: AssociateTransitGatewayConnectPeerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("TransitGatewayConnectPeerArn") is not None:
-        out["transit_gateway_connect_peer_arn"] = data["TransitGatewayConnectPeerArn"]
-    else:
-        out["transit_gateway_connect_peer_arn"] = ""
-    if data.get("DeviceId") is not None:
-        out["device_id"] = data["DeviceId"]
-    else:
-        out["device_id"] = ""
-    if data.get("LinkId") is not None:
-        out["link_id"] = data["LinkId"]
-    return out

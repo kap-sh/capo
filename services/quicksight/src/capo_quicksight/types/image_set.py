@@ -20,22 +20,6 @@ class ImageSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageSet) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.image
-
-    out["Original"] = capo_quicksight.types.image.serialize_json(value["original"])
-    if "height64" in value:
-        import capo_quicksight.types.image
-
-        out["Height64"] = capo_quicksight.types.image.serialize_json(value["height64"])
-    if "height32" in value:
-        import capo_quicksight.types.image
-
-        out["Height32"] = capo_quicksight.types.image.serialize_json(value["height32"])
-    return out
-
-
 def deserialize_json(data: dict) -> ImageSet:
     out: ImageSet = {}  # type: ignore[typeddict-item]
     if data.get("Original") is not None:

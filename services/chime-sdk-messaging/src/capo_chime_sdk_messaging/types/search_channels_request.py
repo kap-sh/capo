@@ -33,23 +33,6 @@ def serialize_json(value: SearchChannelsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchChannelsRequest:
-    out: SearchChannelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Fields") is not None:
-        import capo_chime_sdk_messaging.types.search_fields
-
-        out["fields"] = capo_chime_sdk_messaging.types.search_fields.deserialize_json(
-            data["Fields"]
-        )
-    else:
-        out["fields"] = []
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 def redact_sensitive(value: SearchChannelsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:

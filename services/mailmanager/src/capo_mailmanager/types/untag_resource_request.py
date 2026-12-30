@@ -28,23 +28,6 @@ def serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UntagResourceRequest:
-    out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_mailmanager.types.tag_key_list
-
-        out["tag_keys"] = capo_mailmanager.types.tag_key_list.deserialize_aws_json_1_0(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UntagResourceRequest) -> dict:
     out: dict = {}
@@ -54,21 +37,4 @@ def serialize_cbor(value: UntagResourceRequest) -> dict:
     out["TagKeys"] = capo_mailmanager.types.tag_key_list.serialize_cbor(
         value["tag_keys"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UntagResourceRequest:
-    out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_mailmanager.types.tag_key_list
-
-        out["tag_keys"] = capo_mailmanager.types.tag_key_list.deserialize_cbor(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
     return out

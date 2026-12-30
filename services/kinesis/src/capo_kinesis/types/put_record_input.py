@@ -57,28 +57,3 @@ def serialize_aws_json_1_1(value: PutRecordInput) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRecordInput:
-    out: PutRecordInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("Data") is not None:
-        import capo_kinesis.types.data
-
-        out["data"] = capo_kinesis.types.data.deserialize_aws_json_1_1(data["Data"])
-    else:
-        out["data"] = b""
-    if data.get("PartitionKey") is not None:
-        out["partition_key"] = data["PartitionKey"]
-    if data.get("ExplicitHashKey") is not None:
-        out["explicit_hash_key"] = data["ExplicitHashKey"]
-    if data.get("SequenceNumberForOrdering") is not None:
-        out["sequence_number_for_ordering"] = data["SequenceNumberForOrdering"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

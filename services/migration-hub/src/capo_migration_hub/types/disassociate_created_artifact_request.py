@@ -37,22 +37,3 @@ def serialize_aws_json_1_1(value: DisassociateCreatedArtifactRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisassociateCreatedArtifactRequest:
-    out: DisassociateCreatedArtifactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProgressUpdateStream") is not None:
-        out["progress_update_stream"] = data["ProgressUpdateStream"]
-    else:
-        out["progress_update_stream"] = ""
-    if data.get("MigrationTaskName") is not None:
-        out["migration_task_name"] = data["MigrationTaskName"]
-    else:
-        out["migration_task_name"] = ""
-    if data.get("CreatedArtifactName") is not None:
-        out["created_artifact_name"] = data["CreatedArtifactName"]
-    else:
-        out["created_artifact_name"] = ""
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

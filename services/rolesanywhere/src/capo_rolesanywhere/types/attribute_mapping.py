@@ -19,19 +19,6 @@ class AttributeMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeMapping) -> dict:
-    out: dict = {}
-    if "certificate_field" in value:
-        out["certificateField"] = value["certificate_field"]
-    if "mapping_rules" in value:
-        import capo_rolesanywhere.types.mapping_rules
-
-        out["mappingRules"] = capo_rolesanywhere.types.mapping_rules.serialize_json(
-            value["mapping_rules"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AttributeMapping:
     out: AttributeMapping = {}  # type: ignore[typeddict-item]
     if data.get("certificateField") is not None:

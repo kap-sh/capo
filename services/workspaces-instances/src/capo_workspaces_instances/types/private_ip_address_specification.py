@@ -27,15 +27,6 @@ def serialize_aws_json_1_0(value: PrivateIpAddressSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PrivateIpAddressSpecification:
-    out: PrivateIpAddressSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("Primary") is not None:
-        out["primary"] = data["Primary"]
-    if data.get("PrivateIpAddress") is not None:
-        out["private_ip_address"] = data["PrivateIpAddress"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PrivateIpAddressSpecification) -> dict:
     out: dict = {}
@@ -43,15 +34,6 @@ def serialize_cbor(value: PrivateIpAddressSpecification) -> dict:
         out["Primary"] = value["primary"]
     if "private_ip_address" in value:
         out["PrivateIpAddress"] = value["private_ip_address"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> PrivateIpAddressSpecification:
-    out: PrivateIpAddressSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("Primary") is not None:
-        out["primary"] = data["Primary"]
-    if data.get("PrivateIpAddress") is not None:
-        out["private_ip_address"] = data["PrivateIpAddress"]
     return out
 
 

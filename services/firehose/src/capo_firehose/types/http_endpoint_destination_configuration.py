@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_firehose.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_firehose.types.cloud_watch_logging_options
     import capo_firehose.types.http_endpoint_buffering_hints
@@ -130,93 +128,6 @@ def serialize_aws_json_1_1(value: HttpEndpointDestinationConfiguration) -> dict:
         out["SecretsManagerConfiguration"] = (
             capo_firehose.types.secrets_manager_configuration.serialize_aws_json_1_1(
                 value["secrets_manager_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> HttpEndpointDestinationConfiguration:
-    out: HttpEndpointDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointConfiguration") is not None:
-        import capo_firehose.types.http_endpoint_configuration
-
-        out["endpoint_configuration"] = (
-            capo_firehose.types.http_endpoint_configuration.deserialize_aws_json_1_1(
-                data["EndpointConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "HttpEndpointDestinationConfiguration.endpoint_configuration required"
-        )
-    if data.get("BufferingHints") is not None:
-        import capo_firehose.types.http_endpoint_buffering_hints
-
-        out["buffering_hints"] = (
-            capo_firehose.types.http_endpoint_buffering_hints.deserialize_aws_json_1_1(
-                data["BufferingHints"]
-            )
-        )
-    if data.get("CloudWatchLoggingOptions") is not None:
-        import capo_firehose.types.cloud_watch_logging_options
-
-        out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
-                data["CloudWatchLoggingOptions"]
-            )
-        )
-    if data.get("RequestConfiguration") is not None:
-        import capo_firehose.types.http_endpoint_request_configuration
-
-        out["request_configuration"] = (
-            capo_firehose.types.http_endpoint_request_configuration.deserialize_aws_json_1_1(
-                data["RequestConfiguration"]
-            )
-        )
-    if data.get("ProcessingConfiguration") is not None:
-        import capo_firehose.types.processing_configuration
-
-        out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
-                data["ProcessingConfiguration"]
-            )
-        )
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    if data.get("RetryOptions") is not None:
-        import capo_firehose.types.http_endpoint_retry_options
-
-        out["retry_options"] = (
-            capo_firehose.types.http_endpoint_retry_options.deserialize_aws_json_1_1(
-                data["RetryOptions"]
-            )
-        )
-    if data.get("S3BackupMode") is not None:
-        import capo_firehose.types.http_endpoint_s3_backup_mode
-
-        out["s3_backup_mode"] = (
-            capo_firehose.types.http_endpoint_s3_backup_mode.deserialize_aws_json_1_1(
-                data["S3BackupMode"]
-            )
-        )
-    if data.get("S3Configuration") is not None:
-        import capo_firehose.types.s3_destination_configuration
-
-        out["s3_configuration"] = (
-            capo_firehose.types.s3_destination_configuration.deserialize_aws_json_1_1(
-                data["S3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "HttpEndpointDestinationConfiguration.s3_configuration required"
-        )
-    if data.get("SecretsManagerConfiguration") is not None:
-        import capo_firehose.types.secrets_manager_configuration
-
-        out["secrets_manager_configuration"] = (
-            capo_firehose.types.secrets_manager_configuration.deserialize_aws_json_1_1(
-                data["SecretsManagerConfiguration"]
             )
         )
     return out

@@ -17,19 +17,6 @@ class StepConsumer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepConsumer) -> dict:
-    out: dict = {}
-    out["stepId"] = value["step_id"]
-    import capo_deadline.types.dependency_consumer_resolution_status
-
-    out["status"] = (
-        capo_deadline.types.dependency_consumer_resolution_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StepConsumer:
     out: StepConsumer = {}  # type: ignore[typeddict-item]
     if data.get("stepId") is not None:

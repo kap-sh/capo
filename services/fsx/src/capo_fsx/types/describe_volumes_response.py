@@ -16,17 +16,6 @@ class DescribeVolumesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeVolumesResponse) -> dict:
-    out: dict = {}
-    if "volumes" in value:
-        import capo_fsx.types.volumes
-
-        out["Volumes"] = capo_fsx.types.volumes.serialize_aws_json_1_1(value["volumes"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeVolumesResponse:
     out: DescribeVolumesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Volumes") is not None:

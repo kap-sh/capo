@@ -18,17 +18,6 @@ class ProvisionedCapacityDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionedCapacityDescription) -> dict:
-    out: dict = {}
-    if "capacity_id" in value:
-        out["CapacityId"] = value["capacity_id"]
-    if "start_date" in value:
-        out["StartDate"] = value["start_date"]
-    if "expiration_date" in value:
-        out["ExpirationDate"] = value["expiration_date"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProvisionedCapacityDescription:
     out: ProvisionedCapacityDescription = {}  # type: ignore[typeddict-item]
     if data.get("CapacityId") is not None:

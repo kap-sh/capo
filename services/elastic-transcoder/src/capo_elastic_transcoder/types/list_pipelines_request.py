@@ -20,12 +20,3 @@ class ListPipelinesRequest(TypedDict, closed=True):
 def serialize_json(value: ListPipelinesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListPipelinesRequest:
-    out: ListPipelinesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Ascending") is not None:
-        out["ascending"] = data["Ascending"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    return out

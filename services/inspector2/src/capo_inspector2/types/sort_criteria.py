@@ -22,16 +22,3 @@ def serialize_json(value: SortCriteria) -> dict:
     out["field"] = value["field"]
     out["sortOrder"] = value["sort_order"]
     return out
-
-
-def deserialize_json(data: dict) -> SortCriteria:
-    out: SortCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("field") is not None:
-        out["field"] = data["field"]
-    else:
-        out["field"] = ""
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    else:
-        out["sort_order"] = ""
-    return out

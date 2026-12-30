@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -27,26 +27,6 @@ class FieldLevelEncryptionProfileSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: FieldLevelEncryptionProfileSummary, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["last_modified_time"], el, "LastModifiedTime"
-    )
-    SubElement(el, "Name").text = str(value["name"])
-    import capo_cloudfront.types.encryption_entities
-
-    capo_cloudfront.types.encryption_entities.serialize_xml(
-        value["encryption_entities"], el, "EncryptionEntities"
-    )
-    if "comment" in value:
-        SubElement(el, "Comment").text = str(value["comment"])
-
-
 def deserialize_xml(el: Element) -> FieldLevelEncryptionProfileSummary:
     out: FieldLevelEncryptionProfileSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

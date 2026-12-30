@@ -28,22 +28,3 @@ def serialize_json(value: CustomerProfilesIntegrationConfig) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> CustomerProfilesIntegrationConfig:
-    out: CustomerProfilesIntegrationConfig = {}  # type: ignore[typeddict-item]
-    if data.get("domainArn") is not None:
-        out["domain_arn"] = data["domainArn"]
-    else:
-        out["domain_arn"] = ""
-    if data.get("objectTypeNames") is not None:
-        import capo_connectcampaignsv2.types.object_type_names_map
-
-        out["object_type_names"] = (
-            capo_connectcampaignsv2.types.object_type_names_map.deserialize_json(
-                data["objectTypeNames"]
-            )
-        )
-    else:
-        out["object_type_names"] = {}
-    return out

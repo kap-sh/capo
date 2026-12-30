@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetCatalogRequest) -> dict:
     out: dict = {}
     out["CatalogId"] = value["catalog_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCatalogRequest:
-    out: GetCatalogRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    else:
-        out["catalog_id"] = ""
-    return out

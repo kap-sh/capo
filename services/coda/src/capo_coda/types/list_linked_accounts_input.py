@@ -32,20 +32,3 @@ def serialize_aws_json_1_0(value: ListLinkedAccountsInput) -> dict:
             value["display_name"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListLinkedAccountsInput:
-    out: ListLinkedAccountsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("DisplayName") is not None:
-        import capo_coda.types.string_filter_list
-
-        out["display_name"] = (
-            capo_coda.types.string_filter_list.deserialize_aws_json_1_0(
-                data["DisplayName"]
-            )
-        )
-    return out

@@ -36,29 +36,6 @@ class BillingGroupCostReportResultElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillingGroupCostReportResultElement) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "aws_cost" in value:
-        out["AWSCost"] = value["aws_cost"]
-    if "proforma_cost" in value:
-        out["ProformaCost"] = value["proforma_cost"]
-    if "margin" in value:
-        out["Margin"] = value["margin"]
-    if "margin_percentage" in value:
-        out["MarginPercentage"] = value["margin_percentage"]
-    if "currency" in value:
-        out["Currency"] = value["currency"]
-    if "attributes" in value:
-        import capo_billingconductor.types.attributes_list
-
-        out["Attributes"] = capo_billingconductor.types.attributes_list.serialize_json(
-            value["attributes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BillingGroupCostReportResultElement:
     out: BillingGroupCostReportResultElement = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

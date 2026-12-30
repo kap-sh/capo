@@ -36,45 +36,6 @@ class SpeakerEnrollmentJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SpeakerEnrollmentJobSummary) -> dict:
-    out: dict = {}
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "job_status" in value:
-        out["JobStatus"] = value["job_status"]
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "created_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["CreatedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "ended_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["EndedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["ended_at"]
-        )
-    if "failure_details" in value:
-        import capo_voice_id.types.failure_details
-
-        out["FailureDetails"] = (
-            capo_voice_id.types.failure_details.serialize_aws_json_1_0(
-                value["failure_details"]
-            )
-        )
-    if "job_progress" in value:
-        import capo_voice_id.types.job_progress
-
-        out["JobProgress"] = capo_voice_id.types.job_progress.serialize_aws_json_1_0(
-            value["job_progress"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SpeakerEnrollmentJobSummary:
     out: SpeakerEnrollmentJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:

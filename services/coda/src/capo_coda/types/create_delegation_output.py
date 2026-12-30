@@ -16,16 +16,6 @@ class CreateDelegationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDelegationOutput) -> dict:
-    out: dict = {}
-    import capo_coda.types.delegation_detail
-
-    out["Delegation"] = capo_coda.types.delegation_detail.serialize_aws_json_1_0(
-        value["delegation"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateDelegationOutput:
     out: CreateDelegationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Delegation") is not None:

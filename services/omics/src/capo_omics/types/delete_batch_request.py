@@ -17,12 +17,3 @@ class DeleteBatchRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteBatchRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBatchRequest:
-    out: DeleteBatchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("batchId") is not None:
-        out["batch_id"] = data["batchId"]
-    else:
-        out["batch_id"] = ""
-    return out

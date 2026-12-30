@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_pinpoint_email.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_pinpoint_email.types.configuration_set_name
     import capo_pinpoint_email.types.event_destination_definition
@@ -35,29 +33,4 @@ def serialize_json(value: UpdateConfigurationSetEventDestinationRequest) -> dict
             value["event_destination"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateConfigurationSetEventDestinationRequest:
-    out: UpdateConfigurationSetEventDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("EventDestinationName") is not None:
-        out["event_destination_name"] = data["EventDestinationName"]
-    else:
-        out["event_destination_name"] = ""
-    if data.get("EventDestination") is not None:
-        import capo_pinpoint_email.types.event_destination_definition
-
-        out["event_destination"] = (
-            capo_pinpoint_email.types.event_destination_definition.deserialize_json(
-                data["EventDestination"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateConfigurationSetEventDestinationRequest.event_destination required"
-        )
     return out

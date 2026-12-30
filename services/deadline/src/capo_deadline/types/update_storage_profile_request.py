@@ -68,45 +68,6 @@ def serialize_json(value: UpdateStorageProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateStorageProfileRequest:
-    out: UpdateStorageProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("storageProfileId") is not None:
-        out["storage_profile_id"] = data["storageProfileId"]
-    else:
-        out["storage_profile_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("osFamily") is not None:
-        import capo_deadline.types.storage_profile_operating_system_family
-
-        out["os_family"] = (
-            capo_deadline.types.storage_profile_operating_system_family.deserialize_json(
-                data["osFamily"]
-            )
-        )
-    if data.get("fileSystemLocationsToAdd") is not None:
-        import capo_deadline.types.file_system_locations_list
-
-        out["file_system_locations_to_add"] = (
-            capo_deadline.types.file_system_locations_list.deserialize_json(
-                data["fileSystemLocationsToAdd"]
-            )
-        )
-    if data.get("fileSystemLocationsToRemove") is not None:
-        import capo_deadline.types.file_system_locations_list
-
-        out["file_system_locations_to_remove"] = (
-            capo_deadline.types.file_system_locations_list.deserialize_json(
-                data["fileSystemLocationsToRemove"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateStorageProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_system_locations_to_add" in value:

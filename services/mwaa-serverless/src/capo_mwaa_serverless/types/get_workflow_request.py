@@ -25,14 +25,3 @@ def serialize_aws_json_1_0(value: GetWorkflowRequest) -> dict:
     if "workflow_version" in value:
         out["WorkflowVersion"] = value["workflow_version"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetWorkflowRequest:
-    out: GetWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkflowArn") is not None:
-        out["workflow_arn"] = data["WorkflowArn"]
-    else:
-        out["workflow_arn"] = ""
-    if data.get("WorkflowVersion") is not None:
-        out["workflow_version"] = data["WorkflowVersion"]
-    return out

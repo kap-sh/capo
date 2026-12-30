@@ -30,35 +30,6 @@ class TrialSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrialSummary) -> dict:
-    out: dict = {}
-    if "trial_arn" in value:
-        out["TrialArn"] = value["trial_arn"]
-    if "trial_name" in value:
-        out["TrialName"] = value["trial_name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "trial_source" in value:
-        import capo_sagemaker.types.trial_source
-
-        out["TrialSource"] = capo_sagemaker.types.trial_source.serialize_aws_json_1_1(
-            value["trial_source"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrialSummary:
     out: TrialSummary = {}  # type: ignore[typeddict-item]
     if data.get("TrialArn") is not None:

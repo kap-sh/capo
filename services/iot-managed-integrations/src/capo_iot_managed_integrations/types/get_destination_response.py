@@ -49,49 +49,6 @@ class GetDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDestinationResponse) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "delivery_destination_arn" in value:
-        out["DeliveryDestinationArn"] = value["delivery_destination_arn"]
-    if "delivery_destination_type" in value:
-        import capo_iot_managed_integrations.types.delivery_destination_type
-
-        out["DeliveryDestinationType"] = (
-            capo_iot_managed_integrations.types.delivery_destination_type.serialize_json(
-                value["delivery_destination_type"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "created_at" in value:
-        import capo_iot_managed_integrations.types.destination_created_at
-
-        out["CreatedAt"] = (
-            capo_iot_managed_integrations.types.destination_created_at.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_iot_managed_integrations.types.destination_updated_at
-
-        out["UpdatedAt"] = (
-            capo_iot_managed_integrations.types.destination_updated_at.serialize_json(
-                value["updated_at"]
-            )
-        )
-    if "tags" in value:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDestinationResponse:
     out: GetDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

@@ -13,22 +13,6 @@ policyGrantingServiceAccessListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: policyGrantingServiceAccessListType,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_iam.types.policy_granting_service_access
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.policy_granting_service_access.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> policyGrantingServiceAccessListType:
     import capo_iam.types.policy_granting_service_access
 
@@ -38,22 +22,6 @@ def deserialize_query(el: Element) -> policyGrantingServiceAccessListType:
             capo_iam.types.policy_granting_service_access.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: policyGrantingServiceAccessListType,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_iam.types.policy_granting_service_access
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.policy_granting_service_access.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

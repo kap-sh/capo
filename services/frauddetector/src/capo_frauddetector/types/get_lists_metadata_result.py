@@ -17,19 +17,6 @@ class GetListsMetadataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetListsMetadataResult) -> dict:
-    out: dict = {}
-    if "lists" in value:
-        import capo_frauddetector.types.allow_deny_lists
-
-        out["lists"] = capo_frauddetector.types.allow_deny_lists.serialize_aws_json_1_1(
-            value["lists"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetListsMetadataResult:
     out: GetListsMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("lists") is not None:

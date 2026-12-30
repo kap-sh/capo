@@ -18,18 +18,6 @@ class InstanceNetworkPerformanceOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceNetworkPerformanceOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "bandwidth_weighting" in value:
-        import capo_ec2.types.instance_bandwidth_weighting
-
-        capo_ec2.types.instance_bandwidth_weighting.serialize_ec2_query(
-            value["bandwidth_weighting"], pairs, f"{key_prefix}BandwidthWeighting"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceNetworkPerformanceOptions:
     out: InstanceNetworkPerformanceOptions = {}  # type: ignore[typeddict-item]
     child_bandwidth_weighting = el.find("bandwidthWeighting")

@@ -18,18 +18,6 @@ class TelemetrySample(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TelemetrySample) -> dict:
-    out: dict = {}
-    if "recorded_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["recordedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-            value["recorded_at"]
-        )
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TelemetrySample:
     out: TelemetrySample = {}  # type: ignore[typeddict-item]
     if data.get("recordedAt") is not None:

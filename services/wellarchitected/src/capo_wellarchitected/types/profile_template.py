@@ -25,33 +25,6 @@ class ProfileTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileTemplate) -> dict:
-    out: dict = {}
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "template_questions" in value:
-        import capo_wellarchitected.types.template_questions
-
-        out["TemplateQuestions"] = (
-            capo_wellarchitected.types.template_questions.serialize_json(
-                value["template_questions"]
-            )
-        )
-    if "created_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileTemplate:
     out: ProfileTemplate = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:

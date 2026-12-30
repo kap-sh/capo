@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.storage_lens_group
@@ -18,16 +18,6 @@ class GetStorageLensGroupResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetStorageLensGroupResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "storage_lens_group" in value:
-        import capo_s3_control.types.storage_lens_group
-
-        capo_s3_control.types.storage_lens_group.serialize_xml(
-            value["storage_lens_group"], el, "StorageLensGroup"
-        )
-
-
 def deserialize_xml(el: Element) -> GetStorageLensGroupResult:
     out: GetStorageLensGroupResult = {}  # type: ignore[typeddict-item]
     child_storage_lens_group = el.find("StorageLensGroup")

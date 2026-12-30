@@ -18,18 +18,6 @@ class GetAccountPropertiesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetAccountPropertiesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "properties" in value:
-        import capo_iam.types.account_properties_map_type
-
-        capo_iam.types.account_properties_map_type.serialize_query(
-            value["properties"], pairs, f"{key_prefix}Properties"
-        )
-
-
 def deserialize_query(el: Element) -> GetAccountPropertiesResponse:
     out: GetAccountPropertiesResponse = {}  # type: ignore[typeddict-item]
     child_properties = el.find("Properties")

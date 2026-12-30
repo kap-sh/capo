@@ -22,23 +22,6 @@ class ListBotVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotVersionsResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version_summaries" in value:
-        import capo_lex_models_v2.types.bot_version_summary_list
-
-        out["botVersionSummaries"] = (
-            capo_lex_models_v2.types.bot_version_summary_list.serialize_json(
-                value["bot_version_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBotVersionsResponse:
     out: ListBotVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

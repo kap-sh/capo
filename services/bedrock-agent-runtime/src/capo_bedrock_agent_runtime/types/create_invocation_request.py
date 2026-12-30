@@ -31,16 +31,3 @@ def serialize_json(value: CreateInvocationRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateInvocationRequest:
-    out: CreateInvocationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("invocationId") is not None:
-        out["invocation_id"] = data["invocationId"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("sessionIdentifier") is not None:
-        out["session_identifier"] = data["sessionIdentifier"]
-    else:
-        out["session_identifier"] = ""
-    return out

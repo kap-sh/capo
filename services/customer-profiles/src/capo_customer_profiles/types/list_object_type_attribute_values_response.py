@@ -19,21 +19,6 @@ class ListObjectTypeAttributeValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListObjectTypeAttributeValuesResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_customer_profiles.types.list_object_type_attribute_values_list
-
-        out["Items"] = (
-            capo_customer_profiles.types.list_object_type_attribute_values_list.serialize_json(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListObjectTypeAttributeValuesResponse:
     out: ListObjectTypeAttributeValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

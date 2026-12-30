@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_forecast.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_forecast.types.arn
     import capo_forecast.types.data_source
@@ -77,47 +75,6 @@ def serialize_aws_json_1_1(value: CreateDatasetImportJobRequest) -> dict:
 
         out["ImportMode"] = capo_forecast.types.import_mode.serialize_aws_json_1_1(
             value["import_mode"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetImportJobRequest:
-    out: CreateDatasetImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetImportJobName") is not None:
-        out["dataset_import_job_name"] = data["DatasetImportJobName"]
-    else:
-        out["dataset_import_job_name"] = ""
-    if data.get("DatasetArn") is not None:
-        out["dataset_arn"] = data["DatasetArn"]
-    else:
-        out["dataset_arn"] = ""
-    if data.get("DataSource") is not None:
-        import capo_forecast.types.data_source
-
-        out["data_source"] = capo_forecast.types.data_source.deserialize_aws_json_1_1(
-            data["DataSource"]
-        )
-    else:
-        raise DeserializationError("CreateDatasetImportJobRequest.data_source required")
-    if data.get("TimestampFormat") is not None:
-        out["timestamp_format"] = data["TimestampFormat"]
-    if data.get("TimeZone") is not None:
-        out["time_zone"] = data["TimeZone"]
-    if data.get("UseGeolocationForTimeZone") is not None:
-        out["use_geolocation_for_time_zone"] = data["UseGeolocationForTimeZone"]
-    if data.get("GeolocationFormat") is not None:
-        out["geolocation_format"] = data["GeolocationFormat"]
-    if data.get("Tags") is not None:
-        import capo_forecast.types.tags
-
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("Format") is not None:
-        out["format"] = data["Format"]
-    if data.get("ImportMode") is not None:
-        import capo_forecast.types.import_mode
-
-        out["import_mode"] = capo_forecast.types.import_mode.deserialize_aws_json_1_1(
-            data["ImportMode"]
         )
     return out
 

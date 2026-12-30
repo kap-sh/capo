@@ -30,30 +30,3 @@ def serialize_json(value: AzElSegments) -> dict:
         value["az_el_segment_list"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AzElSegments:
-    out: AzElSegments = {}  # type: ignore[typeddict-item]
-    if data.get("angleUnit") is not None:
-        import capo_groundstation.types.angle_units
-
-        out["angle_unit"] = capo_groundstation.types.angle_units.deserialize_json(
-            data["angleUnit"]
-        )
-    else:
-        import typing
-
-        out["angle_unit"] = typing.cast(
-            "capo_groundstation.types.angle_units.AngleUnits", ""
-        )
-    if data.get("azElSegmentList") is not None:
-        import capo_groundstation.types.az_el_segment_list
-
-        out["az_el_segment_list"] = (
-            capo_groundstation.types.az_el_segment_list.deserialize_json(
-                data["azElSegmentList"]
-            )
-        )
-    else:
-        out["az_el_segment_list"] = []
-    return out

@@ -38,54 +38,6 @@ class CapacityBlockOfferingSegment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityBlockOfferingSegment, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_type" in value:
-        pairs.append((f"{key_prefix}InstanceType", str(value["instance_type"])))
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "instance_count" in value:
-        pairs.append((f"{key_prefix}InstanceCount", str(value["instance_count"])))
-    if "start_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["start_date"], pairs, f"{key_prefix}StartDate"
-        )
-    if "end_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["end_date"], pairs, f"{key_prefix}EndDate"
-        )
-    if "capacity_block_duration_hours" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CapacityBlockDurationHours",
-                str(value["capacity_block_duration_hours"]),
-            )
-        )
-    if "capacity_block_duration_minutes" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CapacityBlockDurationMinutes",
-                str(value["capacity_block_duration_minutes"]),
-            )
-        )
-    if "upfront_fee" in value:
-        pairs.append((f"{key_prefix}UpfrontFee", str(value["upfront_fee"])))
-    if "currency_code" in value:
-        pairs.append((f"{key_prefix}CurrencyCode", str(value["currency_code"])))
-    if "zone_type" in value:
-        pairs.append((f"{key_prefix}ZoneType", str(value["zone_type"])))
-
-
 def deserialize_ec2_query(el: Element) -> CapacityBlockOfferingSegment:
     out: CapacityBlockOfferingSegment = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")

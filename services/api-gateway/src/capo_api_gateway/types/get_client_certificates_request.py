@@ -20,12 +20,3 @@ class GetClientCertificatesRequest(TypedDict, closed=True):
 def serialize_json(value: GetClientCertificatesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetClientCertificatesRequest:
-    out: GetClientCertificatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("position") is not None:
-        out["position"] = data["position"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

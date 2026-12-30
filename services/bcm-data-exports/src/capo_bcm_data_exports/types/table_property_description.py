@@ -25,25 +25,6 @@ class TablePropertyDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TablePropertyDescription) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "valid_values" in value:
-        import capo_bcm_data_exports.types.generic_string_list
-
-        out["ValidValues"] = (
-            capo_bcm_data_exports.types.generic_string_list.serialize_aws_json_1_1(
-                value["valid_values"]
-            )
-        )
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TablePropertyDescription:
     out: TablePropertyDescription = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

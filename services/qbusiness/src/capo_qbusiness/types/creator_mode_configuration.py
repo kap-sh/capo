@@ -24,22 +24,3 @@ def serialize_json(value: CreatorModeConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreatorModeConfiguration:
-    out: CreatorModeConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("creatorModeControl") is not None:
-        import capo_qbusiness.types.creator_mode_control
-
-        out["creator_mode_control"] = (
-            capo_qbusiness.types.creator_mode_control.deserialize_json(
-                data["creatorModeControl"]
-            )
-        )
-    else:
-        import typing
-
-        out["creator_mode_control"] = typing.cast(
-            "capo_qbusiness.types.creator_mode_control.CreatorModeControl", ""
-        )
-    return out

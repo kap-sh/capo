@@ -22,23 +22,6 @@ class CallbackStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CallbackStepMetadata) -> dict:
-    out: dict = {}
-    if "callback_token" in value:
-        out["CallbackToken"] = value["callback_token"]
-    if "sqs_queue_url" in value:
-        out["SqsQueueUrl"] = value["sqs_queue_url"]
-    if "output_parameters" in value:
-        import capo_sagemaker.types.output_parameter_list
-
-        out["OutputParameters"] = (
-            capo_sagemaker.types.output_parameter_list.serialize_aws_json_1_1(
-                value["output_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CallbackStepMetadata:
     out: CallbackStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CallbackToken") is not None:

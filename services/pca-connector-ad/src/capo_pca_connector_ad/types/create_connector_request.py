@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_pca_connector_ad.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_pca_connector_ad.types.certificate_authority_arn
     import capo_pca_connector_ad.types.client_token
@@ -45,33 +43,4 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
         import capo_pca_connector_ad.types.tags
 
         out["Tags"] = capo_pca_connector_ad.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateConnectorRequest:
-    out: CreateConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("VpcInformation") is not None:
-        import capo_pca_connector_ad.types.vpc_information
-
-        out["vpc_information"] = (
-            capo_pca_connector_ad.types.vpc_information.deserialize_json(
-                data["VpcInformation"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateConnectorRequest.vpc_information required")
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_pca_connector_ad.types.tags
-
-        out["tags"] = capo_pca_connector_ad.types.tags.deserialize_json(data["Tags"])
     return out

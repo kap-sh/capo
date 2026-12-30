@@ -51,33 +51,6 @@ def serialize_json(value: ListContactsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListContactsRequest:
-    out: ListContactsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactListName") is not None:
-        out["contact_list_name"] = data["ContactListName"]
-    else:
-        out["contact_list_name"] = ""
-    if data.get("Filter") is not None:
-        import capo_sesv2.types.list_contacts_filter
-
-        out["filter"] = capo_sesv2.types.list_contacts_filter.deserialize_json(
-            data["Filter"]
-        )
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AttributesToGet") is not None:
-        import capo_sesv2.types.contact_attributes_to_get
-
-        out["attributes_to_get"] = (
-            capo_sesv2.types.contact_attributes_to_get.deserialize_json(
-                data["AttributesToGet"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ListContactsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:

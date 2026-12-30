@@ -42,24 +42,3 @@ def serialize_aws_json_1_1(value: ListStepsInput) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListStepsInput:
-    out: ListStepsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("StepStates") is not None:
-        import capo_emr.types.step_state_list
-
-        out["step_states"] = capo_emr.types.step_state_list.deserialize_aws_json_1_1(
-            data["StepStates"]
-        )
-    if data.get("StepIds") is not None:
-        import capo_emr.types.xml_string_list
-
-        out["step_ids"] = capo_emr.types.xml_string_list.deserialize_aws_json_1_1(
-            data["StepIds"]
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

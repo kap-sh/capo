@@ -23,22 +23,3 @@ def serialize_json(value: UpdateCampaignDialerConfigRequest) -> dict:
         value["dialer_config"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCampaignDialerConfigRequest:
-    out: UpdateCampaignDialerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("dialerConfig") is not None:
-        import capo_connectcampaigns.types.dialer_config
-
-        out["dialer_config"] = (
-            capo_connectcampaigns.types.dialer_config.deserialize_json(
-                data["dialerConfig"]
-            )
-        )
-    else:
-        out["dialer_config"] = {"$unknown": {"name": ""}}
-    return out

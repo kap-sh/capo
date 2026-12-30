@@ -1,8 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iam#assignmentStatusType``."""
 
-from typing import Literal, TypeAlias, cast
-
-from capo_iam._protocol.xml import Element
+from typing import Literal, TypeAlias
 
 assignmentStatusType: TypeAlias = Literal[
     "Assigned",
@@ -16,15 +14,7 @@ def to_query_text(value: assignmentStatusType) -> str:
     return value
 
 
-def from_query_text(text: str) -> assignmentStatusType:
-    return cast(assignmentStatusType, text)
-
-
 def serialize_query(
     value: assignmentStatusType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     pairs.append((prefix, to_query_text(value)))
-
-
-def deserialize_query(el: Element) -> assignmentStatusType:
-    return from_query_text(el.text or "")

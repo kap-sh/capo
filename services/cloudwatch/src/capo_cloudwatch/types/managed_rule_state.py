@@ -19,15 +19,6 @@ class ManagedRuleState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManagedRuleState) -> dict:
-    out: dict = {}
-    if "rule_name" in value:
-        out["RuleName"] = value["rule_name"]
-    if "state" in value:
-        out["State"] = value["state"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ManagedRuleState:
     out: ManagedRuleState = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
@@ -38,16 +29,6 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedRuleState:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ManagedRuleState, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rule_name" in value:
-        pairs.append((f"{key_prefix}RuleName", str(value["rule_name"])))
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-
-
 def deserialize_query(el: Element) -> ManagedRuleState:
     out: ManagedRuleState = {}  # type: ignore[typeddict-item]
     child_rule_name = el.find("RuleName")
@@ -60,15 +41,6 @@ def deserialize_query(el: Element) -> ManagedRuleState:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ManagedRuleState) -> dict:
-    out: dict = {}
-    if "rule_name" in value:
-        out["RuleName"] = value["rule_name"]
-    if "state" in value:
-        out["State"] = value["state"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ManagedRuleState:
     out: ManagedRuleState = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:

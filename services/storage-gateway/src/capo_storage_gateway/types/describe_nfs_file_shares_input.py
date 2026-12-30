@@ -26,18 +26,3 @@ def serialize_aws_json_1_1(value: DescribeNFSFileSharesInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeNFSFileSharesInput:
-    out: DescribeNFSFileSharesInput = {}  # type: ignore[typeddict-item]
-    if data.get("FileShareARNList") is not None:
-        import capo_storage_gateway.types.file_share_arn_list
-
-        out["file_share_arn_list"] = (
-            capo_storage_gateway.types.file_share_arn_list.deserialize_aws_json_1_1(
-                data["FileShareARNList"]
-            )
-        )
-    else:
-        out["file_share_arn_list"] = []
-    return out

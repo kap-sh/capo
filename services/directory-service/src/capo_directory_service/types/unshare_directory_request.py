@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_directory_service.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_directory_service.types.directory_id
     import capo_directory_service.types.unshare_target
@@ -32,25 +30,6 @@ def serialize_aws_json_1_1(value: UnshareDirectoryRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UnshareDirectoryRequest:
-    out: UnshareDirectoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("UnshareTarget") is not None:
-        import capo_directory_service.types.unshare_target
-
-        out["unshare_target"] = (
-            capo_directory_service.types.unshare_target.deserialize_aws_json_1_1(
-                data["UnshareTarget"]
-            )
-        )
-    else:
-        raise DeserializationError("UnshareDirectoryRequest.unshare_target required")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UnshareDirectoryRequest) -> dict:
     out: dict = {}
@@ -60,23 +39,4 @@ def serialize_cbor(value: UnshareDirectoryRequest) -> dict:
     out["UnshareTarget"] = capo_directory_service.types.unshare_target.serialize_cbor(
         value["unshare_target"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UnshareDirectoryRequest:
-    out: UnshareDirectoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("UnshareTarget") is not None:
-        import capo_directory_service.types.unshare_target
-
-        out["unshare_target"] = (
-            capo_directory_service.types.unshare_target.deserialize_cbor(
-                data["UnshareTarget"]
-            )
-        )
-    else:
-        raise DeserializationError("UnshareDirectoryRequest.unshare_target required")
     return out

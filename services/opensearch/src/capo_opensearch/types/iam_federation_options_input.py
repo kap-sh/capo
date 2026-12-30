@@ -33,14 +33,3 @@ def serialize_json(value: IAMFederationOptionsInput) -> dict:
     if "roles_key" in value:
         out["RolesKey"] = value["roles_key"]
     return out
-
-
-def deserialize_json(data: dict) -> IAMFederationOptionsInput:
-    out: IAMFederationOptionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("SubjectKey") is not None:
-        out["subject_key"] = data["SubjectKey"]
-    if data.get("RolesKey") is not None:
-        out["roles_key"] = data["RolesKey"]
-    return out

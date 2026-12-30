@@ -30,18 +30,3 @@ def serialize_aws_json_1_0(value: ShardFilter) -> dict:
     if "shard_id" in value:
         out["shardId"] = value["shard_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ShardFilter:
-    out: ShardFilter = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_keyspacesstreams.types.shard_filter_type
-
-        out["type"] = (
-            capo_keyspacesstreams.types.shard_filter_type.deserialize_aws_json_1_0(
-                data["type"]
-            )
-        )
-    if data.get("shardId") is not None:
-        out["shard_id"] = data["shardId"]
-    return out

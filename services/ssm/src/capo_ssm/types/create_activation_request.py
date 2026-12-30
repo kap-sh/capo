@@ -68,38 +68,3 @@ def serialize_aws_json_1_1(value: CreateActivationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateActivationRequest:
-    out: CreateActivationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DefaultInstanceName") is not None:
-        out["default_instance_name"] = data["DefaultInstanceName"]
-    if data.get("IamRole") is not None:
-        out["iam_role"] = data["IamRole"]
-    else:
-        out["iam_role"] = ""
-    if data.get("RegistrationLimit") is not None:
-        out["registration_limit"] = data["RegistrationLimit"]
-    if data.get("ExpirationDate") is not None:
-        import capo_ssm.types.expiration_date
-
-        out["expiration_date"] = (
-            capo_ssm.types.expiration_date.deserialize_aws_json_1_1(
-                data["ExpirationDate"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_ssm.types.tag_list
-
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("RegistrationMetadata") is not None:
-        import capo_ssm.types.registration_metadata_list
-
-        out["registration_metadata"] = (
-            capo_ssm.types.registration_metadata_list.deserialize_aws_json_1_1(
-                data["RegistrationMetadata"]
-            )
-        )
-    return out

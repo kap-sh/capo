@@ -19,21 +19,6 @@ class ListHumanTaskUisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListHumanTaskUisResponse) -> dict:
-    out: dict = {}
-    if "human_task_ui_summaries" in value:
-        import capo_sagemaker.types.human_task_ui_summaries
-
-        out["HumanTaskUiSummaries"] = (
-            capo_sagemaker.types.human_task_ui_summaries.serialize_aws_json_1_1(
-                value["human_task_ui_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListHumanTaskUisResponse:
     out: ListHumanTaskUisResponse = {}  # type: ignore[typeddict-item]
     if data.get("HumanTaskUiSummaries") is not None:

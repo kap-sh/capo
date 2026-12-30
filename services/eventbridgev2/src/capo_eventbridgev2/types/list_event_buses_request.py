@@ -34,16 +34,3 @@ def serialize_cbor(value: ListEventBusesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListEventBusesRequest:
-    out: ListEventBusesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NamePrefix") is not None:
-        out["name_prefix"] = data["NamePrefix"]
-    if data.get("EventBusAccountId") is not None:
-        out["event_bus_account_id"] = data["EventBusAccountId"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -39,24 +39,3 @@ def serialize_aws_json_1_1(value: AttachmentsSource) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttachmentsSource:
-    out: AttachmentsSource = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        import capo_ssm.types.attachments_source_key
-
-        out["key"] = capo_ssm.types.attachments_source_key.deserialize_aws_json_1_1(
-            data["Key"]
-        )
-    if data.get("Values") is not None:
-        import capo_ssm.types.attachments_source_values
-
-        out["values"] = (
-            capo_ssm.types.attachments_source_values.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

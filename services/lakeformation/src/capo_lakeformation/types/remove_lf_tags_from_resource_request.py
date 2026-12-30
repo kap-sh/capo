@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lakeformation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lakeformation.types.catalog_id_string
     import capo_lakeformation.types.lf_tags_list
@@ -38,27 +36,4 @@ def serialize_json(value: RemoveLFTagsFromResourceRequest) -> dict:
     out["LFTags"] = capo_lakeformation.types.lf_tags_list.serialize_json(
         value["lf_tags"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> RemoveLFTagsFromResourceRequest:
-    out: RemoveLFTagsFromResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("Resource") is not None:
-        import capo_lakeformation.types.resource
-
-        out["resource"] = capo_lakeformation.types.resource.deserialize_json(
-            data["Resource"]
-        )
-    else:
-        raise DeserializationError("RemoveLFTagsFromResourceRequest.resource required")
-    if data.get("LFTags") is not None:
-        import capo_lakeformation.types.lf_tags_list
-
-        out["lf_tags"] = capo_lakeformation.types.lf_tags_list.deserialize_json(
-            data["LFTags"]
-        )
-    else:
-        out["lf_tags"] = []
     return out

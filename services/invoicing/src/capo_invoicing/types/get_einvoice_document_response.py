@@ -20,18 +20,6 @@ class GetEinvoiceDocumentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEinvoiceDocumentResponse) -> dict:
-    out: dict = {}
-    out["EinvoiceId"] = value["einvoice_id"]
-    import capo_invoicing.types.document_format
-
-    out["DocumentFormat"] = capo_invoicing.types.document_format.serialize_aws_json_1_0(
-        value["document_format"]
-    )
-    out["Document"] = value["document"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEinvoiceDocumentResponse:
     out: GetEinvoiceDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("EinvoiceId") is not None:

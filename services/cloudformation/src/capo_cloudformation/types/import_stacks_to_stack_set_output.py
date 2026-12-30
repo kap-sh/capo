@@ -18,14 +18,6 @@ class ImportStacksToStackSetOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ImportStacksToStackSetOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "operation_id" in value:
-        pairs.append((f"{key_prefix}OperationId", str(value["operation_id"])))
-
-
 def deserialize_query(el: Element) -> ImportStacksToStackSetOutput:
     out: ImportStacksToStackSetOutput = {}  # type: ignore[typeddict-item]
     child_operation_id = el.find("OperationId")

@@ -17,13 +17,6 @@ class CreateDatasetExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetExportJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["workspaceName"] = value["workspace_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDatasetExportJobResponse:
     out: CreateDatasetExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

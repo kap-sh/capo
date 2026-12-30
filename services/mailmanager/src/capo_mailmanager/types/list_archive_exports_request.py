@@ -30,19 +30,6 @@ def serialize_aws_json_1_0(value: ListArchiveExportsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListArchiveExportsRequest:
-    out: ListArchiveExportsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ArchiveId") is not None:
-        out["archive_id"] = data["ArchiveId"]
-    else:
-        out["archive_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListArchiveExportsRequest) -> dict:
     out: dict = {}
@@ -51,17 +38,4 @@ def serialize_cbor(value: ListArchiveExportsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListArchiveExportsRequest:
-    out: ListArchiveExportsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ArchiveId") is not None:
-        out["archive_id"] = data["ArchiveId"]
-    else:
-        out["archive_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
     return out

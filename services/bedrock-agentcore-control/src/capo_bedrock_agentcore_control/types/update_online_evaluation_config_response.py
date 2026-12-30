@@ -29,36 +29,6 @@ class UpdateOnlineEvaluationConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOnlineEvaluationConfigResponse) -> dict:
-    out: dict = {}
-    out["onlineEvaluationConfigArn"] = value["online_evaluation_config_arn"]
-    out["onlineEvaluationConfigId"] = value["online_evaluation_config_id"]
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.online_evaluation_config_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.online_evaluation_config_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.online_evaluation_execution_status
-
-    out["executionStatus"] = (
-        capo_bedrock_agentcore_control.types.online_evaluation_execution_status.serialize_json(
-            value["execution_status"]
-        )
-    )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateOnlineEvaluationConfigResponse:
     out: UpdateOnlineEvaluationConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("onlineEvaluationConfigArn") is not None:

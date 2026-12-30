@@ -21,27 +21,6 @@ class BatchGetCustomEntityTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetCustomEntityTypesResponse) -> dict:
-    out: dict = {}
-    if "custom_entity_types" in value:
-        import capo_glue.types.custom_entity_types
-
-        out["CustomEntityTypes"] = (
-            capo_glue.types.custom_entity_types.serialize_aws_json_1_1(
-                value["custom_entity_types"]
-            )
-        )
-    if "custom_entity_types_not_found" in value:
-        import capo_glue.types.custom_entity_type_names
-
-        out["CustomEntityTypesNotFound"] = (
-            capo_glue.types.custom_entity_type_names.serialize_aws_json_1_1(
-                value["custom_entity_types_not_found"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetCustomEntityTypesResponse:
     out: BatchGetCustomEntityTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomEntityTypes") is not None:

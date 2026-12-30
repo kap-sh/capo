@@ -11,17 +11,6 @@ ReferenceMaterialList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReferenceMaterialList) -> list:
-    import capo_partnercentral_marketing.types.reference_material
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_marketing.types.reference_material.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> ReferenceMaterialList:
     import capo_partnercentral_marketing.types.reference_material
 

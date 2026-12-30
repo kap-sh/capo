@@ -43,28 +43,3 @@ def serialize_json(value: CreateWorkerRequest) -> dict:
 
         out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateWorkerRequest:
-    out: CreateWorkerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("fleetId") is not None:
-        out["fleet_id"] = data["fleetId"]
-    else:
-        out["fleet_id"] = ""
-    if data.get("hostProperties") is not None:
-        import capo_deadline.types.host_properties_request
-
-        out["host_properties"] = (
-            capo_deadline.types.host_properties_request.deserialize_json(
-                data["hostProperties"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_deadline.types.tags
-
-        out["tags"] = capo_deadline.types.tags.deserialize_json(data["tags"])
-    return out

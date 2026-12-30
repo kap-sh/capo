@@ -23,18 +23,3 @@ class DeleteRumMetricsDestinationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRumMetricsDestinationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRumMetricsDestinationRequest:
-    out: DeleteRumMetricsDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppMonitorName") is not None:
-        out["app_monitor_name"] = data["AppMonitorName"]
-    else:
-        out["app_monitor_name"] = ""
-    if data.get("Destination") is not None:
-        out["destination"] = data["Destination"]
-    else:
-        out["destination"] = ""
-    if data.get("DestinationArn") is not None:
-        out["destination_arn"] = data["DestinationArn"]
-    return out

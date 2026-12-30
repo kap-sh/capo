@@ -31,37 +31,6 @@ class GetIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetIntegrationResponse) -> dict:
-    out: dict = {}
-    if "integration_name" in value:
-        out["integrationName"] = value["integration_name"]
-    if "integration_type" in value:
-        import capo_cloudwatch_logs.types.integration_type
-
-        out["integrationType"] = (
-            capo_cloudwatch_logs.types.integration_type.serialize_aws_json_1_1(
-                value["integration_type"]
-            )
-        )
-    if "integration_status" in value:
-        import capo_cloudwatch_logs.types.integration_status
-
-        out["integrationStatus"] = (
-            capo_cloudwatch_logs.types.integration_status.serialize_aws_json_1_1(
-                value["integration_status"]
-            )
-        )
-    if "integration_details" in value:
-        import capo_cloudwatch_logs.types.integration_details
-
-        out["integrationDetails"] = (
-            capo_cloudwatch_logs.types.integration_details.serialize_aws_json_1_1(
-                value["integration_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetIntegrationResponse:
     out: GetIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationName") is not None:

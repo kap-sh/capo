@@ -16,16 +16,6 @@ class GetNamespaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetNamespaceResponse) -> dict:
-    out: dict = {}
-    import capo_redshift_serverless.types.namespace
-
-    out["namespace"] = capo_redshift_serverless.types.namespace.serialize_aws_json_1_1(
-        value["namespace"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetNamespaceResponse:
     out: GetNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:

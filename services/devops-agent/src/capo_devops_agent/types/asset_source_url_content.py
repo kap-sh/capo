@@ -18,12 +18,3 @@ def serialize_json(value: AssetSourceUrlContent) -> dict:
     out: dict = {}
     out["url"] = value["url"]
     return out
-
-
-def deserialize_json(data: dict) -> AssetSourceUrlContent:
-    out: AssetSourceUrlContent = {}  # type: ignore[typeddict-item]
-    if data.get("url") is not None:
-        out["url"] = data["url"]
-    else:
-        out["url"] = ""
-    return out

@@ -18,14 +18,3 @@ def serialize_json(value: UpstreamRepositoryList) -> list:
     for item in value:
         out.append(capo_codeartifact.types.upstream_repository.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> UpstreamRepositoryList:
-    import capo_codeartifact.types.upstream_repository
-
-    out: UpstreamRepositoryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_codeartifact.types.upstream_repository.deserialize_json(item))
-    return out

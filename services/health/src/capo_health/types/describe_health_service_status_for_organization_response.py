@@ -16,17 +16,6 @@ class DescribeHealthServiceStatusForOrganizationResponse(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeHealthServiceStatusForOrganizationResponse,
-) -> dict:
-    out: dict = {}
-    if "health_service_access_status_for_organization" in value:
-        out["healthServiceAccessStatusForOrganization"] = value[
-            "health_service_access_status_for_organization"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeHealthServiceStatusForOrganizationResponse:
@@ -39,15 +28,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeHealthServiceStatusForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "health_service_access_status_for_organization" in value:
-        out["healthServiceAccessStatusForOrganization"] = value[
-            "health_service_access_status_for_organization"
-        ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeHealthServiceStatusForOrganizationResponse:
     out: DescribeHealthServiceStatusForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("healthServiceAccessStatusForOrganization") is not None:

@@ -32,30 +32,6 @@ def serialize_aws_json_1_0(value: DeleteSyncConfigurationInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DeleteSyncConfigurationInput:
-    out: DeleteSyncConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("SyncType") is not None:
-        import capo_codeconnections.types.sync_configuration_type
-
-        out["sync_type"] = (
-            capo_codeconnections.types.sync_configuration_type.deserialize_aws_json_1_0(
-                data["SyncType"]
-            )
-        )
-    else:
-        import typing
-
-        out["sync_type"] = typing.cast(
-            "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
-            "",
-        )
-    if data.get("ResourceName") is not None:
-        out["resource_name"] = data["ResourceName"]
-    else:
-        out["resource_name"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteSyncConfigurationInput) -> dict:
     out: dict = {}
@@ -65,28 +41,4 @@ def serialize_cbor(value: DeleteSyncConfigurationInput) -> dict:
         value["sync_type"]
     )
     out["ResourceName"] = value["resource_name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteSyncConfigurationInput:
-    out: DeleteSyncConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("SyncType") is not None:
-        import capo_codeconnections.types.sync_configuration_type
-
-        out["sync_type"] = (
-            capo_codeconnections.types.sync_configuration_type.deserialize_cbor(
-                data["SyncType"]
-            )
-        )
-    else:
-        import typing
-
-        out["sync_type"] = typing.cast(
-            "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
-            "",
-        )
-    if data.get("ResourceName") is not None:
-        out["resource_name"] = data["ResourceName"]
-    else:
-        out["resource_name"] = ""
     return out

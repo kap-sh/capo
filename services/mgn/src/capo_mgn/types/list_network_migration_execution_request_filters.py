@@ -40,24 +40,3 @@ def serialize_json(value: ListNetworkMigrationExecutionRequestFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListNetworkMigrationExecutionRequestFilters:
-    out: ListNetworkMigrationExecutionRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("networkMigrationExecutionIDs") is not None:
-        import capo_mgn.types.network_migration_execution_i_ds_filter
-
-        out["network_migration_execution_i_ds"] = (
-            capo_mgn.types.network_migration_execution_i_ds_filter.deserialize_json(
-                data["networkMigrationExecutionIDs"]
-            )
-        )
-    if data.get("networkMigrationExecutionStatuses") is not None:
-        import capo_mgn.types.network_migration_execution_statuses_filter
-
-        out["network_migration_execution_statuses"] = (
-            capo_mgn.types.network_migration_execution_statuses_filter.deserialize_json(
-                data["networkMigrationExecutionStatuses"]
-            )
-        )
-    return out

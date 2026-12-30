@@ -31,37 +31,6 @@ class MonitoredResourceIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitoredResourceIdentifier) -> dict:
-    out: dict = {}
-    if "monitored_resource_name" in value:
-        out["MonitoredResourceName"] = value["monitored_resource_name"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "resource_permission" in value:
-        import capo_devops_guru.types.resource_permission
-
-        out["ResourcePermission"] = (
-            capo_devops_guru.types.resource_permission.serialize_json(
-                value["resource_permission"]
-            )
-        )
-    if "last_updated" in value:
-        import capo_devops_guru.types.timestamp
-
-        out["LastUpdated"] = capo_devops_guru.types.timestamp.serialize_json(
-            value["last_updated"]
-        )
-    if "resource_collection" in value:
-        import capo_devops_guru.types.resource_collection
-
-        out["ResourceCollection"] = (
-            capo_devops_guru.types.resource_collection.serialize_json(
-                value["resource_collection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MonitoredResourceIdentifier:
     out: MonitoredResourceIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("MonitoredResourceName") is not None:

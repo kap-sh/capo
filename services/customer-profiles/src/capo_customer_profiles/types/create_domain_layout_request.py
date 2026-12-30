@@ -53,51 +53,6 @@ def serialize_json(value: CreateDomainLayoutRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateDomainLayoutRequest:
-    out: CreateDomainLayoutRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("LayoutDefinitionName") is not None:
-        out["layout_definition_name"] = data["LayoutDefinitionName"]
-    else:
-        out["layout_definition_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("IsDefault") is not None:
-        out["is_default"] = data["IsDefault"]
-    if data.get("LayoutType") is not None:
-        import capo_customer_profiles.types.layout_type
-
-        out["layout_type"] = capo_customer_profiles.types.layout_type.deserialize_json(
-            data["LayoutType"]
-        )
-    else:
-        import typing
-
-        out["layout_type"] = typing.cast(
-            "capo_customer_profiles.types.layout_type.LayoutType", ""
-        )
-    if data.get("Layout") is not None:
-        out["layout"] = data["Layout"]
-    else:
-        out["layout"] = ""
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateDomainLayoutRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

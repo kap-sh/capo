@@ -31,43 +31,6 @@ class GuardrailTrace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTrace) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_bedrock_agent_runtime.types.guardrail_action
-
-        out["action"] = (
-            capo_bedrock_agent_runtime.types.guardrail_action.serialize_json(
-                value["action"]
-            )
-        )
-    if "trace_id" in value:
-        out["traceId"] = value["trace_id"]
-    if "input_assessments" in value:
-        import capo_bedrock_agent_runtime.types.guardrail_assessment_list
-
-        out["inputAssessments"] = (
-            capo_bedrock_agent_runtime.types.guardrail_assessment_list.serialize_json(
-                value["input_assessments"]
-            )
-        )
-    if "output_assessments" in value:
-        import capo_bedrock_agent_runtime.types.guardrail_assessment_list
-
-        out["outputAssessments"] = (
-            capo_bedrock_agent_runtime.types.guardrail_assessment_list.serialize_json(
-                value["output_assessments"]
-            )
-        )
-    if "metadata" in value:
-        import capo_bedrock_agent_runtime.types.metadata
-
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailTrace:
     out: GuardrailTrace = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

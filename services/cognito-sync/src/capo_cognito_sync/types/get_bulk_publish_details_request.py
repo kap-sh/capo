@@ -17,12 +17,3 @@ class GetBulkPublishDetailsRequest(TypedDict, closed=True):
 def serialize_json(value: GetBulkPublishDetailsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBulkPublishDetailsRequest:
-    out: GetBulkPublishDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    return out

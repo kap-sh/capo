@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.fpga_image_attribute_name
@@ -98,70 +96,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Description", str(value["description"])))
     if "name" in value:
         pairs.append((f"{key_prefix}Name", str(value["name"])))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyFpgaImageAttributeRequest:
-    out: ModifyFpgaImageAttributeRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_fpga_image_id = el.find("FpgaImageId")
-    if child_fpga_image_id is not None:
-        out["fpga_image_id"] = str(child_fpga_image_id.text or "")
-    child_attribute = el.find("Attribute")
-    if child_attribute is not None:
-        import capo_ec2.types.fpga_image_attribute_name
-
-        out["attribute"] = (
-            capo_ec2.types.fpga_image_attribute_name.deserialize_ec2_query(
-                child_attribute
-            )
-        )
-    child_operation_type = el.find("OperationType")
-    if child_operation_type is not None:
-        import capo_ec2.types.operation_type
-
-        out["operation_type"] = capo_ec2.types.operation_type.deserialize_ec2_query(
-            child_operation_type
-        )
-    child_user_ids = el.find("UserId")
-    if child_user_ids is not None:
-        import capo_ec2.types.user_id_string_list
-
-        out["user_ids"] = capo_ec2.types.user_id_string_list.deserialize_ec2_query(
-            child_user_ids
-        )
-    child_user_groups = el.find("UserGroup")
-    if child_user_groups is not None:
-        import capo_ec2.types.user_group_string_list
-
-        out["user_groups"] = (
-            capo_ec2.types.user_group_string_list.deserialize_ec2_query(
-                child_user_groups
-            )
-        )
-    child_product_codes = el.find("ProductCode")
-    if child_product_codes is not None:
-        import capo_ec2.types.product_code_string_list
-
-        out["product_codes"] = (
-            capo_ec2.types.product_code_string_list.deserialize_ec2_query(
-                child_product_codes
-            )
-        )
-    child_load_permission = el.find("LoadPermission")
-    if child_load_permission is not None:
-        import capo_ec2.types.load_permission_modifications
-
-        out["load_permission"] = (
-            capo_ec2.types.load_permission_modifications.deserialize_ec2_query(
-                child_load_permission
-            )
-        )
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    return out

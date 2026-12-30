@@ -17,12 +17,3 @@ class GetArtifactUrlRequest(TypedDict, closed=True):
 def serialize_json(value: GetArtifactUrlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetArtifactUrlRequest:
-    out: GetArtifactUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("artifactId") is not None:
-        out["artifact_id"] = data["artifactId"]
-    else:
-        out["artifact_id"] = ""
-    return out

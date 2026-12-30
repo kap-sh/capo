@@ -36,33 +36,6 @@ class GeneratedAnswerResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeneratedAnswerResult) -> dict:
-    out: dict = {}
-    if "question_text" in value:
-        out["QuestionText"] = value["question_text"]
-    if "answer_status" in value:
-        import capo_quicksight.types.generated_answer_status
-
-        out["AnswerStatus"] = (
-            capo_quicksight.types.generated_answer_status.serialize_json(
-                value["answer_status"]
-            )
-        )
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "topic_name" in value:
-        out["TopicName"] = value["topic_name"]
-    if "restatement" in value:
-        out["Restatement"] = value["restatement"]
-    if "question_id" in value:
-        out["QuestionId"] = value["question_id"]
-    if "answer_id" in value:
-        out["AnswerId"] = value["answer_id"]
-    if "question_url" in value:
-        out["QuestionUrl"] = value["question_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GeneratedAnswerResult:
     out: GeneratedAnswerResult = {}  # type: ignore[typeddict-item]
     if data.get("QuestionText") is not None:

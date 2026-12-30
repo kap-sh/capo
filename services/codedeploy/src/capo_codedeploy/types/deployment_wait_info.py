@@ -19,18 +19,6 @@ class DeploymentWaitInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentWaitInfo) -> dict:
-    out: dict = {}
-    import capo_codedeploy.types.deployment_wait_reason
-
-    out["reason"] = capo_codedeploy.types.deployment_wait_reason.serialize_aws_json_1_1(
-        value["reason"]
-    )
-    if "waiting_behind_deployment_id" in value:
-        out["waitingBehindDeploymentId"] = value["waiting_behind_deployment_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeploymentWaitInfo:
     out: DeploymentWaitInfo = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
@@ -53,18 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentWaitInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentWaitInfo) -> dict:
-    out: dict = {}
-    import capo_codedeploy.types.deployment_wait_reason
-
-    out["reason"] = capo_codedeploy.types.deployment_wait_reason.serialize_cbor(
-        value["reason"]
-    )
-    if "waiting_behind_deployment_id" in value:
-        out["waitingBehindDeploymentId"] = value["waiting_behind_deployment_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeploymentWaitInfo:
     out: DeploymentWaitInfo = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:

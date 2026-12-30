@@ -103,65 +103,6 @@ def serialize_json(value: CreateMeetingRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMeetingRequest:
-    out: CreateMeetingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    if data.get("MediaRegion") is not None:
-        out["media_region"] = data["MediaRegion"]
-    else:
-        out["media_region"] = ""
-    if data.get("MeetingHostId") is not None:
-        out["meeting_host_id"] = data["MeetingHostId"]
-    if data.get("ExternalMeetingId") is not None:
-        out["external_meeting_id"] = data["ExternalMeetingId"]
-    else:
-        out["external_meeting_id"] = ""
-    if data.get("NotificationsConfiguration") is not None:
-        import capo_chime_sdk_meetings.types.notifications_configuration
-
-        out["notifications_configuration"] = (
-            capo_chime_sdk_meetings.types.notifications_configuration.deserialize_json(
-                data["NotificationsConfiguration"]
-            )
-        )
-    if data.get("MeetingFeatures") is not None:
-        import capo_chime_sdk_meetings.types.meeting_features_configuration
-
-        out["meeting_features"] = (
-            capo_chime_sdk_meetings.types.meeting_features_configuration.deserialize_json(
-                data["MeetingFeatures"]
-            )
-        )
-    if data.get("PrimaryMeetingId") is not None:
-        out["primary_meeting_id"] = data["PrimaryMeetingId"]
-    if data.get("TenantIds") is not None:
-        import capo_chime_sdk_meetings.types.tenant_id_list
-
-        out["tenant_ids"] = (
-            capo_chime_sdk_meetings.types.tenant_id_list.deserialize_json(
-                data["TenantIds"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_meetings.types.tag_list
-
-        out["tags"] = capo_chime_sdk_meetings.types.tag_list.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("MediaPlacementNetworkType") is not None:
-        import capo_chime_sdk_meetings.types.media_placement_network_type
-
-        out["media_placement_network_type"] = (
-            capo_chime_sdk_meetings.types.media_placement_network_type.deserialize_json(
-                data["MediaPlacementNetworkType"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateMeetingRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_request_token" in value:

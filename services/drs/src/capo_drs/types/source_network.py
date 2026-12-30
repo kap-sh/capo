@@ -47,39 +47,6 @@ class SourceNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceNetwork) -> dict:
-    out: dict = {}
-    if "source_network_id" in value:
-        out["sourceNetworkID"] = value["source_network_id"]
-    if "source_vpc_id" in value:
-        out["sourceVpcID"] = value["source_vpc_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
-    if "replication_status" in value:
-        out["replicationStatus"] = value["replication_status"]
-    if "replication_status_details" in value:
-        out["replicationStatusDetails"] = value["replication_status_details"]
-    if "cfn_stack_name" in value:
-        out["cfnStackName"] = value["cfn_stack_name"]
-    if "source_region" in value:
-        out["sourceRegion"] = value["source_region"]
-    if "source_account_id" in value:
-        out["sourceAccountID"] = value["source_account_id"]
-    if "last_recovery" in value:
-        import capo_drs.types.recovery_life_cycle
-
-        out["lastRecovery"] = capo_drs.types.recovery_life_cycle.serialize_json(
-            value["last_recovery"]
-        )
-    if "launched_vpc_id" in value:
-        out["launchedVpcID"] = value["launched_vpc_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SourceNetwork:
     out: SourceNetwork = {}  # type: ignore[typeddict-item]
     if data.get("sourceNetworkID") is not None:

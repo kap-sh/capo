@@ -50,36 +50,3 @@ def serialize_aws_json_1_1(value: CompleteLayerUploadRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CompleteLayerUploadRequest:
-    out: CompleteLayerUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("repositoryType") is not None:
-        import capo_ecr_public.types.repository_type
-
-        out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
-                data["repositoryType"]
-            )
-        )
-    if data.get("uploadId") is not None:
-        out["upload_id"] = data["uploadId"]
-    else:
-        out["upload_id"] = ""
-    if data.get("layerDigests") is not None:
-        import capo_ecr_public.types.layer_digest_list
-
-        out["layer_digests"] = (
-            capo_ecr_public.types.layer_digest_list.deserialize_aws_json_1_1(
-                data["layerDigests"]
-            )
-        )
-    else:
-        out["layer_digests"] = []
-    return out

@@ -33,18 +33,6 @@ class NeighborConnectionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NeighborConnectionDetail) -> dict:
-    out: dict = {}
-    out["sourceServerId"] = value["source_server_id"]
-    out["destinationServerId"] = value["destination_server_id"]
-    if "destination_port" in value:
-        out["destinationPort"] = value["destination_port"]
-    if "transport_protocol" in value:
-        out["transportProtocol"] = value["transport_protocol"]
-    out["connectionsCount"] = value.get("connections_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NeighborConnectionDetail:
     out: NeighborConnectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerId") is not None:

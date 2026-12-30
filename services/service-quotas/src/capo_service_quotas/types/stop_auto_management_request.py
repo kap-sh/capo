@@ -11,8 +11,3 @@ class StopAutoManagementRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: StopAutoManagementRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopAutoManagementRequest:
-    out: StopAutoManagementRequest = {}  # type: ignore[typeddict-item]
-    return out

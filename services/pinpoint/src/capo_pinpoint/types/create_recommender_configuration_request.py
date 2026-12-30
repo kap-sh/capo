@@ -26,16 +26,3 @@ def serialize_json(value: CreateRecommenderConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateRecommenderConfigurationRequest:
-    out: CreateRecommenderConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CreateRecommenderConfiguration") is not None:
-        import capo_pinpoint.types.create_recommender_configuration_shape
-
-        out["create_recommender_configuration"] = (
-            capo_pinpoint.types.create_recommender_configuration_shape.deserialize_json(
-                data["CreateRecommenderConfiguration"]
-            )
-        )
-    return out

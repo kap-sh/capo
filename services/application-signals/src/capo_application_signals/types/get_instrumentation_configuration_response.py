@@ -16,18 +16,6 @@ class GetInstrumentationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInstrumentationConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.instrumentation_configuration
-
-    out["Configuration"] = (
-        capo_application_signals.types.instrumentation_configuration.serialize_json(
-            value["configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetInstrumentationConfigurationResponse:
     out: GetInstrumentationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:

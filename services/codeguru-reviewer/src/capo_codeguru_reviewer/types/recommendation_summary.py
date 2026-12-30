@@ -40,41 +40,6 @@ class RecommendationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationSummary) -> dict:
-    out: dict = {}
-    if "file_path" in value:
-        out["FilePath"] = value["file_path"]
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "start_line" in value:
-        out["StartLine"] = value["start_line"]
-    if "end_line" in value:
-        out["EndLine"] = value["end_line"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "recommendation_category" in value:
-        import capo_codeguru_reviewer.types.recommendation_category
-
-        out["RecommendationCategory"] = (
-            capo_codeguru_reviewer.types.recommendation_category.serialize_json(
-                value["recommendation_category"]
-            )
-        )
-    if "rule_metadata" in value:
-        import capo_codeguru_reviewer.types.rule_metadata
-
-        out["RuleMetadata"] = capo_codeguru_reviewer.types.rule_metadata.serialize_json(
-            value["rule_metadata"]
-        )
-    if "severity" in value:
-        import capo_codeguru_reviewer.types.severity
-
-        out["Severity"] = capo_codeguru_reviewer.types.severity.serialize_json(
-            value["severity"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationSummary:
     out: RecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("FilePath") is not None:

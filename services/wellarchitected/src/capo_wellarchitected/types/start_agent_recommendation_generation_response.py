@@ -34,42 +34,6 @@ class StartAgentRecommendationGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAgentRecommendationGenerationResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["profileArn"] = value["profile_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_wellarchitected.types.generation_status
-
-    out["status"] = capo_wellarchitected.types.generation_status.serialize_json(
-        value["status"]
-    )
-    if "estimated_completion_time" in value:
-        import capo_wellarchitected._protocol.serialize
-
-        out["estimatedCompletionTime"] = (
-            capo_wellarchitected._protocol.serialize.fmt_date_time(
-                value["estimated_completion_time"]
-            )
-        )
-    out["createdBy"] = value["created_by"]
-    import capo_wellarchitected._protocol.serialize
-
-    out["createdAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "last_modified_by" in value:
-        out["lastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_at" in value:
-        import capo_wellarchitected._protocol.serialize
-
-        out["lastModifiedAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-            value["last_modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartAgentRecommendationGenerationResponse:
     out: StartAgentRecommendationGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

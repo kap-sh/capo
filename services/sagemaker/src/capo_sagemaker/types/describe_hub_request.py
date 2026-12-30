@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DescribeHubRequest) -> dict:
     if "hub_name" in value:
         out["HubName"] = value["hub_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeHubRequest:
-    out: DescribeHubRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HubName") is not None:
-        out["hub_name"] = data["HubName"]
-    return out

@@ -37,39 +37,6 @@ class CoreNetworkPolicyVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkPolicyVersion) -> dict:
-    out: dict = {}
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "policy_version_id" in value:
-        out["PolicyVersionId"] = value["policy_version_id"]
-    if "alias" in value:
-        import capo_networkmanager.types.core_network_policy_alias
-
-        out["Alias"] = (
-            capo_networkmanager.types.core_network_policy_alias.serialize_json(
-                value["alias"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "change_set_state" in value:
-        import capo_networkmanager.types.change_set_state
-
-        out["ChangeSetState"] = (
-            capo_networkmanager.types.change_set_state.serialize_json(
-                value["change_set_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoreNetworkPolicyVersion:
     out: CoreNetworkPolicyVersion = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:

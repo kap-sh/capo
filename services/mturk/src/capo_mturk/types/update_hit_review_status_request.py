@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: UpdateHITReviewStatusRequest) -> dict:
     if "revert" in value:
         out["Revert"] = value["revert"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateHITReviewStatusRequest:
-    out: UpdateHITReviewStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HITId") is not None:
-        out["hit_id"] = data["HITId"]
-    else:
-        out["hit_id"] = ""
-    if data.get("Revert") is not None:
-        out["revert"] = data["Revert"]
-    return out

@@ -26,23 +26,6 @@ class ModelConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelConfiguration) -> dict:
-    out: dict = {}
-    if "inference_specification_name" in value:
-        out["InferenceSpecificationName"] = value["inference_specification_name"]
-    if "environment_parameters" in value:
-        import capo_sagemaker.types.environment_parameters
-
-        out["EnvironmentParameters"] = (
-            capo_sagemaker.types.environment_parameters.serialize_aws_json_1_1(
-                value["environment_parameters"]
-            )
-        )
-    if "compilation_job_name" in value:
-        out["CompilationJobName"] = value["compilation_job_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelConfiguration:
     out: ModelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InferenceSpecificationName") is not None:

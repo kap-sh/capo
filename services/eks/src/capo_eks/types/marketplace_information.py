@@ -16,15 +16,6 @@ class MarketplaceInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MarketplaceInformation) -> dict:
-    out: dict = {}
-    if "product_id" in value:
-        out["productId"] = value["product_id"]
-    if "product_url" in value:
-        out["productUrl"] = value["product_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> MarketplaceInformation:
     out: MarketplaceInformation = {}  # type: ignore[typeddict-item]
     if data.get("productId") is not None:

@@ -24,43 +24,6 @@ class MedicalEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalEntity) -> dict:
-    out: dict = {}
-    out["StartTime"] = (
-        "NaN"
-        if value.get("start_time", 0) != value.get("start_time", 0)
-        else "Infinity"
-        if value.get("start_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("start_time", 0) == float("-inf")
-        else value.get("start_time", 0)
-    )
-    out["EndTime"] = (
-        "NaN"
-        if value.get("end_time", 0) != value.get("end_time", 0)
-        else "Infinity"
-        if value.get("end_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("end_time", 0) == float("-inf")
-        else value.get("end_time", 0)
-    )
-    if "category" in value:
-        out["Category"] = value["category"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalEntity:
     out: MedicalEntity = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

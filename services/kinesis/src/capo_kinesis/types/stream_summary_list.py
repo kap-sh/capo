@@ -9,15 +9,6 @@ StreamSummaryList: TypeAlias = list["capo_kinesis.types.stream_summary.StreamSum
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamSummaryList) -> list:
-    import capo_kinesis.types.stream_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_kinesis.types.stream_summary.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> StreamSummaryList:
     import capo_kinesis.types.stream_summary
 

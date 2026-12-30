@@ -71,51 +71,6 @@ def serialize_json(value: CreateManagedEndpointRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateManagedEndpointRequest:
-    out: CreateManagedEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("virtualClusterId") is not None:
-        out["virtual_cluster_id"] = data["virtualClusterId"]
-    else:
-        out["virtual_cluster_id"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("releaseLabel") is not None:
-        out["release_label"] = data["releaseLabel"]
-    else:
-        out["release_label"] = ""
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("certificateArn") is not None:
-        out["certificate_arn"] = data["certificateArn"]
-    if data.get("configurationOverrides") is not None:
-        import capo_emr_containers.types.configuration_overrides
-
-        out["configuration_overrides"] = (
-            capo_emr_containers.types.configuration_overrides.deserialize_json(
-                data["configurationOverrides"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("tags") is not None:
-        import capo_emr_containers.types.tag_map
-
-        out["tags"] = capo_emr_containers.types.tag_map.deserialize_json(data["tags"])
-    if data.get("sessionIdleTimeoutInMinutes") is not None:
-        out["session_idle_timeout_in_minutes"] = data["sessionIdleTimeoutInMinutes"]
-    return out
-
-
 def redact_sensitive(value: CreateManagedEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_overrides" in value:

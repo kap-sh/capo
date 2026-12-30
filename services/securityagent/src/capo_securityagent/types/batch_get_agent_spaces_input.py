@@ -22,18 +22,3 @@ def serialize_json(value: BatchGetAgentSpacesInput) -> dict:
         value["agent_space_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetAgentSpacesInput:
-    out: BatchGetAgentSpacesInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceIds") is not None:
-        import capo_securityagent.types.agent_space_id_list
-
-        out["agent_space_ids"] = (
-            capo_securityagent.types.agent_space_id_list.deserialize_json(
-                data["agentSpaceIds"]
-            )
-        )
-    else:
-        out["agent_space_ids"] = []
-    return out

@@ -14,12 +14,6 @@ class StartDeploymentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartDeploymentResponse) -> dict:
-    out: dict = {}
-    out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartDeploymentResponse:
     out: StartDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:

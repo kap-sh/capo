@@ -61,30 +61,3 @@ def serialize_json(value: CreateRecommenderConfigurationShape) -> dict:
     if "recommendations_per_message" in value:
         out["RecommendationsPerMessage"] = value["recommendations_per_message"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateRecommenderConfigurationShape:
-    out: CreateRecommenderConfigurationShape = {}  # type: ignore[typeddict-item]
-    if data.get("Attributes") is not None:
-        import capo_pinpoint.types.map_of__string
-
-        out["attributes"] = capo_pinpoint.types.map_of__string.deserialize_json(
-            data["Attributes"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("RecommendationProviderIdType") is not None:
-        out["recommendation_provider_id_type"] = data["RecommendationProviderIdType"]
-    if data.get("RecommendationProviderRoleArn") is not None:
-        out["recommendation_provider_role_arn"] = data["RecommendationProviderRoleArn"]
-    if data.get("RecommendationProviderUri") is not None:
-        out["recommendation_provider_uri"] = data["RecommendationProviderUri"]
-    if data.get("RecommendationTransformerUri") is not None:
-        out["recommendation_transformer_uri"] = data["RecommendationTransformerUri"]
-    if data.get("RecommendationsDisplayName") is not None:
-        out["recommendations_display_name"] = data["RecommendationsDisplayName"]
-    if data.get("RecommendationsPerMessage") is not None:
-        out["recommendations_per_message"] = data["RecommendationsPerMessage"]
-    return out

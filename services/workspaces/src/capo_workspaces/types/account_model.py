@@ -20,19 +20,6 @@ class AccountModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountModel) -> dict:
-    out: dict = {}
-    out["ModelId"] = value["model_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_workspaces.types.account_model_status
-
-    out["Status"] = capo_workspaces.types.account_model_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccountModel:
     out: AccountModel = {}  # type: ignore[typeddict-item]
     if data.get("ModelId") is not None:
@@ -59,19 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> AccountModel:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccountModel) -> dict:
-    out: dict = {}
-    out["ModelId"] = value["model_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_workspaces.types.account_model_status
-
-    out["Status"] = capo_workspaces.types.account_model_status.serialize_cbor(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccountModel:
     out: AccountModel = {}  # type: ignore[typeddict-item]
     if data.get("ModelId") is not None:

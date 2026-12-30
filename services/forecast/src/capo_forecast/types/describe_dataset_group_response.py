@@ -31,43 +31,6 @@ class DescribeDatasetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDatasetGroupResponse) -> dict:
-    out: dict = {}
-    if "dataset_group_name" in value:
-        out["DatasetGroupName"] = value["dataset_group_name"]
-    if "dataset_group_arn" in value:
-        out["DatasetGroupArn"] = value["dataset_group_arn"]
-    if "dataset_arns" in value:
-        import capo_forecast.types.arn_list
-
-        out["DatasetArns"] = capo_forecast.types.arn_list.serialize_aws_json_1_1(
-            value["dataset_arns"]
-        )
-    if "domain" in value:
-        import capo_forecast.types.domain
-
-        out["Domain"] = capo_forecast.types.domain.serialize_aws_json_1_1(
-            value["domain"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetGroupResponse:
     out: DescribeDatasetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetGroupName") is not None:

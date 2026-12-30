@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetDataSourceInput) -> dict:
     if "verbose" in value:
         out["Verbose"] = value["verbose"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDataSourceInput:
-    out: GetDataSourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    else:
-        out["data_source_id"] = ""
-    if data.get("Verbose") is not None:
-        out["verbose"] = data["Verbose"]
-    return out

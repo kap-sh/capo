@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: TaskManagedEBSVolumeTerminationPolicy) -> dict
     out: dict = {}
     out["deleteOnTermination"] = value["delete_on_termination"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TaskManagedEBSVolumeTerminationPolicy:
-    out: TaskManagedEBSVolumeTerminationPolicy = {}  # type: ignore[typeddict-item]
-    if data.get("deleteOnTermination") is not None:
-        out["delete_on_termination"] = data["deleteOnTermination"]
-    else:
-        out["delete_on_termination"] = False
-    return out

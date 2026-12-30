@@ -27,31 +27,6 @@ class TestGridProject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestGridProject) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "vpc_config" in value:
-        import capo_device_farm.types.test_grid_vpc_config
-
-        out["vpcConfig"] = (
-            capo_device_farm.types.test_grid_vpc_config.serialize_aws_json_1_1(
-                value["vpc_config"]
-            )
-        )
-    if "created" in value:
-        import capo_device_farm.types.date_time
-
-        out["created"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["created"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestGridProject:
     out: TestGridProject = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

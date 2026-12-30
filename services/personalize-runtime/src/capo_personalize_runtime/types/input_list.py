@@ -11,7 +11,3 @@ InputList: TypeAlias = list["capo_personalize_runtime.types.item_id.ItemID"]
 # --- restJson1 ser/de ---
 def serialize_json(value: InputList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> InputList:
-    return [item for item in data if item is not None]

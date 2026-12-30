@@ -16,13 +16,6 @@ class SendTemplatedEmailResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SendTemplatedEmailResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}MessageId", str(value["message_id"])))
-
-
 def deserialize_query(el: Element) -> SendTemplatedEmailResponse:
     out: SendTemplatedEmailResponse = {}  # type: ignore[typeddict-item]
     child_message_id = el.find("MessageId")

@@ -16,13 +16,6 @@ class DeleteCodeSecurityIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCodeSecurityIntegrationResponse) -> dict:
-    out: dict = {}
-    if "integration_arn" in value:
-        out["integrationArn"] = value["integration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCodeSecurityIntegrationResponse:
     out: DeleteCodeSecurityIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationArn") is not None:

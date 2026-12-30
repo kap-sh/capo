@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: ProgramManagementAccountStatusList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ProgramManagementAccountStatusList:
-    import capo_partnercentral_channel.types.program_management_account_status
-
-    out: ProgramManagementAccountStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_channel.types.program_management_account_status.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

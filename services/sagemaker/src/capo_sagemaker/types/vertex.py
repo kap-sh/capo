@@ -23,27 +23,6 @@ class Vertex(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Vertex) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "lineage_type" in value:
-        import capo_sagemaker.types.lineage_type
-
-        out["LineageType"] = capo_sagemaker.types.lineage_type.serialize_aws_json_1_1(
-            value["lineage_type"]
-        )
-    if "source" in value:
-        import capo_sagemaker.types.vertex_source
-
-        out["Source"] = capo_sagemaker.types.vertex_source.serialize_aws_json_1_1(
-            value["source"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Vertex:
     out: Vertex = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

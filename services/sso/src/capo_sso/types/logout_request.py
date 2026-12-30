@@ -19,11 +19,6 @@ def serialize_json(value: LogoutRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LogoutRequest:
-    out: LogoutRequest = {}  # type: ignore[typeddict-item]
-    return out
-
-
 def redact_sensitive(value: LogoutRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

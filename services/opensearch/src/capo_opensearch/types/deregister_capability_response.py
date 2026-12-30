@@ -14,17 +14,6 @@ class DeregisterCapabilityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterCapabilityResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_opensearch.types.capability_status
-
-        out["status"] = capo_opensearch.types.capability_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeregisterCapabilityResponse:
     out: DeregisterCapabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

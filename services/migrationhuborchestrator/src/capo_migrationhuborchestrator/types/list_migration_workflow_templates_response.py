@@ -19,20 +19,6 @@ class ListMigrationWorkflowTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMigrationWorkflowTemplatesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_migrationhuborchestrator.types.template_summary_list
-
-    out["templateSummary"] = (
-        capo_migrationhuborchestrator.types.template_summary_list.serialize_json(
-            value["template_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListMigrationWorkflowTemplatesResponse:
     out: ListMigrationWorkflowTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

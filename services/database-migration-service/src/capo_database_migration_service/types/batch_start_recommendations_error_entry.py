@@ -18,17 +18,6 @@ class BatchStartRecommendationsErrorEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchStartRecommendationsErrorEntry) -> dict:
-    out: dict = {}
-    if "database_id" in value:
-        out["DatabaseId"] = value["database_id"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchStartRecommendationsErrorEntry:
     out: BatchStartRecommendationsErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseId") is not None:

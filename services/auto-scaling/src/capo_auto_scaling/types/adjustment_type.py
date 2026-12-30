@@ -18,14 +18,6 @@ class AdjustmentType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AdjustmentType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "adjustment_type" in value:
-        pairs.append((f"{key_prefix}AdjustmentType", str(value["adjustment_type"])))
-
-
 def deserialize_query(el: Element) -> AdjustmentType:
     out: AdjustmentType = {}  # type: ignore[typeddict-item]
     child_adjustment_type = el.find("AdjustmentType")

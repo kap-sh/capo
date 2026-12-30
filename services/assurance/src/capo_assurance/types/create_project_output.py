@@ -19,21 +19,6 @@ class CreateProjectOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProjectOutput) -> dict:
-    out: dict = {}
-    if "project" in value:
-        out["project"] = value["project"]
-    if "resource_filters" in value:
-        import capo_assurance.types.resource_filters_list
-
-        out["resourceFilters"] = (
-            capo_assurance.types.resource_filters_list.serialize_cbor(
-                value["resource_filters"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateProjectOutput:
     out: CreateProjectOutput = {}  # type: ignore[typeddict-item]
     if data.get("project") is not None:

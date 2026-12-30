@@ -11,15 +11,6 @@ ValidationMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationMetrics) -> list:
-    import capo_bedrock.types.validator_metric
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock.types.validator_metric.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ValidationMetrics:
     import capo_bedrock.types.validator_metric
 

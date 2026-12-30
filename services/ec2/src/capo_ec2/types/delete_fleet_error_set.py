@@ -13,19 +13,6 @@ DeleteFleetErrorSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteFleetErrorSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.delete_fleet_error_item
-
-        capo_ec2.types.delete_fleet_error_item.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteFleetErrorSet:
     import capo_ec2.types.delete_fleet_error_item
 

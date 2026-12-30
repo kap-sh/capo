@@ -23,9 +23,5 @@ PlaceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaceType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PlaceType:
     return cast(PlaceType, data)

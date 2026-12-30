@@ -16,16 +16,6 @@ class GetEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEnvironmentOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.environment
-
-    out["environment"] = capo_assurance.types.environment.serialize_cbor(
-        value["environment"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEnvironmentOutput:
     out: GetEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

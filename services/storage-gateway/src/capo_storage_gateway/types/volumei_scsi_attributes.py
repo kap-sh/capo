@@ -30,19 +30,6 @@ class VolumeiSCSIAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VolumeiSCSIAttributes) -> dict:
-    out: dict = {}
-    if "target_arn" in value:
-        out["TargetARN"] = value["target_arn"]
-    if "network_interface_id" in value:
-        out["NetworkInterfaceId"] = value["network_interface_id"]
-    out["NetworkInterfacePort"] = value.get("network_interface_port", 0)
-    if "lun_number" in value:
-        out["LunNumber"] = value["lun_number"]
-    out["ChapEnabled"] = value.get("chap_enabled", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VolumeiSCSIAttributes:
     out: VolumeiSCSIAttributes = {}  # type: ignore[typeddict-item]
     if data.get("TargetARN") is not None:

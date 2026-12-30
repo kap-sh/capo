@@ -18,18 +18,6 @@ class ModifyInstanceEventWindowResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyInstanceEventWindowResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_event_window" in value:
-        import capo_ec2.types.instance_event_window
-
-        capo_ec2.types.instance_event_window.serialize_ec2_query(
-            value["instance_event_window"], pairs, f"{key_prefix}InstanceEventWindow"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyInstanceEventWindowResult:
     out: ModifyInstanceEventWindowResult = {}  # type: ignore[typeddict-item]
     child_instance_event_window = el.find("instanceEventWindow")

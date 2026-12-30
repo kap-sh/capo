@@ -11,15 +11,6 @@ FunctionUrlConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionUrlConfigList) -> list:
-    import capo_lambda.types.function_url_config
-
-    out: list = []
-    for item in value:
-        out.append(capo_lambda.types.function_url_config.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FunctionUrlConfigList:
     import capo_lambda.types.function_url_config
 

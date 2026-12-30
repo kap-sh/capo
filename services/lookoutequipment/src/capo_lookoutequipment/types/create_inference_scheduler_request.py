@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lookoutequipment.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lookoutequipment.types.data_delay_offset_in_minutes
     import capo_lookoutequipment.types.data_upload_frequency
@@ -87,74 +85,5 @@ def serialize_aws_json_1_0(value: CreateInferenceSchedulerRequest) -> dict:
 
         out["Tags"] = capo_lookoutequipment.types.tag_list.serialize_aws_json_1_0(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateInferenceSchedulerRequest:
-    out: CreateInferenceSchedulerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    else:
-        out["model_name"] = ""
-    if data.get("InferenceSchedulerName") is not None:
-        out["inference_scheduler_name"] = data["InferenceSchedulerName"]
-    else:
-        out["inference_scheduler_name"] = ""
-    if data.get("DataDelayOffsetInMinutes") is not None:
-        out["data_delay_offset_in_minutes"] = data["DataDelayOffsetInMinutes"]
-    if data.get("DataUploadFrequency") is not None:
-        import capo_lookoutequipment.types.data_upload_frequency
-
-        out["data_upload_frequency"] = (
-            capo_lookoutequipment.types.data_upload_frequency.deserialize_aws_json_1_0(
-                data["DataUploadFrequency"]
-            )
-        )
-    else:
-        import typing
-
-        out["data_upload_frequency"] = typing.cast(
-            "capo_lookoutequipment.types.data_upload_frequency.DataUploadFrequency", ""
-        )
-    if data.get("DataInputConfiguration") is not None:
-        import capo_lookoutequipment.types.inference_input_configuration
-
-        out["data_input_configuration"] = (
-            capo_lookoutequipment.types.inference_input_configuration.deserialize_aws_json_1_0(
-                data["DataInputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateInferenceSchedulerRequest.data_input_configuration required"
-        )
-    if data.get("DataOutputConfiguration") is not None:
-        import capo_lookoutequipment.types.inference_output_configuration
-
-        out["data_output_configuration"] = (
-            capo_lookoutequipment.types.inference_output_configuration.deserialize_aws_json_1_0(
-                data["DataOutputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateInferenceSchedulerRequest.data_output_configuration required"
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("ServerSideKmsKeyId") is not None:
-        out["server_side_kms_key_id"] = data["ServerSideKmsKeyId"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_lookoutequipment.types.tag_list
-
-        out["tags"] = capo_lookoutequipment.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
         )
     return out

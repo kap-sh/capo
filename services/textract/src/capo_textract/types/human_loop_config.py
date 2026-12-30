@@ -37,27 +37,6 @@ def serialize_aws_json_1_1(value: HumanLoopConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HumanLoopConfig:
-    out: HumanLoopConfig = {}  # type: ignore[typeddict-item]
-    if data.get("HumanLoopName") is not None:
-        out["human_loop_name"] = data["HumanLoopName"]
-    else:
-        out["human_loop_name"] = ""
-    if data.get("FlowDefinitionArn") is not None:
-        out["flow_definition_arn"] = data["FlowDefinitionArn"]
-    else:
-        out["flow_definition_arn"] = ""
-    if data.get("DataAttributes") is not None:
-        import capo_textract.types.human_loop_data_attributes
-
-        out["data_attributes"] = (
-            capo_textract.types.human_loop_data_attributes.deserialize_aws_json_1_1(
-                data["DataAttributes"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: HumanLoopConfig) -> dict:
     out: dict = {}
@@ -69,27 +48,6 @@ def serialize_cbor(value: HumanLoopConfig) -> dict:
         out["DataAttributes"] = (
             capo_textract.types.human_loop_data_attributes.serialize_cbor(
                 value["data_attributes"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> HumanLoopConfig:
-    out: HumanLoopConfig = {}  # type: ignore[typeddict-item]
-    if data.get("HumanLoopName") is not None:
-        out["human_loop_name"] = data["HumanLoopName"]
-    else:
-        out["human_loop_name"] = ""
-    if data.get("FlowDefinitionArn") is not None:
-        out["flow_definition_arn"] = data["FlowDefinitionArn"]
-    else:
-        out["flow_definition_arn"] = ""
-    if data.get("DataAttributes") is not None:
-        import capo_textract.types.human_loop_data_attributes
-
-        out["data_attributes"] = (
-            capo_textract.types.human_loop_data_attributes.deserialize_cbor(
-                data["DataAttributes"]
             )
         )
     return out

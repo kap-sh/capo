@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.policy_document_type
@@ -97,51 +95,3 @@ def serialize_query(
         capo_iam.types.workload_identity_template_definition_type.serialize_query(
             value["template_definition"], pairs, f"{key_prefix}TemplateDefinition"
         )
-
-
-def deserialize_query(el: Element) -> CreateWorkloadIdentityTemplateRequest:
-    out: CreateWorkloadIdentityTemplateRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_resource_scope = el.find("ResourceScope")
-    if child_resource_scope is not None:
-        import capo_iam.types.workload_identity_resource_scope_type
-
-        out["resource_scope"] = (
-            capo_iam.types.workload_identity_resource_scope_type.deserialize_query(
-                child_resource_scope
-            )
-        )
-    child_workload_identity_provider_arn = el.find("WorkloadIdentityProviderArn")
-    if child_workload_identity_provider_arn is not None:
-        out["workload_identity_provider_arn"] = str(
-            child_workload_identity_provider_arn.text or ""
-        )
-    child_path_prefix = el.find("PathPrefix")
-    if child_path_prefix is not None:
-        out["path_prefix"] = str(child_path_prefix.text or "")
-    child_path_pattern = el.find("PathPattern")
-    if child_path_pattern is not None:
-        out["path_pattern"] = str(child_path_pattern.text or "")
-    child_attestation_policy = el.find("AttestationPolicy")
-    if child_attestation_policy is not None:
-        out["attestation_policy"] = str(child_attestation_policy.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_iam.types.tag_list_type
-
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
-    child_template_definition = el.find("TemplateDefinition")
-    if child_template_definition is not None:
-        import capo_iam.types.workload_identity_template_definition_type
-
-        out["template_definition"] = (
-            capo_iam.types.workload_identity_template_definition_type.deserialize_query(
-                child_template_definition
-            )
-        )
-    return out

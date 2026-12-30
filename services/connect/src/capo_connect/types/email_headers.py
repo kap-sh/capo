@@ -20,14 +20,3 @@ def serialize_json(input_to_serialize: EmailHeaders) -> dict:
 
         out[capo_connect.types.email_header_type.serialize_json(key)] = value
     return out
-
-
-def deserialize_json(data: dict) -> EmailHeaders:
-    out: EmailHeaders = {}
-    for key, value in data.items():
-        import capo_connect.types.email_header_type
-
-        if value is None:
-            continue
-        out[capo_connect.types.email_header_type.deserialize_json(key)] = value
-    return out

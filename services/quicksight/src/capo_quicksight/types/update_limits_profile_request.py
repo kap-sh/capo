@@ -45,28 +45,3 @@ def serialize_json(value: UpdateLimitsProfileRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateLimitsProfileRequest:
-    out: UpdateLimitsProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileId") is not None:
-        out["profile_id"] = data["profileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("profileName") is not None:
-        out["profile_name"] = data["profileName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("resourceLimits") is not None:
-        import capo_quicksight.types.resource_limits_map
-
-        out["resource_limits"] = (
-            capo_quicksight.types.resource_limits_map.deserialize_json(
-                data["resourceLimits"]
-            )
-        )
-    return out

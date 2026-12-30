@@ -17,19 +17,6 @@ class ListHandshakesForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListHandshakesForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "handshakes" in value:
-        import capo_organizations.types.handshakes
-
-        out["Handshakes"] = capo_organizations.types.handshakes.serialize_aws_json_1_1(
-            value["handshakes"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListHandshakesForOrganizationResponse:
     out: ListHandshakesForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Handshakes") is not None:

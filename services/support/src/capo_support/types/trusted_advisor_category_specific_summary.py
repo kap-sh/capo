@@ -16,19 +16,6 @@ class TrustedAdvisorCategorySpecificSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedAdvisorCategorySpecificSummary) -> dict:
-    out: dict = {}
-    if "cost_optimizing" in value:
-        import capo_support.types.trusted_advisor_cost_optimizing_summary
-
-        out["costOptimizing"] = (
-            capo_support.types.trusted_advisor_cost_optimizing_summary.serialize_aws_json_1_1(
-                value["cost_optimizing"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorCategorySpecificSummary:
     out: TrustedAdvisorCategorySpecificSummary = {}  # type: ignore[typeddict-item]
     if data.get("costOptimizing") is not None:

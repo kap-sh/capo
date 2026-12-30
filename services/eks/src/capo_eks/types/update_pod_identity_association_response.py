@@ -16,17 +16,6 @@ class UpdatePodIdentityAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePodIdentityAssociationResponse) -> dict:
-    out: dict = {}
-    if "association" in value:
-        import capo_eks.types.pod_identity_association
-
-        out["association"] = capo_eks.types.pod_identity_association.serialize_json(
-            value["association"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePodIdentityAssociationResponse:
     out: UpdatePodIdentityAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("association") is not None:

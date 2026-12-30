@@ -34,39 +34,6 @@ class ListDevicesForWirelessDeviceImportTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDevicesForWirelessDeviceImportTaskResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "destination_name" in value:
-        out["DestinationName"] = value["destination_name"]
-    if "positioning" in value:
-        import capo_iot_wireless.types.positioning_config_status
-
-        out["Positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.serialize_json(
-                value["positioning"]
-            )
-        )
-    if "sidewalk" in value:
-        import capo_iot_wireless.types.sidewalk_list_devices_for_import_info
-
-        out["Sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_list_devices_for_import_info.serialize_json(
-                value["sidewalk"]
-            )
-        )
-    if "imported_wireless_device_list" in value:
-        import capo_iot_wireless.types.imported_wireless_device_list
-
-        out["ImportedWirelessDeviceList"] = (
-            capo_iot_wireless.types.imported_wireless_device_list.serialize_json(
-                value["imported_wireless_device_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListDevicesForWirelessDeviceImportTaskResponse:
     out: ListDevicesForWirelessDeviceImportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

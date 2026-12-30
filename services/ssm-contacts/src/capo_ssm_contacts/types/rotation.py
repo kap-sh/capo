@@ -33,37 +33,6 @@ class Rotation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Rotation) -> dict:
-    out: dict = {}
-    out["RotationArn"] = value["rotation_arn"]
-    out["Name"] = value["name"]
-    if "contact_ids" in value:
-        import capo_ssm_contacts.types.ssm_contacts_arn_list
-
-        out["ContactIds"] = (
-            capo_ssm_contacts.types.ssm_contacts_arn_list.serialize_aws_json_1_1(
-                value["contact_ids"]
-            )
-        )
-    if "start_time" in value:
-        import capo_ssm_contacts.types.date_time
-
-        out["StartTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "time_zone_id" in value:
-        out["TimeZoneId"] = value["time_zone_id"]
-    if "recurrence" in value:
-        import capo_ssm_contacts.types.recurrence_settings
-
-        out["Recurrence"] = (
-            capo_ssm_contacts.types.recurrence_settings.serialize_aws_json_1_1(
-                value["recurrence"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Rotation:
     out: Rotation = {}  # type: ignore[typeddict-item]
     if data.get("RotationArn") is not None:

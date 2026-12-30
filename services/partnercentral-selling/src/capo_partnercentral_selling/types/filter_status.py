@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: FilterStatus) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> FilterStatus:
-    import capo_partnercentral_selling.types.solution_status
-
-    out: FilterStatus = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_selling.types.solution_status.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

@@ -61,53 +61,6 @@ class UpdateResourceConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceConfigurationResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "resource_gateway_id" in value:
-        out["resourceGatewayId"] = value["resource_gateway_id"]
-    if "resource_configuration_group_id" in value:
-        out["resourceConfigurationGroupId"] = value["resource_configuration_group_id"]
-    if "type" in value:
-        import capo_vpc_lattice.types.resource_configuration_type
-
-        out["type"] = capo_vpc_lattice.types.resource_configuration_type.serialize_json(
-            value["type"]
-        )
-    if "port_ranges" in value:
-        import capo_vpc_lattice.types.port_range_list
-
-        out["portRanges"] = capo_vpc_lattice.types.port_range_list.serialize_json(
-            value["port_ranges"]
-        )
-    if "allow_association_to_shareable_service_network" in value:
-        out["allowAssociationToShareableServiceNetwork"] = value[
-            "allow_association_to_shareable_service_network"
-        ]
-    if "protocol" in value:
-        import capo_vpc_lattice.types.protocol_type
-
-        out["protocol"] = capo_vpc_lattice.types.protocol_type.serialize_json(
-            value["protocol"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "resource_configuration_definition" in value:
-        import capo_vpc_lattice.types.resource_configuration_definition
-
-        out["resourceConfigurationDefinition"] = (
-            capo_vpc_lattice.types.resource_configuration_definition.serialize_json(
-                value["resource_configuration_definition"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateResourceConfigurationResponse:
     out: UpdateResourceConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

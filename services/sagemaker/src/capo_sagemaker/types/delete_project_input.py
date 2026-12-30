@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteProjectInput) -> dict:
     if "project_name" in value:
         out["ProjectName"] = value["project_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteProjectInput:
-    out: DeleteProjectInput = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectName") is not None:
-        out["project_name"] = data["ProjectName"]
-    return out

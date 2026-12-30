@@ -17,12 +17,3 @@ class GetApplicationComponentStrategiesRequest(TypedDict, closed=True):
 def serialize_json(value: GetApplicationComponentStrategiesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetApplicationComponentStrategiesRequest:
-    out: GetApplicationComponentStrategiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationComponentId") is not None:
-        out["application_component_id"] = data["applicationComponentId"]
-    else:
-        out["application_component_id"] = ""
-    return out

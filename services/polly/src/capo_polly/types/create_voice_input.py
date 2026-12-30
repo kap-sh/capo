@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_polly.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_polly.types.client_token
     import capo_polly.types.custom_voice_language_code
@@ -64,57 +62,6 @@ def serialize_json(value: CreateVoiceInput) -> dict:
         out["Tags"] = capo_polly.types.tag_map.serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateVoiceInput:
-    out: CreateVoiceInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("LanguageCode") is not None:
-        import capo_polly.types.custom_voice_language_code
-
-        out["language_code"] = (
-            capo_polly.types.custom_voice_language_code.deserialize_json(
-                data["LanguageCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_polly.types.custom_voice_language_code.CustomVoiceLanguageCode", ""
-        )
-    if data.get("TermsAccepted") is not None:
-        out["terms_accepted"] = data["TermsAccepted"]
-    else:
-        out["terms_accepted"] = False
-    if data.get("VoiceCreationData") is not None:
-        import capo_polly.types.voice_creation_data
-
-        out["voice_creation_data"] = (
-            capo_polly.types.voice_creation_data.deserialize_json(
-                data["VoiceCreationData"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateVoiceInput.voice_creation_data required")
-    if data.get("CustomerManagedEncryption") is not None:
-        import capo_polly.types.customer_managed_encryption
-
-        out["customer_managed_encryption"] = (
-            capo_polly.types.customer_managed_encryption.deserialize_json(
-                data["CustomerManagedEncryption"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_polly.types.tag_map
-
-        out["tags"] = capo_polly.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out
 
 

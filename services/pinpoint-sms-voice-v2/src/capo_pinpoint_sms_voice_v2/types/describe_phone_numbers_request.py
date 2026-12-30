@@ -55,30 +55,3 @@ def serialize_aws_json_1_0(value: DescribePhoneNumbersRequest) -> dict:
     if "owner" in value:
         out["Owner"] = value["owner"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribePhoneNumbersRequest:
-    out: DescribePhoneNumbersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PhoneNumberIds") is not None:
-        import capo_pinpoint_sms_voice_v2.types.phone_number_id_list
-
-        out["phone_number_ids"] = (
-            capo_pinpoint_sms_voice_v2.types.phone_number_id_list.deserialize_aws_json_1_0(
-                data["PhoneNumberIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_pinpoint_sms_voice_v2.types.phone_number_filter_list
-
-        out["filters"] = (
-            capo_pinpoint_sms_voice_v2.types.phone_number_filter_list.deserialize_aws_json_1_0(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    return out

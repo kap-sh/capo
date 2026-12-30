@@ -16,19 +16,6 @@ class GetLoadBalancerTlsCertificatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLoadBalancerTlsCertificatesResult) -> dict:
-    out: dict = {}
-    if "tls_certificates" in value:
-        import capo_lightsail.types.load_balancer_tls_certificate_list
-
-        out["tlsCertificates"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_list.serialize_aws_json_1_1(
-                value["tls_certificates"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerTlsCertificatesResult:
     out: GetLoadBalancerTlsCertificatesResult = {}  # type: ignore[typeddict-item]
     if data.get("tlsCertificates") is not None:

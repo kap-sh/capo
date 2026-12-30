@@ -26,24 +26,6 @@ class MarketplaceRevenueShareProductDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MarketplaceRevenueShareProductDetail) -> dict:
-    out: dict = {}
-    out["ProductId"] = value["product_id"]
-    if "product_code" in value:
-        out["ProductCode"] = value["product_code"]
-    if "product_name" in value:
-        out["ProductName"] = value["product_name"]
-    if "accounts" in value:
-        import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail_list
-
-        out["Accounts"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail_list.serialize_cbor(
-                value["accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> MarketplaceRevenueShareProductDetail:
     out: MarketplaceRevenueShareProductDetail = {}  # type: ignore[typeddict-item]
     if data.get("ProductId") is not None:

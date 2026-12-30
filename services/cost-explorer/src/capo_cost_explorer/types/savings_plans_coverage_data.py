@@ -24,19 +24,6 @@ class SavingsPlansCoverageData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansCoverageData) -> dict:
-    out: dict = {}
-    if "spend_covered_by_savings_plans" in value:
-        out["SpendCoveredBySavingsPlans"] = value["spend_covered_by_savings_plans"]
-    if "on_demand_cost" in value:
-        out["OnDemandCost"] = value["on_demand_cost"]
-    if "total_cost" in value:
-        out["TotalCost"] = value["total_cost"]
-    if "coverage_percentage" in value:
-        out["CoveragePercentage"] = value["coverage_percentage"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansCoverageData:
     out: SavingsPlansCoverageData = {}  # type: ignore[typeddict-item]
     if data.get("SpendCoveredBySavingsPlans") is not None:

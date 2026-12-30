@@ -31,42 +31,6 @@ class ZeppelinApplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ZeppelinApplicationConfigurationDescription) -> dict:
-    out: dict = {}
-    import capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration_description
-
-    out["MonitoringConfigurationDescription"] = (
-        capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration_description.serialize_aws_json_1_1(
-            value["monitoring_configuration_description"]
-        )
-    )
-    if "catalog_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.catalog_configuration_description
-
-        out["CatalogConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.catalog_configuration_description.serialize_aws_json_1_1(
-                value["catalog_configuration_description"]
-            )
-        )
-    if "deploy_as_application_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.deploy_as_application_configuration_description
-
-        out["DeployAsApplicationConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.deploy_as_application_configuration_description.serialize_aws_json_1_1(
-                value["deploy_as_application_configuration_description"]
-            )
-        )
-    if "custom_artifacts_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.custom_artifacts_configuration_description_list
-
-        out["CustomArtifactsConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.custom_artifacts_configuration_description_list.serialize_aws_json_1_1(
-                value["custom_artifacts_configuration_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ZeppelinApplicationConfigurationDescription:
     out: ZeppelinApplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringConfigurationDescription") is not None:

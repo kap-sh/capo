@@ -16,19 +16,6 @@ class CreateAppBlockBuilderResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAppBlockBuilderResult) -> dict:
-    out: dict = {}
-    if "app_block_builder" in value:
-        import capo_appstream.types.app_block_builder
-
-        out["AppBlockBuilder"] = (
-            capo_appstream.types.app_block_builder.serialize_aws_json_1_1(
-                value["app_block_builder"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAppBlockBuilderResult:
     out: CreateAppBlockBuilderResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlockBuilder") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAppBlockBuilderResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAppBlockBuilderResult) -> dict:
-    out: dict = {}
-    if "app_block_builder" in value:
-        import capo_appstream.types.app_block_builder
-
-        out["AppBlockBuilder"] = capo_appstream.types.app_block_builder.serialize_cbor(
-            value["app_block_builder"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateAppBlockBuilderResult:
     out: CreateAppBlockBuilderResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlockBuilder") is not None:

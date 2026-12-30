@@ -42,67 +42,6 @@ class OpportunitySummaryView(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySummaryView) -> dict:
-    out: dict = {}
-    if "opportunity_type" in value:
-        import capo_partnercentral_selling.types.opportunity_type
-
-        out["OpportunityType"] = (
-            capo_partnercentral_selling.types.opportunity_type.serialize_aws_json_1_0(
-                value["opportunity_type"]
-            )
-        )
-    if "lifecycle" in value:
-        import capo_partnercentral_selling.types.life_cycle_for_view
-
-        out["Lifecycle"] = (
-            capo_partnercentral_selling.types.life_cycle_for_view.serialize_aws_json_1_0(
-                value["lifecycle"]
-            )
-        )
-    if "opportunity_team" in value:
-        import capo_partnercentral_selling.types.partner_opportunity_team_members_list
-
-        out["OpportunityTeam"] = (
-            capo_partnercentral_selling.types.partner_opportunity_team_members_list.serialize_aws_json_1_0(
-                value["opportunity_team"]
-            )
-        )
-    if "primary_needs_from_aws" in value:
-        import capo_partnercentral_selling.types.primary_needs_from_aws
-
-        out["PrimaryNeedsFromAws"] = (
-            capo_partnercentral_selling.types.primary_needs_from_aws.serialize_aws_json_1_0(
-                value["primary_needs_from_aws"]
-            )
-        )
-    if "customer" in value:
-        import capo_partnercentral_selling.types.customer
-
-        out["Customer"] = (
-            capo_partnercentral_selling.types.customer.serialize_aws_json_1_0(
-                value["customer"]
-            )
-        )
-    if "project" in value:
-        import capo_partnercentral_selling.types.project_view
-
-        out["Project"] = (
-            capo_partnercentral_selling.types.project_view.serialize_aws_json_1_0(
-                value["project"]
-            )
-        )
-    if "related_entity_identifiers" in value:
-        import capo_partnercentral_selling.types.related_entity_identifiers
-
-        out["RelatedEntityIdentifiers"] = (
-            capo_partnercentral_selling.types.related_entity_identifiers.serialize_aws_json_1_0(
-                value["related_entity_identifiers"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySummaryView:
     out: OpportunitySummaryView = {}  # type: ignore[typeddict-item]
     if data.get("OpportunityType") is not None:

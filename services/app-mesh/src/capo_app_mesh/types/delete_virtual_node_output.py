@@ -16,16 +16,6 @@ class DeleteVirtualNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVirtualNodeOutput) -> dict:
-    out: dict = {}
-    import capo_app_mesh.types.virtual_node_data
-
-    out["virtualNode"] = capo_app_mesh.types.virtual_node_data.serialize_json(
-        value["virtual_node"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteVirtualNodeOutput:
     out: DeleteVirtualNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualNode") is not None:

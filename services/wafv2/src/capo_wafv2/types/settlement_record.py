@@ -64,57 +64,6 @@ class SettlementRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SettlementRecord) -> dict:
-    out: dict = {}
-    import capo_wafv2.types.timestamp
-
-    out["Timestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-        value["timestamp"]
-    )
-    if "payer_address" in value:
-        out["PayerAddress"] = value["payer_address"]
-    if "wallet_address" in value:
-        out["WalletAddress"] = value["wallet_address"]
-    import capo_wafv2.types.settlement_status
-
-    out["Status"] = capo_wafv2.types.settlement_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    out["Amount"] = value["amount"]
-    if "currency" in value:
-        import capo_wafv2.types.currency
-
-        out["Currency"] = capo_wafv2.types.currency.serialize_aws_json_1_1(
-            value["currency"]
-        )
-    if "network" in value:
-        out["Network"] = value["network"]
-    if "transaction_id" in value:
-        out["TransactionId"] = value["transaction_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "source_name" in value:
-        out["SourceName"] = value["source_name"]
-    if "organization" in value:
-        out["Organization"] = value["organization"]
-    if "source_category" in value:
-        out["SourceCategory"] = value["source_category"]
-    if "intent" in value:
-        out["Intent"] = value["intent"]
-    out["Verified"] = value.get("verified", False)
-    if "content_path" in value:
-        out["ContentPath"] = value["content_path"]
-    if "web_acl_arn" in value:
-        out["WebAclArn"] = value["web_acl_arn"]
-    if "request_timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["RequestTimestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["request_timestamp"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SettlementRecord:
     out: SettlementRecord = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

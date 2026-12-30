@@ -10,9 +10,5 @@ AppStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AppStatus:
     return cast(AppStatus, data)

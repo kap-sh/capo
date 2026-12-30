@@ -19,19 +19,6 @@ class AggregatedProfileTime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregatedProfileTime) -> dict:
-    out: dict = {}
-    if "start" in value:
-        import capo_codeguruprofiler.types.timestamp
-
-        out["start"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-            value["start"]
-        )
-    if "period" in value:
-        out["period"] = value["period"]
-    return out
-
-
 def deserialize_json(data: dict) -> AggregatedProfileTime:
     out: AggregatedProfileTime = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:

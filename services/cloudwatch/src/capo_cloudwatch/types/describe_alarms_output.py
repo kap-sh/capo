@@ -27,35 +27,6 @@ class DescribeAlarmsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeAlarmsOutput) -> dict:
-    out: dict = {}
-    if "composite_alarms" in value:
-        import capo_cloudwatch.types.composite_alarms
-
-        out["CompositeAlarms"] = (
-            capo_cloudwatch.types.composite_alarms.serialize_aws_json_1_0(
-                value["composite_alarms"]
-            )
-        )
-    if "metric_alarms" in value:
-        import capo_cloudwatch.types.metric_alarms
-
-        out["MetricAlarms"] = (
-            capo_cloudwatch.types.metric_alarms.serialize_aws_json_1_0(
-                value["metric_alarms"]
-            )
-        )
-    if "log_alarms" in value:
-        import capo_cloudwatch.types.log_alarms
-
-        out["LogAlarms"] = capo_cloudwatch.types.log_alarms.serialize_aws_json_1_0(
-            value["log_alarms"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsOutput:
     out: DescribeAlarmsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CompositeAlarms") is not None:
@@ -86,32 +57,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeAlarmsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "composite_alarms" in value:
-        import capo_cloudwatch.types.composite_alarms
-
-        capo_cloudwatch.types.composite_alarms.serialize_query(
-            value["composite_alarms"], pairs, f"{key_prefix}CompositeAlarms"
-        )
-    if "metric_alarms" in value:
-        import capo_cloudwatch.types.metric_alarms
-
-        capo_cloudwatch.types.metric_alarms.serialize_query(
-            value["metric_alarms"], pairs, f"{key_prefix}MetricAlarms"
-        )
-    if "log_alarms" in value:
-        import capo_cloudwatch.types.log_alarms
-
-        capo_cloudwatch.types.log_alarms.serialize_query(
-            value["log_alarms"], pairs, f"{key_prefix}LogAlarms"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeAlarmsOutput:
     out: DescribeAlarmsOutput = {}  # type: ignore[typeddict-item]
     child_composite_alarms = el.find("CompositeAlarms")
@@ -144,31 +89,6 @@ def deserialize_query(el: Element) -> DescribeAlarmsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAlarmsOutput) -> dict:
-    out: dict = {}
-    if "composite_alarms" in value:
-        import capo_cloudwatch.types.composite_alarms
-
-        out["CompositeAlarms"] = capo_cloudwatch.types.composite_alarms.serialize_cbor(
-            value["composite_alarms"]
-        )
-    if "metric_alarms" in value:
-        import capo_cloudwatch.types.metric_alarms
-
-        out["MetricAlarms"] = capo_cloudwatch.types.metric_alarms.serialize_cbor(
-            value["metric_alarms"]
-        )
-    if "log_alarms" in value:
-        import capo_cloudwatch.types.log_alarms
-
-        out["LogAlarms"] = capo_cloudwatch.types.log_alarms.serialize_cbor(
-            value["log_alarms"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAlarmsOutput:
     out: DescribeAlarmsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CompositeAlarms") is not None:

@@ -32,20 +32,3 @@ def serialize_json(value: AddReplicaLocationInput) -> dict:
     if "kms_key_arn" in value:
         out["KmsKeyArn"] = value["kms_key_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AddReplicaLocationInput:
-    out: AddReplicaLocationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
-    else:
-        out["location"] = ""
-    if data.get("VpcConfig") is not None:
-        import capo_synthetics.types.vpc_config_input
-
-        out["vpc_config"] = capo_synthetics.types.vpc_config_input.deserialize_json(
-            data["VpcConfig"]
-        )
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    return out

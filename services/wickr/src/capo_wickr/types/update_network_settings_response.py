@@ -14,14 +14,6 @@ class UpdateNetworkSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_wickr.types.settings_list
-
-    out["settings"] = capo_wickr.types.settings_list.serialize_json(value["settings"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateNetworkSettingsResponse:
     out: UpdateNetworkSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:

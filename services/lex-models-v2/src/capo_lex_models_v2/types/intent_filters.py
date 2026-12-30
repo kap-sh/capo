@@ -16,14 +16,3 @@ def serialize_json(value: IntentFilters) -> list:
     for item in value:
         out.append(capo_lex_models_v2.types.intent_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> IntentFilters:
-    import capo_lex_models_v2.types.intent_filter
-
-    out: IntentFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_lex_models_v2.types.intent_filter.deserialize_json(item))
-    return out

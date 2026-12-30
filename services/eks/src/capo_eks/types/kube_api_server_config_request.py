@@ -32,18 +32,3 @@ def serialize_json(value: KubeApiServerConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> KubeApiServerConfigRequest:
-    out: KubeApiServerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventTtl") is not None:
-        out["event_ttl"] = data["eventTtl"]
-    if data.get("serviceNodePortRange") is not None:
-        import capo_eks.types.service_node_port_range
-
-        out["service_node_port_range"] = (
-            capo_eks.types.service_node_port_range.deserialize_json(
-                data["serviceNodePortRange"]
-            )
-        )
-    return out

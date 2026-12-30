@@ -17,20 +17,6 @@ class ListAppAuthorizationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppAuthorizationsResponse) -> dict:
-    out: dict = {}
-    import capo_appfabric.types.app_authorization_summary_list
-
-    out["appAuthorizationSummaryList"] = (
-        capo_appfabric.types.app_authorization_summary_list.serialize_json(
-            value["app_authorization_summary_list"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAppAuthorizationsResponse:
     out: ListAppAuthorizationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("appAuthorizationSummaryList") is not None:

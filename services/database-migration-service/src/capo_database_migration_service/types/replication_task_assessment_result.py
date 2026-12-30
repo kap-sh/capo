@@ -42,31 +42,6 @@ class ReplicationTaskAssessmentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationTaskAssessmentResult) -> dict:
-    out: dict = {}
-    if "replication_task_identifier" in value:
-        out["ReplicationTaskIdentifier"] = value["replication_task_identifier"]
-    if "replication_task_arn" in value:
-        out["ReplicationTaskArn"] = value["replication_task_arn"]
-    if "replication_task_last_assessment_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["ReplicationTaskLastAssessmentDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["replication_task_last_assessment_date"]
-            )
-        )
-    if "assessment_status" in value:
-        out["AssessmentStatus"] = value["assessment_status"]
-    if "assessment_results_file" in value:
-        out["AssessmentResultsFile"] = value["assessment_results_file"]
-    if "assessment_results" in value:
-        out["AssessmentResults"] = value["assessment_results"]
-    if "s3_object_url" in value:
-        out["S3ObjectUrl"] = value["s3_object_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentResult:
     out: ReplicationTaskAssessmentResult = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskIdentifier") is not None:

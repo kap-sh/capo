@@ -11,7 +11,3 @@ FilePaths: TypeAlias = list["capo_codecommit.types.path.Path"]
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: FilePaths) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> FilePaths:
-    return [item for item in data if item is not None]

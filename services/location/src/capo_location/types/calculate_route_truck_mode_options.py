@@ -41,27 +41,6 @@ def serialize_json(value: CalculateRouteTruckModeOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CalculateRouteTruckModeOptions:
-    out: CalculateRouteTruckModeOptions = {}  # type: ignore[typeddict-item]
-    if data.get("AvoidFerries") is not None:
-        out["avoid_ferries"] = data["AvoidFerries"]
-    if data.get("AvoidTolls") is not None:
-        out["avoid_tolls"] = data["AvoidTolls"]
-    if data.get("Dimensions") is not None:
-        import capo_location.types.truck_dimensions
-
-        out["dimensions"] = capo_location.types.truck_dimensions.deserialize_json(
-            data["Dimensions"]
-        )
-    if data.get("Weight") is not None:
-        import capo_location.types.truck_weight
-
-        out["weight"] = capo_location.types.truck_weight.deserialize_json(
-            data["Weight"]
-        )
-    return out
-
-
 def redact_sensitive(value: CalculateRouteTruckModeOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "avoid_ferries" in value:

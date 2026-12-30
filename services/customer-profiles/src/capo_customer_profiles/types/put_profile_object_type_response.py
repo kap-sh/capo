@@ -64,58 +64,6 @@ class PutProfileObjectTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProfileObjectTypeResponse) -> dict:
-    out: dict = {}
-    out["ObjectTypeName"] = value["object_type_name"]
-    out["Description"] = value["description"]
-    if "template_id" in value:
-        out["TemplateId"] = value["template_id"]
-    if "expiration_days" in value:
-        out["ExpirationDays"] = value["expiration_days"]
-    if "encryption_key" in value:
-        out["EncryptionKey"] = value["encryption_key"]
-    out["AllowProfileCreation"] = value.get("allow_profile_creation", False)
-    if "source_last_updated_timestamp_format" in value:
-        out["SourceLastUpdatedTimestampFormat"] = value[
-            "source_last_updated_timestamp_format"
-        ]
-    if "max_profile_object_count" in value:
-        out["MaxProfileObjectCount"] = value["max_profile_object_count"]
-    if "max_available_profile_object_count" in value:
-        out["MaxAvailableProfileObjectCount"] = value[
-            "max_available_profile_object_count"
-        ]
-    if "source_priority" in value:
-        out["SourcePriority"] = value["source_priority"]
-    if "fields" in value:
-        import capo_customer_profiles.types.field_map
-
-        out["Fields"] = capo_customer_profiles.types.field_map.serialize_json(
-            value["fields"]
-        )
-    if "keys" in value:
-        import capo_customer_profiles.types.key_map
-
-        out["Keys"] = capo_customer_profiles.types.key_map.serialize_json(value["keys"])
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> PutProfileObjectTypeResponse:
     out: PutProfileObjectTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ObjectTypeName") is not None:

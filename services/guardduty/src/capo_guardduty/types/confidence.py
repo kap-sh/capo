@@ -11,9 +11,5 @@ Confidence: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Confidence) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> Confidence:
     return cast(Confidence, data)

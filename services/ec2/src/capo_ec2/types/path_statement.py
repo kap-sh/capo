@@ -23,26 +23,6 @@ class PathStatement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PathStatement, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "packet_header_statement" in value:
-        import capo_ec2.types.packet_header_statement
-
-        capo_ec2.types.packet_header_statement.serialize_ec2_query(
-            value["packet_header_statement"],
-            pairs,
-            f"{key_prefix}PacketHeaderStatement",
-        )
-    if "resource_statement" in value:
-        import capo_ec2.types.resource_statement
-
-        capo_ec2.types.resource_statement.serialize_ec2_query(
-            value["resource_statement"], pairs, f"{key_prefix}ResourceStatement"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PathStatement:
     out: PathStatement = {}  # type: ignore[typeddict-item]
     child_packet_header_statement = el.find("packetHeaderStatement")

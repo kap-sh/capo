@@ -24,16 +24,3 @@ def serialize_aws_json_1_0(value: GetAwsOpportunitySummaryRequest) -> dict:
     out["Catalog"] = value["catalog"]
     out["RelatedOpportunityIdentifier"] = value["related_opportunity_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetAwsOpportunitySummaryRequest:
-    out: GetAwsOpportunitySummaryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("RelatedOpportunityIdentifier") is not None:
-        out["related_opportunity_identifier"] = data["RelatedOpportunityIdentifier"]
-    else:
-        out["related_opportunity_identifier"] = ""
-    return out

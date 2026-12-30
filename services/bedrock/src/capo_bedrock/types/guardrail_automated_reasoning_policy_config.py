@@ -39,20 +39,3 @@ def serialize_json(value: GuardrailAutomatedReasoningPolicyConfig) -> dict:
             else value["confidence_threshold"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningPolicyConfig:
-    out: GuardrailAutomatedReasoningPolicyConfig = {}  # type: ignore[typeddict-item]
-    if data.get("policies") is not None:
-        import capo_bedrock.types.automated_reasoning_policy_arn_list
-
-        out["policies"] = (
-            capo_bedrock.types.automated_reasoning_policy_arn_list.deserialize_json(
-                data["policies"]
-            )
-        )
-    else:
-        out["policies"] = []
-    if data.get("confidenceThreshold") is not None:
-        out["confidence_threshold"] = float(data["confidenceThreshold"])
-    return out

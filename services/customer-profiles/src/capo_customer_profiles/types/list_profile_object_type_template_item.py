@@ -18,17 +18,6 @@ class ListProfileObjectTypeTemplateItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfileObjectTypeTemplateItem) -> dict:
-    out: dict = {}
-    if "template_id" in value:
-        out["TemplateId"] = value["template_id"]
-    if "source_name" in value:
-        out["SourceName"] = value["source_name"]
-    if "source_object" in value:
-        out["SourceObject"] = value["source_object"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProfileObjectTypeTemplateItem:
     out: ListProfileObjectTypeTemplateItem = {}  # type: ignore[typeddict-item]
     if data.get("TemplateId") is not None:

@@ -20,14 +20,6 @@ class BatchDescribeMergeConflictsError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDescribeMergeConflictsError) -> dict:
-    out: dict = {}
-    out["filePath"] = value["file_path"]
-    out["exceptionName"] = value["exception_name"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDescribeMergeConflictsError:
     out: BatchDescribeMergeConflictsError = {}  # type: ignore[typeddict-item]
     if data.get("filePath") is not None:

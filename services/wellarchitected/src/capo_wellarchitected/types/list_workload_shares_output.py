@@ -19,23 +19,6 @@ class ListWorkloadSharesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkloadSharesOutput) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "workload_share_summaries" in value:
-        import capo_wellarchitected.types.workload_share_summaries
-
-        out["WorkloadShareSummaries"] = (
-            capo_wellarchitected.types.workload_share_summaries.serialize_json(
-                value["workload_share_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListWorkloadSharesOutput:
     out: ListWorkloadSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:

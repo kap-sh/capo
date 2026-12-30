@@ -41,18 +41,3 @@ def serialize_json(value: AddThingToThingGroupRequest) -> dict:
     if "override_dynamic_groups" in value:
         out["overrideDynamicGroups"] = value["override_dynamic_groups"]
     return out
-
-
-def deserialize_json(data: dict) -> AddThingToThingGroupRequest:
-    out: AddThingToThingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingGroupName") is not None:
-        out["thing_group_name"] = data["thingGroupName"]
-    if data.get("thingGroupArn") is not None:
-        out["thing_group_arn"] = data["thingGroupArn"]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    if data.get("thingArn") is not None:
-        out["thing_arn"] = data["thingArn"]
-    if data.get("overrideDynamicGroups") is not None:
-        out["override_dynamic_groups"] = data["overrideDynamicGroups"]
-    return out

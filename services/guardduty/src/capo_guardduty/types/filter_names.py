@@ -9,9 +9,5 @@ FilterNames: TypeAlias = list["capo_guardduty.types.filter_name.FilterName"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterNames) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> FilterNames:
     return [item for item in data if item is not None]

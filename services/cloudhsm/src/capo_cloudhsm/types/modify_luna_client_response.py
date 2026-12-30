@@ -14,13 +14,6 @@ class ModifyLunaClientResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyLunaClientResponse) -> dict:
-    out: dict = {}
-    if "client_arn" in value:
-        out["ClientArn"] = value["client_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModifyLunaClientResponse:
     out: ModifyLunaClientResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientArn") is not None:

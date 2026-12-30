@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: ContentClassifiers) -> list:
             capo_rekognition.types.content_classifier.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ContentClassifiers:
-    import capo_rekognition.types.content_classifier
-
-    out: ContentClassifiers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_rekognition.types.content_classifier.deserialize_aws_json_1_1(item)
-        )
-    return out

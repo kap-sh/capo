@@ -33,35 +33,6 @@ class InAppMessageCampaign(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InAppMessageCampaign) -> dict:
-    out: dict = {}
-    if "campaign_id" in value:
-        out["CampaignId"] = value["campaign_id"]
-    if "daily_cap" in value:
-        out["DailyCap"] = value["daily_cap"]
-    if "in_app_message" in value:
-        import capo_pinpoint.types.in_app_message
-
-        out["InAppMessage"] = capo_pinpoint.types.in_app_message.serialize_json(
-            value["in_app_message"]
-        )
-    if "priority" in value:
-        out["Priority"] = value["priority"]
-    if "schedule" in value:
-        import capo_pinpoint.types.in_app_campaign_schedule
-
-        out["Schedule"] = capo_pinpoint.types.in_app_campaign_schedule.serialize_json(
-            value["schedule"]
-        )
-    if "session_cap" in value:
-        out["SessionCap"] = value["session_cap"]
-    if "total_cap" in value:
-        out["TotalCap"] = value["total_cap"]
-    if "treatment_id" in value:
-        out["TreatmentId"] = value["treatment_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> InAppMessageCampaign:
     out: InAppMessageCampaign = {}  # type: ignore[typeddict-item]
     if data.get("CampaignId") is not None:

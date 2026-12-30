@@ -24,21 +24,6 @@ class LabelCounters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelCounters) -> dict:
-    out: dict = {}
-    if "total_labeled" in value:
-        out["TotalLabeled"] = value["total_labeled"]
-    if "human_labeled" in value:
-        out["HumanLabeled"] = value["human_labeled"]
-    if "machine_labeled" in value:
-        out["MachineLabeled"] = value["machine_labeled"]
-    if "failed_non_retryable_error" in value:
-        out["FailedNonRetryableError"] = value["failed_non_retryable_error"]
-    if "unlabeled" in value:
-        out["Unlabeled"] = value["unlabeled"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LabelCounters:
     out: LabelCounters = {}  # type: ignore[typeddict-item]
     if data.get("TotalLabeled") is not None:

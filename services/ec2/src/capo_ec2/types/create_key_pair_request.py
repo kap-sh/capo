@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.key_format
@@ -56,35 +54,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CreateKeyPairRequest:
-    out: CreateKeyPairRequest = {}  # type: ignore[typeddict-item]
-    child_key_name = el.find("KeyName")
-    if child_key_name is not None:
-        out["key_name"] = str(child_key_name.text or "")
-    child_key_type = el.find("KeyType")
-    if child_key_type is not None:
-        import capo_ec2.types.key_type
-
-        out["key_type"] = capo_ec2.types.key_type.deserialize_ec2_query(child_key_type)
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_key_format = el.find("KeyFormat")
-    if child_key_format is not None:
-        import capo_ec2.types.key_format
-
-        out["key_format"] = capo_ec2.types.key_format.deserialize_ec2_query(
-            child_key_format
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

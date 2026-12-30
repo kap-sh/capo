@@ -40,59 +40,6 @@ class UsageStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageStatistics) -> dict:
-    out: dict = {}
-    if "sum_by_account" in value:
-        import capo_guardduty.types.usage_account_result_list
-
-        out["sumByAccount"] = (
-            capo_guardduty.types.usage_account_result_list.serialize_json(
-                value["sum_by_account"]
-            )
-        )
-    if "top_accounts_by_feature" in value:
-        import capo_guardduty.types.usage_top_accounts_result_list
-
-        out["topAccountsByFeature"] = (
-            capo_guardduty.types.usage_top_accounts_result_list.serialize_json(
-                value["top_accounts_by_feature"]
-            )
-        )
-    if "sum_by_data_source" in value:
-        import capo_guardduty.types.usage_data_source_result_list
-
-        out["sumByDataSource"] = (
-            capo_guardduty.types.usage_data_source_result_list.serialize_json(
-                value["sum_by_data_source"]
-            )
-        )
-    if "sum_by_resource" in value:
-        import capo_guardduty.types.usage_resource_result_list
-
-        out["sumByResource"] = (
-            capo_guardduty.types.usage_resource_result_list.serialize_json(
-                value["sum_by_resource"]
-            )
-        )
-    if "top_resources" in value:
-        import capo_guardduty.types.usage_resource_result_list
-
-        out["topResources"] = (
-            capo_guardduty.types.usage_resource_result_list.serialize_json(
-                value["top_resources"]
-            )
-        )
-    if "sum_by_feature" in value:
-        import capo_guardduty.types.usage_feature_result_list
-
-        out["sumByFeature"] = (
-            capo_guardduty.types.usage_feature_result_list.serialize_json(
-                value["sum_by_feature"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UsageStatistics:
     out: UsageStatistics = {}  # type: ignore[typeddict-item]
     if data.get("sumByAccount") is not None:

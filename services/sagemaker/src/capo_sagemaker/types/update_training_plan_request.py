@@ -34,18 +34,3 @@ def serialize_aws_json_1_1(value: UpdateTrainingPlanRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateTrainingPlanRequest:
-    out: UpdateTrainingPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrainingPlanArn") is not None:
-        out["training_plan_arn"] = data["TrainingPlanArn"]
-    if data.get("TargetResources") is not None:
-        import capo_sagemaker.types.sage_maker_resource_names
-
-        out["target_resources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.deserialize_aws_json_1_1(
-                data["TargetResources"]
-            )
-        )
-    return out

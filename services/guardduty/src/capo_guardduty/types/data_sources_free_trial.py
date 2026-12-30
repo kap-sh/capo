@@ -38,51 +38,6 @@ class DataSourcesFreeTrial(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourcesFreeTrial) -> dict:
-    out: dict = {}
-    if "cloud_trail" in value:
-        import capo_guardduty.types.data_source_free_trial
-
-        out["cloudTrail"] = capo_guardduty.types.data_source_free_trial.serialize_json(
-            value["cloud_trail"]
-        )
-    if "dns_logs" in value:
-        import capo_guardduty.types.data_source_free_trial
-
-        out["dnsLogs"] = capo_guardduty.types.data_source_free_trial.serialize_json(
-            value["dns_logs"]
-        )
-    if "flow_logs" in value:
-        import capo_guardduty.types.data_source_free_trial
-
-        out["flowLogs"] = capo_guardduty.types.data_source_free_trial.serialize_json(
-            value["flow_logs"]
-        )
-    if "s3_logs" in value:
-        import capo_guardduty.types.data_source_free_trial
-
-        out["s3Logs"] = capo_guardduty.types.data_source_free_trial.serialize_json(
-            value["s3_logs"]
-        )
-    if "kubernetes" in value:
-        import capo_guardduty.types.kubernetes_data_source_free_trial
-
-        out["kubernetes"] = (
-            capo_guardduty.types.kubernetes_data_source_free_trial.serialize_json(
-                value["kubernetes"]
-            )
-        )
-    if "malware_protection" in value:
-        import capo_guardduty.types.malware_protection_data_source_free_trial
-
-        out["malwareProtection"] = (
-            capo_guardduty.types.malware_protection_data_source_free_trial.serialize_json(
-                value["malware_protection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourcesFreeTrial:
     out: DataSourcesFreeTrial = {}  # type: ignore[typeddict-item]
     if data.get("cloudTrail") is not None:

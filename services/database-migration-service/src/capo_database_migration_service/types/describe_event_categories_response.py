@@ -16,19 +16,6 @@ class DescribeEventCategoriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventCategoriesResponse) -> dict:
-    out: dict = {}
-    if "event_category_group_list" in value:
-        import capo_database_migration_service.types.event_category_group_list
-
-        out["EventCategoryGroupList"] = (
-            capo_database_migration_service.types.event_category_group_list.serialize_aws_json_1_1(
-                value["event_category_group_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEventCategoriesResponse:
     out: DescribeEventCategoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventCategoryGroupList") is not None:

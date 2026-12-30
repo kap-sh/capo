@@ -16,13 +16,6 @@ class DevEnvironmentAccessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevEnvironmentAccessDetails) -> dict:
-    out: dict = {}
-    out["streamUrl"] = value["stream_url"]
-    out["tokenValue"] = value["token_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> DevEnvironmentAccessDetails:
     out: DevEnvironmentAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("streamUrl") is not None:

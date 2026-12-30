@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.account_identity_configuration
 
@@ -28,17 +26,3 @@ def serialize_query(
         capo_redshift.types.account_identity_configuration.serialize_query(
             value["identity_configuration"], pairs, f"{key_prefix}IdentityConfiguration"
         )
-
-
-def deserialize_query(el: Element) -> ModifyAccountAttributesMessage:
-    out: ModifyAccountAttributesMessage = {}  # type: ignore[typeddict-item]
-    child_identity_configuration = el.find("IdentityConfiguration")
-    if child_identity_configuration is not None:
-        import capo_redshift.types.account_identity_configuration
-
-        out["identity_configuration"] = (
-            capo_redshift.types.account_identity_configuration.deserialize_query(
-                child_identity_configuration
-            )
-        )
-    return out

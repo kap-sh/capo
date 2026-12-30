@@ -17,21 +17,6 @@ class GetMinuteUsageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMinuteUsageResponse) -> dict:
-    out: dict = {}
-    if "is_reserved_minutes_customer" in value:
-        out["isReservedMinutesCustomer"] = value["is_reserved_minutes_customer"]
-    if "total_reserved_minute_allocation" in value:
-        out["totalReservedMinuteAllocation"] = value["total_reserved_minute_allocation"]
-    if "upcoming_minutes_scheduled" in value:
-        out["upcomingMinutesScheduled"] = value["upcoming_minutes_scheduled"]
-    if "total_scheduled_minutes" in value:
-        out["totalScheduledMinutes"] = value["total_scheduled_minutes"]
-    if "estimated_minutes_remaining" in value:
-        out["estimatedMinutesRemaining"] = value["estimated_minutes_remaining"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetMinuteUsageResponse:
     out: GetMinuteUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("isReservedMinutesCustomer") is not None:

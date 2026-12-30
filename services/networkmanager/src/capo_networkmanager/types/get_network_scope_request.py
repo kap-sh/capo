@@ -17,12 +17,3 @@ class GetNetworkScopeRequest(TypedDict, closed=True):
 def serialize_json(value: GetNetworkScopeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetNetworkScopeRequest:
-    out: GetNetworkScopeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NetworkScopeId") is not None:
-        out["network_scope_id"] = data["NetworkScopeId"]
-    else:
-        out["network_scope_id"] = ""
-    return out

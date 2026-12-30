@@ -60,59 +60,6 @@ class CustomerAgreementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerAgreementSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "agreement_arn" in value:
-        out["agreementArn"] = value["agreement_arn"]
-    if "aws_account_id" in value:
-        out["awsAccountId"] = value["aws_account_id"]
-    if "organization_arn" in value:
-        out["organizationArn"] = value["organization_arn"]
-    if "effective_start" in value:
-        import capo_artifact.types.timestamp_attribute
-
-        out["effectiveStart"] = capo_artifact.types.timestamp_attribute.serialize_json(
-            value["effective_start"]
-        )
-    if "effective_end" in value:
-        import capo_artifact.types.timestamp_attribute
-
-        out["effectiveEnd"] = capo_artifact.types.timestamp_attribute.serialize_json(
-            value["effective_end"]
-        )
-    if "state" in value:
-        import capo_artifact.types.customer_agreement_state
-
-        out["state"] = capo_artifact.types.customer_agreement_state.serialize_json(
-            value["state"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "acceptance_terms" in value:
-        import capo_artifact.types.agreement_terms
-
-        out["acceptanceTerms"] = capo_artifact.types.agreement_terms.serialize_json(
-            value["acceptance_terms"]
-        )
-    if "terminate_terms" in value:
-        import capo_artifact.types.agreement_terms
-
-        out["terminateTerms"] = capo_artifact.types.agreement_terms.serialize_json(
-            value["terminate_terms"]
-        )
-    if "type" in value:
-        import capo_artifact.types.agreement_type
-
-        out["type"] = capo_artifact.types.agreement_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> CustomerAgreementSummary:
     out: CustomerAgreementSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

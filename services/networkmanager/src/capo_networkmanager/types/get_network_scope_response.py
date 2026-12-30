@@ -16,16 +16,6 @@ class GetNetworkScopeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkScopeResponse) -> dict:
-    out: dict = {}
-    import capo_networkmanager.types.network_scope
-
-    out["NetworkScope"] = capo_networkmanager.types.network_scope.serialize_json(
-        value["network_scope"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetNetworkScopeResponse:
     out: GetNetworkScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkScope") is not None:

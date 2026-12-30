@@ -37,24 +37,3 @@ def serialize_json(value: AddGroupMemberRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> AddGroupMemberRequest:
-    out: AddGroupMemberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("GroupName") is not None:
-        out["group_name"] = data["GroupName"]
-    else:
-        out["group_name"] = ""
-    if data.get("MemberName") is not None:
-        out["member_name"] = data["MemberName"]
-    else:
-        out["member_name"] = ""
-    if data.get("MemberRealm") is not None:
-        out["member_realm"] = data["MemberRealm"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

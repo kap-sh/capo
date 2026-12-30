@@ -21,24 +21,6 @@ class DescribeVirtualEdgeNetworkGatewayRouteTablesResult(TypedDict, closed=True)
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVirtualEdgeNetworkGatewayRouteTablesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_gateway_route_tables" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_table_list
-
-        capo_ec2.types.virtual_edge_network_gateway_route_table_list.serialize_ec2_query(
-            value["virtual_edge_network_gateway_route_tables"],
-            pairs,
-            f"{key_prefix}VirtualEdgeNetworkGatewayRouteTableSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeVirtualEdgeNetworkGatewayRouteTablesResult:

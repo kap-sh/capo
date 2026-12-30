@@ -18,18 +18,6 @@ class UserLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserLimits) -> dict:
-    out: dict = {}
-    out["userName"] = value["user_name"]
-    out["namespace"] = value["namespace"]
-    import capo_quicksight.types.effective_limit_list
-
-    out["effectiveLimits"] = capo_quicksight.types.effective_limit_list.serialize_json(
-        value["effective_limits"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UserLimits:
     out: UserLimits = {}  # type: ignore[typeddict-item]
     if data.get("userName") is not None:

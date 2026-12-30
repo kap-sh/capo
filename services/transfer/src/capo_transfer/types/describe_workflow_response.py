@@ -16,16 +16,6 @@ class DescribeWorkflowResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkflowResponse) -> dict:
-    out: dict = {}
-    import capo_transfer.types.described_workflow
-
-    out["Workflow"] = capo_transfer.types.described_workflow.serialize_aws_json_1_1(
-        value["workflow"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWorkflowResponse:
     out: DescribeWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("Workflow") is not None:

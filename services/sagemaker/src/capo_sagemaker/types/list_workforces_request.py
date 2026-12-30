@@ -51,28 +51,3 @@ def serialize_aws_json_1_1(value: ListWorkforcesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListWorkforcesRequest:
-    out: ListWorkforcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SortBy") is not None:
-        import capo_sagemaker.types.list_workforces_sort_by_options
-
-        out["sort_by"] = (
-            capo_sagemaker.types.list_workforces_sort_by_options.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_sagemaker.types.sort_order
-
-        out["sort_order"] = capo_sagemaker.types.sort_order.deserialize_aws_json_1_1(
-            data["SortOrder"]
-        )
-    if data.get("NameContains") is not None:
-        out["name_contains"] = data["NameContains"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -56,30 +56,3 @@ def serialize_aws_json_1_1(value: UpdateVolumeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateVolumeRequest:
-    out: UpdateVolumeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("VolumeId") is not None:
-        out["volume_id"] = data["VolumeId"]
-    if data.get("OntapConfiguration") is not None:
-        import capo_fsx.types.update_ontap_volume_configuration
-
-        out["ontap_configuration"] = (
-            capo_fsx.types.update_ontap_volume_configuration.deserialize_aws_json_1_1(
-                data["OntapConfiguration"]
-            )
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("OpenZFSConfiguration") is not None:
-        import capo_fsx.types.update_open_zfs_volume_configuration
-
-        out["open_zfs_configuration"] = (
-            capo_fsx.types.update_open_zfs_volume_configuration.deserialize_aws_json_1_1(
-                data["OpenZFSConfiguration"]
-            )
-        )
-    return out

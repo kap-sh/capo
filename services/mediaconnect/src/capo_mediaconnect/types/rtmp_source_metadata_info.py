@@ -18,21 +18,6 @@ class RtmpSourceMetadataInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpSourceMetadataInfo) -> dict:
-    out: dict = {}
-    if "application_name" in value:
-        out["applicationName"] = value["application_name"]
-    if "stream_name" in value:
-        out["streamName"] = value["stream_name"]
-    if "media_info" in value:
-        import capo_mediaconnect.types.rtmp_media_info
-
-        out["mediaInfo"] = capo_mediaconnect.types.rtmp_media_info.serialize_json(
-            value["media_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RtmpSourceMetadataInfo:
     out: RtmpSourceMetadataInfo = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:

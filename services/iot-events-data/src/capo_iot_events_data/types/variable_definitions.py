@@ -18,16 +18,3 @@ def serialize_json(value: VariableDefinitions) -> list:
     for item in value:
         out.append(capo_iot_events_data.types.variable_definition.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> VariableDefinitions:
-    import capo_iot_events_data.types.variable_definition
-
-    out: VariableDefinitions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iot_events_data.types.variable_definition.deserialize_json(item)
-        )
-    return out

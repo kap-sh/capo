@@ -14,16 +14,6 @@ class CreateWorkflowDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowDefinitionResponse) -> dict:
-    out: dict = {}
-    import capo_nova_act.types.workflow_definition_status
-
-    out["status"] = capo_nova_act.types.workflow_definition_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWorkflowDefinitionResponse:
     out: CreateWorkflowDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -20,23 +20,6 @@ class StatusRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusRecord) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sesv2.types.sending_status
-
-        out["Status"] = capo_sesv2.types.sending_status.serialize_json(value["status"])
-    if "cause" in value:
-        out["Cause"] = value["cause"]
-    if "last_updated_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastUpdatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_updated_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StatusRecord:
     out: StatusRecord = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

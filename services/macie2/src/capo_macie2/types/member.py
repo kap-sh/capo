@@ -35,45 +35,6 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Member) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "administrator_account_id" in value:
-        out["administratorAccountId"] = value["administrator_account_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "email" in value:
-        out["email"] = value["email"]
-    if "invited_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["invitedAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["invited_at"]
-        )
-    if "master_account_id" in value:
-        out["masterAccountId"] = value["master_account_id"]
-    if "relationship_status" in value:
-        import capo_macie2.types.relationship_status
-
-        out["relationshipStatus"] = (
-            capo_macie2.types.relationship_status.serialize_json(
-                value["relationship_status"]
-            )
-        )
-    if "tags" in value:
-        import capo_macie2.types.tag_map
-
-        out["tags"] = capo_macie2.types.tag_map.serialize_json(value["tags"])
-    if "updated_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["updatedAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

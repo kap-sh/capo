@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: SearchSort) -> dict:
             value["order"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchSort:
-    out: SearchSort = {}  # type: ignore[typeddict-item]
-    if data.get("Attribute") is not None:
-        out["attribute"] = data["Attribute"]
-    else:
-        out["attribute"] = ""
-    if data.get("Order") is not None:
-        import capo_glue.types.search_sort_order
-
-        out["order"] = capo_glue.types.search_sort_order.deserialize_aws_json_1_1(
-            data["Order"]
-        )
-    return out

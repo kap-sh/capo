@@ -17,13 +17,6 @@ class ResourceConflict_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceConflict_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceConflict_:
     out: ResourceConflict_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -32,14 +25,6 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceConflict_:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ResourceConflict_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> ResourceConflict_:
     out: ResourceConflict_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
@@ -49,13 +34,6 @@ def deserialize_query(el: Element) -> ResourceConflict_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceConflict_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceConflict_:
     out: ResourceConflict_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

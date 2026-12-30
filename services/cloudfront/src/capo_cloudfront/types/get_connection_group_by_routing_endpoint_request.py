@@ -20,13 +20,3 @@ def serialize_xml(
     value: GetConnectionGroupByRoutingEndpointRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetConnectionGroupByRoutingEndpointRequest:
-    out: GetConnectionGroupByRoutingEndpointRequest = {}  # type: ignore[typeddict-item]
-    child_routing_endpoint = el.find("RoutingEndpoint")
-    if child_routing_endpoint is not None:
-        out["routing_endpoint"] = str(child_routing_endpoint.text or "")
-    else:
-        out["routing_endpoint"] = ""
-    return out

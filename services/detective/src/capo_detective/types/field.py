@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.detective#Field``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Field: TypeAlias = Literal[
     "SEVERITY",
@@ -12,7 +12,3 @@ Field: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Field) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Field:
-    return cast(Field, data)

@@ -15,18 +15,6 @@ class RebootCacheClusterResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RebootCacheClusterResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cache_cluster" in value:
-        import capo_elasticache.types.cache_cluster
-
-        capo_elasticache.types.cache_cluster.serialize_query(
-            value["cache_cluster"], pairs, f"{key_prefix}CacheCluster"
-        )
-
-
 def deserialize_query(el: Element) -> RebootCacheClusterResult:
     out: RebootCacheClusterResult = {}  # type: ignore[typeddict-item]
     child_cache_cluster = el.find("CacheCluster")

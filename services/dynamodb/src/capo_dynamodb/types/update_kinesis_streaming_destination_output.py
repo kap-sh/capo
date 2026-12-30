@@ -27,31 +27,6 @@ class UpdateKinesisStreamingDestinationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateKinesisStreamingDestinationOutput) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "stream_arn" in value:
-        out["StreamArn"] = value["stream_arn"]
-    if "destination_status" in value:
-        import capo_dynamodb.types.destination_status
-
-        out["DestinationStatus"] = (
-            capo_dynamodb.types.destination_status.serialize_aws_json_1_0(
-                value["destination_status"]
-            )
-        )
-    if "update_kinesis_streaming_configuration" in value:
-        import capo_dynamodb.types.update_kinesis_streaming_configuration
-
-        out["UpdateKinesisStreamingConfiguration"] = (
-            capo_dynamodb.types.update_kinesis_streaming_configuration.serialize_aws_json_1_0(
-                value["update_kinesis_streaming_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateKinesisStreamingDestinationOutput:
     out: UpdateKinesisStreamingDestinationOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

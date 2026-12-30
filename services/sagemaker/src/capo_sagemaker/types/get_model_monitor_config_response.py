@@ -59,65 +59,6 @@ class GetModelMonitorConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetModelMonitorConfigResponse) -> dict:
-    out: dict = {}
-    if "model_monitor_config_arn" in value:
-        out["ModelMonitorConfigArn"] = value["model_monitor_config_arn"]
-    if "model_monitor_config_name" in value:
-        out["ModelMonitorConfigName"] = value["model_monitor_config_name"]
-    if "monitoring_source" in value:
-        import capo_sagemaker.types.monitoring_source
-
-        out["MonitoringSource"] = (
-            capo_sagemaker.types.monitoring_source.serialize_aws_json_1_1(
-                value["monitoring_source"]
-            )
-        )
-    if "evaluation_config" in value:
-        import capo_sagemaker.types.evaluation_config
-
-        out["EvaluationConfig"] = (
-            capo_sagemaker.types.evaluation_config.serialize_aws_json_1_1(
-                value["evaluation_config"]
-            )
-        )
-    if "schedule_config" in value:
-        import capo_sagemaker.types.model_monitor_schedule_config
-
-        out["ScheduleConfig"] = (
-            capo_sagemaker.types.model_monitor_schedule_config.serialize_aws_json_1_1(
-                value["schedule_config"]
-            )
-        )
-    if "status" in value:
-        import capo_sagemaker.types.model_monitor_config_status
-
-        out["Status"] = (
-            capo_sagemaker.types.model_monitor_config_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "created_at" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreatedAt"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["UpdatedAt"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetModelMonitorConfigResponse:
     out: GetModelMonitorConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelMonitorConfigArn") is not None:

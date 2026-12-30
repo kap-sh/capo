@@ -80,51 +80,6 @@ def serialize_json(value: UpdateProfileEntryInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateProfileEntryInput:
-    out: UpdateProfileEntryInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("profileIdentifier") is not None:
-        out["profile_identifier"] = data["profileIdentifier"]
-    else:
-        out["profile_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("interfaces") is not None:
-        import capo_cloudextensions.types.interface_options_map
-
-        out["interfaces"] = (
-            capo_cloudextensions.types.interface_options_map.deserialize_json(
-                data["interfaces"]
-            )
-        )
-    if data.get("executionRole") is not None:
-        out["execution_role"] = data["executionRole"]
-    if data.get("versionPolicy") is not None:
-        import capo_cloudextensions.types.version_policy
-
-        out["version_policy"] = (
-            capo_cloudextensions.types.version_policy.deserialize_json(
-                data["versionPolicy"]
-            )
-        )
-    if data.get("settings") is not None:
-        out["settings"] = data["settings"]
-    if data.get("approve") is not None:
-        import capo_cloudextensions.types.capability_path_list
-
-        out["approve"] = (
-            capo_cloudextensions.types.capability_path_list.deserialize_json(
-                data["approve"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateProfileEntryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "interfaces" in value:

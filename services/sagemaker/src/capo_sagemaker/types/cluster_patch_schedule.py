@@ -23,16 +23,3 @@ def serialize_aws_json_1_1(value: ClusterPatchSchedule) -> dict:
             value["next_patch_date"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ClusterPatchSchedule:
-    out: ClusterPatchSchedule = {}  # type: ignore[typeddict-item]
-    if data.get("NextPatchDate") is not None:
-        import capo_sagemaker.types.timestamp
-
-        out["next_patch_date"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-                data["NextPatchDate"]
-            )
-        )
-    return out

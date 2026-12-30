@@ -21,10 +21,3 @@ def serialize_json(value: HumanLoopInput) -> dict:
     if "input_content" in value:
         out["InputContent"] = value["input_content"]
     return out
-
-
-def deserialize_json(data: dict) -> HumanLoopInput:
-    out: HumanLoopInput = {}  # type: ignore[typeddict-item]
-    if data.get("InputContent") is not None:
-        out["input_content"] = data["InputContent"]
-    return out

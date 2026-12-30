@@ -20,20 +20,6 @@ class TaskRunSessionActionDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskRunSessionActionDefinitionSummary) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    out["stepId"] = value["step_id"]
-    if "parameters" in value:
-        import capo_deadline.types.task_parameters
-
-        out["parameters"] = capo_deadline.types.task_parameters.serialize_json(
-            value["parameters"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TaskRunSessionActionDefinitionSummary:
     out: TaskRunSessionActionDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

@@ -17,19 +17,6 @@ class ListPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPoliciesResponse) -> dict:
-    out: dict = {}
-    if "policies" in value:
-        import capo_organizations.types.policies
-
-        out["Policies"] = capo_organizations.types.policies.serialize_aws_json_1_1(
-            value["policies"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPoliciesResponse:
     out: ListPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policies") is not None:

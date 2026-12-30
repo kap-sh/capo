@@ -27,16 +27,3 @@ def serialize_json(value: ExtractionConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ExtractionConfig:
-    out: ExtractionConfig = {}  # type: ignore[typeddict-item]
-    if data.get("namespaceVariables") is not None:
-        import capo_bedrock_agentcore.types.namespace_variables_map
-
-        out["namespace_variables"] = (
-            capo_bedrock_agentcore.types.namespace_variables_map.deserialize_json(
-                data["namespaceVariables"]
-            )
-        )
-    return out

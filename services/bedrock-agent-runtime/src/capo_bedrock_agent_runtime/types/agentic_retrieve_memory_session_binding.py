@@ -22,16 +22,3 @@ def serialize_json(value: AgenticRetrieveMemorySessionBinding) -> dict:
     out["actorId"] = value["actor_id"]
     out["sessionId"] = value["session_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AgenticRetrieveMemorySessionBinding:
-    out: AgenticRetrieveMemorySessionBinding = {}  # type: ignore[typeddict-item]
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    else:
-        out["actor_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    return out

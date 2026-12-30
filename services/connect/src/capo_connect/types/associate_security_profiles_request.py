@@ -37,38 +37,3 @@ def serialize_json(value: AssociateSecurityProfilesRequest) -> dict:
     )
     out["EntityArn"] = value["entity_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateSecurityProfilesRequest:
-    out: AssociateSecurityProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("SecurityProfiles") is not None:
-        import capo_connect.types.security_profiles
-
-        out["security_profiles"] = (
-            capo_connect.types.security_profiles.deserialize_json(
-                data["SecurityProfiles"]
-            )
-        )
-    else:
-        out["security_profiles"] = []
-    if data.get("EntityType") is not None:
-        import capo_connect.types.entity_type
-
-        out["entity_type"] = capo_connect.types.entity_type.deserialize_json(
-            data["EntityType"]
-        )
-    else:
-        import typing
-
-        out["entity_type"] = typing.cast(
-            "capo_connect.types.entity_type.EntityType", ""
-        )
-    if data.get("EntityArn") is not None:
-        out["entity_arn"] = data["EntityArn"]
-    else:
-        out["entity_arn"] = ""
-    return out

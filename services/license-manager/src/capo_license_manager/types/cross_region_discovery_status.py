@@ -14,19 +14,6 @@ class CrossRegionDiscoveryStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrossRegionDiscoveryStatus) -> dict:
-    out: dict = {}
-    if "message" in value:
-        import capo_license_manager.types.region_status_map
-
-        out["Message"] = (
-            capo_license_manager.types.region_status_map.serialize_aws_json_1_1(
-                value["message"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CrossRegionDiscoveryStatus:
     out: CrossRegionDiscoveryStatus = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -16,17 +16,6 @@ class DisableInsightRulesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisableInsightRulesOutput) -> dict:
-    out: dict = {}
-    if "failures" in value:
-        import capo_cloudwatch.types.batch_failures
-
-        out["Failures"] = capo_cloudwatch.types.batch_failures.serialize_aws_json_1_0(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DisableInsightRulesOutput:
     out: DisableInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Failures") is not None:
@@ -39,18 +28,6 @@ def deserialize_aws_json_1_0(data: dict) -> DisableInsightRulesOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DisableInsightRulesOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "failures" in value:
-        import capo_cloudwatch.types.batch_failures
-
-        capo_cloudwatch.types.batch_failures.serialize_query(
-            value["failures"], pairs, f"{key_prefix}Failures"
-        )
-
-
 def deserialize_query(el: Element) -> DisableInsightRulesOutput:
     out: DisableInsightRulesOutput = {}  # type: ignore[typeddict-item]
     child_failures = el.find("Failures")
@@ -64,17 +41,6 @@ def deserialize_query(el: Element) -> DisableInsightRulesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisableInsightRulesOutput) -> dict:
-    out: dict = {}
-    if "failures" in value:
-        import capo_cloudwatch.types.batch_failures
-
-        out["Failures"] = capo_cloudwatch.types.batch_failures.serialize_cbor(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DisableInsightRulesOutput:
     out: DisableInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Failures") is not None:

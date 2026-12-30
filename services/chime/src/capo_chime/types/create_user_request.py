@@ -36,23 +36,6 @@ def serialize_json(value: CreateUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    if data.get("Email") is not None:
-        out["email"] = data["Email"]
-    if data.get("UserType") is not None:
-        import capo_chime.types.user_type
-
-        out["user_type"] = capo_chime.types.user_type.deserialize_json(data["UserType"])
-    return out
-
-
 def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:

@@ -17,25 +17,6 @@ class SamplingBoost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingBoost) -> dict:
-    out: dict = {}
-    out["BoostRate"] = (
-        "NaN"
-        if value.get("boost_rate", 0) != value.get("boost_rate", 0)
-        else "Infinity"
-        if value.get("boost_rate", 0) == float("inf")
-        else "-Infinity"
-        if value.get("boost_rate", 0) == float("-inf")
-        else value.get("boost_rate", 0)
-    )
-    import capo_xray.types.timestamp
-
-    out["BoostRateTTL"] = capo_xray.types.timestamp.serialize_json(
-        value["boost_rate_ttl"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SamplingBoost:
     out: SamplingBoost = {}  # type: ignore[typeddict-item]
     if data.get("BoostRate") is not None:

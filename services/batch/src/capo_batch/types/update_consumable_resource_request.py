@@ -35,16 +35,3 @@ def serialize_json(value: UpdateConsumableResourceRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConsumableResourceRequest:
-    out: UpdateConsumableResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("consumableResource") is not None:
-        out["consumable_resource"] = data["consumableResource"]
-    if data.get("operation") is not None:
-        out["operation"] = data["operation"]
-    if data.get("quantity") is not None:
-        out["quantity"] = data["quantity"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

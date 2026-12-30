@@ -18,20 +18,6 @@ class AcceptTransitGatewayMulticastDomainAssociationsResult(TypedDict, closed=Tr
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AcceptTransitGatewayMulticastDomainAssociationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "associations" in value:
-        import capo_ec2.types.transit_gateway_multicast_domain_associations
-
-        capo_ec2.types.transit_gateway_multicast_domain_associations.serialize_ec2_query(
-            value["associations"], pairs, f"{key_prefix}Associations"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> AcceptTransitGatewayMulticastDomainAssociationsResult:

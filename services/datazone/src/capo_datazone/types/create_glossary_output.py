@@ -36,31 +36,6 @@ class CreateGlossaryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGlossaryOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["owningProjectId"] = value["owning_project_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_datazone.types.glossary_status
-
-        out["status"] = capo_datazone.types.glossary_status.serialize_json(
-            value["status"]
-        )
-    if "usage_restrictions" in value:
-        import capo_datazone.types.glossary_usage_restrictions
-
-        out["usageRestrictions"] = (
-            capo_datazone.types.glossary_usage_restrictions.serialize_json(
-                value["usage_restrictions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateGlossaryOutput:
     out: CreateGlossaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

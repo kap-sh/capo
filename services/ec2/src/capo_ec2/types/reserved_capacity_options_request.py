@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.fleet_capacity_reservation_target_request
     import capo_ec2.types.reservation_type_list_request
@@ -65,46 +63,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}ReservedCapacityFallbackOptions",
         )
-
-
-def deserialize_ec2_query(el: Element) -> ReservedCapacityOptionsRequest:
-    out: ReservedCapacityOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_allocation_strategy = el.find("AllocationStrategy")
-    if child_allocation_strategy is not None:
-        import capo_ec2.types.reserved_capacity_allocation_strategy
-
-        out["allocation_strategy"] = (
-            capo_ec2.types.reserved_capacity_allocation_strategy.deserialize_ec2_query(
-                child_allocation_strategy
-            )
-        )
-    child_reservation_types = el.find("ReservationType")
-    if child_reservation_types is not None:
-        import capo_ec2.types.reservation_type_list_request
-
-        out["reservation_types"] = (
-            capo_ec2.types.reservation_type_list_request.deserialize_ec2_query(
-                child_reservation_types
-            )
-        )
-    child_capacity_reservation_target = el.find("CapacityReservationTarget")
-    if child_capacity_reservation_target is not None:
-        import capo_ec2.types.fleet_capacity_reservation_target_request
-
-        out["capacity_reservation_target"] = (
-            capo_ec2.types.fleet_capacity_reservation_target_request.deserialize_ec2_query(
-                child_capacity_reservation_target
-            )
-        )
-    child_reserved_capacity_fallback_options = el.find(
-        "ReservedCapacityFallbackOptions"
-    )
-    if child_reserved_capacity_fallback_options is not None:
-        import capo_ec2.types.reserved_capacity_fallback_options_request
-
-        out["reserved_capacity_fallback_options"] = (
-            capo_ec2.types.reserved_capacity_fallback_options_request.deserialize_ec2_query(
-                child_reserved_capacity_fallback_options
-            )
-        )
-    return out

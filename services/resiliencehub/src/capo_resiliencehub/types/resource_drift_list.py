@@ -11,15 +11,6 @@ ResourceDriftList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceDriftList) -> list:
-    import capo_resiliencehub.types.resource_drift
-
-    out: list = []
-    for item in value:
-        out.append(capo_resiliencehub.types.resource_drift.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ResourceDriftList:
     import capo_resiliencehub.types.resource_drift
 

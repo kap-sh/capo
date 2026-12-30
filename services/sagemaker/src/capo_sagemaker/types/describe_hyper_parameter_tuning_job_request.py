@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeHyperParameterTuningJobRequest) -> dic
     if "hyper_parameter_tuning_job_name" in value:
         out["HyperParameterTuningJobName"] = value["hyper_parameter_tuning_job_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRequest:
-    out: DescribeHyperParameterTuningJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HyperParameterTuningJobName") is not None:
-        out["hyper_parameter_tuning_job_name"] = data["HyperParameterTuningJobName"]
-    return out

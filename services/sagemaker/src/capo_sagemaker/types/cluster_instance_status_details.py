@@ -18,21 +18,6 @@ class ClusterInstanceStatusDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterInstanceStatusDetails) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sagemaker.types.cluster_instance_status
-
-        out["Status"] = (
-            capo_sagemaker.types.cluster_instance_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceStatusDetails:
     out: ClusterInstanceStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

@@ -31,18 +31,3 @@ def serialize_aws_json_1_0(value: InitializeServiceInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> InitializeServiceInput:
-    out: InitializeServiceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ociIdentityDomain") is not None:
-        out["oci_identity_domain"] = data["ociIdentityDomain"]
-    if data.get("autonomousDatabaseOciAwsSecretsManagerIntegration") is not None:
-        import capo_odb.types.access
-
-        out["autonomous_database_oci_aws_secrets_manager_integration"] = (
-            capo_odb.types.access.deserialize_aws_json_1_0(
-                data["autonomousDatabaseOciAwsSecretsManagerIntegration"]
-            )
-        )
-    return out

@@ -65,67 +65,6 @@ class ChannelHandshakeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ChannelHandshakeSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "catalog" in value:
-        out["catalog"] = value["catalog"]
-    if "handshake_type" in value:
-        import capo_partnercentral_channel.types.handshake_type
-
-        out["handshakeType"] = (
-            capo_partnercentral_channel.types.handshake_type.serialize_aws_json_1_0(
-                value["handshake_type"]
-            )
-        )
-    if "owner_account_id" in value:
-        out["ownerAccountId"] = value["owner_account_id"]
-    if "sender_account_id" in value:
-        out["senderAccountId"] = value["sender_account_id"]
-    if "sender_display_name" in value:
-        out["senderDisplayName"] = value["sender_display_name"]
-    if "receiver_account_id" in value:
-        out["receiverAccountId"] = value["receiver_account_id"]
-    if "associated_resource_id" in value:
-        out["associatedResourceId"] = value["associated_resource_id"]
-    if "detail" in value:
-        import capo_partnercentral_channel.types.handshake_detail
-
-        out["detail"] = (
-            capo_partnercentral_channel.types.handshake_detail.serialize_aws_json_1_0(
-                value["detail"]
-            )
-        )
-    if "created_at" in value:
-        import capo_partnercentral_channel.types.date_time
-
-        out["createdAt"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_partnercentral_channel.types.date_time
-
-        out["updatedAt"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    if "status" in value:
-        import capo_partnercentral_channel.types.handshake_status
-
-        out["status"] = (
-            capo_partnercentral_channel.types.handshake_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ChannelHandshakeSummary:
     out: ChannelHandshakeSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

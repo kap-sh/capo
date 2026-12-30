@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteModelPackageInput) -> dict:
     if "model_package_name" in value:
         out["ModelPackageName"] = value["model_package_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteModelPackageInput:
-    out: DeleteModelPackageInput = {}  # type: ignore[typeddict-item]
-    if data.get("ModelPackageName") is not None:
-        out["model_package_name"] = data["ModelPackageName"]
-    return out

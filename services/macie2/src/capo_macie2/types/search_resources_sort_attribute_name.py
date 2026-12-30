@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.macie2#SearchResourcesSortAttributeName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The property to sort the query results by. Valid values are:</p>"""
 SearchResourcesSortAttributeName: TypeAlias = Literal[
@@ -14,7 +14,3 @@ SearchResourcesSortAttributeName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchResourcesSortAttributeName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchResourcesSortAttributeName:
-    return cast(SearchResourcesSortAttributeName, data)

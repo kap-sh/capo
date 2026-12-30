@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: DeleteFileSystemOpenZFSConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemOpenZFSConfiguration:
-    out: DeleteFileSystemOpenZFSConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SkipFinalBackup") is not None:
-        out["skip_final_backup"] = data["SkipFinalBackup"]
-    if data.get("FinalBackupTags") is not None:
-        import capo_fsx.types.tags
-
-        out["final_backup_tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(
-            data["FinalBackupTags"]
-        )
-    if data.get("Options") is not None:
-        import capo_fsx.types.delete_file_system_open_zfs_options
-
-        out["options"] = (
-            capo_fsx.types.delete_file_system_open_zfs_options.deserialize_aws_json_1_1(
-                data["Options"]
-            )
-        )
-    return out

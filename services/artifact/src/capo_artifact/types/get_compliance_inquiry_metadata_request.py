@@ -17,12 +17,3 @@ class GetComplianceInquiryMetadataRequest(TypedDict, closed=True):
 def serialize_json(value: GetComplianceInquiryMetadataRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetComplianceInquiryMetadataRequest:
-    out: GetComplianceInquiryMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("complianceInquiryId") is not None:
-        out["compliance_inquiry_id"] = data["complianceInquiryId"]
-    else:
-        out["compliance_inquiry_id"] = ""
-    return out

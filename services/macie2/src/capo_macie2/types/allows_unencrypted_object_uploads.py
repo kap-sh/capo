@@ -10,9 +10,5 @@ AllowsUnencryptedObjectUploads: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowsUnencryptedObjectUploads) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AllowsUnencryptedObjectUploads:
     return cast(AllowsUnencryptedObjectUploads, data)

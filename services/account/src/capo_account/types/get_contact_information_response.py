@@ -21,21 +21,6 @@ class GetContactInformationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContactInformationResponse) -> dict:
-    out: dict = {}
-    if "contact_information" in value:
-        import capo_account.types.contact_information
-
-        out["ContactInformation"] = (
-            capo_account.types.contact_information.serialize_json(
-                value["contact_information"]
-            )
-        )
-    if "verification_status" in value:
-        out["VerificationStatus"] = value["verification_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetContactInformationResponse:
     out: GetContactInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactInformation") is not None:

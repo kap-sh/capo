@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.glue#IntegrationType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IntegrationType: TypeAlias = Literal["REST",]
 
@@ -8,7 +8,3 @@ IntegrationType: TypeAlias = Literal["REST",]
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: IntegrationType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> IntegrationType:
-    return cast(IntegrationType, data)

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.source_campaign
 
@@ -23,17 +21,4 @@ def serialize_json(value: WebNotificationSource) -> dict:
     out["SourceCampaign"] = capo_connect.types.source_campaign.serialize_json(
         value["source_campaign"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> WebNotificationSource:
-    out: WebNotificationSource = {}  # type: ignore[typeddict-item]
-    if data.get("SourceCampaign") is not None:
-        import capo_connect.types.source_campaign
-
-        out["source_campaign"] = capo_connect.types.source_campaign.deserialize_json(
-            data["SourceCampaign"]
-        )
-    else:
-        raise DeserializationError("WebNotificationSource.source_campaign required")
     return out

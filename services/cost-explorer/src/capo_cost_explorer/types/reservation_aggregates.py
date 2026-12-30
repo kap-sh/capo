@@ -90,45 +90,6 @@ class ReservationAggregates(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservationAggregates) -> dict:
-    out: dict = {}
-    if "utilization_percentage" in value:
-        out["UtilizationPercentage"] = value["utilization_percentage"]
-    if "utilization_percentage_in_units" in value:
-        out["UtilizationPercentageInUnits"] = value["utilization_percentage_in_units"]
-    if "purchased_hours" in value:
-        out["PurchasedHours"] = value["purchased_hours"]
-    if "purchased_units" in value:
-        out["PurchasedUnits"] = value["purchased_units"]
-    if "total_actual_hours" in value:
-        out["TotalActualHours"] = value["total_actual_hours"]
-    if "total_actual_units" in value:
-        out["TotalActualUnits"] = value["total_actual_units"]
-    if "unused_hours" in value:
-        out["UnusedHours"] = value["unused_hours"]
-    if "unused_units" in value:
-        out["UnusedUnits"] = value["unused_units"]
-    if "on_demand_cost_of_ri_hours_used" in value:
-        out["OnDemandCostOfRIHoursUsed"] = value["on_demand_cost_of_ri_hours_used"]
-    if "net_ri_savings" in value:
-        out["NetRISavings"] = value["net_ri_savings"]
-    if "total_potential_ri_savings" in value:
-        out["TotalPotentialRISavings"] = value["total_potential_ri_savings"]
-    if "amortized_upfront_fee" in value:
-        out["AmortizedUpfrontFee"] = value["amortized_upfront_fee"]
-    if "amortized_recurring_fee" in value:
-        out["AmortizedRecurringFee"] = value["amortized_recurring_fee"]
-    if "total_amortized_fee" in value:
-        out["TotalAmortizedFee"] = value["total_amortized_fee"]
-    if "ri_cost_for_unused_hours" in value:
-        out["RICostForUnusedHours"] = value["ri_cost_for_unused_hours"]
-    if "realized_savings" in value:
-        out["RealizedSavings"] = value["realized_savings"]
-    if "unrealized_savings" in value:
-        out["UnrealizedSavings"] = value["unrealized_savings"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReservationAggregates:
     out: ReservationAggregates = {}  # type: ignore[typeddict-item]
     if data.get("UtilizationPercentage") is not None:

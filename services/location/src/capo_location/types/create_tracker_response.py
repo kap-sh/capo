@@ -20,18 +20,6 @@ class CreateTrackerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTrackerResponse) -> dict:
-    out: dict = {}
-    out["TrackerName"] = value["tracker_name"]
-    out["TrackerArn"] = value["tracker_arn"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTrackerResponse:
     out: CreateTrackerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrackerName") is not None:

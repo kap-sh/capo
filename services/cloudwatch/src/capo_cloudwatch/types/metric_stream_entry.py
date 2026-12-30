@@ -36,39 +36,6 @@ class MetricStreamEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricStreamEntry) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreationDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["creation_date"]
-        )
-    if "last_update_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["LastUpdateDate"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
-            value["last_update_date"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "firehose_arn" in value:
-        out["FirehoseArn"] = value["firehose_arn"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "output_format" in value:
-        import capo_cloudwatch.types.metric_stream_output_format
-
-        out["OutputFormat"] = (
-            capo_cloudwatch.types.metric_stream_output_format.serialize_aws_json_1_0(
-                value["output_format"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MetricStreamEntry:
     out: MetricStreamEntry = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
@@ -105,38 +72,6 @@ def deserialize_aws_json_1_0(data: dict) -> MetricStreamEntry:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MetricStreamEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "arn" in value:
-        pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    if "creation_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["creation_date"], pairs, f"{key_prefix}CreationDate"
-        )
-    if "last_update_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        capo_cloudwatch.types.timestamp.serialize_query(
-            value["last_update_date"], pairs, f"{key_prefix}LastUpdateDate"
-        )
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "firehose_arn" in value:
-        pairs.append((f"{key_prefix}FirehoseArn", str(value["firehose_arn"])))
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-    if "output_format" in value:
-        import capo_cloudwatch.types.metric_stream_output_format
-
-        capo_cloudwatch.types.metric_stream_output_format.serialize_query(
-            value["output_format"], pairs, f"{key_prefix}OutputFormat"
-        )
-
-
 def deserialize_query(el: Element) -> MetricStreamEntry:
     out: MetricStreamEntry = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
@@ -178,39 +113,6 @@ def deserialize_query(el: Element) -> MetricStreamEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricStreamEntry) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["CreationDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["creation_date"]
-        )
-    if "last_update_date" in value:
-        import capo_cloudwatch.types.timestamp
-
-        out["LastUpdateDate"] = capo_cloudwatch.types.timestamp.serialize_cbor(
-            value["last_update_date"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "firehose_arn" in value:
-        out["FirehoseArn"] = value["firehose_arn"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "output_format" in value:
-        import capo_cloudwatch.types.metric_stream_output_format
-
-        out["OutputFormat"] = (
-            capo_cloudwatch.types.metric_stream_output_format.serialize_cbor(
-                value["output_format"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> MetricStreamEntry:
     out: MetricStreamEntry = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

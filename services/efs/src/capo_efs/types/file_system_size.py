@@ -30,22 +30,6 @@ class FileSystemSize(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSystemSize) -> dict:
-    out: dict = {}
-    out["Value"] = value.get("value", 0)
-    if "timestamp" in value:
-        import capo_efs.types.timestamp
-
-        out["Timestamp"] = capo_efs.types.timestamp.serialize_json(value["timestamp"])
-    if "value_in_ia" in value:
-        out["ValueInIA"] = value["value_in_ia"]
-    if "value_in_standard" in value:
-        out["ValueInStandard"] = value["value_in_standard"]
-    if "value_in_archive" in value:
-        out["ValueInArchive"] = value["value_in_archive"]
-    return out
-
-
 def deserialize_json(data: dict) -> FileSystemSize:
     out: FileSystemSize = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

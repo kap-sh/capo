@@ -20,21 +20,6 @@ class UseCase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UseCase) -> dict:
-    out: dict = {}
-    if "use_case_id" in value:
-        out["UseCaseId"] = value["use_case_id"]
-    if "use_case_arn" in value:
-        out["UseCaseArn"] = value["use_case_arn"]
-    if "use_case_type" in value:
-        import capo_connect.types.use_case_type
-
-        out["UseCaseType"] = capo_connect.types.use_case_type.serialize_json(
-            value["use_case_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UseCase:
     out: UseCase = {}  # type: ignore[typeddict-item]
     if data.get("UseCaseId") is not None:

@@ -19,15 +19,6 @@ class UiTemplateInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UiTemplateInfo) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "content_sha256" in value:
-        out["ContentSha256"] = value["content_sha256"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UiTemplateInfo:
     out: UiTemplateInfo = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kendra#Interval``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Interval: TypeAlias = Literal[
     "THIS_MONTH",
@@ -15,7 +15,3 @@ Interval: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: Interval) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> Interval:
-    return cast(Interval, data)

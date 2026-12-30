@@ -24,25 +24,6 @@ class Shard(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Shard) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "slots" in value:
-        out["Slots"] = value["slots"]
-    if "nodes" in value:
-        import capo_memorydb.types.node_list
-
-        out["Nodes"] = capo_memorydb.types.node_list.serialize_aws_json_1_1(
-            value["nodes"]
-        )
-    if "number_of_nodes" in value:
-        out["NumberOfNodes"] = value["number_of_nodes"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Shard:
     out: Shard = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -63,23 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> Shard:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Shard) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "slots" in value:
-        out["Slots"] = value["slots"]
-    if "nodes" in value:
-        import capo_memorydb.types.node_list
-
-        out["Nodes"] = capo_memorydb.types.node_list.serialize_cbor(value["nodes"])
-    if "number_of_nodes" in value:
-        out["NumberOfNodes"] = value["number_of_nodes"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Shard:
     out: Shard = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -31,25 +31,6 @@ class InsightRootCause(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightRootCause) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["explanation"] = value["explanation"]
-    if "affected_session_count" in value:
-        out["affectedSessionCount"] = value["affected_session_count"]
-    if "suggested_fix" in value:
-        out["suggestedFix"] = value["suggested_fix"]
-    if "sample_sessions" in value:
-        import capo_bedrock_agentcore.types.insight_sample_session_list
-
-        out["sampleSessions"] = (
-            capo_bedrock_agentcore.types.insight_sample_session_list.serialize_json(
-                value["sample_sessions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InsightRootCause:
     out: InsightRootCause = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

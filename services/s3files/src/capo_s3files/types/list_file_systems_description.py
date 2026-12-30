@@ -39,28 +39,6 @@ class ListFileSystemsDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFileSystemsDescription) -> dict:
-    out: dict = {}
-    import capo_s3files.types._prelude.timestamp
-
-    out["creationTime"] = capo_s3files.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    out["fileSystemArn"] = value["file_system_arn"]
-    out["fileSystemId"] = value["file_system_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["bucket"] = value["bucket"]
-    import capo_s3files.types.life_cycle_state
-
-    out["status"] = capo_s3files.types.life_cycle_state.serialize_json(value["status"])
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    out["roleArn"] = value["role_arn"]
-    out["ownerId"] = value["owner_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFileSystemsDescription:
     out: ListFileSystemsDescription = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:

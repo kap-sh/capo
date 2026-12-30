@@ -18,12 +18,3 @@ def serialize_json(value: ConnectCaseInputContent) -> dict:
     out: dict = {}
     out["caseId"] = value["case_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ConnectCaseInputContent:
-    out: ConnectCaseInputContent = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    return out

@@ -17,12 +17,3 @@ class ValidatePublisherRequest(TypedDict, closed=True):
 def serialize_json(value: ValidatePublisherRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ValidatePublisherRequest:
-    out: ValidatePublisherRequest = {}  # type: ignore[typeddict-item]
-    if data.get("publisherArn") is not None:
-        out["publisher_arn"] = data["publisherArn"]
-    else:
-        out["publisher_arn"] = ""
-    return out

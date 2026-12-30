@@ -43,49 +43,6 @@ class FolderMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FolderMetadata) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "creator_id" in value:
-        out["CreatorId"] = value["creator_id"]
-    if "parent_folder_id" in value:
-        out["ParentFolderId"] = value["parent_folder_id"]
-    if "created_timestamp" in value:
-        import capo_workdocs.types.timestamp_type
-
-        out["CreatedTimestamp"] = capo_workdocs.types.timestamp_type.serialize_json(
-            value["created_timestamp"]
-        )
-    if "modified_timestamp" in value:
-        import capo_workdocs.types.timestamp_type
-
-        out["ModifiedTimestamp"] = capo_workdocs.types.timestamp_type.serialize_json(
-            value["modified_timestamp"]
-        )
-    if "resource_state" in value:
-        import capo_workdocs.types.resource_state_type
-
-        out["ResourceState"] = capo_workdocs.types.resource_state_type.serialize_json(
-            value["resource_state"]
-        )
-    if "signature" in value:
-        out["Signature"] = value["signature"]
-    if "labels" in value:
-        import capo_workdocs.types.shared_labels
-
-        out["Labels"] = capo_workdocs.types.shared_labels.serialize_json(
-            value["labels"]
-        )
-    if "size" in value:
-        out["Size"] = value["size"]
-    if "latest_version_size" in value:
-        out["LatestVersionSize"] = value["latest_version_size"]
-    return out
-
-
 def deserialize_json(data: dict) -> FolderMetadata:
     out: FolderMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

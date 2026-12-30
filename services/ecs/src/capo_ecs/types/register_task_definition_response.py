@@ -17,21 +17,6 @@ class RegisterTaskDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterTaskDefinitionResponse) -> dict:
-    out: dict = {}
-    if "task_definition" in value:
-        import capo_ecs.types.task_definition
-
-        out["taskDefinition"] = capo_ecs.types.task_definition.serialize_aws_json_1_1(
-            value["task_definition"]
-        )
-    if "tags" in value:
-        import capo_ecs.types.tags
-
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegisterTaskDefinitionResponse:
     out: RegisterTaskDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskDefinition") is not None:

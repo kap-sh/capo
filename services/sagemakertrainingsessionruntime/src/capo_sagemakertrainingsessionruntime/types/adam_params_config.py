@@ -88,34 +88,3 @@ def serialize_json(value: AdamParamsConfig) -> dict:
             else value["lora_plus_lr_ratio"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AdamParamsConfig:
-    out: AdamParamsConfig = {}  # type: ignore[typeddict-item]
-    if data.get("learningRate") is not None:
-        out["learning_rate"] = float(data["learningRate"])
-    else:
-        out["learning_rate"] = 0.0
-    if data.get("beta1") is not None:
-        out["beta1"] = float(data["beta1"])
-    else:
-        out["beta1"] = 0.9
-    if data.get("beta2") is not None:
-        out["beta2"] = float(data["beta2"])
-    else:
-        out["beta2"] = 0.95
-    if data.get("eps") is not None:
-        out["eps"] = float(data["eps"])
-    else:
-        out["eps"] = 1e-08
-    if data.get("weightDecay") is not None:
-        out["weight_decay"] = float(data["weightDecay"])
-    else:
-        out["weight_decay"] = 0
-    if data.get("gradClipNorm") is not None:
-        out["grad_clip_norm"] = float(data["gradClipNorm"])
-    else:
-        out["grad_clip_norm"] = 1
-    if data.get("loraPlusLrRatio") is not None:
-        out["lora_plus_lr_ratio"] = float(data["loraPlusLrRatio"])
-    return out

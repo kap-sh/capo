@@ -16,14 +16,3 @@ def serialize_json(value: TravelModeList) -> list:
     for item in value:
         out.append(capo_geo_maps.types.travel_mode.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TravelModeList:
-    import capo_geo_maps.types.travel_mode
-
-    out: TravelModeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_geo_maps.types.travel_mode.deserialize_json(item))
-    return out

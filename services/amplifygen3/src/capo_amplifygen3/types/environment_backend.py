@@ -22,27 +22,6 @@ class EnvironmentBackend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentBackend) -> dict:
-    out: dict = {}
-    if "auth" in value:
-        out["Auth"] = value["auth"]
-    if "database" in value:
-        import capo_amplifygen3.types.database_config
-
-        out["Database"] = capo_amplifygen3.types.database_config.serialize_json(
-            value["database"]
-        )
-    if "database_log_config" in value:
-        import capo_amplifygen3.types.database_log_config
-
-        out["DatabaseLogConfig"] = (
-            capo_amplifygen3.types.database_log_config.serialize_json(
-                value["database_log_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentBackend:
     out: EnvironmentBackend = {}  # type: ignore[typeddict-item]
     if data.get("Auth") is not None:

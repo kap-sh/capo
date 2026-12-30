@@ -30,22 +30,3 @@ def serialize_json(value: StopTestCaseExecutionRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StopTestCaseExecutionRequest:
-    out: StopTestCaseExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("TestCaseExecutionId") is not None:
-        out["test_case_execution_id"] = data["TestCaseExecutionId"]
-    else:
-        out["test_case_execution_id"] = ""
-    if data.get("TestCaseId") is not None:
-        out["test_case_id"] = data["TestCaseId"]
-    else:
-        out["test_case_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

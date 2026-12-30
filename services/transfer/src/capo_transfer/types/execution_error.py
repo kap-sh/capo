@@ -17,17 +17,6 @@ class ExecutionError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionError) -> dict:
-    out: dict = {}
-    import capo_transfer.types.execution_error_type
-
-    out["Type"] = capo_transfer.types.execution_error_type.serialize_aws_json_1_1(
-        value["type"]
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecutionError:
     out: ExecutionError = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

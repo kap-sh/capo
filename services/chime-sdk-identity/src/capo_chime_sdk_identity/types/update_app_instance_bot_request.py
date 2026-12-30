@@ -40,31 +40,6 @@ def serialize_json(value: UpdateAppInstanceBotRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAppInstanceBotRequest:
-    out: UpdateAppInstanceBotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceBotArn") is not None:
-        out["app_instance_bot_arn"] = data["AppInstanceBotArn"]
-    else:
-        out["app_instance_bot_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Metadata") is not None:
-        out["metadata"] = data["Metadata"]
-    else:
-        out["metadata"] = ""
-    if data.get("Configuration") is not None:
-        import capo_chime_sdk_identity.types.configuration
-
-        out["configuration"] = (
-            capo_chime_sdk_identity.types.configuration.deserialize_json(
-                data["Configuration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateAppInstanceBotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

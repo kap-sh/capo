@@ -40,59 +40,6 @@ class PrincipalResourcePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalResourcePermissions) -> dict:
-    out: dict = {}
-    if "principal" in value:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["Principal"] = capo_lakeformation.types.data_lake_principal.serialize_json(
-            value["principal"]
-        )
-    if "resource" in value:
-        import capo_lakeformation.types.resource
-
-        out["Resource"] = capo_lakeformation.types.resource.serialize_json(
-            value["resource"]
-        )
-    if "condition" in value:
-        import capo_lakeformation.types.condition
-
-        out["Condition"] = capo_lakeformation.types.condition.serialize_json(
-            value["condition"]
-        )
-    if "permissions" in value:
-        import capo_lakeformation.types.permission_list
-
-        out["Permissions"] = capo_lakeformation.types.permission_list.serialize_json(
-            value["permissions"]
-        )
-    if "permissions_with_grant_option" in value:
-        import capo_lakeformation.types.permission_list
-
-        out["PermissionsWithGrantOption"] = (
-            capo_lakeformation.types.permission_list.serialize_json(
-                value["permissions_with_grant_option"]
-            )
-        )
-    if "additional_details" in value:
-        import capo_lakeformation.types.details_map
-
-        out["AdditionalDetails"] = capo_lakeformation.types.details_map.serialize_json(
-            value["additional_details"]
-        )
-    if "last_updated" in value:
-        import capo_lakeformation.types.last_modified_timestamp
-
-        out["LastUpdated"] = (
-            capo_lakeformation.types.last_modified_timestamp.serialize_json(
-                value["last_updated"]
-            )
-        )
-    if "last_updated_by" in value:
-        out["LastUpdatedBy"] = value["last_updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> PrincipalResourcePermissions:
     out: PrincipalResourcePermissions = {}  # type: ignore[typeddict-item]
     if data.get("Principal") is not None:

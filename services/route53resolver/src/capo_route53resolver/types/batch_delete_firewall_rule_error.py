@@ -21,23 +21,6 @@ class BatchDeleteFirewallRuleError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteFirewallRuleError) -> dict:
-    out: dict = {}
-    if "firewall_rule" in value:
-        import capo_route53resolver.types.delete_firewall_rule_entry
-
-        out["FirewallRule"] = (
-            capo_route53resolver.types.delete_firewall_rule_entry.serialize_aws_json_1_1(
-                value["firewall_rule"]
-            )
-        )
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDeleteFirewallRuleError:
     out: BatchDeleteFirewallRuleError = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRule") is not None:

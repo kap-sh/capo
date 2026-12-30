@@ -11,19 +11,6 @@ OrganizationalUnitReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationalUnitReferenceList) -> list:
-    import capo_network_security_manager.types.organizational_unit_reference
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_network_security_manager.types.organizational_unit_reference.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> OrganizationalUnitReferenceList:
     import capo_network_security_manager.types.organizational_unit_reference
 

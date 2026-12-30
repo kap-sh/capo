@@ -13,20 +13,6 @@ ServerlessCacheList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ServerlessCacheList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.serverless_cache
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.serverless_cache.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ServerlessCacheList:
     import capo_elasticache.types.serverless_cache
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> ServerlessCacheList:
     for child in el.findall("member"):
         out.append(capo_elasticache.types.serverless_cache.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: ServerlessCacheList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.serverless_cache
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.serverless_cache.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ServerlessCacheList:

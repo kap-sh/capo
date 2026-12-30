@@ -23,24 +23,6 @@ class ClientVpnTrustProvider(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ClientVpnTrustProvider, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "trust_provider_type" in value:
-        import capo_ec2.types.client_vpn_device_trust_provider_type
-
-        capo_ec2.types.client_vpn_device_trust_provider_type.serialize_ec2_query(
-            value["trust_provider_type"], pairs, f"{key_prefix}TrustProviderType"
-        )
-    if "tenant_id" in value:
-        pairs.append((f"{key_prefix}TenantId", str(value["tenant_id"])))
-    if "public_signing_key_url" in value:
-        pairs.append(
-            (f"{key_prefix}PublicSigningKeyUrl", str(value["public_signing_key_url"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ClientVpnTrustProvider:
     out: ClientVpnTrustProvider = {}  # type: ignore[typeddict-item]
     child_trust_provider_type = el.find("trustProviderType")

@@ -13,9 +13,5 @@ ProfileStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ProfileStatus:
     return cast(ProfileStatus, data)

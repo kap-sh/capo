@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_verifiedpermissions.types.entity_attributes
     import capo_verifiedpermissions.types.entity_cedar_tags
@@ -60,45 +58,6 @@ def serialize_aws_json_1_0(value: EntityItem) -> dict:
         out["tags"] = (
             capo_verifiedpermissions.types.entity_cedar_tags.serialize_aws_json_1_0(
                 value["tags"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> EntityItem:
-    out: EntityItem = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        out["identifier"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
-                data["identifier"]
-            )
-        )
-    else:
-        raise DeserializationError("EntityItem.identifier required")
-    if data.get("attributes") is not None:
-        import capo_verifiedpermissions.types.entity_attributes
-
-        out["attributes"] = (
-            capo_verifiedpermissions.types.entity_attributes.deserialize_aws_json_1_0(
-                data["attributes"]
-            )
-        )
-    if data.get("parents") is not None:
-        import capo_verifiedpermissions.types.parent_list
-
-        out["parents"] = (
-            capo_verifiedpermissions.types.parent_list.deserialize_aws_json_1_0(
-                data["parents"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_verifiedpermissions.types.entity_cedar_tags
-
-        out["tags"] = (
-            capo_verifiedpermissions.types.entity_cedar_tags.deserialize_aws_json_1_0(
-                data["tags"]
             )
         )
     return out

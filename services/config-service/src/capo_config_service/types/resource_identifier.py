@@ -25,31 +25,6 @@ class ResourceIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceIdentifier) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        import capo_config_service.types.resource_type
-
-        out["resourceType"] = (
-            capo_config_service.types.resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    if "resource_deletion_time" in value:
-        import capo_config_service.types.resource_deletion_time
-
-        out["resourceDeletionTime"] = (
-            capo_config_service.types.resource_deletion_time.serialize_aws_json_1_1(
-                value["resource_deletion_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceIdentifier:
     out: ResourceIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

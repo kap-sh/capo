@@ -18,14 +18,6 @@ class GetIdentityContextResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdentityContextResponse) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    if "context" in value:
-        out["Context"] = value["context"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetIdentityContextResponse:
     out: GetIdentityContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

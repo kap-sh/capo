@@ -95,61 +95,6 @@ def serialize_aws_json_1_0(value: CreateStateMachineInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateStateMachineInput:
-    out: CreateStateMachineInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("definition") is not None:
-        out["definition"] = data["definition"]
-    else:
-        out["definition"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("type") is not None:
-        import capo_sfn.types.state_machine_type
-
-        out["type"] = capo_sfn.types.state_machine_type.deserialize_aws_json_1_0(
-            data["type"]
-        )
-    if data.get("loggingConfiguration") is not None:
-        import capo_sfn.types.logging_configuration
-
-        out["logging_configuration"] = (
-            capo_sfn.types.logging_configuration.deserialize_aws_json_1_0(
-                data["loggingConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_sfn.types.tag_list
-
-        out["tags"] = capo_sfn.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    if data.get("tracingConfiguration") is not None:
-        import capo_sfn.types.tracing_configuration
-
-        out["tracing_configuration"] = (
-            capo_sfn.types.tracing_configuration.deserialize_aws_json_1_0(
-                data["tracingConfiguration"]
-            )
-        )
-    if data.get("publish") is not None:
-        out["publish"] = data["publish"]
-    if data.get("versionDescription") is not None:
-        out["version_description"] = data["versionDescription"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_sfn.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_sfn.types.encryption_configuration.deserialize_aws_json_1_0(
-                data["encryptionConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateStateMachineInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:

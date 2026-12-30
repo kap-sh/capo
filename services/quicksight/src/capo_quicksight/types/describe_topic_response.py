@@ -31,31 +31,6 @@ class DescribeTopicResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTopicResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "topic" in value:
-        import capo_quicksight.types.topic_details
-
-        out["Topic"] = capo_quicksight.types.topic_details.serialize_json(
-            value["topic"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "custom_instructions" in value:
-        import capo_quicksight.types.custom_instructions
-
-        out["CustomInstructions"] = (
-            capo_quicksight.types.custom_instructions.serialize_json(
-                value["custom_instructions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTopicResponse:
     out: DescribeTopicResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

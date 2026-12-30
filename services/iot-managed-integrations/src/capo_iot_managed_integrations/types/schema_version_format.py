@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotmanagedintegrations#SchemaVersionFormat``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SchemaVersionFormat: TypeAlias = Literal[
     "AWS",
@@ -12,7 +12,3 @@ SchemaVersionFormat: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SchemaVersionFormat) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SchemaVersionFormat:
-    return cast(SchemaVersionFormat, data)

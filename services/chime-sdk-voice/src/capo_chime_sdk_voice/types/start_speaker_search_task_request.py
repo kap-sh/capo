@@ -42,28 +42,3 @@ def serialize_json(value: StartSpeakerSearchTaskRequest) -> dict:
             value["call_leg"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartSpeakerSearchTaskRequest:
-    out: StartSpeakerSearchTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorId") is not None:
-        out["voice_connector_id"] = data["VoiceConnectorId"]
-    else:
-        out["voice_connector_id"] = ""
-    if data.get("TransactionId") is not None:
-        out["transaction_id"] = data["TransactionId"]
-    else:
-        out["transaction_id"] = ""
-    if data.get("VoiceProfileDomainId") is not None:
-        out["voice_profile_domain_id"] = data["VoiceProfileDomainId"]
-    else:
-        out["voice_profile_domain_id"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("CallLeg") is not None:
-        import capo_chime_sdk_voice.types.call_leg_type
-
-        out["call_leg"] = capo_chime_sdk_voice.types.call_leg_type.deserialize_json(
-            data["CallLeg"]
-        )
-    return out

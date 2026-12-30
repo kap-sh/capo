@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_devops_guru.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_devops_guru.types.end_time_range
     import capo_devops_guru.types.insight_type
@@ -29,27 +27,4 @@ def serialize_json(value: ListInsightsClosedStatusFilter) -> dict:
     out["EndTimeRange"] = capo_devops_guru.types.end_time_range.serialize_json(
         value["end_time_range"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> ListInsightsClosedStatusFilter:
-    out: ListInsightsClosedStatusFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_devops_guru.types.insight_type
-
-        out["type"] = capo_devops_guru.types.insight_type.deserialize_json(data["Type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_devops_guru.types.insight_type.InsightType", "")
-    if data.get("EndTimeRange") is not None:
-        import capo_devops_guru.types.end_time_range
-
-        out["end_time_range"] = capo_devops_guru.types.end_time_range.deserialize_json(
-            data["EndTimeRange"]
-        )
-    else:
-        raise DeserializationError(
-            "ListInsightsClosedStatusFilter.end_time_range required"
-        )
     return out

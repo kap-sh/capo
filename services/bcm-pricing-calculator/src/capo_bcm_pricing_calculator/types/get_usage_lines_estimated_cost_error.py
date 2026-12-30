@@ -28,23 +28,6 @@ class GetUsageLinesEstimatedCostError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostError) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    out["serviceCode"] = value["service_code"]
-    out["usageType"] = value["usage_type"]
-    out["operation"] = value["operation"]
-    import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_error_code
-
-    out["errorCode"] = (
-        capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_error_code.serialize_aws_json_1_0(
-            value["error_code"]
-        )
-    )
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostError:
     out: GetUsageLinesEstimatedCostError = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

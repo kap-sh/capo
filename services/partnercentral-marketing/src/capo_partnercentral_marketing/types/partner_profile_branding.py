@@ -23,22 +23,6 @@ class PartnerProfileBranding(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PartnerProfileBranding) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "website_url" in value:
-        out["WebsiteUrl"] = value["website_url"]
-    if "logo_url" in value:
-        out["LogoUrl"] = value["logo_url"]
-    import capo_partnercentral_marketing.types.timestamp
-
-    out["RefreshedAt"] = capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-        value["refreshed_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PartnerProfileBranding:
     out: PartnerProfileBranding = {}  # type: ignore[typeddict-item]
     if data.get("DisplayName") is not None:

@@ -32,33 +32,6 @@ class ExecutionRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionRecord) -> dict:
-    out: dict = {}
-    if "observation_id" in value:
-        out["ObservationId"] = value["observation_id"]
-    if "status" in value:
-        import capo_connect.types.execution_record_status
-
-        out["Status"] = capo_connect.types.execution_record_status.serialize_json(
-            value["status"]
-        )
-    if "timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["Timestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["timestamp"]
-        )
-    if "record" in value:
-        out["Record"] = value["record"]
-    if "record_type" in value:
-        import capo_connect.types.record_type
-
-        out["RecordType"] = capo_connect.types.record_type.serialize_json(
-            value["record_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionRecord:
     out: ExecutionRecord = {}  # type: ignore[typeddict-item]
     if data.get("ObservationId") is not None:

@@ -27,37 +27,6 @@ class GetCustomerAccountBulkJobReportUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCustomerAccountBulkJobReportUrlResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.bulk_report_status
-
-    out["ReportStatus"] = (
-        capo_partnercentral_selling.types.bulk_report_status.serialize_aws_json_1_0(
-            value["report_status"]
-        )
-    )
-    import capo_partnercentral_selling.types.bulk_report_type
-
-    out["ReportType"] = (
-        capo_partnercentral_selling.types.bulk_report_type.serialize_aws_json_1_0(
-            value["report_type"]
-        )
-    )
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "expires_at" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["ExpiresAt"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["expires_at"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountBulkJobReportUrlResponse:
     out: GetCustomerAccountBulkJobReportUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReportStatus") is not None:

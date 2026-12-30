@@ -16,15 +16,6 @@ class ConcurrentPipelineExecutionsLimitExceededException_(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ConcurrentPipelineExecutionsLimitExceededException_,
-) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ConcurrentPipelineExecutionsLimitExceededException_:
@@ -35,13 +26,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConcurrentPipelineExecutionsLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConcurrentPipelineExecutionsLimitExceededException_:
     out: ConcurrentPipelineExecutionsLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

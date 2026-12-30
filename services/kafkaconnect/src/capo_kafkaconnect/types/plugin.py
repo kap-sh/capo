@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kafkaconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kafkaconnect.types.custom_plugin
 
@@ -23,17 +21,4 @@ def serialize_json(value: Plugin) -> dict:
     out["customPlugin"] = capo_kafkaconnect.types.custom_plugin.serialize_json(
         value["custom_plugin"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> Plugin:
-    out: Plugin = {}  # type: ignore[typeddict-item]
-    if data.get("customPlugin") is not None:
-        import capo_kafkaconnect.types.custom_plugin
-
-        out["custom_plugin"] = capo_kafkaconnect.types.custom_plugin.deserialize_json(
-            data["customPlugin"]
-        )
-    else:
-        raise DeserializationError("Plugin.custom_plugin required")
     return out

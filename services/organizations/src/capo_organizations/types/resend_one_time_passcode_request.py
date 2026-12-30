@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ResendOneTimePasscodeRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResendOneTimePasscodeRequest:
-    out: ResendOneTimePasscodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    return out

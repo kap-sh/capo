@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_pinpoint_email.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_pinpoint_email.types.email_address
     import capo_pinpoint_email.types.email_content
@@ -39,29 +37,4 @@ def serialize_json(value: CreateDeliverabilityTestReportRequest) -> dict:
         import capo_pinpoint_email.types.tag_list
 
         out["Tags"] = capo_pinpoint_email.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDeliverabilityTestReportRequest:
-    out: CreateDeliverabilityTestReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ReportName") is not None:
-        out["report_name"] = data["ReportName"]
-    if data.get("FromEmailAddress") is not None:
-        out["from_email_address"] = data["FromEmailAddress"]
-    else:
-        out["from_email_address"] = ""
-    if data.get("Content") is not None:
-        import capo_pinpoint_email.types.email_content
-
-        out["content"] = capo_pinpoint_email.types.email_content.deserialize_json(
-            data["Content"]
-        )
-    else:
-        raise DeserializationError(
-            "CreateDeliverabilityTestReportRequest.content required"
-        )
-    if data.get("Tags") is not None:
-        import capo_pinpoint_email.types.tag_list
-
-        out["tags"] = capo_pinpoint_email.types.tag_list.deserialize_json(data["Tags"])
     return out

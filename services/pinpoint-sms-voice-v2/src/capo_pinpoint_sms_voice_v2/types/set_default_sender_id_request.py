@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: SetDefaultSenderIdRequest) -> dict:
     out["ConfigurationSetName"] = value["configuration_set_name"]
     out["SenderId"] = value["sender_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SetDefaultSenderIdRequest:
-    out: SetDefaultSenderIdRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("SenderId") is not None:
-        out["sender_id"] = data["SenderId"]
-    else:
-        out["sender_id"] = ""
-    return out

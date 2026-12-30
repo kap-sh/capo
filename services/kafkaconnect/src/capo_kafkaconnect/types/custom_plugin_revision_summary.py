@@ -37,40 +37,6 @@ class CustomPluginRevisionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPluginRevisionSummary) -> dict:
-    out: dict = {}
-    if "content_type" in value:
-        out["contentType"] = value["content_type"]
-    if "creation_time" in value:
-        import capo_kafkaconnect.types.__timestamp_iso8601
-
-        out["creationTime"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "file_description" in value:
-        import capo_kafkaconnect.types.custom_plugin_file_description
-
-        out["fileDescription"] = (
-            capo_kafkaconnect.types.custom_plugin_file_description.serialize_json(
-                value["file_description"]
-            )
-        )
-    if "location" in value:
-        import capo_kafkaconnect.types.custom_plugin_location_description
-
-        out["location"] = (
-            capo_kafkaconnect.types.custom_plugin_location_description.serialize_json(
-                value["location"]
-            )
-        )
-    out["revision"] = value.get("revision", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> CustomPluginRevisionSummary:
     out: CustomPluginRevisionSummary = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:

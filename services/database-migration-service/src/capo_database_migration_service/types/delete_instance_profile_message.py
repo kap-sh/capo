@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteInstanceProfileMessage) -> dict:
     out: dict = {}
     out["InstanceProfileIdentifier"] = value["instance_profile_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteInstanceProfileMessage:
-    out: DeleteInstanceProfileMessage = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceProfileIdentifier") is not None:
-        out["instance_profile_identifier"] = data["InstanceProfileIdentifier"]
-    else:
-        out["instance_profile_identifier"] = ""
-    return out

@@ -31,43 +31,6 @@ class GuardrailAutomatedReasoningValidFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningValidFinding) -> dict:
-    out: dict = {}
-    if "translation" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation
-
-        out["translation"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation.serialize_json(
-                value["translation"]
-            )
-        )
-    if "claims_true_scenario" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario
-
-        out["claimsTrueScenario"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario.serialize_json(
-                value["claims_true_scenario"]
-            )
-        )
-    if "supporting_rules" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_rule_list
-
-        out["supportingRules"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_rule_list.serialize_json(
-                value["supporting_rules"]
-            )
-        )
-    if "logic_warning" in value:
-        import capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning
-
-        out["logicWarning"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning.serialize_json(
-                value["logic_warning"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailAutomatedReasoningValidFinding:
     out: GuardrailAutomatedReasoningValidFinding = {}  # type: ignore[typeddict-item]
     if data.get("translation") is not None:

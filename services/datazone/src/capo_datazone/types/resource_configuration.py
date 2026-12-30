@@ -23,23 +23,6 @@ class ResourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConfiguration) -> dict:
-    out: dict = {}
-    out["identifier"] = value["identifier"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["region"] = value["region"]
-    import capo_datazone.types.resource_configuration_parameter_map
-
-    out["parameters"] = (
-        capo_datazone.types.resource_configuration_parameter_map.serialize_json(
-            value["parameters"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceConfiguration:
     out: ResourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

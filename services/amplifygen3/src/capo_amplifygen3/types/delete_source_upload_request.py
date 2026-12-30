@@ -17,12 +17,3 @@ class DeleteSourceUploadRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSourceUploadRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSourceUploadRequest:
-    out: DeleteSourceUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceUploadId") is not None:
-        out["source_upload_id"] = data["SourceUploadId"]
-    else:
-        out["source_upload_id"] = ""
-    return out

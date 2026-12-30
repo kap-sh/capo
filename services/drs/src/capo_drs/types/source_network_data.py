@@ -22,19 +22,6 @@ class SourceNetworkData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceNetworkData) -> dict:
-    out: dict = {}
-    if "source_network_id" in value:
-        out["sourceNetworkID"] = value["source_network_id"]
-    if "source_vpc" in value:
-        out["sourceVpc"] = value["source_vpc"]
-    if "target_vpc" in value:
-        out["targetVpc"] = value["target_vpc"]
-    if "stack_name" in value:
-        out["stackName"] = value["stack_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> SourceNetworkData:
     out: SourceNetworkData = {}  # type: ignore[typeddict-item]
     if data.get("sourceNetworkID") is not None:

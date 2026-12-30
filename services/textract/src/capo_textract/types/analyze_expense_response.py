@@ -20,27 +20,6 @@ class AnalyzeExpenseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalyzeExpenseResponse) -> dict:
-    out: dict = {}
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = (
-            capo_textract.types.document_metadata.serialize_aws_json_1_1(
-                value["document_metadata"]
-            )
-        )
-    if "expense_documents" in value:
-        import capo_textract.types.expense_document_list
-
-        out["ExpenseDocuments"] = (
-            capo_textract.types.expense_document_list.serialize_aws_json_1_1(
-                value["expense_documents"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AnalyzeExpenseResponse:
     out: AnalyzeExpenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:
@@ -63,25 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> AnalyzeExpenseResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnalyzeExpenseResponse) -> dict:
-    out: dict = {}
-    if "document_metadata" in value:
-        import capo_textract.types.document_metadata
-
-        out["DocumentMetadata"] = capo_textract.types.document_metadata.serialize_cbor(
-            value["document_metadata"]
-        )
-    if "expense_documents" in value:
-        import capo_textract.types.expense_document_list
-
-        out["ExpenseDocuments"] = (
-            capo_textract.types.expense_document_list.serialize_cbor(
-                value["expense_documents"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AnalyzeExpenseResponse:
     out: AnalyzeExpenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:

@@ -16,19 +16,6 @@ class UpdateAssessmentControlSetStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssessmentControlSetStatusResponse) -> dict:
-    out: dict = {}
-    if "control_set" in value:
-        import capo_auditmanager.types.assessment_control_set
-
-        out["controlSet"] = (
-            capo_auditmanager.types.assessment_control_set.serialize_json(
-                value["control_set"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAssessmentControlSetStatusResponse:
     out: UpdateAssessmentControlSetStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("controlSet") is not None:

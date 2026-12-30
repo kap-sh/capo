@@ -28,28 +28,6 @@ class MatchingWorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchingWorkflowSummary) -> dict:
-    out: dict = {}
-    out["workflowName"] = value["workflow_name"]
-    out["workflowArn"] = value["workflow_arn"]
-    import capo_entityresolution.types._prelude.timestamp
-
-    out["createdAt"] = capo_entityresolution.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_entityresolution.types._prelude.timestamp
-
-    out["updatedAt"] = capo_entityresolution.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    import capo_entityresolution.types.resolution_type
-
-    out["resolutionType"] = capo_entityresolution.types.resolution_type.serialize_json(
-        value["resolution_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MatchingWorkflowSummary:
     out: MatchingWorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("workflowName") is not None:

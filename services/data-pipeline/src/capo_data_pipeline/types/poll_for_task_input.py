@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: PollForTaskInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PollForTaskInput:
-    out: PollForTaskInput = {}  # type: ignore[typeddict-item]
-    if data.get("workerGroup") is not None:
-        out["worker_group"] = data["workerGroup"]
-    else:
-        out["worker_group"] = ""
-    if data.get("hostname") is not None:
-        out["hostname"] = data["hostname"]
-    if data.get("instanceIdentity") is not None:
-        import capo_data_pipeline.types.instance_identity
-
-        out["instance_identity"] = (
-            capo_data_pipeline.types.instance_identity.deserialize_aws_json_1_1(
-                data["instanceIdentity"]
-            )
-        )
-    return out

@@ -16,19 +16,6 @@ class UpdateApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationResponse) -> dict:
-    out: dict = {}
-    if "application" in value:
-        import capo_service_catalog_appregistry.types.application
-
-        out["application"] = (
-            capo_service_catalog_appregistry.types.application.serialize_json(
-                value["application"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateApplicationResponse:
     out: UpdateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("application") is not None:

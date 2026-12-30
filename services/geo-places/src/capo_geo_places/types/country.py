@@ -20,17 +20,6 @@ class Country(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Country) -> dict:
-    out: dict = {}
-    if "code2" in value:
-        out["Code2"] = value["code2"]
-    if "code3" in value:
-        out["Code3"] = value["code3"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Country:
     out: Country = {}  # type: ignore[typeddict-item]
     if data.get("Code2") is not None:

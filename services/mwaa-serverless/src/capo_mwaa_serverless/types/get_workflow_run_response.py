@@ -36,47 +36,6 @@ class GetWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetWorkflowRunResponse) -> dict:
-    out: dict = {}
-    if "workflow_arn" in value:
-        out["WorkflowArn"] = value["workflow_arn"]
-    if "workflow_version" in value:
-        out["WorkflowVersion"] = value["workflow_version"]
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "run_type" in value:
-        import capo_mwaa_serverless.types.run_type
-
-        out["RunType"] = capo_mwaa_serverless.types.run_type.serialize_aws_json_1_0(
-            value["run_type"]
-        )
-    if "override_parameters" in value:
-        import capo_mwaa_serverless.types.object_map
-
-        out["OverrideParameters"] = (
-            capo_mwaa_serverless.types.object_map.serialize_aws_json_1_0(
-                value["override_parameters"]
-            )
-        )
-    if "run_detail" in value:
-        import capo_mwaa_serverless.types.workflow_run_detail
-
-        out["RunDetail"] = (
-            capo_mwaa_serverless.types.workflow_run_detail.serialize_aws_json_1_0(
-                value["run_detail"]
-            )
-        )
-    if "on_behalf_of" in value:
-        import capo_mwaa_serverless.types.on_behalf_of_details
-
-        out["OnBehalfOf"] = (
-            capo_mwaa_serverless.types.on_behalf_of_details.serialize_aws_json_1_0(
-                value["on_behalf_of"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetWorkflowRunResponse:
     out: GetWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:

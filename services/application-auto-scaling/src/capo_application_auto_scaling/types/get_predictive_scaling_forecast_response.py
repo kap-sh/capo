@@ -26,35 +26,6 @@ class GetPredictiveScalingForecastResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPredictiveScalingForecastResponse) -> dict:
-    out: dict = {}
-    if "load_forecast" in value:
-        import capo_application_auto_scaling.types.load_forecasts
-
-        out["LoadForecast"] = (
-            capo_application_auto_scaling.types.load_forecasts.serialize_aws_json_1_1(
-                value["load_forecast"]
-            )
-        )
-    if "capacity_forecast" in value:
-        import capo_application_auto_scaling.types.capacity_forecast
-
-        out["CapacityForecast"] = (
-            capo_application_auto_scaling.types.capacity_forecast.serialize_aws_json_1_1(
-                value["capacity_forecast"]
-            )
-        )
-    if "update_time" in value:
-        import capo_application_auto_scaling.types.timestamp_type
-
-        out["UpdateTime"] = (
-            capo_application_auto_scaling.types.timestamp_type.serialize_aws_json_1_1(
-                value["update_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPredictiveScalingForecastResponse:
     out: GetPredictiveScalingForecastResponse = {}  # type: ignore[typeddict-item]
     if data.get("LoadForecast") is not None:

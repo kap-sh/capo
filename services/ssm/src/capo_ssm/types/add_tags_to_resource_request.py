@@ -34,32 +34,3 @@ def serialize_aws_json_1_1(value: AddTagsToResourceRequest) -> dict:
 
     out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddTagsToResourceRequest:
-    out: AddTagsToResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceType") is not None:
-        import capo_ssm.types.resource_type_for_tagging
-
-        out["resource_type"] = (
-            capo_ssm.types.resource_type_for_tagging.deserialize_aws_json_1_1(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_ssm.types.resource_type_for_tagging.ResourceTypeForTagging", ""
-        )
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_ssm.types.tag_list
-
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    else:
-        out["tags"] = []
-    return out

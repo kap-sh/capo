@@ -22,16 +22,3 @@ def serialize_json(value: PutDraftAppVersionTemplateRequest) -> dict:
     out["appArn"] = value["app_arn"]
     out["appTemplateBody"] = value["app_template_body"]
     return out
-
-
-def deserialize_json(data: dict) -> PutDraftAppVersionTemplateRequest:
-    out: PutDraftAppVersionTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("appTemplateBody") is not None:
-        out["app_template_body"] = data["appTemplateBody"]
-    else:
-        out["app_template_body"] = ""
-    return out

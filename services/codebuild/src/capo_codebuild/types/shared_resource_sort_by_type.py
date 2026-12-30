@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.codebuild#SharedResourceSortByType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SharedResourceSortByType: TypeAlias = Literal[
     "ARN",
@@ -13,14 +13,6 @@ def serialize_aws_json_1_1(value: SharedResourceSortByType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SharedResourceSortByType:
-    return cast(SharedResourceSortByType, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SharedResourceSortByType) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> SharedResourceSortByType:
-    return cast(SharedResourceSortByType, data)

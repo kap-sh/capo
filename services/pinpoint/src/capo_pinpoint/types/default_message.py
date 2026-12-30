@@ -32,18 +32,3 @@ def serialize_json(value: DefaultMessage) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DefaultMessage:
-    out: DefaultMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    if data.get("Substitutions") is not None:
-        import capo_pinpoint.types.map_of_list_of__string
-
-        out["substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.deserialize_json(
-                data["Substitutions"]
-            )
-        )
-    return out

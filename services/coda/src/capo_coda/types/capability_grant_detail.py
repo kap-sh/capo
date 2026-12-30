@@ -43,43 +43,6 @@ class CapabilityGrantDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilityGrantDetail) -> dict:
-    out: dict = {}
-    out["CapabilityGrantArn"] = value["capability_grant_arn"]
-    out["DelegationArn"] = value["delegation_arn"]
-    out["CapabilityArn"] = value["capability_arn"]
-    out["LinkedAccountArn"] = value["linked_account_arn"]
-    import capo_coda.types.grant_type
-
-    out["Type"] = capo_coda.types.grant_type.serialize_aws_json_1_0(value["type"])
-    import capo_coda.types.grant_status
-
-    out["Status"] = capo_coda.types.grant_status.serialize_aws_json_1_0(value["status"])
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "parameters" in value:
-        import capo_coda.types.parameter_value_list
-
-        out["Parameters"] = capo_coda.types.parameter_value_list.serialize_aws_json_1_0(
-            value["parameters"]
-        )
-    if "tags" in value:
-        import capo_coda.types.tag_map
-
-        out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CapabilityGrantDetail:
     out: CapabilityGrantDetail = {}  # type: ignore[typeddict-item]
     if data.get("CapabilityGrantArn") is not None:

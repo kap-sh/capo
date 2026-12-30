@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetDataQualityResultV2Request) -> dict:
     out: dict = {}
     out["ResultId"] = value["result_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDataQualityResultV2Request:
-    out: GetDataQualityResultV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("ResultId") is not None:
-        out["result_id"] = data["ResultId"]
-    else:
-        out["result_id"] = ""
-    return out

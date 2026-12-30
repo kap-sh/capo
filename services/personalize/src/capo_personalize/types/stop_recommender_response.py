@@ -14,13 +14,6 @@ class StopRecommenderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopRecommenderResponse) -> dict:
-    out: dict = {}
-    if "recommender_arn" in value:
-        out["recommenderArn"] = value["recommender_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopRecommenderResponse:
     out: StopRecommenderResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommenderArn") is not None:

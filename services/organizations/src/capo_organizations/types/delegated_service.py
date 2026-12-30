@@ -19,21 +19,6 @@ class DelegatedService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DelegatedService) -> dict:
-    out: dict = {}
-    if "service_principal" in value:
-        out["ServicePrincipal"] = value["service_principal"]
-    if "delegation_enabled_date" in value:
-        import capo_organizations.types.timestamp
-
-        out["DelegationEnabledDate"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["delegation_enabled_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DelegatedService:
     out: DelegatedService = {}  # type: ignore[typeddict-item]
     if data.get("ServicePrincipal") is not None:

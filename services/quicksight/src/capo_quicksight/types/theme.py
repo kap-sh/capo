@@ -32,39 +32,6 @@ class Theme(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Theme) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "theme_id" in value:
-        out["ThemeId"] = value["theme_id"]
-    if "version" in value:
-        import capo_quicksight.types.theme_version
-
-        out["Version"] = capo_quicksight.types.theme_version.serialize_json(
-            value["version"]
-        )
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "type" in value:
-        import capo_quicksight.types.theme_type
-
-        out["Type"] = capo_quicksight.types.theme_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> Theme:
     out: Theme = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

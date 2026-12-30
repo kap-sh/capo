@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: UpdateIdentityStoreRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateIdentityStoreRequest:
-    out: UpdateIdentityStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityStoreId") is not None:
-        out["identity_store_id"] = data["IdentityStoreId"]
-    else:
-        out["identity_store_id"] = ""
-    if data.get("NetworkConfiguration") is not None:
-        import capo_identitystore.types.network_configuration
-
-        out["network_configuration"] = (
-            capo_identitystore.types.network_configuration.deserialize_aws_json_1_1(
-                data["NetworkConfiguration"]
-            )
-        )
-    return out

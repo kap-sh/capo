@@ -14,15 +14,6 @@ class ResetPersonalPINResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetPersonalPINResponse) -> dict:
-    out: dict = {}
-    if "user" in value:
-        import capo_chime.types.user
-
-        out["User"] = capo_chime.types.user.serialize_json(value["user"])
-    return out
-
-
 def deserialize_json(data: dict) -> ResetPersonalPINResponse:
     out: ResetPersonalPINResponse = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:

@@ -11,17 +11,6 @@ ListPluginTypeMetadataSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPluginTypeMetadataSummaries) -> list:
-    import capo_qbusiness.types.plugin_type_metadata_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_qbusiness.types.plugin_type_metadata_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ListPluginTypeMetadataSummaries:
     import capo_qbusiness.types.plugin_type_metadata_summary
 

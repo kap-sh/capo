@@ -11,7 +11,3 @@ ReplicationTypes: TypeAlias = list["capo_mgn.types.replication_type.ReplicationT
 # --- restJson1 ser/de ---
 def serialize_json(value: ReplicationTypes) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ReplicationTypes:
-    return [item for item in data if item is not None]

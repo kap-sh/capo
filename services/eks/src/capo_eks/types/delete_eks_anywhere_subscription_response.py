@@ -16,17 +16,6 @@ class DeleteEksAnywhereSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEksAnywhereSubscriptionResponse) -> dict:
-    out: dict = {}
-    if "subscription" in value:
-        import capo_eks.types.eks_anywhere_subscription
-
-        out["subscription"] = capo_eks.types.eks_anywhere_subscription.serialize_json(
-            value["subscription"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteEksAnywhereSubscriptionResponse:
     out: DeleteEksAnywhereSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscription") is not None:

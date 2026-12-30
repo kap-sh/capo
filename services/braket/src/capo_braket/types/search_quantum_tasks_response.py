@@ -16,18 +16,6 @@ class SearchQuantumTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchQuantumTasksResponse) -> dict:
-    out: dict = {}
-    import capo_braket.types.quantum_task_summary_list
-
-    out["quantumTasks"] = capo_braket.types.quantum_task_summary_list.serialize_json(
-        value["quantum_tasks"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchQuantumTasksResponse:
     out: SearchQuantumTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("quantumTasks") is not None:

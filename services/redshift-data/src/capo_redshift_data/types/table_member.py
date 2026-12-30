@@ -18,17 +18,6 @@ class TableMember(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableMember) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "schema" in value:
-        out["schema"] = value["schema"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TableMember:
     out: TableMember = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

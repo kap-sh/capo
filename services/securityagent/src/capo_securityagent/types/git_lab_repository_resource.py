@@ -21,16 +21,3 @@ def serialize_json(value: GitLabRepositoryResource) -> dict:
     out["name"] = value["name"]
     out["namespace"] = value["namespace"]
     return out
-
-
-def deserialize_json(data: dict) -> GitLabRepositoryResource:
-    out: GitLabRepositoryResource = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    else:
-        out["namespace"] = ""
-    return out

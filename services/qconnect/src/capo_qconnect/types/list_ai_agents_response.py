@@ -17,18 +17,6 @@ class ListAIAgentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAIAgentsResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.ai_agent_summary_list
-
-    out["aiAgentSummaries"] = capo_qconnect.types.ai_agent_summary_list.serialize_json(
-        value["ai_agent_summaries"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAIAgentsResponse:
     out: ListAIAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiAgentSummaries") is not None:

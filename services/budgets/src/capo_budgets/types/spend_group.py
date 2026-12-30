@@ -25,35 +25,6 @@ class SpendGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpendGroup) -> dict:
-    out: dict = {}
-    if "keys" in value:
-        import capo_budgets.types.spend_group_keys
-
-        out["Keys"] = capo_budgets.types.spend_group_keys.serialize_aws_json_1_1(
-            value["keys"]
-        )
-    if "spend" in value:
-        import capo_budgets.types.spend
-
-        out["Spend"] = capo_budgets.types.spend.serialize_aws_json_1_1(value["spend"])
-    if "limit_status" in value:
-        import capo_budgets.types.limit_status
-
-        out["LimitStatus"] = capo_budgets.types.limit_status.serialize_aws_json_1_1(
-            value["limit_status"]
-        )
-    if "last_usage_time" in value:
-        import capo_budgets.types.generic_timestamp
-
-        out["LastUsageTime"] = (
-            capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
-                value["last_usage_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SpendGroup:
     out: SpendGroup = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:

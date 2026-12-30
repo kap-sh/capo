@@ -38,37 +38,3 @@ def serialize_json(value: UpdatePackageScopeRequest) -> dict:
         value["package_user_list"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePackageScopeRequest:
-    out: UpdatePackageScopeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PackageID") is not None:
-        out["package_id"] = data["PackageID"]
-    else:
-        out["package_id"] = ""
-    if data.get("Operation") is not None:
-        import capo_opensearch.types.package_scope_operation_enum
-
-        out["operation"] = (
-            capo_opensearch.types.package_scope_operation_enum.deserialize_json(
-                data["Operation"]
-            )
-        )
-    else:
-        import typing
-
-        out["operation"] = typing.cast(
-            "capo_opensearch.types.package_scope_operation_enum.PackageScopeOperationEnum",
-            "",
-        )
-    if data.get("PackageUserList") is not None:
-        import capo_opensearch.types.package_user_list
-
-        out["package_user_list"] = (
-            capo_opensearch.types.package_user_list.deserialize_json(
-                data["PackageUserList"]
-            )
-        )
-    else:
-        out["package_user_list"] = []
-    return out

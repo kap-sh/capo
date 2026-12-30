@@ -11,19 +11,6 @@ ValidationExceptionFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationExceptionFieldList) -> list:
-    import capo_payment_cryptography_data.types.validation_exception_field
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_payment_cryptography_data.types.validation_exception_field.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ValidationExceptionFieldList:
     import capo_payment_cryptography_data.types.validation_exception_field
 

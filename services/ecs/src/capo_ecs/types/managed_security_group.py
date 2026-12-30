@@ -22,25 +22,6 @@ class ManagedSecurityGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedSecurityGroup) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    import capo_ecs.types.managed_resource_status
-
-    out["status"] = capo_ecs.types.managed_resource_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_ecs.types.timestamp
-
-    out["updatedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedSecurityGroup:
     out: ManagedSecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

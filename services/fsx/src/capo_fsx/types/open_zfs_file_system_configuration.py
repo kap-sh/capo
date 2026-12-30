@@ -69,67 +69,6 @@ class OpenZFSFileSystemConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSFileSystemConfiguration) -> dict:
-    out: dict = {}
-    if "automatic_backup_retention_days" in value:
-        out["AutomaticBackupRetentionDays"] = value["automatic_backup_retention_days"]
-    if "copy_tags_to_backups" in value:
-        out["CopyTagsToBackups"] = value["copy_tags_to_backups"]
-    if "copy_tags_to_volumes" in value:
-        out["CopyTagsToVolumes"] = value["copy_tags_to_volumes"]
-    if "daily_automatic_backup_start_time" in value:
-        out["DailyAutomaticBackupStartTime"] = value[
-            "daily_automatic_backup_start_time"
-        ]
-    if "deployment_type" in value:
-        import capo_fsx.types.open_zfs_deployment_type
-
-        out["DeploymentType"] = (
-            capo_fsx.types.open_zfs_deployment_type.serialize_aws_json_1_1(
-                value["deployment_type"]
-            )
-        )
-    if "throughput_capacity" in value:
-        out["ThroughputCapacity"] = value["throughput_capacity"]
-    if "weekly_maintenance_start_time" in value:
-        out["WeeklyMaintenanceStartTime"] = value["weekly_maintenance_start_time"]
-    if "disk_iops_configuration" in value:
-        import capo_fsx.types.disk_iops_configuration
-
-        out["DiskIopsConfiguration"] = (
-            capo_fsx.types.disk_iops_configuration.serialize_aws_json_1_1(
-                value["disk_iops_configuration"]
-            )
-        )
-    if "root_volume_id" in value:
-        out["RootVolumeId"] = value["root_volume_id"]
-    if "preferred_subnet_id" in value:
-        out["PreferredSubnetId"] = value["preferred_subnet_id"]
-    if "endpoint_ip_address_range" in value:
-        out["EndpointIpAddressRange"] = value["endpoint_ip_address_range"]
-    if "endpoint_ipv6_address_range" in value:
-        out["EndpointIpv6AddressRange"] = value["endpoint_ipv6_address_range"]
-    if "route_table_ids" in value:
-        import capo_fsx.types.route_table_ids
-
-        out["RouteTableIds"] = capo_fsx.types.route_table_ids.serialize_aws_json_1_1(
-            value["route_table_ids"]
-        )
-    if "endpoint_ip_address" in value:
-        out["EndpointIpAddress"] = value["endpoint_ip_address"]
-    if "endpoint_ipv6_address" in value:
-        out["EndpointIpv6Address"] = value["endpoint_ipv6_address"]
-    if "read_cache_configuration" in value:
-        import capo_fsx.types.open_zfs_read_cache_configuration
-
-        out["ReadCacheConfiguration"] = (
-            capo_fsx.types.open_zfs_read_cache_configuration.serialize_aws_json_1_1(
-                value["read_cache_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpenZFSFileSystemConfiguration:
     out: OpenZFSFileSystemConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AutomaticBackupRetentionDays") is not None:

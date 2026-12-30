@@ -38,40 +38,6 @@ class GetFarmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFarmResponse) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    out["displayName"] = value["display_name"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["costScaleFactor"] = (
-        "NaN"
-        if value.get("cost_scale_factor", 1) != value.get("cost_scale_factor", 1)
-        else "Infinity"
-        if value.get("cost_scale_factor", 1) == float("inf")
-        else "-Infinity"
-        if value.get("cost_scale_factor", 1) == float("-inf")
-        else value.get("cost_scale_factor", 1)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFarmResponse:
     out: GetFarmResponse = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

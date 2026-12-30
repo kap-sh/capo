@@ -13,19 +13,6 @@ ArchitectureTypeList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ArchitectureTypeList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.architecture_type
-
-        capo_ec2.types.architecture_type.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ArchitectureTypeList:
     import capo_ec2.types.architecture_type
 

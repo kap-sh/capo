@@ -17,21 +17,6 @@ class FlowOperation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FlowOperation) -> dict:
-    out: dict = {}
-    if "minimum_flow_age_in_seconds" in value:
-        out["MinimumFlowAgeInSeconds"] = value["minimum_flow_age_in_seconds"]
-    if "flow_filters" in value:
-        import capo_network_firewall.types.flow_filters
-
-        out["FlowFilters"] = (
-            capo_network_firewall.types.flow_filters.serialize_aws_json_1_0(
-                value["flow_filters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FlowOperation:
     out: FlowOperation = {}  # type: ignore[typeddict-item]
     if data.get("MinimumFlowAgeInSeconds") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> FlowOperation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FlowOperation) -> dict:
-    out: dict = {}
-    if "minimum_flow_age_in_seconds" in value:
-        out["MinimumFlowAgeInSeconds"] = value["minimum_flow_age_in_seconds"]
-    if "flow_filters" in value:
-        import capo_network_firewall.types.flow_filters
-
-        out["FlowFilters"] = capo_network_firewall.types.flow_filters.serialize_cbor(
-            value["flow_filters"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> FlowOperation:
     out: FlowOperation = {}  # type: ignore[typeddict-item]
     if data.get("MinimumFlowAgeInSeconds") is not None:

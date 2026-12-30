@@ -17,19 +17,6 @@ class AssociateApplicationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateApplicationsOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "application_arns" in value:
-        import capo_gameliftstreams.types.arn_list
-
-        out["ApplicationArns"] = capo_gameliftstreams.types.arn_list.serialize_json(
-            value["application_arns"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateApplicationsOutput:
     out: AssociateApplicationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

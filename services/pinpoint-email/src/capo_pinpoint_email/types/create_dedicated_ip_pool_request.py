@@ -25,16 +25,3 @@ def serialize_json(value: CreateDedicatedIpPoolRequest) -> dict:
 
         out["Tags"] = capo_pinpoint_email.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDedicatedIpPoolRequest:
-    out: CreateDedicatedIpPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolName") is not None:
-        out["pool_name"] = data["PoolName"]
-    else:
-        out["pool_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_pinpoint_email.types.tag_list
-
-        out["tags"] = capo_pinpoint_email.types.tag_list.deserialize_json(data["Tags"])
-    return out

@@ -14,17 +14,6 @@ class DescribeTableOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeTableOutput) -> dict:
-    out: dict = {}
-    if "table" in value:
-        import capo_dynamodb.types.table_description
-
-        out["Table"] = capo_dynamodb.types.table_description.serialize_aws_json_1_0(
-            value["table"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeTableOutput:
     out: DescribeTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("Table") is not None:

@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: PutFirewallRuleGroupPolicyRequest) -> dict:
     out["Arn"] = value["arn"]
     out["FirewallRuleGroupPolicy"] = value["firewall_rule_group_policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutFirewallRuleGroupPolicyRequest:
-    out: PutFirewallRuleGroupPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("FirewallRuleGroupPolicy") is not None:
-        out["firewall_rule_group_policy"] = data["FirewallRuleGroupPolicy"]
-    else:
-        out["firewall_rule_group_policy"] = ""
-    return out

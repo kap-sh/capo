@@ -11,15 +11,6 @@ ServiceJobAttemptDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobAttemptDetails) -> list:
-    import capo_batch.types.service_job_attempt_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_batch.types.service_job_attempt_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ServiceJobAttemptDetails:
     import capo_batch.types.service_job_attempt_detail
 

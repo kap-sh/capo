@@ -31,43 +31,6 @@ class Ec2AutoScalingGroupConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ec2AutoScalingGroupConfiguration) -> dict:
-    out: dict = {}
-    if "instance" in value:
-        import capo_cost_optimization_hub.types.instance_configuration
-
-        out["instance"] = (
-            capo_cost_optimization_hub.types.instance_configuration.serialize_aws_json_1_0(
-                value["instance"]
-            )
-        )
-    if "mixed_instances" in value:
-        import capo_cost_optimization_hub.types.mixed_instance_configuration_list
-
-        out["mixedInstances"] = (
-            capo_cost_optimization_hub.types.mixed_instance_configuration_list.serialize_aws_json_1_0(
-                value["mixed_instances"]
-            )
-        )
-    if "type" in value:
-        import capo_cost_optimization_hub.types.ec2_auto_scaling_group_type
-
-        out["type"] = (
-            capo_cost_optimization_hub.types.ec2_auto_scaling_group_type.serialize_aws_json_1_0(
-                value["type"]
-            )
-        )
-    if "allocation_strategy" in value:
-        import capo_cost_optimization_hub.types.allocation_strategy
-
-        out["allocationStrategy"] = (
-            capo_cost_optimization_hub.types.allocation_strategy.serialize_aws_json_1_0(
-                value["allocation_strategy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Ec2AutoScalingGroupConfiguration:
     out: Ec2AutoScalingGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("instance") is not None:

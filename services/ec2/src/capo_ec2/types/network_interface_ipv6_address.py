@@ -21,25 +21,6 @@ class NetworkInterfaceIpv6Address(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NetworkInterfaceIpv6Address, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipv6_address" in value:
-        pairs.append((f"{key_prefix}Ipv6Address", str(value["ipv6_address"])))
-    if "public_ipv6_dns_name" in value:
-        pairs.append(
-            (f"{key_prefix}PublicIpv6DnsName", str(value["public_ipv6_dns_name"]))
-        )
-    if "is_primary_ipv6" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IsPrimaryIpv6",
-                "true" if value["is_primary_ipv6"] else "false",
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> NetworkInterfaceIpv6Address:
     out: NetworkInterfaceIpv6Address = {}  # type: ignore[typeddict-item]
     child_ipv6_address = el.find("ipv6Address")

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.oam#ResourceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ResourceType: TypeAlias = Literal[
     "AWS::CloudWatch::Metric",
@@ -16,7 +16,3 @@ ResourceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResourceType:
-    return cast(ResourceType, data)

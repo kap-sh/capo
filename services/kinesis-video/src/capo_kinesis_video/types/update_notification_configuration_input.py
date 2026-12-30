@@ -37,20 +37,3 @@ def serialize_json(value: UpdateNotificationConfigurationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateNotificationConfigurationInput:
-    out: UpdateNotificationConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("NotificationConfiguration") is not None:
-        import capo_kinesis_video.types.notification_configuration
-
-        out["notification_configuration"] = (
-            capo_kinesis_video.types.notification_configuration.deserialize_json(
-                data["NotificationConfiguration"]
-            )
-        )
-    return out

@@ -32,20 +32,3 @@ def serialize_json(value: PutChannelExpirationSettingsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutChannelExpirationSettingsRequest:
-    out: PutChannelExpirationSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("ExpirationSettings") is not None:
-        import capo_chime_sdk_messaging.types.expiration_settings
-
-        out["expiration_settings"] = (
-            capo_chime_sdk_messaging.types.expiration_settings.deserialize_json(
-                data["ExpirationSettings"]
-            )
-        )
-    return out

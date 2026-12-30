@@ -58,55 +58,6 @@ class ContactFlow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlow) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_connect.types.contact_flow_type
-
-        out["Type"] = capo_connect.types.contact_flow_type.serialize_json(value["type"])
-    if "state" in value:
-        import capo_connect.types.contact_flow_state
-
-        out["State"] = capo_connect.types.contact_flow_state.serialize_json(
-            value["state"]
-        )
-    if "status" in value:
-        import capo_connect.types.contact_flow_status
-
-        out["Status"] = capo_connect.types.contact_flow_status.serialize_json(
-            value["status"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    if "flow_content_sha256" in value:
-        out["FlowContentSha256"] = value["flow_content_sha256"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "version_description" in value:
-        out["VersionDescription"] = value["version_description"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactFlow:
     out: ContactFlow = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

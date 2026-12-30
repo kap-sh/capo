@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: DelegationStatusFilterList) -> list:
             capo_coda.types.delegation_status_filter.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> DelegationStatusFilterList:
-    import capo_coda.types.delegation_status_filter
-
-    out: DelegationStatusFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_coda.types.delegation_status_filter.deserialize_aws_json_1_0(item)
-        )
-    return out

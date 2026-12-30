@@ -30,22 +30,3 @@ def serialize_aws_json_1_0(value: DisassociateEipFromVlanRequest) -> dict:
     out["vlanName"] = value["vlan_name"]
     out["associationId"] = value["association_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DisassociateEipFromVlanRequest:
-    out: DisassociateEipFromVlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("vlanName") is not None:
-        out["vlan_name"] = data["vlanName"]
-    else:
-        out["vlan_name"] = ""
-    if data.get("associationId") is not None:
-        out["association_id"] = data["associationId"]
-    else:
-        out["association_id"] = ""
-    return out

@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: DeleteRuleRequest) -> dict:
     if "force" in value:
         out["Force"] = value["force"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteRuleRequest:
-    out: DeleteRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("EventBusName") is not None:
-        out["event_bus_name"] = data["EventBusName"]
-    if data.get("Force") is not None:
-        out["force"] = data["Force"]
-    return out

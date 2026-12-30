@@ -31,26 +31,3 @@ def serialize_aws_json_1_0(value: CreateDelegationRenewalInput) -> dict:
         value["proposed_expires_at"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateDelegationRenewalInput:
-    out: CreateDelegationRenewalInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("DelegationArn") is not None:
-        out["delegation_arn"] = data["DelegationArn"]
-    else:
-        out["delegation_arn"] = ""
-    if data.get("ProposedExpiresAt") is not None:
-        import capo_coda.types.timestamp
-
-        out["proposed_expires_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
-            data["ProposedExpiresAt"]
-        )
-    else:
-        import datetime
-
-        out["proposed_expires_at"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

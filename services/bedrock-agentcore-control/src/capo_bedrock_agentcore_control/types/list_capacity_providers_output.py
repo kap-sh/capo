@@ -17,20 +17,6 @@ class ListCapacityProvidersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCapacityProvidersOutput) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.capacity_provider_list
-
-    out["capacityProviders"] = (
-        capo_bedrock_agentcore_control.types.capacity_provider_list.serialize_json(
-            value["capacity_providers"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCapacityProvidersOutput:
     out: ListCapacityProvidersOutput = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviders") is not None:

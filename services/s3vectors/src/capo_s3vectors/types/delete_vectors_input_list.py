@@ -11,7 +11,3 @@ DeleteVectorsInputList: TypeAlias = list["capo_s3vectors.types.vector_key.Vector
 # --- restJson1 ser/de ---
 def serialize_json(value: DeleteVectorsInputList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> DeleteVectorsInputList:
-    return [item for item in data if item is not None]

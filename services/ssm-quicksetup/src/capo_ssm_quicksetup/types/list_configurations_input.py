@@ -39,22 +39,3 @@ def serialize_json(value: ListConfigurationsInput) -> dict:
     if "configuration_definition_id" in value:
         out["ConfigurationDefinitionId"] = value["configuration_definition_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ListConfigurationsInput:
-    out: ListConfigurationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("StartingToken") is not None:
-        out["starting_token"] = data["StartingToken"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    if data.get("Filters") is not None:
-        import capo_ssm_quicksetup.types.filters_list
-
-        out["filters"] = capo_ssm_quicksetup.types.filters_list.deserialize_json(
-            data["Filters"]
-        )
-    if data.get("ManagerArn") is not None:
-        out["manager_arn"] = data["ManagerArn"]
-    if data.get("ConfigurationDefinitionId") is not None:
-        out["configuration_definition_id"] = data["ConfigurationDefinitionId"]
-    return out

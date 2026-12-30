@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_qconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_qconnect.types.client_token
     import capo_qconnect.types.replica_kms_key
@@ -31,25 +29,4 @@ def serialize_json(value: RegisterAssistantReplicaKeyRequest) -> dict:
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> RegisterAssistantReplicaKeyRequest:
-    out: RegisterAssistantReplicaKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("replicaKmsKey") is not None:
-        import capo_qconnect.types.replica_kms_key
-
-        out["replica_kms_key"] = capo_qconnect.types.replica_kms_key.deserialize_json(
-            data["replicaKmsKey"]
-        )
-    else:
-        raise DeserializationError(
-            "RegisterAssistantReplicaKeyRequest.replica_kms_key required"
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

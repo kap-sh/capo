@@ -30,29 +30,6 @@ class DetectionCoverage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectionCoverage) -> dict:
-    out: dict = {}
-    if "protection_plans" in value:
-        import capo_guardduty.types.protection_plans
-
-        out["protectionPlans"] = capo_guardduty.types.protection_plans.serialize_json(
-            value["protection_plans"]
-        )
-    if "foundational_data_sources" in value:
-        import capo_guardduty.types.foundational_data_sources
-
-        out["foundationalDataSources"] = (
-            capo_guardduty.types.foundational_data_sources.serialize_json(
-                value["foundational_data_sources"]
-            )
-        )
-    if "coverage_gaps" in value:
-        out["coverageGaps"] = value["coverage_gaps"]
-    if "key_observation" in value:
-        out["keyObservation"] = value["key_observation"]
-    return out
-
-
 def deserialize_json(data: dict) -> DetectionCoverage:
     out: DetectionCoverage = {}  # type: ignore[typeddict-item]
     if data.get("protectionPlans") is not None:

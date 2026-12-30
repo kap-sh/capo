@@ -24,32 +24,6 @@ class ClusterSnapshotCopyStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterSnapshotCopyStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "destination_region" in value:
-        pairs.append(
-            (f"{key_prefix}DestinationRegion", str(value["destination_region"]))
-        )
-    if "retention_period" in value:
-        pairs.append((f"{key_prefix}RetentionPeriod", str(value["retention_period"])))
-    if "manual_snapshot_retention_period" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ManualSnapshotRetentionPeriod",
-                str(value["manual_snapshot_retention_period"]),
-            )
-        )
-    if "snapshot_copy_grant_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SnapshotCopyGrantName",
-                str(value["snapshot_copy_grant_name"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> ClusterSnapshotCopyStatus:
     out: ClusterSnapshotCopyStatus = {}  # type: ignore[typeddict-item]
     child_destination_region = el.find("DestinationRegion")

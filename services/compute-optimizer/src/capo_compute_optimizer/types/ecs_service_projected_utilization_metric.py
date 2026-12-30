@@ -27,45 +27,6 @@ class ECSServiceProjectedUtilizationMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ECSServiceProjectedUtilizationMetric) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_compute_optimizer.types.ecs_service_metric_name
-
-        out["name"] = (
-            capo_compute_optimizer.types.ecs_service_metric_name.serialize_aws_json_1_0(
-                value["name"]
-            )
-        )
-    if "statistic" in value:
-        import capo_compute_optimizer.types.ecs_service_metric_statistic
-
-        out["statistic"] = (
-            capo_compute_optimizer.types.ecs_service_metric_statistic.serialize_aws_json_1_0(
-                value["statistic"]
-            )
-        )
-    out["lowerBoundValue"] = (
-        "NaN"
-        if value.get("lower_bound_value", 0) != value.get("lower_bound_value", 0)
-        else "Infinity"
-        if value.get("lower_bound_value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("lower_bound_value", 0) == float("-inf")
-        else value.get("lower_bound_value", 0)
-    )
-    out["upperBoundValue"] = (
-        "NaN"
-        if value.get("upper_bound_value", 0) != value.get("upper_bound_value", 0)
-        else "Infinity"
-        if value.get("upper_bound_value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("upper_bound_value", 0) == float("-inf")
-        else value.get("upper_bound_value", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ECSServiceProjectedUtilizationMetric:
     out: ECSServiceProjectedUtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -96,29 +57,6 @@ def deserialize_aws_json_1_0(data: dict) -> ECSServiceProjectedUtilizationMetric
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ECSServiceProjectedUtilizationMetric) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_compute_optimizer.types.ecs_service_metric_name
-
-        out["name"] = (
-            capo_compute_optimizer.types.ecs_service_metric_name.serialize_cbor(
-                value["name"]
-            )
-        )
-    if "statistic" in value:
-        import capo_compute_optimizer.types.ecs_service_metric_statistic
-
-        out["statistic"] = (
-            capo_compute_optimizer.types.ecs_service_metric_statistic.serialize_cbor(
-                value["statistic"]
-            )
-        )
-    out["lowerBoundValue"] = value.get("lower_bound_value", 0)
-    out["upperBoundValue"] = value.get("upper_bound_value", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> ECSServiceProjectedUtilizationMetric:
     out: ECSServiceProjectedUtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -11,15 +11,6 @@ RecoveryInstanceDisks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryInstanceDisks) -> list:
-    import capo_drs.types.recovery_instance_disk
-
-    out: list = []
-    for item in value:
-        out.append(capo_drs.types.recovery_instance_disk.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RecoveryInstanceDisks:
     import capo_drs.types.recovery_instance_disk
 

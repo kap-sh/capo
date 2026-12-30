@@ -16,13 +16,6 @@ class CreateImpersonationRoleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateImpersonationRoleResponse) -> dict:
-    out: dict = {}
-    if "impersonation_role_id" in value:
-        out["ImpersonationRoleId"] = value["impersonation_role_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateImpersonationRoleResponse:
     out: CreateImpersonationRoleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImpersonationRoleId") is not None:

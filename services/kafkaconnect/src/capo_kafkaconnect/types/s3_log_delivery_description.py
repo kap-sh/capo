@@ -19,16 +19,6 @@ class S3LogDeliveryDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3LogDeliveryDescription) -> dict:
-    out: dict = {}
-    if "bucket" in value:
-        out["bucket"] = value["bucket"]
-    out["enabled"] = value.get("enabled", False)
-    if "prefix" in value:
-        out["prefix"] = value["prefix"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3LogDeliveryDescription:
     out: S3LogDeliveryDescription = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:

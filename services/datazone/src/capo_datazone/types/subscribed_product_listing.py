@@ -31,35 +31,6 @@ class SubscribedProductListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedProductListing) -> dict:
-    out: dict = {}
-    if "entity_id" in value:
-        out["entityId"] = value["entity_id"]
-    if "entity_revision" in value:
-        out["entityRevision"] = value["entity_revision"]
-    if "glossary_terms" in value:
-        import capo_datazone.types.detailed_glossary_terms
-
-        out["glossaryTerms"] = (
-            capo_datazone.types.detailed_glossary_terms.serialize_json(
-                value["glossary_terms"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "asset_listings" in value:
-        import capo_datazone.types.asset_in_data_product_listing_items
-
-        out["assetListings"] = (
-            capo_datazone.types.asset_in_data_product_listing_items.serialize_json(
-                value["asset_listings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubscribedProductListing:
     out: SubscribedProductListing = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:

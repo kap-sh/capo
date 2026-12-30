@@ -10,12 +10,6 @@ class DeleteTargetGroupOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteTargetGroupOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> DeleteTargetGroupOutput:
     out: DeleteTargetGroupOutput = {}  # type: ignore[typeddict-item]
     return out

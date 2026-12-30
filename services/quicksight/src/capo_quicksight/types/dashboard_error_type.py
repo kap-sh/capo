@@ -17,9 +17,5 @@ DashboardErrorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardErrorType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DashboardErrorType:
     return cast(DashboardErrorType, data)

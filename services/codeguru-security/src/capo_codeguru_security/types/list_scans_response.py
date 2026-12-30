@@ -17,19 +17,6 @@ class ListScansResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListScansResponse) -> dict:
-    out: dict = {}
-    if "summaries" in value:
-        import capo_codeguru_security.types.scan_summaries
-
-        out["summaries"] = capo_codeguru_security.types.scan_summaries.serialize_json(
-            value["summaries"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListScansResponse:
     out: ListScansResponse = {}  # type: ignore[typeddict-item]
     if data.get("summaries") is not None:

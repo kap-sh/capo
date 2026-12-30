@@ -23,19 +23,6 @@ class ReplicationBackfillProgress(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationBackfillProgress) -> dict:
-    out: dict = {}
-    out["totalReplicationCount"] = value["total_replication_count"]
-    out["completedReplicationCount"] = value["completed_replication_count"]
-    out["failedReplicationCount"] = value["failed_replication_count"]
-    import capo_ecr.types.replication_error_list
-
-    out["failureCodes"] = capo_ecr.types.replication_error_list.serialize_aws_json_1_1(
-        value["failure_codes"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationBackfillProgress:
     out: ReplicationBackfillProgress = {}  # type: ignore[typeddict-item]
     if data.get("totalReplicationCount") is not None:

@@ -36,35 +36,6 @@ class GetComputeAccessOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetComputeAccessOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "compute_name" in value:
-        out["ComputeName"] = value["compute_name"]
-    if "compute_arn" in value:
-        out["ComputeArn"] = value["compute_arn"]
-    if "credentials" in value:
-        import capo_gamelift.types.aws_credentials
-
-        out["Credentials"] = capo_gamelift.types.aws_credentials.serialize_aws_json_1_1(
-            value["credentials"]
-        )
-    if "target" in value:
-        out["Target"] = value["target"]
-    if "container_identifiers" in value:
-        import capo_gamelift.types.container_identifier_list
-
-        out["ContainerIdentifiers"] = (
-            capo_gamelift.types.container_identifier_list.serialize_aws_json_1_1(
-                value["container_identifiers"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetComputeAccessOutput:
     out: GetComputeAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -97,35 +68,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetComputeAccessOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetComputeAccessOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "compute_name" in value:
-        out["ComputeName"] = value["compute_name"]
-    if "compute_arn" in value:
-        out["ComputeArn"] = value["compute_arn"]
-    if "credentials" in value:
-        import capo_gamelift.types.aws_credentials
-
-        out["Credentials"] = capo_gamelift.types.aws_credentials.serialize_cbor(
-            value["credentials"]
-        )
-    if "target" in value:
-        out["Target"] = value["target"]
-    if "container_identifiers" in value:
-        import capo_gamelift.types.container_identifier_list
-
-        out["ContainerIdentifiers"] = (
-            capo_gamelift.types.container_identifier_list.serialize_cbor(
-                value["container_identifiers"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetComputeAccessOutput:
     out: GetComputeAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

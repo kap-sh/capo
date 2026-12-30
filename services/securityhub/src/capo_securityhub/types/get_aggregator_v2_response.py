@@ -27,23 +27,6 @@ class GetAggregatorV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAggregatorV2Response) -> dict:
-    out: dict = {}
-    if "aggregator_v2_arn" in value:
-        out["AggregatorV2Arn"] = value["aggregator_v2_arn"]
-    if "aggregation_region" in value:
-        out["AggregationRegion"] = value["aggregation_region"]
-    if "region_linking_mode" in value:
-        out["RegionLinkingMode"] = value["region_linking_mode"]
-    if "linked_regions" in value:
-        import capo_securityhub.types.string_list
-
-        out["LinkedRegions"] = capo_securityhub.types.string_list.serialize_json(
-            value["linked_regions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAggregatorV2Response:
     out: GetAggregatorV2Response = {}  # type: ignore[typeddict-item]
     if data.get("AggregatorV2Arn") is not None:

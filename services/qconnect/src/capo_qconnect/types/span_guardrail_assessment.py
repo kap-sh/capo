@@ -27,23 +27,6 @@ class SpanGuardrailAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanGuardrailAssessment) -> dict:
-    out: dict = {}
-    out["guardrailId"] = value["guardrail_id"]
-    out["guardrailName"] = value["guardrail_name"]
-    out["source"] = value["source"]
-    out["action"] = value["action"]
-    if "policies" in value:
-        import capo_qconnect.types.guardrail_policy_result_list
-
-        out["policies"] = (
-            capo_qconnect.types.guardrail_policy_result_list.serialize_json(
-                value["policies"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SpanGuardrailAssessment:
     out: SpanGuardrailAssessment = {}  # type: ignore[typeddict-item]
     if data.get("guardrailId") is not None:

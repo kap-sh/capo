@@ -27,33 +27,6 @@ class AddonVersionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonVersionInfo) -> dict:
-    out: dict = {}
-    if "addon_version" in value:
-        out["addonVersion"] = value["addon_version"]
-    if "architecture" in value:
-        import capo_eks.types.string_list
-
-        out["architecture"] = capo_eks.types.string_list.serialize_json(
-            value["architecture"]
-        )
-    if "compute_types" in value:
-        import capo_eks.types.string_list
-
-        out["computeTypes"] = capo_eks.types.string_list.serialize_json(
-            value["compute_types"]
-        )
-    if "compatibilities" in value:
-        import capo_eks.types.compatibilities
-
-        out["compatibilities"] = capo_eks.types.compatibilities.serialize_json(
-            value["compatibilities"]
-        )
-    out["requiresConfiguration"] = value.get("requires_configuration", False)
-    out["requiresIamPermissions"] = value.get("requires_iam_permissions", False)
-    return out
-
-
 def deserialize_json(data: dict) -> AddonVersionInfo:
     out: AddonVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("addonVersion") is not None:

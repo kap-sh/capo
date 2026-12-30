@@ -23,15 +23,6 @@ class RepositorySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RepositorySummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["provider"] = value["provider"]
-    out["name"] = value["name"]
-    out["connectionArn"] = value["connection_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RepositorySummary:
     out: RepositorySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

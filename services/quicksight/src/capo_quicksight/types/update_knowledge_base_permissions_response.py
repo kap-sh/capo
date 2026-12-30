@@ -28,23 +28,6 @@ class UpdateKnowledgeBasePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKnowledgeBasePermissionsResponse) -> dict:
-    out: dict = {}
-    out["KnowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["KnowledgeBaseId"] = value["knowledge_base_id"]
-    if "permissions" in value:
-        import capo_quicksight.types.resource_permission_list
-
-        out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateKnowledgeBasePermissionsResponse:
     out: UpdateKnowledgeBasePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseArn") is not None:

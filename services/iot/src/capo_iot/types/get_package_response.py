@@ -31,31 +31,6 @@ class GetPackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPackageResponse) -> dict:
-    out: dict = {}
-    if "package_name" in value:
-        out["packageName"] = value["package_name"]
-    if "package_arn" in value:
-        out["packageArn"] = value["package_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "default_version_name" in value:
-        out["defaultVersionName"] = value["default_version_name"]
-    if "creation_date" in value:
-        import capo_iot.types.creation_date
-
-        out["creationDate"] = capo_iot.types.creation_date.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.last_modified_date
-
-        out["lastModifiedDate"] = capo_iot.types.last_modified_date.serialize_json(
-            value["last_modified_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPackageResponse:
     out: GetPackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageName") is not None:

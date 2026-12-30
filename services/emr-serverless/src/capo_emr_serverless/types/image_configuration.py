@@ -21,18 +21,6 @@ class ImageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageConfiguration) -> dict:
-    out: dict = {}
-    out["imageUri"] = value["image_uri"]
-    if "resolved_image_digest" in value:
-        out["resolvedImageDigest"] = value["resolved_image_digest"]
-    if "application_level_digest_resolution" in value:
-        out["applicationLevelDigestResolution"] = value[
-            "application_level_digest_resolution"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ImageConfiguration:
     out: ImageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("imageUri") is not None:

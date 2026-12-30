@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeBatchSegmentJobRequest) -> dict:
     out: dict = {}
     out["batchSegmentJobArn"] = value["batch_segment_job_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeBatchSegmentJobRequest:
-    out: DescribeBatchSegmentJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("batchSegmentJobArn") is not None:
-        out["batch_segment_job_arn"] = data["batchSegmentJobArn"]
-    else:
-        out["batch_segment_job_arn"] = ""
-    return out

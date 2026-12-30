@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: BatchUpdatePartitionRequestEntryList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> BatchUpdatePartitionRequestEntryList:
-    import capo_glue.types.batch_update_partition_request_entry
-
-    out: BatchUpdatePartitionRequestEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_glue.types.batch_update_partition_request_entry.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

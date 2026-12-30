@@ -14,13 +14,6 @@ class PredefinedMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredefinedMetricSpecification) -> dict:
-    out: dict = {}
-    if "predefined_metric_type" in value:
-        out["PredefinedMetricType"] = value["predefined_metric_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PredefinedMetricSpecification:
     out: PredefinedMetricSpecification = {}  # type: ignore[typeddict-item]
     if data.get("PredefinedMetricType") is not None:

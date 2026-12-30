@@ -19,18 +19,6 @@ class ArtifactSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactSummary) -> dict:
-    out: dict = {}
-    out["artifactId"] = value["artifact_id"]
-    out["fileName"] = value["file_name"]
-    import capo_securityagent.types.artifact_type
-
-    out["artifactType"] = capo_securityagent.types.artifact_type.serialize_json(
-        value["artifact_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ArtifactSummary:
     out: ArtifactSummary = {}  # type: ignore[typeddict-item]
     if data.get("artifactId") is not None:

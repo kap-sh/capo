@@ -17,25 +17,6 @@ class BatchExportFindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchExportFindingsOutput) -> dict:
-    out: dict = {}
-    import capo_securityagent.types.batch_export_finding_result_list
-
-    out["results"] = (
-        capo_securityagent.types.batch_export_finding_result_list.serialize_json(
-            value["results"]
-        )
-    )
-    import capo_securityagent.types.batch_export_finding_error_list
-
-    out["errors"] = (
-        capo_securityagent.types.batch_export_finding_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchExportFindingsOutput:
     out: BatchExportFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:

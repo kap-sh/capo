@@ -16,14 +16,6 @@ class GetEbsDefaultKmsKeyIdResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetEbsDefaultKmsKeyIdResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetEbsDefaultKmsKeyIdResult:
     out: GetEbsDefaultKmsKeyIdResult = {}  # type: ignore[typeddict-item]
     child_kms_key_id = el.find("kmsKeyId")

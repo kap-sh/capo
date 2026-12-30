@@ -18,14 +18,3 @@ def serialize_json(value: __listOfIpPoolCreateRequest) -> list:
     for item in value:
         out.append(capo_medialive.types.ip_pool_create_request.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfIpPoolCreateRequest:
-    import capo_medialive.types.ip_pool_create_request
-
-    out: __listOfIpPoolCreateRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_medialive.types.ip_pool_create_request.deserialize_json(item))
-    return out

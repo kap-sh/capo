@@ -36,32 +36,3 @@ def serialize_json(value: StartVoiceToneAnalysisTaskRequest) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartVoiceToneAnalysisTaskRequest:
-    out: StartVoiceToneAnalysisTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorId") is not None:
-        out["voice_connector_id"] = data["VoiceConnectorId"]
-    else:
-        out["voice_connector_id"] = ""
-    if data.get("TransactionId") is not None:
-        out["transaction_id"] = data["TransactionId"]
-    else:
-        out["transaction_id"] = ""
-    if data.get("LanguageCode") is not None:
-        import capo_chime_sdk_voice.types.language_code
-
-        out["language_code"] = (
-            capo_chime_sdk_voice.types.language_code.deserialize_json(
-                data["LanguageCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_chime_sdk_voice.types.language_code.LanguageCode", ""
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

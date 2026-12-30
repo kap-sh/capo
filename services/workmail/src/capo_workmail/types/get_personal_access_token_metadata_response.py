@@ -36,43 +36,6 @@ class GetPersonalAccessTokenMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPersonalAccessTokenMetadataResponse) -> dict:
-    out: dict = {}
-    if "personal_access_token_id" in value:
-        out["PersonalAccessTokenId"] = value["personal_access_token_id"]
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "date_created" in value:
-        import capo_workmail.types.timestamp
-
-        out["DateCreated"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["date_created"]
-        )
-    if "date_last_used" in value:
-        import capo_workmail.types.timestamp
-
-        out["DateLastUsed"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["date_last_used"]
-        )
-    if "expires_time" in value:
-        import capo_workmail.types.timestamp
-
-        out["ExpiresTime"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["expires_time"]
-        )
-    if "scopes" in value:
-        import capo_workmail.types.personal_access_token_scope_list
-
-        out["Scopes"] = (
-            capo_workmail.types.personal_access_token_scope_list.serialize_aws_json_1_1(
-                value["scopes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPersonalAccessTokenMetadataResponse:
     out: GetPersonalAccessTokenMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("PersonalAccessTokenId") is not None:

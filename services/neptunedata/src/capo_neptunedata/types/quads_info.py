@@ -22,41 +22,6 @@ class QuadsInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuadsInfo) -> dict:
-    out: dict = {}
-    if "spog" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["SPOG"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["spog"]
-        )
-    if "pogs" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["POGS"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["pogs"]
-        )
-    if "gpso" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["GPSO"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["gpso"]
-        )
-    if "osgp" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["OSGP"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["osgp"]
-        )
-    if "pzsog" in value:
-        import capo_neptunedata.types.storage_metrics
-
-        out["PZSOG"] = capo_neptunedata.types.storage_metrics.serialize_json(
-            value["pzsog"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuadsInfo:
     out: QuadsInfo = {}  # type: ignore[typeddict-item]
     if data.get("SPOG") is not None:

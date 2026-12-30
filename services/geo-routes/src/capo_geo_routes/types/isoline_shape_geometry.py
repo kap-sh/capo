@@ -19,25 +19,6 @@ class IsolineShapeGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineShapeGeometry) -> dict:
-    out: dict = {}
-    if "polygon" in value:
-        import capo_geo_routes.types.linear_rings
-
-        out["Polygon"] = capo_geo_routes.types.linear_rings.serialize_json(
-            value["polygon"]
-        )
-    if "polyline_polygon" in value:
-        import capo_geo_routes.types.polyline_ring_list
-
-        out["PolylinePolygon"] = (
-            capo_geo_routes.types.polyline_ring_list.serialize_json(
-                value["polyline_polygon"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IsolineShapeGeometry:
     out: IsolineShapeGeometry = {}  # type: ignore[typeddict-item]
     if data.get("Polygon") is not None:

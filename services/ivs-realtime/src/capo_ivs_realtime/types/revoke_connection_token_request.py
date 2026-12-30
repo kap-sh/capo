@@ -18,12 +18,3 @@ def serialize_json(value: RevokeConnectionTokenRequest) -> dict:
     out: dict = {}
     out["tokenId"] = value["token_id"]
     return out
-
-
-def deserialize_json(data: dict) -> RevokeConnectionTokenRequest:
-    out: RevokeConnectionTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tokenId") is not None:
-        out["token_id"] = data["tokenId"]
-    else:
-        out["token_id"] = ""
-    return out

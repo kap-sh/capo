@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: GetDataCatalogEncryptionSettingsRequest) -> di
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDataCatalogEncryptionSettingsRequest:
-    out: GetDataCatalogEncryptionSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    return out

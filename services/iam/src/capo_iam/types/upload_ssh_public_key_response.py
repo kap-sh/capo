@@ -16,18 +16,6 @@ class UploadSSHPublicKeyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UploadSSHPublicKeyResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ssh_public_key" in value:
-        import capo_iam.types.ssh_public_key
-
-        capo_iam.types.ssh_public_key.serialize_query(
-            value["ssh_public_key"], pairs, f"{key_prefix}SSHPublicKey"
-        )
-
-
 def deserialize_query(el: Element) -> UploadSSHPublicKeyResponse:
     out: UploadSSHPublicKeyResponse = {}  # type: ignore[typeddict-item]
     child_ssh_public_key = el.find("SSHPublicKey")

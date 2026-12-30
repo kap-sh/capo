@@ -14,13 +14,6 @@ class UpdateBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBotResponse) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBotResponse:
     out: UpdateBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

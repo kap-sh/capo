@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.string
@@ -19,16 +19,6 @@ class GetTrustStoreResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetTrustStoreResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "trust_store" in value:
-        import capo_cloudfront.types.trust_store
-
-        capo_cloudfront.types.trust_store.serialize_xml(
-            value["trust_store"], el, "TrustStore"
-        )
-
-
 def deserialize_xml(el: Element) -> GetTrustStoreResult:
     out: GetTrustStoreResult = {}  # type: ignore[typeddict-item]
     child_trust_store = el.find("TrustStore")

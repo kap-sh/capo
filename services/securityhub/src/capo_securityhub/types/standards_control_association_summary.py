@@ -47,45 +47,6 @@ class StandardsControlAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsControlAssociationSummary) -> dict:
-    out: dict = {}
-    if "standards_arn" in value:
-        out["StandardsArn"] = value["standards_arn"]
-    if "security_control_id" in value:
-        out["SecurityControlId"] = value["security_control_id"]
-    if "security_control_arn" in value:
-        out["SecurityControlArn"] = value["security_control_arn"]
-    if "association_status" in value:
-        import capo_securityhub.types.association_status
-
-        out["AssociationStatus"] = (
-            capo_securityhub.types.association_status.serialize_json(
-                value["association_status"]
-            )
-        )
-    if "related_requirements" in value:
-        import capo_securityhub.types.related_requirements_list
-
-        out["RelatedRequirements"] = (
-            capo_securityhub.types.related_requirements_list.serialize_json(
-                value["related_requirements"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_reason" in value:
-        out["UpdatedReason"] = value["updated_reason"]
-    if "standards_control_title" in value:
-        out["StandardsControlTitle"] = value["standards_control_title"]
-    if "standards_control_description" in value:
-        out["StandardsControlDescription"] = value["standards_control_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> StandardsControlAssociationSummary:
     out: StandardsControlAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("StandardsArn") is not None:

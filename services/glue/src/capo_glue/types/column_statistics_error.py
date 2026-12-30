@@ -17,25 +17,6 @@ class ColumnStatisticsError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnStatisticsError) -> dict:
-    out: dict = {}
-    if "column_statistics" in value:
-        import capo_glue.types.column_statistics
-
-        out["ColumnStatistics"] = (
-            capo_glue.types.column_statistics.serialize_aws_json_1_1(
-                value["column_statistics"]
-            )
-        )
-    if "error" in value:
-        import capo_glue.types.error_detail
-
-        out["Error"] = capo_glue.types.error_detail.serialize_aws_json_1_1(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsError:
     out: ColumnStatisticsError = {}  # type: ignore[typeddict-item]
     if data.get("ColumnStatistics") is not None:

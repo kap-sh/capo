@@ -33,31 +33,6 @@ class DecisionTask(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DecisionTask) -> dict:
-    out: dict = {}
-    out["taskToken"] = value["task_token"]
-    out["startedEventId"] = value.get("started_event_id", 0)
-    import capo_swf.types.workflow_execution
-
-    out["workflowExecution"] = capo_swf.types.workflow_execution.serialize_aws_json_1_0(
-        value["workflow_execution"]
-    )
-    import capo_swf.types.workflow_type
-
-    out["workflowType"] = capo_swf.types.workflow_type.serialize_aws_json_1_0(
-        value["workflow_type"]
-    )
-    import capo_swf.types.history_event_list
-
-    out["events"] = capo_swf.types.history_event_list.serialize_aws_json_1_0(
-        value["events"]
-    )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    out["previousStartedEventId"] = value.get("previous_started_event_id", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DecisionTask:
     out: DecisionTask = {}  # type: ignore[typeddict-item]
     if data.get("taskToken") is not None:

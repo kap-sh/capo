@@ -26,39 +26,6 @@ class GenericRevisionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenericRevisionInfo) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "deployment_groups" in value:
-        import capo_codedeploy.types.deployment_groups_list
-
-        out["deploymentGroups"] = (
-            capo_codedeploy.types.deployment_groups_list.serialize_aws_json_1_1(
-                value["deployment_groups"]
-            )
-        )
-    if "first_used_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["firstUsedTime"] = capo_codedeploy.types.timestamp.serialize_aws_json_1_1(
-            value["first_used_time"]
-        )
-    if "last_used_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["lastUsedTime"] = capo_codedeploy.types.timestamp.serialize_aws_json_1_1(
-            value["last_used_time"]
-        )
-    if "register_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["registerTime"] = capo_codedeploy.types.timestamp.serialize_aws_json_1_1(
-            value["register_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GenericRevisionInfo:
     out: GenericRevisionInfo = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
@@ -97,39 +64,6 @@ def deserialize_aws_json_1_1(data: dict) -> GenericRevisionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GenericRevisionInfo) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "deployment_groups" in value:
-        import capo_codedeploy.types.deployment_groups_list
-
-        out["deploymentGroups"] = (
-            capo_codedeploy.types.deployment_groups_list.serialize_cbor(
-                value["deployment_groups"]
-            )
-        )
-    if "first_used_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["firstUsedTime"] = capo_codedeploy.types.timestamp.serialize_cbor(
-            value["first_used_time"]
-        )
-    if "last_used_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["lastUsedTime"] = capo_codedeploy.types.timestamp.serialize_cbor(
-            value["last_used_time"]
-        )
-    if "register_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["registerTime"] = capo_codedeploy.types.timestamp.serialize_cbor(
-            value["register_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GenericRevisionInfo:
     out: GenericRevisionInfo = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

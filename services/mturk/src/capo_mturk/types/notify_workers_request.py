@@ -29,24 +29,3 @@ def serialize_aws_json_1_1(value: NotifyWorkersRequest) -> dict:
         value["worker_ids"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> NotifyWorkersRequest:
-    out: NotifyWorkersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Subject") is not None:
-        out["subject"] = data["Subject"]
-    else:
-        out["subject"] = ""
-    if data.get("MessageText") is not None:
-        out["message_text"] = data["MessageText"]
-    else:
-        out["message_text"] = ""
-    if data.get("WorkerIds") is not None:
-        import capo_mturk.types.customer_id_list
-
-        out["worker_ids"] = capo_mturk.types.customer_id_list.deserialize_aws_json_1_1(
-            data["WorkerIds"]
-        )
-    else:
-        out["worker_ids"] = []
-    return out

@@ -29,29 +29,6 @@ class ServiceNetworkEndpointAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNetworkEndpointAssociation) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_id" in value:
-        out["vpcEndpointId"] = value["vpc_endpoint_id"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "vpc_endpoint_owner_id" in value:
-        out["vpcEndpointOwnerId"] = value["vpc_endpoint_owner_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "service_network_arn" in value:
-        out["serviceNetworkArn"] = value["service_network_arn"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceNetworkEndpointAssociation:
     out: ServiceNetworkEndpointAssociation = {}  # type: ignore[typeddict-item]
     if data.get("vpcEndpointId") is not None:

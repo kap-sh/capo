@@ -58,47 +58,6 @@ class CoveredResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoveredResource) -> dict:
-    out: dict = {}
-    out["resourceType"] = value["resource_type"]
-    out["resourceId"] = value["resource_id"]
-    out["accountId"] = value["account_id"]
-    out["scanType"] = value["scan_type"]
-    if "scan_status" in value:
-        import capo_inspector2.types.scan_status
-
-        out["scanStatus"] = capo_inspector2.types.scan_status.serialize_json(
-            value["scan_status"]
-        )
-    if "resource_metadata" in value:
-        import capo_inspector2.types.resource_scan_metadata
-
-        out["resourceMetadata"] = (
-            capo_inspector2.types.resource_scan_metadata.serialize_json(
-                value["resource_metadata"]
-            )
-        )
-    if "last_scanned_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["lastScannedAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["last_scanned_at"]
-        )
-    if "scan_mode" in value:
-        out["scanMode"] = value["scan_mode"]
-    if "provider" in value:
-        out["provider"] = value["provider"]
-    if "provider_account_id" in value:
-        out["providerAccountId"] = value["provider_account_id"]
-    if "provider_org_id" in value:
-        out["providerOrgId"] = value["provider_org_id"]
-    if "provider_region" in value:
-        out["providerRegion"] = value["provider_region"]
-    if "provider_partition" in value:
-        out["providerPartition"] = value["provider_partition"]
-    return out
-
-
 def deserialize_json(data: dict) -> CoveredResource:
     out: CoveredResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

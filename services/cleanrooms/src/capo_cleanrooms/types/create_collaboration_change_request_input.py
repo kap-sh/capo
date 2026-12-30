@@ -27,20 +27,3 @@ def serialize_json(value: CreateCollaborationChangeRequestInput) -> dict:
         value["changes"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateCollaborationChangeRequestInput:
-    out: CreateCollaborationChangeRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("collaborationIdentifier") is not None:
-        out["collaboration_identifier"] = data["collaborationIdentifier"]
-    else:
-        out["collaboration_identifier"] = ""
-    if data.get("changes") is not None:
-        import capo_cleanrooms.types.change_input_list
-
-        out["changes"] = capo_cleanrooms.types.change_input_list.deserialize_json(
-            data["changes"]
-        )
-    else:
-        out["changes"] = []
-    return out

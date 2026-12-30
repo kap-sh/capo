@@ -25,20 +25,6 @@ class LimitType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LimitType) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.limit_definition_type
-
-    out["LimitDefinition"] = (
-        capo_cognito_identity_provider.types.limit_definition_type.serialize_aws_json_1_1(
-            value["limit_definition"]
-        )
-    )
-    out["ProvisionedLimitValue"] = value.get("provisioned_limit_value", 0)
-    out["FreeLimitValue"] = value.get("free_limit_value", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LimitType:
     out: LimitType = {}  # type: ignore[typeddict-item]
     if data.get("LimitDefinition") is not None:

@@ -11,7 +11,3 @@ WorkflowExportList: TypeAlias = list["capo_omics.types.workflow_export.WorkflowE
 # --- restJson1 ser/de ---
 def serialize_json(value: WorkflowExportList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> WorkflowExportList:
-    return [item for item in data if item is not None]

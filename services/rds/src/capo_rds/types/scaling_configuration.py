@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.integer_optional
@@ -57,26 +55,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}SecondsBeforeTimeout", str(value["seconds_before_timeout"]))
         )
-
-
-def deserialize_query(el: Element) -> ScalingConfiguration:
-    out: ScalingConfiguration = {}  # type: ignore[typeddict-item]
-    child_min_capacity = el.find("MinCapacity")
-    if child_min_capacity is not None:
-        out["min_capacity"] = int(child_min_capacity.text or "")
-    child_max_capacity = el.find("MaxCapacity")
-    if child_max_capacity is not None:
-        out["max_capacity"] = int(child_max_capacity.text or "")
-    child_auto_pause = el.find("AutoPause")
-    if child_auto_pause is not None:
-        out["auto_pause"] = (child_auto_pause.text or "").lower() == "true"
-    child_seconds_until_auto_pause = el.find("SecondsUntilAutoPause")
-    if child_seconds_until_auto_pause is not None:
-        out["seconds_until_auto_pause"] = int(child_seconds_until_auto_pause.text or "")
-    child_timeout_action = el.find("TimeoutAction")
-    if child_timeout_action is not None:
-        out["timeout_action"] = str(child_timeout_action.text or "")
-    child_seconds_before_timeout = el.find("SecondsBeforeTimeout")
-    if child_seconds_before_timeout is not None:
-        out["seconds_before_timeout"] = int(child_seconds_before_timeout.text or "")
-    return out

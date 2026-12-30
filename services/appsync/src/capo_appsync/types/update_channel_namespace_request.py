@@ -51,36 +51,3 @@ def serialize_json(value: UpdateChannelNamespaceRequest) -> dict:
             value["handler_configs"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateChannelNamespaceRequest:
-    out: UpdateChannelNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("apiId") is not None:
-        out["api_id"] = data["apiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("subscribeAuthModes") is not None:
-        import capo_appsync.types.auth_modes
-
-        out["subscribe_auth_modes"] = capo_appsync.types.auth_modes.deserialize_json(
-            data["subscribeAuthModes"]
-        )
-    if data.get("publishAuthModes") is not None:
-        import capo_appsync.types.auth_modes
-
-        out["publish_auth_modes"] = capo_appsync.types.auth_modes.deserialize_json(
-            data["publishAuthModes"]
-        )
-    if data.get("codeHandlers") is not None:
-        out["code_handlers"] = data["codeHandlers"]
-    if data.get("handlerConfigs") is not None:
-        import capo_appsync.types.handler_configs
-
-        out["handler_configs"] = capo_appsync.types.handler_configs.deserialize_json(
-            data["handlerConfigs"]
-        )
-    return out

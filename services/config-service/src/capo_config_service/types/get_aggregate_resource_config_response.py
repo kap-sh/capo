@@ -16,19 +16,6 @@ class GetAggregateResourceConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAggregateResourceConfigResponse) -> dict:
-    out: dict = {}
-    if "configuration_item" in value:
-        import capo_config_service.types.configuration_item
-
-        out["ConfigurationItem"] = (
-            capo_config_service.types.configuration_item.serialize_aws_json_1_1(
-                value["configuration_item"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAggregateResourceConfigResponse:
     out: GetAggregateResourceConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationItem") is not None:

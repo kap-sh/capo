@@ -36,39 +36,6 @@ class StartContinuousExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartContinuousExportResponse) -> dict:
-    out: dict = {}
-    if "export_id" in value:
-        out["exportId"] = value["export_id"]
-    if "s3_bucket" in value:
-        out["s3Bucket"] = value["s3_bucket"]
-    if "start_time" in value:
-        import capo_application_discovery_service.types.time_stamp
-
-        out["startTime"] = (
-            capo_application_discovery_service.types.time_stamp.serialize_aws_json_1_1(
-                value["start_time"]
-            )
-        )
-    if "data_source" in value:
-        import capo_application_discovery_service.types.data_source
-
-        out["dataSource"] = (
-            capo_application_discovery_service.types.data_source.serialize_aws_json_1_1(
-                value["data_source"]
-            )
-        )
-    if "schema_storage_config" in value:
-        import capo_application_discovery_service.types.schema_storage_config
-
-        out["schemaStorageConfig"] = (
-            capo_application_discovery_service.types.schema_storage_config.serialize_aws_json_1_1(
-                value["schema_storage_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartContinuousExportResponse:
     out: StartContinuousExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:

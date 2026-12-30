@@ -35,31 +35,6 @@ def serialize_json(value: SendInvitesInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendInvitesInput:
-    out: SendInvitesInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("accessorIds") is not None:
-        import capo_repostspace.types.accessor_id_list
-
-        out["accessor_ids"] = capo_repostspace.types.accessor_id_list.deserialize_json(
-            data["accessorIds"]
-        )
-    else:
-        out["accessor_ids"] = []
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    else:
-        out["title"] = ""
-    if data.get("body") is not None:
-        out["body"] = data["body"]
-    else:
-        out["body"] = ""
-    return out
-
-
 def redact_sensitive(value: SendInvitesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:

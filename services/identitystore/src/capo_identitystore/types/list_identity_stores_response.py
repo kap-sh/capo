@@ -17,20 +17,6 @@ class ListIdentityStoresResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIdentityStoresResponse) -> dict:
-    out: dict = {}
-    import capo_identitystore.types.identity_stores
-
-    out["IdentityStores"] = (
-        capo_identitystore.types.identity_stores.serialize_aws_json_1_1(
-            value["identity_stores"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListIdentityStoresResponse:
     out: ListIdentityStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStores") is not None:

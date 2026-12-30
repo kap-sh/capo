@@ -11,15 +11,6 @@ CustomAuthConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomAuthConfigList) -> list:
-    import capo_appflow.types.custom_auth_config
-
-    out: list = []
-    for item in value:
-        out.append(capo_appflow.types.custom_auth_config.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CustomAuthConfigList:
     import capo_appflow.types.custom_auth_config
 

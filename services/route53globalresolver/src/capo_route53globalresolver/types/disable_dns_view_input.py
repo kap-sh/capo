@@ -17,12 +17,3 @@ class DisableDNSViewInput(TypedDict, closed=True):
 def serialize_json(value: DisableDNSViewInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisableDNSViewInput:
-    out: DisableDNSViewInput = {}  # type: ignore[typeddict-item]
-    if data.get("dnsViewId") is not None:
-        out["dns_view_id"] = data["dnsViewId"]
-    else:
-        out["dns_view_id"] = ""
-    return out

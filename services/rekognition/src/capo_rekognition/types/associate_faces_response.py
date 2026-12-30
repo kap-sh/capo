@@ -24,33 +24,6 @@ class AssociateFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateFacesResponse) -> dict:
-    out: dict = {}
-    if "associated_faces" in value:
-        import capo_rekognition.types.associated_faces_list
-
-        out["AssociatedFaces"] = (
-            capo_rekognition.types.associated_faces_list.serialize_aws_json_1_1(
-                value["associated_faces"]
-            )
-        )
-    if "unsuccessful_face_associations" in value:
-        import capo_rekognition.types.unsuccessful_face_association_list
-
-        out["UnsuccessfulFaceAssociations"] = (
-            capo_rekognition.types.unsuccessful_face_association_list.serialize_aws_json_1_1(
-                value["unsuccessful_face_associations"]
-            )
-        )
-    if "user_status" in value:
-        import capo_rekognition.types.user_status
-
-        out["UserStatus"] = capo_rekognition.types.user_status.serialize_aws_json_1_1(
-            value["user_status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociateFacesResponse:
     out: AssociateFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedFaces") is not None:

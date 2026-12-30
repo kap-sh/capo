@@ -29,23 +29,6 @@ class CreateDynamicThingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDynamicThingGroupResponse) -> dict:
-    out: dict = {}
-    if "thing_group_name" in value:
-        out["thingGroupName"] = value["thing_group_name"]
-    if "thing_group_arn" in value:
-        out["thingGroupArn"] = value["thing_group_arn"]
-    if "thing_group_id" in value:
-        out["thingGroupId"] = value["thing_group_id"]
-    if "index_name" in value:
-        out["indexName"] = value["index_name"]
-    if "query_string" in value:
-        out["queryString"] = value["query_string"]
-    if "query_version" in value:
-        out["queryVersion"] = value["query_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDynamicThingGroupResponse:
     out: CreateDynamicThingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingGroupName") is not None:

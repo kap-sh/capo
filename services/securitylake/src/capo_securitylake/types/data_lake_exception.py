@@ -23,23 +23,6 @@ class DataLakeException(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeException) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["region"] = value["region"]
-    if "exception" in value:
-        out["exception"] = value["exception"]
-    if "remediation" in value:
-        out["remediation"] = value["remediation"]
-    if "timestamp" in value:
-        import capo_securitylake._protocol.serialize
-
-        out["timestamp"] = capo_securitylake._protocol.serialize.fmt_date_time(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataLakeException:
     out: DataLakeException = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:

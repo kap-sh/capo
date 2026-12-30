@@ -94,51 +94,6 @@ def serialize_aws_json_1_1(value: CreateAppBlockBuilderRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateAppBlockBuilderRequest:
-    out: CreateAppBlockBuilderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Tags") is not None:
-        import capo_appstream.types.tags
-
-        out["tags"] = capo_appstream.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("Platform") is not None:
-        import capo_appstream.types.app_block_builder_platform_type
-
-        out["platform"] = (
-            capo_appstream.types.app_block_builder_platform_type.deserialize_aws_json_1_1(
-                data["Platform"]
-            )
-        )
-    if data.get("InstanceType") is not None:
-        out["instance_type"] = data["InstanceType"]
-    if data.get("VpcConfig") is not None:
-        import capo_appstream.types.vpc_config
-
-        out["vpc_config"] = capo_appstream.types.vpc_config.deserialize_aws_json_1_1(
-            data["VpcConfig"]
-        )
-    if data.get("EnableDefaultInternetAccess") is not None:
-        out["enable_default_internet_access"] = data["EnableDefaultInternetAccess"]
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    if data.get("AccessEndpoints") is not None:
-        import capo_appstream.types.access_endpoint_list
-
-        out["access_endpoints"] = (
-            capo_appstream.types.access_endpoint_list.deserialize_aws_json_1_1(
-                data["AccessEndpoints"]
-            )
-        )
-    if data.get("DisableIMDSV1") is not None:
-        out["disable_imdsv1"] = data["DisableIMDSV1"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateAppBlockBuilderRequest) -> dict:
     out: dict = {}
@@ -182,49 +137,4 @@ def serialize_cbor(value: CreateAppBlockBuilderRequest) -> dict:
         )
     if "disable_imdsv1" in value:
         out["DisableIMDSV1"] = value["disable_imdsv1"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateAppBlockBuilderRequest:
-    out: CreateAppBlockBuilderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Tags") is not None:
-        import capo_appstream.types.tags
-
-        out["tags"] = capo_appstream.types.tags.deserialize_cbor(data["Tags"])
-    if data.get("Platform") is not None:
-        import capo_appstream.types.app_block_builder_platform_type
-
-        out["platform"] = (
-            capo_appstream.types.app_block_builder_platform_type.deserialize_cbor(
-                data["Platform"]
-            )
-        )
-    if data.get("InstanceType") is not None:
-        out["instance_type"] = data["InstanceType"]
-    if data.get("VpcConfig") is not None:
-        import capo_appstream.types.vpc_config
-
-        out["vpc_config"] = capo_appstream.types.vpc_config.deserialize_cbor(
-            data["VpcConfig"]
-        )
-    if data.get("EnableDefaultInternetAccess") is not None:
-        out["enable_default_internet_access"] = data["EnableDefaultInternetAccess"]
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    if data.get("AccessEndpoints") is not None:
-        import capo_appstream.types.access_endpoint_list
-
-        out["access_endpoints"] = (
-            capo_appstream.types.access_endpoint_list.deserialize_cbor(
-                data["AccessEndpoints"]
-            )
-        )
-    if data.get("DisableIMDSV1") is not None:
-        out["disable_imdsv1"] = data["DisableIMDSV1"]
     return out

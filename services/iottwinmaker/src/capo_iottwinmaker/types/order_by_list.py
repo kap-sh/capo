@@ -16,14 +16,3 @@ def serialize_json(value: OrderByList) -> list:
     for item in value:
         out.append(capo_iottwinmaker.types.order_by.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> OrderByList:
-    import capo_iottwinmaker.types.order_by
-
-    out: OrderByList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iottwinmaker.types.order_by.deserialize_json(item))
-    return out

@@ -17,19 +17,6 @@ class DescribeCommentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCommentsResponse) -> dict:
-    out: dict = {}
-    if "comments" in value:
-        import capo_workdocs.types.comment_list
-
-        out["Comments"] = capo_workdocs.types.comment_list.serialize_json(
-            value["comments"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeCommentsResponse:
     out: DescribeCommentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Comments") is not None:

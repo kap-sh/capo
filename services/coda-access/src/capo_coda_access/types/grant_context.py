@@ -25,25 +25,6 @@ class GrantContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GrantContext) -> dict:
-    out: dict = {}
-    out["RoleArn"] = value["role_arn"]
-    import capo_coda_access.types.provided_context
-
-    out["ProvidedContext"] = (
-        capo_coda_access.types.provided_context.serialize_aws_json_1_0(
-            value["provided_context"]
-        )
-    )
-    import capo_coda_access.types.timestamp
-
-    out["ExpiresAt"] = capo_coda_access.types.timestamp.serialize_aws_json_1_0(
-        value["expires_at"]
-    )
-    out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GrantContext:
     out: GrantContext = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:

@@ -19,21 +19,6 @@ class ListModelPackageGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelPackageGroupsOutput) -> dict:
-    out: dict = {}
-    if "model_package_group_summary_list" in value:
-        import capo_sagemaker.types.model_package_group_summary_list
-
-        out["ModelPackageGroupSummaryList"] = (
-            capo_sagemaker.types.model_package_group_summary_list.serialize_aws_json_1_1(
-                value["model_package_group_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListModelPackageGroupsOutput:
     out: ListModelPackageGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageGroupSummaryList") is not None:

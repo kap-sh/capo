@@ -19,18 +19,6 @@ class ListGatewayTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGatewayTargetsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.target_summaries
-
-    out["items"] = capo_bedrock_agentcore_control.types.target_summaries.serialize_json(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGatewayTargetsResponse:
     out: ListGatewayTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

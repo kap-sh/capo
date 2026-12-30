@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ipam_policy_id
@@ -34,17 +32,3 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}OrganizationTargetId", str(value["organization_target_id"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> EnableIpamPolicyRequest:
-    out: EnableIpamPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_policy_id = el.find("IpamPolicyId")
-    if child_ipam_policy_id is not None:
-        out["ipam_policy_id"] = str(child_ipam_policy_id.text or "")
-    child_organization_target_id = el.find("OrganizationTargetId")
-    if child_organization_target_id is not None:
-        out["organization_target_id"] = str(child_organization_target_id.text or "")
-    return out

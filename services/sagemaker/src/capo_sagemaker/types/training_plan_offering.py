@@ -51,61 +51,6 @@ class TrainingPlanOffering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingPlanOffering) -> dict:
-    out: dict = {}
-    if "training_plan_offering_id" in value:
-        out["TrainingPlanOfferingId"] = value["training_plan_offering_id"]
-    if "target_resources" in value:
-        import capo_sagemaker.types.sage_maker_resource_names
-
-        out["TargetResources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.serialize_aws_json_1_1(
-                value["target_resources"]
-            )
-        )
-    if "eligible_resources" in value:
-        import capo_sagemaker.types.sage_maker_resource_names
-
-        out["EligibleResources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.serialize_aws_json_1_1(
-                value["eligible_resources"]
-            )
-        )
-    if "requested_start_time_after" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["RequestedStartTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-                value["requested_start_time_after"]
-            )
-        )
-    if "requested_end_time_before" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["RequestedEndTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-                value["requested_end_time_before"]
-            )
-        )
-    if "duration_hours" in value:
-        out["DurationHours"] = value["duration_hours"]
-    if "duration_minutes" in value:
-        out["DurationMinutes"] = value["duration_minutes"]
-    if "upfront_fee" in value:
-        out["UpfrontFee"] = value["upfront_fee"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    if "reserved_capacity_offerings" in value:
-        import capo_sagemaker.types.reserved_capacity_offerings
-
-        out["ReservedCapacityOfferings"] = (
-            capo_sagemaker.types.reserved_capacity_offerings.serialize_aws_json_1_1(
-                value["reserved_capacity_offerings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingPlanOffering:
     out: TrainingPlanOffering = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanOfferingId") is not None:

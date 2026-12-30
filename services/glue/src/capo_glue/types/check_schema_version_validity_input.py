@@ -26,22 +26,3 @@ def serialize_aws_json_1_1(value: CheckSchemaVersionValidityInput) -> dict:
     )
     out["SchemaDefinition"] = value["schema_definition"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CheckSchemaVersionValidityInput:
-    out: CheckSchemaVersionValidityInput = {}  # type: ignore[typeddict-item]
-    if data.get("DataFormat") is not None:
-        import capo_glue.types.data_format
-
-        out["data_format"] = capo_glue.types.data_format.deserialize_aws_json_1_1(
-            data["DataFormat"]
-        )
-    else:
-        import typing
-
-        out["data_format"] = typing.cast("capo_glue.types.data_format.DataFormat", "")
-    if data.get("SchemaDefinition") is not None:
-        out["schema_definition"] = data["SchemaDefinition"]
-    else:
-        out["schema_definition"] = ""
-    return out

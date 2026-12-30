@@ -18,12 +18,3 @@ def serialize_json(value: CancelRunBatchRequest) -> dict:
     out: dict = {}
     out["batchId"] = value["batch_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CancelRunBatchRequest:
-    out: CancelRunBatchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("batchId") is not None:
-        out["batch_id"] = data["batchId"]
-    else:
-        out["batch_id"] = ""
-    return out

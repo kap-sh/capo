@@ -17,15 +17,6 @@ class SendDirectMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendDirectMessageResponse) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "trace_id" in value:
-        out["traceId"] = value["trace_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SendDirectMessageResponse:
     out: SendDirectMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

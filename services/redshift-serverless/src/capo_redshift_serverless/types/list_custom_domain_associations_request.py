@@ -39,16 +39,3 @@ def serialize_aws_json_1_1(value: ListCustomDomainAssociationsRequest) -> dict:
     if "custom_domain_certificate_arn" in value:
         out["customDomainCertificateArn"] = value["custom_domain_certificate_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListCustomDomainAssociationsRequest:
-    out: ListCustomDomainAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("customDomainName") is not None:
-        out["custom_domain_name"] = data["customDomainName"]
-    if data.get("customDomainCertificateArn") is not None:
-        out["custom_domain_certificate_arn"] = data["customDomainCertificateArn"]
-    return out

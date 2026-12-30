@@ -24,16 +24,3 @@ def serialize_cbor(value: CancelTaskRequest) -> dict:
     out["agentContextId"] = value["agent_context_id"]
     out["taskId"] = value["task_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> CancelTaskRequest:
-    out: CancelTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    else:
-        out["task_id"] = ""
-    return out

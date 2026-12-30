@@ -24,12 +24,3 @@ def serialize_json(value: LineItemRequest) -> dict:
     if "quantity" in value:
         out["Quantity"] = value["quantity"]
     return out
-
-
-def deserialize_json(data: dict) -> LineItemRequest:
-    out: LineItemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogItemId") is not None:
-        out["catalog_item_id"] = data["CatalogItemId"]
-    if data.get("Quantity") is not None:
-        out["quantity"] = data["Quantity"]
-    return out

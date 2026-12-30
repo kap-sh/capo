@@ -16,13 +16,6 @@ class PolicyNotAttachedException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyNotAttachedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PolicyNotAttachedException_:
     out: PolicyNotAttachedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

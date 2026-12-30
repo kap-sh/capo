@@ -40,24 +40,3 @@ def serialize_json(value: UpdateWorkspaceRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWorkspaceRequest:
-    out: UpdateWorkspaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("workspaceDescription") is not None:
-        out["workspace_description"] = data["workspaceDescription"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_iotsitewise.types.workspace_encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_iotsitewise.types.workspace_encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

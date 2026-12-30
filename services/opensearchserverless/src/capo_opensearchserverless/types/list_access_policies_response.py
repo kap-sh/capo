@@ -18,21 +18,6 @@ class ListAccessPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAccessPoliciesResponse) -> dict:
-    out: dict = {}
-    if "access_policy_summaries" in value:
-        import capo_opensearchserverless.types.access_policy_summaries
-
-        out["accessPolicySummaries"] = (
-            capo_opensearchserverless.types.access_policy_summaries.serialize_aws_json_1_0(
-                value["access_policy_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAccessPoliciesResponse:
     out: ListAccessPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessPolicySummaries") is not None:

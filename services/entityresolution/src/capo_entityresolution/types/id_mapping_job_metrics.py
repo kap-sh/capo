@@ -37,41 +37,6 @@ class IdMappingJobMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingJobMetrics) -> dict:
-    out: dict = {}
-    if "input_records" in value:
-        out["inputRecords"] = value["input_records"]
-    if "total_records_processed" in value:
-        out["totalRecordsProcessed"] = value["total_records_processed"]
-    if "records_not_processed" in value:
-        out["recordsNotProcessed"] = value["records_not_processed"]
-    if "delete_records_processed" in value:
-        out["deleteRecordsProcessed"] = value["delete_records_processed"]
-    if "total_mapped_records" in value:
-        out["totalMappedRecords"] = value["total_mapped_records"]
-    if "total_mapped_source_records" in value:
-        out["totalMappedSourceRecords"] = value["total_mapped_source_records"]
-    if "total_mapped_target_records" in value:
-        out["totalMappedTargetRecords"] = value["total_mapped_target_records"]
-    if "unique_records_loaded" in value:
-        out["uniqueRecordsLoaded"] = value["unique_records_loaded"]
-    if "new_mapped_records" in value:
-        out["newMappedRecords"] = value["new_mapped_records"]
-    if "new_mapped_source_records" in value:
-        out["newMappedSourceRecords"] = value["new_mapped_source_records"]
-    if "new_mapped_target_records" in value:
-        out["newMappedTargetRecords"] = value["new_mapped_target_records"]
-    if "new_unique_records_loaded" in value:
-        out["newUniqueRecordsLoaded"] = value["new_unique_records_loaded"]
-    if "mapped_records_removed" in value:
-        out["mappedRecordsRemoved"] = value["mapped_records_removed"]
-    if "mapped_source_records_removed" in value:
-        out["mappedSourceRecordsRemoved"] = value["mapped_source_records_removed"]
-    if "mapped_target_records_removed" in value:
-        out["mappedTargetRecordsRemoved"] = value["mapped_target_records_removed"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdMappingJobMetrics:
     out: IdMappingJobMetrics = {}  # type: ignore[typeddict-item]
     if data.get("inputRecords") is not None:

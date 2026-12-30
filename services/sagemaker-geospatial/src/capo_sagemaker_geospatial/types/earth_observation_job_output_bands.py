@@ -11,15 +11,6 @@ EarthObservationJobOutputBands: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EarthObservationJobOutputBands) -> list:
-    import capo_sagemaker_geospatial.types.output_band
-
-    out: list = []
-    for item in value:
-        out.append(capo_sagemaker_geospatial.types.output_band.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EarthObservationJobOutputBands:
     import capo_sagemaker_geospatial.types.output_band
 

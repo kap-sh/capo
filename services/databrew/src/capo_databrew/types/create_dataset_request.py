@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_databrew.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_databrew.types.dataset_name
     import capo_databrew.types.format_options
@@ -55,41 +53,4 @@ def serialize_json(value: CreateDatasetRequest) -> dict:
         import capo_databrew.types.tag_map
 
         out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDatasetRequest:
-    out: CreateDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Format") is not None:
-        import capo_databrew.types.input_format
-
-        out["format"] = capo_databrew.types.input_format.deserialize_json(
-            data["Format"]
-        )
-    if data.get("FormatOptions") is not None:
-        import capo_databrew.types.format_options
-
-        out["format_options"] = capo_databrew.types.format_options.deserialize_json(
-            data["FormatOptions"]
-        )
-    if data.get("Input") is not None:
-        import capo_databrew.types.input
-
-        out["input"] = capo_databrew.types.input.deserialize_json(data["Input"])
-    else:
-        raise DeserializationError("CreateDatasetRequest.input required")
-    if data.get("PathOptions") is not None:
-        import capo_databrew.types.path_options
-
-        out["path_options"] = capo_databrew.types.path_options.deserialize_json(
-            data["PathOptions"]
-        )
-    if data.get("Tags") is not None:
-        import capo_databrew.types.tag_map
-
-        out["tags"] = capo_databrew.types.tag_map.deserialize_json(data["Tags"])
     return out

@@ -37,46 +37,6 @@ class GetAppResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppResponse) -> dict:
-    out: dict = {}
-    out["AppName"] = value["app_name"]
-    out["AppArn"] = value["app_arn"]
-    if "source_config" in value:
-        import capo_amplifygen3.types.app_source_config
-
-        out["SourceConfig"] = capo_amplifygen3.types.app_source_config.serialize_json(
-            value["source_config"]
-        )
-    if "web" in value:
-        import capo_amplifygen3.types.app_web_config
-
-        out["Web"] = capo_amplifygen3.types.app_web_config.serialize_json(value["web"])
-    if "backend" in value:
-        import capo_amplifygen3.types.app_backend
-
-        out["Backend"] = capo_amplifygen3.types.app_backend.serialize_json(
-            value["backend"]
-        )
-    if "waf_configs" in value:
-        import capo_amplifygen3.types.waf_config_list
-
-        out["WafConfigs"] = capo_amplifygen3.types.waf_config_list.serialize_json(
-            value["waf_configs"]
-        )
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAppResponse:
     out: GetAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:

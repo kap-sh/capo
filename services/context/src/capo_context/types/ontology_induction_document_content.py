@@ -11,9 +11,3 @@ def serialize_cbor(
     value: OntologyInductionDocumentContent,
 ) -> OntologyInductionDocumentContent:
     return value
-
-
-def deserialize_cbor(
-    data: OntologyInductionDocumentContent,
-) -> OntologyInductionDocumentContent:
-    return data

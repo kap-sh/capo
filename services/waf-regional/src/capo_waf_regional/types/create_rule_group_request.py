@@ -35,26 +35,3 @@ def serialize_aws_json_1_1(value: CreateRuleGroupRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateRuleGroupRequest:
-    out: CreateRuleGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    else:
-        out["metric_name"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_waf_regional.types.tag_list
-
-        out["tags"] = capo_waf_regional.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

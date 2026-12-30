@@ -17,23 +17,6 @@ class Prometheus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Prometheus) -> dict:
-    out: dict = {}
-    if "jmx_exporter" in value:
-        import capo_kafka.types.jmx_exporter
-
-        out["jmxExporter"] = capo_kafka.types.jmx_exporter.serialize_json(
-            value["jmx_exporter"]
-        )
-    if "node_exporter" in value:
-        import capo_kafka.types.node_exporter
-
-        out["nodeExporter"] = capo_kafka.types.node_exporter.serialize_json(
-            value["node_exporter"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Prometheus:
     out: Prometheus = {}  # type: ignore[typeddict-item]
     if data.get("jmxExporter") is not None:

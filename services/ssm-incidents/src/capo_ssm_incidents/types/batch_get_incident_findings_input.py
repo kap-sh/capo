@@ -26,20 +26,3 @@ def serialize_json(value: BatchGetIncidentFindingsInput) -> dict:
         value["finding_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetIncidentFindingsInput:
-    out: BatchGetIncidentFindingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("incidentRecordArn") is not None:
-        out["incident_record_arn"] = data["incidentRecordArn"]
-    else:
-        out["incident_record_arn"] = ""
-    if data.get("findingIds") is not None:
-        import capo_ssm_incidents.types.finding_id_list
-
-        out["finding_ids"] = capo_ssm_incidents.types.finding_id_list.deserialize_json(
-            data["findingIds"]
-        )
-    else:
-        out["finding_ids"] = []
-    return out

@@ -30,16 +30,3 @@ def serialize_json(value: MaintenanceCreateSettings) -> dict:
     if "maintenance_start_time" in value:
         out["maintenanceStartTime"] = value["maintenance_start_time"]
     return out
-
-
-def deserialize_json(data: dict) -> MaintenanceCreateSettings:
-    out: MaintenanceCreateSettings = {}  # type: ignore[typeddict-item]
-    if data.get("maintenanceDay") is not None:
-        import capo_medialive.types.maintenance_day
-
-        out["maintenance_day"] = capo_medialive.types.maintenance_day.deserialize_json(
-            data["maintenanceDay"]
-        )
-    if data.get("maintenanceStartTime") is not None:
-        out["maintenance_start_time"] = data["maintenanceStartTime"]
-    return out

@@ -44,22 +44,3 @@ def serialize_aws_json_1_1(value: ListOpsItemRelatedItemsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListOpsItemRelatedItemsRequest:
-    out: ListOpsItemRelatedItemsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OpsItemId") is not None:
-        out["ops_item_id"] = data["OpsItemId"]
-    if data.get("Filters") is not None:
-        import capo_ssm.types.ops_item_related_items_filters
-
-        out["filters"] = (
-            capo_ssm.types.ops_item_related_items_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

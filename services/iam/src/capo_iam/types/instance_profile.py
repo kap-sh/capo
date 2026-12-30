@@ -36,34 +36,6 @@ class InstanceProfile(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InstanceProfile, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Path", str(value["path"])))
-    pairs.append(
-        (f"{key_prefix}InstanceProfileName", str(value["instance_profile_name"]))
-    )
-    pairs.append((f"{key_prefix}InstanceProfileId", str(value["instance_profile_id"])))
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["create_date"], pairs, f"{key_prefix}CreateDate"
-    )
-    import capo_iam.types.role_list_type
-
-    capo_iam.types.role_list_type.serialize_query(
-        value["roles"], pairs, f"{key_prefix}Roles"
-    )
-    if "tags" in value:
-        import capo_iam.types.tag_list_type
-
-        capo_iam.types.tag_list_type.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> InstanceProfile:
     out: InstanceProfile = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")

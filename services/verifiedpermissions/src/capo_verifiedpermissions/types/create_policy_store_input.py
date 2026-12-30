@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_verifiedpermissions.types.deletion_protection
     import capo_verifiedpermissions.types.encryption_settings
@@ -75,49 +73,6 @@ def serialize_aws_json_1_0(value: CreatePolicyStoreInput) -> dict:
 
         out["tags"] = capo_verifiedpermissions.types.tag_map.serialize_aws_json_1_0(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreatePolicyStoreInput:
-    out: CreatePolicyStoreInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("validationSettings") is not None:
-        import capo_verifiedpermissions.types.validation_settings
-
-        out["validation_settings"] = (
-            capo_verifiedpermissions.types.validation_settings.deserialize_aws_json_1_0(
-                data["validationSettings"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreatePolicyStoreInput.validation_settings required"
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("deletionProtection") is not None:
-        import capo_verifiedpermissions.types.deletion_protection
-
-        out["deletion_protection"] = (
-            capo_verifiedpermissions.types.deletion_protection.deserialize_aws_json_1_0(
-                data["deletionProtection"]
-            )
-        )
-    if data.get("encryptionSettings") is not None:
-        import capo_verifiedpermissions.types.encryption_settings
-
-        out["encryption_settings"] = (
-            capo_verifiedpermissions.types.encryption_settings.deserialize_aws_json_1_0(
-                data["encryptionSettings"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_verifiedpermissions.types.tag_map
-
-        out["tags"] = capo_verifiedpermissions.types.tag_map.deserialize_aws_json_1_0(
-            data["tags"]
         )
     return out
 

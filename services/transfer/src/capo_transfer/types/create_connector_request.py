@@ -95,57 +95,6 @@ def serialize_aws_json_1_1(value: CreateConnectorRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectorRequest:
-    out: CreateConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Url") is not None:
-        out["url"] = data["Url"]
-    if data.get("As2Config") is not None:
-        import capo_transfer.types.as2_connector_config
-
-        out["as2_config"] = (
-            capo_transfer.types.as2_connector_config.deserialize_aws_json_1_1(
-                data["As2Config"]
-            )
-        )
-    if data.get("AccessRole") is not None:
-        out["access_role"] = data["AccessRole"]
-    else:
-        out["access_role"] = ""
-    if data.get("LoggingRole") is not None:
-        out["logging_role"] = data["LoggingRole"]
-    if data.get("Tags") is not None:
-        import capo_transfer.types.tags
-
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("SftpConfig") is not None:
-        import capo_transfer.types.sftp_connector_config
-
-        out["sftp_config"] = (
-            capo_transfer.types.sftp_connector_config.deserialize_aws_json_1_1(
-                data["SftpConfig"]
-            )
-        )
-    if data.get("SecurityPolicyName") is not None:
-        out["security_policy_name"] = data["SecurityPolicyName"]
-    if data.get("EgressConfig") is not None:
-        import capo_transfer.types.connector_egress_config
-
-        out["egress_config"] = (
-            capo_transfer.types.connector_egress_config.deserialize_aws_json_1_1(
-                data["EgressConfig"]
-            )
-        )
-    if data.get("IpAddressType") is not None:
-        import capo_transfer.types.connectors_ip_address_type
-
-        out["ip_address_type"] = (
-            capo_transfer.types.connectors_ip_address_type.deserialize_aws_json_1_1(
-                data["IpAddressType"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "as2_config" in value:

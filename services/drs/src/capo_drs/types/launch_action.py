@@ -41,37 +41,6 @@ class LaunchAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchAction) -> dict:
-    out: dict = {}
-    if "action_id" in value:
-        out["actionId"] = value["action_id"]
-    if "action_code" in value:
-        out["actionCode"] = value["action_code"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "active" in value:
-        out["active"] = value["active"]
-    if "order" in value:
-        out["order"] = value["order"]
-    if "action_version" in value:
-        out["actionVersion"] = value["action_version"]
-    if "optional" in value:
-        out["optional"] = value["optional"]
-    if "parameters" in value:
-        import capo_drs.types.launch_action_parameters
-
-        out["parameters"] = capo_drs.types.launch_action_parameters.serialize_json(
-            value["parameters"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "category" in value:
-        out["category"] = value["category"]
-    return out
-
-
 def deserialize_json(data: dict) -> LaunchAction:
     out: LaunchAction = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:

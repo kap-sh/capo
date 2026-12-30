@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_pinpoint_email.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_pinpoint_email.types.body
     import capo_pinpoint_email.types.content
@@ -27,23 +25,4 @@ def serialize_json(value: Message) -> dict:
     import capo_pinpoint_email.types.body
 
     out["Body"] = capo_pinpoint_email.types.body.serialize_json(value["body"])
-    return out
-
-
-def deserialize_json(data: dict) -> Message:
-    out: Message = {}  # type: ignore[typeddict-item]
-    if data.get("Subject") is not None:
-        import capo_pinpoint_email.types.content
-
-        out["subject"] = capo_pinpoint_email.types.content.deserialize_json(
-            data["Subject"]
-        )
-    else:
-        raise DeserializationError("Message.subject required")
-    if data.get("Body") is not None:
-        import capo_pinpoint_email.types.body
-
-        out["body"] = capo_pinpoint_email.types.body.deserialize_json(data["Body"])
-    else:
-        raise DeserializationError("Message.body required")
     return out

@@ -25,39 +25,6 @@ class ResourceBudgetEstimate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceBudgetEstimate) -> dict:
-    out: dict = {}
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "cost_estimates" in value:
-        import capo_lightsail.types.cost_estimates
-
-        out["costEstimates"] = (
-            capo_lightsail.types.cost_estimates.serialize_aws_json_1_1(
-                value["cost_estimates"]
-            )
-        )
-    if "start_time" in value:
-        import capo_lightsail.types.iso_date
-
-        out["startTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_lightsail.types.iso_date
-
-        out["endTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceBudgetEstimate:
     out: ResourceBudgetEstimate = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:

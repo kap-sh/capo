@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: UpdateHITTypeOfHITRequest) -> dict:
     out["HITId"] = value["hit_id"]
     out["HITTypeId"] = value["hit_type_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateHITTypeOfHITRequest:
-    out: UpdateHITTypeOfHITRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HITId") is not None:
-        out["hit_id"] = data["HITId"]
-    else:
-        out["hit_id"] = ""
-    if data.get("HITTypeId") is not None:
-        out["hit_type_id"] = data["HITTypeId"]
-    else:
-        out["hit_type_id"] = ""
-    return out

@@ -40,43 +40,6 @@ class GetDomainNameResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDomainNameResponse) -> dict:
-    out: dict = {}
-    if "api_mapping_selection_expression" in value:
-        out["apiMappingSelectionExpression"] = value["api_mapping_selection_expression"]
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "domain_name_arn" in value:
-        out["domainNameArn"] = value["domain_name_arn"]
-    if "domain_name_configurations" in value:
-        import capo_apigatewayv2.types.domain_name_configurations
-
-        out["domainNameConfigurations"] = (
-            capo_apigatewayv2.types.domain_name_configurations.serialize_json(
-                value["domain_name_configurations"]
-            )
-        )
-    if "mutual_tls_authentication" in value:
-        import capo_apigatewayv2.types.mutual_tls_authentication
-
-        out["mutualTlsAuthentication"] = (
-            capo_apigatewayv2.types.mutual_tls_authentication.serialize_json(
-                value["mutual_tls_authentication"]
-            )
-        )
-    if "routing_mode" in value:
-        import capo_apigatewayv2.types.routing_mode
-
-        out["routingMode"] = capo_apigatewayv2.types.routing_mode.serialize_json(
-            value["routing_mode"]
-        )
-    if "tags" in value:
-        import capo_apigatewayv2.types.tags
-
-        out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetDomainNameResponse:
     out: GetDomainNameResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiMappingSelectionExpression") is not None:

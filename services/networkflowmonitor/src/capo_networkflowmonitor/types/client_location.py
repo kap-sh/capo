@@ -13,17 +13,6 @@ class ClientLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientLocation) -> dict:
-    out: dict = {}
-    if "city" in value:
-        out["city"] = value["city"]
-    if "subdivision" in value:
-        out["subdivision"] = value["subdivision"]
-    if "country" in value:
-        out["country"] = value["country"]
-    return out
-
-
 def deserialize_json(data: dict) -> ClientLocation:
     out: ClientLocation = {}  # type: ignore[typeddict-item]
     if data.get("city") is not None:

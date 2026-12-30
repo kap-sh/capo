@@ -50,47 +50,6 @@ class SecurityConfigDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SecurityConfigDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "config_version" in value:
-        out["configVersion"] = value["config_version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "saml_options" in value:
-        import capo_opensearchserverless.types.saml_config_options
-
-        out["samlOptions"] = (
-            capo_opensearchserverless.types.saml_config_options.serialize_aws_json_1_0(
-                value["saml_options"]
-            )
-        )
-    if "iam_identity_center_options" in value:
-        import capo_opensearchserverless.types.iam_identity_center_config_options
-
-        out["iamIdentityCenterOptions"] = (
-            capo_opensearchserverless.types.iam_identity_center_config_options.serialize_aws_json_1_0(
-                value["iam_identity_center_options"]
-            )
-        )
-    if "iam_federation_options" in value:
-        import capo_opensearchserverless.types.iam_federation_config_options
-
-        out["iamFederationOptions"] = (
-            capo_opensearchserverless.types.iam_federation_config_options.serialize_aws_json_1_0(
-                value["iam_federation_options"]
-            )
-        )
-    if "created_date" in value:
-        out["createdDate"] = value["created_date"]
-    if "last_modified_date" in value:
-        out["lastModifiedDate"] = value["last_modified_date"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SecurityConfigDetail:
     out: SecurityConfigDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

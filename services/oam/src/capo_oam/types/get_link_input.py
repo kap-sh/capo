@@ -23,14 +23,3 @@ def serialize_json(value: GetLinkInput) -> dict:
     if "include_tags" in value:
         out["IncludeTags"] = value["include_tags"]
     return out
-
-
-def deserialize_json(data: dict) -> GetLinkInput:
-    out: GetLinkInput = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("IncludeTags") is not None:
-        out["include_tags"] = data["IncludeTags"]
-    return out

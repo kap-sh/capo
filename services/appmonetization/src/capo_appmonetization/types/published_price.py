@@ -22,16 +22,3 @@ def serialize_json(value: PublishedPrice) -> dict:
     out["currencyCode"] = value["currency_code"]
     out["amount"] = value["amount"]
     return out
-
-
-def deserialize_json(data: dict) -> PublishedPrice:
-    out: PublishedPrice = {}  # type: ignore[typeddict-item]
-    if data.get("currencyCode") is not None:
-        out["currency_code"] = data["currencyCode"]
-    else:
-        out["currency_code"] = ""
-    if data.get("amount") is not None:
-        out["amount"] = data["amount"]
-    else:
-        out["amount"] = ""
-    return out

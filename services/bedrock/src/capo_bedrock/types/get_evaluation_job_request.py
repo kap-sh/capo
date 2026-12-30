@@ -21,15 +21,6 @@ def serialize_json(value: GetEvaluationJobRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetEvaluationJobRequest:
-    out: GetEvaluationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobIdentifier") is not None:
-        out["job_identifier"] = data["jobIdentifier"]
-    else:
-        out["job_identifier"] = ""
-    return out
-
-
 def redact_sensitive(value: GetEvaluationJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_identifier" in value:

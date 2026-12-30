@@ -32,14 +32,3 @@ def serialize_aws_json_1_1(value: ListLogAnomalyDetectorsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListLogAnomalyDetectorsRequest:
-    out: ListLogAnomalyDetectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filterLogGroupArn") is not None:
-        out["filter_log_group_arn"] = data["filterLogGroupArn"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

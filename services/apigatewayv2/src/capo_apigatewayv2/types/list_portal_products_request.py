@@ -21,14 +21,3 @@ class ListPortalProductsRequest(TypedDict, closed=True):
 def serialize_json(value: ListPortalProductsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListPortalProductsRequest:
-    out: ListPortalProductsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ResourceOwner") is not None:
-        out["resource_owner"] = data["ResourceOwner"]
-    return out

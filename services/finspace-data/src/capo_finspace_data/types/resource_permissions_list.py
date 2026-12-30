@@ -18,14 +18,3 @@ def serialize_json(value: ResourcePermissionsList) -> list:
     for item in value:
         out.append(capo_finspace_data.types.resource_permission.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ResourcePermissionsList:
-    import capo_finspace_data.types.resource_permission
-
-    out: ResourcePermissionsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_finspace_data.types.resource_permission.deserialize_json(item))
-    return out

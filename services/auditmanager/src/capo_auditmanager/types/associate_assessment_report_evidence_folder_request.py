@@ -20,16 +20,3 @@ def serialize_json(value: AssociateAssessmentReportEvidenceFolderRequest) -> dic
     out: dict = {}
     out["evidenceFolderId"] = value["evidence_folder_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateAssessmentReportEvidenceFolderRequest:
-    out: AssociateAssessmentReportEvidenceFolderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentId") is not None:
-        out["assessment_id"] = data["assessmentId"]
-    else:
-        out["assessment_id"] = ""
-    if data.get("evidenceFolderId") is not None:
-        out["evidence_folder_id"] = data["evidenceFolderId"]
-    else:
-        out["evidence_folder_id"] = ""
-    return out

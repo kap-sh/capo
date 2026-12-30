@@ -11,17 +11,6 @@ SecurityConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityConfigurations) -> list:
-    import capo_emr_containers.types.security_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_emr_containers.types.security_configuration.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> SecurityConfigurations:
     import capo_emr_containers.types.security_configuration
 

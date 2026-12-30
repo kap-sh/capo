@@ -16,17 +16,6 @@ class NodeResourcesFitVersionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeResourcesFitVersionConfig) -> dict:
-    out: dict = {}
-    if "scoring_strategy" in value:
-        import capo_eks.types.scoring_strategy_config
-
-        out["scoringStrategy"] = capo_eks.types.scoring_strategy_config.serialize_json(
-            value["scoring_strategy"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NodeResourcesFitVersionConfig:
     out: NodeResourcesFitVersionConfig = {}  # type: ignore[typeddict-item]
     if data.get("scoringStrategy") is not None:

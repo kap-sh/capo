@@ -50,36 +50,3 @@ def serialize_json(value: DistributeImageRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DistributeImageRequest:
-    out: DistributeImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceImage") is not None:
-        out["source_image"] = data["sourceImage"]
-    else:
-        out["source_image"] = ""
-    if data.get("distributionConfigurationArn") is not None:
-        out["distribution_configuration_arn"] = data["distributionConfigurationArn"]
-    else:
-        out["distribution_configuration_arn"] = ""
-    if data.get("executionRole") is not None:
-        out["execution_role"] = data["executionRole"]
-    else:
-        out["execution_role"] = ""
-    if data.get("tags") is not None:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("loggingConfiguration") is not None:
-        import capo_imagebuilder.types.image_logging_configuration
-
-        out["logging_configuration"] = (
-            capo_imagebuilder.types.image_logging_configuration.deserialize_json(
-                data["loggingConfiguration"]
-            )
-        )
-    return out

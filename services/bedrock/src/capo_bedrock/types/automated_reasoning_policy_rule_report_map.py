@@ -13,19 +13,6 @@ AutomatedReasoningPolicyRuleReportMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AutomatedReasoningPolicyRuleReportMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_bedrock.types.automated_reasoning_policy_rule_report
-
-        out[key] = (
-            capo_bedrock.types.automated_reasoning_policy_rule_report.serialize_json(
-                value
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyRuleReportMap:
     out: AutomatedReasoningPolicyRuleReportMap = {}
     for key, value in data.items():

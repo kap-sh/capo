@@ -42,39 +42,6 @@ class Pipe(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Pipe) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "desired_state" in value:
-        out["DesiredState"] = value["desired_state"]
-    if "current_state" in value:
-        out["CurrentState"] = value["current_state"]
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "creation_time" in value:
-        import capo_pipes.types.timestamp
-
-        out["CreationTime"] = capo_pipes.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_pipes.types.timestamp
-
-        out["LastModifiedTime"] = capo_pipes.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "source" in value:
-        out["Source"] = value["source"]
-    if "target" in value:
-        out["Target"] = value["target"]
-    if "enrichment" in value:
-        out["Enrichment"] = value["enrichment"]
-    return out
-
-
 def deserialize_json(data: dict) -> Pipe:
     out: Pipe = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

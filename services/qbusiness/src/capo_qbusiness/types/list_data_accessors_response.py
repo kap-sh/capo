@@ -17,19 +17,6 @@ class ListDataAccessorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataAccessorsResponse) -> dict:
-    out: dict = {}
-    if "data_accessors" in value:
-        import capo_qbusiness.types.data_accessors
-
-        out["dataAccessors"] = capo_qbusiness.types.data_accessors.serialize_json(
-            value["data_accessors"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataAccessorsResponse:
     out: ListDataAccessorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataAccessors") is not None:

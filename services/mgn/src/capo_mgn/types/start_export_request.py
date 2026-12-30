@@ -36,25 +36,6 @@ def serialize_json(value: StartExportRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartExportRequest:
-    out: StartExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("s3Bucket") is not None:
-        out["s3_bucket"] = data["s3Bucket"]
-    else:
-        out["s3_bucket"] = ""
-    if data.get("s3Key") is not None:
-        out["s3_key"] = data["s3Key"]
-    else:
-        out["s3_key"] = ""
-    if data.get("s3BucketOwner") is not None:
-        out["s3_bucket_owner"] = data["s3BucketOwner"]
-    if data.get("tags") is not None:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: StartExportRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

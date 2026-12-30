@@ -19,10 +19,3 @@ def serialize_json(value: ObjectiveResourceFilter) -> dict:
     if "arn" in value:
         out["Arn"] = value["arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ObjectiveResourceFilter:
-    out: ObjectiveResourceFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    return out

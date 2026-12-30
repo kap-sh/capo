@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: InventoryGroup) -> dict:
         value["filters"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InventoryGroup:
-    out: InventoryGroup = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Filters") is not None:
-        import capo_ssm.types.inventory_filter_list
-
-        out["filters"] = capo_ssm.types.inventory_filter_list.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    else:
-        out["filters"] = []
-    return out

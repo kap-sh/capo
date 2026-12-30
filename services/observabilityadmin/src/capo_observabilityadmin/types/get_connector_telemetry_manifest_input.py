@@ -20,12 +20,3 @@ def serialize_json(value: GetConnectorTelemetryManifestInput) -> dict:
     out: dict = {}
     out["ConnectorIdentifier"] = value["connector_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> GetConnectorTelemetryManifestInput:
-    out: GetConnectorTelemetryManifestInput = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorIdentifier") is not None:
-        out["connector_identifier"] = data["ConnectorIdentifier"]
-    else:
-        out["connector_identifier"] = ""
-    return out

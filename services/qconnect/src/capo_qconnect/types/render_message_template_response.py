@@ -31,43 +31,6 @@ class RenderMessageTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenderMessageTemplateResponse) -> dict:
-    out: dict = {}
-    if "content" in value:
-        import capo_qconnect.types.message_template_content_provider
-
-        out["content"] = (
-            capo_qconnect.types.message_template_content_provider.serialize_json(
-                value["content"]
-            )
-        )
-    if "source_configuration_summary" in value:
-        import capo_qconnect.types.message_template_source_configuration_summary
-
-        out["sourceConfigurationSummary"] = (
-            capo_qconnect.types.message_template_source_configuration_summary.serialize_json(
-                value["source_configuration_summary"]
-            )
-        )
-    if "attributes_not_interpolated" in value:
-        import capo_qconnect.types.message_template_attribute_key_list
-
-        out["attributesNotInterpolated"] = (
-            capo_qconnect.types.message_template_attribute_key_list.serialize_json(
-                value["attributes_not_interpolated"]
-            )
-        )
-    if "attachments" in value:
-        import capo_qconnect.types.message_template_attachment_list
-
-        out["attachments"] = (
-            capo_qconnect.types.message_template_attachment_list.serialize_json(
-                value["attachments"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RenderMessageTemplateResponse:
     out: RenderMessageTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

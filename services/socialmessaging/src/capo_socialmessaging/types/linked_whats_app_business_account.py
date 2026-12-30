@@ -57,59 +57,6 @@ class LinkedWhatsAppBusinessAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkedWhatsAppBusinessAccount) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    out["wabaId"] = value["waba_id"]
-    import capo_socialmessaging.types.registration_status
-
-    out["registrationStatus"] = (
-        capo_socialmessaging.types.registration_status.serialize_json(
-            value["registration_status"]
-        )
-    )
-    import capo_socialmessaging.types.whats_app_business_account_link_date
-
-    out["linkDate"] = (
-        capo_socialmessaging.types.whats_app_business_account_link_date.serialize_json(
-            value["link_date"]
-        )
-    )
-    out["wabaName"] = value["waba_name"]
-    import capo_socialmessaging.types.whats_app_business_account_event_destinations
-
-    out["eventDestinations"] = (
-        capo_socialmessaging.types.whats_app_business_account_event_destinations.serialize_json(
-            value["event_destinations"]
-        )
-    )
-    if "marketing_messages_onboarding_status" in value:
-        out["marketingMessagesOnboardingStatus"] = value[
-            "marketing_messages_onboarding_status"
-        ]
-    if "direct_send_enforcement_status" in value:
-        out["directSendEnforcementStatus"] = value["direct_send_enforcement_status"]
-    if "direct_send_enforcement_status_expires_at" in value:
-        import capo_socialmessaging.types.direct_send_enforcement_status_expires_at
-
-        out["directSendEnforcementStatusExpiresAt"] = (
-            capo_socialmessaging.types.direct_send_enforcement_status_expires_at.serialize_json(
-                value["direct_send_enforcement_status_expires_at"]
-            )
-        )
-    if "dataset_id" in value:
-        out["datasetId"] = value["dataset_id"]
-    import capo_socialmessaging.types.whats_app_phone_number_summary_list
-
-    out["phoneNumbers"] = (
-        capo_socialmessaging.types.whats_app_phone_number_summary_list.serialize_json(
-            value["phone_numbers"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> LinkedWhatsAppBusinessAccount:
     out: LinkedWhatsAppBusinessAccount = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

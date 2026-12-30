@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: ActivateContactChannelRequest) -> dict:
     out["ContactChannelId"] = value["contact_channel_id"]
     out["ActivationCode"] = value["activation_code"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ActivateContactChannelRequest:
-    out: ActivateContactChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactChannelId") is not None:
-        out["contact_channel_id"] = data["ContactChannelId"]
-    else:
-        out["contact_channel_id"] = ""
-    if data.get("ActivationCode") is not None:
-        out["activation_code"] = data["ActivationCode"]
-    else:
-        out["activation_code"] = ""
-    return out

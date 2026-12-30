@@ -17,13 +17,6 @@ class CreateCaseRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCaseRuleResponse) -> dict:
-    out: dict = {}
-    out["caseRuleId"] = value["case_rule_id"]
-    out["caseRuleArn"] = value["case_rule_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCaseRuleResponse:
     out: CreateCaseRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseRuleId") is not None:

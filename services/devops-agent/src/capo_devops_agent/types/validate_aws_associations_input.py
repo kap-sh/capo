@@ -17,12 +17,3 @@ class ValidateAwsAssociationsInput(TypedDict, closed=True):
 def serialize_json(value: ValidateAwsAssociationsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ValidateAwsAssociationsInput:
-    out: ValidateAwsAssociationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    return out

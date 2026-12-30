@@ -16,14 +16,3 @@ def serialize_json(value: Models) -> list:
     for item in value:
         out.append(capo_sagemaker_edge.types.model.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> Models:
-    import capo_sagemaker_edge.types.model
-
-    out: Models = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sagemaker_edge.types.model.deserialize_json(item))
-    return out

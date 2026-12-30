@@ -12,9 +12,5 @@ WafStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> WafStatus:
     return cast(WafStatus, data)

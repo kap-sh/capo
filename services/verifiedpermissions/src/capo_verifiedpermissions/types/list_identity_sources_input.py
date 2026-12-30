@@ -45,27 +45,6 @@ def serialize_aws_json_1_0(value: ListIdentitySourcesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListIdentitySourcesInput:
-    out: ListIdentitySourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        import capo_verifiedpermissions.types.identity_source_filters
-
-        out["filters"] = (
-            capo_verifiedpermissions.types.identity_source_filters.deserialize_aws_json_1_0(
-                data["filters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ListIdentitySourcesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:

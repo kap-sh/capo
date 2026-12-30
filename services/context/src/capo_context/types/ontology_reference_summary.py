@@ -19,14 +19,6 @@ class OntologyReferenceSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyReferenceSummary) -> dict:
-    out: dict = {}
-    out["ontologyArn"] = value["ontology_arn"]
-    if "ontology_version" in value:
-        out["ontologyVersion"] = value["ontology_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> OntologyReferenceSummary:
     out: OntologyReferenceSummary = {}  # type: ignore[typeddict-item]
     if data.get("ontologyArn") is not None:

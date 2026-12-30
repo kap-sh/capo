@@ -71,51 +71,6 @@ def serialize_json(value: GetPersonalizedRankingRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetPersonalizedRankingRequest:
-    out: GetPersonalizedRankingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("campaignArn") is not None:
-        out["campaign_arn"] = data["campaignArn"]
-    else:
-        out["campaign_arn"] = ""
-    if data.get("inputList") is not None:
-        import capo_personalize_runtime.types.input_list
-
-        out["input_list"] = capo_personalize_runtime.types.input_list.deserialize_json(
-            data["inputList"]
-        )
-    else:
-        out["input_list"] = []
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("context") is not None:
-        import capo_personalize_runtime.types.context
-
-        out["context"] = capo_personalize_runtime.types.context.deserialize_json(
-            data["context"]
-        )
-    if data.get("filterArn") is not None:
-        out["filter_arn"] = data["filterArn"]
-    if data.get("filterValues") is not None:
-        import capo_personalize_runtime.types.filter_values
-
-        out["filter_values"] = (
-            capo_personalize_runtime.types.filter_values.deserialize_json(
-                data["filterValues"]
-            )
-        )
-    if data.get("metadataColumns") is not None:
-        import capo_personalize_runtime.types.metadata_columns
-
-        out["metadata_columns"] = (
-            capo_personalize_runtime.types.metadata_columns.deserialize_json(
-                data["metadataColumns"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GetPersonalizedRankingRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "context" in value:

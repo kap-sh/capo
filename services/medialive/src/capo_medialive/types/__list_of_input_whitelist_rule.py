@@ -11,15 +11,6 @@ __listOfInputWhitelistRule: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfInputWhitelistRule) -> list:
-    import capo_medialive.types.input_whitelist_rule
-
-    out: list = []
-    for item in value:
-        out.append(capo_medialive.types.input_whitelist_rule.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfInputWhitelistRule:
     import capo_medialive.types.input_whitelist_rule
 

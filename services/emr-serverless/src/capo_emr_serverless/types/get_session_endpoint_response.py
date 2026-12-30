@@ -26,20 +26,6 @@ class GetSessionEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionEndpointResponse) -> dict:
-    out: dict = {}
-    out["applicationId"] = value["application_id"]
-    out["sessionId"] = value["session_id"]
-    out["endpoint"] = value["endpoint"]
-    out["authToken"] = value["auth_token"]
-    import capo_emr_serverless.types.date
-
-    out["authTokenExpiresAt"] = capo_emr_serverless.types.date.serialize_json(
-        value["auth_token_expires_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionEndpointResponse:
     out: GetSessionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

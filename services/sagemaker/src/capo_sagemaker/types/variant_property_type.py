@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#VariantPropertyType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 VariantPropertyType: TypeAlias = Literal[
     "DesiredInstanceCount",
@@ -12,7 +12,3 @@ VariantPropertyType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: VariantPropertyType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> VariantPropertyType:
-    return cast(VariantPropertyType, data)

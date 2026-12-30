@@ -19,19 +19,6 @@ class BlockedPhrasesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlockedPhrasesConfiguration) -> dict:
-    out: dict = {}
-    if "blocked_phrases" in value:
-        import capo_qbusiness.types.blocked_phrases
-
-        out["blockedPhrases"] = capo_qbusiness.types.blocked_phrases.serialize_json(
-            value["blocked_phrases"]
-        )
-    if "system_message_override" in value:
-        out["systemMessageOverride"] = value["system_message_override"]
-    return out
-
-
 def deserialize_json(data: dict) -> BlockedPhrasesConfiguration:
     out: BlockedPhrasesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("blockedPhrases") is not None:

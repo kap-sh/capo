@@ -48,31 +48,6 @@ def serialize_json(value: UpdateKeysRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateKeysRequest:
-    out: UpdateKeysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KvsARN") is not None:
-        out["kvs_arn"] = data["KvsARN"]
-    else:
-        out["kvs_arn"] = ""
-    if data.get("Puts") is not None:
-        import capo_cloudfront_keyvaluestore.types.put_key_requests_list
-
-        out["puts"] = (
-            capo_cloudfront_keyvaluestore.types.put_key_requests_list.deserialize_json(
-                data["Puts"]
-            )
-        )
-    if data.get("Deletes") is not None:
-        import capo_cloudfront_keyvaluestore.types.delete_key_requests_list
-
-        out["deletes"] = (
-            capo_cloudfront_keyvaluestore.types.delete_key_requests_list.deserialize_json(
-                data["Deletes"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateKeysRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "puts" in value:

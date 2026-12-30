@@ -20,14 +20,3 @@ class DeleteProjectRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteProjectRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteProjectRequest:
-    out: DeleteProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectId") is not None:
-        out["project_id"] = data["projectId"]
-    else:
-        out["project_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

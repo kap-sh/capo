@@ -50,36 +50,3 @@ def serialize_cbor(value: ListTelemetryFieldsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListTelemetryFieldsRequest:
-    out: ListTelemetryFieldsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dataSetName") is not None:
-        out["data_set_name"] = data["dataSetName"]
-    else:
-        out["data_set_name"] = ""
-    if data.get("telemetryType") is not None:
-        import capo_cloudwatchomni.types.telemetry_type
-
-        out["telemetry_type"] = (
-            capo_cloudwatchomni.types.telemetry_type.deserialize_cbor(
-                data["telemetryType"]
-            )
-        )
-    if data.get("startTime") is not None:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["start_time"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
-                data["startTime"]
-            )
-        )
-    if data.get("endTime") is not None:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["end_time"] = capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
-            data["endTime"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

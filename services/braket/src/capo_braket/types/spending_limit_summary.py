@@ -37,35 +37,6 @@ class SpendingLimitSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpendingLimitSummary) -> dict:
-    out: dict = {}
-    out["spendingLimitArn"] = value["spending_limit_arn"]
-    out["deviceArn"] = value["device_arn"]
-    import capo_braket.types.time_period
-
-    out["timePeriod"] = capo_braket.types.time_period.serialize_json(
-        value["time_period"]
-    )
-    out["spendingLimit"] = value["spending_limit"]
-    out["queuedSpend"] = value["queued_spend"]
-    out["totalSpend"] = value["total_spend"]
-    import capo_braket._protocol.serialize
-
-    out["createdAt"] = capo_braket._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_braket._protocol.serialize
-
-    out["updatedAt"] = capo_braket._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    if "tags" in value:
-        import capo_braket.types.tags_map
-
-        out["tags"] = capo_braket.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> SpendingLimitSummary:
     out: SpendingLimitSummary = {}  # type: ignore[typeddict-item]
     if data.get("spendingLimitArn") is not None:

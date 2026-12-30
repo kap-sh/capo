@@ -38,47 +38,6 @@ class ProjectView(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProjectView) -> dict:
-    out: dict = {}
-    if "delivery_models" in value:
-        import capo_partnercentral_selling.types.delivery_models
-
-        out["DeliveryModels"] = (
-            capo_partnercentral_selling.types.delivery_models.serialize_aws_json_1_0(
-                value["delivery_models"]
-            )
-        )
-    if "expected_customer_spend" in value:
-        import capo_partnercentral_selling.types.expected_customer_spend_list
-
-        out["ExpectedCustomerSpend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.serialize_aws_json_1_0(
-                value["expected_customer_spend"]
-            )
-        )
-    if "expected_contract_duration" in value:
-        import capo_partnercentral_selling.types.expected_contract_duration
-
-        out["ExpectedContractDuration"] = (
-            capo_partnercentral_selling.types.expected_contract_duration.serialize_aws_json_1_0(
-                value["expected_contract_duration"]
-            )
-        )
-    if "customer_use_case" in value:
-        out["CustomerUseCase"] = value["customer_use_case"]
-    if "sales_activities" in value:
-        import capo_partnercentral_selling.types.sales_activities
-
-        out["SalesActivities"] = (
-            capo_partnercentral_selling.types.sales_activities.serialize_aws_json_1_0(
-                value["sales_activities"]
-            )
-        )
-    if "other_solution_description" in value:
-        out["OtherSolutionDescription"] = value["other_solution_description"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProjectView:
     out: ProjectView = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryModels") is not None:

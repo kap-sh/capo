@@ -34,37 +34,6 @@ class MigrationTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MigrationTask) -> dict:
-    out: dict = {}
-    if "progress_update_stream" in value:
-        out["ProgressUpdateStream"] = value["progress_update_stream"]
-    if "migration_task_name" in value:
-        out["MigrationTaskName"] = value["migration_task_name"]
-    if "task" in value:
-        import capo_migration_hub.types.task
-
-        out["Task"] = capo_migration_hub.types.task.serialize_aws_json_1_1(
-            value["task"]
-        )
-    if "update_date_time" in value:
-        import capo_migration_hub.types.update_date_time
-
-        out["UpdateDateTime"] = (
-            capo_migration_hub.types.update_date_time.serialize_aws_json_1_1(
-                value["update_date_time"]
-            )
-        )
-    if "resource_attribute_list" in value:
-        import capo_migration_hub.types.latest_resource_attribute_list
-
-        out["ResourceAttributeList"] = (
-            capo_migration_hub.types.latest_resource_attribute_list.serialize_aws_json_1_1(
-                value["resource_attribute_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MigrationTask:
     out: MigrationTask = {}  # type: ignore[typeddict-item]
     if data.get("ProgressUpdateStream") is not None:

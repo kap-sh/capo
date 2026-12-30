@@ -13,7 +13,3 @@ CapabilityArnList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: CapabilityArnList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> CapabilityArnList:
-    return [item for item in data if item is not None]

@@ -21,21 +21,6 @@ class ListBulkOperationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBulkOperationsOutput) -> dict:
-    out: dict = {}
-    if "bulk_operations_summary_list" in value:
-        import capo_dynamodb.types.bulk_operations_summary_list
-
-        out["BulkOperationsSummaryList"] = (
-            capo_dynamodb.types.bulk_operations_summary_list.serialize_aws_json_1_0(
-                value["bulk_operations_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListBulkOperationsOutput:
     out: ListBulkOperationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BulkOperationsSummaryList") is not None:

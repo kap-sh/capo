@@ -22,19 +22,6 @@ def serialize_json(input_to_serialize: UpdatedSessionActions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedSessionActions:
-    out: UpdatedSessionActions = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_deadline.types.updated_session_action_info
-
-        out[key] = capo_deadline.types.updated_session_action_info.deserialize_json(
-            value
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedSessionActions) -> dict[str, Any]:
     import capo_deadline.types.updated_session_action_info
 

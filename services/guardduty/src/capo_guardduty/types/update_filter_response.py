@@ -14,13 +14,6 @@ class UpdateFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFilterResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateFilterResponse:
     out: UpdateFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

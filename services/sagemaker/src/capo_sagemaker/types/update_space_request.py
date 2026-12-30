@@ -42,22 +42,3 @@ def serialize_aws_json_1_1(value: UpdateSpaceRequest) -> dict:
     if "space_display_name" in value:
         out["SpaceDisplayName"] = value["space_display_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSpaceRequest:
-    out: UpdateSpaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    if data.get("SpaceName") is not None:
-        out["space_name"] = data["SpaceName"]
-    if data.get("SpaceSettings") is not None:
-        import capo_sagemaker.types.space_settings
-
-        out["space_settings"] = (
-            capo_sagemaker.types.space_settings.deserialize_aws_json_1_1(
-                data["SpaceSettings"]
-            )
-        )
-    if data.get("SpaceDisplayName") is not None:
-        out["space_display_name"] = data["SpaceDisplayName"]
-    return out

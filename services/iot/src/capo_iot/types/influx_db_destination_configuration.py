@@ -44,36 +44,3 @@ def serialize_json(value: InfluxDBDestinationConfiguration) -> dict:
     if "secret_key" in value:
         out["secretKey"] = value["secret_key"]
     return out
-
-
-def deserialize_json(data: dict) -> InfluxDBDestinationConfiguration:
-    out: InfluxDBDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("endpoint") is not None:
-        out["endpoint"] = data["endpoint"]
-    else:
-        out["endpoint"] = ""
-    if data.get("influxDBVersion") is not None:
-        import capo_iot.types.influx_db_version
-
-        out["influx_db_version"] = capo_iot.types.influx_db_version.deserialize_json(
-            data["influxDBVersion"]
-        )
-    else:
-        import typing
-
-        out["influx_db_version"] = typing.cast(
-            "capo_iot.types.influx_db_version.InfluxDBVersion", ""
-        )
-    if data.get("secretId") is not None:
-        out["secret_id"] = data["secretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("secretType") is not None:
-        import capo_iot.types.influx_db_secret_type
-
-        out["secret_type"] = capo_iot.types.influx_db_secret_type.deserialize_json(
-            data["secretType"]
-        )
-    if data.get("secretKey") is not None:
-        out["secret_key"] = data["secretKey"]
-    return out

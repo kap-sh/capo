@@ -11,17 +11,6 @@ NetworkResourceCountList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkResourceCountList) -> list:
-    import capo_networkmanager.types.network_resource_count
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_networkmanager.types.network_resource_count.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> NetworkResourceCountList:
     import capo_networkmanager.types.network_resource_count
 

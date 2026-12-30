@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.configuration_set_name
     import capo_ses.types.enabled
@@ -29,20 +27,3 @@ def serialize_query(
         (f"{key_prefix}ConfigurationSetName", str(value["configuration_set_name"]))
     )
     pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
-
-
-def deserialize_query(
-    el: Element,
-) -> UpdateConfigurationSetReputationMetricsEnabledRequest:
-    out: UpdateConfigurationSetReputationMetricsEnabledRequest = {}  # type: ignore[typeddict-item]
-    child_configuration_set_name = el.find("ConfigurationSetName")
-    if child_configuration_set_name is not None:
-        out["configuration_set_name"] = str(child_configuration_set_name.text or "")
-    else:
-        out["configuration_set_name"] = ""
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    else:
-        out["enabled"] = False
-    return out

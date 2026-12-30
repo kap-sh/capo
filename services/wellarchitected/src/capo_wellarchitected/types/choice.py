@@ -33,41 +33,6 @@ class Choice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Choice) -> dict:
-    out: dict = {}
-    if "choice_id" in value:
-        out["ChoiceId"] = value["choice_id"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "helpful_resource" in value:
-        import capo_wellarchitected.types.choice_content
-
-        out["HelpfulResource"] = (
-            capo_wellarchitected.types.choice_content.serialize_json(
-                value["helpful_resource"]
-            )
-        )
-    if "improvement_plan" in value:
-        import capo_wellarchitected.types.choice_content
-
-        out["ImprovementPlan"] = (
-            capo_wellarchitected.types.choice_content.serialize_json(
-                value["improvement_plan"]
-            )
-        )
-    if "additional_resources" in value:
-        import capo_wellarchitected.types.additional_resources_list
-
-        out["AdditionalResources"] = (
-            capo_wellarchitected.types.additional_resources_list.serialize_json(
-                value["additional_resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Choice:
     out: Choice = {}  # type: ignore[typeddict-item]
     if data.get("ChoiceId") is not None:

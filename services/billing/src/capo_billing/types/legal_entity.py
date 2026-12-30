@@ -14,12 +14,6 @@ class LegalEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LegalEntity) -> dict:
-    out: dict = {}
-    out["legalEntityName"] = value["legal_entity_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LegalEntity:
     out: LegalEntity = {}  # type: ignore[typeddict-item]
     if data.get("legalEntityName") is not None:

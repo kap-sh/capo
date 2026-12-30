@@ -14,15 +14,6 @@ class GetCognitoEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCognitoEventsResponse) -> dict:
-    out: dict = {}
-    if "events" in value:
-        import capo_cognito_sync.types.events
-
-        out["Events"] = capo_cognito_sync.types.events.serialize_json(value["events"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetCognitoEventsResponse:
     out: GetCognitoEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:

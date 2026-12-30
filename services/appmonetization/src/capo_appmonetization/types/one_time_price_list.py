@@ -11,15 +11,6 @@ OneTimePriceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OneTimePriceList) -> list:
-    import capo_appmonetization.types.one_time_price
-
-    out: list = []
-    for item in value:
-        out.append(capo_appmonetization.types.one_time_price.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> OneTimePriceList:
     import capo_appmonetization.types.one_time_price
 

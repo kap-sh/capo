@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_taxsettings.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_taxsettings.types.supplemental_tax_registration_entry
 
@@ -25,23 +23,6 @@ def serialize_json(value: PutSupplementalTaxRegistrationRequest) -> dict:
             value["tax_registration_entry"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutSupplementalTaxRegistrationRequest:
-    out: PutSupplementalTaxRegistrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("taxRegistrationEntry") is not None:
-        import capo_taxsettings.types.supplemental_tax_registration_entry
-
-        out["tax_registration_entry"] = (
-            capo_taxsettings.types.supplemental_tax_registration_entry.deserialize_json(
-                data["taxRegistrationEntry"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutSupplementalTaxRegistrationRequest.tax_registration_entry required"
-        )
     return out
 
 

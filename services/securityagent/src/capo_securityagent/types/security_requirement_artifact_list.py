@@ -22,21 +22,6 @@ def serialize_json(value: SecurityRequirementArtifactList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> SecurityRequirementArtifactList:
-    import capo_securityagent.types.security_requirement_artifact
-
-    out: SecurityRequirementArtifactList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityagent.types.security_requirement_artifact.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SecurityRequirementArtifactList) -> list[Any]:
     import capo_securityagent.types.security_requirement_artifact
 

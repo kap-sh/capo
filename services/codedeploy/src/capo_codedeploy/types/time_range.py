@@ -33,23 +33,6 @@ def serialize_aws_json_1_1(value: TimeRange) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeRange:
-    out: TimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("start") is not None:
-        import capo_codedeploy.types.timestamp
-
-        out["start"] = capo_codedeploy.types.timestamp.deserialize_aws_json_1_1(
-            data["start"]
-        )
-    if data.get("end") is not None:
-        import capo_codedeploy.types.timestamp
-
-        out["end"] = capo_codedeploy.types.timestamp.deserialize_aws_json_1_1(
-            data["end"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TimeRange) -> dict:
     out: dict = {}
@@ -61,17 +44,4 @@ def serialize_cbor(value: TimeRange) -> dict:
         import capo_codedeploy.types.timestamp
 
         out["end"] = capo_codedeploy.types.timestamp.serialize_cbor(value["end"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> TimeRange:
-    out: TimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("start") is not None:
-        import capo_codedeploy.types.timestamp
-
-        out["start"] = capo_codedeploy.types.timestamp.deserialize_cbor(data["start"])
-    if data.get("end") is not None:
-        import capo_codedeploy.types.timestamp
-
-        out["end"] = capo_codedeploy.types.timestamp.deserialize_cbor(data["end"])
     return out

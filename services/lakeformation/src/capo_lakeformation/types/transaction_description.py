@@ -26,33 +26,6 @@ class TransactionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransactionDescription) -> dict:
-    out: dict = {}
-    if "transaction_id" in value:
-        out["TransactionId"] = value["transaction_id"]
-    if "transaction_status" in value:
-        import capo_lakeformation.types.transaction_status
-
-        out["TransactionStatus"] = (
-            capo_lakeformation.types.transaction_status.serialize_json(
-                value["transaction_status"]
-            )
-        )
-    if "transaction_start_time" in value:
-        import capo_lakeformation.types.timestamp
-
-        out["TransactionStartTime"] = capo_lakeformation.types.timestamp.serialize_json(
-            value["transaction_start_time"]
-        )
-    if "transaction_end_time" in value:
-        import capo_lakeformation.types.timestamp
-
-        out["TransactionEndTime"] = capo_lakeformation.types.timestamp.serialize_json(
-            value["transaction_end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TransactionDescription:
     out: TransactionDescription = {}  # type: ignore[typeddict-item]
     if data.get("TransactionId") is not None:

@@ -16,14 +16,6 @@ class SecondaryInterfaceIpv6Address(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SecondaryInterfaceIpv6Address, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipv6_address" in value:
-        pairs.append((f"{key_prefix}Ipv6Address", str(value["ipv6_address"])))
-
-
 def deserialize_ec2_query(el: Element) -> SecondaryInterfaceIpv6Address:
     out: SecondaryInterfaceIpv6Address = {}  # type: ignore[typeddict-item]
     child_ipv6_address = el.find("ipv6Address")

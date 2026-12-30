@@ -45,26 +45,3 @@ def serialize_json(value: ListDeploymentPatternVersionsInput) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListDeploymentPatternVersionsInput:
-    out: ListDeploymentPatternVersionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("workloadName") is not None:
-        out["workload_name"] = data["workloadName"]
-    else:
-        out["workload_name"] = ""
-    if data.get("deploymentPatternName") is not None:
-        out["deployment_pattern_name"] = data["deploymentPatternName"]
-    else:
-        out["deployment_pattern_name"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filters") is not None:
-        import capo_launch_wizard.types.filter_list
-
-        out["filters"] = capo_launch_wizard.types.filter_list.deserialize_json(
-            data["filters"]
-        )
-    return out

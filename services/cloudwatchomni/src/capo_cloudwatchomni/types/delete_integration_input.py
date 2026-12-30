@@ -22,18 +22,3 @@ def serialize_cbor(value: DeleteIntegrationInput) -> dict:
         value["identifier"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteIntegrationInput:
-    out: DeleteIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        import capo_cloudwatchomni.types.integration_identifier
-
-        out["identifier"] = (
-            capo_cloudwatchomni.types.integration_identifier.deserialize_cbor(
-                data["identifier"]
-            )
-        )
-    else:
-        out["identifier"] = {"$unknown": {"name": ""}}
-    return out

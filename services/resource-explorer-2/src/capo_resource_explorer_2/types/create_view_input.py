@@ -59,39 +59,6 @@ def serialize_json(value: CreateViewInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateViewInput:
-    out: CreateViewInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ViewName") is not None:
-        out["view_name"] = data["ViewName"]
-    else:
-        out["view_name"] = ""
-    if data.get("IncludedProperties") is not None:
-        import capo_resource_explorer_2.types.included_property_list
-
-        out["included_properties"] = (
-            capo_resource_explorer_2.types.included_property_list.deserialize_json(
-                data["IncludedProperties"]
-            )
-        )
-    if data.get("Scope") is not None:
-        out["scope"] = data["Scope"]
-    if data.get("Filters") is not None:
-        import capo_resource_explorer_2.types.search_filter
-
-        out["filters"] = capo_resource_explorer_2.types.search_filter.deserialize_json(
-            data["Filters"]
-        )
-    if data.get("Tags") is not None:
-        import capo_resource_explorer_2.types.tag_map
-
-        out["tags"] = capo_resource_explorer_2.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateViewInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:

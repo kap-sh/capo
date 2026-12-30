@@ -11,9 +11,5 @@ RemoteAgentAuthorizationMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteAgentAuthorizationMethod) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RemoteAgentAuthorizationMethod:
     return cast(RemoteAgentAuthorizationMethod, data)

@@ -9,12 +9,6 @@ class SystemManagedBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemManagedBlock) -> dict:
-    out: dict = {}
-    out["managedBy"] = value["managed_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> SystemManagedBlock:
     out: SystemManagedBlock = {}  # type: ignore[typeddict-item]
     if data.get("managedBy") is not None:

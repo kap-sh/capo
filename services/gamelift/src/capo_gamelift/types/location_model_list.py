@@ -9,15 +9,6 @@ LocationModelList: TypeAlias = list["capo_gamelift.types.location_model.Location
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LocationModelList) -> list:
-    import capo_gamelift.types.location_model
-
-    out: list = []
-    for item in value:
-        out.append(capo_gamelift.types.location_model.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> LocationModelList:
     import capo_gamelift.types.location_model
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> LocationModelList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LocationModelList) -> list:
-    import capo_gamelift.types.location_model
-
-    out: list = []
-    for item in value:
-        out.append(capo_gamelift.types.location_model.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> LocationModelList:
     import capo_gamelift.types.location_model
 

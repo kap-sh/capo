@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.emr#StepCancellationOption``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 StepCancellationOption: TypeAlias = Literal[
     "SEND_INTERRUPT",
@@ -11,7 +11,3 @@ StepCancellationOption: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: StepCancellationOption) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> StepCancellationOption:
-    return cast(StepCancellationOption, data)

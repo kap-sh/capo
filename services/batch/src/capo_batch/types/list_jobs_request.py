@@ -54,30 +54,3 @@ def serialize_json(value: ListJobsRequest) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListJobsRequest:
-    out: ListJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobQueue") is not None:
-        out["job_queue"] = data["jobQueue"]
-    if data.get("arrayJobId") is not None:
-        out["array_job_id"] = data["arrayJobId"]
-    if data.get("multiNodeJobId") is not None:
-        out["multi_node_job_id"] = data["multiNodeJobId"]
-    if data.get("jobStatus") is not None:
-        import capo_batch.types.job_status
-
-        out["job_status"] = capo_batch.types.job_status.deserialize_json(
-            data["jobStatus"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filters") is not None:
-        import capo_batch.types.list_jobs_filter_list
-
-        out["filters"] = capo_batch.types.list_jobs_filter_list.deserialize_json(
-            data["filters"]
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_athena.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_athena.types.boxed_boolean
     import capo_athena.types.description_string
@@ -80,47 +78,4 @@ def serialize_json(value: StartSessionRequest) -> dict:
         out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
     if "copy_work_group_tags" in value:
         out["CopyWorkGroupTags"] = value["copy_work_group_tags"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartSessionRequest:
-    out: StartSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    if data.get("EngineConfiguration") is not None:
-        import capo_athena.types.engine_configuration
-
-        out["engine_configuration"] = (
-            capo_athena.types.engine_configuration.deserialize_json(
-                data["EngineConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("StartSessionRequest.engine_configuration required")
-    if data.get("ExecutionRole") is not None:
-        out["execution_role"] = data["ExecutionRole"]
-    if data.get("MonitoringConfiguration") is not None:
-        import capo_athena.types.monitoring_configuration
-
-        out["monitoring_configuration"] = (
-            capo_athena.types.monitoring_configuration.deserialize_json(
-                data["MonitoringConfiguration"]
-            )
-        )
-    if data.get("NotebookVersion") is not None:
-        out["notebook_version"] = data["NotebookVersion"]
-    if data.get("SessionIdleTimeoutInMinutes") is not None:
-        out["session_idle_timeout_in_minutes"] = data["SessionIdleTimeoutInMinutes"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_athena.types.tag_list
-
-        out["tags"] = capo_athena.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("CopyWorkGroupTags") is not None:
-        out["copy_work_group_tags"] = data["CopyWorkGroupTags"]
     return out

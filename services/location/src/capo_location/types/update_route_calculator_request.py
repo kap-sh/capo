@@ -29,16 +29,3 @@ def serialize_json(value: UpdateRouteCalculatorRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRouteCalculatorRequest:
-    out: UpdateRouteCalculatorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CalculatorName") is not None:
-        out["calculator_name"] = data["CalculatorName"]
-    else:
-        out["calculator_name"] = ""
-    if data.get("PricingPlan") is not None:
-        out["pricing_plan"] = data["PricingPlan"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

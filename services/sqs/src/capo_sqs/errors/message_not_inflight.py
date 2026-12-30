@@ -11,11 +11,6 @@ class MessageNotInflight_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessageNotInflight_) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MessageNotInflight_:
     out: MessageNotInflight_ = {}  # type: ignore[typeddict-item]
     return out

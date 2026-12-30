@@ -29,34 +29,6 @@ class ContentModerationDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContentModerationDetection) -> dict:
-    out: dict = {}
-    out["Timestamp"] = value.get("timestamp", 0)
-    if "moderation_label" in value:
-        import capo_rekognition.types.moderation_label
-
-        out["ModerationLabel"] = (
-            capo_rekognition.types.moderation_label.serialize_aws_json_1_1(
-                value["moderation_label"]
-            )
-        )
-    if "start_timestamp_millis" in value:
-        out["StartTimestampMillis"] = value["start_timestamp_millis"]
-    if "end_timestamp_millis" in value:
-        out["EndTimestampMillis"] = value["end_timestamp_millis"]
-    if "duration_millis" in value:
-        out["DurationMillis"] = value["duration_millis"]
-    if "content_types" in value:
-        import capo_rekognition.types.content_types
-
-        out["ContentTypes"] = (
-            capo_rekognition.types.content_types.serialize_aws_json_1_1(
-                value["content_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContentModerationDetection:
     out: ContentModerationDetection = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

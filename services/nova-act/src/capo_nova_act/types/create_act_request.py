@@ -44,35 +44,6 @@ def serialize_json(value: CreateActRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateActRequest:
-    out: CreateActRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workflowDefinitionName") is not None:
-        out["workflow_definition_name"] = data["workflowDefinitionName"]
-    else:
-        out["workflow_definition_name"] = ""
-    if data.get("workflowRunId") is not None:
-        out["workflow_run_id"] = data["workflowRunId"]
-    else:
-        out["workflow_run_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("task") is not None:
-        out["task"] = data["task"]
-    else:
-        out["task"] = ""
-    if data.get("toolSpecs") is not None:
-        import capo_nova_act.types.tool_specs
-
-        out["tool_specs"] = capo_nova_act.types.tool_specs.deserialize_json(
-            data["toolSpecs"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateActRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task" in value:

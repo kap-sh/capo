@@ -25,18 +25,3 @@ class DeleteThemeRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteThemeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteThemeRequest:
-    out: DeleteThemeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("ThemeId") is not None:
-        out["theme_id"] = data["ThemeId"]
-    else:
-        out["theme_id"] = ""
-    if data.get("VersionNumber") is not None:
-        out["version_number"] = data["VersionNumber"]
-    return out

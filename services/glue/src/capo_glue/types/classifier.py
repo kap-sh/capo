@@ -23,35 +23,6 @@ class Classifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Classifier) -> dict:
-    out: dict = {}
-    if "grok_classifier" in value:
-        import capo_glue.types.grok_classifier
-
-        out["GrokClassifier"] = capo_glue.types.grok_classifier.serialize_aws_json_1_1(
-            value["grok_classifier"]
-        )
-    if "xml_classifier" in value:
-        import capo_glue.types.xml_classifier
-
-        out["XMLClassifier"] = capo_glue.types.xml_classifier.serialize_aws_json_1_1(
-            value["xml_classifier"]
-        )
-    if "json_classifier" in value:
-        import capo_glue.types.json_classifier
-
-        out["JsonClassifier"] = capo_glue.types.json_classifier.serialize_aws_json_1_1(
-            value["json_classifier"]
-        )
-    if "csv_classifier" in value:
-        import capo_glue.types.csv_classifier
-
-        out["CsvClassifier"] = capo_glue.types.csv_classifier.serialize_aws_json_1_1(
-            value["csv_classifier"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Classifier:
     out: Classifier = {}  # type: ignore[typeddict-item]
     if data.get("GrokClassifier") is not None:

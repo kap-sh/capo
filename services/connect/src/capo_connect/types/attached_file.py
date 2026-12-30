@@ -42,39 +42,6 @@ class AttachedFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachedFile) -> dict:
-    out: dict = {}
-    out["CreationTime"] = value["creation_time"]
-    out["FileArn"] = value["file_arn"]
-    out["FileId"] = value["file_id"]
-    out["FileName"] = value["file_name"]
-    out["FileSizeInBytes"] = value["file_size_in_bytes"]
-    import capo_connect.types.file_status_type
-
-    out["FileStatus"] = capo_connect.types.file_status_type.serialize_json(
-        value["file_status"]
-    )
-    if "created_by" in value:
-        import capo_connect.types.created_by_info
-
-        out["CreatedBy"] = capo_connect.types.created_by_info.serialize_json(
-            value["created_by"]
-        )
-    if "file_use_case_type" in value:
-        import capo_connect.types.file_use_case_type
-
-        out["FileUseCaseType"] = capo_connect.types.file_use_case_type.serialize_json(
-            value["file_use_case_type"]
-        )
-    if "associated_resource_arn" in value:
-        out["AssociatedResourceArn"] = value["associated_resource_arn"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> AttachedFile:
     out: AttachedFile = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

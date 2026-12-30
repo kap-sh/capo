@@ -18,17 +18,6 @@ class UpdateLookupResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLookupResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateLookupResponse:
     out: UpdateLookupResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

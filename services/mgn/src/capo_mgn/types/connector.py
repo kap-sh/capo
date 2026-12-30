@@ -31,31 +31,6 @@ class Connector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Connector) -> dict:
-    out: dict = {}
-    if "connector_id" in value:
-        out["connectorID"] = value["connector_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "ssm_instance_id" in value:
-        out["ssmInstanceID"] = value["ssm_instance_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    if "ssm_command_config" in value:
-        import capo_mgn.types.connector_ssm_command_config
-
-        out["ssmCommandConfig"] = (
-            capo_mgn.types.connector_ssm_command_config.serialize_json(
-                value["ssm_command_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("connectorID") is not None:

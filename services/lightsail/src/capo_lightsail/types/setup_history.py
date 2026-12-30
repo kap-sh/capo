@@ -30,41 +30,6 @@ class SetupHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetupHistory) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["operationId"] = value["operation_id"]
-    if "request" in value:
-        import capo_lightsail.types.setup_request
-
-        out["request"] = capo_lightsail.types.setup_request.serialize_aws_json_1_1(
-            value["request"]
-        )
-    if "resource" in value:
-        import capo_lightsail.types.setup_history_resource
-
-        out["resource"] = (
-            capo_lightsail.types.setup_history_resource.serialize_aws_json_1_1(
-                value["resource"]
-            )
-        )
-    if "execution_details" in value:
-        import capo_lightsail.types.setup_execution_details_list
-
-        out["executionDetails"] = (
-            capo_lightsail.types.setup_execution_details_list.serialize_aws_json_1_1(
-                value["execution_details"]
-            )
-        )
-    if "status" in value:
-        import capo_lightsail.types.setup_status
-
-        out["status"] = capo_lightsail.types.setup_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetupHistory:
     out: SetupHistory = {}  # type: ignore[typeddict-item]
     if data.get("operationId") is not None:

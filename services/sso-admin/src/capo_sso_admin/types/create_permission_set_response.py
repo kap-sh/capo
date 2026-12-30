@@ -14,19 +14,6 @@ class CreatePermissionSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePermissionSetResponse) -> dict:
-    out: dict = {}
-    if "permission_set" in value:
-        import capo_sso_admin.types.permission_set
-
-        out["PermissionSet"] = (
-            capo_sso_admin.types.permission_set.serialize_aws_json_1_1(
-                value["permission_set"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePermissionSetResponse:
     out: CreatePermissionSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("PermissionSet") is not None:

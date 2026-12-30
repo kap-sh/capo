@@ -23,28 +23,6 @@ class CaseStudyResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseStudyResource) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.resource_content_type
-
-    out["contentType"] = (
-        capo_marketplace_discovery.types.resource_content_type.serialize_json(
-            value["content_type"]
-        )
-    )
-    out["value"] = value["value"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    import capo_marketplace_discovery.types.case_study_resource_type
-
-    out["resourceType"] = (
-        capo_marketplace_discovery.types.case_study_resource_type.serialize_json(
-            value["resource_type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CaseStudyResource:
     out: CaseStudyResource = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:

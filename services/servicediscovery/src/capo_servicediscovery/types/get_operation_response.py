@@ -14,17 +14,6 @@ class GetOperationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOperationResponse) -> dict:
-    out: dict = {}
-    if "operation" in value:
-        import capo_servicediscovery.types.operation
-
-        out["Operation"] = capo_servicediscovery.types.operation.serialize_aws_json_1_1(
-            value["operation"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetOperationResponse:
     out: GetOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:
@@ -39,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetOperationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetOperationResponse) -> dict:
-    out: dict = {}
-    if "operation" in value:
-        import capo_servicediscovery.types.operation
-
-        out["Operation"] = capo_servicediscovery.types.operation.serialize_cbor(
-            value["operation"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetOperationResponse:
     out: GetOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:

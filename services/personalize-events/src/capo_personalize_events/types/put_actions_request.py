@@ -28,23 +28,6 @@ def serialize_json(value: PutActionsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutActionsRequest:
-    out: PutActionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetArn") is not None:
-        out["dataset_arn"] = data["datasetArn"]
-    else:
-        out["dataset_arn"] = ""
-    if data.get("actions") is not None:
-        import capo_personalize_events.types.action_list
-
-        out["actions"] = capo_personalize_events.types.action_list.deserialize_json(
-            data["actions"]
-        )
-    else:
-        out["actions"] = []
-    return out
-
-
 def redact_sensitive(value: PutActionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:

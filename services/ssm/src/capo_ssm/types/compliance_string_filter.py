@@ -47,26 +47,3 @@ def serialize_aws_json_1_1(value: ComplianceStringFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ComplianceStringFilter:
-    out: ComplianceStringFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    if data.get("Values") is not None:
-        import capo_ssm.types.compliance_string_filter_value_list
-
-        out["values"] = (
-            capo_ssm.types.compliance_string_filter_value_list.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    if data.get("Type") is not None:
-        import capo_ssm.types.compliance_query_operator_type
-
-        out["type"] = (
-            capo_ssm.types.compliance_query_operator_type.deserialize_aws_json_1_1(
-                data["Type"]
-            )
-        )
-    return out

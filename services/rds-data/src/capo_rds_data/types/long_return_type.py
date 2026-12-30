@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.rdsdata#LongReturnType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 LongReturnType: TypeAlias = Literal[
     "STRING",
@@ -11,7 +11,3 @@ LongReturnType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: LongReturnType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> LongReturnType:
-    return cast(LongReturnType, data)

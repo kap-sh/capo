@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import DeserializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ AgentUsageDetail: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentUsageDetail) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AgentUsageDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Discovery" in value:
-        import capo_acm.types.agent_discovery_detail
-
-        return {
-            "Discovery": capo_acm.types.agent_discovery_detail.serialize_aws_json_1_1(
-                value["Discovery"]
-            )
-        }
-    elif "Automation" in value:
-        import capo_acm.types.agent_automation_detail
-
-        return {
-            "Automation": capo_acm.types.agent_automation_detail.serialize_aws_json_1_1(
-                value["Automation"]
-            )
-        }
-    else:
-        raise SerializationError("AgentUsageDetail: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentUsageDetail:
     if data.get("Discovery") is not None:
         import capo_acm.types.agent_discovery_detail

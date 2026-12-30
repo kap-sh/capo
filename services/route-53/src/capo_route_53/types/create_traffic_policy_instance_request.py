@@ -39,33 +39,3 @@ def serialize_xml(
     SubElement(el, "TTL").text = str(value["ttl"])
     SubElement(el, "TrafficPolicyId").text = str(value["traffic_policy_id"])
     SubElement(el, "TrafficPolicyVersion").text = str(value["traffic_policy_version"])
-
-
-def deserialize_xml(el: Element) -> CreateTrafficPolicyInstanceRequest:
-    out: CreateTrafficPolicyInstanceRequest = {}  # type: ignore[typeddict-item]
-    child_hosted_zone_id = el.find("HostedZoneId")
-    if child_hosted_zone_id is not None:
-        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
-    else:
-        out["hosted_zone_id"] = ""
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_ttl = el.find("TTL")
-    if child_ttl is not None:
-        out["ttl"] = int(child_ttl.text or "")
-    else:
-        out["ttl"] = 0
-    child_traffic_policy_id = el.find("TrafficPolicyId")
-    if child_traffic_policy_id is not None:
-        out["traffic_policy_id"] = str(child_traffic_policy_id.text or "")
-    else:
-        out["traffic_policy_id"] = ""
-    child_traffic_policy_version = el.find("TrafficPolicyVersion")
-    if child_traffic_policy_version is not None:
-        out["traffic_policy_version"] = int(child_traffic_policy_version.text or "")
-    else:
-        out["traffic_policy_version"] = 0
-    return out

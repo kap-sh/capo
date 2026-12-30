@@ -38,25 +38,6 @@ def serialize_json(value: CreateBrandProfileInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateBrandProfileInput:
-    out: CreateBrandProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("brandProfileName") is not None:
-        out["brand_profile_name"] = data["brandProfileName"]
-    else:
-        out["brand_profile_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("deletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["deletionProtectionEnabled"]
-    if data.get("tags") is not None:
-        import capo_endusermessaging.types.tag_list
-
-        out["tags"] = capo_endusermessaging.types.tag_list.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateBrandProfileInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:

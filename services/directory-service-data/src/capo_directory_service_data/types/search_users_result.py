@@ -25,23 +25,6 @@ class SearchUsersResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchUsersResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "realm" in value:
-        out["Realm"] = value["realm"]
-    if "users" in value:
-        import capo_directory_service_data.types.user_list
-
-        out["Users"] = capo_directory_service_data.types.user_list.serialize_json(
-            value["users"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchUsersResult:
     out: SearchUsersResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

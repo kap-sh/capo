@@ -34,43 +34,6 @@ class ChannelInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelInfo) -> dict:
-    out: dict = {}
-    if "channel_name" in value:
-        out["ChannelName"] = value["channel_name"]
-    if "channel_arn" in value:
-        out["ChannelARN"] = value["channel_arn"]
-    if "channel_type" in value:
-        import capo_kinesis_video.types.channel_type
-
-        out["ChannelType"] = capo_kinesis_video.types.channel_type.serialize_json(
-            value["channel_type"]
-        )
-    if "channel_status" in value:
-        import capo_kinesis_video.types.status
-
-        out["ChannelStatus"] = capo_kinesis_video.types.status.serialize_json(
-            value["channel_status"]
-        )
-    if "creation_time" in value:
-        import capo_kinesis_video.types.timestamp
-
-        out["CreationTime"] = capo_kinesis_video.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "single_master_configuration" in value:
-        import capo_kinesis_video.types.single_master_configuration
-
-        out["SingleMasterConfiguration"] = (
-            capo_kinesis_video.types.single_master_configuration.serialize_json(
-                value["single_master_configuration"]
-            )
-        )
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelInfo:
     out: ChannelInfo = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:

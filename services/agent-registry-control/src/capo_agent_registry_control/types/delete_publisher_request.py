@@ -17,12 +17,3 @@ class DeletePublisherRequest(TypedDict, closed=True):
 def serialize_json(value: DeletePublisherRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePublisherRequest:
-    out: DeletePublisherRequest = {}  # type: ignore[typeddict-item]
-    if data.get("publisherArn") is not None:
-        out["publisher_arn"] = data["publisherArn"]
-    else:
-        out["publisher_arn"] = ""
-    return out

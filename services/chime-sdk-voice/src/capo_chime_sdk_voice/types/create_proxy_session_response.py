@@ -14,17 +14,6 @@ class CreateProxySessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProxySessionResponse) -> dict:
-    out: dict = {}
-    if "proxy_session" in value:
-        import capo_chime_sdk_voice.types.proxy_session
-
-        out["ProxySession"] = capo_chime_sdk_voice.types.proxy_session.serialize_json(
-            value["proxy_session"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProxySessionResponse:
     out: CreateProxySessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProxySession") is not None:

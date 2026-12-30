@@ -24,12 +24,3 @@ def serialize_json(value: TargetS3ConfigurationUpdate) -> dict:
     if "s3_bucket_owner" in value:
         out["s3BucketOwner"] = value["s3_bucket_owner"]
     return out
-
-
-def deserialize_json(data: dict) -> TargetS3ConfigurationUpdate:
-    out: TargetS3ConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("s3Bucket") is not None:
-        out["s3_bucket"] = data["s3Bucket"]
-    if data.get("s3BucketOwner") is not None:
-        out["s3_bucket_owner"] = data["s3BucketOwner"]
-    return out

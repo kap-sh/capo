@@ -22,16 +22,6 @@ class RejectedRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RejectedRecord) -> dict:
-    out: dict = {}
-    out["RecordIndex"] = value.get("record_index", 0)
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    if "existing_version" in value:
-        out["ExistingVersion"] = value["existing_version"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RejectedRecord:
     out: RejectedRecord = {}  # type: ignore[typeddict-item]
     if data.get("RecordIndex") is not None:

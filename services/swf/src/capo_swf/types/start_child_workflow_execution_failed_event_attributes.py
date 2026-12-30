@@ -30,32 +30,6 @@ class StartChildWorkflowExecutionFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: StartChildWorkflowExecutionFailedEventAttributes,
-) -> dict:
-    out: dict = {}
-    import capo_swf.types.workflow_type
-
-    out["workflowType"] = capo_swf.types.workflow_type.serialize_aws_json_1_0(
-        value["workflow_type"]
-    )
-    import capo_swf.types.start_child_workflow_execution_failed_cause
-
-    out["cause"] = (
-        capo_swf.types.start_child_workflow_execution_failed_cause.serialize_aws_json_1_0(
-            value["cause"]
-        )
-    )
-    out["workflowId"] = value["workflow_id"]
-    out["initiatedEventId"] = value.get("initiated_event_id", 0)
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    if "control" in value:
-        out["control"] = value["control"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> StartChildWorkflowExecutionFailedEventAttributes:

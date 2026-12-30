@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.certificate_signing_request_type
     import capo_sts.types.workload_identity_certificate_max_duration_seconds_type
@@ -37,18 +35,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}MaxDurationSeconds", str(value["max_duration_seconds"]))
         )
-
-
-def deserialize_query(el: Element) -> GetCertificateRequest:
-    out: GetCertificateRequest = {}  # type: ignore[typeddict-item]
-    child_certificate_signing_request = el.find("CertificateSigningRequest")
-    if child_certificate_signing_request is not None:
-        out["certificate_signing_request"] = str(
-            child_certificate_signing_request.text or ""
-        )
-    else:
-        out["certificate_signing_request"] = ""
-    child_max_duration_seconds = el.find("MaxDurationSeconds")
-    if child_max_duration_seconds is not None:
-        out["max_duration_seconds"] = int(child_max_duration_seconds.text or "")
-    return out

@@ -18,21 +18,6 @@ class ListProfileSharesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfileSharesOutput) -> dict:
-    out: dict = {}
-    if "profile_share_summaries" in value:
-        import capo_wellarchitected.types.profile_share_summaries
-
-        out["ProfileShareSummaries"] = (
-            capo_wellarchitected.types.profile_share_summaries.serialize_json(
-                value["profile_share_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProfileSharesOutput:
     out: ListProfileSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProfileShareSummaries") is not None:

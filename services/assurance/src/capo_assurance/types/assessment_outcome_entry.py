@@ -16,15 +16,6 @@ class AssessmentOutcomeEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssessmentOutcomeEntry) -> dict:
-    out: dict = {}
-    if "control_id" in value:
-        out["controlId"] = value["control_id"]
-    if "outcome_percentage" in value:
-        out["outcomePercentage"] = value["outcome_percentage"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssessmentOutcomeEntry:
     out: AssessmentOutcomeEntry = {}  # type: ignore[typeddict-item]
     if data.get("controlId") is not None:

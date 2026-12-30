@@ -50,39 +50,6 @@ def serialize_json(value: CreateSipMediaApplicationCallRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSipMediaApplicationCallRequest:
-    out: CreateSipMediaApplicationCallRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FromPhoneNumber") is not None:
-        out["from_phone_number"] = data["FromPhoneNumber"]
-    else:
-        out["from_phone_number"] = ""
-    if data.get("ToPhoneNumber") is not None:
-        out["to_phone_number"] = data["ToPhoneNumber"]
-    else:
-        out["to_phone_number"] = ""
-    if data.get("SipMediaApplicationId") is not None:
-        out["sip_media_application_id"] = data["SipMediaApplicationId"]
-    else:
-        out["sip_media_application_id"] = ""
-    if data.get("SipHeaders") is not None:
-        import capo_chime_sdk_voice.types.sip_headers_map
-
-        out["sip_headers"] = (
-            capo_chime_sdk_voice.types.sip_headers_map.deserialize_json(
-                data["SipHeaders"]
-            )
-        )
-    if data.get("ArgumentsMap") is not None:
-        import capo_chime_sdk_voice.types.sma_create_call_arguments_map
-
-        out["arguments_map"] = (
-            capo_chime_sdk_voice.types.sma_create_call_arguments_map.deserialize_json(
-                data["ArgumentsMap"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateSipMediaApplicationCallRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_phone_number" in value:

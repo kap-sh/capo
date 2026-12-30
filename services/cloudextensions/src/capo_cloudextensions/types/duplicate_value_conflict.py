@@ -13,15 +13,6 @@ class DuplicateValueConflict(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DuplicateValueConflict) -> dict:
-    out: dict = {}
-    out["field"] = value["field"]
-    out["value"] = value["value"]
-    if "conflicts_with" in value:
-        out["conflictsWith"] = value["conflicts_with"]
-    return out
-
-
 def deserialize_json(data: dict) -> DuplicateValueConflict:
     out: DuplicateValueConflict = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:

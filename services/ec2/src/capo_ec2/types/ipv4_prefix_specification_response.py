@@ -16,14 +16,6 @@ class Ipv4PrefixSpecificationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: Ipv4PrefixSpecificationResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipv4_prefix" in value:
-        pairs.append((f"{key_prefix}Ipv4Prefix", str(value["ipv4_prefix"])))
-
-
 def deserialize_ec2_query(el: Element) -> Ipv4PrefixSpecificationResponse:
     out: Ipv4PrefixSpecificationResponse = {}  # type: ignore[typeddict-item]
     child_ipv4_prefix = el.find("ipv4Prefix")

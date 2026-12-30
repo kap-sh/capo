@@ -42,51 +42,6 @@ class ReviewTemplateLensReview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewTemplateLensReview) -> dict:
-    out: dict = {}
-    if "lens_alias" in value:
-        out["LensAlias"] = value["lens_alias"]
-    if "lens_arn" in value:
-        out["LensArn"] = value["lens_arn"]
-    if "lens_version" in value:
-        out["LensVersion"] = value["lens_version"]
-    if "lens_name" in value:
-        out["LensName"] = value["lens_name"]
-    if "lens_status" in value:
-        import capo_wellarchitected.types.lens_status
-
-        out["LensStatus"] = capo_wellarchitected.types.lens_status.serialize_json(
-            value["lens_status"]
-        )
-    if "pillar_review_summaries" in value:
-        import capo_wellarchitected.types.review_template_pillar_review_summaries
-
-        out["PillarReviewSummaries"] = (
-            capo_wellarchitected.types.review_template_pillar_review_summaries.serialize_json(
-                value["pillar_review_summaries"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "notes" in value:
-        out["Notes"] = value["notes"]
-    if "question_counts" in value:
-        import capo_wellarchitected.types.question_counts
-
-        out["QuestionCounts"] = (
-            capo_wellarchitected.types.question_counts.serialize_json(
-                value["question_counts"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReviewTemplateLensReview:
     out: ReviewTemplateLensReview = {}  # type: ignore[typeddict-item]
     if data.get("LensAlias") is not None:

@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: DescribeDeliveryChannelsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDeliveryChannelsRequest:
-    out: DescribeDeliveryChannelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryChannelNames") is not None:
-        import capo_config_service.types.delivery_channel_name_list
-
-        out["delivery_channel_names"] = (
-            capo_config_service.types.delivery_channel_name_list.deserialize_aws_json_1_1(
-                data["DeliveryChannelNames"]
-            )
-        )
-    return out

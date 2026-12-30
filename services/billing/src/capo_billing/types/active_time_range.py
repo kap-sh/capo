@@ -33,36 +33,3 @@ def serialize_aws_json_1_0(value: ActiveTimeRange) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ActiveTimeRange:
-    out: ActiveTimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("activeAfterInclusive") is not None:
-        import capo_billing.types._prelude.timestamp
-
-        out["active_after_inclusive"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["activeAfterInclusive"]
-            )
-        )
-    else:
-        import datetime
-
-        out["active_after_inclusive"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("activeBeforeInclusive") is not None:
-        import capo_billing.types._prelude.timestamp
-
-        out["active_before_inclusive"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["activeBeforeInclusive"]
-            )
-        )
-    else:
-        import datetime
-
-        out["active_before_inclusive"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

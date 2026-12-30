@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -48,26 +47,6 @@ def serialize_json(value: WrappedKeyMaterial) -> dict:
         }
     else:
         raise SerializationError("WrappedKeyMaterial: no variant present")
-
-
-def deserialize_json(data: dict) -> WrappedKeyMaterial:
-    if data.get("Tr31KeyBlock") is not None:
-        return {"Tr31KeyBlock": data["Tr31KeyBlock"]}
-    elif data.get("DiffieHellmanSymmetricKey") is not None:
-        import capo_payment_cryptography_data.types.ecdh_derivation_attributes
-
-        return {
-            "DiffieHellmanSymmetricKey": capo_payment_cryptography_data.types.ecdh_derivation_attributes.deserialize_json(
-                data["DiffieHellmanSymmetricKey"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("WrappedKeyMaterial: no recognized variant key")
 
 
 def redact_sensitive(value: WrappedKeyMaterial) -> dict[str, Any]:

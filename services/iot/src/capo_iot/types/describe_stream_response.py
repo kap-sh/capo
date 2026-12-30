@@ -14,17 +14,6 @@ class DescribeStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeStreamResponse) -> dict:
-    out: dict = {}
-    if "stream_info" in value:
-        import capo_iot.types.stream_info
-
-        out["streamInfo"] = capo_iot.types.stream_info.serialize_json(
-            value["stream_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeStreamResponse:
     out: DescribeStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("streamInfo") is not None:

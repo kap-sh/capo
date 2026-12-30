@@ -14,13 +14,6 @@ class DeleteParameterGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteParameterGroupResponse) -> dict:
-    out: dict = {}
-    if "deletion_message" in value:
-        out["DeletionMessage"] = value["deletion_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteParameterGroupResponse:
     out: DeleteParameterGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeletionMessage") is not None:

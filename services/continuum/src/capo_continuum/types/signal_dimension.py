@@ -15,9 +15,5 @@ SignalDimension: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalDimension) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SignalDimension:
     return cast(SignalDimension, data)

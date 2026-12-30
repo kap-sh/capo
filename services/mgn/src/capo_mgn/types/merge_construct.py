@@ -24,12 +24,3 @@ def serialize_json(value: MergeConstruct) -> dict:
     if "construct_id" in value:
         out["constructID"] = value["construct_id"]
     return out
-
-
-def deserialize_json(data: dict) -> MergeConstruct:
-    out: MergeConstruct = {}  # type: ignore[typeddict-item]
-    if data.get("segmentID") is not None:
-        out["segment_id"] = data["segmentID"]
-    if data.get("constructID") is not None:
-        out["construct_id"] = data["constructID"]
-    return out

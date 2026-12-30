@@ -27,18 +27,3 @@ def serialize_json(value: AzureDevOpsRepositoryResource) -> dict:
     if "project" in value:
         out["project"] = value["project"]
     return out
-
-
-def deserialize_json(data: dict) -> AzureDevOpsRepositoryResource:
-    out: AzureDevOpsRepositoryResource = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("organization") is not None:
-        out["organization"] = data["organization"]
-    else:
-        out["organization"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    return out

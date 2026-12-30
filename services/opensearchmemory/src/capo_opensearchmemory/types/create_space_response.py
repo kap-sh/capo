@@ -26,24 +26,6 @@ class CreateSpaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateSpaceResponse) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_opensearchmemory.types.space_status
-
-    out["status"] = capo_opensearchmemory.types.space_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    import capo_opensearchmemory.types.timestamp
-
-    out["createdAt"] = capo_opensearchmemory.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateSpaceResponse:
     out: CreateSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

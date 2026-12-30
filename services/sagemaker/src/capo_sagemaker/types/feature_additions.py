@@ -18,16 +18,3 @@ def serialize_aws_json_1_1(value: FeatureAdditions) -> list:
     for item in value:
         out.append(capo_sagemaker.types.feature_definition.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> FeatureAdditions:
-    import capo_sagemaker.types.feature_definition
-
-    out: FeatureAdditions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker.types.feature_definition.deserialize_aws_json_1_1(item)
-        )
-    return out

@@ -17,14 +17,6 @@ class ProjectBadge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectBadge) -> dict:
-    out: dict = {}
-    out["badgeEnabled"] = value.get("badge_enabled", False)
-    if "badge_request_url" in value:
-        out["badgeRequestUrl"] = value["badge_request_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProjectBadge:
     out: ProjectBadge = {}  # type: ignore[typeddict-item]
     if data.get("badgeEnabled") is not None:
@@ -37,14 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectBadge:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectBadge) -> dict:
-    out: dict = {}
-    out["badgeEnabled"] = value.get("badge_enabled", False)
-    if "badge_request_url" in value:
-        out["badgeRequestUrl"] = value["badge_request_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProjectBadge:
     out: ProjectBadge = {}  # type: ignore[typeddict-item]
     if data.get("badgeEnabled") is not None:

@@ -17,13 +17,6 @@ class ResourceReplicationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceReplicationStatus) -> dict:
-    out: dict = {}
-    out["Region"] = value["region"]
-    out["Status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceReplicationStatus:
     out: ResourceReplicationStatus = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

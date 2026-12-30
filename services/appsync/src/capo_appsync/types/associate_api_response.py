@@ -14,17 +14,6 @@ class AssociateApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateApiResponse) -> dict:
-    out: dict = {}
-    if "api_association" in value:
-        import capo_appsync.types.api_association
-
-        out["apiAssociation"] = capo_appsync.types.api_association.serialize_json(
-            value["api_association"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateApiResponse:
     out: AssociateApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiAssociation") is not None:

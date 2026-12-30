@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_rtbfabric.errors import DeserializationError, SerializationError
+from capo_rtbfabric.errors import DeserializationError
 from capo_rtbfabric.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -33,29 +33,6 @@ UpdateTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTarget) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"UpdateTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "gateway" in value:
-        return {"gateway": {}}
-    elif "link" in value:
-        import capo_rtbfabric.types.link_target
-
-        return {"link": capo_rtbfabric.types.link_target.serialize_json(value["link"])}
-    elif "routingRule" in value:
-        import capo_rtbfabric.types.routing_rule_target
-
-        return {
-            "routingRule": capo_rtbfabric.types.routing_rule_target.serialize_json(
-                value["routingRule"]
-            )
-        }
-    else:
-        raise SerializationError("UpdateTarget: no variant present")
-
-
 def deserialize_json(data: dict) -> UpdateTarget:
     if data.get("gateway") is not None:
         return {"gateway": None}

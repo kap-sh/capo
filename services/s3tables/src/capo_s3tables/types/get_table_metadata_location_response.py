@@ -22,15 +22,6 @@ class GetTableMetadataLocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableMetadataLocationResponse) -> dict:
-    out: dict = {}
-    out["versionToken"] = value["version_token"]
-    if "metadata_location" in value:
-        out["metadataLocation"] = value["metadata_location"]
-    out["warehouseLocation"] = value["warehouse_location"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableMetadataLocationResponse:
     out: GetTableMetadataLocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("versionToken") is not None:

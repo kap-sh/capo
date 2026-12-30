@@ -33,39 +33,6 @@ class Evaluation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Evaluation) -> dict:
-    out: dict = {}
-    out["action"] = value["action"]
-    out["resource"] = value["resource"]
-    if "context" in value:
-        import capo_iam_toolbox.types.authorization_context
-
-        out["context"] = capo_iam_toolbox.types.authorization_context.serialize_json(
-            value["context"]
-        )
-    if "evaluated_effect" in value:
-        import capo_iam_toolbox.types.evaluated_effect
-
-        out["evaluatedEffect"] = capo_iam_toolbox.types.evaluated_effect.serialize_json(
-            value["evaluated_effect"]
-        )
-    if "matched_policies" in value:
-        import capo_iam_toolbox.types.matched_policy_list
-
-        out["matchedPolicies"] = (
-            capo_iam_toolbox.types.matched_policy_list.serialize_json(
-                value["matched_policies"]
-            )
-        )
-    if "checks" in value:
-        import capo_iam_toolbox.types.check_list
-
-        out["checks"] = capo_iam_toolbox.types.check_list.serialize_json(
-            value["checks"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Evaluation:
     out: Evaluation = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

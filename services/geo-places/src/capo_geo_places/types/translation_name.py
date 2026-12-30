@@ -27,23 +27,6 @@ class TranslationName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslationName) -> dict:
-    out: dict = {}
-    out["Value"] = value["value"]
-    if "language" in value:
-        out["Language"] = value["language"]
-    import capo_geo_places.types.translation_name_type
-
-    out["Type"] = capo_geo_places.types.translation_name_type.serialize_json(
-        value["type"]
-    )
-    if "primary" in value:
-        out["Primary"] = value["primary"]
-    if "transliterated" in value:
-        out["Transliterated"] = value["transliterated"]
-    return out
-
-
 def deserialize_json(data: dict) -> TranslationName:
     out: TranslationName = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

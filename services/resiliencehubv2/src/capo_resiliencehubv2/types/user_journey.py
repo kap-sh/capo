@@ -28,29 +28,6 @@ class UserJourney(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserJourney) -> dict:
-    out: dict = {}
-    out["userJourneyId"] = value["user_journey_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "policy_arn" in value:
-        out["policyArn"] = value["policy_arn"]
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["updatedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UserJourney:
     out: UserJourney = {}  # type: ignore[typeddict-item]
     if data.get("userJourneyId") is not None:

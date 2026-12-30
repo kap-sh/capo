@@ -16,19 +16,6 @@ class DeleteOutpostResolverResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteOutpostResolverResponse) -> dict:
-    out: dict = {}
-    if "outpost_resolver" in value:
-        import capo_route53resolver.types.outpost_resolver
-
-        out["OutpostResolver"] = (
-            capo_route53resolver.types.outpost_resolver.serialize_aws_json_1_1(
-                value["outpost_resolver"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteOutpostResolverResponse:
     out: DeleteOutpostResolverResponse = {}  # type: ignore[typeddict-item]
     if data.get("OutpostResolver") is not None:

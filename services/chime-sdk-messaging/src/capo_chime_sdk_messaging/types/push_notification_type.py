@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmessaging#PushNotificationType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PushNotificationType: TypeAlias = Literal[
     "DEFAULT",
@@ -11,7 +11,3 @@ PushNotificationType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PushNotificationType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PushNotificationType:
-    return cast(PushNotificationType, data)

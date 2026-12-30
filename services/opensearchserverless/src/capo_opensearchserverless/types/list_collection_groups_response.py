@@ -18,21 +18,6 @@ class ListCollectionGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListCollectionGroupsResponse) -> dict:
-    out: dict = {}
-    if "collection_group_summaries" in value:
-        import capo_opensearchserverless.types.collection_group_summaries
-
-        out["collectionGroupSummaries"] = (
-            capo_opensearchserverless.types.collection_group_summaries.serialize_aws_json_1_0(
-                value["collection_group_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListCollectionGroupsResponse:
     out: ListCollectionGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("collectionGroupSummaries") is not None:

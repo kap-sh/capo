@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: OpsResultAttributeList) -> list:
     for item in value:
         out.append(capo_ssm.types.ops_result_attribute.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> OpsResultAttributeList:
-    import capo_ssm.types.ops_result_attribute
-
-    out: OpsResultAttributeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_ssm.types.ops_result_attribute.deserialize_aws_json_1_1(item))
-    return out

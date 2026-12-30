@@ -39,25 +39,6 @@ def serialize_aws_json_1_0(value: PrivateDnsNameOptionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PrivateDnsNameOptionsRequest:
-    out: PrivateDnsNameOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HostnameType") is not None:
-        import capo_workspaces_instances.types.hostname_type_enum
-
-        out["hostname_type"] = (
-            capo_workspaces_instances.types.hostname_type_enum.deserialize_aws_json_1_0(
-                data["HostnameType"]
-            )
-        )
-    if data.get("EnableResourceNameDnsARecord") is not None:
-        out["enable_resource_name_dns_a_record"] = data["EnableResourceNameDnsARecord"]
-    if data.get("EnableResourceNameDnsAAAARecord") is not None:
-        out["enable_resource_name_dns_aaaa_record"] = data[
-            "EnableResourceNameDnsAAAARecord"
-        ]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PrivateDnsNameOptionsRequest) -> dict:
     out: dict = {}
@@ -74,24 +55,5 @@ def serialize_cbor(value: PrivateDnsNameOptionsRequest) -> dict:
     if "enable_resource_name_dns_aaaa_record" in value:
         out["EnableResourceNameDnsAAAARecord"] = value[
             "enable_resource_name_dns_aaaa_record"
-        ]
-    return out
-
-
-def deserialize_cbor(data: dict) -> PrivateDnsNameOptionsRequest:
-    out: PrivateDnsNameOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HostnameType") is not None:
-        import capo_workspaces_instances.types.hostname_type_enum
-
-        out["hostname_type"] = (
-            capo_workspaces_instances.types.hostname_type_enum.deserialize_cbor(
-                data["HostnameType"]
-            )
-        )
-    if data.get("EnableResourceNameDnsARecord") is not None:
-        out["enable_resource_name_dns_a_record"] = data["EnableResourceNameDnsARecord"]
-    if data.get("EnableResourceNameDnsAAAARecord") is not None:
-        out["enable_resource_name_dns_aaaa_record"] = data[
-            "EnableResourceNameDnsAAAARecord"
         ]
     return out

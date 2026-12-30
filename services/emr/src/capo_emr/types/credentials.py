@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_emr.errors import DeserializationError, SerializationError
+from capo_emr.errors import DeserializationError
 from capo_emr.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ Credentials: TypeAlias = CredentialsUsernamePasswordMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Credentials) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"Credentials: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "UsernamePassword" in value:
-        import capo_emr.types.username_password
-
-        return {
-            "UsernamePassword": capo_emr.types.username_password.serialize_aws_json_1_1(
-                value["UsernamePassword"]
-            )
-        }
-    else:
-        raise SerializationError("Credentials: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> Credentials:
     if data.get("UsernamePassword") is not None:
         import capo_emr.types.username_password

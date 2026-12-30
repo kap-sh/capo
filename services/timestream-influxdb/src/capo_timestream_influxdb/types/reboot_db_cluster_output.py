@@ -16,19 +16,6 @@ class RebootDbClusterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RebootDbClusterOutput) -> dict:
-    out: dict = {}
-    if "db_cluster_status" in value:
-        import capo_timestream_influxdb.types.cluster_status
-
-        out["dbClusterStatus"] = (
-            capo_timestream_influxdb.types.cluster_status.serialize_aws_json_1_0(
-                value["db_cluster_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RebootDbClusterOutput:
     out: RebootDbClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("dbClusterStatus") is not None:

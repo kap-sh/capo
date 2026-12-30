@@ -34,18 +34,3 @@ def serialize_aws_json_1_1(value: UpdateGlobalInferenceGatewayRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateGlobalInferenceGatewayRequest:
-    out: UpdateGlobalInferenceGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    if data.get("Routing") is not None:
-        import capo_sagemaker.types.global_inference_gateway_routing
-
-        out["routing"] = (
-            capo_sagemaker.types.global_inference_gateway_routing.deserialize_aws_json_1_1(
-                data["Routing"]
-            )
-        )
-    return out

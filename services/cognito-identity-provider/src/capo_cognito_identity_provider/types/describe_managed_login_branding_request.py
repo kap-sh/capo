@@ -31,18 +31,3 @@ def serialize_aws_json_1_1(value: DescribeManagedLoginBrandingRequest) -> dict:
     if "return_merged_resources" in value:
         out["ReturnMergedResources"] = value["return_merged_resources"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeManagedLoginBrandingRequest:
-    out: DescribeManagedLoginBrandingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("ManagedLoginBrandingId") is not None:
-        out["managed_login_branding_id"] = data["ManagedLoginBrandingId"]
-    else:
-        out["managed_login_branding_id"] = ""
-    if data.get("ReturnMergedResources") is not None:
-        out["return_merged_resources"] = data["ReturnMergedResources"]
-    return out

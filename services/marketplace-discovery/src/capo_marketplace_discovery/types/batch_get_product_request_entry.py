@@ -23,14 +23,3 @@ def serialize_json(value: BatchGetProductRequestEntry) -> dict:
         out["locale"] = value["locale"]
     out["productId"] = value["product_id"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetProductRequestEntry:
-    out: BatchGetProductRequestEntry = {}  # type: ignore[typeddict-item]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("productId") is not None:
-        out["product_id"] = data["productId"]
-    else:
-        out["product_id"] = ""
-    return out

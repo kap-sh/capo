@@ -20,16 +20,3 @@ class DeletePromptRequest(TypedDict, closed=True):
 def serialize_json(value: DeletePromptRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePromptRequest:
-    out: DeletePromptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("PromptId") is not None:
-        out["prompt_id"] = data["PromptId"]
-    else:
-        out["prompt_id"] = ""
-    return out

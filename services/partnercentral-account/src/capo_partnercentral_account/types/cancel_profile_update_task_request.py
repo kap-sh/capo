@@ -33,22 +33,3 @@ def serialize_aws_json_1_0(value: CancelProfileUpdateTaskRequest) -> dict:
         out["ClientToken"] = value["client_token"]
     out["TaskId"] = value["task_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CancelProfileUpdateTaskRequest:
-    out: CancelProfileUpdateTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("TaskId") is not None:
-        out["task_id"] = data["TaskId"]
-    else:
-        out["task_id"] = ""
-    return out

@@ -17,15 +17,6 @@ class FailedCampaignStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedCampaignStateResponse) -> dict:
-    out: dict = {}
-    if "campaign_id" in value:
-        out["campaignId"] = value["campaign_id"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedCampaignStateResponse:
     out: FailedCampaignStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("campaignId") is not None:

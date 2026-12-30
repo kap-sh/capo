@@ -17,22 +17,6 @@ class DataSegmentEnrichment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSegmentEnrichment) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.enrichment_status
-
-    out["status"] = capo_iotsitewise.types.enrichment_status.serialize_json(
-        value["status"]
-    )
-    if "last_enriched_at" in value:
-        import capo_iotsitewise.types.timestamp
-
-        out["lastEnrichedAt"] = capo_iotsitewise.types.timestamp.serialize_json(
-            value["last_enriched_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSegmentEnrichment:
     out: DataSegmentEnrichment = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

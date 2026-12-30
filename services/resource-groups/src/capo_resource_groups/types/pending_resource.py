@@ -14,13 +14,6 @@ class PendingResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingResource) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PendingResource:
     out: PendingResource = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

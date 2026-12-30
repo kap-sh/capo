@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_network_firewall.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_network_firewall.types.description
     import capo_network_firewall.types.encryption_configuration
@@ -66,43 +64,6 @@ def serialize_aws_json_1_0(value: UpdateTLSInspectionConfigurationRequest) -> di
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateTLSInspectionConfigurationRequest:
-    out: UpdateTLSInspectionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TLSInspectionConfigurationArn") is not None:
-        out["tls_inspection_configuration_arn"] = data["TLSInspectionConfigurationArn"]
-    if data.get("TLSInspectionConfigurationName") is not None:
-        out["tls_inspection_configuration_name"] = data[
-            "TLSInspectionConfigurationName"
-        ]
-    if data.get("TLSInspectionConfiguration") is not None:
-        import capo_network_firewall.types.tls_inspection_configuration
-
-        out["tls_inspection_configuration"] = (
-            capo_network_firewall.types.tls_inspection_configuration.deserialize_aws_json_1_0(
-                data["TLSInspectionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateTLSInspectionConfigurationRequest.tls_inspection_configuration required"
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_aws_json_1_0(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    else:
-        out["update_token"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateTLSInspectionConfigurationRequest) -> dict:
     out: dict = {}
@@ -130,41 +91,4 @@ def serialize_cbor(value: UpdateTLSInspectionConfigurationRequest) -> dict:
             )
         )
     out["UpdateToken"] = value["update_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateTLSInspectionConfigurationRequest:
-    out: UpdateTLSInspectionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TLSInspectionConfigurationArn") is not None:
-        out["tls_inspection_configuration_arn"] = data["TLSInspectionConfigurationArn"]
-    if data.get("TLSInspectionConfigurationName") is not None:
-        out["tls_inspection_configuration_name"] = data[
-            "TLSInspectionConfigurationName"
-        ]
-    if data.get("TLSInspectionConfiguration") is not None:
-        import capo_network_firewall.types.tls_inspection_configuration
-
-        out["tls_inspection_configuration"] = (
-            capo_network_firewall.types.tls_inspection_configuration.deserialize_cbor(
-                data["TLSInspectionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateTLSInspectionConfigurationRequest.tls_inspection_configuration required"
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_cbor(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    else:
-        out["update_token"] = ""
     return out

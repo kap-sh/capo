@@ -19,21 +19,6 @@ class DescribeMetadataModelChildrenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMetadataModelChildrenResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "metadata_model_children" in value:
-        import capo_database_migration_service.types.metadata_model_reference_list
-
-        out["MetadataModelChildren"] = (
-            capo_database_migration_service.types.metadata_model_reference_list.serialize_aws_json_1_1(
-                value["metadata_model_children"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeMetadataModelChildrenResponse:
     out: DescribeMetadataModelChildrenResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

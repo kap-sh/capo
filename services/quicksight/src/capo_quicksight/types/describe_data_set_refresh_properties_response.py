@@ -22,21 +22,6 @@ class DescribeDataSetRefreshPropertiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDataSetRefreshPropertiesResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "data_set_refresh_properties" in value:
-        import capo_quicksight.types.data_set_refresh_properties
-
-        out["DataSetRefreshProperties"] = (
-            capo_quicksight.types.data_set_refresh_properties.serialize_json(
-                value["data_set_refresh_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDataSetRefreshPropertiesResponse:
     out: DescribeDataSetRefreshPropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

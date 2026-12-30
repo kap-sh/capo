@@ -29,28 +29,6 @@ class ManagedNotificationEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedNotificationEventSummary) -> dict:
-    out: dict = {}
-    out["schemaVersion"] = value["schema_version"]
-    import capo_notifications.types.managed_source_event_metadata_summary
-
-    out["sourceEventMetadata"] = (
-        capo_notifications.types.managed_source_event_metadata_summary.serialize_json(
-            value["source_event_metadata"]
-        )
-    )
-    import capo_notifications.types.message_components_summary
-
-    out["messageComponents"] = (
-        capo_notifications.types.message_components_summary.serialize_json(
-            value["message_components"]
-        )
-    )
-    out["eventStatus"] = value["event_status"]
-    out["notificationType"] = value["notification_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedNotificationEventSummary:
     out: ManagedNotificationEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:

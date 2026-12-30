@@ -45,67 +45,6 @@ class ProactiveInsightSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProactiveInsightSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "severity" in value:
-        import capo_devops_guru.types.insight_severity
-
-        out["Severity"] = capo_devops_guru.types.insight_severity.serialize_json(
-            value["severity"]
-        )
-    if "status" in value:
-        import capo_devops_guru.types.insight_status
-
-        out["Status"] = capo_devops_guru.types.insight_status.serialize_json(
-            value["status"]
-        )
-    if "insight_time_range" in value:
-        import capo_devops_guru.types.insight_time_range
-
-        out["InsightTimeRange"] = (
-            capo_devops_guru.types.insight_time_range.serialize_json(
-                value["insight_time_range"]
-            )
-        )
-    if "prediction_time_range" in value:
-        import capo_devops_guru.types.prediction_time_range
-
-        out["PredictionTimeRange"] = (
-            capo_devops_guru.types.prediction_time_range.serialize_json(
-                value["prediction_time_range"]
-            )
-        )
-    if "resource_collection" in value:
-        import capo_devops_guru.types.resource_collection
-
-        out["ResourceCollection"] = (
-            capo_devops_guru.types.resource_collection.serialize_json(
-                value["resource_collection"]
-            )
-        )
-    if "service_collection" in value:
-        import capo_devops_guru.types.service_collection
-
-        out["ServiceCollection"] = (
-            capo_devops_guru.types.service_collection.serialize_json(
-                value["service_collection"]
-            )
-        )
-    if "associated_resource_arns" in value:
-        import capo_devops_guru.types.associated_resource_arns
-
-        out["AssociatedResourceArns"] = (
-            capo_devops_guru.types.associated_resource_arns.serialize_json(
-                value["associated_resource_arns"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProactiveInsightSummary:
     out: ProactiveInsightSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -33,41 +33,6 @@ class Preset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Preset) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "category" in value:
-        out["category"] = value["category"]
-    if "created_at" in value:
-        import capo_mediaconvert.types.__timestamp_unix
-
-        out["createdAt"] = capo_mediaconvert.types.__timestamp_unix.serialize_json(
-            value["created_at"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "last_updated" in value:
-        import capo_mediaconvert.types.__timestamp_unix
-
-        out["lastUpdated"] = capo_mediaconvert.types.__timestamp_unix.serialize_json(
-            value["last_updated"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "settings" in value:
-        import capo_mediaconvert.types.preset_settings
-
-        out["settings"] = capo_mediaconvert.types.preset_settings.serialize_json(
-            value["settings"]
-        )
-    if "type" in value:
-        import capo_mediaconvert.types.type
-
-        out["type"] = capo_mediaconvert.types.type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> Preset:
     out: Preset = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

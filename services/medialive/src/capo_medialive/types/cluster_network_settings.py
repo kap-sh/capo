@@ -19,21 +19,6 @@ class ClusterNetworkSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterNetworkSettings) -> dict:
-    out: dict = {}
-    if "default_route" in value:
-        out["defaultRoute"] = value["default_route"]
-    if "interface_mappings" in value:
-        import capo_medialive.types.__list_of_interface_mapping
-
-        out["interfaceMappings"] = (
-            capo_medialive.types.__list_of_interface_mapping.serialize_json(
-                value["interface_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterNetworkSettings:
     out: ClusterNetworkSettings = {}  # type: ignore[typeddict-item]
     if data.get("defaultRoute") is not None:

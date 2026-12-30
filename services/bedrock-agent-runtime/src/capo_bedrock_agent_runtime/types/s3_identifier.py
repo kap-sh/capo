@@ -28,12 +28,3 @@ def serialize_json(value: S3Identifier) -> dict:
     if "s3_object_key" in value:
         out["s3ObjectKey"] = value["s3_object_key"]
     return out
-
-
-def deserialize_json(data: dict) -> S3Identifier:
-    out: S3Identifier = {}  # type: ignore[typeddict-item]
-    if data.get("s3BucketName") is not None:
-        out["s3_bucket_name"] = data["s3BucketName"]
-    if data.get("s3ObjectKey") is not None:
-        out["s3_object_key"] = data["s3ObjectKey"]
-    return out

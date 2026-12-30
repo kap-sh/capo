@@ -32,35 +32,6 @@ class GetSystemTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSystemTableResponse) -> dict:
-    out: dict = {}
-    if "system_table_type" in value:
-        out["SystemTableType"] = value["system_table_type"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "table_arn" in value:
-        out["TableArn"] = value["table_arn"]
-    if "status_details" in value:
-        out["StatusDetails"] = value["status_details"]
-    if "encryption_configuration" in value:
-        import capo_glue.types.system_table_encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_glue.types.system_table_encryption_configuration.serialize_aws_json_1_1(
-                value["encryption_configuration"]
-            )
-        )
-    if "additional_configuration" in value:
-        import capo_glue.types.system_tables_configuration_map
-
-        out["AdditionalConfiguration"] = (
-            capo_glue.types.system_tables_configuration_map.serialize_aws_json_1_1(
-                value["additional_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSystemTableResponse:
     out: GetSystemTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("SystemTableType") is not None:

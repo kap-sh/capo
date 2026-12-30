@@ -32,18 +32,3 @@ def serialize_json(value: AutomatedDiscoveryAccountUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AutomatedDiscoveryAccountUpdate:
-    out: AutomatedDiscoveryAccountUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    if data.get("status") is not None:
-        import capo_macie2.types.automated_discovery_account_status
-
-        out["status"] = (
-            capo_macie2.types.automated_discovery_account_status.deserialize_json(
-                data["status"]
-            )
-        )
-    return out

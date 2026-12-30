@@ -17,20 +17,6 @@ class ListEarthObservationJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEarthObservationJobOutput) -> dict:
-    out: dict = {}
-    import capo_sagemaker_geospatial.types.earth_observation_job_list
-
-    out["EarthObservationJobSummaries"] = (
-        capo_sagemaker_geospatial.types.earth_observation_job_list.serialize_json(
-            value["earth_observation_job_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEarthObservationJobOutput:
     out: ListEarthObservationJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("EarthObservationJobSummaries") is not None:

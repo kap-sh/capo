@@ -40,38 +40,6 @@ class DescribePlaceIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePlaceIndexResponse) -> dict:
-    out: dict = {}
-    out["IndexName"] = value["index_name"]
-    out["IndexArn"] = value["index_arn"]
-    if "pricing_plan" in value:
-        out["PricingPlan"] = value["pricing_plan"]
-    out["Description"] = value["description"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    out["DataSource"] = value["data_source"]
-    import capo_location.types.data_source_configuration
-
-    out["DataSourceConfiguration"] = (
-        capo_location.types.data_source_configuration.serialize_json(
-            value["data_source_configuration"]
-        )
-    )
-    if "tags" in value:
-        import capo_location.types.tag_map
-
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePlaceIndexResponse:
     out: DescribePlaceIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:

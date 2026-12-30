@@ -19,21 +19,6 @@ class ListAssessmentReportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssessmentReportsResponse) -> dict:
-    out: dict = {}
-    if "assessment_reports" in value:
-        import capo_auditmanager.types.assessment_reports_metadata
-
-        out["assessmentReports"] = (
-            capo_auditmanager.types.assessment_reports_metadata.serialize_json(
-                value["assessment_reports"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAssessmentReportsResponse:
     out: ListAssessmentReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentReports") is not None:

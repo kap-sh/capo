@@ -32,30 +32,3 @@ def serialize_aws_json_1_1(value: DeleteApplicationSnapshotRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteApplicationSnapshotRequest:
-    out: DeleteApplicationSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("SnapshotName") is not None:
-        out["snapshot_name"] = data["SnapshotName"]
-    else:
-        out["snapshot_name"] = ""
-    if data.get("SnapshotCreationTimestamp") is not None:
-        import capo_kinesis_analytics_v2.types.timestamp
-
-        out["snapshot_creation_timestamp"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
-                data["SnapshotCreationTimestamp"]
-            )
-        )
-    else:
-        import datetime
-
-        out["snapshot_creation_timestamp"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

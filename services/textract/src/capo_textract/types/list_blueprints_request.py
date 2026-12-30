@@ -55,33 +55,6 @@ def serialize_aws_json_1_1(value: ListBlueprintsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListBlueprintsRequest:
-    out: ListBlueprintsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("BlueprintArn") is not None:
-        out["blueprint_arn"] = data["BlueprintArn"]
-    if data.get("ProjectFilter") is not None:
-        import capo_textract.types.project_filter
-
-        out["project_filter"] = (
-            capo_textract.types.project_filter.deserialize_aws_json_1_1(
-                data["ProjectFilter"]
-            )
-        )
-    if data.get("ResourceOwner") is not None:
-        import capo_textract.types.resource_owner
-
-        out["resource_owner"] = (
-            capo_textract.types.resource_owner.deserialize_aws_json_1_1(
-                data["ResourceOwner"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListBlueprintsRequest) -> dict:
     out: dict = {}
@@ -102,28 +75,5 @@ def serialize_cbor(value: ListBlueprintsRequest) -> dict:
 
         out["ResourceOwner"] = capo_textract.types.resource_owner.serialize_cbor(
             value["resource_owner"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListBlueprintsRequest:
-    out: ListBlueprintsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("BlueprintArn") is not None:
-        out["blueprint_arn"] = data["BlueprintArn"]
-    if data.get("ProjectFilter") is not None:
-        import capo_textract.types.project_filter
-
-        out["project_filter"] = capo_textract.types.project_filter.deserialize_cbor(
-            data["ProjectFilter"]
-        )
-    if data.get("ResourceOwner") is not None:
-        import capo_textract.types.resource_owner
-
-        out["resource_owner"] = capo_textract.types.resource_owner.deserialize_cbor(
-            data["ResourceOwner"]
         )
     return out

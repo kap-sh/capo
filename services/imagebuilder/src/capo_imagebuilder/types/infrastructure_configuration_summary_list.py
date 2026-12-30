@@ -11,19 +11,6 @@ InfrastructureConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfrastructureConfigurationSummaryList) -> list:
-    import capo_imagebuilder.types.infrastructure_configuration_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_imagebuilder.types.infrastructure_configuration_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> InfrastructureConfigurationSummaryList:
     import capo_imagebuilder.types.infrastructure_configuration_summary
 

@@ -22,16 +22,3 @@ class ListMultiplexProgramsRequest(TypedDict, closed=True):
 def serialize_json(value: ListMultiplexProgramsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMultiplexProgramsRequest:
-    out: ListMultiplexProgramsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("MultiplexId") is not None:
-        out["multiplex_id"] = data["MultiplexId"]
-    else:
-        out["multiplex_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

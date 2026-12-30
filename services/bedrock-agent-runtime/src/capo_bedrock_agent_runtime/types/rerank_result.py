@@ -20,29 +20,6 @@ class RerankResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankResult) -> dict:
-    out: dict = {}
-    out["index"] = value["index"]
-    out["relevanceScore"] = (
-        "NaN"
-        if value["relevance_score"] != value["relevance_score"]
-        else "Infinity"
-        if value["relevance_score"] == float("inf")
-        else "-Infinity"
-        if value["relevance_score"] == float("-inf")
-        else value["relevance_score"]
-    )
-    if "document" in value:
-        import capo_bedrock_agent_runtime.types.rerank_document
-
-        out["document"] = (
-            capo_bedrock_agent_runtime.types.rerank_document.serialize_json(
-                value["document"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RerankResult:
     out: RerankResult = {}  # type: ignore[typeddict-item]
     if data.get("index") is not None:

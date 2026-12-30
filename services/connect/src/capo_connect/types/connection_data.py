@@ -17,19 +17,6 @@ class ConnectionData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionData) -> dict:
-    out: dict = {}
-    if "attendee" in value:
-        import capo_connect.types.attendee
-
-        out["Attendee"] = capo_connect.types.attendee.serialize_json(value["attendee"])
-    if "meeting" in value:
-        import capo_connect.types.meeting
-
-        out["Meeting"] = capo_connect.types.meeting.serialize_json(value["meeting"])
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectionData:
     out: ConnectionData = {}  # type: ignore[typeddict-item]
     if data.get("Attendee") is not None:

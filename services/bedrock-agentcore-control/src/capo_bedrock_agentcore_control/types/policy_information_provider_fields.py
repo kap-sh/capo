@@ -13,19 +13,6 @@ PolicyInformationProviderFields: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: PolicyInformationProviderFields) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type
-
-        out[key] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type.serialize_json(
-                value
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyInformationProviderFields:
     out: PolicyInformationProviderFields = {}
     for key, value in data.items():

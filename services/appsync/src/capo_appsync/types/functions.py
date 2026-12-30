@@ -11,15 +11,6 @@ Functions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Functions) -> list:
-    import capo_appsync.types.function_configuration
-
-    out: list = []
-    for item in value:
-        out.append(capo_appsync.types.function_configuration.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Functions:
     import capo_appsync.types.function_configuration
 

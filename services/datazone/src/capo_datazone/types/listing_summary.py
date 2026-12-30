@@ -22,23 +22,6 @@ class ListingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingSummary) -> dict:
-    out: dict = {}
-    if "listing_id" in value:
-        out["listingId"] = value["listing_id"]
-    if "listing_revision" in value:
-        out["listingRevision"] = value["listing_revision"]
-    if "glossary_terms" in value:
-        import capo_datazone.types.detailed_glossary_terms
-
-        out["glossaryTerms"] = (
-            capo_datazone.types.detailed_glossary_terms.serialize_json(
-                value["glossary_terms"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListingSummary:
     out: ListingSummary = {}  # type: ignore[typeddict-item]
     if data.get("listingId") is not None:

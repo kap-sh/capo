@@ -15,9 +15,5 @@ InstalledComponentLifecycleState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstalledComponentLifecycleState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InstalledComponentLifecycleState:
     return cast(InstalledComponentLifecycleState, data)

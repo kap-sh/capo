@@ -30,27 +30,3 @@ def serialize_json(value: DataIntegrationEventDatasetTargetConfiguration) -> dic
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> DataIntegrationEventDatasetTargetConfiguration:
-    out: DataIntegrationEventDatasetTargetConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("datasetIdentifier") is not None:
-        out["dataset_identifier"] = data["datasetIdentifier"]
-    else:
-        out["dataset_identifier"] = ""
-    if data.get("operationType") is not None:
-        import capo_supplychain.types.data_integration_event_dataset_operation_type
-
-        out["operation_type"] = (
-            capo_supplychain.types.data_integration_event_dataset_operation_type.deserialize_json(
-                data["operationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["operation_type"] = typing.cast(
-            "capo_supplychain.types.data_integration_event_dataset_operation_type.DataIntegrationEventDatasetOperationType",
-            "",
-        )
-    return out

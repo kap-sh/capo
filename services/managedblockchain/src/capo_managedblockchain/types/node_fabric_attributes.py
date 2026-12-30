@@ -16,15 +16,6 @@ class NodeFabricAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeFabricAttributes) -> dict:
-    out: dict = {}
-    if "peer_endpoint" in value:
-        out["PeerEndpoint"] = value["peer_endpoint"]
-    if "peer_event_endpoint" in value:
-        out["PeerEventEndpoint"] = value["peer_event_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> NodeFabricAttributes:
     out: NodeFabricAttributes = {}  # type: ignore[typeddict-item]
     if data.get("PeerEndpoint") is not None:

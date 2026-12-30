@@ -21,20 +21,6 @@ class GetImageFindingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetImageFindingsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "image_findings" in value:
-        import capo_ec2.types.get_image_findings_entry_set
-
-        capo_ec2.types.get_image_findings_entry_set.serialize_ec2_query(
-            value["image_findings"], pairs, f"{key_prefix}ImageFindingSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetImageFindingsResult:
     out: GetImageFindingsResult = {}  # type: ignore[typeddict-item]
     child_image_findings = el.find("imageFindingSet")

@@ -38,28 +38,3 @@ def serialize_json(value: UpdateTableStorageOptimizerRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTableStorageOptimizerRequest:
-    out: UpdateTableStorageOptimizerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("StorageOptimizerConfig") is not None:
-        import capo_lakeformation.types.storage_optimizer_config_map
-
-        out["storage_optimizer_config"] = (
-            capo_lakeformation.types.storage_optimizer_config_map.deserialize_json(
-                data["StorageOptimizerConfig"]
-            )
-        )
-    else:
-        out["storage_optimizer_config"] = {}
-    return out

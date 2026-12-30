@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.annotation_table_configuration
@@ -48,39 +47,3 @@ def serialize_xml(value: MetadataConfiguration, parent: Element, tag: str) -> No
         capo_s3.types.annotation_table_configuration.serialize_xml(
             value["annotation_table_configuration"], el, "AnnotationTableConfiguration"
         )
-
-
-def deserialize_xml(el: Element) -> MetadataConfiguration:
-    out: MetadataConfiguration = {}  # type: ignore[typeddict-item]
-    child_journal_table_configuration = el.find("JournalTableConfiguration")
-    if child_journal_table_configuration is not None:
-        import capo_s3.types.journal_table_configuration
-
-        out["journal_table_configuration"] = (
-            capo_s3.types.journal_table_configuration.deserialize_xml(
-                child_journal_table_configuration
-            )
-        )
-    else:
-        raise DeserializationError(
-            "MetadataConfiguration.journal_table_configuration required"
-        )
-    child_inventory_table_configuration = el.find("InventoryTableConfiguration")
-    if child_inventory_table_configuration is not None:
-        import capo_s3.types.inventory_table_configuration
-
-        out["inventory_table_configuration"] = (
-            capo_s3.types.inventory_table_configuration.deserialize_xml(
-                child_inventory_table_configuration
-            )
-        )
-    child_annotation_table_configuration = el.find("AnnotationTableConfiguration")
-    if child_annotation_table_configuration is not None:
-        import capo_s3.types.annotation_table_configuration
-
-        out["annotation_table_configuration"] = (
-            capo_s3.types.annotation_table_configuration.deserialize_xml(
-                child_annotation_table_configuration
-            )
-        )
-    return out

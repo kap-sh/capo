@@ -22,17 +22,6 @@ class CreateProvisioningTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProvisioningTemplateResponse) -> dict:
-    out: dict = {}
-    if "template_arn" in value:
-        out["templateArn"] = value["template_arn"]
-    if "template_name" in value:
-        out["templateName"] = value["template_name"]
-    if "default_version_id" in value:
-        out["defaultVersionId"] = value["default_version_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProvisioningTemplateResponse:
     out: CreateProvisioningTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateArn") is not None:

@@ -16,16 +16,6 @@ class ListQAppsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQAppsOutput) -> dict:
-    out: dict = {}
-    import capo_qapps.types.user_apps_list
-
-    out["apps"] = capo_qapps.types.user_apps_list.serialize_json(value["apps"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQAppsOutput:
     out: ListQAppsOutput = {}  # type: ignore[typeddict-item]
     if data.get("apps") is not None:

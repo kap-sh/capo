@@ -22,19 +22,6 @@ def serialize_json(value: RouteAvoidanceAreaGeometryList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RouteAvoidanceAreaGeometryList:
-    import capo_geo_routes.types.route_avoidance_area_geometry
-
-    out: RouteAvoidanceAreaGeometryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.route_avoidance_area_geometry.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: RouteAvoidanceAreaGeometryList) -> list[Any]:
     import capo_geo_routes.types.route_avoidance_area_geometry
 

@@ -16,12 +16,6 @@ class WorkloadIdentityDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadIdentityDetails) -> dict:
-    out: dict = {}
-    out["workloadIdentityArn"] = value["workload_identity_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkloadIdentityDetails:
     out: WorkloadIdentityDetails = {}  # type: ignore[typeddict-item]
     if data.get("workloadIdentityArn") is not None:

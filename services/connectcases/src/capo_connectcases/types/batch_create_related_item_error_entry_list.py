@@ -11,19 +11,6 @@ BatchCreateRelatedItemErrorEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateRelatedItemErrorEntryList) -> list:
-    import capo_connectcases.types.batch_create_related_item_error_entry
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connectcases.types.batch_create_related_item_error_entry.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchCreateRelatedItemErrorEntryList:
     import capo_connectcases.types.batch_create_related_item_error_entry
 

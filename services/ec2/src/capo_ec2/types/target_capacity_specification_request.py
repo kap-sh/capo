@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.default_target_capacity_type
     import capo_ec2.types.integer
@@ -65,37 +63,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}TargetCapacityUnitType",
         )
-
-
-def deserialize_ec2_query(el: Element) -> TargetCapacitySpecificationRequest:
-    out: TargetCapacitySpecificationRequest = {}  # type: ignore[typeddict-item]
-    child_total_target_capacity = el.find("TotalTargetCapacity")
-    if child_total_target_capacity is not None:
-        out["total_target_capacity"] = int(child_total_target_capacity.text or "")
-    child_on_demand_target_capacity = el.find("OnDemandTargetCapacity")
-    if child_on_demand_target_capacity is not None:
-        out["on_demand_target_capacity"] = int(
-            child_on_demand_target_capacity.text or ""
-        )
-    child_spot_target_capacity = el.find("SpotTargetCapacity")
-    if child_spot_target_capacity is not None:
-        out["spot_target_capacity"] = int(child_spot_target_capacity.text or "")
-    child_default_target_capacity_type = el.find("DefaultTargetCapacityType")
-    if child_default_target_capacity_type is not None:
-        import capo_ec2.types.default_target_capacity_type
-
-        out["default_target_capacity_type"] = (
-            capo_ec2.types.default_target_capacity_type.deserialize_ec2_query(
-                child_default_target_capacity_type
-            )
-        )
-    child_target_capacity_unit_type = el.find("TargetCapacityUnitType")
-    if child_target_capacity_unit_type is not None:
-        import capo_ec2.types.target_capacity_unit_type
-
-        out["target_capacity_unit_type"] = (
-            capo_ec2.types.target_capacity_unit_type.deserialize_ec2_query(
-                child_target_capacity_unit_type
-            )
-        )
-    return out

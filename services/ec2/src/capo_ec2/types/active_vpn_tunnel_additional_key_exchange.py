@@ -18,25 +18,6 @@ class ActiveVpnTunnelAdditionalKeyExchange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ActiveVpnTunnelAdditionalKeyExchange,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "additional_key_exchange_round" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AdditionalKeyExchangeRound",
-                str(value["additional_key_exchange_round"]),
-            )
-        )
-    if "key_exchange_method" in value:
-        pairs.append(
-            (f"{key_prefix}KeyExchangeMethod", str(value["key_exchange_method"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ActiveVpnTunnelAdditionalKeyExchange:
     out: ActiveVpnTunnelAdditionalKeyExchange = {}  # type: ignore[typeddict-item]
     child_additional_key_exchange_round = el.find("additionalKeyExchangeRound")

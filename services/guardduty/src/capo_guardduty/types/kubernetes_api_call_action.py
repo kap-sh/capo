@@ -38,41 +38,6 @@ class KubernetesApiCallAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesApiCallAction) -> dict:
-    out: dict = {}
-    if "request_uri" in value:
-        out["requestUri"] = value["request_uri"]
-    if "verb" in value:
-        out["verb"] = value["verb"]
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "subresource" in value:
-        out["subresource"] = value["subresource"]
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    if "source_ips" in value:
-        import capo_guardduty.types.source_ips
-
-        out["sourceIPs"] = capo_guardduty.types.source_ips.serialize_json(
-            value["source_ips"]
-        )
-    if "user_agent" in value:
-        out["userAgent"] = value["user_agent"]
-    if "remote_ip_details" in value:
-        import capo_guardduty.types.remote_ip_details
-
-        out["remoteIpDetails"] = capo_guardduty.types.remote_ip_details.serialize_json(
-            value["remote_ip_details"]
-        )
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "parameters" in value:
-        out["parameters"] = value["parameters"]
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesApiCallAction:
     out: KubernetesApiCallAction = {}  # type: ignore[typeddict-item]
     if data.get("requestUri") is not None:

@@ -55,34 +55,3 @@ def serialize_json(value: BatchCreateIndex) -> dict:
     if "batch_reference_name" in value:
         out["BatchReferenceName"] = value["batch_reference_name"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchCreateIndex:
-    out: BatchCreateIndex = {}  # type: ignore[typeddict-item]
-    if data.get("OrderedIndexedAttributeList") is not None:
-        import capo_clouddirectory.types.attribute_key_list
-
-        out["ordered_indexed_attribute_list"] = (
-            capo_clouddirectory.types.attribute_key_list.deserialize_json(
-                data["OrderedIndexedAttributeList"]
-            )
-        )
-    else:
-        out["ordered_indexed_attribute_list"] = []
-    if data.get("IsUnique") is not None:
-        out["is_unique"] = data["IsUnique"]
-    else:
-        out["is_unique"] = False
-    if data.get("ParentReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["parent_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["ParentReference"]
-            )
-        )
-    if data.get("LinkName") is not None:
-        out["link_name"] = data["LinkName"]
-    if data.get("BatchReferenceName") is not None:
-        out["batch_reference_name"] = data["BatchReferenceName"]
-    return out

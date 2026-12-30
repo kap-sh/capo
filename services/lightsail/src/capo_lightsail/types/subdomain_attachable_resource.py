@@ -20,21 +20,6 @@ class SubdomainAttachableResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubdomainAttachableResource) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "attached_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["attachedAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["attached_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubdomainAttachableResource:
     out: SubdomainAttachableResource = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

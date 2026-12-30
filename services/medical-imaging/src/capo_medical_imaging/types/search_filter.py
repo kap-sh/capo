@@ -36,33 +36,6 @@ def serialize_json(value: SearchFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchFilter:
-    out: SearchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("values") is not None:
-        import capo_medical_imaging.types.search_by_attribute_values
-
-        out["values"] = (
-            capo_medical_imaging.types.search_by_attribute_values.deserialize_json(
-                data["values"]
-            )
-        )
-    else:
-        out["values"] = []
-    if data.get("operator") is not None:
-        import capo_medical_imaging.types.operator
-
-        out["operator"] = capo_medical_imaging.types.operator.deserialize_json(
-            data["operator"]
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_medical_imaging.types.operator.Operator", ""
-        )
-    return out
-
-
 def redact_sensitive(value: SearchFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:

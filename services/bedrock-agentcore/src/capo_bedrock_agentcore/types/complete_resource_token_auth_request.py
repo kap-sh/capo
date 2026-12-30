@@ -28,25 +28,6 @@ def serialize_json(value: CompleteResourceTokenAuthRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CompleteResourceTokenAuthRequest:
-    out: CompleteResourceTokenAuthRequest = {}  # type: ignore[typeddict-item]
-    if data.get("userIdentifier") is not None:
-        import capo_bedrock_agentcore.types.user_identifier
-
-        out["user_identifier"] = (
-            capo_bedrock_agentcore.types.user_identifier.deserialize_json(
-                data["userIdentifier"]
-            )
-        )
-    else:
-        out["user_identifier"] = {"$unknown": {"name": ""}}
-    if data.get("sessionUri") is not None:
-        out["session_uri"] = data["sessionUri"]
-    else:
-        out["session_uri"] = ""
-    return out
-
-
 def redact_sensitive(value: CompleteResourceTokenAuthRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_identifier" in value:

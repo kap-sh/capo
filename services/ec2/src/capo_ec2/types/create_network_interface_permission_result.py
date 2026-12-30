@@ -18,20 +18,6 @@ class CreateNetworkInterfacePermissionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateNetworkInterfacePermissionResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "interface_permission" in value:
-        import capo_ec2.types.network_interface_permission
-
-        capo_ec2.types.network_interface_permission.serialize_ec2_query(
-            value["interface_permission"], pairs, f"{key_prefix}InterfacePermission"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateNetworkInterfacePermissionResult:
     out: CreateNetworkInterfacePermissionResult = {}  # type: ignore[typeddict-item]
     child_interface_permission = el.find("interfacePermission")

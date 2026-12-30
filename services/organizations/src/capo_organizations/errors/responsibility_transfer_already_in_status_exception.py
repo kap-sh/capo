@@ -16,15 +16,6 @@ class ResponsibilityTransferAlreadyInStatusException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ResponsibilityTransferAlreadyInStatusException_,
-) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ResponsibilityTransferAlreadyInStatusException_:

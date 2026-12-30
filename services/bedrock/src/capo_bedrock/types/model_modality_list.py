@@ -9,15 +9,6 @@ ModelModalityList: TypeAlias = list["capo_bedrock.types.model_modality.ModelModa
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelModalityList) -> list:
-    import capo_bedrock.types.model_modality
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock.types.model_modality.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ModelModalityList:
     import capo_bedrock.types.model_modality
 

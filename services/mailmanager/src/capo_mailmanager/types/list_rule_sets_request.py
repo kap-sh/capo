@@ -35,21 +35,6 @@ def serialize_aws_json_1_0(value: ListRuleSetsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListRuleSetsRequest:
-    out: ListRuleSetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filter") is not None:
-        import capo_mailmanager.types.rule_set_filter
-
-        out["filter"] = capo_mailmanager.types.rule_set_filter.deserialize_aws_json_1_0(
-            data["Filter"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListRuleSetsRequest) -> dict:
     out: dict = {}
@@ -63,19 +48,4 @@ def serialize_cbor(value: ListRuleSetsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListRuleSetsRequest:
-    out: ListRuleSetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filter") is not None:
-        import capo_mailmanager.types.rule_set_filter
-
-        out["filter"] = capo_mailmanager.types.rule_set_filter.deserialize_cbor(
-            data["Filter"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
     return out

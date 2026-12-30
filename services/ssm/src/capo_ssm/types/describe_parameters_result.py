@@ -19,21 +19,6 @@ class DescribeParametersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeParametersResult) -> dict:
-    out: dict = {}
-    if "parameters" in value:
-        import capo_ssm.types.parameter_metadata_list
-
-        out["Parameters"] = (
-            capo_ssm.types.parameter_metadata_list.serialize_aws_json_1_1(
-                value["parameters"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeParametersResult:
     out: DescribeParametersResult = {}  # type: ignore[typeddict-item]
     if data.get("Parameters") is not None:

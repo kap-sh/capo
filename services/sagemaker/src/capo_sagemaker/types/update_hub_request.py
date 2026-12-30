@@ -44,22 +44,3 @@ def serialize_aws_json_1_1(value: UpdateHubRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateHubRequest:
-    out: UpdateHubRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HubName") is not None:
-        out["hub_name"] = data["HubName"]
-    if data.get("HubDescription") is not None:
-        out["hub_description"] = data["HubDescription"]
-    if data.get("HubDisplayName") is not None:
-        out["hub_display_name"] = data["HubDisplayName"]
-    if data.get("HubSearchKeywords") is not None:
-        import capo_sagemaker.types.hub_search_keyword_list
-
-        out["hub_search_keywords"] = (
-            capo_sagemaker.types.hub_search_keyword_list.deserialize_aws_json_1_1(
-                data["HubSearchKeywords"]
-            )
-        )
-    return out

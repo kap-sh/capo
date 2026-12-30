@@ -11,19 +11,6 @@ CloudWatchDashboards: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchDashboards) -> list:
-    import capo_service_catalog.types.cloud_watch_dashboard
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_service_catalog.types.cloud_watch_dashboard.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CloudWatchDashboards:
     import capo_service_catalog.types.cloud_watch_dashboard
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> CloudWatchDashboards:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CloudWatchDashboards) -> list:
-    import capo_service_catalog.types.cloud_watch_dashboard
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_service_catalog.types.cloud_watch_dashboard.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> CloudWatchDashboards:
     import capo_service_catalog.types.cloud_watch_dashboard
 

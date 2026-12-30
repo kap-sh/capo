@@ -22,21 +22,6 @@ class GetOpsMetadataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOpsMetadataResult) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "metadata" in value:
-        import capo_ssm.types.metadata_map
-
-        out["Metadata"] = capo_ssm.types.metadata_map.serialize_aws_json_1_1(
-            value["metadata"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetOpsMetadataResult:
     out: GetOpsMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

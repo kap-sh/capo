@@ -31,44 +31,6 @@ class PublisherSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublisherSummary) -> dict:
-    out: dict = {}
-    import capo_agent_registry_control.types.identifier
-
-    out["value"] = capo_agent_registry_control.types.identifier.serialize_json(
-        value["value"]
-    )
-    import capo_agent_registry_control.types.identifier_type
-
-    out["identifierType"] = (
-        capo_agent_registry_control.types.identifier_type.serialize_json(
-            value.get("identifier_type", "DOMAIN")
-        )
-    )
-    import capo_agent_registry_control.types.verification_status
-
-    out["status"] = (
-        capo_agent_registry_control.types.verification_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_agent_registry_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_agent_registry_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    out["publisherArn"] = value["publisher_arn"]
-    if "association_count" in value:
-        out["associationCount"] = value["association_count"]
-    if "pending_association_approval_count" in value:
-        out["pendingAssociationApprovalCount"] = value[
-            "pending_association_approval_count"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> PublisherSummary:
     out: PublisherSummary = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

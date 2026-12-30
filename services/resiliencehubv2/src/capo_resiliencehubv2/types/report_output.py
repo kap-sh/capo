@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_resiliencehubv2.errors import DeserializationError, SerializationError
+from capo_resiliencehubv2.errors import DeserializationError
 from capo_resiliencehubv2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ ReportOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ReportOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "s3ReportOutput" in value:
-        import capo_resiliencehubv2.types.s3_report_output
-
-        return {
-            "s3ReportOutput": capo_resiliencehubv2.types.s3_report_output.serialize_json(
-                value["s3ReportOutput"]
-            )
-        }
-    elif "failedReportOutput" in value:
-        import capo_resiliencehubv2.types.failed_report_output
-
-        return {
-            "failedReportOutput": capo_resiliencehubv2.types.failed_report_output.serialize_json(
-                value["failedReportOutput"]
-            )
-        }
-    else:
-        raise SerializationError("ReportOutput: no variant present")
-
-
 def deserialize_json(data: dict) -> ReportOutput:
     if data.get("s3ReportOutput") is not None:
         import capo_resiliencehubv2.types.s3_report_output

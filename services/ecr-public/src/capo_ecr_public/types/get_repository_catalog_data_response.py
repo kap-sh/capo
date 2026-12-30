@@ -16,19 +16,6 @@ class GetRepositoryCatalogDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRepositoryCatalogDataResponse) -> dict:
-    out: dict = {}
-    if "catalog_data" in value:
-        import capo_ecr_public.types.repository_catalog_data
-
-        out["catalogData"] = (
-            capo_ecr_public.types.repository_catalog_data.serialize_aws_json_1_1(
-                value["catalog_data"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRepositoryCatalogDataResponse:
     out: GetRepositoryCatalogDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("catalogData") is not None:

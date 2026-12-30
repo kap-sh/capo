@@ -37,56 +37,6 @@ class TaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskSummary) -> dict:
-    out: dict = {}
-    out["taskId"] = value["task_id"]
-    if "pentest_id" in value:
-        out["pentestId"] = value["pentest_id"]
-    if "pentest_job_id" in value:
-        out["pentestJobId"] = value["pentest_job_id"]
-    if "agent_space_id" in value:
-        out["agentSpaceId"] = value["agent_space_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "risk_type" in value:
-        import capo_securityagent.types.risk_type
-
-        out["riskType"] = capo_securityagent.types.risk_type.serialize_json(
-            value["risk_type"]
-        )
-    if "execution_status" in value:
-        import capo_securityagent.types.task_execution_status
-
-        out["executionStatus"] = (
-            capo_securityagent.types.task_execution_status.serialize_json(
-                value["execution_status"]
-            )
-        )
-    if "task_hours" in value:
-        out["taskHours"] = (
-            "NaN"
-            if value["task_hours"] != value["task_hours"]
-            else "Infinity"
-            if value["task_hours"] == float("inf")
-            else "-Infinity"
-            if value["task_hours"] == float("-inf")
-            else value["task_hours"]
-        )
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TaskSummary:
     out: TaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

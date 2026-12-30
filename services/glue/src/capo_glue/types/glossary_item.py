@@ -26,29 +26,6 @@ class GlossaryItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlossaryItem) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_glue.types.created_at
-
-        out["CreatedAt"] = capo_glue.types.created_at.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_glue.types.updated_at
-
-        out["UpdatedAt"] = capo_glue.types.updated_at.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GlossaryItem:
     out: GlossaryItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

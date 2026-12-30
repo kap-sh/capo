@@ -17,12 +17,3 @@ class DescribeAssetRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeAssetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAssetRequest:
-    out: DescribeAssetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

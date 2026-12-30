@@ -26,29 +26,6 @@ class ContainerFleetLocationAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerFleetLocationAttributes) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "status" in value:
-        import capo_gamelift.types.container_fleet_location_status
-
-        out["Status"] = (
-            capo_gamelift.types.container_fleet_location_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "player_gateway_status" in value:
-        import capo_gamelift.types.player_gateway_status
-
-        out["PlayerGatewayStatus"] = (
-            capo_gamelift.types.player_gateway_status.serialize_aws_json_1_1(
-                value["player_gateway_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContainerFleetLocationAttributes:
     out: ContainerFleetLocationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
@@ -73,29 +50,6 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleetLocationAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerFleetLocationAttributes) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "status" in value:
-        import capo_gamelift.types.container_fleet_location_status
-
-        out["Status"] = (
-            capo_gamelift.types.container_fleet_location_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "player_gateway_status" in value:
-        import capo_gamelift.types.player_gateway_status
-
-        out["PlayerGatewayStatus"] = (
-            capo_gamelift.types.player_gateway_status.serialize_cbor(
-                value["player_gateway_status"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ContainerFleetLocationAttributes:
     out: ContainerFleetLocationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:

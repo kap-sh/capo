@@ -16,19 +16,6 @@ class VersionDifferences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionDifferences) -> dict:
-    out: dict = {}
-    if "pillar_differences" in value:
-        import capo_wellarchitected.types.pillar_differences
-
-        out["PillarDifferences"] = (
-            capo_wellarchitected.types.pillar_differences.serialize_json(
-                value["pillar_differences"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VersionDifferences:
     out: VersionDifferences = {}  # type: ignore[typeddict-item]
     if data.get("PillarDifferences") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_groundstation.errors import DeserializationError, SerializationError
+from capo_groundstation.errors import SerializationError
 from capo_groundstation.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -49,29 +49,3 @@ def serialize_json(value: AzElSegmentsData) -> dict:
         }
     else:
         raise SerializationError("AzElSegmentsData: no variant present")
-
-
-def deserialize_json(data: dict) -> AzElSegmentsData:
-    if data.get("s3Object") is not None:
-        import capo_groundstation.types.s3_object
-
-        return {
-            "s3Object": capo_groundstation.types.s3_object.deserialize_json(
-                data["s3Object"]
-            )
-        }
-    elif data.get("azElData") is not None:
-        import capo_groundstation.types.az_el_segments
-
-        return {
-            "azElData": capo_groundstation.types.az_el_segments.deserialize_json(
-                data["azElData"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("AzElSegmentsData: no recognized variant key")

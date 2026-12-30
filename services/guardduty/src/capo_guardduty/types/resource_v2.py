@@ -35,37 +35,6 @@ class ResourceV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceV2) -> dict:
-    out: dict = {}
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "resource_type" in value:
-        import capo_guardduty.types.finding_resource_type
-
-        out["resourceType"] = capo_guardduty.types.finding_resource_type.serialize_json(
-            value["resource_type"]
-        )
-    if "region" in value:
-        out["region"] = value["region"]
-    if "service" in value:
-        out["service"] = value["service"]
-    if "cloud_partition" in value:
-        out["cloudPartition"] = value["cloud_partition"]
-    if "tags" in value:
-        import capo_guardduty.types.tags
-
-        out["tags"] = capo_guardduty.types.tags.serialize_json(value["tags"])
-    if "data" in value:
-        import capo_guardduty.types.resource_data
-
-        out["data"] = capo_guardduty.types.resource_data.serialize_json(value["data"])
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceV2:
     out: ResourceV2 = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:

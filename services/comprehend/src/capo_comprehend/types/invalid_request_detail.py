@@ -16,19 +16,6 @@ class InvalidRequestDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidRequestDetail) -> dict:
-    out: dict = {}
-    if "reason" in value:
-        import capo_comprehend.types.invalid_request_detail_reason
-
-        out["Reason"] = (
-            capo_comprehend.types.invalid_request_detail_reason.serialize_aws_json_1_1(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidRequestDetail:
     out: InvalidRequestDetail = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidRequestDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidRequestDetail) -> dict:
-    out: dict = {}
-    if "reason" in value:
-        import capo_comprehend.types.invalid_request_detail_reason
-
-        out["Reason"] = (
-            capo_comprehend.types.invalid_request_detail_reason.serialize_cbor(
-                value["reason"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidRequestDetail:
     out: InvalidRequestDetail = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:

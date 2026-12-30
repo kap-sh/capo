@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: DeleteBandwidthRateLimitInput) -> dict:
     out["GatewayARN"] = value["gateway_arn"]
     out["BandwidthType"] = value["bandwidth_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteBandwidthRateLimitInput:
-    out: DeleteBandwidthRateLimitInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("BandwidthType") is not None:
-        out["bandwidth_type"] = data["BandwidthType"]
-    else:
-        out["bandwidth_type"] = ""
-    return out

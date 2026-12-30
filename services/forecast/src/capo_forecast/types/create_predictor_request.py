@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_forecast.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_forecast.types.arn
     import capo_forecast.types.auto_ml_override_strategy
@@ -151,107 +149,6 @@ def serialize_aws_json_1_1(value: CreatePredictorRequest) -> dict:
         out["OptimizationMetric"] = (
             capo_forecast.types.optimization_metric.serialize_aws_json_1_1(
                 value["optimization_metric"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePredictorRequest:
-    out: CreatePredictorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PredictorName") is not None:
-        out["predictor_name"] = data["PredictorName"]
-    else:
-        out["predictor_name"] = ""
-    if data.get("AlgorithmArn") is not None:
-        out["algorithm_arn"] = data["AlgorithmArn"]
-    if data.get("ForecastHorizon") is not None:
-        out["forecast_horizon"] = data["ForecastHorizon"]
-    else:
-        out["forecast_horizon"] = 0
-    if data.get("ForecastTypes") is not None:
-        import capo_forecast.types.forecast_types
-
-        out["forecast_types"] = (
-            capo_forecast.types.forecast_types.deserialize_aws_json_1_1(
-                data["ForecastTypes"]
-            )
-        )
-    if data.get("PerformAutoML") is not None:
-        out["perform_auto_ml"] = data["PerformAutoML"]
-    if data.get("AutoMLOverrideStrategy") is not None:
-        import capo_forecast.types.auto_ml_override_strategy
-
-        out["auto_ml_override_strategy"] = (
-            capo_forecast.types.auto_ml_override_strategy.deserialize_aws_json_1_1(
-                data["AutoMLOverrideStrategy"]
-            )
-        )
-    if data.get("PerformHPO") is not None:
-        out["perform_hpo"] = data["PerformHPO"]
-    if data.get("TrainingParameters") is not None:
-        import capo_forecast.types.training_parameters
-
-        out["training_parameters"] = (
-            capo_forecast.types.training_parameters.deserialize_aws_json_1_1(
-                data["TrainingParameters"]
-            )
-        )
-    if data.get("EvaluationParameters") is not None:
-        import capo_forecast.types.evaluation_parameters
-
-        out["evaluation_parameters"] = (
-            capo_forecast.types.evaluation_parameters.deserialize_aws_json_1_1(
-                data["EvaluationParameters"]
-            )
-        )
-    if data.get("HPOConfig") is not None:
-        import capo_forecast.types.hyper_parameter_tuning_job_config
-
-        out["hpo_config"] = (
-            capo_forecast.types.hyper_parameter_tuning_job_config.deserialize_aws_json_1_1(
-                data["HPOConfig"]
-            )
-        )
-    if data.get("InputDataConfig") is not None:
-        import capo_forecast.types.input_data_config
-
-        out["input_data_config"] = (
-            capo_forecast.types.input_data_config.deserialize_aws_json_1_1(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreatePredictorRequest.input_data_config required")
-    if data.get("FeaturizationConfig") is not None:
-        import capo_forecast.types.featurization_config
-
-        out["featurization_config"] = (
-            capo_forecast.types.featurization_config.deserialize_aws_json_1_1(
-                data["FeaturizationConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreatePredictorRequest.featurization_config required"
-        )
-    if data.get("EncryptionConfig") is not None:
-        import capo_forecast.types.encryption_config
-
-        out["encryption_config"] = (
-            capo_forecast.types.encryption_config.deserialize_aws_json_1_1(
-                data["EncryptionConfig"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_forecast.types.tags
-
-        out["tags"] = capo_forecast.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("OptimizationMetric") is not None:
-        import capo_forecast.types.optimization_metric
-
-        out["optimization_metric"] = (
-            capo_forecast.types.optimization_metric.deserialize_aws_json_1_1(
-                data["OptimizationMetric"]
             )
         )
     return out

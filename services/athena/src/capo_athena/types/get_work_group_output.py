@@ -14,17 +14,6 @@ class GetWorkGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkGroupOutput) -> dict:
-    out: dict = {}
-    if "work_group" in value:
-        import capo_athena.types.work_group
-
-        out["WorkGroup"] = capo_athena.types.work_group.serialize_json(
-            value["work_group"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkGroupOutput:
     out: GetWorkGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkGroup") is not None:

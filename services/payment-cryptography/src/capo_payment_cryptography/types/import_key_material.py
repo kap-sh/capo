@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_payment_cryptography.errors import DeserializationError, SerializationError
+from capo_payment_cryptography.errors import SerializationError
 from capo_payment_cryptography.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -127,72 +127,6 @@ def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
         }
     else:
         raise SerializationError("ImportKeyMaterial: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> ImportKeyMaterial:
-    if data.get("RootCertificatePublicKey") is not None:
-        import capo_payment_cryptography.types.root_certificate_public_key
-
-        return {
-            "RootCertificatePublicKey": capo_payment_cryptography.types.root_certificate_public_key.deserialize_aws_json_1_0(
-                data["RootCertificatePublicKey"]
-            )
-        }
-    elif data.get("TrustedCertificatePublicKey") is not None:
-        import capo_payment_cryptography.types.trusted_certificate_public_key
-
-        return {
-            "TrustedCertificatePublicKey": capo_payment_cryptography.types.trusted_certificate_public_key.deserialize_aws_json_1_0(
-                data["TrustedCertificatePublicKey"]
-            )
-        }
-    elif data.get("Tr31KeyBlock") is not None:
-        import capo_payment_cryptography.types.import_tr31_key_block
-
-        return {
-            "Tr31KeyBlock": capo_payment_cryptography.types.import_tr31_key_block.deserialize_aws_json_1_0(
-                data["Tr31KeyBlock"]
-            )
-        }
-    elif data.get("Tr34KeyBlock") is not None:
-        import capo_payment_cryptography.types.import_tr34_key_block
-
-        return {
-            "Tr34KeyBlock": capo_payment_cryptography.types.import_tr34_key_block.deserialize_aws_json_1_0(
-                data["Tr34KeyBlock"]
-            )
-        }
-    elif data.get("KeyCryptogram") is not None:
-        import capo_payment_cryptography.types.import_key_cryptogram
-
-        return {
-            "KeyCryptogram": capo_payment_cryptography.types.import_key_cryptogram.deserialize_aws_json_1_0(
-                data["KeyCryptogram"]
-            )
-        }
-    elif data.get("DiffieHellmanTr31KeyBlock") is not None:
-        import capo_payment_cryptography.types.import_diffie_hellman_tr31_key_block
-
-        return {
-            "DiffieHellmanTr31KeyBlock": capo_payment_cryptography.types.import_diffie_hellman_tr31_key_block.deserialize_aws_json_1_0(
-                data["DiffieHellmanTr31KeyBlock"]
-            )
-        }
-    elif data.get("As2805KeyCryptogram") is not None:
-        import capo_payment_cryptography.types.import_as2805_key_cryptogram
-
-        return {
-            "As2805KeyCryptogram": capo_payment_cryptography.types.import_as2805_key_cryptogram.deserialize_aws_json_1_0(
-                data["As2805KeyCryptogram"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ImportKeyMaterial: no recognized variant key")
 
 
 def redact_sensitive(value: ImportKeyMaterial) -> dict[str, Any]:

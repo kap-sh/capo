@@ -26,18 +26,3 @@ def serialize_json(value: BatchDisassociateScramSecretRequest) -> dict:
             value["secret_arn_list"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDisassociateScramSecretRequest:
-    out: BatchDisassociateScramSecretRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("secretArnList") is not None:
-        import capo_kafka.types.__list_of__string
-
-        out["secret_arn_list"] = capo_kafka.types.__list_of__string.deserialize_json(
-            data["secretArnList"]
-        )
-    return out

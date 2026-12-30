@@ -24,25 +24,6 @@ class DiffHunk(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiffHunk) -> dict:
-    out: dict = {}
-    if "before_start_line" in value:
-        out["beforeStartLine"] = value["before_start_line"]
-    if "before_line_count" in value:
-        out["beforeLineCount"] = value["before_line_count"]
-    if "after_start_line" in value:
-        out["afterStartLine"] = value["after_start_line"]
-    if "after_line_count" in value:
-        out["afterLineCount"] = value["after_line_count"]
-    if "changes" in value:
-        import capo_codecommit.types.diff_change_list
-
-        out["changes"] = capo_codecommit.types.diff_change_list.serialize_aws_json_1_1(
-            value["changes"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DiffHunk:
     out: DiffHunk = {}  # type: ignore[typeddict-item]
     if data.get("beforeStartLine") is not None:

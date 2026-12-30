@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.odb#UpdateAction``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UpdateAction: TypeAlias = Literal[
     "ROLLING_APPLY",
@@ -13,7 +13,3 @@ UpdateAction: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: UpdateAction) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> UpdateAction:
-    return cast(UpdateAction, data)

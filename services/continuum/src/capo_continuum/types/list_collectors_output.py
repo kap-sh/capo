@@ -14,16 +14,6 @@ class ListCollectorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCollectorsOutput) -> dict:
-    out: dict = {}
-    import capo_continuum.types.collector_summaries
-
-    out["items"] = capo_continuum.types.collector_summaries.serialize_json(
-        value["items"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCollectorsOutput:
     out: ListCollectorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

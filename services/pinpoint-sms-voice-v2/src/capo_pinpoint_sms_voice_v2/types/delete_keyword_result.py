@@ -28,21 +28,6 @@ class DeleteKeywordResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteKeywordResult) -> dict:
-    out: dict = {}
-    if "origination_identity_arn" in value:
-        out["OriginationIdentityArn"] = value["origination_identity_arn"]
-    if "origination_identity" in value:
-        out["OriginationIdentity"] = value["origination_identity"]
-    if "keyword" in value:
-        out["Keyword"] = value["keyword"]
-    if "keyword_message" in value:
-        out["KeywordMessage"] = value["keyword_message"]
-    if "keyword_action" in value:
-        out["KeywordAction"] = value["keyword_action"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteKeywordResult:
     out: DeleteKeywordResult = {}  # type: ignore[typeddict-item]
     if data.get("OriginationIdentityArn") is not None:

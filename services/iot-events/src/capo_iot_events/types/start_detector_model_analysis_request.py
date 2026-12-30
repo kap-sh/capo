@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iot_events.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_events.types.detector_model_definition
 
@@ -26,21 +24,4 @@ def serialize_json(value: StartDetectorModelAnalysisRequest) -> dict:
             value["detector_model_definition"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartDetectorModelAnalysisRequest:
-    out: StartDetectorModelAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("detectorModelDefinition") is not None:
-        import capo_iot_events.types.detector_model_definition
-
-        out["detector_model_definition"] = (
-            capo_iot_events.types.detector_model_definition.deserialize_json(
-                data["detectorModelDefinition"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartDetectorModelAnalysisRequest.detector_model_definition required"
-        )
     return out

@@ -24,20 +24,3 @@ def serialize_json(value: MouseScrollArguments) -> dict:
     if "delta_y" in value:
         out["deltaY"] = value["delta_y"]
     return out
-
-
-def deserialize_json(data: dict) -> MouseScrollArguments:
-    out: MouseScrollArguments = {}  # type: ignore[typeddict-item]
-    if data.get("x") is not None:
-        out["x"] = data["x"]
-    else:
-        out["x"] = 0
-    if data.get("y") is not None:
-        out["y"] = data["y"]
-    else:
-        out["y"] = 0
-    if data.get("deltaX") is not None:
-        out["delta_x"] = data["deltaX"]
-    if data.get("deltaY") is not None:
-        out["delta_y"] = data["deltaY"]
-    return out

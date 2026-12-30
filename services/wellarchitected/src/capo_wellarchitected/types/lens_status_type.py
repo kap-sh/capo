@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wellarchitected#LensStatusType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 LensStatusType: TypeAlias = Literal[
     "ALL",
@@ -12,7 +12,3 @@ LensStatusType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: LensStatusType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> LensStatusType:
-    return cast(LensStatusType, data)

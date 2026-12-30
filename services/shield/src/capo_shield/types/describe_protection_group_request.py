@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: DescribeProtectionGroupRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeProtectionGroupRequest:
-    out: DescribeProtectionGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectionGroupId") is not None:
-        out["protection_group_id"] = data["ProtectionGroupId"]
-    else:
-        out["protection_group_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeProtectionGroupRequest) -> dict:
     out: dict = {}
     out["ProtectionGroupId"] = value["protection_group_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeProtectionGroupRequest:
-    out: DescribeProtectionGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectionGroupId") is not None:
-        out["protection_group_id"] = data["ProtectionGroupId"]
-    else:
-        out["protection_group_id"] = ""
     return out

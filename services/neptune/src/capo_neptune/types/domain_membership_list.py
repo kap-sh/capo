@@ -13,20 +13,6 @@ DomainMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DomainMembershipList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_neptune.types.domain_membership
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_neptune.types.domain_membership.serialize_query(
-            item, pairs, f"{prefix}.DomainMembership.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DomainMembershipList:
     import capo_neptune.types.domain_membership
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> DomainMembershipList:
     for child in el.findall("DomainMembership"):
         out.append(capo_neptune.types.domain_membership.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: DomainMembershipList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_neptune.types.domain_membership
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_neptune.types.domain_membership.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> DomainMembershipList:

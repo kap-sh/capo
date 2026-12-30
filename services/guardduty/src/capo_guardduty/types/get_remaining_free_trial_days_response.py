@@ -21,25 +21,6 @@ class GetRemainingFreeTrialDaysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRemainingFreeTrialDaysResponse) -> dict:
-    out: dict = {}
-    if "accounts" in value:
-        import capo_guardduty.types.account_free_trial_infos
-
-        out["accounts"] = capo_guardduty.types.account_free_trial_infos.serialize_json(
-            value["accounts"]
-        )
-    if "unprocessed_accounts" in value:
-        import capo_guardduty.types.unprocessed_accounts
-
-        out["unprocessedAccounts"] = (
-            capo_guardduty.types.unprocessed_accounts.serialize_json(
-                value["unprocessed_accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRemainingFreeTrialDaysResponse:
     out: GetRemainingFreeTrialDaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("accounts") is not None:

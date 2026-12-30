@@ -14,13 +14,6 @@ class LandingZoneSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LandingZoneSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> LandingZoneSummary:
     out: LandingZoneSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

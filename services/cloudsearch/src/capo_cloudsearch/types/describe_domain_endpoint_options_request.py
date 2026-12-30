@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudsearch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudsearch.types.boolean
     import capo_cloudsearch.types.domain_name
@@ -30,16 +28,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}Deployed", "true" if value["deployed"] else "false")
         )
-
-
-def deserialize_query(el: Element) -> DescribeDomainEndpointOptionsRequest:
-    out: DescribeDomainEndpointOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_domain_name = el.find("DomainName")
-    if child_domain_name is not None:
-        out["domain_name"] = str(child_domain_name.text or "")
-    else:
-        out["domain_name"] = ""
-    child_deployed = el.find("Deployed")
-    if child_deployed is not None:
-        out["deployed"] = (child_deployed.text or "").lower() == "true"
-    return out

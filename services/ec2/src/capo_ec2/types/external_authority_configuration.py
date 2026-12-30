@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.ipam_scope_external_authority_type
     import capo_ec2.types.string
@@ -38,22 +36,3 @@ def serialize_ec2_query(
                 str(value["external_resource_identifier"]),
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> ExternalAuthorityConfiguration:
-    out: ExternalAuthorityConfiguration = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_ec2.types.ipam_scope_external_authority_type
-
-        out["type"] = (
-            capo_ec2.types.ipam_scope_external_authority_type.deserialize_ec2_query(
-                child_type
-            )
-        )
-    child_external_resource_identifier = el.find("ExternalResourceIdentifier")
-    if child_external_resource_identifier is not None:
-        out["external_resource_identifier"] = str(
-            child_external_resource_identifier.text or ""
-        )
-    return out

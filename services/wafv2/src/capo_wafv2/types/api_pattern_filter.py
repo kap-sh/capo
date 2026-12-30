@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: ApiPatternFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ApiPatternFilter:
-    out: ApiPatternFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Method") is not None:
-        out["method"] = data["Method"]
-    if data.get("PathPattern") is not None:
-        out["path_pattern"] = data["PathPattern"]
-    if data.get("Port") is not None:
-        out["port"] = data["Port"]
-    else:
-        out["port"] = 0
-    if data.get("Domains") is not None:
-        import capo_wafv2.types.api_pattern_domain_list
-
-        out["domains"] = (
-            capo_wafv2.types.api_pattern_domain_list.deserialize_aws_json_1_1(
-                data["Domains"]
-            )
-        )
-    return out

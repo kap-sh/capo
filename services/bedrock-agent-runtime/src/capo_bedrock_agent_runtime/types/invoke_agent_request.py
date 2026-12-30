@@ -100,63 +100,6 @@ def serialize_json(value: InvokeAgentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeAgentRequest:
-    out: InvokeAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionState") is not None:
-        import capo_bedrock_agent_runtime.types.session_state
-
-        out["session_state"] = (
-            capo_bedrock_agent_runtime.types.session_state.deserialize_json(
-                data["sessionState"]
-            )
-        )
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("agentAliasId") is not None:
-        out["agent_alias_id"] = data["agentAliasId"]
-    else:
-        out["agent_alias_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("endSession") is not None:
-        out["end_session"] = data["endSession"]
-    if data.get("enableTrace") is not None:
-        out["enable_trace"] = data["enableTrace"]
-    if data.get("inputText") is not None:
-        out["input_text"] = data["inputText"]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    if data.get("bedrockModelConfigurations") is not None:
-        import capo_bedrock_agent_runtime.types.bedrock_model_configurations
-
-        out["bedrock_model_configurations"] = (
-            capo_bedrock_agent_runtime.types.bedrock_model_configurations.deserialize_json(
-                data["bedrockModelConfigurations"]
-            )
-        )
-    if data.get("streamingConfigurations") is not None:
-        import capo_bedrock_agent_runtime.types.streaming_configurations
-
-        out["streaming_configurations"] = (
-            capo_bedrock_agent_runtime.types.streaming_configurations.deserialize_json(
-                data["streamingConfigurations"]
-            )
-        )
-    if data.get("promptCreationConfigurations") is not None:
-        import capo_bedrock_agent_runtime.types.prompt_creation_configurations
-
-        out["prompt_creation_configurations"] = (
-            capo_bedrock_agent_runtime.types.prompt_creation_configurations.deserialize_json(
-                data["promptCreationConfigurations"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: InvokeAgentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_state" in value:

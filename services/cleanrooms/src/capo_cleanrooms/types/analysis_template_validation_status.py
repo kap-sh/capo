@@ -10,9 +10,5 @@ AnalysisTemplateValidationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisTemplateValidationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AnalysisTemplateValidationStatus:
     return cast(AnalysisTemplateValidationStatus, data)

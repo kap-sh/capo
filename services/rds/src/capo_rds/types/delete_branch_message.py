@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.branch_source_identifier
 
@@ -28,18 +26,3 @@ def serialize_query(
     pairs.append(
         (f"{key_prefix}DBClusterIdentifier", str(value["db_cluster_identifier"]))
     )
-
-
-def deserialize_query(el: Element) -> DeleteBranchMessage:
-    out: DeleteBranchMessage = {}  # type: ignore[typeddict-item]
-    child_branch_name = el.find("BranchName")
-    if child_branch_name is not None:
-        out["branch_name"] = str(child_branch_name.text or "")
-    else:
-        out["branch_name"] = ""
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    else:
-        out["db_cluster_identifier"] = ""
-    return out

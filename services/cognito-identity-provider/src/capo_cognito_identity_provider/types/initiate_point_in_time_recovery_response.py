@@ -16,19 +16,6 @@ class InitiatePointInTimeRecoveryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InitiatePointInTimeRecoveryResponse) -> dict:
-    out: dict = {}
-    if "restoration" in value:
-        import capo_cognito_identity_provider.types.restoration_type
-
-        out["Restoration"] = (
-            capo_cognito_identity_provider.types.restoration_type.serialize_aws_json_1_1(
-                value["restoration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InitiatePointInTimeRecoveryResponse:
     out: InitiatePointInTimeRecoveryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Restoration") is not None:

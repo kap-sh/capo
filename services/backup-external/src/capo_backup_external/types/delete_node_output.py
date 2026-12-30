@@ -22,20 +22,6 @@ class DeleteNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteNodeOutput) -> dict:
-    out: dict = {}
-    out["ApplianceArn"] = value["appliance_arn"]
-    out["NodeArn"] = value["node_arn"]
-    import capo_backup_external.types.node_management_status
-
-    out["NodeManagementStatus"] = (
-        capo_backup_external.types.node_management_status.serialize_json(
-            value["node_management_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteNodeOutput:
     out: DeleteNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:

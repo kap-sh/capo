@@ -24,28 +24,6 @@ class DescribeSnapshotAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeSnapshotAttributeResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "product_codes" in value:
-        import capo_ec2.types.product_code_list
-
-        capo_ec2.types.product_code_list.serialize_ec2_query(
-            value["product_codes"], pairs, f"{key_prefix}ProductCodes"
-        )
-    if "snapshot_id" in value:
-        pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
-    if "create_volume_permissions" in value:
-        import capo_ec2.types.create_volume_permission_list
-
-        capo_ec2.types.create_volume_permission_list.serialize_ec2_query(
-            value["create_volume_permissions"],
-            pairs,
-            f"{key_prefix}CreateVolumePermission",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeSnapshotAttributeResult:
     out: DescribeSnapshotAttributeResult = {}  # type: ignore[typeddict-item]
     child_product_codes = el.find("productCodes")

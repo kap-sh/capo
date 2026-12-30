@@ -16,18 +16,6 @@ class ListDbServersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDbServersOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.db_server_list
-
-    out["dbServers"] = capo_odb.types.db_server_list.serialize_aws_json_1_0(
-        value["db_servers"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListDbServersOutput:
     out: ListDbServersOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

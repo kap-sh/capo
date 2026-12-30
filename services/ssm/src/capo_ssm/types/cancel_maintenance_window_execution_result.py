@@ -16,13 +16,6 @@ class CancelMaintenanceWindowExecutionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelMaintenanceWindowExecutionResult) -> dict:
-    out: dict = {}
-    if "window_execution_id" in value:
-        out["WindowExecutionId"] = value["window_execution_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelMaintenanceWindowExecutionResult:
     out: CancelMaintenanceWindowExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowExecutionId") is not None:

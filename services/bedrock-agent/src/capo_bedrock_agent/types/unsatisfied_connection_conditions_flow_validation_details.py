@@ -14,12 +14,6 @@ class UnsatisfiedConnectionConditionsFlowValidationDetails(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnsatisfiedConnectionConditionsFlowValidationDetails) -> dict:
-    out: dict = {}
-    out["connection"] = value["connection"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> UnsatisfiedConnectionConditionsFlowValidationDetails:

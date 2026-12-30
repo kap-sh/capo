@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.dedicated_host_id_list
     import capo_ec2.types.instance_id_list
@@ -48,31 +46,3 @@ def serialize_ec2_query(
         capo_ec2.types.dedicated_host_id_list.serialize_ec2_query(
             value["dedicated_host_ids"], pairs, f"{key_prefix}DedicatedHostId"
         )
-
-
-def deserialize_ec2_query(el: Element) -> InstanceEventWindowAssociationRequest:
-    out: InstanceEventWindowAssociationRequest = {}  # type: ignore[typeddict-item]
-    child_instance_ids = el.find("InstanceId")
-    if child_instance_ids is not None:
-        import capo_ec2.types.instance_id_list
-
-        out["instance_ids"] = capo_ec2.types.instance_id_list.deserialize_ec2_query(
-            child_instance_ids
-        )
-    child_instance_tags = el.find("InstanceTag")
-    if child_instance_tags is not None:
-        import capo_ec2.types.tag_list
-
-        out["instance_tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(
-            child_instance_tags
-        )
-    child_dedicated_host_ids = el.find("DedicatedHostId")
-    if child_dedicated_host_ids is not None:
-        import capo_ec2.types.dedicated_host_id_list
-
-        out["dedicated_host_ids"] = (
-            capo_ec2.types.dedicated_host_id_list.deserialize_ec2_query(
-                child_dedicated_host_ids
-            )
-        )
-    return out

@@ -17,19 +17,6 @@ class ListDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDomainsResponse) -> dict:
-    out: dict = {}
-    if "domains" in value:
-        import capo_sagemaker.types.domain_list
-
-        out["Domains"] = capo_sagemaker.types.domain_list.serialize_aws_json_1_1(
-            value["domains"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:

@@ -23,19 +23,6 @@ def serialize_json(value: MCPServerCustomHeadersConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MCPServerCustomHeadersConfig:
-    out: MCPServerCustomHeadersConfig = {}  # type: ignore[typeddict-item]
-    if data.get("headers") is not None:
-        import capo_devops_agent.types.custom_headers
-
-        out["headers"] = capo_devops_agent.types.custom_headers.deserialize_json(
-            data["headers"]
-        )
-    else:
-        out["headers"] = {}
-    return out
-
-
 def redact_sensitive(value: MCPServerCustomHeadersConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "headers" in value:

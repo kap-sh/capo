@@ -23,12 +23,3 @@ def serialize_json(value: RouteUpdateRequest) -> dict:
     if "gateway" in value:
         out["gateway"] = value["gateway"]
     return out
-
-
-def deserialize_json(data: dict) -> RouteUpdateRequest:
-    out: RouteUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cidr") is not None:
-        out["cidr"] = data["cidr"]
-    if data.get("gateway") is not None:
-        out["gateway"] = data["gateway"]
-    return out

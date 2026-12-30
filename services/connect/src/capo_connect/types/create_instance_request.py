@@ -58,43 +58,6 @@ def serialize_json(value: CreateInstanceRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateInstanceRequest:
-    out: CreateInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("IdentityManagementType") is not None:
-        import capo_connect.types.directory_type
-
-        out["identity_management_type"] = (
-            capo_connect.types.directory_type.deserialize_json(
-                data["IdentityManagementType"]
-            )
-        )
-    else:
-        import typing
-
-        out["identity_management_type"] = typing.cast(
-            "capo_connect.types.directory_type.DirectoryType", ""
-        )
-    if data.get("InstanceAlias") is not None:
-        out["instance_alias"] = data["InstanceAlias"]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    if data.get("InboundCallsEnabled") is not None:
-        out["inbound_calls_enabled"] = data["InboundCallsEnabled"]
-    else:
-        out["inbound_calls_enabled"] = False
-    if data.get("OutboundCallsEnabled") is not None:
-        out["outbound_calls_enabled"] = data["OutboundCallsEnabled"]
-    else:
-        out["outbound_calls_enabled"] = False
-    if data.get("Tags") is not None:
-        import capo_connect.types.tag_map
-
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateInstanceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_alias" in value:

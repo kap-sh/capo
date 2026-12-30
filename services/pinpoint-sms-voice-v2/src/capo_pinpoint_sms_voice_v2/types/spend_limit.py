@@ -20,15 +20,6 @@ class SpendLimit(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SpendLimit) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["EnforcedLimit"] = value.get("enforced_limit", 0)
-    out["MaxLimit"] = value.get("max_limit", 0)
-    out["Overridden"] = value.get("overridden", False)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SpendLimit:
     out: SpendLimit = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

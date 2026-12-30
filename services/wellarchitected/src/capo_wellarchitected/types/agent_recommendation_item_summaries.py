@@ -11,19 +11,6 @@ AgentRecommendationItemSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentRecommendationItemSummaries) -> list:
-    import capo_wellarchitected.types.agent_recommendation_item_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_wellarchitected.types.agent_recommendation_item_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AgentRecommendationItemSummaries:
     import capo_wellarchitected.types.agent_recommendation_item_summary
 

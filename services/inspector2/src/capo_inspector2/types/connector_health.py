@@ -22,25 +22,6 @@ class ConnectorHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorHealth) -> dict:
-    out: dict = {}
-    import capo_inspector2.types.connector_health_status
-
-    out["connectorStatus"] = (
-        capo_inspector2.types.connector_health_status.serialize_json(
-            value["connector_status"]
-        )
-    )
-    import capo_inspector2._protocol.serialize
-
-    out["lastCheckedAt"] = capo_inspector2._protocol.serialize.fmt_date_time(
-        value["last_checked_at"]
-    )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorHealth:
     out: ConnectorHealth = {}  # type: ignore[typeddict-item]
     if data.get("connectorStatus") is not None:

@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: StopUserImportJobRequest) -> dict:
     out["UserPoolId"] = value["user_pool_id"]
     out["JobId"] = value["job_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopUserImportJobRequest:
-    out: StopUserImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    return out

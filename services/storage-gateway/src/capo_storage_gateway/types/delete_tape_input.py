@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: DeleteTapeInput) -> dict:
     if "bypass_governance_retention" in value:
         out["BypassGovernanceRetention"] = value["bypass_governance_retention"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteTapeInput:
-    out: DeleteTapeInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("TapeARN") is not None:
-        out["tape_arn"] = data["TapeARN"]
-    else:
-        out["tape_arn"] = ""
-    if data.get("BypassGovernanceRetention") is not None:
-        out["bypass_governance_retention"] = data["BypassGovernanceRetention"]
-    return out

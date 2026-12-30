@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#DataSetFilterAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DataSetFilterAttribute: TypeAlias = Literal[
     "QUICKSIGHT_VIEWER_OR_OWNER",
@@ -15,7 +15,3 @@ DataSetFilterAttribute: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DataSetFilterAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DataSetFilterAttribute:
-    return cast(DataSetFilterAttribute, data)

@@ -35,31 +35,6 @@ class CreateListenerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateListenerResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "protocol" in value:
-        out["protocol"] = value["protocol"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "service_id" in value:
-        out["serviceId"] = value["service_id"]
-    if "default_action" in value:
-        import capo_vpc_lattice.types.rule_action
-
-        out["defaultAction"] = capo_vpc_lattice.types.rule_action.serialize_json(
-            value["default_action"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateListenerResponse:
     out: CreateListenerResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

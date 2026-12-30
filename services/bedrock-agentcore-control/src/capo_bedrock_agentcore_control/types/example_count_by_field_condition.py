@@ -35,20 +35,3 @@ def serialize_json(value: ExampleCountByFieldCondition) -> dict:
     if "max" in value:
         out["max"] = value["max"]
     return out
-
-
-def deserialize_json(data: dict) -> ExampleCountByFieldCondition:
-    out: ExampleCountByFieldCondition = {}  # type: ignore[typeddict-item]
-    if data.get("anyOf") is not None:
-        import capo_bedrock_agentcore_control.types.example_field_list
-
-        out["any_of"] = (
-            capo_bedrock_agentcore_control.types.example_field_list.deserialize_json(
-                data["anyOf"]
-            )
-        )
-    if data.get("min") is not None:
-        out["min"] = data["min"]
-    if data.get("max") is not None:
-        out["max"] = data["max"]
-    return out

@@ -27,23 +27,6 @@ class TagHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagHealth) -> dict:
-    out: dict = {}
-    if "app_boundary_key" in value:
-        out["AppBoundaryKey"] = value["app_boundary_key"]
-    if "tag_value" in value:
-        out["TagValue"] = value["tag_value"]
-    if "insight" in value:
-        import capo_devops_guru.types.insight_health
-
-        out["Insight"] = capo_devops_guru.types.insight_health.serialize_json(
-            value["insight"]
-        )
-    if "analyzed_resource_count" in value:
-        out["AnalyzedResourceCount"] = value["analyzed_resource_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> TagHealth:
     out: TagHealth = {}  # type: ignore[typeddict-item]
     if data.get("AppBoundaryKey") is not None:

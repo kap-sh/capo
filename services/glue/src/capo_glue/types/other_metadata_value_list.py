@@ -11,17 +11,6 @@ OtherMetadataValueList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OtherMetadataValueList) -> list:
-    import capo_glue.types.other_metadata_value_list_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_glue.types.other_metadata_value_list_item.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> OtherMetadataValueList:
     import capo_glue.types.other_metadata_value_list_item
 

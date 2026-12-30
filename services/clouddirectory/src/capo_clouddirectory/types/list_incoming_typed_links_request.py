@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.arn
     import capo_clouddirectory.types.consistency_level
@@ -73,51 +71,6 @@ def serialize_json(value: ListIncomingTypedLinksRequest) -> dict:
         out["ConsistencyLevel"] = (
             capo_clouddirectory.types.consistency_level.serialize_json(
                 value["consistency_level"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> ListIncomingTypedLinksRequest:
-    out: ListIncomingTypedLinksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ObjectReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["object_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["ObjectReference"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ListIncomingTypedLinksRequest.object_reference required"
-        )
-    if data.get("FilterAttributeRanges") is not None:
-        import capo_clouddirectory.types.typed_link_attribute_range_list
-
-        out["filter_attribute_ranges"] = (
-            capo_clouddirectory.types.typed_link_attribute_range_list.deserialize_json(
-                data["FilterAttributeRanges"]
-            )
-        )
-    if data.get("FilterTypedLink") is not None:
-        import capo_clouddirectory.types.typed_link_schema_and_facet_name
-
-        out["filter_typed_link"] = (
-            capo_clouddirectory.types.typed_link_schema_and_facet_name.deserialize_json(
-                data["FilterTypedLink"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ConsistencyLevel") is not None:
-        import capo_clouddirectory.types.consistency_level
-
-        out["consistency_level"] = (
-            capo_clouddirectory.types.consistency_level.deserialize_json(
-                data["ConsistencyLevel"]
             )
         )
     return out

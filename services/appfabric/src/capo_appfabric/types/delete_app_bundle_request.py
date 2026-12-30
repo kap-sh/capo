@@ -17,12 +17,3 @@ class DeleteAppBundleRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAppBundleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAppBundleRequest:
-    out: DeleteAppBundleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appBundleIdentifier") is not None:
-        out["app_bundle_identifier"] = data["appBundleIdentifier"]
-    else:
-        out["app_bundle_identifier"] = ""
-    return out

@@ -29,32 +29,6 @@ class VectorBucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorBucket) -> dict:
-    out: dict = {}
-    out["vectorBucketName"] = value["vector_bucket_name"]
-    out["vectorBucketArn"] = value["vector_bucket_arn"]
-    import capo_s3vectors.types._prelude.timestamp
-
-    out["creationTime"] = capo_s3vectors.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    if "encryption_configuration" in value:
-        import capo_s3vectors.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_s3vectors.types.encryption_configuration.serialize_json(
-                value["encryption_configuration"]
-            )
-        )
-    if "default_index_mode" in value:
-        import capo_s3vectors.types.index_mode
-
-        out["defaultIndexMode"] = capo_s3vectors.types.index_mode.serialize_json(
-            value["default_index_mode"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VectorBucket:
     out: VectorBucket = {}  # type: ignore[typeddict-item]
     if data.get("vectorBucketName") is not None:

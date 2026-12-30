@@ -18,21 +18,6 @@ class ListConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationsOutput) -> dict:
-    out: dict = {}
-    if "configurations_list" in value:
-        import capo_ssm_quicksetup.types.configurations_list
-
-        out["ConfigurationsList"] = (
-            capo_ssm_quicksetup.types.configurations_list.serialize_json(
-                value["configurations_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConfigurationsOutput:
     out: ListConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationsList") is not None:

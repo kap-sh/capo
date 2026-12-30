@@ -31,22 +31,3 @@ def serialize_json(value: DisassociateApplicationsRequest) -> dict:
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateApplicationsRequest:
-    out: DisassociateApplicationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("waveID") is not None:
-        out["wave_id"] = data["waveID"]
-    else:
-        out["wave_id"] = ""
-    if data.get("applicationIDs") is not None:
-        import capo_mgn.types.application_i_ds
-
-        out["application_i_ds"] = capo_mgn.types.application_i_ds.deserialize_json(
-            data["applicationIDs"]
-        )
-    else:
-        out["application_i_ds"] = []
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out

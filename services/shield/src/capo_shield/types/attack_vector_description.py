@@ -14,12 +14,6 @@ class AttackVectorDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttackVectorDescription) -> dict:
-    out: dict = {}
-    out["VectorType"] = value["vector_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AttackVectorDescription:
     out: AttackVectorDescription = {}  # type: ignore[typeddict-item]
     if data.get("VectorType") is not None:
@@ -30,12 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> AttackVectorDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttackVectorDescription) -> dict:
-    out: dict = {}
-    out["VectorType"] = value["vector_type"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AttackVectorDescription:
     out: AttackVectorDescription = {}  # type: ignore[typeddict-item]
     if data.get("VectorType") is not None:

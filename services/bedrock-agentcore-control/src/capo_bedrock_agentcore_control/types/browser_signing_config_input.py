@@ -13,12 +13,3 @@ def serialize_json(value: BrowserSigningConfigInput) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     return out
-
-
-def deserialize_json(data: dict) -> BrowserSigningConfigInput:
-    out: BrowserSigningConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    else:
-        out["enabled"] = False
-    return out

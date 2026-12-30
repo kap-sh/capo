@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_app_mesh.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_app_mesh.types.account_id
     import capo_app_mesh.types.resource_name
@@ -33,29 +31,4 @@ def serialize_json(value: UpdateVirtualRouterInput) -> dict:
     out["spec"] = capo_app_mesh.types.virtual_router_spec.serialize_json(value["spec"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateVirtualRouterInput:
-    out: UpdateVirtualRouterInput = {}  # type: ignore[typeddict-item]
-    if data.get("virtualRouterName") is not None:
-        out["virtual_router_name"] = data["virtualRouterName"]
-    else:
-        out["virtual_router_name"] = ""
-    if data.get("meshName") is not None:
-        out["mesh_name"] = data["meshName"]
-    else:
-        out["mesh_name"] = ""
-    if data.get("spec") is not None:
-        import capo_app_mesh.types.virtual_router_spec
-
-        out["spec"] = capo_app_mesh.types.virtual_router_spec.deserialize_json(
-            data["spec"]
-        )
-    else:
-        raise DeserializationError("UpdateVirtualRouterInput.spec required")
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("meshOwner") is not None:
-        out["mesh_owner"] = data["meshOwner"]
     return out

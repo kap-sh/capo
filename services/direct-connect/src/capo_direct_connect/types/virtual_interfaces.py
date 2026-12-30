@@ -21,21 +21,6 @@ class VirtualInterfaces(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VirtualInterfaces) -> dict:
-    out: dict = {}
-    if "virtual_interfaces" in value:
-        import capo_direct_connect.types.virtual_interface_list
-
-        out["virtualInterfaces"] = (
-            capo_direct_connect.types.virtual_interface_list.serialize_aws_json_1_1(
-                value["virtual_interfaces"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VirtualInterfaces:
     out: VirtualInterfaces = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaces") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualInterfaces:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VirtualInterfaces) -> dict:
-    out: dict = {}
-    if "virtual_interfaces" in value:
-        import capo_direct_connect.types.virtual_interface_list
-
-        out["virtualInterfaces"] = (
-            capo_direct_connect.types.virtual_interface_list.serialize_cbor(
-                value["virtual_interfaces"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> VirtualInterfaces:
     out: VirtualInterfaces = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaces") is not None:

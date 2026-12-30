@@ -17,15 +17,6 @@ class PutAccountSettingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAccountSettingResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutAccountSettingResponse:
     out: PutAccountSettingResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

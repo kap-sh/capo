@@ -17,20 +17,6 @@ class ListRetrievalInstructionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRetrievalInstructionsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent.types.retrieval_instruction_summaries
-
-    out["retrievalInstructionSummaries"] = (
-        capo_bedrock_agent.types.retrieval_instruction_summaries.serialize_json(
-            value["retrieval_instruction_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRetrievalInstructionsResponse:
     out: ListRetrievalInstructionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievalInstructionSummaries") is not None:

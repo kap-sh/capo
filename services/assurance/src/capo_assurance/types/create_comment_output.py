@@ -14,12 +14,6 @@ class CreateCommentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCommentOutput) -> dict:
-    out: dict = {}
-    out["commentId"] = value["comment_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateCommentOutput:
     out: CreateCommentOutput = {}  # type: ignore[typeddict-item]
     if data.get("commentId") is not None:

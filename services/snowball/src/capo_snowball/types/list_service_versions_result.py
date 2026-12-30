@@ -25,33 +25,6 @@ class ListServiceVersionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListServiceVersionsResult) -> dict:
-    out: dict = {}
-    import capo_snowball.types.service_version_list
-
-    out["ServiceVersions"] = (
-        capo_snowball.types.service_version_list.serialize_aws_json_1_1(
-            value["service_versions"]
-        )
-    )
-    import capo_snowball.types.service_name
-
-    out["ServiceName"] = capo_snowball.types.service_name.serialize_aws_json_1_1(
-        value["service_name"]
-    )
-    if "dependent_services" in value:
-        import capo_snowball.types.dependent_service_list
-
-        out["DependentServices"] = (
-            capo_snowball.types.dependent_service_list.serialize_aws_json_1_1(
-                value["dependent_services"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListServiceVersionsResult:
     out: ListServiceVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("ServiceVersions") is not None:
@@ -90,31 +63,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListServiceVersionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListServiceVersionsResult) -> dict:
-    out: dict = {}
-    import capo_snowball.types.service_version_list
-
-    out["ServiceVersions"] = capo_snowball.types.service_version_list.serialize_cbor(
-        value["service_versions"]
-    )
-    import capo_snowball.types.service_name
-
-    out["ServiceName"] = capo_snowball.types.service_name.serialize_cbor(
-        value["service_name"]
-    )
-    if "dependent_services" in value:
-        import capo_snowball.types.dependent_service_list
-
-        out["DependentServices"] = (
-            capo_snowball.types.dependent_service_list.serialize_cbor(
-                value["dependent_services"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListServiceVersionsResult:
     out: ListServiceVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("ServiceVersions") is not None:

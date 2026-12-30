@@ -54,32 +54,3 @@ def serialize_aws_json_1_1(value: WebAppVpcConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> WebAppVpcConfig:
-    out: WebAppVpcConfig = {}  # type: ignore[typeddict-item]
-    if data.get("SubnetIds") is not None:
-        import capo_transfer.types.subnet_ids
-
-        out["subnet_ids"] = capo_transfer.types.subnet_ids.deserialize_aws_json_1_1(
-            data["SubnetIds"]
-        )
-    if data.get("VpcId") is not None:
-        out["vpc_id"] = data["VpcId"]
-    if data.get("SecurityGroupIds") is not None:
-        import capo_transfer.types.security_group_ids
-
-        out["security_group_ids"] = (
-            capo_transfer.types.security_group_ids.deserialize_aws_json_1_1(
-                data["SecurityGroupIds"]
-            )
-        )
-    if data.get("IpAddressType") is not None:
-        import capo_transfer.types.web_app_vpc_endpoint_ip_address_type
-
-        out["ip_address_type"] = (
-            capo_transfer.types.web_app_vpc_endpoint_ip_address_type.deserialize_aws_json_1_1(
-                data["IpAddressType"]
-            )
-        )
-    return out

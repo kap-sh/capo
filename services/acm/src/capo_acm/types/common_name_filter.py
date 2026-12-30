@@ -28,26 +28,3 @@ def serialize_aws_json_1_1(value: CommonNameFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CommonNameFilter:
-    out: CommonNameFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("ComparisonOperator") is not None:
-        import capo_acm.types.comparison_operator
-
-        out["comparison_operator"] = (
-            capo_acm.types.comparison_operator.deserialize_aws_json_1_1(
-                data["ComparisonOperator"]
-            )
-        )
-    else:
-        import typing
-
-        out["comparison_operator"] = typing.cast(
-            "capo_acm.types.comparison_operator.ComparisonOperator", ""
-        )
-    return out

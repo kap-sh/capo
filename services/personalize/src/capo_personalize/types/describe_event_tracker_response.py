@@ -14,19 +14,6 @@ class DescribeEventTrackerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventTrackerResponse) -> dict:
-    out: dict = {}
-    if "event_tracker" in value:
-        import capo_personalize.types.event_tracker
-
-        out["eventTracker"] = (
-            capo_personalize.types.event_tracker.serialize_aws_json_1_1(
-                value["event_tracker"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEventTrackerResponse:
     out: DescribeEventTrackerResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventTracker") is not None:

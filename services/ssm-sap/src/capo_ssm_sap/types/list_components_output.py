@@ -19,19 +19,6 @@ class ListComponentsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComponentsOutput) -> dict:
-    out: dict = {}
-    if "components" in value:
-        import capo_ssm_sap.types.component_summary_list
-
-        out["Components"] = capo_ssm_sap.types.component_summary_list.serialize_json(
-            value["components"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListComponentsOutput:
     out: ListComponentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Components") is not None:

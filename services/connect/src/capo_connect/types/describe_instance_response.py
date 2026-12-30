@@ -19,23 +19,6 @@ class DescribeInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInstanceResponse) -> dict:
-    out: dict = {}
-    if "instance" in value:
-        import capo_connect.types.instance
-
-        out["Instance"] = capo_connect.types.instance.serialize_json(value["instance"])
-    if "replication_configuration" in value:
-        import capo_connect.types.replication_configuration
-
-        out["ReplicationConfiguration"] = (
-            capo_connect.types.replication_configuration.serialize_json(
-                value["replication_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeInstanceResponse:
     out: DescribeInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Instance") is not None:

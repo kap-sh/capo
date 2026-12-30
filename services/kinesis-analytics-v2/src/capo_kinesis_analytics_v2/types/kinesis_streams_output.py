@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: KinesisStreamsOutput) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> KinesisStreamsOutput:
-    out: KinesisStreamsOutput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    return out

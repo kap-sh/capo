@@ -22,25 +22,6 @@ class HadoopStepConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HadoopStepConfig) -> dict:
-    out: dict = {}
-    if "jar" in value:
-        out["Jar"] = value["jar"]
-    if "properties" in value:
-        import capo_emr.types.string_map
-
-        out["Properties"] = capo_emr.types.string_map.serialize_aws_json_1_1(
-            value["properties"]
-        )
-    if "main_class" in value:
-        out["MainClass"] = value["main_class"]
-    if "args" in value:
-        import capo_emr.types.string_list
-
-        out["Args"] = capo_emr.types.string_list.serialize_aws_json_1_1(value["args"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> HadoopStepConfig:
     out: HadoopStepConfig = {}  # type: ignore[typeddict-item]
     if data.get("Jar") is not None:

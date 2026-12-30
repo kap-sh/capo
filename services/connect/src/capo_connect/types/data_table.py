@@ -59,56 +59,6 @@ class DataTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTable) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    out["TimeZone"] = value["time_zone"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "value_lock_level" in value:
-        import capo_connect.types.data_table_lock_level
-
-        out["ValueLockLevel"] = capo_connect.types.data_table_lock_level.serialize_json(
-            value["value_lock_level"]
-        )
-    if "lock_version" in value:
-        import capo_connect.types.data_table_lock_version
-
-        out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
-            value["lock_version"]
-        )
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "version_description" in value:
-        out["VersionDescription"] = value["version_description"]
-    if "status" in value:
-        import capo_connect.types.data_table_status
-
-        out["Status"] = capo_connect.types.data_table_status.serialize_json(
-            value["status"]
-        )
-    if "created_time" in value:
-        import capo_connect.types.timestamp
-
-        out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    import capo_connect.types.timestamp
-
-    out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DataTable:
     out: DataTable = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

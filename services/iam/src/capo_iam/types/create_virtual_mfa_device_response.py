@@ -17,17 +17,6 @@ class CreateVirtualMFADeviceResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateVirtualMFADeviceResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.virtual_mfa_device
-
-    capo_iam.types.virtual_mfa_device.serialize_query(
-        value["virtual_mfa_device"], pairs, f"{key_prefix}VirtualMFADevice"
-    )
-
-
 def deserialize_query(el: Element) -> CreateVirtualMFADeviceResponse:
     out: CreateVirtualMFADeviceResponse = {}  # type: ignore[typeddict-item]
     child_virtual_mfa_device = el.find("VirtualMFADevice")

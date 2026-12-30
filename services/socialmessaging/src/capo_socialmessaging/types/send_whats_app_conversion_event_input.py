@@ -34,29 +34,6 @@ def serialize_json(value: SendWhatsAppConversionEventInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendWhatsAppConversionEventInput:
-    out: SendWhatsAppConversionEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("eventData") is not None:
-        import capo_socialmessaging.types.whats_app_conversion_event_blob
-
-        out["event_data"] = (
-            capo_socialmessaging.types.whats_app_conversion_event_blob.deserialize_json(
-                data["eventData"]
-            )
-        )
-    else:
-        out["event_data"] = b""
-    return out
-
-
 def redact_sensitive(value: SendWhatsAppConversionEventInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_data" in value:

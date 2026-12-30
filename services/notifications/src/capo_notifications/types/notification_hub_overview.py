@@ -27,32 +27,6 @@ class NotificationHubOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationHubOverview) -> dict:
-    out: dict = {}
-    out["notificationHubRegion"] = value["notification_hub_region"]
-    import capo_notifications.types.notification_hub_status_summary
-
-    out["statusSummary"] = (
-        capo_notifications.types.notification_hub_status_summary.serialize_json(
-            value["status_summary"]
-        )
-    )
-    import capo_notifications.types.creation_time
-
-    out["creationTime"] = capo_notifications.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    if "last_activation_time" in value:
-        import capo_notifications.types.last_activation_time
-
-        out["lastActivationTime"] = (
-            capo_notifications.types.last_activation_time.serialize_json(
-                value["last_activation_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NotificationHubOverview:
     out: NotificationHubOverview = {}  # type: ignore[typeddict-item]
     if data.get("notificationHubRegion") is not None:

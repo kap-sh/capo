@@ -30,37 +30,6 @@ class Block(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Block) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "block_type" in value:
-        import capo_comprehend.types.block_type
-
-        out["BlockType"] = capo_comprehend.types.block_type.serialize_aws_json_1_1(
-            value["block_type"]
-        )
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "page" in value:
-        out["Page"] = value["page"]
-    if "geometry" in value:
-        import capo_comprehend.types.geometry
-
-        out["Geometry"] = capo_comprehend.types.geometry.serialize_aws_json_1_1(
-            value["geometry"]
-        )
-    if "relationships" in value:
-        import capo_comprehend.types.list_of_relationships
-
-        out["Relationships"] = (
-            capo_comprehend.types.list_of_relationships.serialize_aws_json_1_1(
-                value["relationships"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Block:
     out: Block = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -93,37 +62,6 @@ def deserialize_aws_json_1_1(data: dict) -> Block:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Block) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "block_type" in value:
-        import capo_comprehend.types.block_type
-
-        out["BlockType"] = capo_comprehend.types.block_type.serialize_cbor(
-            value["block_type"]
-        )
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "page" in value:
-        out["Page"] = value["page"]
-    if "geometry" in value:
-        import capo_comprehend.types.geometry
-
-        out["Geometry"] = capo_comprehend.types.geometry.serialize_cbor(
-            value["geometry"]
-        )
-    if "relationships" in value:
-        import capo_comprehend.types.list_of_relationships
-
-        out["Relationships"] = (
-            capo_comprehend.types.list_of_relationships.serialize_cbor(
-                value["relationships"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Block:
     out: Block = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

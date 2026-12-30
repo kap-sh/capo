@@ -16,13 +16,6 @@ class BackupNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BackupNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BackupNotFoundException_:
     out: BackupNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

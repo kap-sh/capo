@@ -31,35 +31,6 @@ class PackageSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PackageSummary) -> dict:
-    out: dict = {}
-    out["PackageArn"] = value["package_arn"]
-    import capo_coda.types.owner_type
-
-    out["OwnerType"] = capo_coda.types.owner_type.serialize_aws_json_1_0(
-        value["owner_type"]
-    )
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_coda.types.capability_arn_list
-
-    out["CapabilityArns"] = capo_coda.types.capability_arn_list.serialize_aws_json_1_0(
-        value["capability_arns"]
-    )
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PackageSummary:
     out: PackageSummary = {}  # type: ignore[typeddict-item]
     if data.get("PackageArn") is not None:

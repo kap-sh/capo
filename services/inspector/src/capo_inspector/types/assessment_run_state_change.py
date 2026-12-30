@@ -17,21 +17,6 @@ class AssessmentRunStateChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentRunStateChange) -> dict:
-    out: dict = {}
-    import capo_inspector.types.timestamp
-
-    out["stateChangedAt"] = capo_inspector.types.timestamp.serialize_aws_json_1_1(
-        value["state_changed_at"]
-    )
-    import capo_inspector.types.assessment_run_state
-
-    out["state"] = capo_inspector.types.assessment_run_state.serialize_aws_json_1_1(
-        value["state"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssessmentRunStateChange:
     out: AssessmentRunStateChange = {}  # type: ignore[typeddict-item]
     if data.get("stateChangedAt") is not None:

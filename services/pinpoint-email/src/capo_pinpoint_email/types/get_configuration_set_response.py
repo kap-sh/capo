@@ -39,49 +39,6 @@ class GetConfigurationSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationSetResponse) -> dict:
-    out: dict = {}
-    if "configuration_set_name" in value:
-        out["ConfigurationSetName"] = value["configuration_set_name"]
-    if "tracking_options" in value:
-        import capo_pinpoint_email.types.tracking_options
-
-        out["TrackingOptions"] = (
-            capo_pinpoint_email.types.tracking_options.serialize_json(
-                value["tracking_options"]
-            )
-        )
-    if "delivery_options" in value:
-        import capo_pinpoint_email.types.delivery_options
-
-        out["DeliveryOptions"] = (
-            capo_pinpoint_email.types.delivery_options.serialize_json(
-                value["delivery_options"]
-            )
-        )
-    if "reputation_options" in value:
-        import capo_pinpoint_email.types.reputation_options
-
-        out["ReputationOptions"] = (
-            capo_pinpoint_email.types.reputation_options.serialize_json(
-                value["reputation_options"]
-            )
-        )
-    if "sending_options" in value:
-        import capo_pinpoint_email.types.sending_options
-
-        out["SendingOptions"] = (
-            capo_pinpoint_email.types.sending_options.serialize_json(
-                value["sending_options"]
-            )
-        )
-    if "tags" in value:
-        import capo_pinpoint_email.types.tag_list
-
-        out["Tags"] = capo_pinpoint_email.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetConfigurationSetResponse:
     out: GetConfigurationSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetName") is not None:

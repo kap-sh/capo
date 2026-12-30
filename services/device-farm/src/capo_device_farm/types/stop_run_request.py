@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopRunRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopRunRequest:
-    out: StopRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    return out

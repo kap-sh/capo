@@ -11,8 +11,3 @@ class DisassociateServiceQuotaTemplateRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: DisassociateServiceQuotaTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisassociateServiceQuotaTemplateRequest:
-    out: DisassociateServiceQuotaTemplateRequest = {}  # type: ignore[typeddict-item]
-    return out

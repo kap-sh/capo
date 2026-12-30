@@ -18,12 +18,3 @@ def serialize_json(value: DeleteConsentPortalRequest) -> dict:
     out: dict = {}
     out["consentPortalIdentifier"] = value["consent_portal_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteConsentPortalRequest:
-    out: DeleteConsentPortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("consentPortalIdentifier") is not None:
-        out["consent_portal_identifier"] = data["consentPortalIdentifier"]
-    else:
-        out["consent_portal_identifier"] = ""
-    return out

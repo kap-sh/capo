@@ -27,22 +27,6 @@ class DataProtectionSettingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProtectionSettingsSummary) -> dict:
-    out: dict = {}
-    out["dataProtectionSettingsArn"] = value["data_protection_settings_arn"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "creation_date" in value:
-        import capo_workspaces_web.types.timestamp
-
-        out["creationDate"] = capo_workspaces_web.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataProtectionSettingsSummary:
     out: DataProtectionSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("dataProtectionSettingsArn") is not None:

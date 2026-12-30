@@ -34,35 +34,6 @@ class TrainingPlanExtensionOffering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingPlanExtensionOffering) -> dict:
-    out: dict = {}
-    if "training_plan_extension_offering_id" in value:
-        out["TrainingPlanExtensionOfferingId"] = value[
-            "training_plan_extension_offering_id"
-        ]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "start_date" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["StartDate"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["start_date"]
-        )
-    if "end_date" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndDate"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_date"]
-        )
-    if "duration_hours" in value:
-        out["DurationHours"] = value["duration_hours"]
-    if "upfront_fee" in value:
-        out["UpfrontFee"] = value["upfront_fee"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingPlanExtensionOffering:
     out: TrainingPlanExtensionOffering = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanExtensionOfferingId") is not None:

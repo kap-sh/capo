@@ -26,18 +26,3 @@ def serialize_json(value: CreateWebhookRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateWebhookRequest:
-    out: CreateWebhookRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    else:
-        out["branch_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

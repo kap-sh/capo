@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_textract.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_textract.types.adapters_config
     import capo_textract.types.document
@@ -69,53 +67,6 @@ def serialize_aws_json_1_1(value: AnalyzeDocumentRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AnalyzeDocumentRequest:
-    out: AnalyzeDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Document") is not None:
-        import capo_textract.types.document
-
-        out["document"] = capo_textract.types.document.deserialize_aws_json_1_1(
-            data["Document"]
-        )
-    else:
-        raise DeserializationError("AnalyzeDocumentRequest.document required")
-    if data.get("FeatureTypes") is not None:
-        import capo_textract.types.feature_types
-
-        out["feature_types"] = (
-            capo_textract.types.feature_types.deserialize_aws_json_1_1(
-                data["FeatureTypes"]
-            )
-        )
-    else:
-        out["feature_types"] = []
-    if data.get("HumanLoopConfig") is not None:
-        import capo_textract.types.human_loop_config
-
-        out["human_loop_config"] = (
-            capo_textract.types.human_loop_config.deserialize_aws_json_1_1(
-                data["HumanLoopConfig"]
-            )
-        )
-    if data.get("QueriesConfig") is not None:
-        import capo_textract.types.queries_config
-
-        out["queries_config"] = (
-            capo_textract.types.queries_config.deserialize_aws_json_1_1(
-                data["QueriesConfig"]
-            )
-        )
-    if data.get("AdaptersConfig") is not None:
-        import capo_textract.types.adapters_config
-
-        out["adapters_config"] = (
-            capo_textract.types.adapters_config.deserialize_aws_json_1_1(
-                data["AdaptersConfig"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AnalyzeDocumentRequest) -> dict:
     out: dict = {}
@@ -144,46 +95,5 @@ def serialize_cbor(value: AnalyzeDocumentRequest) -> dict:
 
         out["AdaptersConfig"] = capo_textract.types.adapters_config.serialize_cbor(
             value["adapters_config"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> AnalyzeDocumentRequest:
-    out: AnalyzeDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Document") is not None:
-        import capo_textract.types.document
-
-        out["document"] = capo_textract.types.document.deserialize_cbor(
-            data["Document"]
-        )
-    else:
-        raise DeserializationError("AnalyzeDocumentRequest.document required")
-    if data.get("FeatureTypes") is not None:
-        import capo_textract.types.feature_types
-
-        out["feature_types"] = capo_textract.types.feature_types.deserialize_cbor(
-            data["FeatureTypes"]
-        )
-    else:
-        out["feature_types"] = []
-    if data.get("HumanLoopConfig") is not None:
-        import capo_textract.types.human_loop_config
-
-        out["human_loop_config"] = (
-            capo_textract.types.human_loop_config.deserialize_cbor(
-                data["HumanLoopConfig"]
-            )
-        )
-    if data.get("QueriesConfig") is not None:
-        import capo_textract.types.queries_config
-
-        out["queries_config"] = capo_textract.types.queries_config.deserialize_cbor(
-            data["QueriesConfig"]
-        )
-    if data.get("AdaptersConfig") is not None:
-        import capo_textract.types.adapters_config
-
-        out["adapters_config"] = capo_textract.types.adapters_config.deserialize_cbor(
-            data["AdaptersConfig"]
         )
     return out

@@ -16,15 +16,6 @@ class GetAgentConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentConfigurationResponse) -> dict:
-    out: dict = {}
-    if "agent_id" in value:
-        out["agentId"] = value["agent_id"]
-    if "tasking_document" in value:
-        out["taskingDocument"] = value["tasking_document"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAgentConfigurationResponse:
     out: GetAgentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:

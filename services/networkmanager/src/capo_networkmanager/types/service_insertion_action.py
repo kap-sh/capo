@@ -25,35 +25,6 @@ class ServiceInsertionAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceInsertionAction) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_networkmanager.types.segment_action_service_insertion
-
-        out["Action"] = (
-            capo_networkmanager.types.segment_action_service_insertion.serialize_json(
-                value["action"]
-            )
-        )
-    if "mode" in value:
-        import capo_networkmanager.types.send_via_mode
-
-        out["Mode"] = capo_networkmanager.types.send_via_mode.serialize_json(
-            value["mode"]
-        )
-    if "when_sent_to" in value:
-        import capo_networkmanager.types.when_sent_to
-
-        out["WhenSentTo"] = capo_networkmanager.types.when_sent_to.serialize_json(
-            value["when_sent_to"]
-        )
-    if "via" in value:
-        import capo_networkmanager.types.via
-
-        out["Via"] = capo_networkmanager.types.via.serialize_json(value["via"])
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceInsertionAction:
     out: ServiceInsertionAction = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:

@@ -16,19 +16,6 @@ class GetMedicalScribeStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMedicalScribeStreamResponse) -> dict:
-    out: dict = {}
-    if "medical_scribe_stream_details" in value:
-        import capo_transcribe_streaming.types.medical_scribe_stream_details
-
-        out["MedicalScribeStreamDetails"] = (
-            capo_transcribe_streaming.types.medical_scribe_stream_details.serialize_json(
-                value["medical_scribe_stream_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMedicalScribeStreamResponse:
     out: GetMedicalScribeStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("MedicalScribeStreamDetails") is not None:

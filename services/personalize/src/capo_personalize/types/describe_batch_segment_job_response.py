@@ -16,19 +16,6 @@ class DescribeBatchSegmentJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBatchSegmentJobResponse) -> dict:
-    out: dict = {}
-    if "batch_segment_job" in value:
-        import capo_personalize.types.batch_segment_job
-
-        out["batchSegmentJob"] = (
-            capo_personalize.types.batch_segment_job.serialize_aws_json_1_1(
-                value["batch_segment_job"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeBatchSegmentJobResponse:
     out: DescribeBatchSegmentJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchSegmentJob") is not None:

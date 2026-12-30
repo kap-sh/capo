@@ -16,19 +16,6 @@ class PutAggregationAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAggregationAuthorizationResponse) -> dict:
-    out: dict = {}
-    if "aggregation_authorization" in value:
-        import capo_config_service.types.aggregation_authorization
-
-        out["AggregationAuthorization"] = (
-            capo_config_service.types.aggregation_authorization.serialize_aws_json_1_1(
-                value["aggregation_authorization"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutAggregationAuthorizationResponse:
     out: PutAggregationAuthorizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AggregationAuthorization") is not None:

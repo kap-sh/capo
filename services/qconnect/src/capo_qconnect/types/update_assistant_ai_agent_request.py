@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_qconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_qconnect.types.ai_agent_configuration_data
     import capo_qconnect.types.ai_agent_type
@@ -41,31 +39,4 @@ def serialize_json(value: UpdateAssistantAIAgentRequest) -> dict:
     )
     if "orchestrator_use_case" in value:
         out["orchestratorUseCase"] = value["orchestrator_use_case"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateAssistantAIAgentRequest:
-    out: UpdateAssistantAIAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("aiAgentType") is not None:
-        out["ai_agent_type"] = data["aiAgentType"]
-    else:
-        out["ai_agent_type"] = ""
-    if data.get("configuration") is not None:
-        import capo_qconnect.types.ai_agent_configuration_data
-
-        out["configuration"] = (
-            capo_qconnect.types.ai_agent_configuration_data.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateAssistantAIAgentRequest.configuration required"
-        )
-    if data.get("orchestratorUseCase") is not None:
-        out["orchestrator_use_case"] = data["orchestratorUseCase"]
     return out

@@ -39,49 +39,6 @@ class EntitledImageDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntitledImageDetail) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "image_digest" in value:
-        out["imageDigest"] = value["image_digest"]
-    if "image_tags" in value:
-        import capo_ecr_public.types.image_tag_list
-
-        out["imageTags"] = capo_ecr_public.types.image_tag_list.serialize_aws_json_1_1(
-            value["image_tags"]
-        )
-    if "image_size_in_bytes" in value:
-        out["imageSizeInBytes"] = value["image_size_in_bytes"]
-    if "image_pushed_at" in value:
-        import capo_ecr_public.types.push_timestamp
-
-        out["imagePushedAt"] = (
-            capo_ecr_public.types.push_timestamp.serialize_aws_json_1_1(
-                value["image_pushed_at"]
-            )
-        )
-    if "image_manifest_media_type" in value:
-        out["imageManifestMediaType"] = value["image_manifest_media_type"]
-    if "artifact_media_type" in value:
-        out["artifactMediaType"] = value["artifact_media_type"]
-    if "image_status" in value:
-        import capo_ecr_public.types.image_status
-
-        out["imageStatus"] = capo_ecr_public.types.image_status.serialize_aws_json_1_1(
-            value["image_status"]
-        )
-    if "scheduled_deletion_at" in value:
-        import capo_ecr_public.types.timestamp
-
-        out["scheduledDeletionAt"] = (
-            capo_ecr_public.types.timestamp.serialize_aws_json_1_1(
-                value["scheduled_deletion_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntitledImageDetail:
     out: EntitledImageDetail = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

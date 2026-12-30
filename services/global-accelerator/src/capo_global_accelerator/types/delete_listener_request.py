@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteListenerRequest) -> dict:
     out: dict = {}
     out["ListenerArn"] = value["listener_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteListenerRequest:
-    out: DeleteListenerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ListenerArn") is not None:
-        out["listener_arn"] = data["ListenerArn"]
-    else:
-        out["listener_arn"] = ""
-    return out

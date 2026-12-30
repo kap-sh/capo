@@ -27,16 +27,3 @@ def serialize_json(value: DataProductVisibilityFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DataProductVisibilityFilter:
-    out: DataProductVisibilityFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ValueList") is not None:
-        import capo_marketplace_catalog.types.data_product_visibility_filter_value_list
-
-        out["value_list"] = (
-            capo_marketplace_catalog.types.data_product_visibility_filter_value_list.deserialize_json(
-                data["ValueList"]
-            )
-        )
-    return out

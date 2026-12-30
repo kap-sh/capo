@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockruntime#GuardrailChecksRole``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The role of the message sender in the conversation.</p>"""
 GuardrailChecksRole: TypeAlias = Literal[
@@ -13,7 +13,3 @@ GuardrailChecksRole: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GuardrailChecksRole) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GuardrailChecksRole:
-    return cast(GuardrailChecksRole, data)

@@ -16,12 +16,6 @@ class SuggestedMessageDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestedMessageDataDetails) -> dict:
-    out: dict = {}
-    out["messageText"] = value["message_text"]
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestedMessageDataDetails:
     out: SuggestedMessageDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("messageText") is not None:

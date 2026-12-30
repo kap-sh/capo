@@ -23,23 +23,6 @@ class BatchDeleteDocumentResponseFailedDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteDocumentResponseFailedDocument) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "data_source_id" in value:
-        out["DataSourceId"] = value["data_source_id"]
-    if "error_code" in value:
-        import capo_kendra.types.error_code
-
-        out["ErrorCode"] = capo_kendra.types.error_code.serialize_aws_json_1_1(
-            value["error_code"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDeleteDocumentResponseFailedDocument:
     out: BatchDeleteDocumentResponseFailedDocument = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

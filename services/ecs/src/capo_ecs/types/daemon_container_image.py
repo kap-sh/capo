@@ -18,17 +18,6 @@ class DaemonContainerImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonContainerImage) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["containerName"] = value["container_name"]
-    if "image_digest" in value:
-        out["imageDigest"] = value["image_digest"]
-    if "image" in value:
-        out["image"] = value["image"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonContainerImage:
     out: DaemonContainerImage = {}  # type: ignore[typeddict-item]
     if data.get("containerName") is not None:

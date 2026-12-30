@@ -17,25 +17,6 @@ class BatchCreateRelatedItemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateRelatedItemResponse) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.batch_create_related_item_success_entry_list
-
-    out["successfulItems"] = (
-        capo_connectcases.types.batch_create_related_item_success_entry_list.serialize_json(
-            value["successful_items"]
-        )
-    )
-    import capo_connectcases.types.batch_create_related_item_error_entry_list
-
-    out["failedItems"] = (
-        capo_connectcases.types.batch_create_related_item_error_entry_list.serialize_json(
-            value["failed_items"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateRelatedItemResponse:
     out: BatchCreateRelatedItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulItems") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: WaypointOptimizationDrivingDistanceOptions) -> dict:
     out: dict = {}
     out["DrivingDistance"] = value.get("driving_distance", 5)
     return out
-
-
-def deserialize_json(data: dict) -> WaypointOptimizationDrivingDistanceOptions:
-    out: WaypointOptimizationDrivingDistanceOptions = {}  # type: ignore[typeddict-item]
-    if data.get("DrivingDistance") is not None:
-        out["driving_distance"] = data["DrivingDistance"]
-    else:
-        out["driving_distance"] = 5
-    return out

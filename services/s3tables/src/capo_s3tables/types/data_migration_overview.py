@@ -19,23 +19,6 @@ class DataMigrationOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataMigrationOverview) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.maintenance_settings
-
-    out["maintenanceSettings"] = (
-        capo_s3tables.types.maintenance_settings.serialize_json(
-            value["maintenance_settings"]
-        )
-    )
-    import capo_s3tables.types.migration_policies
-
-    out["migrationPolicies"] = capo_s3tables.types.migration_policies.serialize_json(
-        value["migration_policies"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataMigrationOverview:
     out: DataMigrationOverview = {}  # type: ignore[typeddict-item]
     if data.get("maintenanceSettings") is not None:

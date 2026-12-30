@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boxed_integer
     import capo_ec2.types.string
@@ -76,48 +74,3 @@ def serialize_ec2_query(
         )
     if "route_preference" in value:
         pairs.append((f"{key_prefix}RoutePreference", str(value["route_preference"])))
-
-
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRequest:
-    out: VirtualEdgeNetworkGatewayRouteRequest = {}  # type: ignore[typeddict-item]
-    child_ipv4_destination_cidr_block = el.find("Ipv4DestinationCidrBlock")
-    if child_ipv4_destination_cidr_block is not None:
-        out["ipv4_destination_cidr_block"] = str(
-            child_ipv4_destination_cidr_block.text or ""
-        )
-    child_ipv6_destination_cidr_block = el.find("Ipv6DestinationCidrBlock")
-    if child_ipv6_destination_cidr_block is not None:
-        out["ipv6_destination_cidr_block"] = str(
-            child_ipv6_destination_cidr_block.text or ""
-        )
-    child_target_type = el.find("TargetType")
-    if child_target_type is not None:
-        import capo_ec2.types.virtual_edge_network_gateway_route_target_type
-
-        out["target_type"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_target_type.deserialize_ec2_query(
-                child_target_type
-            )
-        )
-    child_targets = el.find("Target")
-    if child_targets is not None:
-        import capo_ec2.types.virtual_edge_network_gateway_route_target_request_list
-
-        out["targets"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_target_request_list.deserialize_ec2_query(
-                child_targets
-            )
-        )
-    child_reachability_scopes = el.find("ReachabilityScope")
-    if child_reachability_scopes is not None:
-        import capo_ec2.types.virtual_edge_network_gateway_route_reachability_scope_list
-
-        out["reachability_scopes"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_reachability_scope_list.deserialize_ec2_query(
-                child_reachability_scopes
-            )
-        )
-    child_route_preference = el.find("RoutePreference")
-    if child_route_preference is not None:
-        out["route_preference"] = int(child_route_preference.text or "")
-    return out

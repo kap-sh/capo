@@ -44,40 +44,6 @@ class RulesetItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RulesetItem) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "create_date" in value:
-        import capo_databrew.types.date
-
-        out["CreateDate"] = capo_databrew.types.date.serialize_json(
-            value["create_date"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "last_modified_by" in value:
-        out["LastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_date" in value:
-        import capo_databrew.types.date
-
-        out["LastModifiedDate"] = capo_databrew.types.date.serialize_json(
-            value["last_modified_date"]
-        )
-    out["Name"] = value["name"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    out["RuleCount"] = value.get("rule_count", 0)
-    if "tags" in value:
-        import capo_databrew.types.tag_map
-
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
-    out["TargetArn"] = value["target_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RulesetItem:
     out: RulesetItem = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

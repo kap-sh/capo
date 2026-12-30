@@ -25,17 +25,3 @@ def serialize_xml(
     value: ListHostedZonesByNameRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> ListHostedZonesByNameRequest:
-    out: ListHostedZonesByNameRequest = {}  # type: ignore[typeddict-item]
-    child_dns_name = el.find("DNSName")
-    if child_dns_name is not None:
-        out["dns_name"] = str(child_dns_name.text or "")
-    child_hosted_zone_id = el.find("HostedZoneId")
-    if child_hosted_zone_id is not None:
-        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    return out

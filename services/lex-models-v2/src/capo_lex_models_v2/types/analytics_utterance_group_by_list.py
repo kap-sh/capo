@@ -22,18 +22,3 @@ def serialize_json(value: AnalyticsUtteranceGroupByList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> AnalyticsUtteranceGroupByList:
-    import capo_lex_models_v2.types.analytics_utterance_group_by_specification
-
-    out: AnalyticsUtteranceGroupByList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lex_models_v2.types.analytics_utterance_group_by_specification.deserialize_json(
-                item
-            )
-        )
-    return out

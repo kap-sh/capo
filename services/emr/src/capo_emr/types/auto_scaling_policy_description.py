@@ -22,31 +22,6 @@ class AutoScalingPolicyDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoScalingPolicyDescription) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_emr.types.auto_scaling_policy_status
-
-        out["Status"] = (
-            capo_emr.types.auto_scaling_policy_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "constraints" in value:
-        import capo_emr.types.scaling_constraints
-
-        out["Constraints"] = capo_emr.types.scaling_constraints.serialize_aws_json_1_1(
-            value["constraints"]
-        )
-    if "rules" in value:
-        import capo_emr.types.scaling_rule_list
-
-        out["Rules"] = capo_emr.types.scaling_rule_list.serialize_aws_json_1_1(
-            value["rules"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutoScalingPolicyDescription:
     out: AutoScalingPolicyDescription = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

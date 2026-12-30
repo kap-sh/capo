@@ -11,9 +11,5 @@ AgentInsightStoreStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentInsightStoreStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AgentInsightStoreStatus:
     return cast(AgentInsightStoreStatus, data)

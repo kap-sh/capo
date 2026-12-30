@@ -41,29 +41,6 @@ def serialize_json(value: WrappedKey) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WrappedKey:
-    out: WrappedKey = {}  # type: ignore[typeddict-item]
-    if data.get("WrappedKeyMaterial") is not None:
-        import capo_payment_cryptography_data.types.wrapped_key_material
-
-        out["wrapped_key_material"] = (
-            capo_payment_cryptography_data.types.wrapped_key_material.deserialize_json(
-                data["WrappedKeyMaterial"]
-            )
-        )
-    else:
-        out["wrapped_key_material"] = {"$unknown": {"name": ""}}
-    if data.get("KeyCheckValueAlgorithm") is not None:
-        import capo_payment_cryptography_data.types.key_check_value_algorithm
-
-        out["key_check_value_algorithm"] = (
-            capo_payment_cryptography_data.types.key_check_value_algorithm.deserialize_json(
-                data["KeyCheckValueAlgorithm"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: WrappedKey) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_material" in value:

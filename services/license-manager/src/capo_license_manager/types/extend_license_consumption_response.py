@@ -19,15 +19,6 @@ class ExtendLicenseConsumptionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtendLicenseConsumptionResponse) -> dict:
-    out: dict = {}
-    if "license_consumption_token" in value:
-        out["LicenseConsumptionToken"] = value["license_consumption_token"]
-    if "expiration" in value:
-        out["Expiration"] = value["expiration"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExtendLicenseConsumptionResponse:
     out: ExtendLicenseConsumptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConsumptionToken") is not None:

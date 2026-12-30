@@ -16,13 +16,6 @@ class CreateUserProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserProfileResponse) -> dict:
-    out: dict = {}
-    if "user_profile_arn" in value:
-        out["UserProfileArn"] = value["user_profile_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateUserProfileResponse:
     out: CreateUserProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserProfileArn") is not None:

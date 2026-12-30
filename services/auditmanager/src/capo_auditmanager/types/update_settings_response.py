@@ -14,17 +14,6 @@ class UpdateSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSettingsResponse) -> dict:
-    out: dict = {}
-    if "settings" in value:
-        import capo_auditmanager.types.settings
-
-        out["settings"] = capo_auditmanager.types.settings.serialize_json(
-            value["settings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSettingsResponse:
     out: UpdateSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:

@@ -25,24 +25,3 @@ def serialize_json(value: PutFunctionRecursionConfigRequest) -> dict:
         value["recursive_loop"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutFunctionRecursionConfigRequest:
-    out: PutFunctionRecursionConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("RecursiveLoop") is not None:
-        import capo_lambda.types.recursive_loop
-
-        out["recursive_loop"] = capo_lambda.types.recursive_loop.deserialize_json(
-            data["RecursiveLoop"]
-        )
-    else:
-        import typing
-
-        out["recursive_loop"] = typing.cast(
-            "capo_lambda.types.recursive_loop.RecursiveLoop", ""
-        )
-    return out

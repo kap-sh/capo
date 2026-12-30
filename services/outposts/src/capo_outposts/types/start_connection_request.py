@@ -35,22 +35,3 @@ def serialize_json(value: StartConnectionRequest) -> dict:
     out["ClientPublicKey"] = value["client_public_key"]
     out["NetworkInterfaceDeviceIndex"] = value["network_interface_device_index"]
     return out
-
-
-def deserialize_json(data: dict) -> StartConnectionRequest:
-    out: StartConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceSerialNumber") is not None:
-        out["device_serial_number"] = data["DeviceSerialNumber"]
-    if data.get("AssetId") is not None:
-        out["asset_id"] = data["AssetId"]
-    else:
-        out["asset_id"] = ""
-    if data.get("ClientPublicKey") is not None:
-        out["client_public_key"] = data["ClientPublicKey"]
-    else:
-        out["client_public_key"] = ""
-    if data.get("NetworkInterfaceDeviceIndex") is not None:
-        out["network_interface_device_index"] = data["NetworkInterfaceDeviceIndex"]
-    else:
-        out["network_interface_device_index"] = 0
-    return out

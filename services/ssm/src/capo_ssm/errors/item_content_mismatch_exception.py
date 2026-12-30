@@ -20,15 +20,6 @@ class ItemContentMismatchException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ItemContentMismatchException_) -> dict:
-    out: dict = {}
-    if "type_name" in value:
-        out["TypeName"] = value["type_name"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ItemContentMismatchException_:
     out: ItemContentMismatchException_ = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:

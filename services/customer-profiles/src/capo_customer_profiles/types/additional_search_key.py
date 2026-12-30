@@ -26,22 +26,3 @@ def serialize_json(value: AdditionalSearchKey) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AdditionalSearchKey:
-    out: AdditionalSearchKey = {}  # type: ignore[typeddict-item]
-    if data.get("KeyName") is not None:
-        out["key_name"] = data["KeyName"]
-    else:
-        out["key_name"] = ""
-    if data.get("Values") is not None:
-        import capo_customer_profiles.types.request_value_list
-
-        out["values"] = (
-            capo_customer_profiles.types.request_value_list.deserialize_json(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

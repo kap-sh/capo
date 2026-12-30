@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_inspector2.errors import DeserializationError, SerializationError
+from capo_inspector2.errors import SerializationError
 from capo_inspector2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,32 +51,6 @@ def serialize_json(value: CreateIntegrationDetail) -> dict:
         }
     else:
         raise SerializationError("CreateIntegrationDetail: no variant present")
-
-
-def deserialize_json(data: dict) -> CreateIntegrationDetail:
-    if data.get("gitlabSelfManaged") is not None:
-        import capo_inspector2.types.create_git_lab_self_managed_integration_detail
-
-        return {
-            "gitlabSelfManaged": capo_inspector2.types.create_git_lab_self_managed_integration_detail.deserialize_json(
-                data["gitlabSelfManaged"]
-            )
-        }
-    elif data.get("githubEnterprise") is not None:
-        import capo_inspector2.types.create_git_hub_enterprise_integration_detail
-
-        return {
-            "githubEnterprise": capo_inspector2.types.create_git_hub_enterprise_integration_detail.deserialize_json(
-                data["githubEnterprise"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("CreateIntegrationDetail: no recognized variant key")
 
 
 def redact_sensitive(value: CreateIntegrationDetail) -> dict[str, Any]:

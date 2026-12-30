@@ -17,12 +17,3 @@ class GetProfileAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: GetProfileAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProfileAssociationRequest:
-    out: GetProfileAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileAssociationId") is not None:
-        out["profile_association_id"] = data["ProfileAssociationId"]
-    else:
-        out["profile_association_id"] = ""
-    return out

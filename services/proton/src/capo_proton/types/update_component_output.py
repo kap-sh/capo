@@ -16,16 +16,6 @@ class UpdateComponentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateComponentOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.component
-
-    out["component"] = capo_proton.types.component.serialize_aws_json_1_0(
-        value["component"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateComponentOutput:
     out: UpdateComponentOutput = {}  # type: ignore[typeddict-item]
     if data.get("component") is not None:

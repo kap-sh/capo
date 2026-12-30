@@ -19,10 +19,3 @@ def serialize_json(value: JobsFilter) -> dict:
     if "job_status" in value:
         out["JobStatus"] = value["job_status"]
     return out
-
-
-def deserialize_json(data: dict) -> JobsFilter:
-    out: JobsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("JobStatus") is not None:
-        out["job_status"] = data["JobStatus"]
-    return out

@@ -20,24 +20,6 @@ class EntryDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntryDescription) -> dict:
-    out: dict = {}
-    if "entry_detail" in value:
-        import capo_fms.types.network_acl_entry
-
-        out["EntryDetail"] = capo_fms.types.network_acl_entry.serialize_aws_json_1_1(
-            value["entry_detail"]
-        )
-    out["EntryRuleNumber"] = value.get("entry_rule_number", 0)
-    if "entry_type" in value:
-        import capo_fms.types.entry_type
-
-        out["EntryType"] = capo_fms.types.entry_type.serialize_aws_json_1_1(
-            value["entry_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntryDescription:
     out: EntryDescription = {}  # type: ignore[typeddict-item]
     if data.get("EntryDetail") is not None:
@@ -60,22 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> EntryDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntryDescription) -> dict:
-    out: dict = {}
-    if "entry_detail" in value:
-        import capo_fms.types.network_acl_entry
-
-        out["EntryDetail"] = capo_fms.types.network_acl_entry.serialize_cbor(
-            value["entry_detail"]
-        )
-    out["EntryRuleNumber"] = value.get("entry_rule_number", 0)
-    if "entry_type" in value:
-        import capo_fms.types.entry_type
-
-        out["EntryType"] = capo_fms.types.entry_type.serialize_cbor(value["entry_type"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> EntryDescription:
     out: EntryDescription = {}  # type: ignore[typeddict-item]
     if data.get("EntryDetail") is not None:

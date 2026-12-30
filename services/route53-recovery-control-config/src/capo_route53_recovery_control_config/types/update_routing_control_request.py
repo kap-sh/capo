@@ -28,12 +28,3 @@ def serialize_json(value: UpdateRoutingControlRequest) -> dict:
     if "routing_control_name" in value:
         out["RoutingControlName"] = value["routing_control_name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRoutingControlRequest:
-    out: UpdateRoutingControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RoutingControlArn") is not None:
-        out["routing_control_arn"] = data["RoutingControlArn"]
-    if data.get("RoutingControlName") is not None:
-        out["routing_control_name"] = data["RoutingControlName"]
-    return out

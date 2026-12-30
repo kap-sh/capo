@@ -11,15 +11,6 @@ CapacityProvidersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProvidersList) -> list:
-    import capo_lambda.types.capacity_provider
-
-    out: list = []
-    for item in value:
-        out.append(capo_lambda.types.capacity_provider.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CapacityProvidersList:
     import capo_lambda.types.capacity_provider
 

@@ -19,21 +19,6 @@ class ListCommandExecutionsForSandboxOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCommandExecutionsForSandboxOutput) -> dict:
-    out: dict = {}
-    if "command_executions" in value:
-        import capo_codebuild.types.command_executions
-
-        out["commandExecutions"] = (
-            capo_codebuild.types.command_executions.serialize_aws_json_1_1(
-                value["command_executions"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCommandExecutionsForSandboxOutput:
     out: ListCommandExecutionsForSandboxOutput = {}  # type: ignore[typeddict-item]
     if data.get("commandExecutions") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListCommandExecutionsForSandboxOutpu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCommandExecutionsForSandboxOutput) -> dict:
-    out: dict = {}
-    if "command_executions" in value:
-        import capo_codebuild.types.command_executions
-
-        out["commandExecutions"] = (
-            capo_codebuild.types.command_executions.serialize_cbor(
-                value["command_executions"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListCommandExecutionsForSandboxOutput:
     out: ListCommandExecutionsForSandboxOutput = {}  # type: ignore[typeddict-item]
     if data.get("commandExecutions") is not None:

@@ -33,29 +33,3 @@ def serialize_xml(
     )
     if "dry_run" in value:
         SubElement(el, "DryRun").text = "true" if value["dry_run"] else "false"
-
-
-def deserialize_xml(el: Element) -> UpdateHostedZoneTierRequest:
-    out: UpdateHostedZoneTierRequest = {}  # type: ignore[typeddict-item]
-    child_hosted_zone_id = el.find("HostedZoneId")
-    if child_hosted_zone_id is not None:
-        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
-    else:
-        out["hosted_zone_id"] = ""
-    child_hosted_zone_tier = el.find("HostedZoneTier")
-    if child_hosted_zone_tier is not None:
-        import capo_route_53.types.hosted_zone_tier
-
-        out["hosted_zone_tier"] = capo_route_53.types.hosted_zone_tier.deserialize_xml(
-            child_hosted_zone_tier
-        )
-    else:
-        import typing
-
-        out["hosted_zone_tier"] = typing.cast(
-            "capo_route_53.types.hosted_zone_tier.HostedZoneTier", ""
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

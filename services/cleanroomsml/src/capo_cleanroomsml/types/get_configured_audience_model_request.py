@@ -17,12 +17,3 @@ class GetConfiguredAudienceModelRequest(TypedDict, closed=True):
 def serialize_json(value: GetConfiguredAudienceModelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetConfiguredAudienceModelRequest:
-    out: GetConfiguredAudienceModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configuredAudienceModelArn") is not None:
-        out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]
-    else:
-        out["configured_audience_model_arn"] = ""
-    return out

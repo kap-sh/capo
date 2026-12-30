@@ -42,27 +42,6 @@ def serialize_aws_json_1_0(value: ListPlanExecutionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListPlanExecutionsRequest:
-    out: ListPlanExecutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("planArn") is not None:
-        out["plan_arn"] = data["planArn"]
-    else:
-        out["plan_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("state") is not None:
-        import capo_arc_region_switch.types.execution_state
-
-        out["state"] = (
-            capo_arc_region_switch.types.execution_state.deserialize_aws_json_1_0(
-                data["state"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListPlanExecutionsRequest) -> dict:
     out: dict = {}
@@ -76,24 +55,5 @@ def serialize_cbor(value: ListPlanExecutionsRequest) -> dict:
 
         out["state"] = capo_arc_region_switch.types.execution_state.serialize_cbor(
             value["state"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListPlanExecutionsRequest:
-    out: ListPlanExecutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("planArn") is not None:
-        out["plan_arn"] = data["planArn"]
-    else:
-        out["plan_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("state") is not None:
-        import capo_arc_region_switch.types.execution_state
-
-        out["state"] = capo_arc_region_switch.types.execution_state.deserialize_cbor(
-            data["state"]
         )
     return out

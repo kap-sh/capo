@@ -31,45 +31,6 @@ class UnprocessedStatusEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedStatusEvent) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.instrumentation_type
-
-    out["InstrumentationType"] = (
-        capo_application_signals.types.instrumentation_type.serialize_json(
-            value["instrumentation_type"]
-        )
-    )
-    import capo_application_signals.types.dynamic_instrumentation_signal_type
-
-    out["SignalType"] = (
-        capo_application_signals.types.dynamic_instrumentation_signal_type.serialize_json(
-            value["signal_type"]
-        )
-    )
-    out["LocationHash"] = value["location_hash"]
-    import capo_application_signals.types.instrumentation_configuration_status
-
-    out["Status"] = (
-        capo_application_signals.types.instrumentation_configuration_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_application_signals.types._prelude.timestamp
-
-    out["Time"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["time"]
-    )
-    import capo_application_signals.types.unprocessed_status_event_failure_reason
-
-    out["FailedReason"] = (
-        capo_application_signals.types.unprocessed_status_event_failure_reason.serialize_json(
-            value["failed_reason"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedStatusEvent:
     out: UnprocessedStatusEvent = {}  # type: ignore[typeddict-item]
     if data.get("InstrumentationType") is not None:

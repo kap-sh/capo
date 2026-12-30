@@ -17,19 +17,6 @@ class ListUpdatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUpdatesResponse) -> dict:
-    out: dict = {}
-    if "update_ids" in value:
-        import capo_eks.types.string_list
-
-        out["updateIds"] = capo_eks.types.string_list.serialize_json(
-            value["update_ids"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListUpdatesResponse:
     out: ListUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("updateIds") is not None:

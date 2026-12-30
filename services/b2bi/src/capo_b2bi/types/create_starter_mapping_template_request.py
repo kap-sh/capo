@@ -41,38 +41,3 @@ def serialize_aws_json_1_0(value: CreateStarterMappingTemplateRequest) -> dict:
         value["template_details"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateStarterMappingTemplateRequest:
-    out: CreateStarterMappingTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("outputSampleLocation") is not None:
-        import capo_b2bi.types.s3_location
-
-        out["output_sample_location"] = (
-            capo_b2bi.types.s3_location.deserialize_aws_json_1_0(
-                data["outputSampleLocation"]
-            )
-        )
-    if data.get("mappingType") is not None:
-        import capo_b2bi.types.mapping_type
-
-        out["mapping_type"] = capo_b2bi.types.mapping_type.deserialize_aws_json_1_0(
-            data["mappingType"]
-        )
-    else:
-        import typing
-
-        out["mapping_type"] = typing.cast(
-            "capo_b2bi.types.mapping_type.MappingType", ""
-        )
-    if data.get("templateDetails") is not None:
-        import capo_b2bi.types.template_details
-
-        out["template_details"] = (
-            capo_b2bi.types.template_details.deserialize_aws_json_1_0(
-                data["templateDetails"]
-            )
-        )
-    else:
-        out["template_details"] = {"$unknown": {"name": ""}}
-    return out

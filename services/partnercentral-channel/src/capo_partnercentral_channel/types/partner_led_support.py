@@ -36,34 +36,3 @@ def serialize_aws_json_1_0(value: PartnerLedSupport) -> dict:
         )
     out["tamLocation"] = value["tam_location"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PartnerLedSupport:
-    out: PartnerLedSupport = {}  # type: ignore[typeddict-item]
-    if data.get("coverage") is not None:
-        import capo_partnercentral_channel.types.coverage
-
-        out["coverage"] = (
-            capo_partnercentral_channel.types.coverage.deserialize_aws_json_1_0(
-                data["coverage"]
-            )
-        )
-    else:
-        import typing
-
-        out["coverage"] = typing.cast(
-            "capo_partnercentral_channel.types.coverage.Coverage", ""
-        )
-    if data.get("provider") is not None:
-        import capo_partnercentral_channel.types.provider
-
-        out["provider"] = (
-            capo_partnercentral_channel.types.provider.deserialize_aws_json_1_0(
-                data["provider"]
-            )
-        )
-    if data.get("tamLocation") is not None:
-        out["tam_location"] = data["tamLocation"]
-    else:
-        out["tam_location"] = ""
-    return out

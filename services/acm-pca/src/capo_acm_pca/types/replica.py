@@ -25,29 +25,6 @@ class Replica(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Replica) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "status" in value:
-        import capo_acm_pca.types.certificate_authority_status
-
-        out["Status"] = (
-            capo_acm_pca.types.certificate_authority_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        import capo_acm_pca.types.failure_reason
-
-        out["FailureReason"] = capo_acm_pca.types.failure_reason.serialize_aws_json_1_1(
-            value["failure_reason"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Replica:
     out: Replica = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
@@ -74,27 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> Replica:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Replica) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "status" in value:
-        import capo_acm_pca.types.certificate_authority_status
-
-        out["Status"] = capo_acm_pca.types.certificate_authority_status.serialize_cbor(
-            value["status"]
-        )
-    if "failure_reason" in value:
-        import capo_acm_pca.types.failure_reason
-
-        out["FailureReason"] = capo_acm_pca.types.failure_reason.serialize_cbor(
-            value["failure_reason"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Replica:
     out: Replica = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

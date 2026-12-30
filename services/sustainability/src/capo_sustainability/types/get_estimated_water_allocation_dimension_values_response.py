@@ -17,18 +17,6 @@ class GetEstimatedWaterAllocationDimensionValuesResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEstimatedWaterAllocationDimensionValuesResponse) -> dict:
-    out: dict = {}
-    import capo_sustainability.types.dimension_entry_list
-
-    out["Results"] = capo_sustainability.types.dimension_entry_list.serialize_json(
-        value["results"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetEstimatedWaterAllocationDimensionValuesResponse:
     out: GetEstimatedWaterAllocationDimensionValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

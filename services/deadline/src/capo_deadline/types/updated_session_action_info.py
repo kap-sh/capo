@@ -94,49 +94,6 @@ def serialize_json(value: UpdatedSessionActionInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedSessionActionInfo:
-    out: UpdatedSessionActionInfo = {}  # type: ignore[typeddict-item]
-    if data.get("completedStatus") is not None:
-        import capo_deadline.types.completed_status
-
-        out["completed_status"] = capo_deadline.types.completed_status.deserialize_json(
-            data["completedStatus"]
-        )
-    if data.get("processExitCode") is not None:
-        out["process_exit_code"] = data["processExitCode"]
-    if data.get("progressMessage") is not None:
-        out["progress_message"] = data["progressMessage"]
-    if data.get("startedAt") is not None:
-        import datetime
-
-        out["started_at"] = datetime.datetime.fromisoformat(
-            data["startedAt"].replace("Z", "+00:00")
-        )
-    if data.get("endedAt") is not None:
-        import datetime
-
-        out["ended_at"] = datetime.datetime.fromisoformat(
-            data["endedAt"].replace("Z", "+00:00")
-        )
-    if data.get("updatedAt") is not None:
-        import datetime
-
-        out["updated_at"] = datetime.datetime.fromisoformat(
-            data["updatedAt"].replace("Z", "+00:00")
-        )
-    if data.get("progressPercent") is not None:
-        out["progress_percent"] = float(data["progressPercent"])
-    if data.get("manifests") is not None:
-        import capo_deadline.types.task_run_manifest_properties_list_request
-
-        out["manifests"] = (
-            capo_deadline.types.task_run_manifest_properties_list_request.deserialize_json(
-                data["manifests"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedSessionActionInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "progress_message" in value:

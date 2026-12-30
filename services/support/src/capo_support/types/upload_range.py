@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: UploadRange) -> dict:
     if "end_index" in value:
         out["endIndex"] = value["end_index"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UploadRange:
-    out: UploadRange = {}  # type: ignore[typeddict-item]
-    if data.get("startIndex") is not None:
-        out["start_index"] = data["startIndex"]
-    else:
-        out["start_index"] = 0
-    if data.get("endIndex") is not None:
-        out["end_index"] = data["endIndex"]
-    return out

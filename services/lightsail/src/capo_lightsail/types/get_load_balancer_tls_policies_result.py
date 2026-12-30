@@ -19,21 +19,6 @@ class GetLoadBalancerTlsPoliciesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLoadBalancerTlsPoliciesResult) -> dict:
-    out: dict = {}
-    if "tls_policies" in value:
-        import capo_lightsail.types.load_balancer_tls_policy_list
-
-        out["tlsPolicies"] = (
-            capo_lightsail.types.load_balancer_tls_policy_list.serialize_aws_json_1_1(
-                value["tls_policies"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerTlsPoliciesResult:
     out: GetLoadBalancerTlsPoliciesResult = {}  # type: ignore[typeddict-item]
     if data.get("tlsPolicies") is not None:

@@ -26,20 +26,3 @@ def serialize_json(value: GetParticipantRequest) -> dict:
     out["sessionId"] = value["session_id"]
     out["participantId"] = value["participant_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetParticipantRequest:
-    out: GetParticipantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("stageArn") is not None:
-        out["stage_arn"] = data["stageArn"]
-    else:
-        out["stage_arn"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("participantId") is not None:
-        out["participant_id"] = data["participantId"]
-    else:
-        out["participant_id"] = ""
-    return out

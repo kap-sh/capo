@@ -28,26 +28,3 @@ def serialize_json(value: DisassociateQueueQuickConnectsRequest) -> dict:
         value["quick_connect_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateQueueQuickConnectsRequest:
-    out: DisassociateQueueQuickConnectsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("QueueId") is not None:
-        out["queue_id"] = data["QueueId"]
-    else:
-        out["queue_id"] = ""
-    if data.get("QuickConnectIds") is not None:
-        import capo_connect.types.quick_connects_list
-
-        out["quick_connect_ids"] = (
-            capo_connect.types.quick_connects_list.deserialize_json(
-                data["QuickConnectIds"]
-            )
-        )
-    else:
-        out["quick_connect_ids"] = []
-    return out

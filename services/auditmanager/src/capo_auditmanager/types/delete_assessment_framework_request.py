@@ -17,12 +17,3 @@ class DeleteAssessmentFrameworkRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAssessmentFrameworkRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAssessmentFrameworkRequest:
-    out: DeleteAssessmentFrameworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("frameworkId") is not None:
-        out["framework_id"] = data["frameworkId"]
-    else:
-        out["framework_id"] = ""
-    return out

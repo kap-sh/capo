@@ -21,23 +21,9 @@ def serialize_aws_json_1_1(value: DeleteFleetRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteFleetRequest:
-    out: DeleteFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteFleetRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteFleetRequest:
-    out: DeleteFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
     return out

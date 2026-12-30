@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.deadline#UpdateQueueFleetAssociationStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UpdateQueueFleetAssociationStatus: TypeAlias = Literal[
     "ACTIVE",
@@ -12,7 +12,3 @@ UpdateQueueFleetAssociationStatus: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UpdateQueueFleetAssociationStatus) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UpdateQueueFleetAssociationStatus:
-    return cast(UpdateQueueFleetAssociationStatus, data)

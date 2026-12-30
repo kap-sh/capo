@@ -11,17 +11,6 @@ PipelineExecutionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineExecutionSummaryList) -> list:
-    import capo_iotsitewise.types.pipeline_execution_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iotsitewise.types.pipeline_execution_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> PipelineExecutionSummaryList:
     import capo_iotsitewise.types.pipeline_execution_summary
 

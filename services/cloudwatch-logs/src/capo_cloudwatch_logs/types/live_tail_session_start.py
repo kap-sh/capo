@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch_logs._protocol.eventstream import HeaderValue, Message
+from capo_cloudwatch_logs._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_cloudwatch_logs.types.filter_pattern
@@ -39,41 +39,6 @@ class LiveTailSessionStart(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LiveTailSessionStart) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "log_group_identifiers" in value:
-        import capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers
-
-        out["logGroupIdentifiers"] = (
-            capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers.serialize_aws_json_1_1(
-                value["log_group_identifiers"]
-            )
-        )
-    if "log_stream_names" in value:
-        import capo_cloudwatch_logs.types.input_log_stream_names
-
-        out["logStreamNames"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.serialize_aws_json_1_1(
-                value["log_stream_names"]
-            )
-        )
-    if "log_stream_name_prefixes" in value:
-        import capo_cloudwatch_logs.types.input_log_stream_names
-
-        out["logStreamNamePrefixes"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.serialize_aws_json_1_1(
-                value["log_stream_name_prefixes"]
-            )
-        )
-    if "log_event_filter_pattern" in value:
-        out["logEventFilterPattern"] = value["log_event_filter_pattern"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionStart:
     out: LiveTailSessionStart = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
@@ -107,17 +72,6 @@ def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionStart:
     if data.get("logEventFilterPattern") is not None:
         out["log_event_filter_pattern"] = data["logEventFilterPattern"]
     return out
-
-
-def serialize_event_aws_json_1_1(value: LiveTailSessionStart) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "sessionStart",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_aws_json_1_1(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_aws_json_1_1(message: Message) -> LiveTailSessionStart:

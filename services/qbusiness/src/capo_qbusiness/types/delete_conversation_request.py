@@ -23,18 +23,3 @@ class DeleteConversationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteConversationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteConversationRequest:
-    out: DeleteConversationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("conversationId") is not None:
-        out["conversation_id"] = data["conversationId"]
-    else:
-        out["conversation_id"] = ""
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    return out

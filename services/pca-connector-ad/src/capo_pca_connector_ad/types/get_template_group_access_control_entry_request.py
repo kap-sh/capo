@@ -22,16 +22,3 @@ class GetTemplateGroupAccessControlEntryRequest(TypedDict, closed=True):
 def serialize_json(value: GetTemplateGroupAccessControlEntryRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTemplateGroupAccessControlEntryRequest:
-    out: GetTemplateGroupAccessControlEntryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateArn") is not None:
-        out["template_arn"] = data["TemplateArn"]
-    else:
-        out["template_arn"] = ""
-    if data.get("GroupSecurityIdentifier") is not None:
-        out["group_security_identifier"] = data["GroupSecurityIdentifier"]
-    else:
-        out["group_security_identifier"] = ""
-    return out

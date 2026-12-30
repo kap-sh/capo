@@ -37,32 +37,3 @@ def serialize_json(value: UpdateUserRequest) -> dict:
             value["user_aliases_to_delete"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateUserRequest:
-    out: UpdateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("userAliasesToUpdate") is not None:
-        import capo_qbusiness.types.user_aliases
-
-        out["user_aliases_to_update"] = (
-            capo_qbusiness.types.user_aliases.deserialize_json(
-                data["userAliasesToUpdate"]
-            )
-        )
-    if data.get("userAliasesToDelete") is not None:
-        import capo_qbusiness.types.user_aliases
-
-        out["user_aliases_to_delete"] = (
-            capo_qbusiness.types.user_aliases.deserialize_json(
-                data["userAliasesToDelete"]
-            )
-        )
-    return out

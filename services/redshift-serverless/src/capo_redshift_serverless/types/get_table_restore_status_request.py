@@ -13,12 +13,3 @@ def serialize_aws_json_1_1(value: GetTableRestoreStatusRequest) -> dict:
     out: dict = {}
     out["tableRestoreRequestId"] = value["table_restore_request_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetTableRestoreStatusRequest:
-    out: GetTableRestoreStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableRestoreRequestId") is not None:
-        out["table_restore_request_id"] = data["tableRestoreRequestId"]
-    else:
-        out["table_restore_request_id"] = ""
-    return out

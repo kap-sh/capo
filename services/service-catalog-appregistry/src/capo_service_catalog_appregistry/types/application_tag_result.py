@@ -29,31 +29,6 @@ class ApplicationTagResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationTagResult) -> dict:
-    out: dict = {}
-    if "application_tag_status" in value:
-        import capo_service_catalog_appregistry.types.application_tag_status
-
-        out["applicationTagStatus"] = (
-            capo_service_catalog_appregistry.types.application_tag_status.serialize_json(
-                value["application_tag_status"]
-            )
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "resources" in value:
-        import capo_service_catalog_appregistry.types.resources_list
-
-        out["resources"] = (
-            capo_service_catalog_appregistry.types.resources_list.serialize_json(
-                value["resources"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationTagResult:
     out: ApplicationTagResult = {}  # type: ignore[typeddict-item]
     if data.get("applicationTagStatus") is not None:

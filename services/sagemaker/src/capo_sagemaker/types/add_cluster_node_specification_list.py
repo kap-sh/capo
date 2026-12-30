@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: AddClusterNodeSpecificationList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> AddClusterNodeSpecificationList:
-    import capo_sagemaker.types.add_cluster_node_specification
-
-    out: AddClusterNodeSpecificationList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker.types.add_cluster_node_specification.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

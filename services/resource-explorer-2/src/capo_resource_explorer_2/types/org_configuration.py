@@ -16,14 +16,6 @@ class OrgConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrgConfiguration) -> dict:
-    out: dict = {}
-    out["AWSServiceAccessStatus"] = value["aws_service_access_status"]
-    if "service_linked_role" in value:
-        out["ServiceLinkedRole"] = value["service_linked_role"]
-    return out
-
-
 def deserialize_json(data: dict) -> OrgConfiguration:
     out: OrgConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AWSServiceAccessStatus") is not None:

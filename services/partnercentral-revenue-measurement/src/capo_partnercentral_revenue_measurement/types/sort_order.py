@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.partnercentralrevenuemeasurement#SortOrder``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortOrder: TypeAlias = Literal[
     "ASCENDING",
@@ -11,7 +11,3 @@ SortOrder: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SortOrder) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> SortOrder:
-    return cast(SortOrder, data)

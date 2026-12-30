@@ -16,19 +16,6 @@ class DescribeDataDeletionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDataDeletionJobResponse) -> dict:
-    out: dict = {}
-    if "data_deletion_job" in value:
-        import capo_personalize.types.data_deletion_job
-
-        out["dataDeletionJob"] = (
-            capo_personalize.types.data_deletion_job.serialize_aws_json_1_1(
-                value["data_deletion_job"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDataDeletionJobResponse:
     out: DescribeDataDeletionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataDeletionJob") is not None:

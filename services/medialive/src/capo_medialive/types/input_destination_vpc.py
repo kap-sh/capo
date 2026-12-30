@@ -16,15 +16,6 @@ class InputDestinationVpc(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDestinationVpc) -> dict:
-    out: dict = {}
-    if "availability_zone" in value:
-        out["availabilityZone"] = value["availability_zone"]
-    if "network_interface_id" in value:
-        out["networkInterfaceId"] = value["network_interface_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> InputDestinationVpc:
     out: InputDestinationVpc = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:

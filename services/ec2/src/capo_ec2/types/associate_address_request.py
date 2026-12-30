@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.allocation_id
     import capo_ec2.types.boolean
@@ -64,31 +62,3 @@ def serialize_ec2_query(
                 "true" if value["allow_reassociation"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> AssociateAddressRequest:
-    out: AssociateAddressRequest = {}  # type: ignore[typeddict-item]
-    child_allocation_id = el.find("AllocationId")
-    if child_allocation_id is not None:
-        out["allocation_id"] = str(child_allocation_id.text or "")
-    child_instance_id = el.find("InstanceId")
-    if child_instance_id is not None:
-        out["instance_id"] = str(child_instance_id.text or "")
-    child_public_ip = el.find("PublicIp")
-    if child_public_ip is not None:
-        out["public_ip"] = str(child_public_ip.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_network_interface_id = el.find("networkInterfaceId")
-    if child_network_interface_id is not None:
-        out["network_interface_id"] = str(child_network_interface_id.text or "")
-    child_private_ip_address = el.find("privateIpAddress")
-    if child_private_ip_address is not None:
-        out["private_ip_address"] = str(child_private_ip_address.text or "")
-    child_allow_reassociation = el.find("allowReassociation")
-    if child_allow_reassociation is not None:
-        out["allow_reassociation"] = (
-            child_allow_reassociation.text or ""
-        ).lower() == "true"
-    return out

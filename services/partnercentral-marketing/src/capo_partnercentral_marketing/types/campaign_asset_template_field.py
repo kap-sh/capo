@@ -46,49 +46,6 @@ class CampaignAssetTemplateField(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignAssetTemplateField) -> dict:
-    out: dict = {}
-    out["FieldId"] = value["field_id"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "section" in value:
-        import capo_partnercentral_marketing.types.template_field_section
-
-        out["Section"] = (
-            capo_partnercentral_marketing.types.template_field_section.serialize_cbor(
-                value["section"]
-            )
-        )
-    if "page" in value:
-        out["Page"] = value["page"]
-    if "required" in value:
-        out["Required"] = value["required"]
-    import capo_partnercentral_marketing.types.field_type
-
-    out["Type"] = capo_partnercentral_marketing.types.field_type.serialize_cbor(
-        value["type"]
-    )
-    if "campaign_setting" in value:
-        import capo_partnercentral_marketing.types.campaign_setting
-
-        out["CampaignSetting"] = (
-            capo_partnercentral_marketing.types.campaign_setting.serialize_cbor(
-                value["campaign_setting"]
-            )
-        )
-    if "partner_profile_field" in value:
-        import capo_partnercentral_marketing.types.partner_profile_field
-
-        out["PartnerProfileField"] = (
-            capo_partnercentral_marketing.types.partner_profile_field.serialize_cbor(
-                value["partner_profile_field"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CampaignAssetTemplateField:
     out: CampaignAssetTemplateField = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:

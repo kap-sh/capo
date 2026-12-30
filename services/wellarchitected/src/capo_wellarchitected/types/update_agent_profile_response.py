@@ -57,59 +57,6 @@ class UpdateAgentProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentProfileResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "business_overview" in value:
-        out["businessOverview"] = value["business_overview"]
-    import capo_wellarchitected.types.pillars
-
-    out["pillars"] = capo_wellarchitected.types.pillars.serialize_json(value["pillars"])
-    out["deletionProtection"] = value.get("deletion_protection", True)
-    out["executionRoleArn"] = value["execution_role_arn"]
-    import capo_wellarchitected.types.aggregation_configurations
-
-    out["aggregationConfiguration"] = (
-        capo_wellarchitected.types.aggregation_configurations.serialize_json(
-            value["aggregation_configuration"]
-        )
-    )
-    out["arn"] = value["arn"]
-    if "eligible_for_scheduled_generation" in value:
-        out["eligibleForScheduledGeneration"] = value[
-            "eligible_for_scheduled_generation"
-        ]
-    if "eligible_for_architecture_generation" in value:
-        out["eligibleForArchitectureGeneration"] = value[
-            "eligible_for_architecture_generation"
-        ]
-    if "field_errors" in value:
-        import capo_wellarchitected.types.field_errors
-
-        out["fieldErrors"] = capo_wellarchitected.types.field_errors.serialize_json(
-            value["field_errors"]
-        )
-    out["createdBy"] = value["created_by"]
-    import capo_wellarchitected._protocol.serialize
-
-    out["createdAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "last_modified_by" in value:
-        out["lastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_at" in value:
-        import capo_wellarchitected._protocol.serialize
-
-        out["lastModifiedAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-            value["last_modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentProfileResponse:
     out: UpdateAgentProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

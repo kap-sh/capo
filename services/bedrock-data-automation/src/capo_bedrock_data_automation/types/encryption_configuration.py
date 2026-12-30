@@ -29,20 +29,3 @@ def serialize_json(value: EncryptionConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EncryptionConfiguration:
-    out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    else:
-        out["kms_key_id"] = ""
-    if data.get("kmsEncryptionContext") is not None:
-        import capo_bedrock_data_automation.types.kms_encryption_context
-
-        out["kms_encryption_context"] = (
-            capo_bedrock_data_automation.types.kms_encryption_context.deserialize_json(
-                data["kmsEncryptionContext"]
-            )
-        )
-    return out

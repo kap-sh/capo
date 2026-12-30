@@ -20,25 +20,6 @@ class DataflowDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataflowDetail) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_groundstation.types.source
-
-        out["source"] = capo_groundstation.types.source.serialize_json(value["source"])
-    if "destination" in value:
-        import capo_groundstation.types.destination
-
-        out["destination"] = capo_groundstation.types.destination.serialize_json(
-            value["destination"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "dataflow_id" in value:
-        out["dataflowId"] = value["dataflow_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataflowDetail:
     out: DataflowDetail = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

@@ -37,48 +37,6 @@ class SaasFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaasFulfillmentOption) -> dict:
-    out: dict = {}
-    out["fulfillmentOptionId"] = value["fulfillment_option_id"]
-    import capo_marketplace_discovery.types.fulfillment_option_type
-
-    out["fulfillmentOptionType"] = (
-        capo_marketplace_discovery.types.fulfillment_option_type.serialize_json(
-            value["fulfillment_option_type"]
-        )
-    )
-    out["fulfillmentOptionDisplayName"] = value["fulfillment_option_display_name"]
-    if "fulfillment_url" in value:
-        out["fulfillmentUrl"] = value["fulfillment_url"]
-    if "usage_instructions" in value:
-        out["usageInstructions"] = value["usage_instructions"]
-    if "available_from_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["availableFromTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["available_from_time"]
-            )
-        )
-    if "launch_url" in value:
-        out["launchUrl"] = value["launch_url"]
-    import capo_marketplace_discovery.types.saas_quick_launch_status
-
-    out["quickLaunch"] = (
-        capo_marketplace_discovery.types.saas_quick_launch_status.serialize_json(
-            value["quick_launch"]
-        )
-    )
-    import capo_marketplace_discovery.types.saas_deployment_template_list
-
-    out["deploymentTemplates"] = (
-        capo_marketplace_discovery.types.saas_deployment_template_list.serialize_json(
-            value.get("deployment_templates", [])
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SaasFulfillmentOption:
     out: SaasFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:

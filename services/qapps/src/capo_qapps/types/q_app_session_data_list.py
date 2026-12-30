@@ -11,15 +11,6 @@ QAppSessionDataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QAppSessionDataList) -> list:
-    import capo_qapps.types.q_app_session_data
-
-    out: list = []
-    for item in value:
-        out.append(capo_qapps.types.q_app_session_data.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> QAppSessionDataList:
     import capo_qapps.types.q_app_session_data
 

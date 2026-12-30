@@ -19,25 +19,6 @@ class ExperimentReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentReport) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_fis.types.experiment_report_state
-
-        out["state"] = capo_fis.types.experiment_report_state.serialize_json(
-            value["state"]
-        )
-    if "s3_reports" in value:
-        import capo_fis.types.experiment_report_s3_report_list
-
-        out["s3Reports"] = (
-            capo_fis.types.experiment_report_s3_report_list.serialize_json(
-                value["s3_reports"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentReport:
     out: ExperimentReport = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

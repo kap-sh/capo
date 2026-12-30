@@ -10,9 +10,5 @@ IssueEvidenceAvailability: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssueEvidenceAvailability) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IssueEvidenceAvailability:
     return cast(IssueEvidenceAvailability, data)

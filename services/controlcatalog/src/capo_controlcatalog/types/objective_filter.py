@@ -27,16 +27,3 @@ def serialize_json(value: ObjectiveFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ObjectiveFilter:
-    out: ObjectiveFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Domains") is not None:
-        import capo_controlcatalog.types.domain_resource_filter_list
-
-        out["domains"] = (
-            capo_controlcatalog.types.domain_resource_filter_list.deserialize_json(
-                data["Domains"]
-            )
-        )
-    return out

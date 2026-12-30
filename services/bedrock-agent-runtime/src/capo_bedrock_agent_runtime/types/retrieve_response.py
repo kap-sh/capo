@@ -22,28 +22,6 @@ class RetrieveResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_results
-
-    out["retrievalResults"] = (
-        capo_bedrock_agent_runtime.types.knowledge_base_retrieval_results.serialize_json(
-            value["retrieval_results"]
-        )
-    )
-    if "guardrail_action" in value:
-        import capo_bedrock_agent_runtime.types.guadrail_action
-
-        out["guardrailAction"] = (
-            capo_bedrock_agent_runtime.types.guadrail_action.serialize_json(
-                value["guardrail_action"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetrieveResponse:
     out: RetrieveResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievalResults") is not None:

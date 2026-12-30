@@ -39,41 +39,6 @@ class ReplicationSubnetGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationSubnetGroup) -> dict:
-    out: dict = {}
-    if "replication_subnet_group_identifier" in value:
-        out["ReplicationSubnetGroupIdentifier"] = value[
-            "replication_subnet_group_identifier"
-        ]
-    if "replication_subnet_group_description" in value:
-        out["ReplicationSubnetGroupDescription"] = value[
-            "replication_subnet_group_description"
-        ]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_group_status" in value:
-        out["SubnetGroupStatus"] = value["subnet_group_status"]
-    if "subnets" in value:
-        import capo_database_migration_service.types.subnet_list
-
-        out["Subnets"] = (
-            capo_database_migration_service.types.subnet_list.serialize_aws_json_1_1(
-                value["subnets"]
-            )
-        )
-    if "supported_network_types" in value:
-        import capo_database_migration_service.types.string_list
-
-        out["SupportedNetworkTypes"] = (
-            capo_database_migration_service.types.string_list.serialize_aws_json_1_1(
-                value["supported_network_types"]
-            )
-        )
-    if "is_read_only" in value:
-        out["IsReadOnly"] = value["is_read_only"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationSubnetGroup:
     out: ReplicationSubnetGroup = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationSubnetGroupIdentifier") is not None:

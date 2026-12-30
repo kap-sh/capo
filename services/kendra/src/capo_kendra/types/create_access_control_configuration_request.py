@@ -56,36 +56,3 @@ def serialize_aws_json_1_1(value: CreateAccessControlConfigurationRequest) -> di
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateAccessControlConfigurationRequest:
-    out: CreateAccessControlConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AccessControlList") is not None:
-        import capo_kendra.types.principal_list
-
-        out["access_control_list"] = (
-            capo_kendra.types.principal_list.deserialize_aws_json_1_1(
-                data["AccessControlList"]
-            )
-        )
-    if data.get("HierarchicalAccessControlList") is not None:
-        import capo_kendra.types.hierarchical_principal_list
-
-        out["hierarchical_access_control_list"] = (
-            capo_kendra.types.hierarchical_principal_list.deserialize_aws_json_1_1(
-                data["HierarchicalAccessControlList"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -26,12 +26,3 @@ def serialize_json(value: GetDeploymentsRequest) -> dict:
     if "device_fleet_name" in value:
         out["DeviceFleetName"] = value["device_fleet_name"]
     return out
-
-
-def deserialize_json(data: dict) -> GetDeploymentsRequest:
-    out: GetDeploymentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceName") is not None:
-        out["device_name"] = data["DeviceName"]
-    if data.get("DeviceFleetName") is not None:
-        out["device_fleet_name"] = data["DeviceFleetName"]
-    return out

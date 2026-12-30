@@ -31,25 +31,6 @@ class DataPointEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataPointEntry) -> dict:
-    out: dict = {}
-    if "date" in value:
-        import capo_wafv2.types.timestamp
-
-        out["Date"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(value["date"])
-    out["MonetizeServedCount"] = value.get("monetize_served_count", 0)
-    out["SettledCount"] = value.get("settled_count", 0)
-    if "total_amount" in value:
-        out["TotalAmount"] = value["total_amount"]
-    if "category" in value:
-        out["Category"] = value["category"]
-    if "intent" in value:
-        out["Intent"] = value["intent"]
-    if "group_by_value" in value:
-        out["GroupByValue"] = value["group_by_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataPointEntry:
     out: DataPointEntry = {}  # type: ignore[typeddict-item]
     if data.get("Date") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_waf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_waf.types.change_action
     import capo_waf.types.predicate
@@ -29,27 +27,4 @@ def serialize_aws_json_1_1(value: RuleUpdate) -> dict:
     out["Predicate"] = capo_waf.types.predicate.serialize_aws_json_1_1(
         value["predicate"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RuleUpdate:
-    out: RuleUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_waf.types.change_action
-
-        out["action"] = capo_waf.types.change_action.deserialize_aws_json_1_1(
-            data["Action"]
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast("capo_waf.types.change_action.ChangeAction", "")
-    if data.get("Predicate") is not None:
-        import capo_waf.types.predicate
-
-        out["predicate"] = capo_waf.types.predicate.deserialize_aws_json_1_1(
-            data["Predicate"]
-        )
-    else:
-        raise DeserializationError("RuleUpdate.predicate required")
     return out

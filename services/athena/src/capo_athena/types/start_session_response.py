@@ -17,17 +17,6 @@ class StartSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSessionResponse) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "state" in value:
-        import capo_athena.types.session_state
-
-        out["State"] = capo_athena.types.session_state.serialize_json(value["state"])
-    return out
-
-
 def deserialize_json(data: dict) -> StartSessionResponse:
     out: StartSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

@@ -40,40 +40,6 @@ def serialize_cbor(value: OntologyInductionDocument) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> OntologyInductionDocument:
-    out: OntologyInductionDocument = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("contentType") is not None:
-        import capo_context.types.ontology_induction_document_content_type
-
-        out["content_type"] = (
-            capo_context.types.ontology_induction_document_content_type.deserialize_cbor(
-                data["contentType"]
-            )
-        )
-    else:
-        import typing
-
-        out["content_type"] = typing.cast(
-            "capo_context.types.ontology_induction_document_content_type.OntologyInductionDocumentContentType",
-            "",
-        )
-    if data.get("content") is not None:
-        import capo_context.types.ontology_induction_document_content
-
-        out["content"] = (
-            capo_context.types.ontology_induction_document_content.deserialize_cbor(
-                data["content"]
-            )
-        )
-    else:
-        out["content"] = b""
-    return out
-
-
 def redact_sensitive(value: OntologyInductionDocument) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

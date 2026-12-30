@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 from capo_cloudfront.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -19,16 +19,6 @@ class IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior_(
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior_,
-    parent: Element,
-    tag: str,
-) -> None:
-    el = SubElement(parent, tag)
-    if "message" in value:
-        SubElement(el, "Message").text = str(value["message"])
-
-
 def deserialize_xml(
     el: Element,
 ) -> IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior_:

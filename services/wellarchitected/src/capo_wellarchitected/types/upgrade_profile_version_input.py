@@ -31,20 +31,3 @@ def serialize_json(value: UpgradeProfileVersionInput) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpgradeProfileVersionInput:
-    out: UpgradeProfileVersionInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkloadId") is not None:
-        out["workload_id"] = data["WorkloadId"]
-    else:
-        out["workload_id"] = ""
-    if data.get("ProfileArn") is not None:
-        out["profile_arn"] = data["ProfileArn"]
-    else:
-        out["profile_arn"] = ""
-    if data.get("MilestoneName") is not None:
-        out["milestone_name"] = data["MilestoneName"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

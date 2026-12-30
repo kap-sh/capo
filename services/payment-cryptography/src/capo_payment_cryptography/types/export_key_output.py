@@ -14,19 +14,6 @@ class ExportKeyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportKeyOutput) -> dict:
-    out: dict = {}
-    if "wrapped_key" in value:
-        import capo_payment_cryptography.types.wrapped_key
-
-        out["WrappedKey"] = (
-            capo_payment_cryptography.types.wrapped_key.serialize_aws_json_1_0(
-                value["wrapped_key"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExportKeyOutput:
     out: ExportKeyOutput = {}  # type: ignore[typeddict-item]
     if data.get("WrappedKey") is not None:

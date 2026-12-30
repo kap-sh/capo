@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_eks.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eks.types.argo_cd_aws_idc_config_request
     import capo_eks.types.argo_cd_endpoint_prefix
@@ -61,37 +59,4 @@ def serialize_json(value: ArgoCdConfigRequest) -> dict:
         )
     if "endpoint_prefix" in value:
         out["endpointPrefix"] = value["endpoint_prefix"]
-    return out
-
-
-def deserialize_json(data: dict) -> ArgoCdConfigRequest:
-    out: ArgoCdConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    if data.get("awsIdc") is not None:
-        import capo_eks.types.argo_cd_aws_idc_config_request
-
-        out["aws_idc"] = capo_eks.types.argo_cd_aws_idc_config_request.deserialize_json(
-            data["awsIdc"]
-        )
-    else:
-        raise DeserializationError("ArgoCdConfigRequest.aws_idc required")
-    if data.get("rbacRoleMappings") is not None:
-        import capo_eks.types.argo_cd_role_mapping_list
-
-        out["rbac_role_mappings"] = (
-            capo_eks.types.argo_cd_role_mapping_list.deserialize_json(
-                data["rbacRoleMappings"]
-            )
-        )
-    if data.get("networkAccess") is not None:
-        import capo_eks.types.argo_cd_network_access_config_request
-
-        out["network_access"] = (
-            capo_eks.types.argo_cd_network_access_config_request.deserialize_json(
-                data["networkAccess"]
-            )
-        )
-    if data.get("endpointPrefix") is not None:
-        out["endpoint_prefix"] = data["endpointPrefix"]
     return out

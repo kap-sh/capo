@@ -27,18 +27,3 @@ def serialize_json(value: CreateDatasetIntegrationInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateDatasetIntegrationInput:
-    out: CreateDatasetIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_observabilityadmin.types.tag_map_input
-
-        out["tags"] = capo_observabilityadmin.types.tag_map_input.deserialize_json(
-            data["Tags"]
-        )
-    return out

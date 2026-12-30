@@ -20,16 +20,3 @@ def serialize_json(value: __listOfChannelPipelineIdToRestart) -> list:
             capo_medialive.types.channel_pipeline_id_to_restart.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> __listOfChannelPipelineIdToRestart:
-    import capo_medialive.types.channel_pipeline_id_to_restart
-
-    out: __listOfChannelPipelineIdToRestart = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_medialive.types.channel_pipeline_id_to_restart.deserialize_json(item)
-        )
-    return out

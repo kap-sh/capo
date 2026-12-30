@@ -21,27 +21,6 @@ class FailedSpaceResourceOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedSpaceResourceOperation) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.space_quick_sight_resource_type
-
-    out["ResourceType"] = (
-        capo_quicksight.types.space_quick_sight_resource_type.serialize_json(
-            value["resource_type"]
-        )
-    )
-    if "resource_details" in value:
-        import capo_quicksight.types.space_quick_sight_resource_details
-
-        out["ResourceDetails"] = (
-            capo_quicksight.types.space_quick_sight_resource_details.serialize_json(
-                value["resource_details"]
-            )
-        )
-    out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedSpaceResourceOperation:
     out: FailedSpaceResourceOperation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

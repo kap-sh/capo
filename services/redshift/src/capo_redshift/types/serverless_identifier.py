@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
 
@@ -30,14 +28,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}WorkgroupIdentifier", str(value["workgroup_identifier"]))
         )
-
-
-def deserialize_query(el: Element) -> ServerlessIdentifier:
-    out: ServerlessIdentifier = {}  # type: ignore[typeddict-item]
-    child_namespace_identifier = el.find("NamespaceIdentifier")
-    if child_namespace_identifier is not None:
-        out["namespace_identifier"] = str(child_namespace_identifier.text or "")
-    child_workgroup_identifier = el.find("WorkgroupIdentifier")
-    if child_workgroup_identifier is not None:
-        out["workgroup_identifier"] = str(child_workgroup_identifier.text or "")
-    return out

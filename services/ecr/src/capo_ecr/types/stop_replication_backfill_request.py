@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: StopReplicationBackfillRequest) -> dict:
         out["registryId"] = value["registry_id"]
     out["replicationBackfillId"] = value["replication_backfill_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopReplicationBackfillRequest:
-    out: StopReplicationBackfillRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("replicationBackfillId") is not None:
-        out["replication_backfill_id"] = data["replicationBackfillId"]
-    else:
-        out["replication_backfill_id"] = ""
-    return out

@@ -35,23 +35,6 @@ def serialize_json(value: ServiceNowServiceDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServiceNowServiceDetails:
-    out: ServiceNowServiceDetails = {}  # type: ignore[typeddict-item]
-    if data.get("instanceUrl") is not None:
-        out["instance_url"] = data["instanceUrl"]
-    else:
-        out["instance_url"] = ""
-    if data.get("authorizationConfig") is not None:
-        import capo_devops_agent.types.service_now_service_authorization_config
-
-        out["authorization_config"] = (
-            capo_devops_agent.types.service_now_service_authorization_config.deserialize_json(
-                data["authorizationConfig"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ServiceNowServiceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_config" in value:

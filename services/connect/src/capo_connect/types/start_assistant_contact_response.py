@@ -24,19 +24,6 @@ class StartAssistantContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAssistantContactResponse) -> dict:
-    out: dict = {}
-    if "contact_id" in value:
-        out["ContactId"] = value["contact_id"]
-    if "participant_id" in value:
-        out["ParticipantId"] = value["participant_id"]
-    if "participant_token" in value:
-        out["ParticipantToken"] = value["participant_token"]
-    if "continued_from_contact_id" in value:
-        out["ContinuedFromContactId"] = value["continued_from_contact_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartAssistantContactResponse:
     out: StartAssistantContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:

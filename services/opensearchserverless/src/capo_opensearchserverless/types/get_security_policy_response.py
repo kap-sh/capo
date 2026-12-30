@@ -16,19 +16,6 @@ class GetSecurityPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetSecurityPolicyResponse) -> dict:
-    out: dict = {}
-    if "security_policy_detail" in value:
-        import capo_opensearchserverless.types.security_policy_detail
-
-        out["securityPolicyDetail"] = (
-            capo_opensearchserverless.types.security_policy_detail.serialize_aws_json_1_0(
-                value["security_policy_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetSecurityPolicyResponse:
     out: GetSecurityPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityPolicyDetail") is not None:

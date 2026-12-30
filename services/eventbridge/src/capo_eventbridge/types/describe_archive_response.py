@@ -52,41 +52,6 @@ class DescribeArchiveResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeArchiveResponse) -> dict:
-    out: dict = {}
-    if "archive_arn" in value:
-        out["ArchiveArn"] = value["archive_arn"]
-    if "archive_name" in value:
-        out["ArchiveName"] = value["archive_name"]
-    if "event_source_arn" in value:
-        out["EventSourceArn"] = value["event_source_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "event_pattern" in value:
-        out["EventPattern"] = value["event_pattern"]
-    if "state" in value:
-        import capo_eventbridge.types.archive_state
-
-        out["State"] = capo_eventbridge.types.archive_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "kms_key_identifier" in value:
-        out["KmsKeyIdentifier"] = value["kms_key_identifier"]
-    if "retention_days" in value:
-        out["RetentionDays"] = value["retention_days"]
-    out["SizeBytes"] = value.get("size_bytes", 0)
-    out["EventCount"] = value.get("event_count", 0)
-    if "creation_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["CreationTime"] = capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeArchiveResponse:
     out: DescribeArchiveResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveArn") is not None:

@@ -54,42 +54,6 @@ def serialize_json(value: ExternalSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExternalSource:
-    out: ExternalSource = {}  # type: ignore[typeddict-item]
-    if data.get("sourceType") is not None:
-        import capo_bedrock_agent_runtime.types.external_source_type
-
-        out["source_type"] = (
-            capo_bedrock_agent_runtime.types.external_source_type.deserialize_json(
-                data["sourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["source_type"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.external_source_type.ExternalSourceType",
-            "",
-        )
-    if data.get("s3Location") is not None:
-        import capo_bedrock_agent_runtime.types.s3_object_doc
-
-        out["s3_location"] = (
-            capo_bedrock_agent_runtime.types.s3_object_doc.deserialize_json(
-                data["s3Location"]
-            )
-        )
-    if data.get("byteContent") is not None:
-        import capo_bedrock_agent_runtime.types.byte_content_doc
-
-        out["byte_content"] = (
-            capo_bedrock_agent_runtime.types.byte_content_doc.deserialize_json(
-                data["byteContent"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ExternalSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "byte_content" in value:

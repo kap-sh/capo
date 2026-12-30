@@ -63,39 +63,6 @@ def serialize_json(value: RedshiftPropertiesPatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftPropertiesPatch:
-    out: RedshiftPropertiesPatch = {}  # type: ignore[typeddict-item]
-    if data.get("storage") is not None:
-        import capo_datazone.types.redshift_storage_properties
-
-        out["storage"] = (
-            capo_datazone.types.redshift_storage_properties.deserialize_json(
-                data["storage"]
-            )
-        )
-    if data.get("databaseName") is not None:
-        out["database_name"] = data["databaseName"]
-    if data.get("host") is not None:
-        out["host"] = data["host"]
-    if data.get("port") is not None:
-        out["port"] = data["port"]
-    if data.get("credentials") is not None:
-        import capo_datazone.types.redshift_credentials
-
-        out["credentials"] = capo_datazone.types.redshift_credentials.deserialize_json(
-            data["credentials"]
-        )
-    if data.get("lineageSync") is not None:
-        import capo_datazone.types.redshift_lineage_sync_configuration_input
-
-        out["lineage_sync"] = (
-            capo_datazone.types.redshift_lineage_sync_configuration_input.deserialize_json(
-                data["lineageSync"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RedshiftPropertiesPatch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:

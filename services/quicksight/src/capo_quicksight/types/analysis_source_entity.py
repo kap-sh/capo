@@ -27,16 +27,3 @@ def serialize_json(value: AnalysisSourceEntity) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AnalysisSourceEntity:
-    out: AnalysisSourceEntity = {}  # type: ignore[typeddict-item]
-    if data.get("SourceTemplate") is not None:
-        import capo_quicksight.types.analysis_source_template
-
-        out["source_template"] = (
-            capo_quicksight.types.analysis_source_template.deserialize_json(
-                data["SourceTemplate"]
-            )
-        )
-    return out

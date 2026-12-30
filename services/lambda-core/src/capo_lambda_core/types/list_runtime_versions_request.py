@@ -21,16 +21,3 @@ class ListRuntimeVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListRuntimeVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRuntimeVersionsRequest:
-    out: ListRuntimeVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuntimeName") is not None:
-        out["runtime_name"] = data["RuntimeName"]
-    else:
-        out["runtime_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

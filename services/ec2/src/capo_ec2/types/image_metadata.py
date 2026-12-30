@@ -40,44 +40,6 @@ class ImageMetadata(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ImageMetadata, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "image_id" in value:
-        pairs.append((f"{key_prefix}ImageId", str(value["image_id"])))
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}ImageOwnerId", str(value["owner_id"])))
-    if "state" in value:
-        import capo_ec2.types.image_state
-
-        capo_ec2.types.image_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}ImageState"
-        )
-    if "image_owner_alias" in value:
-        pairs.append((f"{key_prefix}ImageOwnerAlias", str(value["image_owner_alias"])))
-    if "creation_date" in value:
-        pairs.append((f"{key_prefix}CreationDate", str(value["creation_date"])))
-    if "deprecation_time" in value:
-        pairs.append((f"{key_prefix}DeprecationTime", str(value["deprecation_time"])))
-    if "image_allowed" in value:
-        pairs.append(
-            (f"{key_prefix}ImageAllowed", "true" if value["image_allowed"] else "false")
-        )
-    if "is_public" in value:
-        pairs.append(
-            (f"{key_prefix}IsPublic", "true" if value["is_public"] else "false")
-        )
-    if "image_watermarks" in value:
-        import capo_ec2.types.image_watermark_list
-
-        capo_ec2.types.image_watermark_list.serialize_ec2_query(
-            value["image_watermarks"], pairs, f"{key_prefix}ImageWatermarkSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ImageMetadata:
     out: ImageMetadata = {}  # type: ignore[typeddict-item]
     child_image_id = el.find("imageId")

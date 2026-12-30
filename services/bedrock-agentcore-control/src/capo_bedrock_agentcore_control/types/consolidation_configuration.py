@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
 
@@ -27,23 +26,6 @@ ConsolidationConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsolidationConfiguration) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ConsolidationConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "customConsolidationConfiguration" in value:
-        import capo_bedrock_agentcore_control.types.custom_consolidation_configuration
-
-        return {
-            "customConsolidationConfiguration": capo_bedrock_agentcore_control.types.custom_consolidation_configuration.serialize_json(
-                value["customConsolidationConfiguration"]
-            )
-        }
-    else:
-        raise SerializationError("ConsolidationConfiguration: no variant present")
-
-
 def deserialize_json(data: dict) -> ConsolidationConfiguration:
     if data.get("customConsolidationConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.custom_consolidation_configuration

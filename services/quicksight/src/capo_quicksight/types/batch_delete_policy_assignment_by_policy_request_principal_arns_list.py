@@ -15,9 +15,3 @@ def serialize_json(
     value: BatchDeletePolicyAssignmentByPolicyRequestPrincipalArnsList,
 ) -> list:
     return list(value)
-
-
-def deserialize_json(
-    data: list,
-) -> BatchDeletePolicyAssignmentByPolicyRequestPrincipalArnsList:
-    return [item for item in data if item is not None]

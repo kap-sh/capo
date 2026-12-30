@@ -11,17 +11,6 @@ DeleteUniqueIdErrorsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteUniqueIdErrorsList) -> list:
-    import capo_entityresolution.types.delete_unique_id_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_entityresolution.types.delete_unique_id_error.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DeleteUniqueIdErrorsList:
     import capo_entityresolution.types.delete_unique_id_error
 

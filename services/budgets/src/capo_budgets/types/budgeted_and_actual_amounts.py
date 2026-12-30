@@ -19,29 +19,6 @@ class BudgetedAndActualAmounts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BudgetedAndActualAmounts) -> dict:
-    out: dict = {}
-    if "budgeted_amount" in value:
-        import capo_budgets.types.spend
-
-        out["BudgetedAmount"] = capo_budgets.types.spend.serialize_aws_json_1_1(
-            value["budgeted_amount"]
-        )
-    if "actual_amount" in value:
-        import capo_budgets.types.spend
-
-        out["ActualAmount"] = capo_budgets.types.spend.serialize_aws_json_1_1(
-            value["actual_amount"]
-        )
-    if "time_period" in value:
-        import capo_budgets.types.time_period
-
-        out["TimePeriod"] = capo_budgets.types.time_period.serialize_aws_json_1_1(
-            value["time_period"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BudgetedAndActualAmounts:
     out: BudgetedAndActualAmounts = {}  # type: ignore[typeddict-item]
     if data.get("BudgetedAmount") is not None:

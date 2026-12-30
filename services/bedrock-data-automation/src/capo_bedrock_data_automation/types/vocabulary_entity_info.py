@@ -40,37 +40,6 @@ def serialize_json(value: VocabularyEntityInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VocabularyEntityInfo:
-    out: VocabularyEntityInfo = {}  # type: ignore[typeddict-item]
-    if data.get("entityId") is not None:
-        out["entity_id"] = data["entityId"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("language") is not None:
-        import capo_bedrock_data_automation.types.language
-
-        out["language"] = capo_bedrock_data_automation.types.language.deserialize_json(
-            data["language"]
-        )
-    else:
-        import typing
-
-        out["language"] = typing.cast(
-            "capo_bedrock_data_automation.types.language.Language", ""
-        )
-    if data.get("phrases") is not None:
-        import capo_bedrock_data_automation.types.phrase_list
-
-        out["phrases"] = (
-            capo_bedrock_data_automation.types.phrase_list.deserialize_json(
-                data["phrases"]
-            )
-        )
-    else:
-        out["phrases"] = []
-    return out
-
-
 def redact_sensitive(value: VocabularyEntityInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

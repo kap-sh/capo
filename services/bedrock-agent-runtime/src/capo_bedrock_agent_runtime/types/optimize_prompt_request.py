@@ -27,23 +27,6 @@ def serialize_json(value: OptimizePromptRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OptimizePromptRequest:
-    out: OptimizePromptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("input") is not None:
-        import capo_bedrock_agent_runtime.types.input_prompt
-
-        out["input"] = capo_bedrock_agent_runtime.types.input_prompt.deserialize_json(
-            data["input"]
-        )
-    else:
-        out["input"] = {"$unknown": {"name": ""}}
-    if data.get("targetModelId") is not None:
-        out["target_model_id"] = data["targetModelId"]
-    else:
-        out["target_model_id"] = ""
-    return out
-
-
 def redact_sensitive(value: OptimizePromptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:

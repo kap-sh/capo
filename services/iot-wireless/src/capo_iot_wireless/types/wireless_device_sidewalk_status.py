@@ -11,9 +11,5 @@ WirelessDeviceSidewalkStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessDeviceSidewalkStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> WirelessDeviceSidewalkStatus:
     return cast(WirelessDeviceSidewalkStatus, data)

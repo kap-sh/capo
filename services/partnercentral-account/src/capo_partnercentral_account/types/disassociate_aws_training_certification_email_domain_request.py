@@ -35,24 +35,3 @@ def serialize_aws_json_1_0(
         out["ClientToken"] = value["client_token"]
     out["DomainName"] = value["domain_name"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> DisassociateAwsTrainingCertificationEmailDomainRequest:
-    out: DisassociateAwsTrainingCertificationEmailDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

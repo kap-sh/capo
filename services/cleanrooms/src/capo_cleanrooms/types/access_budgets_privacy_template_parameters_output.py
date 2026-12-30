@@ -17,17 +17,6 @@ class AccessBudgetsPrivacyTemplateParametersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessBudgetsPrivacyTemplateParametersOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.budget_parameters
-
-    out["budgetParameters"] = capo_cleanrooms.types.budget_parameters.serialize_json(
-        value["budget_parameters"]
-    )
-    out["resourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessBudgetsPrivacyTemplateParametersOutput:
     out: AccessBudgetsPrivacyTemplateParametersOutput = {}  # type: ignore[typeddict-item]
     if data.get("budgetParameters") is not None:

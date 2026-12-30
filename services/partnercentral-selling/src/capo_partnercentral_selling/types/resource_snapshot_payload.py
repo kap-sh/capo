@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_selling.errors import DeserializationError, SerializationError
+from capo_partnercentral_selling.errors import DeserializationError
 from capo_partnercentral_selling.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ ResourceSnapshotPayload: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceSnapshotPayload) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ResourceSnapshotPayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "OpportunitySummary" in value:
-        import capo_partnercentral_selling.types.opportunity_summary_view
-
-        return {
-            "OpportunitySummary": capo_partnercentral_selling.types.opportunity_summary_view.serialize_aws_json_1_0(
-                value["OpportunitySummary"]
-            )
-        }
-    elif "AwsOpportunitySummaryFullView" in value:
-        import capo_partnercentral_selling.types.aws_opportunity_summary_full_view
-
-        return {
-            "AwsOpportunitySummaryFullView": capo_partnercentral_selling.types.aws_opportunity_summary_full_view.serialize_aws_json_1_0(
-                value["AwsOpportunitySummaryFullView"]
-            )
-        }
-    else:
-        raise SerializationError("ResourceSnapshotPayload: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceSnapshotPayload:
     if data.get("OpportunitySummary") is not None:
         import capo_partnercentral_selling.types.opportunity_summary_view

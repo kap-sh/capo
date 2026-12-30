@@ -19,16 +19,3 @@ class DeleteTokenRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTokenRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTokenRequest:
-    out: DeleteTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppId") is not None:
-        out["app_id"] = data["AppId"]
-    else:
-        out["app_id"] = ""
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    return out

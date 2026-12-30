@@ -22,16 +22,3 @@ def serialize_cbor(value: GetAlertInput) -> dict:
     out["spaceId"] = value["space_id"]
     out["alertId"] = value["alert_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetAlertInput:
-    out: GetAlertInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("alertId") is not None:
-        out["alert_id"] = data["alertId"]
-    else:
-        out["alert_id"] = ""
-    return out

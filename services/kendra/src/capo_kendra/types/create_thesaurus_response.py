@@ -14,13 +14,6 @@ class CreateThesaurusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateThesaurusResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateThesaurusResponse:
     out: CreateThesaurusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

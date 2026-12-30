@@ -17,21 +17,6 @@ class ManagedResourceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedResourceSummary) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        import capo_license_manager.types.resource_type
-
-        out["ResourceType"] = (
-            capo_license_manager.types.resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "association_count" in value:
-        out["AssociationCount"] = value["association_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedResourceSummary:
     out: ManagedResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

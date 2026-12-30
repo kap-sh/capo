@@ -22,14 +22,3 @@ def serialize_json(value: PutEmailIdentityFeedbackAttributesRequest) -> dict:
     if "email_forwarding_enabled" in value:
         out["EmailForwardingEnabled"] = value["email_forwarding_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> PutEmailIdentityFeedbackAttributesRequest:
-    out: PutEmailIdentityFeedbackAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailIdentity") is not None:
-        out["email_identity"] = data["EmailIdentity"]
-    else:
-        out["email_identity"] = ""
-    if data.get("EmailForwardingEnabled") is not None:
-        out["email_forwarding_enabled"] = data["EmailForwardingEnabled"]
-    return out

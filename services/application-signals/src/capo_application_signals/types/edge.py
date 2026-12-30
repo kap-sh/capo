@@ -22,33 +22,6 @@ class Edge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Edge) -> dict:
-    out: dict = {}
-    if "source_node_id" in value:
-        out["SourceNodeId"] = value["source_node_id"]
-    if "destination_node_id" in value:
-        out["DestinationNodeId"] = value["destination_node_id"]
-    if "duration" in value:
-        out["Duration"] = (
-            "NaN"
-            if value["duration"] != value["duration"]
-            else "Infinity"
-            if value["duration"] == float("inf")
-            else "-Infinity"
-            if value["duration"] == float("-inf")
-            else value["duration"]
-        )
-    if "connection_type" in value:
-        import capo_application_signals.types.connection_type
-
-        out["ConnectionType"] = (
-            capo_application_signals.types.connection_type.serialize_json(
-                value["connection_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Edge:
     out: Edge = {}  # type: ignore[typeddict-item]
     if data.get("SourceNodeId") is not None:

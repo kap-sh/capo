@@ -16,18 +16,6 @@ class ModifyVpcEndpointConnectionNotificationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyVpcEndpointConnectionNotificationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "return_value" in value:
-        pairs.append(
-            (f"{key_prefix}Return", "true" if value["return_value"] else "false")
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyVpcEndpointConnectionNotificationResult:
     out: ModifyVpcEndpointConnectionNotificationResult = {}  # type: ignore[typeddict-item]
     child_return_value = el.find("return")

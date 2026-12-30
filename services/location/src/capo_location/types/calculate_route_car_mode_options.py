@@ -25,15 +25,6 @@ def serialize_json(value: CalculateRouteCarModeOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CalculateRouteCarModeOptions:
-    out: CalculateRouteCarModeOptions = {}  # type: ignore[typeddict-item]
-    if data.get("AvoidFerries") is not None:
-        out["avoid_ferries"] = data["AvoidFerries"]
-    if data.get("AvoidTolls") is not None:
-        out["avoid_tolls"] = data["AvoidTolls"]
-    return out
-
-
 def redact_sensitive(value: CalculateRouteCarModeOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "avoid_ferries" in value:

@@ -50,49 +50,6 @@ class PlayerSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlayerSession) -> dict:
-    out: dict = {}
-    if "player_session_id" in value:
-        out["PlayerSessionId"] = value["player_session_id"]
-    if "player_id" in value:
-        out["PlayerId"] = value["player_id"]
-    if "game_session_id" in value:
-        out["GameSessionId"] = value["game_session_id"]
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "termination_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["TerminationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["termination_time"]
-        )
-    if "status" in value:
-        import capo_gamelift.types.player_session_status
-
-        out["Status"] = (
-            capo_gamelift.types.player_session_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "port" in value:
-        out["Port"] = value["port"]
-    if "player_data" in value:
-        out["PlayerData"] = value["player_data"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PlayerSession:
     out: PlayerSession = {}  # type: ignore[typeddict-item]
     if data.get("PlayerSessionId") is not None:
@@ -139,47 +96,6 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PlayerSession) -> dict:
-    out: dict = {}
-    if "player_session_id" in value:
-        out["PlayerSessionId"] = value["player_session_id"]
-    if "player_id" in value:
-        out["PlayerId"] = value["player_id"]
-    if "game_session_id" in value:
-        out["GameSessionId"] = value["game_session_id"]
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "termination_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["TerminationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["termination_time"]
-        )
-    if "status" in value:
-        import capo_gamelift.types.player_session_status
-
-        out["Status"] = capo_gamelift.types.player_session_status.serialize_cbor(
-            value["status"]
-        )
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "port" in value:
-        out["Port"] = value["port"]
-    if "player_data" in value:
-        out["PlayerData"] = value["player_data"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PlayerSession:
     out: PlayerSession = {}  # type: ignore[typeddict-item]
     if data.get("PlayerSessionId") is not None:

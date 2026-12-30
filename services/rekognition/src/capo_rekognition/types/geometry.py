@@ -17,23 +17,6 @@ class Geometry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Geometry) -> dict:
-    out: dict = {}
-    if "bounding_box" in value:
-        import capo_rekognition.types.bounding_box
-
-        out["BoundingBox"] = capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
-        )
-    if "polygon" in value:
-        import capo_rekognition.types.polygon
-
-        out["Polygon"] = capo_rekognition.types.polygon.serialize_aws_json_1_1(
-            value["polygon"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Geometry:
     out: Geometry = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:

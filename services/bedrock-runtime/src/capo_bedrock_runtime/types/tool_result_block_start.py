@@ -21,20 +21,6 @@ class ToolResultBlockStart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolResultBlockStart) -> dict:
-    out: dict = {}
-    out["toolUseId"] = value["tool_use_id"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "status" in value:
-        import capo_bedrock_runtime.types.tool_result_status
-
-        out["status"] = capo_bedrock_runtime.types.tool_result_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ToolResultBlockStart:
     out: ToolResultBlockStart = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:

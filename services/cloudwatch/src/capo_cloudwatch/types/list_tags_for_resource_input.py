@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.amazon_resource_name
 
@@ -25,13 +23,6 @@ def serialize_aws_json_1_0(value: ListTagsForResourceInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceInput:
-    out: ListTagsForResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: ListTagsForResourceInput, pairs: list[tuple[str, str]], prefix: str
@@ -41,24 +32,9 @@ def serialize_query(
         pairs.append((f"{key_prefix}ResourceARN", str(value["resource_arn"])))
 
 
-def deserialize_query(el: Element) -> ListTagsForResourceInput:
-    out: ListTagsForResourceInput = {}  # type: ignore[typeddict-item]
-    child_resource_arn = el.find("ResourceARN")
-    if child_resource_arn is not None:
-        out["resource_arn"] = str(child_resource_arn.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListTagsForResourceInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceARN"] = value["resource_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListTagsForResourceInput:
-    out: ListTagsForResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
     return out

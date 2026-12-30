@@ -12,9 +12,5 @@ ShipmentCarrier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShipmentCarrier) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ShipmentCarrier:
     return cast(ShipmentCarrier, data)

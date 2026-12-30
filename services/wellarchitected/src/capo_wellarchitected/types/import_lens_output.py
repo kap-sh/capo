@@ -19,19 +19,6 @@ class ImportLensOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportLensOutput) -> dict:
-    out: dict = {}
-    if "lens_arn" in value:
-        out["LensArn"] = value["lens_arn"]
-    if "status" in value:
-        import capo_wellarchitected.types.import_lens_status
-
-        out["Status"] = capo_wellarchitected.types.import_lens_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportLensOutput:
     out: ImportLensOutput = {}  # type: ignore[typeddict-item]
     if data.get("LensArn") is not None:

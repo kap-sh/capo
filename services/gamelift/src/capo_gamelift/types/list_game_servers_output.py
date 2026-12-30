@@ -19,19 +19,6 @@ class ListGameServersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGameServersOutput) -> dict:
-    out: dict = {}
-    if "game_servers" in value:
-        import capo_gamelift.types.game_servers
-
-        out["GameServers"] = capo_gamelift.types.game_servers.serialize_aws_json_1_1(
-            value["game_servers"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListGameServersOutput:
     out: ListGameServersOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServers") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListGameServersOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListGameServersOutput) -> dict:
-    out: dict = {}
-    if "game_servers" in value:
-        import capo_gamelift.types.game_servers
-
-        out["GameServers"] = capo_gamelift.types.game_servers.serialize_cbor(
-            value["game_servers"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListGameServersOutput:
     out: ListGameServersOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameServers") is not None:

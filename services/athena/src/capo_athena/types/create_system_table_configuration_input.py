@@ -41,28 +41,3 @@ def serialize_json(value: CreateSystemTableConfigurationInput) -> dict:
 
         out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateSystemTableConfigurationInput:
-    out: CreateSystemTableConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("TableName") is not None:
-        import capo_athena.types.system_table_name
-
-        out["table_name"] = capo_athena.types.system_table_name.deserialize_json(
-            data["TableName"]
-        )
-    else:
-        import typing
-
-        out["table_name"] = typing.cast(
-            "capo_athena.types.system_table_name.SystemTableName", ""
-        )
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("Tags") is not None:
-        import capo_athena.types.tag_list
-
-        out["tags"] = capo_athena.types.tag_list.deserialize_json(data["Tags"])
-    return out

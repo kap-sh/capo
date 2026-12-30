@@ -24,23 +24,6 @@ class SearchPredefinedAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchPredefinedAttributesResponse) -> dict:
-    out: dict = {}
-    if "predefined_attributes" in value:
-        import capo_connect.types.predefined_attribute_search_summary_list
-
-        out["PredefinedAttributes"] = (
-            capo_connect.types.predefined_attribute_search_summary_list.serialize_json(
-                value["predefined_attributes"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchPredefinedAttributesResponse:
     out: SearchPredefinedAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredefinedAttributes") is not None:

@@ -16,13 +16,6 @@ class AddCandidateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddCandidateResponse) -> dict:
-    out: dict = {}
-    if "candidate_id" in value:
-        out["CandidateId"] = value["candidate_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddCandidateResponse:
     out: AddCandidateResponse = {}  # type: ignore[typeddict-item]
     if data.get("CandidateId") is not None:

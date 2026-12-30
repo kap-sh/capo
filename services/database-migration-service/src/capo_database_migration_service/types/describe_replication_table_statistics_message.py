@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: DescribeReplicationTableStatisticsMessage) -> 
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationTableStatisticsMessage:
-    out: DescribeReplicationTableStatisticsMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationConfigArn") is not None:
-        out["replication_config_arn"] = data["ReplicationConfigArn"]
-    else:
-        out["replication_config_arn"] = ""
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("Filters") is not None:
-        import capo_database_migration_service.types.filter_list
-
-        out["filters"] = (
-            capo_database_migration_service.types.filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    return out

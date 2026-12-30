@@ -23,14 +23,3 @@ class ListClustersInput(TypedDict, closed=True):
 def serialize_json(value: ListClustersInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListClustersInput:
-    out: ListClustersInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("includeDeleted") is not None:
-        out["include_deleted"] = data["includeDeleted"]
-    return out

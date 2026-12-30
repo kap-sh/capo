@@ -36,28 +36,6 @@ class ManagedRuleSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedRuleSet) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Id"] = value["id"]
-    out["ARN"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "published_versions" in value:
-        import capo_wafv2.types.published_versions
-
-        out["PublishedVersions"] = (
-            capo_wafv2.types.published_versions.serialize_aws_json_1_1(
-                value["published_versions"]
-            )
-        )
-    if "recommended_version" in value:
-        out["RecommendedVersion"] = value["recommended_version"]
-    if "label_namespace" in value:
-        out["LabelNamespace"] = value["label_namespace"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedRuleSet:
     out: ManagedRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

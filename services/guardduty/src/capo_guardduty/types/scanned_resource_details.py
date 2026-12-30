@@ -17,23 +17,6 @@ class ScannedResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScannedResourceDetails) -> dict:
-    out: dict = {}
-    if "ebs_volume" in value:
-        import capo_guardduty.types.volume_detail
-
-        out["ebsVolume"] = capo_guardduty.types.volume_detail.serialize_json(
-            value["ebs_volume"]
-        )
-    if "ebs_snapshot" in value:
-        import capo_guardduty.types.ebs_snapshot
-
-        out["ebsSnapshot"] = capo_guardduty.types.ebs_snapshot.serialize_json(
-            value["ebs_snapshot"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScannedResourceDetails:
     out: ScannedResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("ebsVolume") is not None:

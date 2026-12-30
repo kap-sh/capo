@@ -11,17 +11,6 @@ InvestmentMultipliers: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvestmentMultipliers) -> list:
-    import capo_billing.types.investment_multiplier
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_billing.types.investment_multiplier.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> InvestmentMultipliers:
     import capo_billing.types.investment_multiplier
 

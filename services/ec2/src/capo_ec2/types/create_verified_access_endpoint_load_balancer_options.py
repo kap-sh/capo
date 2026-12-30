@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.create_verified_access_endpoint_port_range_list
     import capo_ec2.types.create_verified_access_endpoint_subnet_id_list
@@ -64,43 +62,3 @@ def serialize_ec2_query(
         capo_ec2.types.create_verified_access_endpoint_port_range_list.serialize_ec2_query(
             value["port_ranges"], pairs, f"{key_prefix}PortRange"
         )
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> CreateVerifiedAccessEndpointLoadBalancerOptions:
-    out: CreateVerifiedAccessEndpointLoadBalancerOptions = {}  # type: ignore[typeddict-item]
-    child_protocol = el.find("Protocol")
-    if child_protocol is not None:
-        import capo_ec2.types.verified_access_endpoint_protocol
-
-        out["protocol"] = (
-            capo_ec2.types.verified_access_endpoint_protocol.deserialize_ec2_query(
-                child_protocol
-            )
-        )
-    child_port = el.find("Port")
-    if child_port is not None:
-        out["port"] = int(child_port.text or "")
-    child_load_balancer_arn = el.find("LoadBalancerArn")
-    if child_load_balancer_arn is not None:
-        out["load_balancer_arn"] = str(child_load_balancer_arn.text or "")
-    child_subnet_ids = el.find("SubnetId")
-    if child_subnet_ids is not None:
-        import capo_ec2.types.create_verified_access_endpoint_subnet_id_list
-
-        out["subnet_ids"] = (
-            capo_ec2.types.create_verified_access_endpoint_subnet_id_list.deserialize_ec2_query(
-                child_subnet_ids
-            )
-        )
-    child_port_ranges = el.find("PortRange")
-    if child_port_ranges is not None:
-        import capo_ec2.types.create_verified_access_endpoint_port_range_list
-
-        out["port_ranges"] = (
-            capo_ec2.types.create_verified_access_endpoint_port_range_list.deserialize_ec2_query(
-                child_port_ranges
-            )
-        )
-    return out

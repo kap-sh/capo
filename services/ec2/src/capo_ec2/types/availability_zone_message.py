@@ -16,14 +16,6 @@ class AvailabilityZoneMessage(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AvailabilityZoneMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-
-
 def deserialize_ec2_query(el: Element) -> AvailabilityZoneMessage:
     out: AvailabilityZoneMessage = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")

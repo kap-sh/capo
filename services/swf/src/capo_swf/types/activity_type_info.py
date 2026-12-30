@@ -27,34 +27,6 @@ class ActivityTypeInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActivityTypeInfo) -> dict:
-    out: dict = {}
-    import capo_swf.types.activity_type
-
-    out["activityType"] = capo_swf.types.activity_type.serialize_aws_json_1_0(
-        value["activity_type"]
-    )
-    import capo_swf.types.registration_status
-
-    out["status"] = capo_swf.types.registration_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_swf.types.timestamp
-
-    out["creationDate"] = capo_swf.types.timestamp.serialize_aws_json_1_0(
-        value["creation_date"]
-    )
-    if "deprecation_date" in value:
-        import capo_swf.types.timestamp
-
-        out["deprecationDate"] = capo_swf.types.timestamp.serialize_aws_json_1_0(
-            value["deprecation_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ActivityTypeInfo:
     out: ActivityTypeInfo = {}  # type: ignore[typeddict-item]
     if data.get("activityType") is not None:

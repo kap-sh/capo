@@ -37,28 +37,3 @@ def serialize_aws_json_1_1(value: UpdateGroupRequest) -> dict:
     if "revision" in value:
         out["Revision"] = value["revision"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateGroupRequest:
-    out: UpdateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityStoreId") is not None:
-        out["identity_store_id"] = data["IdentityStoreId"]
-    else:
-        out["identity_store_id"] = ""
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("Operations") is not None:
-        import capo_identitystore.types.attribute_operations
-
-        out["operations"] = (
-            capo_identitystore.types.attribute_operations.deserialize_aws_json_1_1(
-                data["Operations"]
-            )
-        )
-    else:
-        out["operations"] = []
-    if data.get("Revision") is not None:
-        out["revision"] = data["Revision"]
-    return out

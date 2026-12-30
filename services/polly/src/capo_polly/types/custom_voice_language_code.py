@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.polly#CustomVoiceLanguageCode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CustomVoiceLanguageCode: TypeAlias = Literal[
     "de-DE",
@@ -16,7 +16,3 @@ CustomVoiceLanguageCode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CustomVoiceLanguageCode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CustomVoiceLanguageCode:
-    return cast(CustomVoiceLanguageCode, data)

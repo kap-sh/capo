@@ -21,27 +21,6 @@ class RuntimeHintDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeHintDetails) -> dict:
-    out: dict = {}
-    if "runtime_hint_values" in value:
-        import capo_lex_models_v2.types.runtime_hint_values_list
-
-        out["runtimeHintValues"] = (
-            capo_lex_models_v2.types.runtime_hint_values_list.serialize_json(
-                value["runtime_hint_values"]
-            )
-        )
-    if "sub_slot_hints" in value:
-        import capo_lex_models_v2.types.slot_hints_slot_map
-
-        out["subSlotHints"] = (
-            capo_lex_models_v2.types.slot_hints_slot_map.serialize_json(
-                value["sub_slot_hints"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RuntimeHintDetails:
     out: RuntimeHintDetails = {}  # type: ignore[typeddict-item]
     if data.get("runtimeHintValues") is not None:

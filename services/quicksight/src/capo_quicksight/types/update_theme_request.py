@@ -50,32 +50,3 @@ def serialize_json(value: UpdateThemeRequest) -> dict:
             value["configuration"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateThemeRequest:
-    out: UpdateThemeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("ThemeId") is not None:
-        out["theme_id"] = data["ThemeId"]
-    else:
-        out["theme_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("BaseThemeId") is not None:
-        out["base_theme_id"] = data["BaseThemeId"]
-    else:
-        out["base_theme_id"] = ""
-    if data.get("VersionDescription") is not None:
-        out["version_description"] = data["VersionDescription"]
-    if data.get("Configuration") is not None:
-        import capo_quicksight.types.theme_configuration
-
-        out["configuration"] = (
-            capo_quicksight.types.theme_configuration.deserialize_json(
-                data["Configuration"]
-            )
-        )
-    return out

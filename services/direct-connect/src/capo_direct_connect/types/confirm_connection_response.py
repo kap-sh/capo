@@ -16,19 +16,6 @@ class ConfirmConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfirmConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection_state" in value:
-        import capo_direct_connect.types.connection_state
-
-        out["connectionState"] = (
-            capo_direct_connect.types.connection_state.serialize_aws_json_1_1(
-                value["connection_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfirmConnectionResponse:
     out: ConfirmConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectionState") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> ConfirmConnectionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfirmConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection_state" in value:
-        import capo_direct_connect.types.connection_state
-
-        out["connectionState"] = (
-            capo_direct_connect.types.connection_state.serialize_cbor(
-                value["connection_state"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConfirmConnectionResponse:
     out: ConfirmConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectionState") is not None:

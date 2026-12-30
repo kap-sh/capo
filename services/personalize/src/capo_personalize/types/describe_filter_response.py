@@ -14,17 +14,6 @@ class DescribeFilterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFilterResponse) -> dict:
-    out: dict = {}
-    if "filter" in value:
-        import capo_personalize.types.filter
-
-        out["filter"] = capo_personalize.types.filter.serialize_aws_json_1_1(
-            value["filter"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFilterResponse:
     out: DescribeFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("filter") is not None:

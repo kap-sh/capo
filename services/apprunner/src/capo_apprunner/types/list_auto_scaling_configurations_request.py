@@ -36,16 +36,3 @@ def serialize_aws_json_1_0(value: ListAutoScalingConfigurationsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListAutoScalingConfigurationsRequest:
-    out: ListAutoScalingConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutoScalingConfigurationName") is not None:
-        out["auto_scaling_configuration_name"] = data["AutoScalingConfigurationName"]
-    if data.get("LatestOnly") is not None:
-        out["latest_only"] = data["LatestOnly"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

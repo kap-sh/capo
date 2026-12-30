@@ -22,23 +22,6 @@ class MembershipDatasources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipDatasources) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "graph_arn" in value:
-        out["GraphArn"] = value["graph_arn"]
-    if "datasource_package_ingest_history" in value:
-        import capo_detective.types.datasource_package_ingest_history
-
-        out["DatasourcePackageIngestHistory"] = (
-            capo_detective.types.datasource_package_ingest_history.serialize_json(
-                value["datasource_package_ingest_history"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MembershipDatasources:
     out: MembershipDatasources = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

@@ -16,18 +16,6 @@ class ListDbSystemShapesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDbSystemShapesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.db_system_shape_list
-
-    out["dbSystemShapes"] = capo_odb.types.db_system_shape_list.serialize_aws_json_1_0(
-        value["db_system_shapes"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListDbSystemShapesOutput:
     out: ListDbSystemShapesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

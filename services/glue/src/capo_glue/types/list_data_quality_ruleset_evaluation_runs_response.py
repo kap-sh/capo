@@ -19,21 +19,6 @@ class ListDataQualityRulesetEvaluationRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataQualityRulesetEvaluationRunsResponse) -> dict:
-    out: dict = {}
-    if "runs" in value:
-        import capo_glue.types.data_quality_ruleset_evaluation_run_list
-
-        out["Runs"] = (
-            capo_glue.types.data_quality_ruleset_evaluation_run_list.serialize_aws_json_1_1(
-                value["runs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListDataQualityRulesetEvaluationRunsResponse:

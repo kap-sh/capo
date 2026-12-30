@@ -19,21 +19,6 @@ class ListProfileResourceAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfileResourceAssociationsResponse) -> dict:
-    out: dict = {}
-    if "profile_resource_associations" in value:
-        import capo_route53profiles.types.profile_resource_associations
-
-        out["ProfileResourceAssociations"] = (
-            capo_route53profiles.types.profile_resource_associations.serialize_json(
-                value["profile_resource_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProfileResourceAssociationsResponse:
     out: ListProfileResourceAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileResourceAssociations") is not None:

@@ -18,21 +18,6 @@ class UpdateGatewayInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGatewayInstanceResponse) -> dict:
-    out: dict = {}
-    if "bridge_placement" in value:
-        import capo_mediaconnect.types.bridge_placement
-
-        out["bridgePlacement"] = (
-            capo_mediaconnect.types.bridge_placement.serialize_json(
-                value["bridge_placement"]
-            )
-        )
-    if "gateway_instance_arn" in value:
-        out["gatewayInstanceArn"] = value["gateway_instance_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateGatewayInstanceResponse:
     out: UpdateGatewayInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("bridgePlacement") is not None:

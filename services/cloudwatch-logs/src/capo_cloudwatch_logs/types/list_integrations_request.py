@@ -47,26 +47,3 @@ def serialize_aws_json_1_1(value: ListIntegrationsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListIntegrationsRequest:
-    out: ListIntegrationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("integrationNamePrefix") is not None:
-        out["integration_name_prefix"] = data["integrationNamePrefix"]
-    if data.get("integrationType") is not None:
-        import capo_cloudwatch_logs.types.integration_type
-
-        out["integration_type"] = (
-            capo_cloudwatch_logs.types.integration_type.deserialize_aws_json_1_1(
-                data["integrationType"]
-            )
-        )
-    if data.get("integrationStatus") is not None:
-        import capo_cloudwatch_logs.types.integration_status
-
-        out["integration_status"] = (
-            capo_cloudwatch_logs.types.integration_status.deserialize_aws_json_1_1(
-                data["integrationStatus"]
-            )
-        )
-    return out

@@ -24,17 +24,6 @@ def serialize_json(value: IsolineGranularityOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IsolineGranularityOptions:
-    out: IsolineGranularityOptions = {}  # type: ignore[typeddict-item]
-    if data.get("MaxPoints") is not None:
-        out["max_points"] = data["MaxPoints"]
-    if data.get("MaxResolution") is not None:
-        out["max_resolution"] = data["MaxResolution"]
-    else:
-        out["max_resolution"] = 0
-    return out
-
-
 def redact_sensitive(value: IsolineGranularityOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "max_resolution" in value:

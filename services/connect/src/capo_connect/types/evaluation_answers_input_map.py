@@ -20,14 +20,3 @@ def serialize_json(input_to_serialize: EvaluationAnswersInputMap) -> dict:
 
         out[key] = capo_connect.types.evaluation_answer_input.serialize_json(value)
     return out
-
-
-def deserialize_json(data: dict) -> EvaluationAnswersInputMap:
-    out: EvaluationAnswersInputMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_connect.types.evaluation_answer_input
-
-        out[key] = capo_connect.types.evaluation_answer_input.deserialize_json(value)
-    return out

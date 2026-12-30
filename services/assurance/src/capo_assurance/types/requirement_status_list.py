@@ -11,15 +11,6 @@ RequirementStatusList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RequirementStatusList) -> list:
-    import capo_assurance.types.requirement_status
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.requirement_status.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> RequirementStatusList:
     import capo_assurance.types.requirement_status
 

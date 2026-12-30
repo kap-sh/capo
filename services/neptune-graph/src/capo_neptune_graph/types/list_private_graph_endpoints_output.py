@@ -17,20 +17,6 @@ class ListPrivateGraphEndpointsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPrivateGraphEndpointsOutput) -> dict:
-    out: dict = {}
-    import capo_neptune_graph.types.private_graph_endpoint_summary_list
-
-    out["privateGraphEndpoints"] = (
-        capo_neptune_graph.types.private_graph_endpoint_summary_list.serialize_json(
-            value["private_graph_endpoints"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPrivateGraphEndpointsOutput:
     out: ListPrivateGraphEndpointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("privateGraphEndpoints") is not None:

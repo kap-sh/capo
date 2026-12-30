@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_codeguru_reviewer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_codeguru_reviewer.types.client_request_token
     import capo_codeguru_reviewer.types.kms_key_details
@@ -48,35 +46,6 @@ def serialize_json(value: AssociateRepositoryRequest) -> dict:
         out["KMSKeyDetails"] = (
             capo_codeguru_reviewer.types.kms_key_details.serialize_json(
                 value["kms_key_details"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> AssociateRepositoryRequest:
-    out: AssociateRepositoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Repository") is not None:
-        import capo_codeguru_reviewer.types.repository
-
-        out["repository"] = capo_codeguru_reviewer.types.repository.deserialize_json(
-            data["Repository"]
-        )
-    else:
-        raise DeserializationError("AssociateRepositoryRequest.repository required")
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_codeguru_reviewer.types.tag_map
-
-        out["tags"] = capo_codeguru_reviewer.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("KMSKeyDetails") is not None:
-        import capo_codeguru_reviewer.types.kms_key_details
-
-        out["kms_key_details"] = (
-            capo_codeguru_reviewer.types.kms_key_details.deserialize_json(
-                data["KMSKeyDetails"]
             )
         )
     return out

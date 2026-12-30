@@ -13,9 +13,5 @@ BuyerApprovalStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuyerApprovalStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BuyerApprovalStatus:
     return cast(BuyerApprovalStatus, data)

@@ -22,27 +22,6 @@ class ModerationLabel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModerationLabel) -> dict:
-    out: dict = {}
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "parent_name" in value:
-        out["ParentName"] = value["parent_name"]
-    if "taxonomy_level" in value:
-        out["TaxonomyLevel"] = value["taxonomy_level"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModerationLabel:
     out: ModerationLabel = {}  # type: ignore[typeddict-item]
     if data.get("Confidence") is not None:

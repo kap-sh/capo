@@ -19,25 +19,6 @@ class TerminateServiceJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TerminateServiceJobsResponse) -> dict:
-    out: dict = {}
-    if "successful" in value:
-        import capo_batch.types.string_list
-
-        out["successful"] = capo_batch.types.string_list.serialize_json(
-            value["successful"]
-        )
-    if "errors" in value:
-        import capo_batch.types.terminate_service_jobs_error_detail_list
-
-        out["errors"] = (
-            capo_batch.types.terminate_service_jobs_error_detail_list.serialize_json(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TerminateServiceJobsResponse:
     out: TerminateServiceJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("successful") is not None:

@@ -45,28 +45,3 @@ def serialize_json(value: DetectorFeatureConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DetectorFeatureConfiguration:
-    out: DetectorFeatureConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_guardduty.types.detector_feature
-
-        out["name"] = capo_guardduty.types.detector_feature.deserialize_json(
-            data["name"]
-        )
-    if data.get("status") is not None:
-        import capo_guardduty.types.feature_status
-
-        out["status"] = capo_guardduty.types.feature_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("additionalConfiguration") is not None:
-        import capo_guardduty.types.detector_additional_configurations
-
-        out["additional_configuration"] = (
-            capo_guardduty.types.detector_additional_configurations.deserialize_json(
-                data["additionalConfiguration"]
-            )
-        )
-    return out

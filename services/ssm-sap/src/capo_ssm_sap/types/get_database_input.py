@@ -34,16 +34,3 @@ def serialize_json(value: GetDatabaseInput) -> dict:
     if "database_arn" in value:
         out["DatabaseArn"] = value["database_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetDatabaseInput:
-    out: GetDatabaseInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    if data.get("ComponentId") is not None:
-        out["component_id"] = data["ComponentId"]
-    if data.get("DatabaseId") is not None:
-        out["database_id"] = data["DatabaseId"]
-    if data.get("DatabaseArn") is not None:
-        out["database_arn"] = data["DatabaseArn"]
-    return out

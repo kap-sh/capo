@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: AttributeOperation) -> dict:
     if "attribute_value" in value:
         out["AttributeValue"] = value["attribute_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttributeOperation:
-    out: AttributeOperation = {}  # type: ignore[typeddict-item]
-    if data.get("AttributePath") is not None:
-        out["attribute_path"] = data["AttributePath"]
-    else:
-        out["attribute_path"] = ""
-    if data.get("AttributeValue") is not None:
-        out["attribute_value"] = data["AttributeValue"]
-    return out

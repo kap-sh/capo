@@ -32,27 +32,6 @@ class MetricDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDefinition) -> dict:
-    out: dict = {}
-    out["MetricDefinitionId"] = value["metric_definition_id"]
-    out["Name"] = value["name"]
-    if "value_key" in value:
-        out["ValueKey"] = value["value_key"]
-    if "unit_label" in value:
-        out["UnitLabel"] = value["unit_label"]
-    if "dimension_keys" in value:
-        import capo_rum.types.dimension_keys_map
-
-        out["DimensionKeys"] = capo_rum.types.dimension_keys_map.serialize_json(
-            value["dimension_keys"]
-        )
-    if "event_pattern" in value:
-        out["EventPattern"] = value["event_pattern"]
-    if "namespace" in value:
-        out["Namespace"] = value["namespace"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetricDefinition:
     out: MetricDefinition = {}  # type: ignore[typeddict-item]
     if data.get("MetricDefinitionId") is not None:

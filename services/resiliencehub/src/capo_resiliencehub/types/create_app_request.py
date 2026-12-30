@@ -87,51 +87,6 @@ def serialize_json(value: CreateAppRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAppRequest:
-    out: CreateAppRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    if data.get("tags") is not None:
-        import capo_resiliencehub.types.tag_map
-
-        out["tags"] = capo_resiliencehub.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("assessmentSchedule") is not None:
-        import capo_resiliencehub.types.app_assessment_schedule_type
-
-        out["assessment_schedule"] = (
-            capo_resiliencehub.types.app_assessment_schedule_type.deserialize_json(
-                data["assessmentSchedule"]
-            )
-        )
-    if data.get("permissionModel") is not None:
-        import capo_resiliencehub.types.permission_model
-
-        out["permission_model"] = (
-            capo_resiliencehub.types.permission_model.deserialize_json(
-                data["permissionModel"]
-            )
-        )
-    if data.get("eventSubscriptions") is not None:
-        import capo_resiliencehub.types.event_subscription_list
-
-        out["event_subscriptions"] = (
-            capo_resiliencehub.types.event_subscription_list.deserialize_json(
-                data["eventSubscriptions"]
-            )
-        )
-    if data.get("awsApplicationArn") is not None:
-        out["aws_application_arn"] = data["awsApplicationArn"]
-    return out
-
-
 def redact_sensitive(value: CreateAppRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

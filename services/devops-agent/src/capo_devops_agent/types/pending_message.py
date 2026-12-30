@@ -16,15 +16,6 @@ class PendingMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingMessage) -> dict:
-    out: dict = {}
-    out["messageId"] = value["message_id"]
-    import capo_devops_agent.types.message
-
-    out["message"] = capo_devops_agent.types.message.serialize_json(value["message"])
-    return out
-
-
 def deserialize_json(data: dict) -> PendingMessage:
     out: PendingMessage = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:

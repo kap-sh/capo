@@ -61,34 +61,3 @@ def serialize_aws_json_1_0(value: UpdateCollectionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateCollectionRequest:
-    out: UpdateCollectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("vectorOptions") is not None:
-        import capo_opensearchserverless.types.vector_options
-
-        out["vector_options"] = (
-            capo_opensearchserverless.types.vector_options.deserialize_aws_json_1_0(
-                data["vectorOptions"]
-            )
-        )
-    if data.get("deletionProtection") is not None:
-        out["deletion_protection"] = data["deletionProtection"]
-    if data.get("encryptionConfig") is not None:
-        import capo_opensearchserverless.types.encryption_config
-
-        out["encryption_config"] = (
-            capo_opensearchserverless.types.encryption_config.deserialize_aws_json_1_0(
-                data["encryptionConfig"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

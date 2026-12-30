@@ -19,21 +19,6 @@ class LifecycleExecutionState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecycleExecutionState) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_imagebuilder.types.lifecycle_execution_status
-
-        out["status"] = (
-            capo_imagebuilder.types.lifecycle_execution_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> LifecycleExecutionState:
     out: LifecycleExecutionState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

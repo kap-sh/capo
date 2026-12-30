@@ -21,23 +21,6 @@ class UnprocessedConfigurationPolicyAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedConfigurationPolicyAssociation) -> dict:
-    out: dict = {}
-    if "configuration_policy_association_identifiers" in value:
-        import capo_securityhub.types.configuration_policy_association
-
-        out["ConfigurationPolicyAssociationIdentifiers"] = (
-            capo_securityhub.types.configuration_policy_association.serialize_json(
-                value["configuration_policy_association_identifiers"]
-            )
-        )
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_reason" in value:
-        out["ErrorReason"] = value["error_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedConfigurationPolicyAssociation:
     out: UnprocessedConfigurationPolicyAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationPolicyAssociationIdentifiers") is not None:

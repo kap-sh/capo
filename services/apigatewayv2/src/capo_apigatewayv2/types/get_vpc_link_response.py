@@ -50,53 +50,6 @@ class GetVpcLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVpcLinkResponse) -> dict:
-    out: dict = {}
-    if "created_date" in value:
-        import capo_apigatewayv2.types.__timestamp_iso8601
-
-        out["createdDate"] = capo_apigatewayv2.types.__timestamp_iso8601.serialize_json(
-            value["created_date"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "security_group_ids" in value:
-        import capo_apigatewayv2.types.security_group_id_list
-
-        out["securityGroupIds"] = (
-            capo_apigatewayv2.types.security_group_id_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "subnet_ids" in value:
-        import capo_apigatewayv2.types.subnet_id_list
-
-        out["subnetIds"] = capo_apigatewayv2.types.subnet_id_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "tags" in value:
-        import capo_apigatewayv2.types.tags
-
-        out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
-    if "vpc_link_id" in value:
-        out["vpcLinkId"] = value["vpc_link_id"]
-    if "vpc_link_status" in value:
-        import capo_apigatewayv2.types.vpc_link_status
-
-        out["vpcLinkStatus"] = capo_apigatewayv2.types.vpc_link_status.serialize_json(
-            value["vpc_link_status"]
-        )
-    if "vpc_link_status_message" in value:
-        out["vpcLinkStatusMessage"] = value["vpc_link_status_message"]
-    if "vpc_link_version" in value:
-        import capo_apigatewayv2.types.vpc_link_version
-
-        out["vpcLinkVersion"] = capo_apigatewayv2.types.vpc_link_version.serialize_json(
-            value["vpc_link_version"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetVpcLinkResponse:
     out: GetVpcLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("createdDate") is not None:

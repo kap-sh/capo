@@ -49,59 +49,6 @@ class SampledHTTPRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SampledHTTPRequest) -> dict:
-    out: dict = {}
-    import capo_wafv2.types.http_request
-
-    out["Request"] = capo_wafv2.types.http_request.serialize_aws_json_1_1(
-        value["request"]
-    )
-    out["Weight"] = value.get("weight", 0)
-    if "timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["Timestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["timestamp"]
-        )
-    if "action" in value:
-        out["Action"] = value["action"]
-    if "rule_name_within_rule_group" in value:
-        out["RuleNameWithinRuleGroup"] = value["rule_name_within_rule_group"]
-    if "request_headers_inserted" in value:
-        import capo_wafv2.types.http_headers
-
-        out["RequestHeadersInserted"] = (
-            capo_wafv2.types.http_headers.serialize_aws_json_1_1(
-                value["request_headers_inserted"]
-            )
-        )
-    if "response_code_sent" in value:
-        out["ResponseCodeSent"] = value["response_code_sent"]
-    if "labels" in value:
-        import capo_wafv2.types.labels
-
-        out["Labels"] = capo_wafv2.types.labels.serialize_aws_json_1_1(value["labels"])
-    if "captcha_response" in value:
-        import capo_wafv2.types.captcha_response
-
-        out["CaptchaResponse"] = (
-            capo_wafv2.types.captcha_response.serialize_aws_json_1_1(
-                value["captcha_response"]
-            )
-        )
-    if "challenge_response" in value:
-        import capo_wafv2.types.challenge_response
-
-        out["ChallengeResponse"] = (
-            capo_wafv2.types.challenge_response.serialize_aws_json_1_1(
-                value["challenge_response"]
-            )
-        )
-    if "overridden_action" in value:
-        out["OverriddenAction"] = value["overridden_action"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SampledHTTPRequest:
     out: SampledHTTPRequest = {}  # type: ignore[typeddict-item]
     if data.get("Request") is not None:

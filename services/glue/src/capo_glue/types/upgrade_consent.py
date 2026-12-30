@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.glue#UpgradeConsent``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UpgradeConsent: TypeAlias = Literal[
     "APPROVE",
@@ -11,7 +11,3 @@ UpgradeConsent: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: UpgradeConsent) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> UpgradeConsent:
-    return cast(UpgradeConsent, data)

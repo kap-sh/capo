@@ -31,26 +31,3 @@ def serialize_xml(
     SubElement(el, "Region").text = str(value["region"])
     if "version" in value:
         SubElement(el, "Version").text = str(value["version"])
-
-
-def deserialize_xml(el: Element) -> CaCertificatesBundleS3Location:
-    out: CaCertificatesBundleS3Location = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_key = el.find("Key")
-    if child_key is not None:
-        out["key"] = str(child_key.text or "")
-    else:
-        out["key"] = ""
-    child_region = el.find("Region")
-    if child_region is not None:
-        out["region"] = str(child_region.text or "")
-    else:
-        out["region"] = ""
-    child_version = el.find("Version")
-    if child_version is not None:
-        out["version"] = str(child_version.text or "")
-    return out

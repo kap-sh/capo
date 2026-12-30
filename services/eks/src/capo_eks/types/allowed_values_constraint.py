@@ -14,17 +14,6 @@ class AllowedValuesConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedValuesConstraint) -> dict:
-    out: dict = {}
-    if "allowed_values" in value:
-        import capo_eks.types.allowed_values_list
-
-        out["allowedValues"] = capo_eks.types.allowed_values_list.serialize_json(
-            value["allowed_values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AllowedValuesConstraint:
     out: AllowedValuesConstraint = {}  # type: ignore[typeddict-item]
     if data.get("allowedValues") is not None:

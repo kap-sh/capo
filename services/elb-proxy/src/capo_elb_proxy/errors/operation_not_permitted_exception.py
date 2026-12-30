@@ -12,12 +12,6 @@ class OperationNotPermittedException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OperationNotPermittedException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> OperationNotPermittedException_:
     out: OperationNotPermittedException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

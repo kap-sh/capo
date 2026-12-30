@@ -25,18 +25,6 @@ class SourceRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceRevision) -> dict:
-    out: dict = {}
-    out["actionName"] = value["action_name"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "revision_summary" in value:
-        out["revisionSummary"] = value["revision_summary"]
-    if "revision_url" in value:
-        out["revisionUrl"] = value["revision_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SourceRevision:
     out: SourceRevision = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
@@ -53,18 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> SourceRevision:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceRevision) -> dict:
-    out: dict = {}
-    out["actionName"] = value["action_name"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "revision_summary" in value:
-        out["revisionSummary"] = value["revision_summary"]
-    if "revision_url" in value:
-        out["revisionUrl"] = value["revision_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SourceRevision:
     out: SourceRevision = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:

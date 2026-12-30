@@ -25,20 +25,3 @@ def serialize_aws_json_1_1(value: AddWorkingStorageInput) -> dict:
         value["disk_ids"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddWorkingStorageInput:
-    out: AddWorkingStorageInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("DiskIds") is not None:
-        import capo_storage_gateway.types.disk_ids
-
-        out["disk_ids"] = capo_storage_gateway.types.disk_ids.deserialize_aws_json_1_1(
-            data["DiskIds"]
-        )
-    else:
-        out["disk_ids"] = []
-    return out

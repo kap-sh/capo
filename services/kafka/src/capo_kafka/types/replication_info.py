@@ -68,38 +68,3 @@ def serialize_json(value: ReplicationInfo) -> dict:
             value["topic_replication"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ReplicationInfo:
-    out: ReplicationInfo = {}  # type: ignore[typeddict-item]
-    if data.get("consumerGroupReplication") is not None:
-        import capo_kafka.types.consumer_group_replication
-
-        out["consumer_group_replication"] = (
-            capo_kafka.types.consumer_group_replication.deserialize_json(
-                data["consumerGroupReplication"]
-            )
-        )
-    if data.get("sourceKafkaClusterArn") is not None:
-        out["source_kafka_cluster_arn"] = data["sourceKafkaClusterArn"]
-    if data.get("sourceKafkaClusterId") is not None:
-        out["source_kafka_cluster_id"] = data["sourceKafkaClusterId"]
-    if data.get("targetCompressionType") is not None:
-        import capo_kafka.types.target_compression_type
-
-        out["target_compression_type"] = (
-            capo_kafka.types.target_compression_type.deserialize_json(
-                data["targetCompressionType"]
-            )
-        )
-    if data.get("targetKafkaClusterArn") is not None:
-        out["target_kafka_cluster_arn"] = data["targetKafkaClusterArn"]
-    if data.get("targetKafkaClusterId") is not None:
-        out["target_kafka_cluster_id"] = data["targetKafkaClusterId"]
-    if data.get("topicReplication") is not None:
-        import capo_kafka.types.topic_replication
-
-        out["topic_replication"] = capo_kafka.types.topic_replication.deserialize_json(
-            data["topicReplication"]
-        )
-    return out

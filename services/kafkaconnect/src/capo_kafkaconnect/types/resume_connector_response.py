@@ -16,15 +16,6 @@ class ResumeConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResumeConnectorResponse) -> dict:
-    out: dict = {}
-    if "connector_arn" in value:
-        out["connectorArn"] = value["connector_arn"]
-    if "connector_operation_arn" in value:
-        out["connectorOperationArn"] = value["connector_operation_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResumeConnectorResponse:
     out: ResumeConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorArn") is not None:

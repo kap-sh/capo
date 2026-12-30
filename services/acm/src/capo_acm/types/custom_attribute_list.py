@@ -9,15 +9,6 @@ CustomAttributeList: TypeAlias = list["capo_acm.types.custom_attribute.CustomAtt
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomAttributeList) -> list:
-    import capo_acm.types.custom_attribute
-
-    out: list = []
-    for item in value:
-        out.append(capo_acm.types.custom_attribute.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CustomAttributeList:
     import capo_acm.types.custom_attribute
 

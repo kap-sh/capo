@@ -17,19 +17,6 @@ class LogTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogTargetConfiguration) -> dict:
-    out: dict = {}
-    if "log_target" in value:
-        import capo_iot.types.log_target
-
-        out["logTarget"] = capo_iot.types.log_target.serialize_json(value["log_target"])
-    if "log_level" in value:
-        import capo_iot.types.log_level
-
-        out["logLevel"] = capo_iot.types.log_level.serialize_json(value["log_level"])
-    return out
-
-
 def deserialize_json(data: dict) -> LogTargetConfiguration:
     out: LogTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logTarget") is not None:

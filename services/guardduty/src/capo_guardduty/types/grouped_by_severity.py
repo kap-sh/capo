@@ -11,15 +11,6 @@ GroupedBySeverity: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupedBySeverity) -> list:
-    import capo_guardduty.types.severity_statistics
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.severity_statistics.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GroupedBySeverity:
     import capo_guardduty.types.severity_statistics
 

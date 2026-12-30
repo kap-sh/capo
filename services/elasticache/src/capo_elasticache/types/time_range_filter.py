@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.t_stamp
 
@@ -34,22 +32,3 @@ def serialize_query(
         capo_elasticache.types.t_stamp.serialize_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
-
-
-def deserialize_query(el: Element) -> TimeRangeFilter:
-    out: TimeRangeFilter = {}  # type: ignore[typeddict-item]
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_elasticache.types.t_stamp
-
-        out["start_time"] = capo_elasticache.types.t_stamp.deserialize_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_elasticache.types.t_stamp
-
-        out["end_time"] = capo_elasticache.types.t_stamp.deserialize_query(
-            child_end_time
-        )
-    return out

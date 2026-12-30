@@ -28,16 +28,3 @@ def serialize_aws_json_1_0(value: ListComponentOutputsInput) -> dict:
     if "deployment_id" in value:
         out["deploymentId"] = value["deployment_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListComponentOutputsInput:
-    out: ListComponentOutputsInput = {}  # type: ignore[typeddict-item]
-    if data.get("componentName") is not None:
-        out["component_name"] = data["componentName"]
-    else:
-        out["component_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("deploymentId") is not None:
-        out["deployment_id"] = data["deploymentId"]
-    return out

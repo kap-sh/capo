@@ -14,13 +14,6 @@ class CreateSolutionVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSolutionVersionResponse) -> dict:
-    out: dict = {}
-    if "solution_version_arn" in value:
-        out["solutionVersionArn"] = value["solution_version_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSolutionVersionResponse:
     out: CreateSolutionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("solutionVersionArn") is not None:

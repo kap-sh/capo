@@ -18,20 +18,6 @@ class ManageSparqlStatisticsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManageSparqlStatisticsOutput) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    if "payload" in value:
-        import capo_neptunedata.types.refresh_statistics_id_map
-
-        out["payload"] = (
-            capo_neptunedata.types.refresh_statistics_id_map.serialize_json(
-                value["payload"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManageSparqlStatisticsOutput:
     out: ManageSparqlStatisticsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -46,57 +46,6 @@ class TemplateVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateVersion) -> dict:
-    out: dict = {}
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "errors" in value:
-        import capo_quicksight.types.template_error_list
-
-        out["Errors"] = capo_quicksight.types.template_error_list.serialize_json(
-            value["errors"]
-        )
-    if "version_number" in value:
-        out["VersionNumber"] = value["version_number"]
-    if "status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["Status"] = capo_quicksight.types.resource_status.serialize_json(
-            value["status"]
-        )
-    if "data_set_configurations" in value:
-        import capo_quicksight.types.data_set_configuration_list
-
-        out["DataSetConfigurations"] = (
-            capo_quicksight.types.data_set_configuration_list.serialize_json(
-                value["data_set_configurations"]
-            )
-        )
-    if "topic_configurations" in value:
-        import capo_quicksight.types.topic_configuration_list
-
-        out["TopicConfigurations"] = (
-            capo_quicksight.types.topic_configuration_list.serialize_json(
-                value["topic_configurations"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "source_entity_arn" in value:
-        out["SourceEntityArn"] = value["source_entity_arn"]
-    if "theme_arn" in value:
-        out["ThemeArn"] = value["theme_arn"]
-    if "sheets" in value:
-        import capo_quicksight.types.sheet_list
-
-        out["Sheets"] = capo_quicksight.types.sheet_list.serialize_json(value["sheets"])
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateVersion:
     out: TemplateVersion = {}  # type: ignore[typeddict-item]
     if data.get("CreatedTime") is not None:

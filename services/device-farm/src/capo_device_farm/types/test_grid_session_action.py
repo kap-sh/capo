@@ -24,25 +24,6 @@ class TestGridSessionAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestGridSessionAction) -> dict:
-    out: dict = {}
-    if "action" in value:
-        out["action"] = value["action"]
-    if "started" in value:
-        import capo_device_farm.types.date_time
-
-        out["started"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["started"]
-        )
-    if "duration" in value:
-        out["duration"] = value["duration"]
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    if "request_method" in value:
-        out["requestMethod"] = value["request_method"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestGridSessionAction:
     out: TestGridSessionAction = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

@@ -22,23 +22,6 @@ class Maintenance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Maintenance) -> dict:
-    out: dict = {}
-    if "maintenance_day" in value:
-        import capo_mediaconnect.types.maintenance_day
-
-        out["maintenanceDay"] = capo_mediaconnect.types.maintenance_day.serialize_json(
-            value["maintenance_day"]
-        )
-    if "maintenance_deadline" in value:
-        out["maintenanceDeadline"] = value["maintenance_deadline"]
-    if "maintenance_scheduled_date" in value:
-        out["maintenanceScheduledDate"] = value["maintenance_scheduled_date"]
-    if "maintenance_start_hour" in value:
-        out["maintenanceStartHour"] = value["maintenance_start_hour"]
-    return out
-
-
 def deserialize_json(data: dict) -> Maintenance:
     out: Maintenance = {}  # type: ignore[typeddict-item]
     if data.get("maintenanceDay") is not None:

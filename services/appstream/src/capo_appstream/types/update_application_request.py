@@ -71,41 +71,6 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateApplicationRequest:
-    out: UpdateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("IconS3Location") is not None:
-        import capo_appstream.types.s3_location
-
-        out["icon_s3_location"] = (
-            capo_appstream.types.s3_location.deserialize_aws_json_1_1(
-                data["IconS3Location"]
-            )
-        )
-    if data.get("LaunchPath") is not None:
-        out["launch_path"] = data["LaunchPath"]
-    if data.get("WorkingDirectory") is not None:
-        out["working_directory"] = data["WorkingDirectory"]
-    if data.get("LaunchParameters") is not None:
-        out["launch_parameters"] = data["LaunchParameters"]
-    if data.get("AppBlockArn") is not None:
-        out["app_block_arn"] = data["AppBlockArn"]
-    if data.get("AttributesToDelete") is not None:
-        import capo_appstream.types.application_attributes
-
-        out["attributes_to_delete"] = (
-            capo_appstream.types.application_attributes.deserialize_aws_json_1_1(
-                data["AttributesToDelete"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
@@ -135,39 +100,6 @@ def serialize_cbor(value: UpdateApplicationRequest) -> dict:
         out["AttributesToDelete"] = (
             capo_appstream.types.application_attributes.serialize_cbor(
                 value["attributes_to_delete"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateApplicationRequest:
-    out: UpdateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("IconS3Location") is not None:
-        import capo_appstream.types.s3_location
-
-        out["icon_s3_location"] = capo_appstream.types.s3_location.deserialize_cbor(
-            data["IconS3Location"]
-        )
-    if data.get("LaunchPath") is not None:
-        out["launch_path"] = data["LaunchPath"]
-    if data.get("WorkingDirectory") is not None:
-        out["working_directory"] = data["WorkingDirectory"]
-    if data.get("LaunchParameters") is not None:
-        out["launch_parameters"] = data["LaunchParameters"]
-    if data.get("AppBlockArn") is not None:
-        out["app_block_arn"] = data["AppBlockArn"]
-    if data.get("AttributesToDelete") is not None:
-        import capo_appstream.types.application_attributes
-
-        out["attributes_to_delete"] = (
-            capo_appstream.types.application_attributes.deserialize_cbor(
-                data["AttributesToDelete"]
             )
         )
     return out

@@ -9,15 +9,6 @@ Branches: TypeAlias = list["capo_amplify.types.branch.Branch"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Branches) -> list:
-    import capo_amplify.types.branch
-
-    out: list = []
-    for item in value:
-        out.append(capo_amplify.types.branch.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Branches:
     import capo_amplify.types.branch
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.configuration_set_name
     import capo_ses.types.event_destination_name
@@ -31,18 +29,3 @@ def serialize_query(
     pairs.append(
         (f"{key_prefix}EventDestinationName", str(value["event_destination_name"]))
     )
-
-
-def deserialize_query(el: Element) -> DeleteConfigurationSetEventDestinationRequest:
-    out: DeleteConfigurationSetEventDestinationRequest = {}  # type: ignore[typeddict-item]
-    child_configuration_set_name = el.find("ConfigurationSetName")
-    if child_configuration_set_name is not None:
-        out["configuration_set_name"] = str(child_configuration_set_name.text or "")
-    else:
-        out["configuration_set_name"] = ""
-    child_event_destination_name = el.find("EventDestinationName")
-    if child_event_destination_name is not None:
-        out["event_destination_name"] = str(child_event_destination_name.text or "")
-    else:
-        out["event_destination_name"] = ""
-    return out

@@ -30,47 +30,6 @@ class DBSubnetGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBSubnetGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_subnet_group_name" in value:
-        pairs.append(
-            (f"{key_prefix}DBSubnetGroupName", str(value["db_subnet_group_name"]))
-        )
-    if "db_subnet_group_description" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DBSubnetGroupDescription",
-                str(value["db_subnet_group_description"]),
-            )
-        )
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-    if "subnet_group_status" in value:
-        pairs.append(
-            (f"{key_prefix}SubnetGroupStatus", str(value["subnet_group_status"]))
-        )
-    if "subnets" in value:
-        import capo_neptune.types.subnet_list
-
-        capo_neptune.types.subnet_list.serialize_query(
-            value["subnets"], pairs, f"{key_prefix}Subnets"
-        )
-    if "db_subnet_group_arn" in value:
-        pairs.append(
-            (f"{key_prefix}DBSubnetGroupArn", str(value["db_subnet_group_arn"]))
-        )
-    if "supported_network_types" in value:
-        import capo_neptune.types.string_list
-
-        capo_neptune.types.string_list.serialize_query(
-            value["supported_network_types"],
-            pairs,
-            f"{key_prefix}SupportedNetworkTypes",
-        )
-
-
 def deserialize_query(el: Element) -> DBSubnetGroup:
     out: DBSubnetGroup = {}  # type: ignore[typeddict-item]
     child_db_subnet_group_name = el.find("DBSubnetGroupName")

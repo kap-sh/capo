@@ -8,11 +8,6 @@ class CreateConfigurationSetEventDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationSetEventDestinationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConfigurationSetEventDestinationResponse:
     out: CreateConfigurationSetEventDestinationResponse = {}  # type: ignore[typeddict-item]
     return out

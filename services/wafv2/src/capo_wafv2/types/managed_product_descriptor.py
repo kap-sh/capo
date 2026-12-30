@@ -39,27 +39,6 @@ class ManagedProductDescriptor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedProductDescriptor) -> dict:
-    out: dict = {}
-    if "vendor_name" in value:
-        out["VendorName"] = value["vendor_name"]
-    if "managed_rule_set_name" in value:
-        out["ManagedRuleSetName"] = value["managed_rule_set_name"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "product_link" in value:
-        out["ProductLink"] = value["product_link"]
-    if "product_title" in value:
-        out["ProductTitle"] = value["product_title"]
-    if "product_description" in value:
-        out["ProductDescription"] = value["product_description"]
-    if "sns_topic_arn" in value:
-        out["SnsTopicArn"] = value["sns_topic_arn"]
-    out["IsVersioningSupported"] = value.get("is_versioning_supported", False)
-    out["IsAdvancedManagedRuleSet"] = value.get("is_advanced_managed_rule_set", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedProductDescriptor:
     out: ManagedProductDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("VendorName") is not None:

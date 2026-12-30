@@ -19,25 +19,6 @@ class EnvironmentPlatform(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnvironmentPlatform) -> dict:
-    out: dict = {}
-    if "platform" in value:
-        import capo_codebuild.types.platform_type
-
-        out["platform"] = capo_codebuild.types.platform_type.serialize_aws_json_1_1(
-            value["platform"]
-        )
-    if "languages" in value:
-        import capo_codebuild.types.environment_languages
-
-        out["languages"] = (
-            capo_codebuild.types.environment_languages.serialize_aws_json_1_1(
-                value["languages"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EnvironmentPlatform:
     out: EnvironmentPlatform = {}  # type: ignore[typeddict-item]
     if data.get("platform") is not None:
@@ -58,23 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> EnvironmentPlatform:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnvironmentPlatform) -> dict:
-    out: dict = {}
-    if "platform" in value:
-        import capo_codebuild.types.platform_type
-
-        out["platform"] = capo_codebuild.types.platform_type.serialize_cbor(
-            value["platform"]
-        )
-    if "languages" in value:
-        import capo_codebuild.types.environment_languages
-
-        out["languages"] = capo_codebuild.types.environment_languages.serialize_cbor(
-            value["languages"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EnvironmentPlatform:
     out: EnvironmentPlatform = {}  # type: ignore[typeddict-item]
     if data.get("platform") is not None:

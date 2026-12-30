@@ -16,19 +16,6 @@ class TemplateProviderDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TemplateProviderDetail) -> dict:
-    out: dict = {}
-    if "cfn_template_provider_detail" in value:
-        import capo_sagemaker.types.cfn_template_provider_detail
-
-        out["CfnTemplateProviderDetail"] = (
-            capo_sagemaker.types.cfn_template_provider_detail.serialize_aws_json_1_1(
-                value["cfn_template_provider_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TemplateProviderDetail:
     out: TemplateProviderDetail = {}  # type: ignore[typeddict-item]
     if data.get("CfnTemplateProviderDetail") is not None:

@@ -21,17 +21,6 @@ class GetDataLakeExceptionSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataLakeExceptionSubscriptionResponse) -> dict:
-    out: dict = {}
-    if "subscription_protocol" in value:
-        out["subscriptionProtocol"] = value["subscription_protocol"]
-    if "notification_endpoint" in value:
-        out["notificationEndpoint"] = value["notification_endpoint"]
-    if "exception_time_to_live" in value:
-        out["exceptionTimeToLive"] = value["exception_time_to_live"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataLakeExceptionSubscriptionResponse:
     out: GetDataLakeExceptionSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptionProtocol") is not None:

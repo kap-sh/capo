@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_backup_external.errors import DeserializationError, SerializationError
+from capo_backup_external.errors import SerializationError
 from capo_backup_external.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -91,55 +91,3 @@ def serialize_json(value: SizingBackupConfiguration) -> dict:
         }
     else:
         raise SerializationError("SizingBackupConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> SizingBackupConfiguration:
-    if data.get("VmwareVm") is not None:
-        import capo_backup_external.types.sizing_standard_backup_configuration
-
-        return {
-            "VmwareVm": capo_backup_external.types.sizing_standard_backup_configuration.deserialize_json(
-                data["VmwareVm"]
-            )
-        }
-    elif data.get("MssqlDatabase") is not None:
-        import capo_backup_external.types.sizing_database_backup_configuration
-
-        return {
-            "MssqlDatabase": capo_backup_external.types.sizing_database_backup_configuration.deserialize_json(
-                data["MssqlDatabase"]
-            )
-        }
-    elif data.get("OracleDatabase") is not None:
-        import capo_backup_external.types.sizing_database_backup_configuration
-
-        return {
-            "OracleDatabase": capo_backup_external.types.sizing_database_backup_configuration.deserialize_json(
-                data["OracleDatabase"]
-            )
-        }
-    elif data.get("Nas") is not None:
-        import capo_backup_external.types.sizing_nas_backup_configuration
-
-        return {
-            "Nas": capo_backup_external.types.sizing_nas_backup_configuration.deserialize_json(
-                data["Nas"]
-            )
-        }
-    elif data.get("PhysicalServer") is not None:
-        import capo_backup_external.types.sizing_standard_backup_configuration
-
-        return {
-            "PhysicalServer": capo_backup_external.types.sizing_standard_backup_configuration.deserialize_json(
-                data["PhysicalServer"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "SizingBackupConfiguration: no recognized variant key"
-        )

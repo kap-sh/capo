@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_amplifygen3.errors import DeserializationError, SerializationError
+from capo_amplifygen3.errors import SerializationError
 from capo_amplifygen3.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,32 +51,6 @@ def serialize_json(value: IdentityProviderConfigRequest) -> dict:
         }
     else:
         raise SerializationError("IdentityProviderConfigRequest: no variant present")
-
-
-def deserialize_json(data: dict) -> IdentityProviderConfigRequest:
-    if data.get("Oidc") is not None:
-        import capo_amplifygen3.types.oidc_config
-
-        return {
-            "Oidc": capo_amplifygen3.types.oidc_config.deserialize_json(data["Oidc"])
-        }
-    elif data.get("IamIdentityCenter") is not None:
-        import capo_amplifygen3.types.iam_identity_center_config
-
-        return {
-            "IamIdentityCenter": capo_amplifygen3.types.iam_identity_center_config.deserialize_json(
-                data["IamIdentityCenter"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "IdentityProviderConfigRequest: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: IdentityProviderConfigRequest) -> dict[str, Any]:

@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 DomainStatus: TypeAlias = Literal[
     "active",
@@ -11,16 +11,8 @@ DomainStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: DomainStatus) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> DomainStatus:
     return cast(DomainStatus, text)
-
-
-def serialize_xml(value: DomainStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> DomainStatus:

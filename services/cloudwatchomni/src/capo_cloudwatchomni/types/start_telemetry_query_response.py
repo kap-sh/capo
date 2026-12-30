@@ -11,13 +11,6 @@ class StartTelemetryQueryResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartTelemetryQueryResponse) -> dict:
-    out: dict = {}
-    out["queryId"] = value["query_id"]
-    out["sessionId"] = value["session_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartTelemetryQueryResponse:
     out: StartTelemetryQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:

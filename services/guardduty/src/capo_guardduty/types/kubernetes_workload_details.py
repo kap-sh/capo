@@ -35,37 +35,6 @@ class KubernetesWorkloadDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesWorkloadDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "host_network" in value:
-        out["hostNetwork"] = value["host_network"]
-    if "service_account_name" in value:
-        out["serviceAccountName"] = value["service_account_name"]
-    if "containers" in value:
-        import capo_guardduty.types.containers
-
-        out["containers"] = capo_guardduty.types.containers.serialize_json(
-            value["containers"]
-        )
-    if "volumes" in value:
-        import capo_guardduty.types.volumes
-
-        out["volumes"] = capo_guardduty.types.volumes.serialize_json(value["volumes"])
-    if "host_ipc" in value:
-        out["hostIPC"] = value["host_ipc"]
-    if "host_pid" in value:
-        out["hostPID"] = value["host_pid"]
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesWorkloadDetails:
     out: KubernetesWorkloadDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

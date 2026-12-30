@@ -11,17 +11,6 @@ StorageTypeLimitList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageTypeLimitList) -> list:
-    import capo_elasticsearch_service.types.storage_type_limit
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_elasticsearch_service.types.storage_type_limit.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> StorageTypeLimitList:
     import capo_elasticsearch_service.types.storage_type_limit
 

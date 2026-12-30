@@ -14,13 +14,6 @@ class DeploymentEphemeralStorage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentEphemeralStorage) -> dict:
-    out: dict = {}
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeploymentEphemeralStorage:
     out: DeploymentEphemeralStorage = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:

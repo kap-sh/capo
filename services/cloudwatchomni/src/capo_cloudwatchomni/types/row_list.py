@@ -9,15 +9,6 @@ RowList: TypeAlias = list["capo_cloudwatchomni.types.row.Row"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RowList) -> list:
-    import capo_cloudwatchomni.types.row
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.row.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> RowList:
     import capo_cloudwatchomni.types.row
 

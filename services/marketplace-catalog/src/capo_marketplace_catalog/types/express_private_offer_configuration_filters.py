@@ -53,32 +53,3 @@ def serialize_json(value: ExpressPrivateOfferConfigurationFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ExpressPrivateOfferConfigurationFilters:
-    out: ExpressPrivateOfferConfigurationFilters = {}  # type: ignore[typeddict-item]
-    if data.get("EntityId") is not None:
-        import capo_marketplace_catalog.types.express_private_offer_configuration_entity_id_filter
-
-        out["entity_id"] = (
-            capo_marketplace_catalog.types.express_private_offer_configuration_entity_id_filter.deserialize_json(
-                data["EntityId"]
-            )
-        )
-    if data.get("ProductId") is not None:
-        import capo_marketplace_catalog.types.express_private_offer_configuration_product_id_filter
-
-        out["product_id"] = (
-            capo_marketplace_catalog.types.express_private_offer_configuration_product_id_filter.deserialize_json(
-                data["ProductId"]
-            )
-        )
-    if data.get("State") is not None:
-        import capo_marketplace_catalog.types.express_private_offer_configuration_state_filter
-
-        out["state"] = (
-            capo_marketplace_catalog.types.express_private_offer_configuration_state_filter.deserialize_json(
-                data["State"]
-            )
-        )
-    return out

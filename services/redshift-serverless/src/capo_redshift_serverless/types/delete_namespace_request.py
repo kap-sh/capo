@@ -26,16 +26,3 @@ def serialize_aws_json_1_1(value: DeleteNamespaceRequest) -> dict:
     if "final_snapshot_retention_period" in value:
         out["finalSnapshotRetentionPeriod"] = value["final_snapshot_retention_period"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteNamespaceRequest:
-    out: DeleteNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("finalSnapshotName") is not None:
-        out["final_snapshot_name"] = data["finalSnapshotName"]
-    if data.get("finalSnapshotRetentionPeriod") is not None:
-        out["final_snapshot_retention_period"] = data["finalSnapshotRetentionPeriod"]
-    return out

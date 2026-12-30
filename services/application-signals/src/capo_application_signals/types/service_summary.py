@@ -29,39 +29,6 @@ class ServiceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceSummary) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.attributes
-
-    out["KeyAttributes"] = capo_application_signals.types.attributes.serialize_json(
-        value["key_attributes"]
-    )
-    if "attribute_maps" in value:
-        import capo_application_signals.types.attribute_maps
-
-        out["AttributeMaps"] = (
-            capo_application_signals.types.attribute_maps.serialize_json(
-                value["attribute_maps"]
-            )
-        )
-    import capo_application_signals.types.metric_references
-
-    out["MetricReferences"] = (
-        capo_application_signals.types.metric_references.serialize_json(
-            value["metric_references"]
-        )
-    )
-    if "service_groups" in value:
-        import capo_application_signals.types.service_groups
-
-        out["ServiceGroups"] = (
-            capo_application_signals.types.service_groups.serialize_json(
-                value["service_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceSummary:
     out: ServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("KeyAttributes") is not None:

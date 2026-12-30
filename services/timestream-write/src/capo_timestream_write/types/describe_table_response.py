@@ -14,17 +14,6 @@ class DescribeTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeTableResponse) -> dict:
-    out: dict = {}
-    if "table" in value:
-        import capo_timestream_write.types.table
-
-        out["Table"] = capo_timestream_write.types.table.serialize_aws_json_1_0(
-            value["table"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeTableResponse:
     out: DescribeTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("Table") is not None:

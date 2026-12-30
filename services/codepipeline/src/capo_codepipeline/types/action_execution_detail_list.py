@@ -11,17 +11,6 @@ ActionExecutionDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionExecutionDetailList) -> list:
-    import capo_codepipeline.types.action_execution_detail
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codepipeline.types.action_execution_detail.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ActionExecutionDetailList:
     import capo_codepipeline.types.action_execution_detail
 
@@ -38,15 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> ActionExecutionDetailList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionExecutionDetailList) -> list:
-    import capo_codepipeline.types.action_execution_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_codepipeline.types.action_execution_detail.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ActionExecutionDetailList:
     import capo_codepipeline.types.action_execution_detail
 

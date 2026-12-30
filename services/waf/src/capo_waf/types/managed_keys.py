@@ -9,9 +9,5 @@ ManagedKeys: TypeAlias = list["capo_waf.types.managed_key.ManagedKey"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedKeys) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> ManagedKeys:
     return [item for item in data if item is not None]

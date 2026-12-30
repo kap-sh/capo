@@ -23,21 +23,6 @@ class DimensionLabel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionLabel) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.dimension_label_type
-
-    out["labelType"] = (
-        capo_marketplace_discovery.types.dimension_label_type.serialize_json(
-            value["label_type"]
-        )
-    )
-    out["labelValue"] = value["label_value"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DimensionLabel:
     out: DimensionLabel = {}  # type: ignore[typeddict-item]
     if data.get("labelType") is not None:

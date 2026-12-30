@@ -11,8 +11,3 @@ class DescribeEncryptionConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeEncryptionConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeEncryptionConfigurationRequest:
-    out: DescribeEncryptionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

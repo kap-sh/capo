@@ -30,43 +30,6 @@ class TimeSeriesServiceStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeSeriesServiceStatistics) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_xray.types.timestamp
-
-        out["Timestamp"] = capo_xray.types.timestamp.serialize_json(value["timestamp"])
-    if "edge_summary_statistics" in value:
-        import capo_xray.types.edge_statistics
-
-        out["EdgeSummaryStatistics"] = capo_xray.types.edge_statistics.serialize_json(
-            value["edge_summary_statistics"]
-        )
-    if "service_summary_statistics" in value:
-        import capo_xray.types.service_statistics
-
-        out["ServiceSummaryStatistics"] = (
-            capo_xray.types.service_statistics.serialize_json(
-                value["service_summary_statistics"]
-            )
-        )
-    if "service_forecast_statistics" in value:
-        import capo_xray.types.forecast_statistics
-
-        out["ServiceForecastStatistics"] = (
-            capo_xray.types.forecast_statistics.serialize_json(
-                value["service_forecast_statistics"]
-            )
-        )
-    if "response_time_histogram" in value:
-        import capo_xray.types.histogram
-
-        out["ResponseTimeHistogram"] = capo_xray.types.histogram.serialize_json(
-            value["response_time_histogram"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TimeSeriesServiceStatistics:
     out: TimeSeriesServiceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

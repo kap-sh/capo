@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -79,50 +79,6 @@ def serialize_json(value: HarnessModelConfiguration) -> dict:
         }
     else:
         raise SerializationError("HarnessModelConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> HarnessModelConfiguration:
-    if data.get("bedrockModelConfig") is not None:
-        import capo_bedrock_agentcore.types.harness_bedrock_model_config
-
-        return {
-            "bedrockModelConfig": capo_bedrock_agentcore.types.harness_bedrock_model_config.deserialize_json(
-                data["bedrockModelConfig"]
-            )
-        }
-    elif data.get("openAiModelConfig") is not None:
-        import capo_bedrock_agentcore.types.harness_open_ai_model_config
-
-        return {
-            "openAiModelConfig": capo_bedrock_agentcore.types.harness_open_ai_model_config.deserialize_json(
-                data["openAiModelConfig"]
-            )
-        }
-    elif data.get("geminiModelConfig") is not None:
-        import capo_bedrock_agentcore.types.harness_gemini_model_config
-
-        return {
-            "geminiModelConfig": capo_bedrock_agentcore.types.harness_gemini_model_config.deserialize_json(
-                data["geminiModelConfig"]
-            )
-        }
-    elif data.get("liteLlmModelConfig") is not None:
-        import capo_bedrock_agentcore.types.harness_lite_llm_model_config
-
-        return {
-            "liteLlmModelConfig": capo_bedrock_agentcore.types.harness_lite_llm_model_config.deserialize_json(
-                data["liteLlmModelConfig"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "HarnessModelConfiguration: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: HarnessModelConfiguration) -> dict[str, Any]:

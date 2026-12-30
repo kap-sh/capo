@@ -23,20 +23,6 @@ class CheckDNSAvailabilityResultMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CheckDNSAvailabilityResultMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "available" in value:
-        pairs.append(
-            (f"{key_prefix}Available", "true" if value["available"] else "false")
-        )
-    if "fully_qualified_cname" in value:
-        pairs.append(
-            (f"{key_prefix}FullyQualifiedCNAME", str(value["fully_qualified_cname"]))
-        )
-
-
 def deserialize_query(el: Element) -> CheckDNSAvailabilityResultMessage:
     out: CheckDNSAvailabilityResultMessage = {}  # type: ignore[typeddict-item]
     child_available = el.find("Available")

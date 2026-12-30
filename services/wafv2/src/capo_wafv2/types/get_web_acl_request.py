@@ -36,18 +36,3 @@ def serialize_aws_json_1_1(value: GetWebACLRequest) -> dict:
     if "arn" in value:
         out["ARN"] = value["arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetWebACLRequest:
-    out: GetWebACLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("ARN") is not None:
-        out["arn"] = data["ARN"]
-    return out

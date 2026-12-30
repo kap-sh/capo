@@ -24,23 +24,6 @@ class StartAutomationEventResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartAutomationEventResponse) -> dict:
-    out: dict = {}
-    if "recommended_action_id" in value:
-        out["recommendedActionId"] = value["recommended_action_id"]
-    if "event_id" in value:
-        out["eventId"] = value["event_id"]
-    if "event_status" in value:
-        import capo_compute_optimizer_automation.types.event_status
-
-        out["eventStatus"] = (
-            capo_compute_optimizer_automation.types.event_status.serialize_aws_json_1_0(
-                value["event_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartAutomationEventResponse:
     out: StartAutomationEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActionId") is not None:
@@ -59,23 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> StartAutomationEventResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartAutomationEventResponse) -> dict:
-    out: dict = {}
-    if "recommended_action_id" in value:
-        out["recommendedActionId"] = value["recommended_action_id"]
-    if "event_id" in value:
-        out["eventId"] = value["event_id"]
-    if "event_status" in value:
-        import capo_compute_optimizer_automation.types.event_status
-
-        out["eventStatus"] = (
-            capo_compute_optimizer_automation.types.event_status.serialize_cbor(
-                value["event_status"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartAutomationEventResponse:
     out: StartAutomationEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActionId") is not None:

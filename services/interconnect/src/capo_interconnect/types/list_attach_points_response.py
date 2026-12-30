@@ -19,20 +19,6 @@ class ListAttachPointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAttachPointsResponse) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.attach_point_descriptor_list
-
-    out["attachPoints"] = (
-        capo_interconnect.types.attach_point_descriptor_list.serialize_aws_json_1_0(
-            value["attach_points"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAttachPointsResponse:
     out: ListAttachPointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachPoints") is not None:
@@ -51,20 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAttachPointsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAttachPointsResponse) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.attach_point_descriptor_list
-
-    out["attachPoints"] = (
-        capo_interconnect.types.attach_point_descriptor_list.serialize_cbor(
-            value["attach_points"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAttachPointsResponse:
     out: ListAttachPointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachPoints") is not None:
