@@ -288,6 +288,7 @@ description: "Every service is a standalone package with its own documentation s
 | AWS Kinesis Video Media | `capo-kinesis-video-media` | [capo-sdk.dev/services/kinesis-video-media](https://capo-sdk.dev/services/kinesis-video-media/) |
 | AWS Kinesis Video Signaling | `capo-kinesis-video-signaling` | [capo-sdk.dev/services/kinesis-video-signaling](https://capo-sdk.dev/services/kinesis-video-signaling/) |
 | AWS Kinesis Video Webrtc Storage | `capo-kinesis-video-webrtc-storage` | [capo-sdk.dev/services/kinesis-video-webrtc-storage](https://capo-sdk.dev/services/kinesis-video-webrtc-storage/) |
+| AWS Kiro Admin | `capo-kiro-admin` | [capo-sdk.dev/services/kiro-admin](https://capo-sdk.dev/services/kiro-admin/) |
 | AWS Key Management Service | `capo-kms` | [capo-sdk.dev/services/kms](https://capo-sdk.dev/services/kms/) |
 | AWS Lakeformation | `capo-lakeformation` | [capo-sdk.dev/services/lakeformation](https://capo-sdk.dev/services/lakeformation/) |
 | AWS Lambda | `capo-lambda` | [capo-sdk.dev/services/lambda](https://capo-sdk.dev/services/lambda/) |

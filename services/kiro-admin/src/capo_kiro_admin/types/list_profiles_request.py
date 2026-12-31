@@ -1,0 +1,37 @@
+"""Generated from Smithy shape ``com.amazonaws.kiroadmin#ListProfilesRequest``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import NotRequired, TypedDict
+
+if TYPE_CHECKING:
+    import capo_kiro_admin.types.base64_encoded_pagination_token
+
+
+class ListProfilesRequest(TypedDict, closed=True):
+    max_results: NotRequired["int"]
+    """The maximum number of results to return in one response."""
+    next_token: NotRequired[
+        "capo_kiro_admin.types.base64_encoded_pagination_token.Base64EncodedPaginationToken"
+    ]
+    """The token for the next page of results, from the previous response."""
+
+
+# --- awsJson1_0 ser/de ---
+def serialize_aws_json_1_0(value: ListProfilesRequest) -> dict:
+    out: dict = {}
+    if "max_results" in value:
+        out["maxResults"] = value["max_results"]
+    if "next_token" in value:
+        out["nextToken"] = value["next_token"]
+    return out
+
+
+# --- rpcv2Cbor ser/de ---
+def serialize_cbor(value: ListProfilesRequest) -> dict:
+    out: dict = {}
+    if "max_results" in value:
+        out["maxResults"] = value["max_results"]
+    if "next_token" in value:
+        out["nextToken"] = value["next_token"]
+    return out
