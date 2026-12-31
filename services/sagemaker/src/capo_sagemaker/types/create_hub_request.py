@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.hub_name
     import capo_sagemaker.types.hub_s3_storage_config
     import capo_sagemaker.types.hub_search_keyword_list
+    import capo_sagemaker.types.hub_security_config
     import capo_sagemaker.types.tag_list
 
 
@@ -30,6 +31,10 @@ class CreateHubRequest(TypedDict, closed=True):
         "capo_sagemaker.types.hub_s3_storage_config.HubS3StorageConfig"
     ]
     """<p>The Amazon S3 storage configuration for the hub.</p>"""
+    security_config: NotRequired[
+        "capo_sagemaker.types.hub_security_config.HubSecurityConfig"
+    ]
+    """<p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>"""
     tags: NotRequired["capo_sagemaker.types.tag_list.TagList"]
     """<p>Any tags to associate with the hub.</p>"""
 
@@ -57,6 +62,14 @@ def serialize_aws_json_1_1(value: CreateHubRequest) -> dict:
         out["S3StorageConfig"] = (
             capo_sagemaker.types.hub_s3_storage_config.serialize_aws_json_1_1(
                 value["s3_storage_config"]
+            )
+        )
+    if "security_config" in value:
+        import capo_sagemaker.types.hub_security_config
+
+        out["SecurityConfig"] = (
+            capo_sagemaker.types.hub_security_config.serialize_aws_json_1_1(
+                value["security_config"]
             )
         )
     if "tags" in value:

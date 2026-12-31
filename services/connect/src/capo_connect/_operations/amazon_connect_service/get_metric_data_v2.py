@@ -23,6 +23,7 @@ import capo_connect.types.groupings_v2
 import capo_connect.types.interval_details
 import capo_connect.types.metric_results_v2
 import capo_connect.types.metrics_v2
+import capo_connect.types.snapshot_times_list
 import capo_connect.types.timestamp
 from capo_connect._protocol.errors import parse_error_metadata_json
 from capo_connect._rule_engine._endpoint_rule_set import EndpointParams, resolve

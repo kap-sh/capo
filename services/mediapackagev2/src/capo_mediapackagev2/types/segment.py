@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_mediapackagev2.types.encryption
     import capo_mediapackagev2.types.output_timestamp_mode
     import capo_mediapackagev2.types.scte
+    import capo_mediapackagev2.types.ts_id3_configuration
 
 
 class Segment(TypedDict, closed=True):
@@ -28,6 +29,10 @@ class Segment(TypedDict, closed=True):
         "capo_mediapackagev2.types.output_timestamp_mode.OutputTimestampMode"
     ]
     """<p>The output timestamp mode for the origin endpoint's segments. This setting is only configurable on channels with <code>OutputLockingMode</code> set to <code>NON_EPOCH_LOCKED</code>. This value is immutable after endpoint creation. If you don't specify a value, the default is <code>PASSTHROUGH</code>.</p> <p>The allowed values are:</p> <ul> <li> <p> <code>PASSTHROUGH</code> - Output PTS (Presentation Timestamp) values pass through unchanged from the input.</p> </li> <li> <p> <code>REBASED_TO_CHANNEL_START</code> - Output PTS is rebased relative to the channel start time.</p> </li> </ul>"""
+    ts_id3_configuration: NotRequired[
+        "capo_mediapackagev2.types.ts_id3_configuration.TsId3Configuration"
+    ]
+    """<p>This setting controls the ID3 header of packed-audio segments. It applies only to origin endpoints with a <code>ContainerType</code> of <code>TS</code> on channels with an <code>InputType</code> of <code>HLS</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -61,6 +66,14 @@ def serialize_json(value: Segment) -> dict:
                 value["output_timestamp_mode"]
             )
         )
+    if "ts_id3_configuration" in value:
+        import capo_mediapackagev2.types.ts_id3_configuration
+
+        out["TsId3Configuration"] = (
+            capo_mediapackagev2.types.ts_id3_configuration.serialize_json(
+                value["ts_id3_configuration"]
+            )
+        )
     return out
 
 
@@ -92,6 +105,14 @@ def deserialize_json(data: dict) -> Segment:
         out["output_timestamp_mode"] = (
             capo_mediapackagev2.types.output_timestamp_mode.deserialize_json(
                 data["OutputTimestampMode"]
+            )
+        )
+    if data.get("TsId3Configuration") is not None:
+        import capo_mediapackagev2.types.ts_id3_configuration
+
+        out["ts_id3_configuration"] = (
+            capo_mediapackagev2.types.ts_id3_configuration.deserialize_json(
+                data["TsId3Configuration"]
             )
         )
     return out

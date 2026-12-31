@@ -18,7 +18,7 @@ class UserProficiency(TypedDict, closed=True):
     attribute_value: "capo_connect.types.predefined_attribute_string_value.PredefinedAttributeStringValue"
     """<p>The value of user's proficiency. You must use value of predefined attribute present in the Connect Customer instance.</p>"""
     level: "capo_connect.types.proficiency_level.ProficiencyLevel"
-    """<p>The level of the proficiency. The valid values are 1, 2, 3, 4 and 5.</p>"""
+    """<p>The level of the proficiency. Valid values are whole numbers from 0 to 10:</p> <ul> <li> <p> <code>0</code> - The lowest proficiency level.</p> </li> <li> <p> <code>10</code> - The highest proficiency level.</p> </li> </ul>"""
 
 
 # --- restJson1 ser/de ---

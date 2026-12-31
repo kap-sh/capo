@@ -9,6 +9,7 @@ MxfProfile: TypeAlias = Literal[
     "OP1A",
     "XAVC",
     "XDCAM_RDD9",
+    "AS10",
 ]
 
 

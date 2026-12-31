@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.data_replication_settings
     import capo_workspaces.types.description
     import capo_workspaces.types.directory_id
+    import capo_workspaces.types.iam_properties
     import capo_workspaces.types.ip_address
     import capo_workspaces.types.ipv6_address
     import capo_workspaces.types.modification_state_list
@@ -66,6 +67,8 @@ class Workspace(TypedDict, closed=True):
     """<p>Indicates whether the data stored on the root volume is encrypted.</p>"""
     workspace_name: NotRequired["capo_workspaces.types.workspace_name.WorkspaceName"]
     """<p>The name of the user-decoupled WorkSpace.</p>"""
+    iam_properties: NotRequired["capo_workspaces.types.iam_properties.IamProperties"]
+    """<p>The IAM role that is associated with the WorkSpace. This member is absent when the WorkSpace has no role of its own, in which case it uses the default role of its directory.</p>"""
     workspace_properties: NotRequired[
         "capo_workspaces.types.workspace_properties.WorkspaceProperties"
     ]
@@ -127,6 +130,14 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
         out["root_volume_encryption_enabled"] = data["RootVolumeEncryptionEnabled"]
     if data.get("WorkspaceName") is not None:
         out["workspace_name"] = data["WorkspaceName"]
+    if data.get("IamProperties") is not None:
+        import capo_workspaces.types.iam_properties
+
+        out["iam_properties"] = (
+            capo_workspaces.types.iam_properties.deserialize_aws_json_1_1(
+                data["IamProperties"]
+            )
+        )
     if data.get("WorkspaceProperties") is not None:
         import capo_workspaces.types.workspace_properties
 
@@ -217,6 +228,12 @@ def deserialize_cbor(data: dict) -> Workspace:
         out["root_volume_encryption_enabled"] = data["RootVolumeEncryptionEnabled"]
     if data.get("WorkspaceName") is not None:
         out["workspace_name"] = data["WorkspaceName"]
+    if data.get("IamProperties") is not None:
+        import capo_workspaces.types.iam_properties
+
+        out["iam_properties"] = capo_workspaces.types.iam_properties.deserialize_cbor(
+            data["IamProperties"]
+        )
     if data.get("WorkspaceProperties") is not None:
         import capo_workspaces.types.workspace_properties
 

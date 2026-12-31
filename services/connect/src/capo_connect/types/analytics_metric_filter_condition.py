@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class AnalyticsMetricFilterCondition(TypedDict, closed=True):
     metric_alias: "capo_connect.types.metric_alias.MetricAlias"
-    """<p>The alias of the metric.</p>"""
+    """<p>The alias of the metric.</p> <p> Valid metrics for filtering include: <code>CURRENT_ACTIVE_SLOTS</code> | <code>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</code> | <code>CURRENT_AGENT_SCHEDULE_ADHERENCE</code> | <code>CURRENT_SLOTS_ACTIVE</code>. </p>"""
     comparison: "capo_connect.types.analytics_metric_condition_comparison.AnalyticsMetricConditionComparison"
     """<p>The comparison operator. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code> | <code>GREATER_OR_EQUAL</code> | <code>EQUAL</code> | <code>NOT_APPLICABLE</code>.</p>"""
     values: NotRequired[

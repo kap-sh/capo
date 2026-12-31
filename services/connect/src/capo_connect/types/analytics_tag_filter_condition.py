@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class AnalyticsTagFilterCondition(TypedDict, closed=True):
     resource_type: "capo_connect.types.string.String"
-    """<p>The resource type that the tags belong to.</p>"""
+    """<p>The resource type that the tags belong to.</p> <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> | </p>"""
     values: NotRequired[
         "capo_connect.types.analytics_tag_filter_value_list.AnalyticsTagFilterValueList"
     ]

@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class AnalyticsBooleanFilterCondition(TypedDict, closed=True):
     key: "capo_connect.types.string.String"
-    """<p>The filter key.</p>"""
+    """<p>The filter key. Valid values: <code>Q_CONNECT_ENABLED</code>.</p>"""
     comparison: "capo_connect.types.analytics_boolean_condition_comparison.AnalyticsBooleanConditionComparison"
     """<p>The comparison operator. Valid values: <code>IS_TRUE</code> | <code>IS_FALSE</code>.</p>"""
 

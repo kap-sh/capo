@@ -20,6 +20,7 @@ import capo_connect.errors.resource_not_found_exception
 import capo_connect.errors.throttling_exception
 import capo_connect.types.metric_calculation
 import capo_connect.types.metric_unit
+import capo_connect.types.related_event_source_list
 import capo_connect.types.trend_indicator
 import capo_connect.types.update_metric_content_request
 import capo_connect.types.update_metric_content_response

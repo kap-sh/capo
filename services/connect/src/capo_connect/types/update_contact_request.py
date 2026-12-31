@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_connect.types.agent_contact_handling_config
     import capo_connect.types.contact_id
     import capo_connect.types.contact_references
     import capo_connect.types.description
@@ -44,6 +45,10 @@ class UpdateContactRequest(TypedDict, closed=True):
         "capo_connect.types.nullable_additional_recipients.NullableAdditionalRecipients"
     ]
     """<p>The additional recipients of an outbound email. Use this field to update the CC email address recipients of a contact. An empty list clears the existing CC recipients.</p>"""
+    agent_contact_handling_config: NotRequired[
+        "capo_connect.types.agent_contact_handling_config.AgentContactHandlingConfig"
+    ]
+    """<p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact that the agent is handling.</p> <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot be updated for external audio contacts.</p> <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>, <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p> <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -95,6 +100,14 @@ def serialize_json(value: UpdateContactRequest) -> dict:
         out["AdditionalRecipients"] = (
             capo_connect.types.nullable_additional_recipients.serialize_json(
                 value["additional_recipients"]
+            )
+        )
+    if "agent_contact_handling_config" in value:
+        import capo_connect.types.agent_contact_handling_config
+
+        out["AgentContactHandlingConfig"] = (
+            capo_connect.types.agent_contact_handling_config.serialize_json(
+                value["agent_contact_handling_config"]
             )
         )
     return out

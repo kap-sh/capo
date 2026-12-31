@@ -1436,6 +1436,9 @@ class AsyncNeptuneGraphClient:
             "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
         ] = None,
         deletion_protection: Optional[bool] = None,
+        replica_count: Optional[
+            "capo_neptune_graph.types.replica_count.ReplicaCount"
+        ] = None,
     ) -> "capo_neptune_graph.types.update_graph_output.UpdateGraphOutput":
         """<p>Updates the configuration of a specified Neptune Analytics graph</p>
 
@@ -1445,6 +1448,7 @@ class AsyncNeptuneGraphClient:
             provisioned_memory (int, optional): <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
             compute_configuration (capo_neptune_graph.types.compute_configuration.ComputeConfiguration, optional): <p>The updated compute configuration for the graph. A graph session can be scaled up to a provisioned graph, and a provisioned graph can be scaled down to a graph session, as long as the data in the graph fits within the graph session.</p>
             deletion_protection (bool, optional): <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
+            replica_count (int, optional): <p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p> <important> <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p> </important>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -1484,6 +1488,8 @@ class AsyncNeptuneGraphClient:
             input_["compute_configuration"] = compute_configuration
         if deletion_protection is not None:
             input_["deletion_protection"] = deletion_protection
+        if replica_count is not None:
+            input_["replica_count"] = replica_count
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

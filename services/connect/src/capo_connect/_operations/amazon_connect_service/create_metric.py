@@ -25,6 +25,7 @@ import capo_connect.types.create_metric_response
 import capo_connect.types.metric_calculation
 import capo_connect.types.metric_status
 import capo_connect.types.metric_unit
+import capo_connect.types.related_event_source_list
 import capo_connect.types.tag_map
 import capo_connect.types.trend_indicator
 from capo_connect._protocol.errors import parse_error_metadata_json

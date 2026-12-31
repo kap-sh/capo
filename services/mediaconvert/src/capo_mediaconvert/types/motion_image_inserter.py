@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_mediaconvert.types.__integer_min1_max2147483647
     import capo_mediaconvert.types.__string_min11_max11_pattern01_d20305_d205_d
     import capo_mediaconvert.types.__string_min14_pattern_s3_mov09_png_https_mov09_png
     import capo_mediaconvert.types.motion_image_insertion_framerate
@@ -14,6 +15,14 @@ if TYPE_CHECKING:
 
 
 class MotionImageInserter(TypedDict, closed=True):
+    duration: NotRequired[
+        "capo_mediaconvert.types.__integer_min1_max2147483647.__integerMin1Max2147483647"
+    ]
+    """Optional. Specify how long, in milliseconds, the motion overlay remains on your video, starting from the Start time. If you don't specify a Start time, the duration starts at the first frame of your video and continues across your inputs. MediaConvert rounds the duration to the nearest frame of your video, with a minimum of one frame. When you specify a Start time, Duration must be less than 24 hours, and if the overlay continues past midnight, your input timecode must reach the Start time before midnight. You can specify Duration or End time, but not both."""
+    end_time: NotRequired[
+        "capo_mediaconvert.types.__string_min11_max11_pattern01_d20305_d205_d.__stringMin11Max11Pattern01D20305D205D"
+    ]
+    """Optional. Specify when the motion overlay ends. Use timecode format (HH:MM:SS:FF or HH:MM:SS;FF), on the same timeline as Start time. The overlay appears on frames before the end time and doesn't appear on the frame at the end time. If you specify a Start time, the end time must be later than the Start time on the same day; to continue past midnight, use Duration instead. You can specify End time or Duration, but not both. When you specify neither, the overlay continues until the end of your video, or until the end of the motion graphic when Playback is set to Once. As with Start time, when your job has multiple inputs, End time applies to the timecode of each input."""
     framerate: NotRequired[
         "capo_mediaconvert.types.motion_image_insertion_framerate.MotionImageInsertionFramerate"
     ]
@@ -43,6 +52,10 @@ class MotionImageInserter(TypedDict, closed=True):
 # --- restJson1 ser/de ---
 def serialize_json(value: MotionImageInserter) -> dict:
     out: dict = {}
+    if "duration" in value:
+        out["duration"] = value["duration"]
+    if "end_time" in value:
+        out["endTime"] = value["end_time"]
     if "framerate" in value:
         import capo_mediaconvert.types.motion_image_insertion_framerate
 
@@ -82,6 +95,10 @@ def serialize_json(value: MotionImageInserter) -> dict:
 
 def deserialize_json(data: dict) -> MotionImageInserter:
     out: MotionImageInserter = {}  # type: ignore[typeddict-item]
+    if data.get("duration") is not None:
+        out["duration"] = data["duration"]
+    if data.get("endTime") is not None:
+        out["end_time"] = data["endTime"]
     if data.get("framerate") is not None:
         import capo_mediaconvert.types.motion_image_insertion_framerate
 

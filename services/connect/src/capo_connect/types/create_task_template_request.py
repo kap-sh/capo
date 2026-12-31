@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_connect.types.client_token
     import capo_connect.types.contact_flow_id
     import capo_connect.types.instance_id
+    import capo_connect.types.tag_map
     import capo_connect.types.task_template_constraints
     import capo_connect.types.task_template_contact_hooks
     import capo_connect.types.task_template_defaults
@@ -48,6 +49,8 @@ class CreateTaskTemplateRequest(TypedDict, closed=True):
     """<p>Fields that are part of the template.</p> <p>The request must contain exactly one field of type <code>NAME</code>. This field must also be listed in the <code>RequiredFields</code> array within the <code>Constraints</code> parameter.</p>"""
     client_token: NotRequired["capo_connect.types.client_token.ClientToken"]
     """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>"""
+    tags: NotRequired["capo_connect.types.tag_map.TagMap"]
+    """<p>The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -95,4 +98,8 @@ def serialize_json(value: CreateTaskTemplateRequest) -> dict:
     )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
+    if "tags" in value:
+        import capo_connect.types.tag_map
+
+        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
     return out

@@ -792,6 +792,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.hub_name_or_arn
     import capo_sagemaker.types.hub_s3_storage_config
     import capo_sagemaker.types.hub_search_keyword_list
+    import capo_sagemaker.types.hub_security_config
     import capo_sagemaker.types.hub_sort_by
     import capo_sagemaker.types.human_loop_activation_config
     import capo_sagemaker.types.human_loop_config
@@ -4830,6 +4831,9 @@ class SageMakerClient:
         s3_storage_config: Optional[
             "capo_sagemaker.types.hub_s3_storage_config.HubS3StorageConfig"
         ] = None,
+        security_config: Optional[
+            "capo_sagemaker.types.hub_security_config.HubSecurityConfig"
+        ] = None,
         tags: Optional["capo_sagemaker.types.tag_list.TagList"] = None,
     ) -> "capo_sagemaker.types.create_hub_response.CreateHubResponse":
         """<p>Create a hub.</p>
@@ -4840,6 +4844,7 @@ class SageMakerClient:
             hub_display_name (str, optional): <p>The display name of the hub.</p>
             hub_search_keywords (list[str], optional): <p>The searchable keywords for the hub.</p>
             s3_storage_config (capo_sagemaker.types.hub_s3_storage_config.HubS3StorageConfig, optional): <p>The Amazon S3 storage configuration for the hub.</p>
+            security_config (capo_sagemaker.types.hub_security_config.HubSecurityConfig, optional): <p>The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.</p>
             tags (list[capo_sagemaker.types.tag.Tag], optional): <p>Any tags to associate with the hub.</p>
 
         Raises:
@@ -4876,6 +4881,8 @@ class SageMakerClient:
             input_["hub_search_keywords"] = hub_search_keywords
         if s3_storage_config is not None:
             input_["s3_storage_config"] = s3_storage_config
+        if security_config is not None:
+            input_["security_config"] = security_config
         if tags is not None:
             input_["tags"] = tags
 
@@ -14292,16 +14299,20 @@ class SageMakerClient:
         hub_content_version: Optional[
             "capo_sagemaker.types.hub_content_version.HubContentVersion"
         ] = None,
+        included_data: Optional[
+            "capo_sagemaker.types.included_data.IncludedData"
+        ] = None,
     ) -> (
         "capo_sagemaker.types.describe_hub_content_response.DescribeHubContentResponse"
     ):
-        """<p>Describe the content of a hub.</p>
+        """<p>Describe the content of a hub.</p> <important> <p>To read hub content metadata without <code>kms:Decrypt</code> permission on the hub's customer managed key in KMS, set <code>IncludedData</code> to <code>MetadataOnly</code>. The default is <code>AllData</code>, which returns the full hub content. If the hub uses a customer managed key, you need <code>kms:Decrypt</code> permission on the key for <code>AllData</code>.</p> </important>
 
         Args:
             hub_name (str, optional): <p>The name of the hub that contains the content to describe.</p>
             hub_content_type (capo_sagemaker.types.hub_content_type.HubContentType, optional): <p>The type of content in the hub.</p>
             hub_content_name (str, optional): <p>The name of the content to describe.</p>
             hub_content_version (str, optional): <p>The version of the content to describe.</p>
+            included_data (capo_sagemaker.types.included_data.IncludedData, optional): <p>The hub content data to include in the response. Use this parameter to call <code>DescribeHubContent</code> without <code>kms:Decrypt</code> permission on the hub's customer managed key in KMS.</p> <ul> <li> <p> <code>AllData</code>: Returns the full hub content, including the full <code>HubContentDocument</code> and <code>HubContentMarkdown</code>. If the hub uses a customer managed key, you need <code>kms:Decrypt</code> permission on the key. This is the default.</p> </li> <li> <p> <code>MetadataOnly</code>: Returns a <code>HubContentDocument</code> that holds only the document fields that a customer managed key doesn't protect, and no <code>HubContentMarkdown</code>. For hub content encrypted with a customer managed key, it also returns no <code>HubContentDependencies</code>. The response includes every other member that <code>AllData</code> returns. This option makes no call to the key, so you don't need any KMS permission. For the document fields that it returns, see <code>HubContentDocument</code>.</p> </li> </ul> <p>If you don't specify a value, SageMaker returns <code>AllData</code>.</p> <p>If a hub that another account shares with you uses a customer managed key, SageMaker doesn't support <code>MetadataOnly</code> for DataSet content in that hub and returns a <code>ValidationException</code>. To read that content, set <code>IncludedData</code> to <code>AllData</code>. For that read, you need <code>kms:Decrypt</code> permission on the hub's customer managed key.</p>
 
         Raises:
             capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
@@ -14334,6 +14345,8 @@ class SageMakerClient:
             input_["hub_content_name"] = hub_content_name
         if hub_content_version is not None:
             input_["hub_content_version"] = hub_content_version
+        if included_data is not None:
+            input_["included_data"] = included_data
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

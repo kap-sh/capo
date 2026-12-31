@@ -133,6 +133,7 @@
 - [CommandExecutionStatus](command_execution_status.md)
 - [CompleteResourceTokenAuthRequest](complete_resource_token_auth_request.md)
 - [CompleteResourceTokenAuthResponse](complete_resource_token_auth_response.md)
+- [CompletionCode](completion_code.md)
 - [ConfidenceInterval](confidence_interval.md)
 - [ConfigurationBundleArn](configuration_bundle_arn.md)
 - [ConfigurationBundleRef](configuration_bundle_ref.md)

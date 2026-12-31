@@ -77,7 +77,7 @@ class InputTemplate(TypedDict, closed=True):
     ]
     """Specify the strength of the input filter. To apply an automatic amount of filtering based the compression artifacts measured in your input: We recommend that you leave Filter strength blank and set Filter enable to Auto. To manually apply filtering: Enter a value from 1 to 5, where 1 is the least amount of filtering and 5 is the most. The value that you enter applies to the strength of the Deblock or Denoise filters, or to the strength of the Advanced input filter."""
     image_inserter: NotRequired["capo_mediaconvert.types.image_inserter.ImageInserter"]
-    """Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default."""
+    """Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default. When your input has an odd-numbered width or height and 4:2:0 chroma subsampling, an overlay that extends past a picture edge can leave a line of incorrect color along that edge in your output. To avoid this, keep the overlay fully inside the picture, or use an output overlay instead."""
     input_clippings: NotRequired[
         "capo_mediaconvert.types.__list_of_input_clipping.__listOfInputClipping"
     ]

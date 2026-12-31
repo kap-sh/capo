@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.model_id
+    import capo_bedrock_agentcore_control.types.prompt_caching_configuration
     import capo_bedrock_agentcore_control.types.reasoning_configuration
 
 
@@ -22,6 +23,10 @@ class OpenResponsesEvaluatorModelConfig(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.reasoning_configuration.ReasoningConfiguration"
     ]
     """<p> The reasoning configuration for reasoning models. Non-reasoning models ignore this configuration. </p>"""
+    prompt_caching_config: NotRequired[
+        "capo_bedrock_agentcore_control.types.prompt_caching_configuration.PromptCachingConfiguration"
+    ]
+    """<p> The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>. </p>"""
 
 
 # --- restJson1 ser/de ---
@@ -58,6 +63,14 @@ def serialize_json(value: OpenResponsesEvaluatorModelConfig) -> dict:
                 value["reasoning"]
             )
         )
+    if "prompt_caching_config" in value:
+        import capo_bedrock_agentcore_control.types.prompt_caching_configuration
+
+        out["promptCachingConfig"] = (
+            capo_bedrock_agentcore_control.types.prompt_caching_configuration.serialize_json(
+                value["prompt_caching_config"]
+            )
+        )
     return out
 
 
@@ -79,6 +92,14 @@ def deserialize_json(data: dict) -> OpenResponsesEvaluatorModelConfig:
         out["reasoning"] = (
             capo_bedrock_agentcore_control.types.reasoning_configuration.deserialize_json(
                 data["reasoning"]
+            )
+        )
+    if data.get("promptCachingConfig") is not None:
+        import capo_bedrock_agentcore_control.types.prompt_caching_configuration
+
+        out["prompt_caching_config"] = (
+            capo_bedrock_agentcore_control.types.prompt_caching_configuration.deserialize_json(
+                data["promptCachingConfig"]
             )
         )
     return out

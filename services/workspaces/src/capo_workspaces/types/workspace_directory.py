@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.dns_ip_addresses
     import capo_workspaces.types.dns_ipv6_addresses
     import capo_workspaces.types.endpoint_encryption_mode
+    import capo_workspaces.types.iam_properties
     import capo_workspaces.types.idc_config
     import capo_workspaces.types.ip_group_id_list
     import capo_workspaces.types.microsoft_entra_config
@@ -132,6 +133,8 @@ class WorkspaceDirectory(TypedDict, closed=True):
         "capo_workspaces.types.workspace_os_user_mode.WorkspaceOSUserMode"
     ]
     """<p>Indicates how users are set up on the WorkSpace operating system.</p>"""
+    iam_properties: NotRequired["capo_workspaces.types.iam_properties.IamProperties"]
+    """<p>The default IAM role for the WorkSpaces in the directory. A WorkSpace that has a role of its own uses that role instead. This is not the role that Amazon WorkSpaces itself assumes to call other services on your behalf, which is reported by <code>IamRoleId</code>.</p>"""
     error_message: NotRequired["capo_workspaces.types.description.Description"]
     """<p>The error message returned.</p>"""
 
@@ -311,6 +314,14 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
                 data["WorkspaceOsUserMode"]
             )
         )
+    if data.get("IamProperties") is not None:
+        import capo_workspaces.types.iam_properties
+
+        out["iam_properties"] = (
+            capo_workspaces.types.iam_properties.deserialize_aws_json_1_1(
+                data["IamProperties"]
+            )
+        )
     if data.get("ErrorMessage") is not None:
         out["error_message"] = data["ErrorMessage"]
     return out
@@ -480,6 +491,12 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
             capo_workspaces.types.workspace_os_user_mode.deserialize_cbor(
                 data["WorkspaceOsUserMode"]
             )
+        )
+    if data.get("IamProperties") is not None:
+        import capo_workspaces.types.iam_properties
+
+        out["iam_properties"] = capo_workspaces.types.iam_properties.deserialize_cbor(
+            data["IamProperties"]
         )
     if data.get("ErrorMessage") is not None:
         out["error_message"] = data["ErrorMessage"]

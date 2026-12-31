@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_dsql.types.metric_group_request_list
     import capo_dsql.types.multi_region_properties
     import capo_dsql.types.recovery_period_in_days
+    import capo_dsql.types.version_entry_request_list
 
 
 class UpdateClusterInput(TypedDict, closed=True):
@@ -39,6 +40,10 @@ class UpdateClusterInput(TypedDict, closed=True):
         "capo_dsql.types.metric_group_request_list.MetricGroupRequestList"
     ]
     """<p>The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (<code>[]</code>). If you omit this parameter, the current setting doesn't change.</p> <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>"""
+    versions: NotRequired[
+        "capo_dsql.types.version_entry_request_list.VersionEntryRequestList"
+    ]
+    """<p>The complete list of major versions for the cluster, with the action for each version. This list replaces the current list. If you omit this parameter, the versions don't change.</p> <p>You can specify <code>versions</code> only for a cluster that has the <code>version-upgrades</code> early-access feature. To enable this feature, specify it in <code>earlyAccess</code> when you create the cluster with <i>CreateCluster</i>. You can't add it later. For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p> <p>The list can contain at most two versions. Each version can appear only once, and exactly one version must have the <code>DEFAULT</code> action. Use this parameter to do the following:</p> <ul> <li> <p>To start an upgrade, keep the current version as <code>DEFAULT</code> and add the new version with the <code>ALLOW</code> action. You can't add a new version as <code>DEFAULT</code>.</p> </li> <li> <p>To make the new version the default for new connections, specify <code>DEFAULT</code> for the new version and <code>ALLOW</code> for the previous version.</p> </li> <li> <p>To retire the previous version, specify <code>DRAIN</code> for it. After the drain is complete, specify <code>DECOMMISSION</code>. You can't undo <code>DECOMMISSION</code>. After the decommission is complete, <i>GetCluster</i> continues to return the most recently decommissioned version, with the <code>DECOMMISSION</code> action and the <code>COMPLETE</code> status.</p> </li> <li> <p>To cancel an upgrade, omit the new version from the list. You can't specify <code>CANCEL</code>.</p> </li> </ul> <p> <i>UpdateCluster</i> returns before the change is complete. To view the action and status of each version, use <i>GetCluster</i>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -65,5 +70,11 @@ def serialize_json(value: UpdateClusterInput) -> dict:
 
         out["metricGroups"] = capo_dsql.types.metric_group_request_list.serialize_json(
             value["metric_groups"]
+        )
+    if "versions" in value:
+        import capo_dsql.types.version_entry_request_list
+
+        out["versions"] = capo_dsql.types.version_entry_request_list.serialize_json(
+            value["versions"]
         )
     return out

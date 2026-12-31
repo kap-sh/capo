@@ -16,6 +16,7 @@ import capo_sagemaker.types.describe_hub_request
 import capo_sagemaker.types.describe_hub_response
 import capo_sagemaker.types.hub_s3_storage_config
 import capo_sagemaker.types.hub_search_keyword_list
+import capo_sagemaker.types.hub_security_config
 import capo_sagemaker.types.hub_status
 import capo_sagemaker.types.timestamp
 import capo_sagemaker.types.user_context

@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_medialive.types.aac_settings
     import capo_medialive.types.ac3_settings
+    import capo_medialive.types.ac4_settings
     import capo_medialive.types.eac3_atmos_settings
     import capo_medialive.types.eac3_settings
     import capo_medialive.types.mp2_settings
@@ -26,6 +27,7 @@ class AudioCodecSettings(TypedDict, closed=True):
         "capo_medialive.types.pass_through_settings.PassThroughSettings"
     ]
     wav_settings: NotRequired["capo_medialive.types.wav_settings.WavSettings"]
+    ac4_settings: NotRequired["capo_medialive.types.ac4_settings.Ac4Settings"]
 
 
 # --- restJson1 ser/de ---
@@ -77,6 +79,12 @@ def serialize_json(value: AudioCodecSettings) -> dict:
         out["wavSettings"] = capo_medialive.types.wav_settings.serialize_json(
             value["wav_settings"]
         )
+    if "ac4_settings" in value:
+        import capo_medialive.types.ac4_settings
+
+        out["ac4Settings"] = capo_medialive.types.ac4_settings.serialize_json(
+            value["ac4_settings"]
+        )
     return out
 
 
@@ -127,5 +135,11 @@ def deserialize_json(data: dict) -> AudioCodecSettings:
 
         out["wav_settings"] = capo_medialive.types.wav_settings.deserialize_json(
             data["wavSettings"]
+        )
+    if data.get("ac4Settings") is not None:
+        import capo_medialive.types.ac4_settings
+
+        out["ac4_settings"] = capo_medialive.types.ac4_settings.deserialize_json(
+            data["ac4Settings"]
         )
     return out

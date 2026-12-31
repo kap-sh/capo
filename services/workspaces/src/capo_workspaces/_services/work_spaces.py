@@ -163,6 +163,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.dedicated_tenancy_support_enum
     import capo_workspaces.types.default_import_client_branding_attributes
     import capo_workspaces.types.deletable_certificate_based_auth_properties_list
+    import capo_workspaces.types.deletable_iam_properties_list
     import capo_workspaces.types.deletable_saml_properties_list
     import capo_workspaces.types.delete_account_link_invitation_request
     import capo_workspaces.types.delete_account_link_invitation_result
@@ -338,6 +339,8 @@ if TYPE_CHECKING:
     import capo_workspaces.types.modify_workspace_access_properties_result
     import capo_workspaces.types.modify_workspace_creation_properties_request
     import capo_workspaces.types.modify_workspace_creation_properties_result
+    import capo_workspaces.types.modify_workspace_iam_properties_request
+    import capo_workspaces.types.modify_workspace_iam_properties_result
     import capo_workspaces.types.modify_workspace_properties_request
     import capo_workspaces.types.modify_workspace_properties_result
     import capo_workspaces.types.modify_workspace_state_request
@@ -434,6 +437,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.workspace_enforced_policy_id
     import capo_workspaces.types.workspace_enforced_policy_list_summary
     import capo_workspaces.types.workspace_enforced_policy_lookup_id_list
+    import capo_workspaces.types.workspace_iam_resource_id
     import capo_workspaces.types.workspace_id
     import capo_workspaces.types.workspace_id_list
     import capo_workspaces.types.workspace_image_description
@@ -8217,6 +8221,76 @@ class WorkSpacesClient:
             "resource_id": resource_id,
             "workspace_creation_properties": workspace_creation_properties,
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def modify_workspace_iam_properties(
+        self,
+        *,
+        resource_id: "capo_workspaces.types.workspace_iam_resource_id.WorkspaceIamResourceId",
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        workspace_iam_role_arn: Optional["capo_workspaces.types.arn.ARN"] = None,
+        properties_to_delete: Optional[
+            "capo_workspaces.types.deletable_iam_properties_list.DeletableIamPropertiesList"
+        ] = None,
+    ) -> "capo_workspaces.types.modify_workspace_iam_properties_result.ModifyWorkspaceIamPropertiesResult":
+        """<p>Modifies the IAM role associated with a WorkSpace or with a WorkSpace directory.</p> <p>Specify the identifier of a WorkSpace to set the role for that WorkSpace, or the identifier of a directory to set the default role for the WorkSpaces in that directory. WorkSpaces that have a role of their own keep it; a WorkSpace that has no role of its own uses the default role of its directory.</p> <p>To remove a role instead of replacing it, specify <code>WORKSPACE_IAM_ROLE_ARN</code> in <code>PropertiesToDelete</code>.</p> <note> <p>Removing or replacing a role does not revoke credentials that a WorkSpace already obtained for it. Those credentials remain valid until they expire. To end them sooner, revoke the active sessions for the role in IAM.</p> <p>Revoking sessions affects every use of the role, not only the WorkSpaces that you changed. A WorkSpace that still uses the role obtains new credentials the next time it requests them.</p> </note>
+
+        Args:
+            resource_id (str): <p>The identifier of the WorkSpace or of the WorkSpace directory.</p>
+            workspace_iam_role_arn (str, optional): <p>The ARN of the IAM role to associate. Omit this member when you are removing the role with <code>PropertiesToDelete</code>.</p>
+            properties_to_delete (list[capo_workspaces.types.deletable_iam_property.DeletableIamProperty], optional): <p>The IAM properties to remove.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException: <p>One or more parameter values are not valid.</p>
+            capo_workspaces.errors.operation_not_supported_exception.OperationNotSupportedException: <p>This operation is not supported.</p>
+            capo_workspaces.errors.resource_limit_exceeded_exception.ResourceLimitExceededException: <p>Your resource limits have been exceeded.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.modify_workspace_iam_properties_request.ModifyWorkspaceIamPropertiesRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.modify_workspace_iam_properties_result.ModifyWorkspaceIamPropertiesResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.modify_workspace_iam_properties
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.modify_workspace_iam_properties.modify_workspace_iam_properties(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.modify_workspace_iam_properties
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.modify_workspace_iam_properties.modify_workspace_iam_properties(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ModifyWorkspaceIamProperties")
+        )
+        input_: capo_workspaces.types.modify_workspace_iam_properties_request.ModifyWorkspaceIamPropertiesRequest = {
+            "resource_id": resource_id
+        }
+        if workspace_iam_role_arn is not None:
+            input_["workspace_iam_role_arn"] = workspace_iam_role_arn
+        if properties_to_delete is not None:
+            input_["properties_to_delete"] = properties_to_delete
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

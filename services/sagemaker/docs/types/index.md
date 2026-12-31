@@ -1585,6 +1585,7 @@
 - [HubS3StorageConfig](hub_s3_storage_config.md)
 - [HubSearchKeyword](hub_search_keyword.md)
 - [HubSearchKeywordList](hub_search_keyword_list.md)
+- [HubSecurityConfig](hub_security_config.md)
 - [HubSortBy](hub_sort_by.md)
 - [HubStatus](hub_status.md)
 - [HumanLoopActivationConditions](human_loop_activation_conditions.md)

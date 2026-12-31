@@ -20,6 +20,7 @@ import capo_connect.errors.invalid_parameter_exception
 import capo_connect.errors.invalid_request_exception
 import capo_connect.errors.resource_not_found_exception
 import capo_connect.errors.throttling_exception
+import capo_connect.types.agent_contact_handling_config
 import capo_connect.types.contact_references
 import capo_connect.types.endpoint
 import capo_connect.types.nullable_additional_recipients

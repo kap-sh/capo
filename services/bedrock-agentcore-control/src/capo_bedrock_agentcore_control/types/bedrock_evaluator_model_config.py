@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.additional_model_request_fields
     import capo_bedrock_agentcore_control.types.inference_configuration
     import capo_bedrock_agentcore_control.types.model_id
+    import capo_bedrock_agentcore_control.types.prompt_caching_configuration
 
 
 class BedrockEvaluatorModelConfig(TypedDict, closed=True):
@@ -21,6 +22,10 @@ class BedrockEvaluatorModelConfig(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.additional_model_request_fields.AdditionalModelRequestFields"
     ]
     """<p> Additional model-specific request fields to customize model behavior beyond the standard inference configuration. </p>"""
+    prompt_caching_config: NotRequired[
+        "capo_bedrock_agentcore_control.types.prompt_caching_configuration.PromptCachingConfiguration"
+    ]
+    """<p> The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>. </p>"""
 
 
 # --- restJson1 ser/de ---
@@ -37,6 +42,14 @@ def serialize_json(value: BedrockEvaluatorModelConfig) -> dict:
         )
     if "additional_model_request_fields" in value:
         out["additionalModelRequestFields"] = value["additional_model_request_fields"]
+    if "prompt_caching_config" in value:
+        import capo_bedrock_agentcore_control.types.prompt_caching_configuration
+
+        out["promptCachingConfig"] = (
+            capo_bedrock_agentcore_control.types.prompt_caching_configuration.serialize_json(
+                value["prompt_caching_config"]
+            )
+        )
     return out
 
 
@@ -56,4 +69,12 @@ def deserialize_json(data: dict) -> BedrockEvaluatorModelConfig:
         )
     if data.get("additionalModelRequestFields") is not None:
         out["additional_model_request_fields"] = data["additionalModelRequestFields"]
+    if data.get("promptCachingConfig") is not None:
+        import capo_bedrock_agentcore_control.types.prompt_caching_configuration
+
+        out["prompt_caching_config"] = (
+            capo_bedrock_agentcore_control.types.prompt_caching_configuration.deserialize_json(
+                data["promptCachingConfig"]
+            )
+        )
     return out

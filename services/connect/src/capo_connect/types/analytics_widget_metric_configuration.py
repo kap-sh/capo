@@ -35,7 +35,7 @@ class AnalyticsWidgetMetricConfiguration(TypedDict, closed=True):
     default_resource_type: NotRequired[
         "capo_connect.types.analytics_widget_default_resource_type.AnalyticsWidgetDefaultResourceType"
     ]
-    """<p>The default resource type of the widget.</p>"""
+    """<p>The default resource type of the widget.</p> <p>Valid resource types: <code>AGENT</code> | <code>CONTACT_CATEGORY</code> | <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> | <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code> | <code>TEST_CASE</code> | </p>"""
 
 
 # --- restJson1 ser/de ---

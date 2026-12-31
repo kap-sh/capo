@@ -1796,7 +1796,7 @@ class BedrockAgentCoreControlClient:
         *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.get_agent_insight_store_response.GetAgentInsightStoreResponse":
-        """Returns the account's service-defined default Agent Insight Store. The logical default exists for every enrolled account; its backing state may be initialized on first access.
+        """<p>Gets the default Agent Insight Store for your account. AgentCore provides one Agent Insight Store for each account, so you don't create it yourself.</p>
 
         Args:
             agent_insight_store_id (str): <p>Specifies the unique identifier of the Agent Insight Store to retrieve.</p>
@@ -1936,7 +1936,7 @@ class BedrockAgentCoreControlClient:
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
     ) -> "capo_bedrock_agentcore_control.types.list_agent_insight_stores_response.ListAgentInsightStoresResponse":
-        """Lists the account's service-defined default Agent Insight Store. The singleton backing state may be initialized on first access.
+        """<p>Lists the Agent Insight Stores in your account. Each account has one default Agent Insight Store, so the response contains at most one store.</p>
 
         Args:
             next_token (str, optional): <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>

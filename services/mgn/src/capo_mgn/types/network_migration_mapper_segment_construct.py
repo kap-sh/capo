@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_mgn.types.logical_id
     import capo_mgn.types.network_migration_mapper_segment_construct_type
     import capo_mgn.types.operation_configuration_union
+    import capo_mgn.types.resource_configuration
     import capo_mgn.types.segment_construct_description
     import capo_mgn.types.segment_construct_name
 
@@ -48,6 +49,10 @@ class NetworkMigrationMapperSegmentConstruct(TypedDict, closed=True):
         "capo_mgn.types.operation_configuration_union.OperationConfigurationUnion"
     ]
     """<p>The construct-type-specific behavioral configuration. Returned by Get, and by List when includeConfiguration is true.</p>"""
+    resource_configuration: NotRequired[
+        "capo_mgn.types.resource_configuration.ResourceConfiguration"
+    ]
+    """<p>Details of the AWS resource that the construct represents.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -97,6 +102,14 @@ def deserialize_json(data: dict) -> NetworkMigrationMapperSegmentConstruct:
         out["configuration"] = (
             capo_mgn.types.operation_configuration_union.deserialize_json(
                 data["configuration"]
+            )
+        )
+    if data.get("resourceConfiguration") is not None:
+        import capo_mgn.types.resource_configuration
+
+        out["resource_configuration"] = (
+            capo_mgn.types.resource_configuration.deserialize_json(
+                data["resourceConfiguration"]
             )
         )
     return out

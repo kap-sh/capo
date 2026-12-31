@@ -24,6 +24,7 @@ import capo_dsql.types.metric_group_request_list
 import capo_dsql.types.multi_region_properties
 import capo_dsql.types.update_cluster_input
 import capo_dsql.types.update_cluster_output
+import capo_dsql.types.version_entry_request_list
 from capo_dsql._protocol.errors import parse_error_metadata_json
 from capo_dsql._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_dsql._services._pipeline import (

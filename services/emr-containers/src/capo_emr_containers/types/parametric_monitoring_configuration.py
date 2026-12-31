@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_emr_containers.types.managed_logs
     import capo_emr_containers.types.parametric_cloud_watch_monitoring_configuration
     import capo_emr_containers.types.parametric_s3_monitoring_configuration
     import capo_emr_containers.types.template_parameter
@@ -23,6 +24,8 @@ class ParametricMonitoringConfiguration(TypedDict, closed=True):
         "capo_emr_containers.types.parametric_s3_monitoring_configuration.ParametricS3MonitoringConfiguration"
     ]
     """<p> Amazon S3 configuration for monitoring log publishing.</p>"""
+    managed_logs: NotRequired["capo_emr_containers.types.managed_logs.ManagedLogs"]
+    """<p>The managed logs configuration for the job run. Use this parameter to configure managed logs settings, such as whether logs can be retained by Amazon Web Services and the encryption key to use, through job template parameters.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -46,6 +49,12 @@ def serialize_json(value: ParametricMonitoringConfiguration) -> dict:
                 value["s3_monitoring_configuration"]
             )
         )
+    if "managed_logs" in value:
+        import capo_emr_containers.types.managed_logs
+
+        out["managedLogs"] = capo_emr_containers.types.managed_logs.serialize_json(
+            value["managed_logs"]
+        )
     return out
 
 
@@ -68,5 +77,11 @@ def deserialize_json(data: dict) -> ParametricMonitoringConfiguration:
             capo_emr_containers.types.parametric_s3_monitoring_configuration.deserialize_json(
                 data["s3MonitoringConfiguration"]
             )
+        )
+    if data.get("managedLogs") is not None:
+        import capo_emr_containers.types.managed_logs
+
+        out["managed_logs"] = capo_emr_containers.types.managed_logs.deserialize_json(
+            data["managedLogs"]
         )
     return out

@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_connect.types.boolean_condition
+    import capo_connect.types.date_time_condition
     import capo_connect.types.metric_search_condition_list
     import capo_connect.types.string_condition
 
@@ -22,6 +23,9 @@ class MetricSearchCriteria(TypedDict, closed=True):
     string_condition: NotRequired["capo_connect.types.string_condition.StringCondition"]
     boolean_condition: NotRequired[
         "capo_connect.types.boolean_condition.BooleanCondition"
+    ]
+    date_time_condition: NotRequired[
+        "capo_connect.types.date_time_condition.DateTimeCondition"
     ]
 
 
@@ -55,5 +59,13 @@ def serialize_json(value: MetricSearchCriteria) -> dict:
 
         out["BooleanCondition"] = capo_connect.types.boolean_condition.serialize_json(
             value["boolean_condition"]
+        )
+    if "date_time_condition" in value:
+        import capo_connect.types.date_time_condition
+
+        out["DateTimeCondition"] = (
+            capo_connect.types.date_time_condition.serialize_json(
+                value["date_time_condition"]
+            )
         )
     return out

@@ -102,6 +102,8 @@
 - [ValidationExceptionFieldList](validation_exception_field_list.md)
 - [ValidationExceptionReason](validation_exception_reason.md)
 - [VersionAction](version_action.md)
+- [VersionEntryRequest](version_entry_request.md)
+- [VersionEntryRequestList](version_entry_request_list.md)
 - [VersionEntryResponse](version_entry_response.md)
 - [VersionEntryResponseList](version_entry_response_list.md)
 - [VersionList](version_list.md)

@@ -6,6 +6,7 @@ StringComparisonType: TypeAlias = Literal[
     "STARTS_WITH",
     "CONTAINS",
     "EXACT",
+    "RELEVANCE",
 ]
 
 

@@ -8,13 +8,18 @@ if TYPE_CHECKING:
     import capo_connect.types.dimensions_v2_map
     import capo_connect.types.metric_data_collections_v2
     import capo_connect.types.metric_interval
+    import capo_connect.types.metric_result_type
 
 
 class MetricResultV2(TypedDict, closed=True):
+    metric_result_type: NotRequired[
+        "capo_connect.types.metric_result_type.MetricResultType"
+    ]
+    """<p>The type of the result. <code>INTERVAL</code> means that the result covers the time range from <code>StartTime</code> to <code>EndTime</code>. <code>SNAPSHOT</code> means that the result is the value at one timestamp from <code>SnapshotTimes</code>.</p> <p>Valid values: <code>INTERVAL</code> | <code>SNAPSHOT</code> </p>"""
     dimensions: NotRequired["capo_connect.types.dimensions_v2_map.DimensionsV2Map"]
     """<p>The dimension for the metrics.</p>"""
     metric_interval: NotRequired["capo_connect.types.metric_interval.MetricInterval"]
-    """<p>The interval period with the start and end time for the metrics.</p>"""
+    """<p>The interval period with the start and end time for the metrics. For a result with a <code>MetricResultType</code> of <code>SNAPSHOT</code>, <code>StartTime</code> and <code>EndTime</code> both equal the snapshot time.</p>"""
     collections: NotRequired[
         "capo_connect.types.metric_data_collections_v2.MetricDataCollectionsV2"
     ]
@@ -24,6 +29,14 @@ class MetricResultV2(TypedDict, closed=True):
 # --- restJson1 ser/de ---
 def deserialize_json(data: dict) -> MetricResultV2:
     out: MetricResultV2 = {}  # type: ignore[typeddict-item]
+    if data.get("MetricResultType") is not None:
+        import capo_connect.types.metric_result_type
+
+        out["metric_result_type"] = (
+            capo_connect.types.metric_result_type.deserialize_json(
+                data["MetricResultType"]
+            )
+        )
     if data.get("Dimensions") is not None:
         import capo_connect.types.dimensions_v2_map
 

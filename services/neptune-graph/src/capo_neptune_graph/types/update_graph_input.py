@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_neptune_graph.types.compute_configuration
     import capo_neptune_graph.types.graph_identifier
     import capo_neptune_graph.types.provisioned_memory
+    import capo_neptune_graph.types.replica_count
 
 
 class UpdateGraphInput(TypedDict, closed=True):
@@ -25,6 +26,8 @@ class UpdateGraphInput(TypedDict, closed=True):
     """<p>The updated compute configuration for the graph. A graph session can be scaled up to a provisioned graph, and a provisioned graph can be scaled down to a graph session, as long as the data in the graph fits within the graph session.</p>"""
     deletion_protection: NotRequired["bool"]
     """<p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>"""
+    replica_count: NotRequired["capo_neptune_graph.types.replica_count.ReplicaCount"]
+    """<p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p> <important> <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p> </important>"""
 
 
 # --- restJson1 ser/de ---
@@ -44,4 +47,6 @@ def serialize_json(value: UpdateGraphInput) -> dict:
         )
     if "deletion_protection" in value:
         out["deletionProtection"] = value["deletion_protection"]
+    if "replica_count" in value:
+        out["replicaCount"] = value["replica_count"]
     return out

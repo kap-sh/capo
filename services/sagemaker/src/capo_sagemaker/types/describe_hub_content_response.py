@@ -65,7 +65,7 @@ class DescribeHubContentResponse(TypedDict, closed=True):
     hub_content_document: NotRequired[
         "capo_sagemaker.types.hub_content_document.HubContentDocument"
     ]
-    """<p>The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.</p>"""
+    """<p>The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.</p> <p>When you set <code>IncludedData</code> to <code>MetadataOnly</code> in the request, <code>HubContentDocument</code> holds only the document fields that a customer managed key doesn't protect, and can be an empty JSON object (<code>{}</code>). For JsonDoc content, SageMaker returns <code>SubType</code>, <code>ArtifactType</code>, and <code>Metadata</code>, and doesn't return <code>JsonContent</code>. For other content types, SageMaker returns at most the top-level <code>Metadata</code> object.</p> <p>To retrieve the complete document, set <code>IncludedData</code> to <code>AllData</code> or omit the parameter.</p>"""
     sage_maker_public_hub_content_arn: NotRequired[
         "capo_sagemaker.types.sage_maker_public_hub_content_arn.SageMakerPublicHubContentArn"
     ]

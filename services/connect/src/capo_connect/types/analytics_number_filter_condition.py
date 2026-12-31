@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 class AnalyticsNumberFilterCondition(TypedDict, closed=True):
     key: "capo_connect.types.string.String"
-    """<p>The filter key.</p>"""
+    """<p>The filter key. Valid values are a predefined attribute key, followed by a double colon and a value. An example is <code>Language::English</code>.</p>"""
     comparison: "capo_connect.types.analytics_number_condition_comparison.AnalyticsNumberConditionComparison"
     """<p>The comparison operator. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code> | <code>GREATER_OR_EQUAL</code> | <code>BETWEEN</code> | <code>EQUAL</code>.</p>"""
     values: "capo_connect.types.analytics_widget_double_list.AnalyticsWidgetDoubleList"
@@ -22,7 +22,7 @@ class AnalyticsNumberFilterCondition(TypedDict, closed=True):
     filter_key_type: NotRequired[
         "capo_connect.types.analytics_filter_key_type.AnalyticsFilterKeyType"
     ]
-    """<p>The type of the filter key.</p>"""
+    """<p>The type of the filter key. Valid values: <code>PROFICIENCY</code>.</p>"""
     unit: NotRequired["capo_connect.types.analytics_widget_unit.AnalyticsWidgetUnit"]
     """<p>The unit of the values. Valid values: <code>SECONDS</code> | <code>MINUTES</code> | <code>HOURS</code> | <code>DAYS</code>.</p>"""
 

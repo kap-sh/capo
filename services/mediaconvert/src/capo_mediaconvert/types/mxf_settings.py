@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_mediaconvert.types.mxf_afd_signaling
+    import capo_mediaconvert.types.mxf_as10_profile_settings
     import capo_mediaconvert.types.mxf_profile
     import capo_mediaconvert.types.mxf_uncompressed_audio_wrapping
     import capo_mediaconvert.types.mxf_xavc_profile_settings
@@ -16,6 +17,10 @@ class MxfSettings(TypedDict, closed=True):
         "capo_mediaconvert.types.mxf_afd_signaling.MxfAfdSignaling"
     ]
     """Optional. When you have AFD signaling set up in your output video stream, use this setting to choose whether to also include it in the MXF wrapper. Choose Don't copy to exclude AFD signaling from the MXF wrapper. Choose Copy from video stream to copy the AFD values from the video stream for this output to the MXF wrapper. Regardless of which option you choose, the AFD values remain in the video stream. Related settings: To set up your output to include or exclude AFD values, see AfdSignaling, under VideoDescription. On the console, find AFD signaling under the output's video encoding settings."""
+    as10_profile_settings: NotRequired[
+        "capo_mediaconvert.types.mxf_as10_profile_settings.MxfAs10ProfileSettings"
+    ]
+    """Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF profile to AS-10."""
     profile: NotRequired["capo_mediaconvert.types.mxf_profile.MxfProfile"]
     """Specify the MXF profile, also called shim, for this output. To automatically select a profile according to your output video codec and resolution, leave blank. For a list of codecs supported with each MXF profile, see https://docs.aws.amazon.com/mediaconvert/latest/ug/codecs-supported-with-each-mxf-profile.html. For more information about the automatic selection behavior, see https://docs.aws.amazon.com/mediaconvert/latest/ug/default-automatic-selection-of-mxf-profiles.html."""
     uncompressed_audio_wrapping: NotRequired[
@@ -36,6 +41,14 @@ def serialize_json(value: MxfSettings) -> dict:
 
         out["afdSignaling"] = capo_mediaconvert.types.mxf_afd_signaling.serialize_json(
             value["afd_signaling"]
+        )
+    if "as10_profile_settings" in value:
+        import capo_mediaconvert.types.mxf_as10_profile_settings
+
+        out["as10ProfileSettings"] = (
+            capo_mediaconvert.types.mxf_as10_profile_settings.serialize_json(
+                value["as10_profile_settings"]
+            )
         )
     if "profile" in value:
         import capo_mediaconvert.types.mxf_profile
@@ -70,6 +83,14 @@ def deserialize_json(data: dict) -> MxfSettings:
         out["afd_signaling"] = (
             capo_mediaconvert.types.mxf_afd_signaling.deserialize_json(
                 data["afdSignaling"]
+            )
+        )
+    if data.get("as10ProfileSettings") is not None:
+        import capo_mediaconvert.types.mxf_as10_profile_settings
+
+        out["as10_profile_settings"] = (
+            capo_mediaconvert.types.mxf_as10_profile_settings.deserialize_json(
+                data["as10ProfileSettings"]
             )
         )
     if data.get("profile") is not None:

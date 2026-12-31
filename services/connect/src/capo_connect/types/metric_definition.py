@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import capo_connect.types.primary_event_source_effective_timestamp_type
     import capo_connect.types.refresh_rate
     import capo_connect.types.region_name
+    import capo_connect.types.related_event_source_list
     import capo_connect.types.supported_stats_list
     import capo_connect.types.supports_custom_calculation
     import capo_connect.types.supports_preaggregate_calculation
@@ -75,7 +76,7 @@ class MetricDefinition(TypedDict, closed=True):
     default_stat: NotRequired["capo_connect.types.default_stat.DefaultStat"]
     """<p>The default stat aggregation for the metric.</p>"""
     supports_preaggregate_calculation: "capo_connect.types.supports_preaggregate_calculation.SupportsPreaggregateCalculation"
-    """<p>Specifies whether the metric can be used inside aggregating statistical functions (SUM, AVG, etc.) in custom metric calculations.</p>"""
+    """<p>Specifies whether the metric can be used inside aggregating statistical functions, such as SUM and AVG, in custom metric calculations.</p>"""
     supports_custom_calculation: (
         "capo_connect.types.supports_custom_calculation.SupportsCustomCalculation"
     )
@@ -83,7 +84,11 @@ class MetricDefinition(TypedDict, closed=True):
     primary_event_source: NotRequired[
         "capo_connect.types.primary_event_source.PrimaryEventSource"
     ]
-    """<p>The primary event source for the metric data.</p>"""
+    """<p>The primary event source for the metric data. For a custom metric with non-empty <code>RelatedEventSources</code>, this is the value that you specified. For other custom metrics, Amazon Connect infers it from the first calculation component.</p>"""
+    related_event_sources: NotRequired[
+        "capo_connect.types.related_event_source_list.RelatedEventSourceList"
+    ]
+    """<p>The related event sources that the metric joins onto its primary event source. Calculation components and metric filters can read a related event source's attributes, qualified by its <code>Alias</code>, alongside the primary event source's own attributes.</p>"""
     primary_event_source_effective_timestamp_type: NotRequired[
         "capo_connect.types.primary_event_source_effective_timestamp_type.PrimaryEventSourceEffectiveTimestampType"
     ]
@@ -217,6 +222,14 @@ def deserialize_json(data: dict) -> MetricDefinition:
         out["supports_custom_calculation"] = False
     if data.get("PrimaryEventSource") is not None:
         out["primary_event_source"] = data["PrimaryEventSource"]
+    if data.get("RelatedEventSources") is not None:
+        import capo_connect.types.related_event_source_list
+
+        out["related_event_sources"] = (
+            capo_connect.types.related_event_source_list.deserialize_json(
+                data["RelatedEventSources"]
+            )
+        )
     if data.get("PrimaryEventSourceEffectiveTimestampType") is not None:
         out["primary_event_source_effective_timestamp_type"] = data[
             "PrimaryEventSourceEffectiveTimestampType"

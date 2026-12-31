@@ -124,6 +124,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore.types.code_interpreter_session_timeout
     import capo_bedrock_agentcore.types.complete_resource_token_auth_request
     import capo_bedrock_agentcore.types.complete_resource_token_auth_response
+    import capo_bedrock_agentcore.types.completion_code
     import capo_bedrock_agentcore.types.content_source
     import capo_bedrock_agentcore.types.create_ab_test_request
     import capo_bedrock_agentcore.types.create_ab_test_response
@@ -527,12 +528,16 @@ class BedrockAgentCoreClient:
         *,
         user_identifier: "capo_bedrock_agentcore.types.user_identifier.UserIdentifier",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
+        completion_code: Optional[
+            "capo_bedrock_agentcore.types.completion_code.CompletionCode"
+        ] = None,
     ) -> "capo_bedrock_agentcore.types.complete_resource_token_auth_response.CompleteResourceTokenAuthResponse":
         """<p>Confirms the user authentication session for obtaining OAuth2.0 tokens for a resource.</p>
 
         Args:
             user_identifier (capo_bedrock_agentcore.types.user_identifier.UserIdentifier): <p>The OAuth2.0 token or user ID that was used to generate the workload access token used for initiating the user authorization flow to retrieve OAuth2.0 tokens.</p>
             session_uri (str): <p>Unique identifier for the user's authentication session for retrieving OAuth2 tokens. This ID tracks the authorization flow state across multiple requests and responses during the OAuth2 authentication process.</p>
+            completion_code (str, optional): <p>The single-use code issued for this authorization session. AgentCore Identity appends this code to the authorization redirect as the <code>completion_code</code> query parameter. Read the value from the redirect that your application endpoint received, and pass that value through unchanged.</p> <p>Treat the completion code as a secret for your session, because any system that has the code can complete that session. Don't write the code to logs, metrics, or error messages. Don't store the code. Don't reuse a code for another session.</p>
 
         Raises:
             capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException: <p>The exception that occurs when you do not have sufficient permissions to perform an action. Verify that your IAM policy includes the necessary permissions for the operation you are trying to perform.</p>
@@ -575,6 +580,8 @@ class BedrockAgentCoreClient:
             "user_identifier": user_identifier,
             "session_uri": session_uri,
         }
+        if completion_code is not None:
+            input_["completion_code"] = completion_code
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

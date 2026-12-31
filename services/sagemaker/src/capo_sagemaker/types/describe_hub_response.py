@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.hub_name
     import capo_sagemaker.types.hub_s3_storage_config
     import capo_sagemaker.types.hub_search_keyword_list
+    import capo_sagemaker.types.hub_security_config
     import capo_sagemaker.types.hub_status
     import capo_sagemaker.types.timestamp
     import capo_sagemaker.types.user_context
@@ -36,6 +37,10 @@ class DescribeHubResponse(TypedDict, closed=True):
         "capo_sagemaker.types.hub_s3_storage_config.HubS3StorageConfig"
     ]
     """<p>The Amazon S3 storage configuration for the hub.</p>"""
+    security_config: NotRequired[
+        "capo_sagemaker.types.hub_security_config.HubSecurityConfig"
+    ]
+    """<p>The security configuration used to protect hub content, including the customer managed key that encrypts it. If the hub uses an Amazon Web Services owned key, the response doesn't include <code>SecurityConfig</code>.</p>"""
     hub_status: NotRequired["capo_sagemaker.types.hub_status.HubStatus"]
     """<p>The status of the hub.</p>"""
     failure_reason: NotRequired["capo_sagemaker.types.failure_reason.FailureReason"]
@@ -75,6 +80,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHubResponse:
         out["s3_storage_config"] = (
             capo_sagemaker.types.hub_s3_storage_config.deserialize_aws_json_1_1(
                 data["S3StorageConfig"]
+            )
+        )
+    if data.get("SecurityConfig") is not None:
+        import capo_sagemaker.types.hub_security_config
+
+        out["security_config"] = (
+            capo_sagemaker.types.hub_security_config.deserialize_aws_json_1_1(
+                data["SecurityConfig"]
             )
         )
     if data.get("HubStatus") is not None:

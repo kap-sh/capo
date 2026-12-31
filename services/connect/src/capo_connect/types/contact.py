@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_connect.types.additional_email_recipients
+    import capo_connect.types.agent_contact_handling_config
     import capo_connect.types.agent_info
     import capo_connect.types.answering_machine_detection_status
     import capo_connect.types.arn
@@ -174,6 +175,10 @@ class Contact(TypedDict, closed=True):
     """<p>Information about the conversational analytics configuration applied to the contact. This field is present only for contacts where conversational analytics is enabled in the contact flow.</p>"""
     voicemail_info: NotRequired["capo_connect.types.voicemail_info.VoicemailInfo"]
     """<p>If one or more voicemails were recorded for the contact, this contains information about the voicemails.</p>"""
+    agent_contact_handling_config: NotRequired[
+        "capo_connect.types.agent_contact_handling_config.AgentContactHandlingConfig"
+    ]
+    """<p>Information about how after contact work (ACW) is handled for the contact. This value is present only when it was set for the contact.</p> <p>This value reports the setting that was requested for the contact. It does not report whether the agent entered ACW.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -440,6 +445,14 @@ def deserialize_json(data: dict) -> Contact:
 
         out["voicemail_info"] = capo_connect.types.voicemail_info.deserialize_json(
             data["VoicemailInfo"]
+        )
+    if data.get("AgentContactHandlingConfig") is not None:
+        import capo_connect.types.agent_contact_handling_config
+
+        out["agent_contact_handling_config"] = (
+            capo_connect.types.agent_contact_handling_config.deserialize_json(
+                data["AgentContactHandlingConfig"]
+            )
         )
     return out
 

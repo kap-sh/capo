@@ -15,7 +15,7 @@ class UpdateMetricMetadataRequest(TypedDict, closed=True):
     instance_id: "capo_connect.types.instance_id.InstanceId"
     """<p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>"""
     metric_id: "capo_connect.types.metric_id.MetricId"
-    """<p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>"""
+    """<p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier to update the saved version of the metric. Add the <code>$LATEST</code> qualifier or omit a qualifier to update the published version.</p>"""
     name: NotRequired["capo_connect.types.metric_name.MetricName"]
     """<p>The updated name of the metric.</p>"""
     description: NotRequired["capo_connect.types.metric_description.MetricDescription"]
