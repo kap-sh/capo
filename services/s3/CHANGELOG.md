@@ -1,5 +1,63 @@
 # aws-sdk-s3
 
+## 0.41.0
+
+### Minor Changes
+
+- 03559ef: feat(s3): check downloads by default
+
+  `get_object` now checks the object against the checksum S3 stored for it, and raises `ChecksumMismatch` if they differ. Before, it did so only with `checksum_mode="ENABLED"`. `get_part`, `get_object_annotation` and the parts that `TransferManager` downloads are checked the same way. The error comes when the body has been read to the end, so don't rely on streamed data before that.
+
+  The output now also has the checksum S3 sent, such as `checksum_crc32`.
+
+  Some downloads are still not checked, and don't raise anything:
+
+  - Objects that only have a CRC64NVME checksum, which S3 adds when an upload comes without one. Python is slow at it, about 20 MB/s. The same goes for CRC32C, unless you install `capo-s3[crc32c]`. Pass `checksum_mode="ENABLED"` to check them anyway.
+  - Byte ranges, and whole objects that were uploaded in parts with a checksum per part. S3 has no checksum of exactly those bytes.
+
+  To check only the calls that ask for it, as before, use the new setting on the client, or for one call in `config_overrides`:
+
+  ```python
+  from capo_s3 import S3Client
+
+  s3 = S3Client(region="us-east-1", response_checksum_validation="when_required")
+  ```
+
+  The environment variable `AWS_RESPONSE_CHECKSUM_VALIDATION` and `response_checksum_validation` in your AWS profile work too, as in the other AWS SDKs.
+
+- 0d0a4e4: feat(s3): ask S3 which parts it has when an upload resumes
+
+  `resume_upload` and `resume_upload_iter` now ask S3 which parts it already has, as the Java SDK does. Before, they went by the checkpoint alone, so any part sent after you last saved it was sent again. You don't need to change your code, and checkpoints you have already saved still work.
+
+  This needs the `s3:ListMultipartUploadParts` permission. Without it, or if S3 can't list the parts for another reason, the upload resumes from the checkpoint alone, as before.
+
+  Some S3-compatible stores, such as RustFS, don't list the checksums of the parts. There, an upload with a `checksum_algorithm` still sends the parts again that are missing from the checkpoint.
+
+- 060882e: feat!: remove serializers and deserializers that no operation uses
+
+  The modules in `capo_<service>.types` and `capo_<service>.errors` had functions to write a type to a request and to read it from a response, even when a type only ever appears in one of the two. Now a type that only requests use has no `deserialize_*` function, and a type that only responses or errors use has no `serialize_*` function. Together, the packages' source code is 7% smaller.
+
+  What the clients take and return has not changed. You are only affected if you import these functions yourself, for example `deserialize_aws_json_1_0` from `capo_sqs.types.send_message_request`.
+
+- 9acd0a5: feat: declare support for Python 3.15
+- 6b53db5: feat!: pass most arguments by name
+
+  Every required argument of an operation could be passed by position, in the order AWS lists them. That made calls hard to read, and when AWS stopped requiring an argument, calls that passed it by position broke. Now only what an operation works on can be passed by position, such as the bucket and key in S3, and only in the packages listed below. In all others, every argument is passed by name.
+
+  ```python
+  # Before
+  await s3.upload_part("my-bucket", "video.mp4", 1, upload_id, body=part)
+  await dynamodb.put_item("users", item)
+
+  # Now
+  await s3.upload_part("my-bucket", "video.mp4", part_number=1, upload_id=upload_id, body=part)
+  await dynamodb.put_item(table_name="users", item=item)
+  ```
+
+  A call that still passes too many arguments by position raises a `TypeError`, and a type checker finds them all without running the code. The names haven't changed, so calls that already use them keep working. The same goes for the `iter_`, `wait_until_` and `presigned_` methods.
+
+  Arguments can still be passed by position in AppConfig Cloud Extension, the Bedrock packages, CloudFront, Direct Connect, ECR, ECS, Inspector 2, Inspector Scan, Interconnect, Invoicing, Kinesis Video WebRTC Storage, License Manager, S3, Secrets Manager, SQS, SSO, SSO OIDC, STS and Transfer Family. The signature of each method shows which ones.
+
 ## 0.40.0
 
 ### Minor Changes

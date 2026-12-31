@@ -1,5 +1,78 @@
 # aws-sdk-glacier
 
+## 0.19.0
+
+### Minor Changes
+
+- 24f265d: feat: stream uploads to Glacier, Lambda, CloudSearch and CodeArtifact
+
+  Five operations raised `NotImplementedError` for every body that wasn't `bytes`, so a file had to be loaded into memory first. They now accept a `Body` too: `upload_archive` and `upload_multipart_part` in Glacier, `invoke_async` in Lambda, `upload_documents` in CloudSearch Domain, and `publish_package_version` in CodeArtifact.
+
+  ```python
+  from capo_glacier import AsyncGlacierClient, Body
+
+  async with AsyncGlacierClient(region="us-east-1") as glacier:
+      await glacier.upload_archive(vault_name="my-vault", account_id="-", body=Body.async_from_path("backup.tar"))
+  ```
+
+  AWS wants the hash of the body before the body itself, so the file is read twice: once for the hash, and once to be sent. CodeArtifact reads it once, since you pass the hash as `asset_sha256`. In the other three, a `Body` that can't be opened a second time raises the new `BodyNotReplayableError` before anything is sent.
+
+  A plain iterator can't be read twice, so these operations still don't accept one.
+
+- d054dce: feat(glacier): make `account_id` optional
+
+  Every Glacier operation required `account_id`, even though it is almost always your own account, which Glacier writes as `-`. That is now the default, so you can leave it out.
+
+  ```python
+  from capo_glacier import AsyncGlacierClient
+
+  async with AsyncGlacierClient(region="us-east-1") as glacier:
+      await glacier.upload_archive(vault_name="my-vault", body=b"Hello, World!")
+      await glacier.list_vaults()
+  ```
+
+  To work with a vault in another account, pass its `account_id` as before.
+
+- 0d823d3: feat(glacier): compute the hashes of uploads
+
+  Glacier requires two hashes with every upload: the SHA-256 of the body, and a tree hash built from its 1 MiB chunks. `upload_archive` and `upload_multipart_part` now compute and send both. Before, the first was never sent, and the second only if you computed it yourself and passed it as `checksum`.
+
+  ```python
+  from capo_glacier import AsyncGlacierClient
+
+  async with AsyncGlacierClient(region="us-east-1") as glacier:
+      await glacier.upload_archive(vault_name="my-vault", account_id="-", body=b"Hello, World!")
+  ```
+
+  If you compute the tree hash of an upload yourself, you can delete that code. A `checksum` you pass is still sent as it is.
+
+  `complete_multipart_upload` still needs the tree hash of the whole archive from you.
+
+- 060882e: feat!: remove serializers and deserializers that no operation uses
+
+  The modules in `capo_<service>.types` and `capo_<service>.errors` had functions to write a type to a request and to read it from a response, even when a type only ever appears in one of the two. Now a type that only requests use has no `deserialize_*` function, and a type that only responses or errors use has no `serialize_*` function. Together, the packages' source code is 7% smaller.
+
+  What the clients take and return has not changed. You are only affected if you import these functions yourself, for example `deserialize_aws_json_1_0` from `capo_sqs.types.send_message_request`.
+
+- 9acd0a5: feat: declare support for Python 3.15
+- 6b53db5: feat!: pass most arguments by name
+
+  Every required argument of an operation could be passed by position, in the order AWS lists them. That made calls hard to read, and when AWS stopped requiring an argument, calls that passed it by position broke. Now only what an operation works on can be passed by position, such as the bucket and key in S3, and only in the packages listed below. In all others, every argument is passed by name.
+
+  ```python
+  # Before
+  await s3.upload_part("my-bucket", "video.mp4", 1, upload_id, body=part)
+  await dynamodb.put_item("users", item)
+
+  # Now
+  await s3.upload_part("my-bucket", "video.mp4", part_number=1, upload_id=upload_id, body=part)
+  await dynamodb.put_item(table_name="users", item=item)
+  ```
+
+  A call that still passes too many arguments by position raises a `TypeError`, and a type checker finds them all without running the code. The names haven't changed, so calls that already use them keep working. The same goes for the `iter_`, `wait_until_` and `presigned_` methods.
+
+  Arguments can still be passed by position in AppConfig Cloud Extension, the Bedrock packages, CloudFront, Direct Connect, ECR, ECS, Inspector 2, Inspector Scan, Interconnect, Invoicing, Kinesis Video WebRTC Storage, License Manager, S3, Secrets Manager, SQS, SSO, SSO OIDC, STS and Transfer Family. The signature of each method shows which ones.
+
 ## 0.18.0
 
 ### Minor Changes
