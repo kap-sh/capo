@@ -7,16 +7,16 @@ on:
         description: Space-separated services to publish
         required: true
         type: string
-      environment:
-        description: GitHub environment, which selects the PyPI trusted publisher
-        default: pypi
-        type: string
 
 permissions:
   contents: read
 
 env:
   BATCH_SIZE: 10
+  # PyPI lists every project of a trusted publisher in the upload token and
+  # rejects the token (431) above about 467 projects. The `pypi` publisher is
+  # full, so add new services here to publish them from `pypi-2`.
+  PYPI_2_SERVICES: iam-policy-builder kiro-admin
 
 jobs:
   discover:
@@ -35,9 +35,15 @@ jobs:
           if not services:
               raise SystemExit("no services given")
           size = int(os.environ["BATCH_SIZE"])
+          pypi_2 = set(os.environ["PYPI_2_SERVICES"].split())
+          groups = {
+              "pypi": [s for s in services if s not in pypi_2],
+              "pypi-2": [s for s in services if s in pypi_2],
+          }
           batches = [
-              " ".join(services[i:i + size])
-              for i in range(0, len(services), size)
+              {"batch": " ".join(group[i:i + size]), "environment": environment}
+              for environment, group in groups.items()
+              for i in range(0, len(group), size)
           ]
           print("batches=" + json.dumps(batches))
           EOF
@@ -45,14 +51,14 @@ jobs:
   publish:
     needs: discover
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment }}
+    environment: ${{ matrix.environment }}
     permissions:
       contents: read
       id-token: write
     strategy:
       fail-fast: false
       matrix:
-        batch: ${{ fromJson(needs.discover.outputs.batches) }}
+        include: ${{ fromJson(needs.discover.outputs.batches) }}
     steps:
       - uses: actions/checkout@v4
         with:
