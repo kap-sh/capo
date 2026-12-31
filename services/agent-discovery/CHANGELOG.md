@@ -1,5 +1,17 @@
 # aws-sdk-agent-discovery
 
+## 0.7.0
+
+### Minor Changes
+
+- 060882e: feat!: remove serializers and deserializers that no operation uses
+
+  The modules in `capo_<service>.types` and `capo_<service>.errors` had functions to write a type to a request and to read it from a response, even when a type only ever appears in one of the two. Now a type that only requests use has no `deserialize_*` function, and a type that only responses or errors use has no `serialize_*` function. Together, the packages' source code is 7% smaller.
+
+  What the clients take and return has not changed. You are only affected if you import these functions yourself, for example `deserialize_aws_json_1_0` from `capo_sqs.types.send_message_request`.
+
+- 9acd0a5: feat: declare support for Python 3.15
+
 ## 0.6.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # aws-sdk-iam-policy-builder
 
+## 0.2.0
+
+### Minor Changes
+
+- 9acd0a5: feat: declare support for Python 3.15
+
 ## 0.1.0
 
 ### Minor Changes
