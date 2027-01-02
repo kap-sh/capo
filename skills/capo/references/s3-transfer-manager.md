@@ -109,6 +109,7 @@ finally:
         state.unlink(missing_ok=True)
 ```
 
+- Treat a checkpoint as opaque: save it and pass it back. Read only `request`, `upload_id`, `destination` and `temporary_file`. The other fields can change in any release.
 - For crash recovery, also save snapshots during iteration. A hard stop can skip `finally`. Both upload and download checkpoints omit `sse_customer_key`. Pass it again on resume.
 - Resume skips recorded upload parts. If the source changed between attempts, Capo starts over. A change during an active upload can raise `SourceFileChangedError`.
 - S3 charges for retained parts. To abandon a checkpointed multipart upload, check for `upload_id`, set `req = checkpoint["request"]` and call `await s3.abort_multipart_upload(bucket=req["bucket"], key=req["key"], upload_id=checkpoint["upload_id"])`. Remove saved state only after successful cleanup.

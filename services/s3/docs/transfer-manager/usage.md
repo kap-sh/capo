@@ -679,3 +679,10 @@ object changed and S3 refuses the resume with `PreconditionFailed`.
     if "temporary_file" in checkpoint:
         os.remove(checkpoint["temporary_file"])
     ```
+
+Otherwise treat a checkpoint as opaque: save it, load it and pass it back. These are the only
+fields meant to be read. The others are how a resume works, and can change in any release.
+
+- `request`: the arguments the transfer was started with, such as `bucket` and `key`.
+- `upload_id`: the ID of the multipart upload, once S3 has created it.
+- `destination` and `temporary_file`: where a file download goes, and the hidden file next to it.

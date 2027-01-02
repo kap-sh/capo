@@ -209,6 +209,10 @@ class UploadCheckpoint(TypedDict, total=False, closed=True):
     behind. The SSE-C key is not kept, so pass it to the resume again. It holds
     plain values, so it can be saved as JSON.
     Completing the upload empties it.
+
+    Treat it as opaque: save it and pass it back to ``resume_upload``. Only
+    ``request`` and ``upload_id`` are meant to be read. The other fields can change
+    in any release.
     """
 
     request: UploadCheckpointRequest
@@ -236,6 +240,10 @@ class DownloadCheckpoint(TypedDict, total=False, closed=True):
     and start over with an empty checkpoint. Both managers accept the same JSON
     checkpoint. Supply any SSE-C key again on resume.
     Completing the download empties it.
+
+    Treat it as opaque: save it and pass it back to ``resume_download``. Only
+    ``request``, ``destination`` and ``temporary_file`` are meant to be read. The
+    other fields can change in any release.
     """
 
     request: DownloadCheckpointRequest
